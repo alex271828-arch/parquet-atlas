@@ -1,0 +1,131 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb}
+\newtheorem{lemma}{Lemma}
+\title{Parallelograms at the exceptional vertex}
+\date{}
+\begin{document}
+\ifdefined\startpage\setcounter{page}{\startpage}\fi
+\maketitle
+Use the hypotheses and notation of the preceding parallelogram proof,
+except that a single $33333$ vertex $U$ is allowed. Also suppose all
+$5|3$ folds are at least $y$.
+\begin{lemma}
+No parallelogram shares a short base with a trapezoid. It may meet
+a leg only when that trapezoid has a short base on another leg.
+Its obtuse corners have types $B,B$ or $B,C$, all its sides on
+pentagons have fold $Y$ and every $C$ link on it has the reference folds.
+\end{lemma}
+\begin{proof}
+At $C$ both folds on its obtuse sector belong to $[x,X]$ and both
+mixed pentagon folds to $[y,Y]$ by decreasing transfer and the
+reference list $X,y,Y,x$. At $H$, the $3|3$ fold is below $32$,
+since setting $5|3=y$ gives $3|3<32$ by the two spherical triangles,
+and the folds decrease against one another.
+
+Every parallelogram has the form $U,b,w,c$ in cyclic vertex order,
+where $b,c$ are obtuse corners.
+If $b,c$ are both of type $C$, neither side from $U$ can touch a
+leg or short base, since both adjacent sectors at either end are acute.
+At $w$ there are no pentagon neighbors of the parallelogram. If
+$w$ is $G$ all these neighbors are again acute.
+In fact this is impossible. One of the two faces beside the acute
+sector of the parallelogram borders the pentagon at $w$.
+At the other end of its shared side with the parallelogram
+it borders a pentagon at fold at most $Y$ by $C$. Thus its mixed
+fold at $w$ is at least $Y$, by $D$ for a triangle or by the remote
+obtuse vertex for a trapezoid presenting its long base. The strict
+$G$ endpoint bound gives a fold below $x$ along the shared side
+by comparison with $C$ at $Y$. This contradicts $C$ at the other end.
+If $w$ is $H$, the neighboring face with acute corners at both
+ends has its two adjacent sides on pentagons at folds $<Y$ and
+$\le Y$ by $H$ and $C$. A triangle would give a $D$ apex, which
+requires these folds to straddle $Y$ or both equal $Y$. A trapezoid
+presenting its long base would require both folds $\ge Y$ at its
+opposite ends. Both are impossible.
+
+If $b,c$ are of types $B,H$ in any combination, the two pentagon
+sides meet at $w$ and both folds there are $\ge Y$. Thus $D$
+forces both equal to $Y$ and both obtuse corners are $B$.
+Finally let $b$ be $B$ or $H$ and $c$ be $C$. At $w$ one neighbor
+is a pentagon at fold $p\ge Y$ and the other side has fold $t\ge x$
+by $C$ at $c$. The second comparison of the preceding proof gives
+$p<90$ and $F(180-p,t)\le1/2$. The minimum of $F(180-p,x)$
+on $[Y,90]$ occurs uniquely at $Y$,
+because the function has no interior minimum and
+$F(90,x)>.59>F(180-Y,x)=1/2$.
+Since $F(180-p,94)>.88$, this forces $t=x$ and $p=Y$.
+Thus $b$ is $B$ and both folds at $U$ are $X$.
+At $w$, should the side $wc$ meet a trapezoid leg, the trapezoid
+has its obtuse end there. The star is $C$ since it contains a
+pentagon, the acute angle of the parallelogram and the obtuse angle
+of the trapezoid. The alternative $H$ is impossible because
+the $5|3$ fold equals $Y$. Consequently the trapezoid short base
+meets an acute corner, and has fold $X$. If that neighbor has
+acute angles at both ends, the other star is also $C$ (an $H$ would
+have $6|3<X$). Thus both adjacent edges of the neighbor
+are on pentagons at fold $y$, impossible as before.
+The neighbor cannot be a parallelogram since it would
+also have to contain $U$ and share with the first parallelogram
+the vertex $w$, which is opposite $U$. Thus this short base
+meets a leg and the leg $wc$ is retained.
+
+It remains to check the sides at $U$ in the cases with two folds
+$X$. Two consecutive $X$ folds in $33333$ force all folds $X$.
+Indeed four of the five rays are determined by these folds and
+the fifth is determined by two angular distances of $60$ and
+the side of the diagonal fixed by convexity. The regular
+equilateral pentagonal pyramid realizes precisely these folds
+(as two successive sectors span a diagonal of $108$).
+A short base cannot meet $U$. On a leg from $U$ the opposite
+end would be $B$ and the trapezoid short base would meet a pentagon
+at fold $Y$. Its other end is therefore also $B$, so both legs
+have fold $X$. At the far end of the long base the neighboring
+face across the base is nonpentagonal and the two folds are $X$.
+Neither $C$ nor $E$ allows this, $H$ has $6|3<X$ and $3|3<32$,
+and $G$ cannot have its middle acute fold $X$. This finishes
+the examination of the four sides.
+\end{proof}
+
+\begin{lemma}
+No trapezoid contains $U$.
+\end{lemma}
+\begin{proof}
+Suppose the long base has endpoints $U,V$ and fold $t$. Write $r,q$
+for the leg folds, respectively at $U,V$. The long base cannot meet
+a pentagon, nor can the leg from $U$.
+At either upper end the star is $B,C$ or $H$.
+Any leg off a pentagon has fold in $[x,X]$, by the mixed-fold bound at
+$C$ and by decreasing transfer at $H$ (the $6|3$ fold is $x$ when
+$5|3=y$). In particular $x\le r\le X$.
+
+At $U$ the outer rays of the three acute sectors about the two creases
+are less than $120$ apart by the remaining two sectors. Hence
+\[
+ -1/2<h(r,t)=D(r,t)+1/4-3\cos r\cos t/4 .
+\]
+This requires $t>x$ because $h$ is increasing in both variables
+up to $90$ and $h(42,22)<-.57$.
+
+Suppose the leg from $V$ meets a pentagon. Then $Y\le q\le94$
+at the upper end. At $V$ we have $C,E$ or $G$, since $H$ has
+$5|3<Y$. At $E$ the other fold $t$ is at most $x$. At $C,G$ we have
+$t<94$ by the grouped triangle bounds in the exceptional-link proof.
+The second comparison of the parallelogram proof and the same
+endpoint test as above give $q<90$, $F(180-q,t)\le1/2$, $t\le x$.
+This is impossible.
+
+Thus neither leg meets a pentagon. If the short base meets one,
+both ends are $B$ or both are $H$ by their common $5|6$ fold.
+Otherwise both are $C$. In all cases the common short-base fold
+gives $r=q$. At $V$ neither side is on a pentagon, so the star is
+$H$ or $G$ and again $t<94$. The first comparison now gives
+$t<90$ and $D(r,t)<b$. Since $r\ge x$ and $D(x,X)=b$, we have $t<X$.
+Also $D(30,30)>b$, so at least one of $r,t$ is below $30$.
+Consequently
+\[
+ h(r,t)<b+1/4-3\cos42\cos30/4<-.54
+\]
+in contradiction to the required lower bound.
+\end{proof}
+\end{document}

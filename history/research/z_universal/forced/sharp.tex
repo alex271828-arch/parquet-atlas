@@ -1,0 +1,45 @@
+\section*{Why seven pentagons are different}
+The cost bound enters the high-cycle proof directly. With one
+additional unit, five $5333$ vertices can run around a single
+pentagon, turning $5\cdot72=360$ degrees. Here is an exact example.
+\begin{center}
+\input{views}
+\smallskip
+
+\small
+Two views of the same polytope. The {\color{GOLD!60!black}gold}
+pentagons meet {\color{INK}blue} trapezoids,
+{\color{WARM}red} parallelograms and {\color{TEAL}teal} triangles.
+\end{center}
+Let $e_i,f_i$ be horizontal unit vectors at azimuths $72i$ and
+$72i+36$ degrees, respectively, for $i$ modulo five. Let $n$ be
+the upward unit vector and $\varphi=(1+\sqrt5)/2$.
+Take the convex hull of the following $25$ points.
+\[
+\begin{aligned}
+ U_i&=2e_i+n,&  V_i&=e_i+f_i,& W_i&=f_i+e_{i+1},\\
+ O_i&=\varphi e_i-n,& B_i&=f_i-\varphi n .
+\end{aligned}
+\]
+The top and bottom cycles of $U_i$ and $B_i$ are regular
+pentagons. The other facets come in five copies of each row.
+\[
+\begin{array}{c|l@{\qquad}l}
+\toprule
+ &\text{Cyclic order}&\text{Angle word}\\\midrule
+ Z & U_i\,U_{i+1}\,W_i\,V_i &3366\\
+ A & U_i\,V_i\,O_i\,W_{i-1} &3636\\
+ P & V_i\,W_i\,O_{i+1}\,B_i\,O_i &55555\\
+ \text{Triangle} & O_i\,B_i\,B_{i-1}&333\\
+\bottomrule
+\end{array}
+\]
+In units of $2\sin36$, the top edges have length two and every
+other edge has length one. To check this example in the field
+$\mathbb Q(\sqrt5)$, divide the second coordinate by $\sin36$
+and give it metric weight $(3-\varphi)/4$. The script
+\texttt{sharp.py} checks all angles and lengths, strict convexity
+of the face cycles and strict support against every unlisted
+vertex. Every edge occurs twice, so by connectedness of the dual
+graph no facet is missing. The stars are five $5333$, ten $566$
+and ten $5353$. Thus $p=7$ and $u=0$.\hfill$\square$

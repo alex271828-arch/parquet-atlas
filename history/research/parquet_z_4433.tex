@@ -1,0 +1,139 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,left=.88in,right=.88in,top=.78in,bottom=.82in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,xcolor,microtype,tikz}
+\definecolor{ink}{HTML}{193746}\definecolor{teal}{HTML}{00675F}
+\definecolor{zcolor}{HTML}{6CBEB0}\definecolor{pcolor}{HTML}{E6AA54}
+\definecolor{tcolor}{HTML}{ADC9DD}\definecolor{rcolor}{HTML}{C17AA3}
+\color{ink}\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\head}[1]{\par\smallskip{\color{teal}\sffamily\bfseries\large #1}\par}
+\newcommand{\kicker}[1]{{\small\color{teal}\sffamily\bfseries #1}\par}
+\newcommand{\bigtitle}[1]{{\sffamily\bfseries\fontsize{22}{25}\selectfont #1}\par}
+\begin{document}
+\kicker{PASS Z\quad /\quad TWO ADJACENT QUADRIVALENT CORNERS}
+\bigtitle{The closures of degree pattern 4433}
+Mark a trapezoid of type $Z=(6,6,3,3)$ whose two short-base endpoints have degree four
+and whose two long-base endpoints have degree three. In the residual pass $Z$, exactly
+\textbf{64 closed types} carry this marking up to reflection. Seven occur earlier in the
+catalogue, so $4433$ contributes \textbf{57 new types}.
+\head{From angular rings to first layers}
+The trivalent stars determine the long-base and leg folds. Of 215 edge-compatible
+angular rings up to reflection, 109 agree at both ends of the long base.
+Of these, 35 admit a strictly convex spherical link at each short-base endpoint.
+Exactly 27 prescribe the same short-base fold from both ends. Splitting each quadrivalent
+link into two spherical triangles independently recovers the same 27 belts.
+Each angular belt is fixed by reflection in the perpendicular bisector of the bases.
+
+Each first layer specifies the whole face words of the four edge neighbors and the
+two faces meeting $Z$ only at a quadrivalent corner. Of 510 assignments up to reflection,
+143 pass the outer-link test and 141 admit positive shared lengths.
+\head{Which first layers close}
+The layer numbers below are local to each belt. Parentheses give the number of closed
+types seen on that layer. A type can occur on more than one layer of the same belt.
+\begin{center}\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}r@{\qquad}l@{\qquad}rr@{}}\toprule
+Belt & Closing layers (types per layer) & Distinct types & New\\\midrule
+3  & $1\,(2),\ 7\,(1)$ & 3 & 3\\
+4  & $2\,(2),\ 26\,(3),\ 27\,(3),\ 33\,(1)$ & 9 & 5\\
+8  & $1\,(1),\ 2\,(1)$ & 2 & 1\\
+11 & $1\,(1),\ 2\,(6),\ 3\,(1),\ 4\,(6)$ & 13 & 11\\
+12 & $1\,(1),\ 2\,(1)$ & 2 & 2\\
+13 & $1\,(1),\ 2\,(1)$ & 2 & 2\\
+19 & $1\,(23),\ 2\,(21)$ & 25 & 25\\
+23 & $1\,(1),\ 2\,(1),\ 3\,(1),\ 4\,(1)$ & 4 & 4\\
+25 & $1\,(1),\ 2\,(1),\ 3\,(1),\ 5\,(1)$ & 4 & 4\\\midrule
+& \textbf{26 closing layers on 9 belts} & \textbf{64} & \textbf{57}\\\bottomrule
+\end{tabular}\end{center}
+The other 18 angular belts have no closure. No type occurs on two different numbered
+belts. Across the 64 maps there are 203 individual faces with a $4433$ marking.
+
+\head{Checks on exhaustion}
+At an exposed edge with a finite list of continuations, the search takes every allowed
+gluing. Two choices of which tied edge to examine first visited 1,957 and 2,352 partial
+surfaces and returned the same closed maps on every layer. Every terminal map has an
+exact witness with positive edge lengths and strict supporting-plane inequalities.
+An independent scan of the 48,518 previously catalogued maps recovered the seven overlaps.
+In particular the 19-facet control from $3334/4.3$ reappears on $4433/4.26$.
+\newpage
+\kicker{PASS Z\quad /\quad THE LARGEST FAMILY}
+\bigtitle{Belt 19 from a single parent}
+All 25 types have one decagon. Five marked $4433$ trapezoids stand on alternate
+edges of that decagon. Reading a trapezoid whose short base meets a triangle gives
+layer $19.1$. When its short base meets a second $Z$, the reading is $19.2$.
+
+\begin{center}
+\begin{minipage}[t]{.47\linewidth}\centering
+\begin{tikzpicture}
+\path[use as bounding box] (-2.93,-2.65) rectangle (2.93,2.63);
+\filldraw[fill=pcolor!76!white,draw=ink!92,line width=.52pt,line join=round] (-2.7000,-0.1307)--(-2.4506,0.1927)--(-1.4269,1.6951)--(-1.2929,1.9768)--(-1.7633,1.3127)--cycle;
+\filldraw[fill=tcolor!77!white,draw=ink!92,line width=.52pt,line join=round] (-1.2929,1.9768)--(-1.4269,1.6951)--(0.1468,2.3131)--cycle;
+\filldraw[fill=tcolor!72!white,draw=ink!92,line width=.52pt,line join=round] (1.5353,1.5290)--(1.6693,1.8108)--(0.1468,2.3131)--cycle;
+\filldraw[fill=pcolor!65!white,draw=ink!92,line width=.52pt,line join=round] (2.6586,-0.4311)--(2.1142,1.0953)--(1.6693,1.8108)--(1.5353,1.5290)--(2.3422,-0.0760)--cycle;
+\filldraw[fill=zcolor!73!white,draw=ink!92,line width=.52pt,line join=round] (-2.6586,-0.4100)--(-2.2427,-1.5761)--(-2.4921,-0.7137)--(-2.7000,-0.1307)--cycle;
+\filldraw[fill=zcolor!61!white,draw=ink!92,line width=.52pt,line join=round] (2.6586,-0.4311)--(2.3008,-0.9824)--(1.9845,-1.8131)--(2.7000,-0.7105)--cycle;
+\filldraw[fill=tcolor!81!white,draw=ink!92,line width=.52pt,line join=round] (-2.7000,-0.1307)--(-2.4921,-0.7137)--(-2.4506,0.1927)--cycle;
+\filldraw[fill=tcolor!68!white,draw=ink!92,line width=.52pt,line join=round] (2.3008,-0.9824)--(2.6586,-0.4311)--(2.3422,-0.0760)--cycle;
+\filldraw[fill=pcolor!87!white,draw=ink!92,line width=.52pt,line join=round] (0.8197,0.4263)--(1.5353,1.5290)--(0.1468,2.3131)--(-1.4269,1.6951)--(-1.0110,0.5290)--cycle;
+\filldraw[fill=zcolor!86!white,draw=ink!92,line width=.52pt,line join=round] (-1.1194,-2.2105)--(-0.6745,-1.7401)--(-2.4921,-0.7137)--(-2.2427,-1.5761)--cycle;
+\filldraw[fill=tcolor!89!white,draw=ink!92,line width=.52pt,line join=round] (-2.4506,0.1927)--(-1.0110,0.5290)--(-1.4269,1.6951)--cycle;
+\filldraw[fill=zcolor!78!white,draw=ink!92,line width=.52pt,line join=round] (1.9845,-1.8131)--(2.3008,-0.9824)--(0.2408,-1.7915)--(0.7113,-2.3131)--cycle;
+\filldraw[fill=tcolor!81!white,draw=ink!92,line width=.52pt,line join=round] (0.8197,0.4263)--(2.3422,-0.0760)--(1.5353,1.5290)--cycle;
+\filldraw[fill=pcolor!90!white,draw=ink!92,line width=.52pt,line join=round] (-0.6745,-1.7401)--(-0.2040,-1.0760)--(-1.0110,0.5290)--(-2.4506,0.1927)--(-2.4921,-0.7137)--cycle;
+\filldraw[fill=zcolor!77!white,draw=ink!92,line width=.52pt,line join=round] (0.7113,-2.3131)--(0.2408,-1.7915)--(-0.6745,-1.7401)--(-1.1194,-2.2105)--cycle;
+\filldraw[fill=pcolor!83!white,draw=ink!92,line width=.52pt,line join=round] (2.3008,-0.9824)--(2.3422,-0.0760)--(0.8197,0.4263)--(-0.2040,-1.0760)--(0.2408,-1.7915)--cycle;
+\filldraw[fill=tcolor!85!white,draw=ink!92,line width=.52pt,line join=round] (-0.6745,-1.7401)--(0.2408,-1.7915)--(-0.2040,-1.0760)--cycle;
+\filldraw[fill=tcolor!92!white,draw=ink!92,line width=.52pt,line join=round] (-0.2040,-1.0760)--(0.8197,0.4263)--(-1.0110,0.5290)--cycle;
+\end{tikzpicture}
+\par\small The 27-facet parent. Its upper pentagon touches five triangles.
+\end{minipage}\hfill
+\begin{minipage}[t]{.47\linewidth}\centering
+\begin{tikzpicture}
+\path[use as bounding box] (-2.93,-2.65) rectangle (2.93,2.63);
+\filldraw[fill=pcolor!76!white,draw=ink!92,line width=.52pt,line join=round] (-2.7000,-0.1307)--(-2.4506,0.1927)--(-1.4269,1.6951)--(-1.2929,1.9768)--(-1.7633,1.3127)--cycle;
+\filldraw[fill=pcolor!65!white,draw=ink!92,line width=.52pt,line join=round] (2.6586,-0.4311)--(2.1142,1.0953)--(1.6693,1.8108)--(1.5353,1.5290)--(2.3422,-0.0760)--cycle;
+\filldraw[fill=zcolor!73!white,draw=ink!92,line width=.52pt,line join=round] (-2.6586,-0.4100)--(-2.2427,-1.5761)--(-2.4921,-0.7137)--(-2.7000,-0.1307)--cycle;
+\filldraw[fill=rcolor!77!white,draw=ink!92,line width=.52pt,line join=round] (-1.2929,1.9768)--(-1.4269,1.6951)--(0.0128,2.0314)--(0.1468,2.3131)--cycle;
+\filldraw[fill=rcolor!72!white,draw=ink!92,line width=.52pt,line join=round] (1.5353,1.5290)--(1.6693,1.8108)--(0.1468,2.3131)--(0.0128,2.0314)--cycle;
+\filldraw[fill=zcolor!61!white,draw=ink!92,line width=.52pt,line join=round] (2.6586,-0.4311)--(2.3008,-0.9824)--(1.9845,-1.8131)--(2.7000,-0.7105)--cycle;
+\filldraw[fill=tcolor!81!white,draw=ink!92,line width=.52pt,line join=round] (-2.7000,-0.1307)--(-2.4921,-0.7137)--(-2.4506,0.1927)--cycle;
+\filldraw[fill=tcolor!68!white,draw=ink!92,line width=.52pt,line join=round] (2.3008,-0.9824)--(2.6586,-0.4311)--(2.3422,-0.0760)--cycle;
+\filldraw[fill=zcolor!86!white,draw=ink!92,line width=.52pt,line join=round] (-1.1194,-2.2105)--(-0.6745,-1.7401)--(-2.4921,-0.7137)--(-2.2427,-1.5761)--cycle;
+\filldraw[fill=rcolor!89!white,draw=ink!92,line width=.52pt,line join=round] (-2.4506,0.1927)--(-1.0110,0.5290)--(0.0128,2.0314)--(-1.4269,1.6951)--cycle;
+\filldraw[fill=zcolor!78!white,draw=ink!92,line width=.52pt,line join=round] (1.9845,-1.8131)--(2.3008,-0.9824)--(0.2408,-1.7915)--(0.7113,-2.3131)--cycle;
+\filldraw[fill=rcolor!81!white,draw=ink!92,line width=.52pt,line join=round] (0.8197,0.4263)--(2.3422,-0.0760)--(1.5353,1.5290)--(0.0128,2.0314)--cycle;
+\filldraw[fill=pcolor!90!white,draw=ink!92,line width=.52pt,line join=round] (-0.6745,-1.7401)--(-0.2040,-1.0760)--(-1.0110,0.5290)--(-2.4506,0.1927)--(-2.4921,-0.7137)--cycle;
+\filldraw[fill=zcolor!77!white,draw=ink!92,line width=.52pt,line join=round] (0.7113,-2.3131)--(0.2408,-1.7915)--(-0.6745,-1.7401)--(-1.1194,-2.2105)--cycle;
+\filldraw[fill=pcolor!83!white,draw=ink!92,line width=.52pt,line join=round] (2.3008,-0.9824)--(2.3422,-0.0760)--(0.8197,0.4263)--(-0.2040,-1.0760)--(0.2408,-1.7915)--cycle;
+\filldraw[fill=rcolor!92!white,draw=ink!92,line width=.52pt,line join=round] (-0.2040,-1.0760)--(0.8197,0.4263)--(0.0128,2.0314)--(-1.0110,0.5290)--cycle;
+\filldraw[fill=tcolor!85!white,draw=ink!92,line width=.52pt,line join=round] (-0.6745,-1.7401)--(0.2408,-1.7915)--(-0.2040,-1.0760)--cycle;
+\end{tikzpicture}
+\par\small The 26-facet closure. Five faces of type $A$ meet at its apex.
+\end{minipage}
+\end{center}
+\head{Twenty-four choices of openings}
+The parent is a pentagonal rotunda (the type of Johnson solid $J_6$) on a skirt of ten trapezoids. Removing the skirt and capping its upper rim by a decagon recovers the angle-labelled map of $J_6$. Number the five triangles bordering the upper pentagon cyclically.
+Triangle $i$ has one outer tip and two corners on the pentagon. Mark its outer tip by
+a bit $L_i$ and its two pentagon corners by $E_{i-1}$ and $E_i$, with indices modulo
+five. Thus ten bits describe all choices. At a selected vertex the two incident triangles
+acquire a common edge, and the two incident pentagons keep their face words.
+
+Opening zero, one or three corners of triangle $i$ leaves a triangle, produces a
+trapezoid $Z$, or produces an equiangular hexagon, respectively. Opening exactly
+two gives the previously retired pentagon $B=(3,6,6,6,6)$. The complete rule is therefore
+\[
+                    L_i+E_{i-1}+E_i\ne 2\qquad(i\bmod 5).
+\]
+Up to rotations and reflections of the pentagon there are 24 admissible choices.
+Grouped by $\sum_i L_i=0,1,2,3,4,5$, the counts are $3,6,6,6,1,2$.
+Comparing the complete incidence maps with their cyclic face words gives 24 distinct
+matches in the realized catalogue. The bits describe operations on types.
+
+\head{The twenty-fifth closure}
+Replace the upper pentagon with a pentagonal pyramid and merge each side triangle
+with its neighbor across the old pentagon edge. The resulting five parallelograms
+have word $A=(3,6,3,6)$. This gives the single 26-facet type.
+
+Of the 25 types, four have only $19.1$ markings, two have only $19.2$ markings
+and nineteen carry both. Hence the two layers see 23 and 21 types, respectively,
+with a union of 25.
+\end{document}

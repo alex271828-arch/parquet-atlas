@@ -1,0 +1,120 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\newtheorem{proposition}{Proposition}
+\title{Vertex inventories and small pentagon-contact seeds}
+\author{}\date{}
+\begin{document}
+\maketitle
+Write $T,R,A,Z,P$ for the admissible faces of angles
+$60^\circ$, $90^\circ$, alternating $60^\circ,120^\circ$,
+consecutive $60^\circ,60^\circ,120^\circ,120^\circ$, and
+$108^\circ$, respectively.  Every edge and every vertex below is
+an edge or vertex of a strictly convex realization with maximal facets.
+
+\begin{proposition}
+Fix the number $V$ of vertices and $p$ of pentagons.
+Let $n_k$ count the vertices incident with $k$ pentagons and let
+$C=n_2+2n_3$. Then
+\[
+ \sum n_k=V,\qquad \sum k n_k=5p,\qquad
+ 0\le C\le 24+3p-V,\qquad 0\le p\le12 .
+\]
+One can obtain a finite list of possible joint corner inventories by
+adding only admissible cyclic vertex stars.
+\end{proposition}
+\begin{proof}
+A star has degree three, four, or five. Its corner angles form a
+spherical convex polygonal link. Its perimeter is less than $360^\circ$
+and each side is strictly shorter than the sum of the other sides.
+Enumerating cyclic words in the four corner angles subject to these
+two tests gives 38 words up to rotation and reversal. Triply incident
+pentagon vertices have the unique word $(108,108,108)$.
+
+At a vertex with $k$ pentagons write its defect in degrees as
+$12k+30h$. Since all other angles are multiples of $30^\circ$ and
+$108\equiv-12\pmod {30}$, $h$ is integral. For $k=0,1,2$ strict
+positivity of the defect gives $h\ge\boldsymbol{1}_{k=0}$.
+For $k=3$ the defect is 36 and $h=0$.
+Summing defects gives $\sum h=24-2p\ge n_0$.
+Since $n_0=V-5p+C$, all displayed bounds follow.
+
+For a fixed possible tuple $(n_0,n_1,n_2,n_3)$, add one star at a time,
+retaining its $h$, number of consecutive $P,P$ pairs, number of right
+corners, and number of obtuse corners. At the end the latter two
+totals must be $4R$ and $2(A+Z)$. If $e$ is half the total number of
+consecutive $P,P$ pairs, then $e$ is integral. The two pentagons on a
+common edge meet at its two endpoints. Distinct facets with two common
+vertices must share their common edge. Consequently
+\[
+ 2e\le n_2+3n_3,\qquad n_2+3n_3-e\le\binom p2,\qquad 2e\le5p.
+\]
+Euler gives $T+2(R+A+Z)=2V-4-3p$. This also accounts for the acute
+corners, since their number is then $3T+2(A+Z)$. Each operation is
+necessary for an actual sphere, proving coverage.
+\end{proof}
+
+\begin{proposition}
+When all surviving tuples have $C\le2$, the algorithm gives a complete
+list of planted pentagon subcomplexes, up to relabeling and simultaneous
+reversal of the sphere.
+\end{proposition}
+\begin{proof}
+At $C=0$ all cycles are disjoint. At $C=1$ there is one point shared by
+two cycles. At $C=2$ a unique triple contact cannot occur: its three
+incident $P$'s must pair along three edges, with further multiply
+covered vertices at the other endpoints. Thus there are two double
+contacts. When they represent the same pair of pentagons, they are the
+two endpoints of a common edge, traversed in opposite orientations.
+Otherwise the pairs are disjoint, or one pentagon is central to both.
+In the central case its two contact points have cyclic distance one or
+two. Rotating the component cycles and globally reversing if needed
+gives the displayed representative of each possibility. Fewer than
+the required number of pentagons removes a case. Given a seed, its
+vertices determine the precise numbers of consecutive pentagon pairs
+at each site, and the star test can be repeated with these numbers
+fixed. For $p=0$ the unique seed has no faces; a direct growth engine
+can start with a nonpentagonal face.
+\end{proof}
+
+\section*{A spanning subcomplex at zero excess}
+Suppose that $24-2p=n_0$. Then every ordinary vertex has deficit
+$30^\circ$, every vertex in one pentagon has deficit $12^\circ$,
+and every other vertex has deficit $12^\circ k$. The available stars
+show that ordinary vertices have one or three right corners, singly
+covered vertices have zero or two, and all other vertices have none.
+In particular the union of all pentagons and rectangles includes every
+vertex. Mark each ordinary vertex in three rectangles and each singly
+covered vertex in two rectangles. If there are $m$ marked vertices then
+$4R=n_0+2m$.
+
+Retain exactly those sides separating a pentagon and a rectangle or
+two rectangles. Each endpoint of a retained side is marked. The marked
+stars consist of three consecutive pentagon or rectangle sectors and
+one sector of $60^\circ$. Thus the retained sides form a simple
+2-regular graph on precisely the marked vertices. The two cycle edges
+at a vertex turn through $90^\circ$ or $72^\circ$, according to the
+middle sector. Fenchel's total-curvature inequality gives at least
+four edges in every component. In particular $m=1,2,3$ is impossible.
+If $m=4$, equality requires a single planar convex rectangle, with
+the middle sector right at all four corners. The supporting facet
+containing each pair of consecutive edges has the plane of this
+rectangle and hence all four pairs belong to the same rectangular
+facet. The four flanking facets are distinct because each meets
+the central rectangle in only one edge. No two consecutive flanks
+are pentagons since a double-pentagon vertex has no right corner.
+Thus for some $j\in\{0,1,2\}$ there are $j$ pentagonal flanks and
+$4-j$ rectangular ones. Necessarily
+\[
+ p\ge j,\qquad R\ge5-j,\qquad n_1\ge2j,\qquad n_0\ge4-2j .
+\]
+
+For $V=40,p=6$ the three surviving tuples are
+\[ (10,30,0,0),\quad (11,28,1,0),\quad (12,26,2,0). \]
+The five coarse contact
+patterns have six oriented representatives when the two placements on
+the central pentagon are distinguished. For $V=20,p=12$ the inventory
+has twenty triple stars and thirty shared edges. For larger overlap
+the inventory is still available and a direct search can retain every
+contact placement. The numerical conditions alone certify emptiness
+only when no candidate inventory survives.
+\end{document}

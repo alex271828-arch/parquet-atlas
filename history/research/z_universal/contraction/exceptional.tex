@@ -1,0 +1,85 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.9in]{geometry}
+\newtheorem{theorem}{Theorem}
+\title{Two impossible exceptional links with eleven pentagons}
+\date{}
+\begin{document}
+\ifdefined\startpage\setcounter{page}{\startpage}\fi
+\maketitle
+In the notation of the local contraction criterion we prove the following exclusion.
+\begin{theorem}
+Suppose there are eleven pentagons and no rectangles, with no cyclic $556$ or
+$3356$ star. An uncovered vertex $U$ cannot have type $366$ or $3336$.
+\end{theorem}
+\begin{proof}
+The other vertices have the six ordinary types in the local criterion.
+The following bounds use exterior folds in degrees. The interval computations
+are in \texttt{exceptional\_check.py}.
+
+All folds at $C$ and $G$ are below $94$. Indeed, when maximizing
+one fold on the compact space of weakly convex spherical links with
+these sides, the extreme positive fold occurs on a triangle with
+consecutive sides grouped. At four or more strict corners vary the
+diagonal between the two neighbors of the marked vertex slightly,
+using an ordinary triangulation containing this diagonal. All triangles
+stay nondegenerate and strict convexity persists. A straight corner
+just merges sides. Total degeneration to a segment requires a
+consecutive sum equal to half the perimeter, here $174$, impossible.
+A whole great circle requires perimeter $360$. Thus it suffices to
+test the triangles with side triples $(60,120,168)$ and $(108,120,120)$,
+both giving the stated bound.
+
+We use the following three consequences of the spherical cosine law.
+\begin{enumerate}
+\item A $3$ sector bordering a pentagon cannot have its two folds
+in $[0,16]^2$, or in $[0,6]\times[0,54]$ with the pentagon fold first.
+For $D,E$ use the formulas in the local criterion. For $G$ the
+function $h(a,b)$ there is below $-1/2$ on both boxes. The same test
+applies to $C$ after splitting the adjacent $120$ into two $60$ sectors
+with a straight intermediate corner.
+\item At $C$ a $6$--$3$ fold in $[70,94]$ forces the other fold at
+the $6$ sector below $16$ and the other fold at the $3$ sector below $6$.
+At $G$ a fold in this range between acute sectors forces one of these
+sectors to border a pentagon at fold below $6$. Indeed the middle
+crease is below $X$ by the flattened-triangle bound with the middle
+crease marked. For an off-center crease $b$, one has $h(a,b)-z(a)>1/2$
+for $6\le a\le94$ and $70\le b\le94$, impossible.
+\item A $3$--$3$ fold at $E$ above $94$ forces both mixed folds below
+$16$, by monotonicity and substitution in the formula for $q$.
+\end{enumerate}
+
+At $U$ in either proposed star every fold incident to a $6$ is
+greater than $70$. For $366$ they are $\arccos(\pm1/3)$.
+For $3336$ the diagonal opposite a $6$--$3$ fold $t$
+has cosine $-1/4-3\cos t/4$ and length less than $120$.
+When both $6$ folds in $3336$ are below $94$, both $3$--$3$
+folds are below $54$, by splitting along this same diagonal.
+
+Consider a quadrangle $F$ obtuse at $U$ with one of its incident
+folds at least $94$. At the far endpoint the only possible ordinary
+star is $E$ with that fold between two acute sectors. Thus $F$
+continues on a pentagon edge at fold below $16$.
+It cannot be a parallelogram because the other end of this edge would
+be $B$. Thus $F$ is a trapezoid and this edge is its long base.
+Its short base passes through $U$ and has at the other end type $C$,
+since $B$ gives a fold below $70$. The remaining leg has fold below
+$16$. At the last corner this contradicts (1). This already excludes
+$366$.
+
+In $3336$ denote the unique obtuse face by $F$. If $F$ is a trapezoid,
+consider the neighbor $N$ across its short base. The other end of
+this base must have type $C$ by the same argument, so $N$ is acute at
+both ends and touches a pentagon at fold below $6$ by (2).
+If $F$ is a parallelogram, take either edge at $U$. Its far endpoint
+cannot have type $C$ because (2) would put $F$ on a pentagon at a
+fold below $6$, impossible at the opposite obtuse corner of $F$.
+Type $E$ would similarly force a pentagon alongside $F$ at a fold below
+$Y$, since $q>70>x$. Thus the endpoint is $G$. By (2) its small
+pentagon fold must belong to the other face $N$ across this edge.
+In either case $N$ is acute at both ends and meets a pentagon
+at fold below $6$. A trapezoid is impossible since the pentagon side
+would end at $B$. So $N$ is a triangle. At its remaining corner
+the side to $U$ has fold below $54$, since it separates two acute
+sectors at $U$. This contradicts (1).
+\end{proof}
+\end{document}

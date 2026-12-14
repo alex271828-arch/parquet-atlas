@@ -1,0 +1,176 @@
+\section*{One short base and an obtuse sector at an opposite corner}
+
+\noindent\textbf{Lemma.}
+Suppose the isolated rectangle is $UVV'U'$ in cyclic order,
+with unique marked side $UU'$ and links $4336$ at its ends,
+reading from the rectangle through the flank $UV$ or $U'V'$.
+If one of $V,V'$ has a $6$ sector, none of the three remaining
+patterns of this kind can close.
+
+\begin{proof}
+The flank folds on $UV,U'V'$ are equal, say $\lambda$,
+since the quadrilateral links at $U,U'$ have a common fold
+at the mark. As before $0<\lambda<L=\arccos(1/\sqrt3)$.
+Thus the two folds on the sides of the right sector are the
+same at $V,V'$, in corresponding order.
+
+Two patterns have $43333$ opposite $4336$ or $4363$ on $VV'$.
+Split the $6$ into two acute sectors with an intervening zero fold.
+The two links now have the same sectors and two consecutive
+equal corresponding folds. They agree throughout, impossible
+since one is strict. Indeed the first four rays fix two dot
+products of the fifth, and convexity chooses the sign of the
+remaining component, even when that component is zero.
+
+\subsection*{Two links $4363$}
+This leaves $4363$ at both $V,V'$. All pentagons have ordinary
+vertices, so the ordinary pentagon bounds apply. Denote the faces
+on $UV,VV'$ by $F,S$. Write $D_0$ for the face between $F$ and
+the marked trapezoid at $U$, and $D_1$ for the face between
+$F,S$ at $V$. Thus $D_0$ is acute at $U$ and $D_1$ obtuse at $V$.
+With a local letter $t$ put
+\[
+ q=Q_{4336}(\lambda),\qquad t=Q_{4363}(\lambda),\qquad
+ w=Q_{4336}^{(2)}(\lambda)=Q_{4363}^{(2)}(\lambda).
+\]
+These are the folds between $F,D_0$, between $F,D_1$, and
+on the other sides of $D_0,D_1$ at $U,V$, respectively.
+The first two decrease and the third increases with $\lambda$.
+In fact $q<t$. Split the links across sectors $4,3$.
+The angle subtracted at the next ray in the complementary
+triangle is opposite $120$ for $q$ and $60$ for $t$.
+
+The face $F$ must be a triangle $UVN$. A trapezoid with
+long base $UV$ would have equal leg folds by the apex lemma's
+argument, since both legs are off pentagons and the short base
+is off the rectangle. The same holds on the other flank.
+At $N$ the two folds $q,t$ off pentagons bound an acute sector,
+so $N$ is $H,G$ or a five-acute apex. We claim
+\[
+ \begin{array}{c|c}
+ N\text{ ordinary}&\lambda>38\\
+ N\text{ an apex}&14<\lambda<36.
+ \end{array}
+\]
+For an ordinary $N$, the endpoint inequality requires
+$W(q,t)\le b$ or $W(t,q)\le b$. Both fail on
+$[q(38),94]\times[t(38),94]$. For an apex with $\lambda\le14$
+we would have $t\ge t(14)>71$, hence $q<71$ by the five-acute
+lemma. But $W(t,q)>1/2$ on
+$[t(14),110]\times[q(14),71]$. These tests use only the four
+corners since each variable separately has a positive sine
+coefficient. For $\lambda\ge36$ we have
+$K(q,t)\le K(q(36),t(36))<-1/2$, impossible at an apex.
+The same alternative must therefore hold for $N,N'$.
+In particular $38<w<71$.
+
+\subsection*{Two local formulas}
+If $S$ is a triangle $VV'I$, it has equal folds $w,w$ at
+$I$. This forces an apex since $W(w,w)>b$. Moreover, the
+two adjacent folds at $I$ are $q,q$ and the fifth fold is
+$2\lambda$. To see this, take consecutive positively oriented
+unit rays $f,e,a,b_0$ at $U$ with sectors $4,3,3,6$, so that
+the folds at $e,a,b_0$ are $\lambda,q,w$. Complete the list
+\[
+        e,\ a,\ b_0,\ c=b_0+f,\ d=a-2(a\cdot f)f .
+\]
+Here $c$ bisects the $120$ sector. Reflection in $f^\perp$
+fixes $e$ and sends $a,b_0$ to $d,c$. Thus the four rays
+$a,b_0,c,d$ have consecutive folds $w,w$.
+Since $a\cdot f=-\sin60\cos\lambda<0$, we have
+$\det(d,e,a)>0$. Hence $e$ is the unique convex completion.
+Reflection gives the two equal flanking folds, and
+$a\cdot d=1-2\sin^260\cos^2\lambda=Z_3(2\lambda)$.
+
+When $N$ is an apex, write $\beta$ for its fold on the other
+side of $D_1$, immediately after $q,t$. It increases with
+$\lambda$ by Cauchy's sign lemma since both $q,t$ decrease.
+The reference comparisons below use strictly convex links
+with those two prescribed folds. In particular
+\[
+               12<\beta(20)<\beta(21)<15 .
+\]
+All numerical comparisons and the strict support tests
+for these reference links are in \texttt{one\_obtuse.py}.
+
+\subsection*{The sector of $D_1$ at $N$}
+This sector is acute. Otherwise $N$ is $H$ with $t=h_0(j)<X$,
+where $j$ is the mixed fold at $N$ on $D_0$.
+Since $t(47)>X$ and $t>38>h_0(30)$, we have
+$\lambda>47$, $w>60$ and $30<j<Y$. The face $D_0$ has
+three acute corners, since the far end of the mixed edge
+cannot be obtuse at this fold. Hence it is a triangle.
+At its third vertex the acute sector of $D_0$ has a mixed
+side at $j$ and a side off pentagons at $w$. The transfers
+at $C,H,E$ and the bound at $G$ give
+$w\le\max(\ell(30),Q_{5335}(30))<40$, impossible.
+
+\subsection*{If $S$ has long base $VV'$}
+Write $II'$ for its short base, with $VI$ a leg.
+The links at $I,I'$ must both be $C$, both $H$ or both
+$566$ by the equal-leg-fold argument. At $C,H$ the sector
+of $D_1$ at $I$ is acute. Since $N$ is acute in $D_1$ too,
+this face is a parallelogram $VNKI$, obtuse at $K$.
+For $C$ the edge $IK$ is mixed at $j$ with $\ell(j)=w>38$,
+so $j<20<Y$. For $H$ it is off pentagons at $k(j)$ with
+$h_0(j)=w>38$, so $j>33$ and $k(j)<5$.
+Both alternatives are impossible at $K$. Indeed a crease
+off pentagons bordering a $6$ at an ordinary vertex exceeds
+$16$ by $h_0(8.12)>16$ and the reference value $X$.
+
+At $566$ we have $w=X$, giving $20<\lambda<21$.
+Now $N,N'$ are apices. The face $D_1$ is the trapezoid
+$VNKI$ with short base $VI$. On the pentagon through $II'$
+the next sides are $IK,I'K'$ with fold $Y$. At $K$ the
+acute sector of $D_1$ lies between this mixed fold and the
+crease $KN$ off pentagons at $12<\beta<15$.
+This forces $G$, since $H$ has acute mixed fold below $Y$
+and $C,E$ would have $\beta>21$. At $G$ the two consecutive
+folds $Y,\beta$ force the other mixed fold below $18$.
+For this last comparison complete the five-ray link on each
+tenth-degree interval in $[12,15]$, using the formula in
+the long-base lemma. The two remaining pentagon sides
+therefore meet with mixed folds below $18$, impossible
+by $J(18,18)<-1/2$.
+
+\subsection*{If $S$ is the triangle $VV'I$}
+We have seen that $I$ is an apex. Once more $D_1$ is a
+parallelogram $VNKI$. Its edge $IK$ is off pentagons at
+$q$ by the reflection formula. The vertex $K$ is off the
+rectangle since $D_1$ already meets it at $V$ alone.
+
+First let $N$ be ordinary. At $K$ the obtuse sector gives
+$q>16$, hence $\lambda<40$ and $t>X$. If $KN$ is mixed,
+its fold must be at least $Y$ by $K$, but at $N$ the
+adjacent crease off pentagons at the acute sector of $D_1$
+would then have fold below $22$ by $C,E,G$ or be impossible
+at $H$. If $KN$ is off pentagons, the three consecutive
+creases off pentagons from $NU$ through $NV$ to $NK$
+give $G$ with middle fold $t<X$. Both conclusions contradict
+$t>X$.
+
+Finally let $N$ be an apex. At $K$ the sides of the obtuse
+sector are off pentagons at $q,\beta$. This excludes $566$,
+since $q=X$ requires $20<\lambda<21$ and then $\beta<15$.
+Hence $K$ is $C$ with
+\[
+               \beta=Q_{3635}(q),\qquad
+               j=Q^-_{3635}(q)
+\]
+where $j$ is the mixed fold next to $IK$. We claim $\lambda<26$.
+For consecutive endpoints $l,h$ in
+\[
+                 26,\ 26.2,\ 26.5,\ 27,\ 28,\ 30,\ 33,\ 36
+\]
+the comparison gives $\beta(l)>Q_{3635}(q(h))$.
+Both functions increase with $\lambda$, excluding every
+such interval. Hence $j<Q^-_{3635}(q(26))<21.1$.
+
+The face across $IK$ from $D_1$ is now a triangle. Its
+corners at $I,K$ are acute, and the other end of its mixed
+edge is acute by $j<Y$. Likewise on the other flank.
+The two triangles share the fifth edge $IO$ of the apex $I$,
+so $O$ has two consecutive acute sectors between pentagons.
+It must have link $E$, requiring the fold on $IO$ to be
+$Q_{5335}(j)>54$, whereas that fold is $2\lambda<52$.
+\end{proof}

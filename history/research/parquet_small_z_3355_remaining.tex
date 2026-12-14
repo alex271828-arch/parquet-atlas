@@ -1,0 +1,203 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[margin=.82in]{geometry}
+\usepackage{booktabs,microtype,graphicx}
+\newcommand{\word}[1]{\texttt{#1}}
+\newcommand{\disk}[2]{\(3355.#1/#2\)}
+\begin{document}
+\title{Closures of the six remaining disks of pattern \(3355\)}
+\maketitle
+\raggedbottom
+
+We work after the hexagon pass, on the face budget
+\(3^3,4^4,5^5,A=(3,6,3,6),Z=(6,6,3,3)\).
+A root is a marked \(Z\). The digits \(3355\) give the degrees of its
+four corners in order, starting along its short base. A word specifies
+the whole faces of its first layer, including the faces meeting the
+root only at a vertex. All counts of bodies forget the root and identify
+mirror images.
+
+\section*{The six disks}
+The input consists of 502 rooted words across 19 angular belts. Of these,
+470 have no closure, 26 have a verified closure, and seven can still contribute
+additional types. One of the seven already has four closures. Thus 495 words
+have a complete verdict. The 26 witnessed words account for 40 distinct
+bodies, 13 of them new to the reduced catalogue. In the entire pattern
+\(3355\), including branches settled before these six disks, the number of
+verified types is 2,261. It is a lower bound.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Disk representative & Input words & Impossible & Witnessed words & Types seen & Still open\\
+\midrule
+\disk{10}{0}, ridge           &109&101&8&16&0\\
+\disk{17}{1}                 &26&26&0&0&0\\
+\disk{19}{0}, two rectangles &94&89&0&0&5\\
+\disk{22}{0}, two pentagons  &22&20&1&4&2\\
+\disk{23}{0}, two rhombi     &113&113&0&0&0\\
+\disk{23}{1}, four \(Z\)'s   &138&121&17&25&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The disk representative is its first stored orientation. Several belts
+can share the same disk. The types-seen column counts only the input
+words, and the same body can occur on different disks. On the ridge disk
+alone, dropping the restriction to the input words gives 53 known types
+across the full catalogue.
+
+\section*{The original disk on eight belts}
+All eight words below have complete inventories. The counts sum to 19
+rooted word--type incidences and their union has 16 unmarked types. Ten
+were present in the catalogue at the beginning of the calculation.
+\begin{center}
+\begin{tabular}{@{}lrlr@{}}
+\toprule
+Belt and word& Types & Belt and word & Types\\
+\midrule
+\(3355.9\), \word{80000310}&1& \(3355.9\), \word{80100000}&6\\
+\(3355.9\), \word{80000313}&1& \(3355.9\), \word{80100130}&3\\
+\(3355.9\), \word{80001310}&1& \(3355.9\), \word{80101003}&5\\
+\(3355.9\), \word{80001313}&1& \(3355.12\), \word{80400000}&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last two candidates, \(3355.12/\word{80401003}\) and
+\(3355.14/\word{80104004}\), both fail. This exhausts all 109 words
+without restricting the aspect ratio of the roof.
+
+\newpage
+\section*{Where the thirteen new bodies come from}
+In the plane of a rectangular face take coordinates along its sides.
+At outward normal distance \(t\), inset each of the four sides by
+\(t/\sqrt 2\). The four resulting side planes are fixed. Stopping before
+the first collapse gives a smaller rectangle and four \(Z\)-faces.
+At first collapse, an oblong rectangle gives a ridge with two triangle
+ends and two \(Z\)-faces. A square gives a pyramid of four equilateral
+triangles. A cap can be attached to a particular seat only when the new
+seams are strictly convex and the positive edge lengths agree.
+Moving the end of an existing cap up to its first collapse preserves the
+four side planes and the seam. To see convexity, both the lower body cut
+at the rectangular section and the replacement cap are convex, on opposite
+sides of their common section. Along each boundary edge of the section
+the same two side planes still meet at the same strictly convex angle.
+This gives a locally convex closed polyhedral boundary and hence a convex
+body.
+
+\begin{itemize}
+\item Nine types use the three lateral rectangles of a right triangular prism
+with equilateral ends. For each of the two oblong aspect directions, one,
+two, or three of the three caps can finish on a ridge and the others finish
+on a rectangle. These are the six new types visible on the original
+eight-belt disk. The other three are the three-frustum type and the two
+square-seat types with, respectively, one or two full pyramid ends and
+frusta on the other seats.
+\item Three types use a square antiprism. Put a frustum at one square end.
+The other end can remain the original square, carry a complete pyramid,
+or carry a second frustum.
+\item One type attaches a frustum to a square of the sphenocorona \(J_{86}\).
+\end{itemize}
+A separate exact-coordinate check verified the cyclic face angles, matched
+edges, Euler characteristic, and all 2,197 strict face--off-face-vertex
+inequalities for the thirteen witnesses. Each mixed face can be cut at its
+\(60^\circ\) corners by small equilateral triangles, leaving an equiangular
+hexagon. Every unmarked map code is distinct and absent from the input
+catalogue. These constructions certify existence; the exclusions in the
+census allow free positive shared lengths.
+
+\section*{Exhausting the common rectangular exterior}
+
+The last two ridge words and the two frustum words
+\(3355.26/\word{46431003}\) and \(3355.28/\word{46134004}\) all lead
+to exterior 139. To obtain this reduction, first replace the cap by its
+planar rectangular parent. For a frustum also continue the side planes
+to their first collapse and check the resulting ridge or square-pyramid
+parent. Archived parent maps are reopened at every compatible marking.
+On the other branch, every visible \(Z\) of both parents must satisfy
+the surviving whole-word conditions. Square parents with no visible
+\(Z\) are retained during this test. Both first-collapse alternatives
+lead to exterior 139 on the last branch.
+
+On the two opposite pentagons of this exterior, the cyclic side lengths
+are the same:
+\[
+(s,\ell,t,t,\ell),\qquad
+ t=s/\varphi+\ell/\varphi^2,\qquad \varphi=(1+\sqrt5)/2.
+\]
+The two length parameters are shared. If the third rectangular length is
+\(a\), the two ridge orientations have \(a>s+\ell\) and \(a<s+\ell\).
+Even attaching a complete \(H93\) collar at each pentagon leaves a free
+fold. With \(s=\ell=1\), witnesses exist at \(a=20\) and \(a=8/5\),
+respectively. In each case all 34 faces have strict supporting planes
+throughout a certified fold interval, leaving 14 edges on the rim. The
+next rim test eliminates those two particular intervals. On the full
+nonsquare domain, requiring agreement across both rectangle ends leaves
+111 fold intervals in one orientation and 302 in the other.
+Propagating their allowed face words and edge directions takes 993
+search nodes and rules out all 413 intervals, including possible edge
+identifications. Thus neither nonsquare roof can complete. For the square end, continuation
+of all 118 remaining fold intervals takes 81 nodes. Branches end through
+incompatible whole-face words or infeasible positive shared lengths, with
+none pending. This exhausts the frustum as well. Its 138 input words yield
+exactly 25 types on 17 words.
+For an embedded 34-face disk of this combinatorial type the cap can
+introduce at most ten vertices. The existing interior vertices spend
+\(360^\circ\) of curvature, the fourteen rim vertices require at least
+\(240^\circ\) in total, and the smallest positive defect on the budget is
+\(12^\circ\). Triangulating the complementary disk then bounds its
+number of polygonal faces by \(2\cdot10+14-2=32\).
+
+\newpage
+\begin{center}
+\includegraphics[width=.78\linewidth]{../output/parquet-small-z-3355-139-patch.pdf}\\[-1pt]
+\small Two views of the same 34-face patch, \(a=8/5\).
+The exposed 14-edge rim is red.
+\end{center}
+
+\section*{The two remaining belts}
+\textbf{Two rectangles.}
+The five words on \(3355.19\) are \word{84040000}, \word{84040310},
+\word{84041003}, \word{84140000}, and \word{84141003}. The two \(Z\)
+collars can be read from either wing. Checking both readings and
+reflection leaves nine unordered paired disks. Attaching the two required
+side collars of \word{84040310} in the same frame as the opposite wing
+excludes its pairing with \word{84041003}, leaving eight. At the two outer rectangular
+tips, the angles supplied by both adjoining panels must be \(60^\circ\).
+In the one-wing chart the adjoining crease cosine is strictly less than
+\(-1/\sqrt3\); the bound also holds arbitrarily close to the flat
+endpoint by a one-sided expansion. The remaining two-wing problems
+require one set of shared lengths for their two long-base folds. The
+current tests give no closed type here.
+
+\textbf{Two pentagons.}
+The words on \(3355.22\) are \(A_0=\word{85050000}\) and
+\(C_0=\word{85150000}\). For an additional body the partner across the
+short base must also have one of these two words, giving the three
+unordered pairs \(A_0A_0,A_0C_0,C_0C_0\). The four known types
+contain the single wing \(A_0\). At all 25 physical occurrences on
+these bodies the opposite \(Z\) carries \(3344.213/\word{855531}\).
+None of the three residual pairs occurs in the catalogue. Among the
+last rejected words, \word{85151003} forces
+\(4455.61\) at the \(Z\) across its long base. Its two reflected
+registrations both fail the shared edge-direction equations on the
+resulting 12-face patch. For \(C_0\), some of the next pentagonal
+collars leave two adjacent dihedrals undetermined. Their constraints
+must also hold at the other wing.
+
+\textbf{Exhausted disks.}
+The five-face disk on belt 17 has a final limiting placement with coplanar
+facets, excluded by strict convexity at that seam. For the oblique
+two-rhombus disk, the successive numbers of words are
+\(113,64,60,32,26,8,0\). The last test matches the same outer directions
+through both five-valent links, with possible seam identifications allowed.
+
+\section*{Scope of the remaining work}
+Enforcing compatibility with the other marked \(Z\)-faces to a fixed
+point leaves seven rooted words on two belts of \(3355\). In the wider
+reduced \(Z\) pass, the other open patterns are \(4444\) (143 words),
+\(4445\) (77), and \(4455\) (2,627). The current reduced catalogue has
+6,182 distinct realized types. The word and body inventories are saved in
+the accompanying reconciliation certificate.
+\end{document}

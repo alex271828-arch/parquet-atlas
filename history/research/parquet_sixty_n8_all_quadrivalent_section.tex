@@ -1,0 +1,73 @@
+\subsection{Exhaustion of the 26 quadrivalent rims}
+Every surviving rim has two independent choices in its closed maps.
+The unseen cube-edge remnant can be kept or beveled, and the cupola
+can be left whole or cut by a plane strictly between its base and top.
+The resulting count depends on whether the rim is retained as a marking.
+\[
+\begin{array}{l|r|r|r|r}
+\text{Rims included} & \text{Rim--type pairs}
+ & \text{Uncut types} & \text{Cut types} & \text{Distinct types}\\ \hline
+(3,6,5) &4&2&2&4\\
+\text{Other 25}&100&35&35&70\\
+\text{All 26}&104&37&37&74
+\end{array}
+\]
+
+For the exhaustion, form all products of the surviving internal strip
+assignments and the rooted words on each of the three bridges. Retain
+every completion of each prescribed bridge segment. At every
+quadrivalent free vertex on these rims the corner-only word is the
+rectangle. In the resulting patch two whole faces prescribed across
+the same side must agree in their complete cyclic words. Walk their
+sides in order and identify the corresponding vertices. Merge equal
+edge rays at each vertex and check the oriented side data of every
+repeated facet normal. All 592 assignments give disks with a positive
+shared-length solution, checked exactly after these identifications.
+Taking the reflection of the marked pentagon gives 547 assignment orbits.
+
+Apply the spherical-link walk and the outward-normal computation of the
+preceding subsection to each disk. At every vertex enumerate all lists
+of exterior sectors consistent with its two end folds. Run the full-word
+test across each exterior facet. For each proposed polygon identify the
+corners with their prescribed tangent directions and propagate the forced
+edge identifications. If a facet normal already occurs in the disk, its
+oriented word and directions must agree with that facet. Two copies of an
+edge must traverse it in opposite directions. Two distinct maximal facets
+sharing two vertices must share exactly the complete edge between them.
+Violating either condition rules out the assignment for all choices of
+positive side lengths. If the result has a boundary, apply the same test
+to that boundary. Every open intermediate complex here is a disk with
+one simple boundary, and every rim walk is decided by its finite link
+menus and propagation.
+\[
+\begin{array}{c|r|r|r|r|r|r}
+\text{Outward step} & \text{Disks} & \text{Whole-word walks} &
+ \text{Facet assignments} & \text{Conflicts} & \text{Open} & \text{Closed} \\ \hline
+1&592&104&337&144&97&96\\
+2&97&8&8&0&0&8
+\end{array}
+\]
+Each of the 26 rims has exactly four successful initial assignments.
+For \((4,10,8)\) and \((8,4,10)\) all four close at the second step.
+For the other 24 rims all four close at the first step. Thus the
+25 rims following the control contribute 92 first-step closures and
+eight second-step closures. A closed union of whole facets exhausts the
+boundary by connectedness of the facet adjacency graph.
+
+Independently enumerate the 209 eligible indexed subsets of the eight
+cube-edge remnants. The eight horizontal symmetries give 37 orbits.
+For each orbit construct both the uncut and the horizontally cut
+polyhedron, verify all supporting planes and corner angles, and read the
+rim and the twelve interval words at every marking in both senses.
+These give exactly the rim--type pairs in the search. The comparison
+uses the full canonical incidence map with its cyclic angle labels
+and allows reflection. Among the 74 types, 50 admit one distinct rim,
+18 admit two, and six admit three. This accounts for all
+\(50+2\cdot18+3\cdot6=104\) pairs. The two families also differ in
+their numbers of quadrivalent vertices, twelve and eight respectively.
+
+The exclusions used only angles and forced incidences. For existence at
+a prescribed marked pentagon, choose its two bevel setbacks as in the
+seed-metric proof, then take all remaining selected bevels sufficiently
+shallow. These cuts stay at or below the cupola base. Cutting strictly
+above that base preserves the prescribed representative.

@@ -1,0 +1,84 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.9in]{geometry}
+\newtheorem{lemma}{Lemma}
+\title{No trapezoid at the five-acute vertex}
+\date{}
+\begin{document}
+\ifdefined\startpage\setcounter{page}{\startpage}\fi
+\maketitle
+Suppose $U=33333$ is the only exceptional vertex. Allow all ordinary
+stars except $556$. By the initial pentagon estimates used to exclude
+the other three exceptional stars every $5|3$ fold exceeds $8.12$.
+We use the notation of that argument.
+\begin{lemma}
+No trapezoid reaches $U$.
+\end{lemma}
+\begin{proof}
+At $G$ both mixed folds are below $64$. To see this let $t$ be the
+larger and $i$ the smaller. Then $i<Y$. When $t\ge57$ one has
+$i<16$ since $H(57,i)>1/2+z(i)$ on $[16,Y]$. On $[8.12,16]$
+one has $H(64,i)>1/2+z(i)$. Both comparisons follow by testing
+the endpoints and using increasing transfer up to $t$.
+The $5|6$ fold of $5633$ is also below $64$, by evaluation at $8.12$.
+
+Write $a$ for the long-base fold of a proposed trapezoid at $U$,
+$r$ for its leg fold there, $V$ for the opposite long-base end.
+The three-acute-sector outer-ray dot product at $U$ satisfies
+\[
+ K(r,a)=\tfrac18-\tfrac38(\cos r+\cos a+\cos r\cos a)
+                +\tfrac34\sin r\sin a>-1/2.
+\]
+If the leg at $V$ meets no pentagon, the short-base ends are both
+$B$, both $H$ or both $C$ depending on their common fold and
+whether the short base meets a pentagon. Thus the leg folds agree.
+At $V$ neither incident side of this trapezoid meets a pentagon,
+forcing $G$ or $H$. The same three sectors there, splitting the
+obtuse sector at $H$ in half if necessary, give $K(r,a)=z(e)$,
+where $e$ is the complementary pentagon fold. This is impossible
+since $e<64$ and $z(64)<-1/2$.
+
+Let the leg at $V$ meet a pentagon with fold $t\ge Y$. The upper
+end of this leg is $B$ or $H$. In either case the short base
+cannot meet a pentagon, so the other upper end is $C$.
+The fold $r$ increases with $t$, by two decreasing transfers.
+Here $B$ is the endpoint $t=Y$ giving $r=x$.
+At $V$ the possibilities are $C,E,G$, since a $5|3$ fold at
+$H$ is below $Y$. At $E$ the other fold $a\le x$. At $C,G$
+it is bounded above by the $6|3$ fold at $C$ adjacent to $t$
+on a $3$ sector. This follows from $h(t,a)\le1/2+z(t)$.
+The bound decreases with $t$ and starts at $x$.
+
+The table gives sufficient upper bounds for $a,r$. In each row
+$K$ at the two upper bounds is below $-1/2$.
+\[
+\begin{array}{c|rr}
+ t & a&r\\\hline
+ {}[Y,47]&22&41\\
+ {}[47,53]&19&48\\
+ {}[53,56]&17&52\\
+ {}[56,57]&16.5&53\\
+ {}[57,59]&10&55\\
+ {}[59,64]&7&61
+\end{array}
+\]
+The first four rows use only endpoint evaluation. In rows two to
+four $E$ is covered because the $3|3$ fold there is below $10$
+at $t=47$ and decreases. The last two rows have only $G$, as
+$t>L$ at $E$ is impossible and $C$ would have a mixed fold
+below $8.12$. The accompanying \texttt{UZ\_check.py} uses intervals
+for $t,i$ to bound $a$ in those two rows. Put $w=H(t,i)$.
+In coordinates with pentagon rays $(1,0,0),(b,d,0)$ the next
+two outer rays are
+\[
+ v=(1/2,-s\cos i,s\sin i),\quad
+ v'=(b/2-ds\cos t,d/2+bs\cos t,s\sin t).
+\]
+The remaining ray is
+\[
+ (v+v')/[2(1+w)]+(v\times v')\sqrt{(1-w)(1/2+w)}/(1-w^2).
+\]
+Its dot product with $(b,d,0)$ is $1/4-3\cos a/4$.
+Bisection verifies the two bounds on $187$ and $297$ boxes
+respectively. This concludes the exclusion.
+\end{proof}
+\end{document}

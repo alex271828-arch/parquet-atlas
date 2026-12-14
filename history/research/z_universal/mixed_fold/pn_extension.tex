@@ -1,0 +1,120 @@
+\section*{The two five-sector checks, including a parallelogram}
+Assume the least mixed fold $m<y$ occurs on an apex triangle with
+both base ends $G$. Its two neighboring faces at the apex are
+triangles with both bases off pentagons. Suppose all spoke ends
+are ordinary. No trapezoid can then occupy a sector since that
+would put an apex at one of these ends. We explain the changes
+needed in the earlier $PNPNN$ and $PNPPN$ proofs without presuming
+the exclusion of $C,H$ at a nonminimal fold below $y$.
+
+\smallskip
+\noindent\textbf{An intervening parallelogram.}
+Record $P(m)$ for the chosen triangle, $N$ for its two neighbors,
+and $P$ or $N$ for other triangles according as their bases meet
+a pentagon or a nonpentagon. Either of the two remaining positions
+in $P(m),N,\ast,\ast,N$ is adjacent to an $N$. If one holds
+a parallelogram $A$, its common spoke with this $N$ ends at $H$.
+Indeed the triangle has two nonpentagonal neighbors there, one
+of them obtuse. The side of $A$ leaving that end away from the
+apex borders a pentagon at $t>Y$. The other obtuse corner of $A$
+must be $C$. Otherwise the acute corner opposite the apex would
+violate $D$ by having pentagon folds $t$ and another at least $Y$.
+At this acute corner the fold off the pentagon is below $x$
+by $C,E,G$, since $H$ is impossible at mixed input $t>Y$.
+Thus the second obtuse corner gives a spoke above $X$ by $C$,
+whose other neighbor is a triangle on a pentagon at a fold
+$a<y$. Up to reflection the cyclic order is therefore
+\[
+                 P(m),\ N(c),\ P(a),\ A,\ N(c'').
+\]
+The last two sectors share a spoke of fold $s_0<X$ by $H$.
+This accounts for either position of $A$ and excludes two of them.
+
+In the purely triangular case $PNNNN$ is impossible.
+Every spoke between two $N$ sectors ends at $G$ with middle fold
+below $X$, giving three consecutive such folds at the apex.
+This violates the four-sector dot-product bound at the start of
+\emph{The five triangles at the exceptional vertex}.
+The only purely triangular orders left are $PNPNN$ and $PNPPN$,
+up to reflection about the chosen triangle.
+
+\smallskip
+\noindent\textbf{A common test with $PNPNN$.}
+Use $q,p,w,s_0,r$ for the successive spokes, starting
+between the first and second sectors. The two orders are
+\[
+ \big(P(m),N(c),P(a),N(c'),N(c'')\big),\qquad
+ \big(P(m),N(c),P(a),A,N(c'')\big).
+\]
+At the $q$ end the $G$ list is $(m,q,c,j,e)$.
+At the $p$ end the two consecutive triangular sectors beside
+the pentagon allow $H$ or $G$. If $H$, then
+$Z_3(c)=1/2+z(a)$ by the diagonal opposite $a$, whereas at the
+$q$ end $Z_3(c)<1/2+z(m)$. This contradicts $a\ge m$.
+Thus $p$ ends at $G$.
+
+In the purely triangular case $s_0<X$ by the middle-crease
+bound. The earlier comparison gives $q\ge p$ by cutting at $c$
+in the two $G$ links. Hence $w\ge r$ from the apex link.
+If $w\le X$, then $w,s_0,r$ are three consecutive folds at most
+$X$ with one strict, impossible. Thus $w>X$ and
+$h(a,w)\le1/2+z(a)$ at $G,H$ gives $a<y$ by comparison with
+$C$. In the parallelogram case the same two bounds $s_0<X$ and
+$a<y$ already hold. The mixed-fold test
+\[
+             -1/2\le h(a,w)\le1/2+z(a)
+\]
+is valid for $C,H,G$, including equality at either end.
+This is all the verifier needs from that corner.
+Thus the two ends of the intervening $N(c)$ base are $G$ with
+mixed folds $m,a<y$ and both outer spokes obey the same
+non-strict comparisons as in the original check.
+
+Let the intervening base be $B_1B_2$. As in the earlier proof
+the face $J$ across it is triangular. Otherwise its two legs
+off pentagons have folds $j,k<x$. A pentagon on its short base
+would require two $H$ corners with two mixed folds below $y$ on
+that pentagon. A nonpentagonal neighbor would require two $C$
+corners and leg folds at least $X$ by the equal pentagon flanks
+of that neighbor. Both are impossible. The third corner $C_0$
+of $J$ is $G$. Indeed $H$ is excluded since the $3|6$
+fold below $x$ would force the $3|3$ fold above $30$, while
+an apex is excluded by $K(x,x)<-1/2$.
+
+Read the order at $C_0$ as $P^*,L,J,L',T'$ with folds
+$f,j,k,g,z_0$ beginning at $P^*|L$, exchanging the labels of
+the two ends if necessary. A fold $z_0<y$ would force $T'$ to
+be a triangle with an apex at the other end of its edge of
+fold $g$ shared with $L'$. But $L'$ has acute corners at both
+ends of $B_2C_0$, with its other side at $B_2$ on a pentagon.
+If triangular it would put that apex on the pentagon.
+If trapezoidal it would put an obtuse corner there. Both are
+impossible. Thus $z_0\ge y$ without uniqueness of the apex.
+In particular $L$ cannot be trapezoidal since then the matching
+$G$ links would give $z_0$ equal to one of $m,a$.
+
+The remaining tests of \texttt{GG\_check.py} apply unchanged,
+including the non-strict outer-spoke tests \texttt{pg} and
+$s_0<X$. They do not use the type of the last two sectors.
+For the triangular alternative at $L'$, the extra lower bound
+on the mixed fold at its last $G$ vertex is local to a rim
+pentagon already carrying $m$ or $a$ below $y$.
+
+\smallskip
+\noindent\textbf{The word $PNPPN$.}
+In the notation of \emph{The five triangles in the order $PNPPN$},
+the two consecutive pentagon bases have equal fold $a\ge y$
+by $E$ at their common end. Each neighboring $N$ therefore has
+two $G$ ends on its base, since an $H$ would require
+$a<y$ by the diagonal comparison just used.
+The symmetry argument and the bounds on $l,h$ are unchanged.
+The tip of $J_0$ cannot be any apex by
+$K(l,h)\le K(21,28)<-1/2$. Omit the earlier exclusion of
+parallelograms by uniqueness of the apex. The obtuse case
+at $X_1$ has already failed the dot-product test. The obtuse
+case at $Y_1$ after selecting the side with triangular $X_1$ fails
+the two $H$ equations independently of the face supplying that
+obtuse corner. Once both angles are acute neither face can be
+a parallelogram. The remaining tests of \texttt{pn\_check.py}
+are local, including the exclusion of an apex at the last
+vertex by $K(k_0,c_1)<-1/2$.

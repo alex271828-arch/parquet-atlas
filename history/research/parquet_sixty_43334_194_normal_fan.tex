@@ -1,0 +1,173 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{url}
+\newtheorem{proposition}{Proposition}
+\newcommand{\PP}{\mathcal P}
+\title{All closures of belt 19, layer 4, in the 43334 pass}
+\date{}
+\begin{document}
+\begin{abstract}
+Exactly $1{,}646{,}938$ unmarked residual parquet polyhedron types carry
+the prescribed first layer. They fall into $276$ disjoint families under
+maximal ordinary-edge contraction. Exactly $1{,}561{,}160$ also carry Q27.
+Reflections are identified and shared edge lengths vary.
+\end{abstract}
+\maketitle
+\section{The marked contraction}
+A letter $k$ denotes a face angle $\pi-2\pi/k$. Use the three mixed
+words $(3,6,6,6,6)$, $(3,3,6,6)$, $(3,6,3,6)$ and the constant words
+of orders $3,4,5,6,8,10,12,16,20$. At an ordinary vertex
+with star $(5,6,6)$ the edge separating the two $6$ sectors is unique.
+Contract an edge if it has this property at both endpoints. For 19.4
+exactly one contraction lies in the eight-face marked first layer.
+Its inverse must open the corresponding corner of the marked quadrilateral.
+All its other original acute corners, including those on its seven neighbors,
+keep their original angle.
+
+Number the seed cyclically $0,1,2,3,4$, starting at its acute corner.
+The mandatory contraction is $(1,2)$. It changes the marked $B$ to
+$(3,3,6,6)$ and the quadrilateral across that edge to a triangle.
+The stored vertex and supporting-plane tests exclude every additional
+identification among the patch vertices. A contraction to a vertex outside
+the original patch can meet the patch only at one of four corners carrying a
+single pentagon; its opening flag remains free of the marking. Consequently
+there is exactly one reduced marked eight-face patch, with a specified
+corner that must reopen.
+
+This map operation has a metric qualification. In the numbering of the
+marked contraction certificate, let $\varphi=(1+\sqrt5)/2$. Exact
+elimination in the first-layer face equations gives
+\[
+ \ell_{1,2}=\varphi^{-2}(\ell_{9,13}-\ell_{13,17})
+             +\varphi^{-1}(\ell_{25,26}-\ell_{17,18}).
+\]
+Fixing these four rim lengths fixes the contraction width. The proof below
+therefore uses a quotient of the normal fan and tests the lengths of each
+reopening on the whole polyhedron.
+
+\begin{proposition}
+The contracted map of every realized 19.4 extension has a complete pointed
+normal fan. Its facet normals and the oriented tangents of the surviving
+edges are inherited from the original extension.
+\end{proposition}
+\begin{proof}
+Take the spherical normal fan of the original convex polyhedron. A
+contracted edge corresponds to the common side of two spherical triangles.
+Their union is a simple quadrilateral. At each endpoint of the erased side
+the two triangle angles both equal the planar exterior angle
+$\pi-2\pi/3=\pi/3$. Their sum is strictly less than $\pi$. At the other
+two corners the triangle angles remain strictly less than $\pi$.
+Each of the four boundary great-circle planes therefore has the other
+two vertices strictly on its inner side. Equivalently, the determinants
+of the other two rays with any consecutive oriented ray pair have the same
+strict sign. The cone spanned by the four rays has these four supporting
+planes and is pointed (the sum of their inward normals is strictly positive
+on every ray). Its spherical section is the union just described.
+The contracted primal edges are a matching, so these replacements use
+disjoint triangle interiors. Removing their diagonals gives another
+complete fan with the same rays. Each surviving side of a normal cell
+keeps its two incident normals and its original tangent in the primal map.
+\end{proof}
+
+This proves the strict tangent-versus-supporting-plane test at each
+formal vertex, including a vertex created by contraction. A ray from a
+different facet cannot lie in a complete vertex cone. A shared edge with
+two $6$ sectors on each side and the dihedral of $(6,6,5)$ forces a
+single missing $5$ sector at either endpoint. Strict curvature precludes
+two additional $60^\circ$ sectors, and the spherical cosine law fixes
+the angle of the remaining sector. Such an edge would contradict maximal
+contraction. The angular recursion can consequently discard all these
+configurations. The face bound uses the normalized deficit
+$D(v)=1-d(v)/2+\sum_{a\ni v}1/a$. Over the positive stars of degrees
+$3,4,5$, respectively, the minima of
+$60D(v)-(d(v)/2-1)$ are $0,0,1/2$. The enumeration uses rational numbers.
+Summing and using Euler's formula yields $F\le122$.
+
+\begin{proposition}
+On a completed framed core, take a subset $A$ of its alternating
+$(3,5,3,5)$ vertices. Require the normals at each selected site to match
+those of two ordinary triangular cells joined along their nonpentagonal
+diagonal. Then the expansion at $A$ is realizable in this frame if and
+only if it has positive shared lengths satisfying all planar face closures.
+\end{proposition}
+\begin{proof}
+A realization gives the stated normals and lengths. Conversely divide each
+selected spherical quadrilateral along that diagonal. The matching Gram
+data give the two ordinary cells, hence all prescribed surviving and
+inserted edge directions. Orient each edge tangent by the face orientation.
+The positive lengths give displacement vectors with opposite signs on the
+two incident faces. Every facial cycle sums to zero, so these vectors
+integrate to vertex positions on the cellular sphere. On each maximal cone
+of the subdivided normal fan use its integrated position as the gradient
+of a linear homogeneous function. The gradients agree on the common wall
+as linear functions because their difference is perpendicular to that wall.
+Across every true wall the function bends strictly convexly, since the
+signed difference is the positive length times its oriented edge tangent.
+The resulting continuous homogeneous function is convex on every line and
+therefore is the support function of a polytope. Its exact domains of
+linearity are the prescribed normal cones, which gives the desired
+labelled polyhedron.
+\end{proof}
+
+The free phase of the root search is also angular. Each traversal reaches
+one formal fourteen-face disk with the same cyclic incidences and the
+same oriented facet frames. On its ten-edge boundary, the tests for the two
+admissible star assignments use only formal spherical links and the allowed
+face words. The two traversal orders record ten presentations of five framed
+placements on three cores. Counting expansions that preserve the original eight faces gives
+124,288 unmarked types, including 121,322 with Q27. In all ten presentations
+eight ordinary rim sites are geometrically eligible for opening. Six of
+these sites are free of the eight-face marking constraints. Opening
+one there can change the subsequently attached part of the disk.
+The executable checks and per-core counts are recorded in
+\path{parquet_sixty_43334_194_audit.py}.
+
+\section{The count}
+Each exposed edge with finite spherical-link constraints must take one
+of the compatible oriented face words and hinge values at its two ends.
+The search attaches that word or identifies the face with the existing
+facet of the same outward normal. A connected cellular sphere with
+positive curvature and a complete fan gives a terminal angular core.
+The two edge orders visited $15{,}112$ and $17{,}370$ states. They
+gave the same $386$ framed closed placements on $273$ core maps
+and the same folded boundary. Its two hinge choices supplied a further
+five framed placements on three different maps, after identifying the
+two traversal orders. If one prescribes all fourteen faces of the
+expanded folded disk, only $2{,}240$ types remain on those three cores.
+
+For each occurrence the marking and the allowable normal diagonals fix
+some opening flags to zero or one. In the shared-length system keep all
+permanent edges positive. Use one nonnegative variable per possible
+inserted edge; its positive support is precisely the chosen set of
+openings. The separator pairs and positive clauses in the census record
+the projections of these linear equations and inequalities. Union the
+admissible choices over occurrences of the same core, then use
+Burnside's lemma for the full induced action on its opening sites.
+Different cores are disjoint by canonical contraction. The archive of
+Q27 frames gives an independent count agreeing on all $276$ families,
+both for the total and for the subset carrying a Q27 marking.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Core facets & Core families & Closed types & With Q27\\
+\midrule
+29 & 6 & 28 & 6\\
+30 & 9 & 200 & 108\\
+31 & 2 & 188 & 134\\
+33 & 27 & 5,640 & 3,729\\
+34 & 102 & 120,220 & 105,637\\
+35 & 96 & 479,768 & 446,346\\
+36 & 31 & 696,168 & 667,942\\
+37 & 3 & 344,726 & 337,258\\
+\midrule
+Total & 276 & 1,646,938 & 1,561,160\\
+\bottomrule
+\end{tabular}
+\end{center}
+The full codes, opening conditions, permutations, and fixed counts
+appear in \path{family-census.json}. The program
+\path{parquet_sixty_43334_194_census.py} joins the angular certificates
+and checks the family counts.
+\end{document}

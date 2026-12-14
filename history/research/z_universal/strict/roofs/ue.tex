@@ -1,0 +1,102 @@
+\section*{The shared edge from $553$ to $5533$}
+
+Write $T=5333$, $U=553$, $E=5533$ and
+$\rho=\arccos((\cos^2 108-1/2)/\sin^2 108)$.
+Use the same face alphabet, folds in degrees and trivalent exclusions
+as above.
+
+\smallskip
+\noindent\textbf{Triangular frustum lemma.}
+If the shared pentagon edge at $E$ has fold $\rho$, the entire
+map is the triangular frustum on the isolated triangle of the
+tridiminished icosahedron $J_{63}$. In particular this settles
+every shared edge from $U$ to $E$. No bound on the number or
+kinds of vertices off pentagons is needed.
+
+\begin{proof}
+Put $\beta=180-\alpha=\arccos(-1/3)$. At the specified $E$
+vertex $A$ the two mixed folds agree, say at $j$, and the edge
+$AV$ between the two acute sectors has fold $\beta$. Indeed
+the diagonal across the two pentagon sectors has cosine
+$\cos^2 108-\sin^2 108\cos\rho=1/2$, giving
+$(1-3\cos\beta)/4=1/2$ across the acute pair. Splitting along
+that diagonal gives $8<j<9$.
+
+Write $AB,AC$ for the two mixed edges at $A$. At $B$ the face
+between $AB$ and $AV$ has another acute corner, since a mixed
+edge meeting an obtuse sector has fold at least $Y>37$.
+Let $r$ be the fold of this face's next edge at $B$. The whole
+list is
+\[
+\begin{array}{c|ccc}
+\text{Star at }B&5363,5633,53333&E&5353\\ \hline
+r &(50,59)&\beta&(113,114)
+\end{array}
+\]
+The first column follows from $k(j)\le r\le\ell(j)$ of
+\emph{Local tools} in \emph{Eight pentagons force equality in
+pass $Z$}. For $E$ the link is the same as at $A$ by the
+quadrilateral transfer, and the last entry is $D(j)$.
+The list applies at $C$ as well.
+
+\subsection*{Following the opposite crease}
+The fold $\beta$ on $AV$ leaves only
+$E,333,3333,366$ at $V$. Indeed the creases off pentagons at
+$5363,5633,53333$ are below $94$, those at $T$ below $86$
+by the limiting $536$ link, and that of $566$ is $X$.
+The strict bounds for $3336,33333$ are in
+\emph{Two large folds at a five-acute vertex} of the same paper.
+
+In the first three cases the faces along $AV$ are triangles
+$ABV,ACV$, since each has three acute corners. At $V$ of type
+$E$ the same link as at $A$ would give $r=j$.
+At $3333$ the fold adjacent to $\beta$ lies in $(38,39)$.
+Both contradict the table. At $333$ all three folds are
+$\beta$, so $B,C$ are both $E$. The third face there is
+$BCV$, triangular by its three acute corners.
+
+At $366$ the two sectors bordering $AV$ are obtuse, so the faces
+are trapezoids $ABWV,ACLV$ with short bases $WV,LV$. Both
+short bases have fold $\alpha$. At $W$ the edge $WV$ lies off
+pentagons and borders an obtuse corner. Its fold leaves just
+$5363$ or $366$. Indeed $566$ gives $X$, the corresponding
+crease at $5633$ is below $X$, and the two folds bordering
+the obtuse sector at $3336$ exceed $\alpha$. The fold on $WB$
+at these two possible stars is respectively in $(14,15)$
+or equal to $\beta$. Comparing with the table gives $366$
+at $W$ and $E$ at $B$. Likewise $L$ is $366$ and $C$ is $E$.
+The face across $WV,LV$ has acute corners at $W,V,L$ and
+is triangular. The remaining face across $WL$ uses $WB,LC$
+by trivalence, hence is the trapezoid $BCLW$.
+
+\subsection*{The pentagons force the exterior}
+In either case $AB,BC,CA$ are on three distinct pentagons.
+At each base vertex the two adjacent pentagons share an edge
+of fold $\rho$. Hence each pentagon has three consecutive folds
+$\rho,j,\rho$. The two remaining folds are each $j$ or $M$,
+since only $E$ or $U$ can receive $\rho$ and $555$ has fold
+below $64$. They cannot both be $j$ by the exclusion of two
+mixed folds below $24.5$. Nor can $M$ meet $j$. At
+$5363,5633,53333$ the partner on the pentagon for $M$ is at
+most $m_0<4$, by \emph{The critical small fold} of the same
+paper. At $5353$ it is $D(M)\in(15,16)$ and at $T$ it is $M$.
+These exhaust stars with two mixed sides on one pentagon at
+least one of which carries $M$. Thus both sides carry $M$,
+meeting at $T$, and the remote ends of the three shared edges
+are all $U$.
+
+The three $U$ are distinct since they belong to different
+pentagon pairs, and the three $T$ are distinct since each
+lies on just one pentagon. At each $U$ the third face runs to
+the two corresponding $T$ vertices and has three acute corners.
+These three triangles leave just the cycle of the three $T$
+vertices. Each has one sector left, forcing a final triangle.
+This closes the map. The $333$ option has no trapezoid, leaving
+only the $366$ option. Its face cycles are exactly those of
+\emph{A triangular frustum} in \emph{The strict rectangle-free
+branch of pass $Z$}, which also gives a convex realization.
+\end{proof}
+
+\noindent
+The script \texttt{ue\_check.py} verifies the numerical link
+comparisons by outward-rounded arithmetic.

@@ -1,0 +1,135 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,booktabs}
+\newtheorem*{theorem}{Theorem}
+\newcommand{\dg}{^\circ}
+\title{The five-rectangle belt around the parquet pentagon \((3,6,6,6,6)\)}
+\date{}
+\begin{document}
+\begin{abstract}
+Exactly two of the six nonflat roof assignments give convex parquet
+polyhedra. One closes with a smaller pentagon and the other with a
+parallelogram. Together with the right prism these exhaust the belt
+for every metric representative of the marked pentagon.
+\end{abstract}
+\maketitle
+
+Write \(B=(3,6,6,6,6)\), with corner label \(j\) denoting the angle
+\(\alpha_j=\pi-2\pi/j\). Work in the residual \(B\) pass, allowing all
+equiangular faces and the three nonconstant words
+\(B,(3,6,3,6),Z=(3,3,6,6)\). A type records the unmarked map of maximal
+facets and their corner labels up to reflection. Write \(T\) for an
+equilateral triangle. Number the edges \(0,\ldots,4\) starting from
+the acute corner. The three supporting lines of edges \(0,2,4\) bound
+an equilateral triangle of side \(L\). The other two edges clip tips of
+sizes \(u,v\). Equivalently the successive lengths of \(B\) are
+\[
+        L-u,\quad u,\quad L-u-v,\quad v,\quad L-v,
+        \qquad u,v>0,\quad u+v<L .
+\]
+This describes every representative. Clipping a sufficiently small
+equilateral triangle from the remaining acute corner leaves an
+equiangular hexagon, proving that each such pentagon is parquet.
+
+\begin{theorem}
+The trivalent belt with complementary pair \((4,4)\) at each marked
+corner has exactly three closed types. Their \((V,E,F)\) are
+\((10,15,7)\), \((15,25,12)\), and \((14,24,12)\). Every prescribed
+representative of \(B\) occurs in all three.
+\end{theorem}
+
+\section*{The upper edge inclinations}
+All five adjacent facets are rectangles. Their common edges at the
+marked corners are perpendicular to two independent base edges, hence
+vertical. Opposite edges of each rectangle agree, so all vertical
+edges have one height \(h>0\). The exposed rim is a translate of \(B\).
+If any rim corner has only one upper sector, its face contains two
+nonparallel horizontal edges and supports the solid horizontally. This
+gives exactly the right prism, by the five vertical supporting planes.
+
+Otherwise every rim vertex splits into exactly two upper sectors:
+the two wall angles already total \(180\dg\), positive defect leaves
+less than \(180\dg\), and each sector is at least \(60\dg\).
+The possible unordered pairs are \((3,3),(3,4),(3,5)\). At a
+\(120\dg\) rim vertex the spherical triangle inequality excludes
+\((3,3)\): equality would put its splitting ray in the horizontal plane.
+Each upper facet has the same label at both ends of its rim edge, since
+the labels there are in \(\{3,4,5\}\) and the residual nonconstant words
+contain only \(3,6\). The four obtuse vertices each contribute one
+non-\(3\) endpoint. Endpoints come in pairs, forcing two \(3\)'s at
+the acute corner. The cyclic edge labels are thus \(3,x,3,y,3\)
+with \(x,y\in\{4,5\}\).
+
+For a rim corner of angle \(\beta\), an upper face with sector \(a\)
+and neighboring sector \(b\) has inclination cosine
+\[
+       \frac{\cos\alpha_b-\cos\beta\,\cos\alpha_a}
+            {\sin\beta\,\sin\alpha_a}.
+\]
+Indeed project the unit splitting ray onto the two horizontal rim
+rays and resolve its inward transverse component. Along the two edges
+at the acute corner this cosine is \(1/3\). At the opposite end it is
+\((\cos\alpha_x+1/4)/(3/4)\) or the same expression with \(y\). Thus
+\(x=y=4\). The inclinations on all remaining edges agree. The facets
+on edges \(1,3\) are rectangles. On each of edges \(0,2,4\) the
+consecutive basal labels \(3,3\) allow precisely \(T\) or \(Z\).
+Reflection reverses these three letters.
+
+\section*{The six assignments and the terminal face}
+Each of the five roof panels has equal legs issuing from the endpoints
+of its basal edge: the panels are rectangles, isosceles trapezoids,
+or equilateral triangles. Adjacent panels share a leg, so all five
+ridge lengths are the same \(t>0\). A \(Z\) with basal width \(b\)
+has upper width \(b-t\), since its two \(60\dg\) ends each take
+\(t/2\). A \(T\) requires \(t=b\). A rectangle keeps its width.
+Write \(m=L-u-v>0\). On edges \(0,2,4\) the basal widths are
+\((m+v,m,m+u)\), making the middle edge the unique shortest.
+\[
+\begin{array}{lll}
+\toprule
+\text{Assignments up to reflection}&\text{Shared lengths}&\text{Terminal face}\\
+\midrule
+TTT,\ TTZ,\ TZT,\ TZZ & t>m\ \text{impossible}&\text{none}\\
+ZZZ & 0<t<m & B\ \text{with parameters }(L-t,u,v)\\
+ZTZ & t=m   & (3,6,3,6)\ \text{with sides }v,u,v,u\\
+\bottomrule
+\end{array}
+\]
+The upper panel edges are parallel to their horizontal bases, or
+reduce to the apex of the middle triangle. They therefore form one
+horizontal rim. The elevated endpoint over the original acute corner
+belongs to two \(Z\) faces in both surviving assignments. Each
+contributes \(120\dg\), leaving strictly less than \(120\dg\) for
+any further sectors. The two remaining rays are nonparallel, so
+exactly one sector fills the gap. Its supporting plane is horizontal.
+Every upper rim vertex lies in this plane, and the roof planes bound
+the displayed pentagon or parallelogram there. The face is the entire
+rim. This proves exhaustion without any assumption on vertex degrees
+outside the marked belt.
+
+\section*{Realization throughout the parameter range}
+Take the vertical prism of height \(h\). Above it, for \(0\le s\le t\),
+place the horizontal section at height \(h+\sqrt{2/3}\,s\).
+Contract the restored equilateral triangle about its incenter to side
+\(L-s\) and clip its two corners by equilateral tips of the original
+sizes \(u,v\). All five support lines of these sections move inward
+linearly with \(s\), so the resulting roof is the intersection of
+their tilted half-spaces and the horizontal bounds. The roof and
+prism together are convex: the five inclined inequalities are weaker
+than the vertical walls below \(h\), and stronger above \(h\).
+The two ends of a clipped side translate together. Each of its roof
+panels is consequently a rectangle, as its translation is perpendicular
+to that side. On an original triangle side, the inward horizontal
+displacement is \(s/(2\sqrt3)\). With the prescribed height this
+gives slant altitude \(\sqrt3\,s/2\) and an inset \(s/2\) at each end:
+precisely a \(60\dg\) trapezoid or equilateral triangle. All stated
+faces are maximal for the indicated strict parameters, including the
+endpoint \(t=m\) where only the middle panel becomes triangular.
+Both a \(Z\) and the \(60\dg\) parallelogram are parquet by clipping
+small equilateral triangles at their acute corners.
+
+The three vertex/edge/face counts distinguish the unmarked maps.
+The upper \(B\) in the \(ZZZ\) type also carries the belt
+\((6,6),(6,4),(4,6),(6,4),(4,6)\). It is the same unmarked type when
+encountered from that seed.
+\end{document}

@@ -1,0 +1,77 @@
+\begin{lemma}
+Suppose a triangle $UAB$ with apex $U$ has base $AB$ on a pentagon
+$P$ with fold $m<y$. If the star at $A$ is $G$, the neighbor across
+$UA$ is a triangle $UAW$ with $W$ ordinary. No minimality of $m$
+or restriction on the star at $B$ is needed.
+\end{lemma}
+\begin{proof}
+We use the preliminary pentagon estimates and the exclusion of a
+trapezoid having just one apex. A triangle at any apex with base on
+a pentagon must have base fold $<Y$. Indeed at a mixed fold $\ge Y$
+neither endpoint can be $H$, and $C,E,G$ all give the two spokes
+at most $x$, contradicting $K(x,x)<-1/2$. When the base fold is
+below $y$ both spokes are below $61$, by the upper comparison with
+the $C$ transfer $\ell(8.12)<61$.
+
+The neighbor across $UA$ has acute ends, hence is triangular.
+At $A$ the fold list is $(m,q,c,j,e)$ starting with $AB,AU,AW$.
+We have $e>Y$ and $c,j<x$ by the middle and outer crease estimates
+at $G$. Suppose $W$ were an apex. The face across $AW$ from $UAW$
+would likewise be a triangle $AWI$. Write $j$ on $AI$, $k$ on $WI$,
+and call the face beyond $AI$ from this triangle $L$. Its other
+edge at $A$ borders $P$ at $e$. Thus $I$ cannot be an apex, since
+then $L$ would be a triangle with apex $I$ and base on $P$ at
+$e>Y$.
+
+At $W$, $K(c,k)>-1/2$ implies $k>47$ by $K(22,47)<-1/2$.
+At $I$ the sector of $AWI$ has two nonpentagonal neighbors,
+hence $I$ is $G$ or $H$. At $G$ the crease $k$ cannot be middle,
+and at $H$ it cannot be $3|6$. In either case the face on the
+other side of $WI$ is acute at $I$ and borders a pentagon there.
+It is a triangle by the one-apex trapezoid exclusion, with base
+fold $m'<y$ by $k>X$ and the $C$ comparison. Write $t$ for its
+other spoke at $W$. Thus $k,t<61$. As $K(9,61)<-1/2$ we have
+$c>9$. But
+\[
+ K(c,j)=z(m)<z(15.753)<K(9,13),
+\]
+so $j<13$. No obtuse corner can receive this crease. Therefore
+$I$ is $G$, with list $(m',k,j,\beta,e')$ and $\beta<x$, $e'>Y$.
+
+Now $L$ has acute ends $A,I$, with folds $e$ against $P$ and
+$\beta$ against a nonpentagon on its two flanks. It cannot present
+its long base. Otherwise the remote endpoint of the first flank
+is $H$ since $e>Y$, with short-base fold below $X$. The other
+short-base endpoint must be $C$, as the other leg is off
+pentagons and the short base meets a nonpentagon.
+This gives $\beta>x$, impossible.
+Consequently $L$ is a triangle $AID$, where $AD$ is on $P$.
+
+At $D$ there are folds $e,\beta$ on $AD,DI$. The latter is
+off pentagons. The star $H$ is impossible at $e>Y$. The star $C$
+would give a second mixed fold below $y$ on $P$. At $E$ the
+pentagon--pentagon fold would be below $Y+y$, forcing $E$ at
+the opposite end and repeating $e$ on $P$. This new $e$ would meet
+the fold above $Y$ on the far side of $m$, impossible. Thus $D$
+is $G$ with list $(e,\beta,*,*,a)$, where $a\ge y$ since $P$
+already bears $m$.
+
+These conditions are inconsistent. In the notation
+$\mathcal L_{PQR}(x_1,x_2)=(u_1,u_4,u_5)$ for the link with
+sides $P,60,60,Q,R$ and fold list $(u_1,x_1,x_2,u_4,u_5)$
+starting at $R|P$, the test is
+\[
+\begin{aligned}
+ (*,t,*)&=\mathcal L_{60,60,60}(c,k),&
+ (m',\beta,e')&=\mathcal L_{60,60,108}(k,j),\\
+ (q,e,m)&=\mathcal L_{60,108,60}(c,j),&
+ (a,*,*)&=\mathcal L_{108,60,60}(e,\beta).
+\end{aligned}
+\]
+The file \texttt{middle\_all\_check.py} bisects the box
+$[9,22]\times[0,13]\times[47,61]$ in $(c,j,k)$, imposing
+$K(c,j)\le z(15.753)$, $K(c,k)\ge-1/2$, $K(k,j)=z(e')\le z(64)$,
+$t\le61$, $8.12\le m,m'\le15.753$, $0\le\beta\le22$,
+$37\le e\le64$, the two $G$ endpoint bounds on $h(e,\beta)$
+and $a\ge15.75$. All $4\,602$ terminal boxes are excluded.
+\end{proof}

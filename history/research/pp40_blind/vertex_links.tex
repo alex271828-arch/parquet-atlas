@@ -1,0 +1,108 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\RR}{\mathbb R}
+\title{Recovering parquet polyhedra from compatible spherical vertex links}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+Throughout, a map is the boundary complex of an abstract polyhedral sphere with marked convex face angle words
+\[
+ T=(60,60,60),\quad R=(90)^4,\quad A=(60,120)^2,\quad
+ Z=(60,60,120,120),\quad P=(108)^5 .
+\]
+Angles here are in degrees. A realization must have these polygons as its actual facets.
+Edge lengths may vary. Each vertex has valence at most five, since its angle sum is strictly below $360$.
+
+The following is the spherical-link formulation of the existence criterion of Biedl, Lubiw and Spriggs~\cite[Theorem 1]{bls}. Their criterion applies to arbitrary convex polyhedra. Here the restriction to five face words gives small Gram matrices and the fold propagation below.
+
+\begin{theorem}\label{thm}
+Fix a marked map. It has a convex realization precisely when the following two conditions hold.
+\begin{enumerate}
+\item There are strictly positive lengths on its edges for which every marked face closes in the plane.
+\item There are numbers $c_e\in(-1,1)$ on its edges. At every vertex the cyclically ordered incident rays form a pointed strictly convex polyhedral cone, with spherical link sides equal to the marked face angles and link angle $\arccos c_e$ at ray $e$.
+\end{enumerate}
+Any one set of lengths satisfying the first condition works with any solution of the second.
+\end{theorem}
+\begin{proof}
+Necessity follows by intersecting the tangent cone at each vertex with the unit sphere.
+Conversely, construct each planar polygon from its given positive lengths and successive exterior turns. Its strictly positive turns sum to one revolution, so closure gives a convex polygon with the specified cyclic order. Coherently orient the abstract sphere. Place a first face; across each edge the matching endpoints and prescribed interior dihedral angle specify exactly one placement of the next face on the convex side, with consistent orientation. Traversing the dual face around a vertex develops its prescribed convex cone. The initial face returns with its edge rays, vertex and orientation fixed. Thus the product of the rigid motions along each dual face is the identity. These face boundaries normally generate all loops in the dual one-skeleton, since attaching the dual faces produces a sphere. The placements therefore define a single continuous development on the entire surface.
+The link conditions give an embedded convex neighborhood of each vertex; the interiors of the edges and faces have convex neighborhoods by construction. The development is a locally convex immersion with complete induced metric by compactness. A vertex of a pointed cone is a point of strict convexity (a plane through the apex can meet the cone just there). The local-to-global convexity theorem of van Heijenoort now gives an embedding onto the boundary of a convex body~\cite{vh}. Every edge has interior dihedral angle strictly below $180$, so every prescribed polygon is a facet. The argument used no coupling between the chosen lengths and the hinge values.
+\end{proof}
+
+For positive feasible lengths the strict dihedral vector is unique if it exists: develop two putative solutions at the same lengths and apply Cauchy rigidity to their congruent corresponding facets. In particular, every marking-preserving map automorphism preserves the vector, including when a chosen length vector has less symmetry.
+
+\section*{Exact local equations}
+Write $r_i$ for the cyclically ordered edge rays at a vertex, $\alpha_i$ for the angle between $r_i,r_{i+1}$, and $G_{ij}=r_i\cdot r_j$. Indices are read cyclically. By resolving the rays $r_{i-1}$ and $r_{i+1}$ parallel and perpendicular to $r_i$ one obtains
+\begin{equation}\label{eq}
+ G_{i-1,i+1}=\cos\alpha_{i-1}\cos\alpha_i+
+   \sin\alpha_{i-1}\sin\alpha_i\,c_{e_i}.
+\end{equation}
+The unit diagonal and $G_{i,i+1}=\cos\alpha_i$ are given. Since $d\le5$, every pair of indices has cyclic distance at most two. Thus \eqref{eq} specifies the entire Gram matrix. Repeated specifications of an entry impose equalities. At degree three they fix all three $c_e$; at degree four they give two affine equations linking opposite edges. Following these affine identifications on the map leaves at most one scalar per connected component of the resulting edge relations. A component meeting a fixed edge, or containing a cycle whose affine return has a unique fixed point, has no free scalar.
+
+To test a completed matrix, put $B=(G_{ij})_{0\le i,j\le2}$ and $w_i=(G_{0i},G_{1i},G_{2i})^{t}$. Require $B$ positive definite and
+\[
+ (\det B)G_{ij}=w_i^{t}\operatorname{adj}(B)w_j\qquad(i,j\ge3).
+\]
+The Schur complement then gives a positive semidefinite Gram matrix of rank three. Choose its orientation so that $\det(r_0,r_1,r_2)>0$. For each $i$ require
+\[
+ \det(w_i,w_{i+1},w_j)>0\qquad(j\ne i,i+1).
+\]
+These signs agree with those of the corresponding ray triples. Each consecutive pair spans a supporting plane of the positive cone of the rays, with every other ray strictly inside. The sum of their inward normals is strictly positive on every ray, so the cone is pointed. Intersecting with a transverse affine plane gives a convex polygon having the specified cyclic boundary. This also proves sufficiency of the sign test. All coefficients are real algebraic. Exact real quantifier elimination therefore decides condition (2), with no geometric tolerance. For condition (1), face closure can be imposed linearly over $\mathbb Q(\sqrt5)$; the accompanying code checks rational primal or dual certificates after expanding in a quadratic basis.
+
+\section*{Determining folds before the sphere closes}
+\begin{lemma}\label{seed}
+At a four-valent vertex one specified incident dihedral angle determines the entire strictly convex link. At a five-valent vertex, any two distinct specified dihedrals determine the entire link. All side lengths (the face angles) are given. Inconsistent data have no completion.
+\end{lemma}
+\begin{proof}
+At valence four a known dihedral gives the opposite link diagonal by \eqref{eq}. Splitting along that diagonal gives two spherical triangles with three known sides. Convexity selects the placements on opposite sides of the diagonal. At valence five with nonconsecutive known hinges, cyclically number them $1$ and $4$. They give the diagonals $02$ and $03$, so the link splits into three triangles with known sides. Strict convexity and containment in an open hemisphere again fix their assembly up to a global isometry. If the two known hinges are consecutive, number them $1$ and $2$. Their angles determine the consecutive chain $r_0,r_1,r_2,r_3$ up to isometry: the side $r_1r_2$ is known, and convexity puts $r_0$ and $r_3$ on the same side of it. The fifth ray completes a spherical triangle with the endpoints of the diagonal $r_0r_3$, on the opposite side from $r_1,r_2$. This again fixes all remaining angles.
+\end{proof}
+This gives a map-dependent set of independent hinge inputs. Mark the edges incident to all trivalent vertices. Repeatedly mark all edges at each vertex to which Lemma~\ref{seed} applies. When this process stalls, supply a further input on an unmarked edge and repeat. All edges obtained twice must agree. The procedure gives an upper bound on the number of independent real inputs; greedy selection need not minimize it. The same contradictions are valid inside a partial disk whenever the vertices used already have their full stars. If edges represent optional coplanar subdivisions, the strict inequalities for actual facets cannot simply be applied to those subdivisions.
+
+
+\begin{corollary}[The graph controlling fold propagation]
+Start with the one-skeleton of a marked sphere. Delete the edges with supplied hinge values. Repeatedly remove any vertex whose remaining degree is at most three, together with its remaining incident edges. Every removed edge has a uniquely determined hinge or yields a contradiction. The remaining graph is the $4$-core. In particular, the minimum number of inputs needed by these local rules is the minimum number of edges whose deletion makes the graph $3$-degenerate.
+\end{corollary}
+\begin{proof}
+If the full star has degree $d$, a residual degree at most three means at least $d-3$ dihedrals are already given. A spherical triangle is rigid from its side lengths, and Lemma~\ref{seed} supplies the cases $d=4,5$. Conversely the stated local rules apply exactly when the residual degree is at most three. The terminal subgraph is the unique maximal subgraph of minimum degree at least four, independent of the order of removals. Further closure equations or symmetries may determine the values of the selected inputs themselves.
+\end{proof}
+
+\begin{corollary}
+On a connected marked map whose vertices all have valence at most four, at most one hinge parameter is necessary. If it contains any trivalent vertex, all its dihedral angles are forced.
+\end{corollary}
+\begin{proof}
+Start at a trivalent vertex or supply one hinge at a four-valent vertex. Follow a spanning tree; each new vertex shares a determined hinge with the part already reconstructed.
+\end{proof}
+The core also gives a combinatorial generation order. Without deletions of supplied edges, enumerate possible embedded $4$-cores and restore removed vertices in reverse order, joining each new vertex to at most three vertices already present. Disconnected and empty intermediate graphs are possible. Retain only the final polyhedral maps with the required face words. This decomposition is complete by reversing the peeling order; it gives no bound by itself on the number of restorations. A connected four-regular sphere, for example, is its entire $4$-core even though a single hinge suffices.
+
+The same argument contracts each connected group of trivalent and four-valent vertices into a group activated by a single known hinge. Two activated vertices of a triangular face activate its third vertex, including at valence five. These are incidence rules, so they can be applied while choosing how to join marked face patches.
+
+
+\section*{A blind classification at forty vertices}
+Here is the restricted branch used in the computational test. Assume twelve pentagons and that the long side of every $Z$ meets the long side of another $Z$. This hypothesis allows arbitrary $A$ and $R$ and includes the case without trapezoids. Give every paired long side length two and every other side length one. The face closure conditions hold; Theorem~\ref{thm} transfers any realization to these lengths with precisely its original dihedrals.
+
+If a vertex belongs to $m$ pentagons, its angle defect is congruent to $12m$ modulo $30$. For $m=3$ the only possibility is a trivalent triple of pentagons, of defect $36$. For $m=0,1,2$ the positive defect is at least $12m$, strictly so when $m=0$. These lower bounds already sum to $12\cdot5\cdot12=720$, so every vertex meets a pentagon and has defect exactly $12m$. Increase each pentagon corner from $108$ to $120$ in an auxiliary metric by replacing the unit pentagon with a fan of five equilateral triangles. Each vertex is now flat, ignoring for the moment the individual right angles. Where rectangles occur at an old vertex there must be precisely two rectangle corners: their count is even by angle balance, and the vertex meets a pentagon. The embedded incidence graph connecting rectangle centers to rectangle corners therefore has even degree everywhere. Checkerboard its complementary faces, orient its edges with one color on the left, and change each rectangle's four successive corner angles alternately to $60,120$, preserving the sum at each old vertex. The resulting unit rhombi and the original $A$ rhombi can be split into equilateral triangles. Replace each paired $Z$ disk, intrinsically a unit regular hexagon, with six equilateral triangles from a center. This last replacement describes an intrinsic metric; the hexagon can fold across the original common base.
+
+The resulting simple triangulation has twelve pairwise nonadjacent degree-five pentagon centers and all other vertices of degree six. Its order is $52+h$, where $h$ is the number of trapezoid pairs. The side count gives $h\le10$. Thus dual isolated-pentagon fullerenes of orders $52$ through $62$ on the triangulation side suffice. A degree-six vertex adjacent to no pentagon center must be a hexagon center, since every old vertex meets a pentagon. The coverage and rectangle restorations were enumerated from these unlabeled triangulations, without reference to a PP list. In the intrinsic metric restored rectangles have true right angles; the construction with artificial rhombi only enumerates the possibilities.
+
+Of the 40,071 inputs, 696 passed the core incidence tests; rectangle restoration gave 698 intrinsic metrics. Spherical link contradictions, propagated support-plane contradictions, and verified failure of strict facet planarity excluded disjoint sets of 628, 26 and 41 metrics respectively. The three survivors have exact convex algebraic models. One has forty triangular and twelve pentagonal facets. Each of the other two has twenty triangles, ten squares and twelve pentagons, with distinct marked maps. There are no $A$ or $Z$ survivors. Optional $A$ mergers are covered by allowing the corresponding subdivision edges to be flat when testing an exclusion. The full $40$-vertex classification includes the other pentagon counts and unpaired trapezoids.
+
+For each of the 698 metrics choose one of three long seams in each normalized hexagon. This gives 342,106 indexed layouts with the triangular subdivisions retained. Applied to their incidence graphs, the deletion rule needs zero input edges on 341,887 layouts, one on 218, and two on one. These figures count seam choices, not equivalence classes, and do not enumerate optional mergers to $A$. On the three actual models the counts are one, one, and two respectively. The last has twenty vertices of valence five. All its ninety hinge values have been reconstructed exactly from the two inputs and independently checked at both endpoints. The two inputs can themselves be obtained from the marked angular data, using the symmetries of the map and the geometry of its equilateral belt. For one such determining pair the cosines of the interior dihedrals are
+\[
+ -\sqrt{\frac{5+2\sqrt5}{15}},\qquad
+ \frac{1-\sqrt{10+2\sqrt5}}{3}.
+\]
+The first comes from an alternating $60,108,60,108$ star with equal hinges; the second is a lateral hinge of the equilateral antiprism strip. Full development then verifies all 1,900 strict nonincident vertex/facet support inequalities for this map.
+
+\begin{thebibliography}{1}
+\bibitem{bls} T. Biedl, A. Lubiw and M. Spriggs, \emph{Cauchy's theorem and edge lengths of convex polyhedra}, \href{https://cs.uwaterloo.ca/~alubiw/papers/cauchy.pdf}{authors' paper}.
+\bibitem{vh} J. van Heijenoort, \textit{On locally convex manifolds},
+ Comm. Pure Appl. Math. \textbf{5} (1952), 223--242.
+See also K. Rybnikov, \textit{On locally convex PL-manifolds and fast verification of convexity},
+\href{https://arxiv.org/abs/math/0309370}{arXiv:math/0309370}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,88 @@
+\section*{Two short bases suffice}
+
+\noindent\textbf{Lemma.}
+Let $d=2$. Count the short bases of trapezoids that lie on
+rectangles. If there are at least two, the body belongs to the
+class of $103$ just enumerated. In particular every body with
+$d=2$ and rectangles contains a pentagon.
+
+\begin{proof}
+For three rectangles the flank triangles and the middle
+pentagons leave just the two terminal edges available.
+The terminal-face lemma and the pentagon lemma give the result.
+Consider a single rectangle $R$. Call its sides facing a
+short base marked. A marked endpoint has star $4336$ or $466$,
+since $456$ was excluded. Put $L=\arccos(1/\sqrt3)$.
+
+At $466$ both folds on $R$ equal $L$. At $4336$ the fold
+$\lambda$ between $4,3$ is less than $L$, since
+$Q_{4336}(L)=0$ is the limiting case where the two acute
+sectors merge, and the transfer is decreasing. Thus the
+fold between $4,6$ is greater than $L$, since
+$Q^-_{4336}(L)=L$. In particular a marked side has the
+same star at both ends.
+
+If two opposite sides are marked, either all four corners are
+$4336$ or all four are $466$. Indeed a side between a $466$
+corner and a $4336$ corner would require both $L$ and a smaller
+fold. In the latter case of four $466$ stars every side is marked.
+
+If two adjacent sides are marked, their three endpoints all
+have star $466$. Thus the two folds at the fourth corner equal
+$L$. If either neighboring sector here is obtuse, the intervening
+side is also marked and we again get four $466$ stars.
+Otherwise both neighboring sectors are acute. The possible
+links are $4353,4363,43333$. In the first two the preceding
+fold at input $L$ is less than $32$. In the last, the expression
+for $v_2\cdot v_4$ in the terminal-face lemma at
+$\rho=\lambda=L$ is zero, whereas it must be strictly less
+than $1/2-s\cos L=0$.
+
+\subsection*{Removing four short bases}
+Suppose all four sides are marked. The four trapezoids share
+successive legs. Their long bases form a rectangle in a plane
+parallel to $R$. Indeed adjacent upper rays are perpendicular
+and each leg has horizontal components of magnitude half its
+length along both rectangle directions. All four legs have
+the same length.
+
+On the sphere of outward normals erase the normal of $R$
+and its four incident arcs. The four triangular cells together
+form a strict convex spherical quadrilateral. Its vertices
+have colatitude $L$ about the erased normal at successive
+azimuths $90$ apart, so central projection to the tangent
+plane gives a square. At each of the four normals two angles
+of $60$ have combined to $120$. The angular map now has
+four triangles in place of the trapezoids, with a common
+$3333$ vertex of four folds $\alpha=\arccos(1/3)$. All other
+links are unchanged. The four distinct lower vertices guarantee
+proper face intersections in the modified map. No length is
+assigned to the common vertex.
+
+With a pentagon this is excluded by \emph{Four acute sectors
+away from the pentagons} in the paper on the thirteen
+exceptions. More explicitly, the ordinary pentagon comparisons
+there apply because all pentagon corners are ordinary and the
+only free links are $33333$ and a single $3333$. At a fold
+$\alpha$ the neighbor of the latter cannot be ordinary by
+the paragraph \emph{A neighbor on a pentagon}. The case
+\emph{An isolated four-acute vertex} then gives a contradiction.
+Those arguments use only incidences and strict spherical links,
+including the equal-fold and Cauchy comparisons. They require
+neither a surviving trapezoid nor lengths on the modified map.
+
+With no pentagon the other ten vertices are all apices.
+The modified map is a simple triangulation with degrees
+$4,5^{10}$. Among the $34$ simple plane triangulations on
+eleven vertices with minimum degree four there is none
+with this degree sequence, as checked by \texttt{short.py}
+using \texttt{plantri}. This eliminates the last case.
+Thus two marked sides suffice.
+
+Finally, if there is no pentagon, the strip must be a single
+rectangle. Every obtuse sector occurs on it, since all other
+vertices are apices. The two obtuse corners of any $Z$
+therefore give a marked side by proper intersection.
+There are at least two trapezoids by cancellation of oriented
+unit tangents. But the inverse count has $p\ge2$ throughout.
+\end{proof}

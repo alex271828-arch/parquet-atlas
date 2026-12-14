@@ -1,0 +1,26 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\newtheorem{proposition}{Proposition}
+\title{Faces spanning two pentagon contacts at forty vertices}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+Consider a convex polyhedron with forty vertices and six pentagons, with triangular, rectangular, $A$, $Z$ and pentagonal facets. Its facets are genuine and its vertices extreme. We use acute and obtuse for the $60^\circ$ and $120^\circ$ corners of $A$ and $Z$. On $A$ the acute corners are opposite, and on $Z$ they are adjacent at the long base.
+
+Write $p_v$ for the number of pentagons at $v$ and $C=\sum_v\max(p_v-1,0)$. The defect identity $\sum_v(\delta_v-12^\circ p_v)/30^\circ=12$, with each summand nonnegative and at least one when $p_v=0$, gives $10+C\le12$. At an isolated contact of two pentagons the plane angles around the vertex occur in the order $108^\circ,60^\circ,108^\circ,60^\circ$. Indeed each sector between the two pentagons needs a corner, and two nonpentagonal corners have total less than $144^\circ$. In particular each incident edge belongs to a pentagon.
+
+\begin{proposition}
+Suppose there are two vertex-only contacts.
+\begin{enumerate}
+\item If the contacts $u,v$ are adjacent vertices on a central pentagon $P$, the facet across $uv$ is a $Z$ with long base $uv$. No other facet besides $P$ and this trapezoid contains both contacts.
+\item If $u,v$ are nonadjacent vertices of a central pentagon, no other facet contains them both.
+\item If the two contacts involve disjoint pairs of pentagons, the contacts have graph distance at least three and no facet contains both.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+In the first case let $P_u,P_v$ be the two distinct outer pentagons. The neighboring facet $F$ is acute at both ends of $uv$. If $F=uvw$ were a triangle, the alternating stars at $u$ and $v$ would put $uw$ on $P_u$ and $vw$ on $P_v$. The further contact at $w$ contradicts $C\le2$. Only a $Z$ can have two adjacent acute corners among the remaining facet types. Any further facet containing $u,v$ would contain their segment, an edge already incident to two facets.
+
+The second assertion follows because the intersection of distinct facets is a common face. For the last, an edge $uv$ would belong to a pentagon containing both contacts. Every neighbor of $u$ lies on one pentagon of its pair, and every neighbor of $v$ lies on one pentagon of the other pair. A common neighbor would give a third contact. Any two vertices on a nonpentagonal facet are at distance at most two, which excludes a common facet. In the central-separated case the same argument shows the only common neighbor is the intervening corner on the central pentagon.
+\end{proof}
+\end{document}

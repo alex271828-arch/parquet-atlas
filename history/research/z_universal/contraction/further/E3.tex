@@ -1,0 +1,127 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amssymb}
+\newtheorem{lemma}{Lemma}
+\title{Three exceptional vertices excluded by pentagon bounds}
+\date{}
+\begin{document}
+\ifdefined\startpage\setcounter{page}{\startpage}\fi
+\maketitle
+Use the notation and exterior folds of the local contraction
+criterion and the pentagon bounds. We allow $H=5633$.
+A pentagon is called ordinary here if all five of its corners
+are ordinary. We only use the local estimates in the first part
+of the lower-bound proof. We do not assume its conclusion.
+
+\begin{lemma}
+Suppose there are eleven pentagons, no rectangles and no $556$.
+The exceptional vertex $U$ cannot have type $366,3336$ or $5333$.
+\end{lemma}
+
+\section*{Three bounds}
+On any ordinary pentagon the mixed folds are at most $M=D(y)$
+by the pentagon argument. Its $5|3$ folds are above $8.12$.
+Indeed a fold $m\le8.12$ would have ordinary endpoints among
+$C,H,G$. The flanking folds would both exceed $L$ by decreasing
+transfer at $H$ and by $H(8.12,L)<-1/2$ at $C,G$,
+where the two-variable function is that of the $556$ proof.
+The two remaining folds would both be mixed and below $24.5$
+by the same proof, impossible at the fifth corner.
+For clarity, the $D$ transfer at $L$ gives a mixed fold below
+$24.5$. At $H$ the result is below $12$. At $C,G$ use
+$H(L,24.5)>1/2+z(24.5)$ and the bounds in that proof, or use
+the increasing derivative in the larger variable up to any
+admissible value. The star $E$ requires a mixed fold below $L$.
+
+Second, at an ordinary corner with only ordinary pentagons
+incident, a nonpentagonal crease of fold $\ge70$ requires $E$.
+For $B$ this is immediate. At $C$ the fold $70$ on $6|3$
+already gives a $5|3$ fold below $6$ on the same acute sector.
+At $H$, $6|3<X$ and $3|3=70$ would force $5|3<4$.
+At $G$ an outer acute crease $\ell$ satisfies
+$h(a,\ell)<1/2+z(a)$, where $a$ is the neighboring mixed fold.
+For $8.12\le a\le80$, $h(a,70)>1/2+z(a)$ by testing the endpoints,
+a contradiction by increasing transfer. A middle crease $c_0$
+above $70$ is impossible by the same continuation inequality
+as in the lower-bound proof. Its right side exceeds $b$ on
+$[0,100]\times[70,180]$, as is seen at the four corners.
+
+Third, an ordinary pentagon bearing a mixed fold exactly $M$
+has only one such edge. Both neighboring mixed folds are at most
+$y$, equality requiring $D$. The remaining two edges therefore
+have mixed folds at least $Y$ or are $5|5$ with fold above $85$.
+They can meet only if both are mixed and equal $Y$. Indeed a
+$5|5$ edge above $85$ would require $E$ and a mixed fold below $y$
+there, and the only stars where two mixed folds at least $Y$
+meet are $D,B$ with both equal $Y$. Thus both neighbors were
+exactly $y$ and both ends of the $M$ edge are $D$.
+
+\section*{An exceptional vertex with an obtuse sector}
+In $366$ the folds on either obtuse sector are
+$\arccos(\pm1/3)$, both above $70$. In $3336$ the two folds
+at the obtuse sector also exceed $70$, since the diagonal across
+either has length less than $120$. All pentagons are ordinary.
+Thus the far endpoint of either edge of this sector has type $E$.
+The face cannot be a trapezoid, since one edge would be its short
+base with an obtuse end. Nor can it be a parallelogram, since
+the next edge at $E$ would lie on a pentagon with fold below $Y$
+by $q_E(Y)=x<70$, yet meet an obtuse corner at its far end.
+
+\section*{The exceptional pentagon}
+Suppose now that $U$ has type $5333$, with pentagon $P_0$.
+No $5|3$ fold on $P_0$ can be at most $3.6$.
+Indeed such an edge cannot meet $U$, whose pentagon folds exceed
+$65$ because their diagonals have length less than $120$.
+An endpoint $D$ or $E$ would repeat this mixed fold on a different,
+ordinary pentagon. Thus both endpoints are $C,H$ or $G$.
+The neighboring face has acute ends because $5|6\ge Y$.
+Its two other incident sides have folds above $70$, by
+$h(3.6,70)<-1/2$ and the same three-sector test as before.
+Neither side meets a pentagon. If this face is a triangle,
+its apex is ordinary and lies off $P_0$, because a convex face
+cannot meet $P_0$ beyond the shared edge. Both outgoing folds would
+require $E$ there, impossible since $E$ has just one nonpentagonal
+crease. If the face presents a long base, the same bound
+would require $E$ at its obtuse ends, again impossible.
+
+A mixed edge of $P_0$ with fold at least $M$ must therefore
+have type $D$ at each ordinary endpoint. For $C,H$ the neighboring
+mixed fold at input $79$ is below $3.6$. For $G$ this follows
+from
+\[
+ H(79,e)>1/2+z(e)\qquad(3.6\le e\le Y)
+\]
+by both endpoints and monotonicity up to the actual larger fold.
+A larger value of $e$ is excluded by the pentagon bound at $G$.
+The other stars are immediate. At $D$ the same high fold occurs
+opposite, hence on an ordinary pentagon. It follows in particular
+that no mixed edge of $P_0$ exceeds $M$.
+
+At $U$ at least one mixed fold is at least $M$, and equality for
+the larger forces equality for both. To see this split along the
+diagonal opposite a $3|3$ fold. Opposite folds in a spherical
+quadrilateral vary together and adjacent folds oppositely. With
+both $3|3$ folds equal to $X$, the chain of three acute sectors has
+outer-ray dot product
+\[
+ 7/8-3\cos X/4-9\cos^2 X/8=\cos108.
+\]
+This gives the symmetric convex link, and the opposite-diagonal
+formula gives the two mixed folds
+$\arccos(-b/(2ds))=M$. For the last identity one may split the
+$D$ link at fold $M$ into triangles $60,108,108$.
+The adjacent fold is $M-\arccos((1/2-b^2)/d^2)=y$ by the
+reference triangle in the local criterion.
+
+Now follow all mixed edges of fold $M$. Their only vertices are
+$U$, with two such edges, and $D$, with two opposite such edges.
+Thus they are cycles. The cycle containing $U$ has at most
+$10+5=15$ edges, since each ordinary pentagon contributes at most
+one. The turn at $U$ is $72$. The turn at $D$ is below $19$,
+since its two rays have dot product $z(y)$.
+The total turning is therefore below $72+14\cdot19<360$,
+impossible on a closed space polygon. Indeed the signs of its edge
+directions projected on a generic random unit vector must change at
+least twice. The probability of a change at a given vertex is its
+turn divided by $180$, proving the asserted lower bound.
+\end{document}

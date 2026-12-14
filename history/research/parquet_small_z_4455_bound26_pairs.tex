@@ -1,0 +1,69 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{booktabs,microtype}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\title{Pass $Z$\\Two reflected pairs with complementary-disk bound 26}
+\date{10 December 2026}
+\begin{document}
+\maketitle
+\textbf{Result.} Neither of the marked patches on belts $4455.120$ and
+$4455.1$ listed below occurs on a closed convex parquet polyhedron
+on the current face budget. Each patch has two word readings, interchanged
+by reflection. Searches of the existing catalogue in both orientations give
+zero occurrences, and the searches for additional types are exhausted.
+
+\begin{center}
+\begin{tabular}{llllr}
+\toprule
+Belt & First reading & Opposite reading & Rim & Closed types\\
+\midrule
+$4455.120$ & \texttt{0000552201} & \texttt{0000553022} & 13 edges & 0\\
+$4455.1$ & \texttt{0000002022} & \texttt{0000002202} & 9 edges & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{The 13-edge rim.} Reversing the marked $Z$ identifies all eleven
+faces of the patch and their labelled corners. A complementary disk with a
+simple boundary may introduce at most 26 interior vertices. The complete
+search visited 92 nodes and found no closed angular map.
+
+For an identified boundary, 18,224 nontrivial partitions of the rim vertices
+passed the initial angle-sum and incidence restrictions. Of these, 95 passed
+the local vertex-star and curvature tests. Exactly 21 of those were planar,
+and all 21 survived positive shared lengths and the Gram test. The explicit
+reflection pairs these cases bijectively between the two readings.
+
+The fold coordinates are the dihedral cosines at the short and long bases
+of $Z$. Reflection preserves each base. Both readings have the same two
+original fold cells, 62 and 67. Certified subdivision to depth ten excludes
+all 21 identifications on both cells in both orientations. An independent
+test on the whole first layer, allowing rim contacts at each step, excludes
+the same two cells within five subdivisions along each search path.
+
+\textbf{The nine-edge rim.} A search through 26 interior vertices found
+no simple-rim completion. As a control, the opposite reading gave the same
+answer (18 and 19 search nodes). This time the fold masks differ. All 13
+cells of the second reading occur in the 15-cell cover of the first.
+
+Of 124 candidate rim partitions, two survived the local tests. Each identifies
+a single pair of old vertices and leaves two complementary disks meeting
+at that vertex. In units of $6^\circ$, the patch vertices use at least 56
+of the sphere's 120 units of defect. Every additional vertex costs at least
+two units, so the two disks together can introduce at most 32 vertices.
+\begin{center}
+\begin{tabular}{lcrr}
+\toprule
+Identified vertices & Boundary lengths & Joint search nodes & Closures\\
+\midrule
+$8=10$ & 6 and 3 & 1 & 0\\
+$8=12$ & 4 and 5 & 4 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Remaining census.} Removing the four words leaves 457 open words
+on 54 belts of pattern $4455$, with 4,266 original word--cell pairs. Three
+words still have bound 26, on belts $4455.2$, $4455.33$, and $4455.46$.
+\end{document}

@@ -1,0 +1,233 @@
+number,family,construction,parameter,types
+1,Decorated dodecahedra,Modified centers = 0,Seats = 0,13408748
+1,Decorated dodecahedra,Modified centers = 0,Seats = 1,8176048
+1,Decorated dodecahedra,Modified centers = 0,Seats = 2,1334856
+1,Decorated dodecahedra,Modified centers = 0,Seats = 3,44736
+1,Decorated dodecahedra,Modified centers = 1,Seats = 0,828
+1,Decorated dodecahedra,Modified centers = 1,Seats = 1,48
+1,Decorated dodecahedra,Modified centers = 2,Seats = 0,30
+1,Decorated dodecahedra,Modified centers = 3,Seats = 0,10
+1,Decorated dodecahedra,Bare dodecahedron,No truncation,1
+2,Paired pentagonal rotundas,Partial seam,"Word 00000, restored poles = 0",29626
+2,Paired pentagonal rotundas,Partial seam,"Word 00000, restored poles = 1",3536
+2,Paired pentagonal rotundas,Partial seam,"Word 00000, restored poles = 2",56
+2,Paired pentagonal rotundas,Partial seam,"Word 0000+, restored poles = 0",379420
+2,Paired pentagonal rotundas,Partial seam,"Word 0000+, restored poles = 1",39136
+2,Paired pentagonal rotundas,Partial seam,"Word 0000+, restored poles = 2",574
+2,Paired pentagonal rotundas,Partial seam,"Word 000++, restored poles = 0",496078
+2,Paired pentagonal rotundas,Partial seam,"Word 000++, restored poles = 1",47472
+2,Paired pentagonal rotundas,Partial seam,"Word 000++, restored poles = 2",820
+2,Paired pentagonal rotundas,Partial seam,"Word 000+-, restored poles = 0",487228
+2,Paired pentagonal rotundas,Partial seam,"Word 000+-, restored poles = 1",45568
+2,Paired pentagonal rotundas,Partial seam,"Word 000+-, restored poles = 2",720
+2,Paired pentagonal rotundas,Partial seam,"Word 00+0+, restored poles = 0",484628
+2,Paired pentagonal rotundas,Partial seam,"Word 00+0+, restored poles = 1",46432
+2,Paired pentagonal rotundas,Partial seam,"Word 00+0+, restored poles = 2",756
+2,Paired pentagonal rotundas,Partial seam,"Word 00+0-, restored poles = 0",462536
+2,Paired pentagonal rotundas,Partial seam,"Word 00+0-, restored poles = 1",45568
+2,Paired pentagonal rotundas,Partial seam,"Word 00+0-, restored poles = 2",752
+2,Paired pentagonal rotundas,Partial seam,"Word 00+++, restored poles = 0",633896
+2,Paired pentagonal rotundas,Partial seam,"Word 00+++, restored poles = 1",58480
+2,Paired pentagonal rotundas,Partial seam,"Word 00+++, restored poles = 2",1152
+2,Paired pentagonal rotundas,Partial seam,"Word 00++-, restored poles = 0",1190080
+2,Paired pentagonal rotundas,Partial seam,"Word 00++-, restored poles = 1",111104
+2,Paired pentagonal rotundas,Partial seam,"Word 00++-, restored poles = 2",1984
+2,Paired pentagonal rotundas,Partial seam,"Word 00+-+, restored poles = 0",616608
+2,Paired pentagonal rotundas,Partial seam,"Word 00+-+, restored poles = 1",55552
+2,Paired pentagonal rotundas,Partial seam,"Word 00+-+, restored poles = 2",976
+2,Paired pentagonal rotundas,Partial seam,"Word 0+0++, restored poles = 0",621700
+2,Paired pentagonal rotundas,Partial seam,"Word 0+0++, restored poles = 1",57384
+2,Paired pentagonal rotundas,Partial seam,"Word 0+0++, restored poles = 2",1048
+2,Paired pentagonal rotundas,Partial seam,"Word 0+0+-, restored poles = 0",1170304
+2,Paired pentagonal rotundas,Partial seam,"Word 0+0+-, restored poles = 1",108416
+2,Paired pentagonal rotundas,Partial seam,"Word 0+0+-, restored poles = 2",1872
+2,Paired pentagonal rotundas,Partial seam,"Word 0+0--, restored poles = 0",576272
+2,Paired pentagonal rotundas,Partial seam,"Word 0+0--, restored poles = 1",56242
+2,Paired pentagonal rotundas,Partial seam,"Word 0+0--, restored poles = 2",1094
+2,Paired pentagonal rotundas,Partial seam,"Word 0++++, restored poles = 0",796680
+2,Paired pentagonal rotundas,Partial seam,"Word 0++++, restored poles = 1",71976
+2,Paired pentagonal rotundas,Partial seam,"Word 0++++, restored poles = 2",1470
+2,Paired pentagonal rotundas,Partial seam,"Word 0+++-, restored poles = 0",1450912
+2,Paired pentagonal rotundas,Partial seam,"Word 0+++-, restored poles = 1",135840
+2,Paired pentagonal rotundas,Partial seam,"Word 0+++-, restored poles = 2",2712
+2,Paired pentagonal rotundas,Partial seam,"Word 0++-+, restored poles = 0",1478080
+2,Paired pentagonal rotundas,Partial seam,"Word 0++-+, restored poles = 1",133440
+2,Paired pentagonal rotundas,Partial seam,"Word 0++-+, restored poles = 2",2504
+2,Paired pentagonal rotundas,Partial seam,"Word 0++--, restored poles = 0",698928
+2,Paired pentagonal rotundas,Partial seam,"Word 0++--, restored poles = 1",67424
+2,Paired pentagonal rotundas,Partial seam,"Word 0++--, restored poles = 2",1370
+2,Paired pentagonal rotundas,Partial seam,"Word 0+-+-, restored poles = 0",732264
+2,Paired pentagonal rotundas,Partial seam,"Word 0+-+-, restored poles = 1",64800
+2,Paired pentagonal rotundas,Partial seam,"Word 0+-+-, restored poles = 2",1207
+2,Paired pentagonal rotundas,Partial seam,"Word 0+--+, restored poles = 0",711712
+2,Paired pentagonal rotundas,Partial seam,"Word 0+--+, restored poles = 1",66704
+2,Paired pentagonal rotundas,Partial seam,"Word 0+--+, restored poles = 2",1298
+2,Paired pentagonal rotundas,Partial seam,"Word +++++, restored poles = 0",204463
+2,Paired pentagonal rotundas,Partial seam,"Word +++++, restored poles = 1",19030
+2,Paired pentagonal rotundas,Partial seam,"Word +++++, restored poles = 2",470
+2,Paired pentagonal rotundas,Partial seam,"Word ++++-, restored poles = 0",906232
+2,Paired pentagonal rotundas,Partial seam,"Word ++++-, restored poles = 1",84722
+2,Paired pentagonal rotundas,Partial seam,"Word ++++-, restored poles = 2",1850
+2,Paired pentagonal rotundas,Partial seam,"Word +++--, restored poles = 0",845504
+2,Paired pentagonal rotundas,Partial seam,"Word +++--, restored poles = 1",83336
+2,Paired pentagonal rotundas,Partial seam,"Word +++--, restored poles = 2",1838
+2,Paired pentagonal rotundas,Partial seam,"Word ++-+-, restored poles = 0",877628
+2,Paired pentagonal rotundas,Partial seam,"Word ++-+-, restored poles = 1",79898
+2,Paired pentagonal rotundas,Partial seam,"Word ++-+-, restored poles = 2",1648
+2,Paired pentagonal rotundas,Aligned rectangles,restored poles = 0,29626
+2,Paired pentagonal rotundas,Aligned rectangles,restored poles = 1,3536
+2,Paired pentagonal rotundas,Aligned rectangles,restored poles = 2,56
+2,Paired pentagonal rotundas,Staggered rectangles,restored poles = 0,29626
+2,Paired pentagonal rotundas,Staggered rectangles,restored poles = 1,3536
+2,Paired pentagonal rotundas,Staggered rectangles,restored poles = 2,78
+2,Paired pentagonal rotundas,Alternating trapezoids,restored poles = 0,29626
+2,Paired pentagonal rotundas,Alternating trapezoids,restored poles = 1,3536
+2,Paired pentagonal rotundas,Alternating trapezoids,restored poles = 2,78
+2,Paired pentagonal rotundas,Decagonal antiprism,restored poles = 0,2455
+2,Paired pentagonal rotundas,Decagonal antiprism,restored poles = 1,376
+2,Paired pentagonal rotundas,Decagonal antiprism,restored poles = 2,22
+3,Midpoint cuts of the icosahedron,Cut vertices = 0,free,1
+3,Midpoint cuts of the icosahedron,Cut vertices = 1,free,1
+3,Midpoint cuts of the icosahedron,Cut vertices = 2,free,4
+3,Midpoint cuts of the icosahedron,Cut vertices = 3,free,12
+3,Midpoint cuts of the icosahedron,Cut vertices = 4,free,44
+3,Midpoint cuts of the icosahedron,Cut vertices = 4,balance,10
+3,Midpoint cuts of the icosahedron,Cut vertices = 5,free,194
+3,Midpoint cuts of the icosahedron,Cut vertices = 5,balance,42
+3,Midpoint cuts of the icosahedron,Cut vertices = 6,free,1197
+3,Midpoint cuts of the icosahedron,Cut vertices = 6,balance,148
+3,Midpoint cuts of the icosahedron,Cut vertices = 7,free,3880
+3,Midpoint cuts of the icosahedron,Cut vertices = 7,balance,2808
+3,Midpoint cuts of the icosahedron,Cut vertices = 8,free,23616
+3,Midpoint cuts of the icosahedron,Cut vertices = 8,balance,12047
+3,Midpoint cuts of the icosahedron,Cut vertices = 9,free,137824
+3,Midpoint cuts of the icosahedron,Cut vertices = 9,balance,42872
+3,Midpoint cuts of the icosahedron,Cut vertices = 10,balance,822920
+3,Midpoint cuts of the icosahedron,Cut vertices = 11,balance,3160480
+3,Midpoint cuts of the icosahedron,Cut vertices = 12,cycles,6170724
+4,Beveled paired rotundas,Bevels = 1,Restored poles = 0,583249
+4,Beveled paired rotundas,Bevels = 1,Restored poles = 1,708780
+4,Beveled paired rotundas,Bevels = 1,Restored poles = 2,26276
+4,Beveled paired rotundas,Bevels = 2,Restored poles = 0,5526
+4,Beveled paired rotundas,Bevels = 2,Restored poles = 1,31782
+4,Beveled paired rotundas,Bevels = 2,Restored poles = 2,5341
+4,Beveled paired rotundas,Bevels = 3,Restored poles = 1,310
+4,Beveled paired rotundas,Bevels = 3,Restored poles = 2,169
+5,Beveled icosahedral cuts,Bevels = 2,Cut vertices = 0,1
+5,Beveled icosahedral cuts,Bevels = 3,Cut vertices = 0,1
+5,Beveled icosahedral cuts,Bevels = 4,Cut vertices = 0,3
+5,Beveled icosahedral cuts,Bevels = 5,Cut vertices = 0,1
+5,Beveled icosahedral cuts,Bevels = 6,Cut vertices = 0,2
+5,Beveled icosahedral cuts,Bevels = 2,Cut vertices = 1,2
+5,Beveled icosahedral cuts,Bevels = 3,Cut vertices = 1,2
+5,Beveled icosahedral cuts,Bevels = 4,Cut vertices = 1,5
+5,Beveled icosahedral cuts,Bevels = 5,Cut vertices = 1,2
+5,Beveled icosahedral cuts,Bevels = 1,Cut vertices = 2,4
+5,Beveled icosahedral cuts,Bevels = 2,Cut vertices = 2,16
+5,Beveled icosahedral cuts,Bevels = 3,Cut vertices = 2,22
+5,Beveled icosahedral cuts,Bevels = 4,Cut vertices = 2,18
+5,Beveled icosahedral cuts,Bevels = 5,Cut vertices = 2,4
+5,Beveled icosahedral cuts,Bevels = 1,Cut vertices = 3,38
+5,Beveled icosahedral cuts,Bevels = 2,Cut vertices = 3,106
+5,Beveled icosahedral cuts,Bevels = 3,Cut vertices = 3,158
+5,Beveled icosahedral cuts,Bevels = 4,Cut vertices = 3,46
+5,Beveled icosahedral cuts,Bevels = 1,Cut vertices = 4,338
+5,Beveled icosahedral cuts,Bevels = 2,Cut vertices = 4,888
+5,Beveled icosahedral cuts,Bevels = 3,Cut vertices = 4,740
+5,Beveled icosahedral cuts,Bevels = 4,Cut vertices = 4,127
+5,Beveled icosahedral cuts,Bevels = 1,Cut vertices = 5,1922
+5,Beveled icosahedral cuts,Bevels = 2,Cut vertices = 5,4190
+5,Beveled icosahedral cuts,Bevels = 3,Cut vertices = 5,1684
+5,Beveled icosahedral cuts,Bevels = 1,Cut vertices = 6,9423
+5,Beveled icosahedral cuts,Bevels = 2,Cut vertices = 6,14715
+5,Beveled icosahedral cuts,Bevels = 3,Cut vertices = 6,2578
+5,Beveled icosahedral cuts,Bevels = 1,Cut vertices = 7,35824
+5,Beveled icosahedral cuts,Bevels = 2,Cut vertices = 7,29576
+5,Beveled icosahedral cuts,Bevels = 1,Cut vertices = 8,121916
+5,Beveled icosahedral cuts,Bevels = 2,Cut vertices = 8,34821
+5,Beveled icosahedral cuts,Bevels = 1,Cut vertices = 9,324672
+5,Beveled icosahedral cuts,Bevels = 1,Cut vertices = 10,510608
+6,Pentagonal wheel and its extension,Pentagonal wheel,Graph 1,30827
+6,Pentagonal wheel and its extension,Wheel with an extra triangle on a rim edge,Graph 2,3497
+7,Two disjoint diamonds,Seam,Word 000,332
+7,Two disjoint diamonds,Seam,Word 00+,1532
+7,Two disjoint diamonds,Seam,Word 0+0,734
+7,Two disjoint diamonds,Seam,Word 0++,1796
+7,Two disjoint diamonds,Seam,Word 0+-,1750
+7,Two disjoint diamonds,Seam,Word +0+,1060
+7,Two disjoint diamonds,Seam,Word +0-,1012
+7,Two disjoint diamonds,Seam,Word +++,1294
+7,Two disjoint diamonds,Seam,Word ++-,2324
+7,Two disjoint diamonds,Seam,Word +-+,1218
+7,Two disjoint diamonds,Belt,Eight rectangles,332
+8,One diamond and its extensions,Diamond,Graph 4,2029
+8,One diamond and its extensions,Diamond and a separate edge,Graph 5,1320
+8,One diamond and its extensions,Diamond with a leaf on each tip,Graph 6,742
+8,One diamond and its extensions,Diamond with a leaf on one tip,Graph 7,94
+9,No pentagon contacts,Box with diagonal cuts,Box with diagonal cuts,693
+9,No pentagon contacts,Two reflected cubic frames,Two reflected cubic frames,694
+9,No pentagon contacts,Reflected frames plus equatorial planes,Reflected frames plus equatorial planes,36
+9,No pentagon contacts,Octagonal constructions,Decorated cube with optional whole square cupola,288
+9,No pentagon contacts,Octagonal constructions,Cut square cupola,96
+9,No pentagon contacts,Octagonal constructions,Other octagonal belts,7
+9,No pentagon contacts,Decagonal constructions,Cut pentagonal cupola,47
+9,No pentagon contacts,Decagonal constructions,Flat decagonal base,10
+9,No pentagon contacts,Decagonal constructions,Decagonal belts,6
+9,No pentagon contacts,Other large faces,Large collars and roofs,5
+9,No pentagon contacts,Other large faces,Cut triangular cupola,1
+9,No pentagon contacts,Remaining small faces,Other removable caps or collars,200
+9,No pentagon contacts,Remaining small faces,Roofed prisms on a B face,15
+9,No pentagon contacts,Remaining small faces,Cut triangular cupola,4
+9,No pentagon contacts,Remaining small faces,Other small faces with an equiangular pentagon,94
+9,No pentagon contacts,Remaining small faces,Other small faces without an equiangular pentagon,61
+10,Paths and disjoint paths,Path on four vertices,Graph 8,819
+10,Paths and disjoint paths,Single edge,Graph 9,376
+10,Paths and disjoint paths,Two disjoint edges,Graph 10,230
+10,Paths and disjoint paths,Path on three vertices,Graph 11,77
+10,Paths and disjoint paths,Path on five vertices,Graph 12,40
+10,Paths and disjoint paths,Separate edge and three-vertex path,Graph 13,24
+11,Triangles and their extensions,Triangle with a leaf,Graph 14,112
+11,Triangles and their extensions,Triangle with leaves at two vertices,Graph 15,46
+11,Triangles and their extensions,Triangle with a two-edge tail,Graph 16,44
+11,Triangles and their extensions,Triangle,Graph 17,16
+12,Prisms and slabs,F,Bare right prism,1
+12,Prisms and slabs,F,Wall attachments,14
+12,Prisms and slabs,30-heptagon,Bare right prism,1
+12,Prisms and slabs,O,Bare right prism,1
+12,Prisms and slabs,O,Wall attachments,4
+12,Prisms and slabs,H,Bare right prism,1
+12,Prisms and slabs,H,Wall attachments,4
+12,Prisms and slabs,Hp,Bare right prism,1
+12,Prisms and slabs,Hp,Wall attachments,24
+12,Prisms and slabs,mixed eleven-gon,Bare right prism,1
+12,Prisms and slabs,mixed eleven-gon,Slabs,7
+12,Prisms and slabs,mixed octagon,Bare right prism,1
+12,Prisms and slabs,mixed octagon,Wall attachments,14
+12,Prisms and slabs,mixed octagon,Slabs,8
+12,Prisms and slabs,symmetric decagon,Bare right prism,1
+12,Prisms and slabs,symmetric decagon,Slabs,6
+12,Prisms and slabs,unequal decagon,Bare right prism,1
+12,Prisms and slabs,unequal decagon,Slabs,6
+12,Prisms and slabs,mixed nonagon,Bare right prism,1
+12,Prisms and slabs,mixed nonagon,Slabs,6
+12,Prisms and slabs,right octagon,Bare right prism,1
+12,Prisms and slabs,P,Bare right prism,1
+12,Prisms and slabs,P,Wall attachments,10
+12,Prisms and slabs,K,Bare right prism,1
+12,Prisms and slabs,K,Wall attachments,32
+12,Prisms and slabs,G,Bare right prism,1
+12,Prisms and slabs,S,Bare right prism,1
+12,Prisms and slabs,W,Bare right prism,1
+12,Prisms and slabs,W,Wall attachments,4
+13,"Cycles, prisms and antiprisms",Four-cycle,Template 1,2
+13,"Cycles, prisms and antiprisms",Four-cycle,Template 2,20
+13,"Cycles, prisms and antiprisms",Four-cycle,Template 3,1
+13,"Cycles, prisms and antiprisms",Four-cycle,Template 4,3
+13,"Cycles, prisms and antiprisms",Four-cycle,Template 5,2
+13,"Cycles, prisms and antiprisms",Four-cycle,Template 6,3
+13,"Cycles, prisms and antiprisms",Four-cycle,Template 7,3
+13,"Cycles, prisms and antiprisms",Four-cycle,Template 8,3
+13,"Cycles, prisms and antiprisms",Eight-cycle,Template 9,1
+13,"Cycles, prisms and antiprisms",Triangular prism,Template 10,10
+13,"Cycles, prisms and antiprisms",Triangular prism minus one lateral edge,Template 11,2
+13,"Cycles, prisms and antiprisms",Square antiprism,Template 12,3

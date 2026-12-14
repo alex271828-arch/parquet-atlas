@@ -1,0 +1,199 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=.96in]{geometry}
+\usepackage{booktabs,array,xcolor,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue!55!black,linkcolor=black,citecolor=black}
+\newtheorem*{theorem}{Theorem}
+\newcommand{\dg}{^{\circ}}
+\newcommand{\T}{\mathrm T}
+\newcommand{\Z}{\mathrm Z}
+\title[One-tilted belts of \(H\) and \(O\)]{Closures of the one-tilted belts of the parquet hexagon \(H\) and octagon \(O\)}
+\date{}
+\begin{document}
+\maketitle
+
+Write \(\alpha_j=180\dg-360\dg/j\). In Pryakhin's convention a parquet
+polygon admits a finite dissection into equiangular polygons. A polyhedron
+type records the incidences of the maximal facets and their cyclic corner
+angles \cite{P}. Consider the two face words
+\[
+ H=(3,30,5,5,5,30),\qquad O=(3,30,30,6,6,30,5,30).
+\]
+Number the vertices \(v_i\) from zero in the displayed order. In each case
+take \(e=v_3v_4\) as the only tilted edge. The other choice for \(H\) is
+equivalent under reversal of its face word.
+
+\begin{theorem}
+Let \(B\) be any parquet representative of either word. Every closure of its
+one-tilted belt is a right prism over \(B\) with a single cap attached to the
+rectangular wall on \(e\). Write \(s=|e|\) and \(h>0\) for the prism height.
+The cap is determined by its outward depth
+\[
+                0<t\leq\min(s,h)/\sqrt2 .
+\]
+Every such depth gives a convex parquet polyhedron. Across the choices of
+\(h,t\), each fixed \(B\) realizes exactly four unmarked types.
+\end{theorem}
+
+\section{The upright walls give a horizontal supporting facet}
+Use the one-tilted stars from the two belt censuses \cite{belts}.
+Place \(B\) in \(z=0\) with the polyhedron above it. The \(n-1\) other
+seed edges each have a vertical incident facet with two right angles at the
+base. At each endpoint of \(e\) the other sectors in the belt are the right
+angle of the upright wall and two \(60\dg\) sectors. One \(60\dg\) sector is
+on the tilted panel and one is on a facet containing the vertical edge.
+The tilted panel leans outward, with interior dihedral cosine \(-\sqrt{2/3}\).
+
+The possible face words rooted at consecutive right angles are
+\((4,4,4,4)\), \((4,4,12,3,12)\), and \((4,4,12,6,6,12)\), by
+Pryakhin's Lemma~1. At the far end of a vertical shared by two upright
+walls, their angles are therefore \(90\dg\) or \(150\dg\).
+Two \(150\dg\) angles leave insufficient room for a third sector.
+A \(90\dg,150\dg\) pair leaves room for just one sector of angle
+\(60\dg,90\dg\), or \(108\dg\). Its required angle \(d\) satisfies
+\(\cos d=\tfrac12\cos\alpha_j\) by the spherical cosine law, since the
+angle between the two vertical walls is the base angle \(\alpha_j\).
+For the internal labels \(j=3,5,30\), the resulting \(d\) lies respectively
+in \((60\dg,90\dg),(90\dg,108\dg),(108\dg,120\dg)\).
+Thus all \(n-1\) walls are rectangles. Their shared vertical edges force a
+common height \(h\). In particular, every \(q_i=v_i+h\mathbf e_z\) is an
+extreme vertex.
+
+At an internal \(30\)-corner the top edges of the adjacent rectangles
+give two horizontal rays \(168\dg\) apart. The two rectangular sectors
+leave a strict budget of \(180\dg\). Two further sectors can sum to at
+most \(168\dg\). Equality would put their common ray on the unique shortest
+spherical arc between the horizontal rays, making the two facets coplanar.
+Hence a single horizontal facet contains the rays. Its plane \(z=h\)
+supports the whole polyhedron.
+
+\newpage
+\section{The missing side of the upper facet}
+Let \(U\) be that horizontal facet. It contains every \(q_i\), and the
+top edges of the \(n-1\) rectangles give a consecutive chain of entire
+edges of \(U\). Indeed the vertical supporting plane at each such edge
+meets the body in precisely its rectangular facet. Beginning at \(q_4\)
+and ending at \(q_3\), the internal angle labels of this chain are
+\[
+ \begin{array}{c@{\qquad}l}
+  H &30,3,30,5\\
+  O &30,5,30,3,30,30 .
+ \end{array}
+\]
+The following are all readings in the full mixed face dictionary that
+have room for the \(n\) distinct vertices. Each reading starts at \(q_4\).
+An equiangular word cannot contain either chain.
+\begin{center}
+\begin{tabular}{@{}cl@{}}\toprule
+Seed & Possible cyclic readings of the upper facet\\ \midrule
+\(H\) & \((5,30,3,30,5,5)\)\\
+      & \((30,30,3,30,5,30,3)\)\\
+      & \((30,30,3,30,5,30,6,6)\)\\[2pt]
+\(O\) & \((6,30,5,30,3,30,30,6)\)\\ \bottomrule
+\end{tabular}
+\end{center}
+For \(O\), a seven-gon also contains the six internal labels, but has too
+few vertices for the two distinct ends. The octagonal reading has exactly
+eight vertices, so its last edge already joins \(q_3\) to \(q_4\).
+
+For \(H\) both longer readings require \(168\dg\) at \(q_4\). Consider the
+two vertical supports through \(v_4q_4\). One contains the adjacent seed
+edge, the other the facet between the vertical and the lower tilted panel.
+Use a horizontal \(x\)-axis along \(e\) toward its other endpoint and an
+outward horizontal normal to the line of \(e\). The unit ray separating the
+two lower \(60\dg\) sectors has components
+\((1/2,1/\sqrt2,1/2)\) along \(x\), the outward normal, and the upward
+vertical. Its horizontal projection is turned outward from \(e\) by
+\(\theta=\arctan\sqrt2<60\dg\). The two supports bound the horizontal
+section by the wedge from the adjacent seed-edge ray to this projected
+ray through the direction of \(e\). Its angle is \(108\dg+\theta<168\dg\).
+This excludes both longer words. The hexagonal reading uses all six vertices.
+Consequently for either seed \(U=B+h\mathbf e_z\), with its actual side
+lengths. Convexity puts the whole prism \(B\times[0,h]\) in the body.
+
+Let \(W\) be the vertical plane through \(e\). The adjacent upright supports
+bound its horizontal coordinate between the endpoints of \(e\), and the
+base planes bound its height. Thus its section is the full rectangle
+\(S=e\times[0,h]\). On the inner side of \(W\) the upright supports and the
+two base planes cut out exactly the prism when intersected with that
+half-space. The lower tilted panel projects beyond \(W\), so material on
+the outer side forms a cap.
+
+At each upper corner of \(S\), the remaining facets run from the downward
+vertical to the upper edge parallel to \(e\). A single facet would support
+\(W\), which has material on both sides. Three sectors exceed the angle budget.
+For \(O\) the two sectors total strictly less than \(150\dg\), forcing
+\(60\dg+60\dg\). For \(H\) the budget is \(162\dg\), which also allows
+\(60\dg+90\dg\) in either order. The same vertical cap facet contains the
+entire shoulder edge, so the common ray lies in its plane at the top as
+well. Its horizontal trace makes angle \(\theta\) with \(e\).
+A right angle to the vertical would put that ray in
+the horizontal top, along neither of its two incident edges. A right angle
+to \(e\) would make the ray vertical, duplicating the shoulder edge.
+Both alternatives are impossible. Thus each upper corner also has two
+\(60\dg\) cap sectors.
+
+\newpage
+\section{The four ends of the cap}
+In the cut rectangle use coordinates \(0\le x\le s,\ 0\le z\le h\), and
+write \(y\) for outward normal distance. At each of its four corners the
+outgoing cap ray makes \(60\dg\) with each incident side of \(S\).
+Its unit direction in \((x,z,y)\) coordinates is
+\((\pm1/2,\pm1/2,1/\sqrt2)\), with the first two signs pointing inward
+in \(S\). Each cap panel on a side of \(S\) has two consecutive \(60\dg\)
+angles. The full face dictionary gives only the equilateral triangle
+\(\T=(3^3)\) and the isosceles trapezoid \(\Z=(3,3,6,6)\).
+For a triangle the two rays meet at its tip. For a trapezoid their tips
+are joined by a segment parallel to its base. In either case those tips
+have equal \(y\). Going around the four panels gives one common depth \(t\).
+
+At any intermediate depth \(y\) the four panels trace a rectangle of
+dimensions \(s-\sqrt2 y\) and \(h-\sqrt2 y\). Their supporting planes bound
+the whole cap by
+\[
+ y/\sqrt2\le x\le s-y/\sqrt2,\qquad
+ y/\sqrt2\le z\le h-y/\sqrt2 .
+\]
+If both dimensions at \(t\) are positive, two \(120\dg\) sectors meet at
+each tip. Positive defect permits only one additional facet, whose two
+incident end edges force the plane \(y=t\). The supports bound this facet
+by the end rectangle. If either dimension vanishes, the same inequalities
+forbid any further depth. In both cases convexity fills every intermediate
+rectangle. This exhausts the cap.
+
+\begin{center}
+\begin{tabular}{@{}lccc@{}}\toprule
+End & Condition & Panel across \(e\) & Panel on vertical side of \(S\)\\ \midrule
+Rectangle & \(0<\sqrt2t<\min(s,h)\) & \(\Z\) & \(\Z\)\\
+Point & \(\sqrt2t=s=h\) & \(\T\) & \(\T\)\\
+Vertical ridge & \(\sqrt2t=s<h\) & \(\T\) & \(\Z\)\\
+Horizontal ridge & \(\sqrt2t=h<s\) & \(\Z\) & \(\T\)\\ \bottomrule
+\end{tabular}
+\end{center}
+
+Conversely construct this taper on the prism over any allowed \(B\).
+Its base dihedral is \(\theta=\arctan\sqrt2\) along every cut edge.
+The glued dihedrals are \(90\dg+\theta\) on the horizontal seams and
+\(\alpha_j+\theta\) on the vertical seams, where \(j=5\) for \(H\) and
+\(j=6\) for \(O\). All are strictly below \(180\dg\). Each seam thus admits
+a common supporting plane for the two convex pieces. A segment joining
+the pieces crosses \(W\) in the inner half-plane of each of the four sides
+of \(S\), hence in \(S\). This proves convexity of the union. Each sloping
+trapezoid is parquet by trimming a small equilateral triangle at each acute
+corner to leave an equiangular hexagon. The other new facets are equiangular.
+
+Only the two bases have the seed word. At either base the ordered panel
+pair in the table is intrinsic and distinguishes the four unmarked maps.
+The reflection of the word \(H\) exchanges its two eligible edges, so marking
+the other such edge gives the same four types even for an asymmetric metric
+hexagon. The script \texttt{parquet\_one\_tilt\_closures.py} checks the
+dictionary readings and eight exact closed witnesses.
+
+\begin{thebibliography}{9}
+\bibitem{P} Yu.~A.~Pryakhin, \emph{Convex polyhedra with faces having equal
+angles or constructed of these ones}, Zap. Nauchn. Sem. LOMI \textbf{45}
+(1974), 111--112. \href{https://www.mathnet.ru/eng/znsl2750}{Original paper}.
+\bibitem{belts} Project belt censuses \texttt{parquet\_hexagon\_belts.py}
+and \texttt{parquet\_octagon\_belts.py}, with the hexagon proof in
+\texttt{parquet\_hexagon\_belts.tex}.
+\end{thebibliography}
+\end{document}

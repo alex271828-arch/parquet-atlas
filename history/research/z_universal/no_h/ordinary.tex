@@ -1,0 +1,77 @@
+\section*{An $HH$ short base with ordinary long-base ends}
+
+Suppose the preceding local conclusions hold. In particular every
+$H$ lies on a short base against a pentagon, with another $H$ at
+the other end. In the order $F,P,N,M$, where $F$ supplies the $6$,
+the folds are $i,j,k,l$, with $k<r<l<X$. Here $r<24.332$ is the
+fixed point of $\eta$. The face $N$ is a triangle. The face $M$
+is a triangle or presents a reversed leg with its own obtuse corner
+of type $H$.
+
+\begin{lemma}
+No such $F$ has ordinary vertices at both ends of its long base.
+\end{lemma}
+\begin{proof}
+We apply the two local calculations on
+pp.~36--45 of \cite{companion}. We detail which vertices may be
+apices, since a global restriction to one apex would be unjustified.
+In these calculations the only parallelogram information needed is
+that the nonpentagonal folds belong to $[x,X]$, the pentagon
+fold is $Y$, the obtuse corners are $B$ or
+reference $C$, and no short base borders a parallelogram.
+All these assertions concern individual edges. A trapezoid
+elsewhere with two apices does not change them.
+
+If the long base lies on a pentagon, use
+\emph{A trapezoid with both bases on pentagons}.
+The only possible apices requiring a test there are the following
+triangle tips. Other vertices used in the argument have a pentagon
+or an obtuse sector.
+\begin{itemize}
+\item For two lower $E$ ends, the final triangle pair has
+adjacent folds $a_0,g$ with $a_0<x$ and $g<X$.
+\item For two lower $G$ ends the vertex $Q$ has folds $q,c$
+with $q<24.34$ and $c<X$. The far end of $I|J_2$ when
+$z_0<Y$ has folds $a_0,r$ below $x$ (here $r$ is local to that
+calculation).
+\end{itemize}
+In each case $K\le K(24.34,42)<-0.54$, impossible at an apex.
+The same interval tests in \texttt{bases\_check.py} therefore
+exclude a pentagon on the long base.
+
+Let $U$ now denote the nonpentagonal face across the long base.
+Suppose $M$ is triangular. In the notation of
+\emph{The two triangles beside the short base}, $K_0$ is the
+other end of $M|N$ (called $K$ there), $R$ the other end of
+$M|F$, and $V$ the third neighbor of $M$. If $K_0$ were an apex,
+$V$ would be nonpentagonal. As $R$ is ordinary, the four
+successive nonpentagonal faces $U,F,M,V$ force $G$ with middle
+crease $l$. The flank $q$ on $M|V$ is below $X$.
+But $K(k,q)\le K(24.34,42)<-0.54$. Thus $K_0$ is ordinary.
+The argument works on either leg, also after interchanging two
+trapezoids sharing their long base. If applied to a further
+trapezoid that has one ordinary long-base end, its other end is
+ordinary by the two-apex property.
+
+In the rest of that calculation the triangular $U$ may have an
+apex at its tip, covered by \texttt{ex} in \texttt{hh\_check.py}.
+For the subsequent triangles $W,B_1$ the test \texttt{apex}
+retains the possibility of an apex whenever the two indicated
+folds do not certify $K<-1/2$. In particular the further tests
+at their tips are made only after checking this inequality.
+For the final $B_2$ pair the test \texttt{extra} likewise checks
+$K(Z(w),m(L,R_0))<-1/2$ before using the ordinary link.
+These are independent tests, so the arguments excluding both
+a triangular $U$ and a trapezoid $U$ on its long base work with
+any number of apices. It follows that $M$ cannot be triangular.
+
+Consequently both legs have reversed neighbors. At both long-base
+ends the reversed neighbor supplies a $6$ of type $H$. The face
+opposite $F$ across its long base is therefore a triangle with
+its other sides on pentagons at folds below $Y$. At its third
+corner the $D$ transfer forbids two such folds.
+\end{proof}
+
+Every $H$ would have provided just such a trapezoid, and its
+long base has either two apices or two ordinary ends. Both have
+been excluded. This finishes the rectangle-free case.

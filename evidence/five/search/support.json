@@ -1,0 +1,9 @@
+{
+  "raw": 8814,
+  "screened": 489,
+  "support": {
+    "Z possible": 382,
+    "excluded": 58,
+    "without Z only": 49
+  }
+}

@@ -1,0 +1,87 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage{amssymb,booktabs}
+\usepackage[margin=.83in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{All Q27 openings of the seventeen- and eighteen-facet control cores}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+The positive continuation control in the exceptional Q27 core search
+has two unmarked cores, of seventeen and eighteen facets. Each has ten
+vertices of cyclic type \(Q=(3,5,3,5)\), where a label \(k\) gives plane
+angle \(\pi-2\pi/k\). At each such vertex a new edge between the two
+nonpentagonal sectors can replace the concurrence of the four facets.
+All other vertices are trivalent. We count unmarked angle-labelled
+polyhedron types admitting a Q27 face.
+
+\begin{theorem}
+Every subset of the ten vertices can be opened on each core. The resulting
+families contain respectively \(112\) and \(472\) distinct unmarked Q27
+types, giving \(584\) in total.
+\end{theorem}
+\begin{proof}
+Take the facet normals and oriented directions of surviving edges from
+a verified convex realization of one expansion of each core. In each
+facet, an opening replaces a \(120^\circ\) turn by two successive
+\(60^\circ\) turns. Consequently the same directions on surviving edges
+apply at zero opening. On the seventeen-facet core the assignment of
+unit length to every such edge closes every facet. On the eighteen-facet
+core an exact positive solution uses only
+\(1,2,(1+\sqrt5)/2,(3+\sqrt5)/2\). The supplementary certificate gives
+the ordered lengths and support heights for both. Integrating these
+vectors from a root agrees on every path. For each supporting plane
+the vertices of its facet give equality and every other vertex lies
+strictly inside. This certifies both all-closed base realizations.
+
+Write the four support inequalities at a \(Q\) vertex as
+\(n_i\cdot x\le h_i\). Denote its two pentagons by \(u,v\) and the
+other two planes by \(a,b\). Every three of the four normals are linearly
+independent. Evaluate the slack of the \(v\) inequality at the intersection of
+\(u,a,b\). This gives a homogeneous linear form \(L(h)\), with coefficient
+\(1\) on \(h_v\), a positive coefficient on \(h_u\), and negative
+coefficients on \(h_a,h_b\). At the base, \(L=0\). A positive value gives
+a segment on the line of intersection of \(a,b\), bounded at its two
+ends by the pentagon planes. A zero value leaves the vertex concurrent.
+The four pentagon-to-nonpentagon normal dot products and the
+\(a,b\) dot product agree exactly with the corresponding dots of a
+\((5,6,6)\) star. Both endpoints of a new segment therefore have that type.
+
+For both cores the ten forms \(L\) have rank ten, verified by exact
+algebraic elimination. Prescribe value one for the chosen openings
+and zero elsewhere, solve for a support displacement, and multiply it
+by a sufficiently small positive scalar. Every base edge persists.
+Every strict inequality away from the ten concurrent vertices stays
+strict, while any previously infeasible independent triple intersection
+continues to violate an inequality. Trivalent vertices persist automatically.
+This gives every selected pattern. The nonpentagonal mixed facets in
+these patterns have only \(60^\circ\) and \(120^\circ\) corners and
+admit a parquet dissection by clipping small equilateral triangles at
+the acute corners. All other facets are equiangular.
+
+In either core the five eligible triangles form a cycle. Index its shared
+vertices by \(x_i\) and its private vertices by \(y_i\), where
+\(i\in\mathbb Z/5\); triangle \(i\) uses \(x_i,x_{i+1},y_i\).
+A marked triangle gives Q27 exactly when two of its vertices open.
+To avoid Q27, a pair \(x_i=x_{i+1}=0\) allows either value of \(y_i\),
+while each other pair allows exactly one value. Summing round the
+cycle gives \(\operatorname{tr}\bigl[\bigl(\begin{smallmatrix}2&1\\1&1\end{smallmatrix}\bigr)^5\bigr]
+=123\). Thus
+\(1024-123=901\) labelled choices qualify on each core.
+
+Contracting every eligible edge recovers its core and the selected
+subset. Consequently unmarked expansions are precisely the orbits of
+these choices under the angle-labelled map automorphisms. Enumerating
+the automorphisms in both orientations gives the full dihedral group of
+order ten on the first core and a single reflection together with the
+identity on the second. Each of the four nonidentity rotations fixes one
+qualifying choice. Each reflection fixes 43. Burnside's lemma gives
+\((901+4+5\cdot43)/10=112\) and \((901+43)/2=472\).
+The facet counts separate the two sets of types.
+\end{proof}
+\smallskip\noindent\small
+The exact computations are reproducible with
+\nolinkurl{research/parquet_sixty_q27_independent_core_openings.py}.
+The data are in
+\nolinkurl{q27-core-search/positive-control/opening-family-counts.json}.
+\end{document}

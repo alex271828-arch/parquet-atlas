@@ -1,0 +1,105 @@
+Write \(M=(3,4,3)\) and \(D=(3,3,4)(4,3,3)\).
+The all-quadrivalent rings on these blocks are the matchings of a
+ten-cycle, with a matched edge for each \(D\). Up to dihedral symmetry
+there are \(1,1,4,4,3,1\) with respectively \(0,1,2,3,4,5\) dimers.
+All fourteen match the folds: both block types admit the symmetric
+\(M\)-fold, \(M\) fixes that fold and \(D\) returns it.
+
+Suppose there is an \(M\). Its base fold transfer is a strictly
+decreasing involution. Thus at least one of its ends has basal
+dihedral \(\theta\le\theta_*\), the fixed fold. To see the monotonicity,
+fix the basal rays \(P,Q\) and call the two rising rays \(U,V\).
+Differentiating \(U\cdot V=c_b\) with respect to the two basal angles
+gives coefficients of the same strict sign, by the orientation
+determinants of the convex link. This argument applies also to the
+\((3,3,4)\) transfer. Write \(\pi-u,\pi-v\) for the ascending
+interior dihedrals at an \(M,D\) end, respectively, on a panel with
+basal labels \(3,3\). When the outgoing basal fold cosine is \(y\),
+the ascending cosine for a link \((3,b,k)\) is
+\[
+ (c_{10}c_k+s_{10}s_ky-c_3c_b)/(s_3s_b).
+\]
+It follows that \(0<u\le u_*,\ 0<v\le v_*\) on the chosen side:
+both ascending cosines increase strictly with incoming angle
+\(\theta\). A star denotes evaluation at the fixed fold.
+
+On a \(Z\) panel the two known sectors at the \(M\) end are \(6,4\).
+Their gap cosine is \(-s_3\cos u\le -s_3\cos u_*<c_{10}\).
+The remaining angle sum is below \(150^\circ\), hence at most
+\(144^\circ\). Thus the basal panel is a triangle. If its other end
+is \(M\), the apex gap cosine is
+\(1-2s_3^2\cos^2u\le 1-2s_3^2\cos^2u_*<c_5\), while the remaining
+sectors sum to at most \(108^\circ\). If the other end is \(D\), its
+middle facet contributes \(3\) or \(6\) at the triangle apex.
+For \(6\) the gap cosine is
+\[
+ \tfrac{s_3}2\cos u(1-\cos v)+s_3\sin u\sin v
+ \le\tfrac{s_3}2(1-\cos v_*)+s_3\sin u_*\sin v_*<1/2.
+\]
+Only \(60^\circ\) could be added. For \(3\) the cosine is
+\[
+ -\tfrac{s_3}2\cos u(1+\cos v)+s_3\sin u\sin v .
+\]
+This expression increases strictly with \(u,v\), and equals
+\(c_{10}\) at \(u_*,v_*\). Again the remaining sum is at most
+\(144^\circ\). Thus \(\theta=\theta_*\), and a single \(C_{10}\)
+is forced at the apex. The displayed comparisons are exact using
+\[
+ E=\tfrac12-\sqrt{1-c_{10}},\qquad
+ \cos\theta_*=(E-c_{10}/2)/(s_{10}s_3).
+\]
+Indeed \(\cos(\pi-u_*)=E/s_3\); the \((3,3,4)\) transfer gives
+\(\cos(\pi-v_*)\) by the ascending cosine formula.
+
+Both ends of the \(M\) now have the fixed fold. Hence the middle
+rectangle touches a forced decagon along each of the two edges
+opposite its basal vertex. These decagons are distinct, since
+two maximal facets of a convex polyhedron share at most one edge.
+At the opposite corner of the rectangle they would contribute
+\(144^\circ+90^\circ+144^\circ>360^\circ\). This eliminates all
+thirteen rings containing \(M\).
+
+For any \(D\), including one next to a trivalent corner, the gap at
+either upper corner of its basal rectangle between the rectangle's
+upper edge and the next middle-face ray lies strictly between
+\(144^\circ\) and \(150^\circ\): its cosine is
+\(c_{10}c_3+s_{10}s_3\cos\theta\), with \(\theta\) the basal
+\(3\)-edge fold at that end, and the strict \((3,3,4)\) link bounds
+give \(-s_3<c_{10}c_3+s_{10}s_3\cos\theta<c_{10}\).
+Consequently that middle face must contribute \(3\), and the upper
+fan must split.
+
+\newpage
+\heading{Why the ten corner-only faces of \(D^5\) are triangles}
+On \(D^5\) this forces all middle faces to be triangles. For details,
+each middle face already has \(3\) at the seed and at the far end of
+the rectangular panel, and so is \(T\) or \(Z\); the latter has far
+angle \(6\) at the intervening \(3,3\) panel. Let \(g\) be the ascending
+hinge cosine there. The strict folded domain gives \(-1<g<-s_3\).
+A \(Z\) basal panel with a middle \(6\) would leave a gap with cosine
+\(1/4+3g/4<c_5\) and remaining budget below \(120^\circ\).
+A triangular basal panel with two such middle \(6\)'s has less than
+\(60^\circ\) available but its two rays are distinct. With exactly
+one middle \(6\) the apex gap has squared chord \(3/4+9g^2/4>2\);
+only a pentagon can fill it. This fixes
+\[
+  g=-\sqrt{5-8c_5}/3.
+\]
+Write \(x,y\) for the basal fold cosines on the triangular and
+rectangular panels; \(y=(s_3^2g+c_3^2)/s_{10}\), and the reversed
+\(D\) link gives \(x\). In a unit direction model take the left lower
+corner at the origin, the right one at \((1,0,0)\), and the apex and
+upper left rectangle corner at
+\[
+ H=(1/2,s_3x,s_3\sqrt{1-x^2}),\qquad
+ L=(s_{10}y,-c_{10}y,\sqrt{1-y^2}).
+\]
+The middle triangle has edge direction \(w=L-H\); the middle trapezoid
+supplies the parallel ray \(z=(-L_x,L_y,L_z)\) at \(H\).
+Both are unit and \(w\cdot z=c_5\). Therefore the pentagon supplies
+\(p=z-2c_5w\) at \(L\), while the other exposed rectangle ray is
+\(v=(c_{10},s_{10},0)\). Exact comparison gives
+\(-167/1000<p\cdot v<-166/1000\). The sectors already present at
+\(L\) contribute \(90^\circ+60^\circ+108^\circ\); the gap could only be
+\(60^\circ\) or \(90^\circ\). This excludes the last possible middle
+trapezoid.

@@ -1,0 +1,422 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[margin=0.93in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\dg}{^\circ}
+\title{Removing all rectangles with eleven or twelve pentagons}
+\date{}
+\begin{document}
+\ifdefined\startpage\setcounter{page}{\startpage}\fi
+\raggedbottom
+\maketitle
+Let $P$ be an equiangular pentagon, $R$ a rectangle, $T$ an equilateral
+triangle, $A$ a parallelogram with angles $60\dg,120\dg$, and $Z$ a
+trapezoid with angles $60\dg,60\dg,120\dg,120\dg$ in cyclic order.
+All facets are maximal and all corners are extreme vertices.
+\begin{theorem}
+Suppose a convex three-polyhedron has only these five face types, at least
+one $Z$ and either eleven or twelve pentagons. If it has any rectangles,
+they form one closed belt of ten rectangles joined along opposite sides. Translating
+the two caps together removes this belt and preserves all other facets and
+their angles. Any simultaneous contraction on the resulting polyhedron
+that keeps the $P,T,A$ sides and long bases at unit length and collapses
+the short base or both legs of each $Z$ lifts to such a contraction of the
+original by collapsing the shared rectangle sides. If the former zero edges
+are a matching, so are the latter. In fact each cap contracts directly
+to a pentagonal rotunda or its axial augmentation.
+\end{theorem}
+The only combinatorial search concerns two possible exceptional vertices
+when there are eleven pentagons. The checker uses only the face angles.
+
+\section*{Ordinary corners}
+At a vertex on $j$ pentagons the defect in degrees is $12j+30h$ with
+$h\ge0$ integral. Indeed $j\le3$ and if $j=3$ no other angle fits.
+For $p$ pentagons, $\sum h=24-2p$. A corner with $h=0$ is ordinary.
+An ordinary rectangle corner has precisely the angles
+$90\dg,90\dg,108\dg,60\dg$. The two rectangles there either share a side
+or have a point contact, meaning that they intersect just at that vertex.
+Two rectangles belong to the same component if joined by a chain of
+contacts of either kind.
+
+Use exterior folds, zero for flat continuation, and set
+\[
+ a=\tfrac12,\qquad s=\sin60\dg,\qquad b=\cos108\dg=(1-\sqrt5)/4,
+ \qquad d=\sin108\dg.
+\]
+A side between a rectangle and a $60\dg$ sector has fold $\lambda$.
+A side between a rectangle and a pentagon has fold $\eta$.
+We give the calculation showing how these folds determine one another
+at each ordinary corner.
+
+\medskip\noindent\textbf{Shared side.}
+Let $r$ be the unit ray along the shared side, $u,v$ the two perpendicular
+rim rays bordering $108\dg,60\dg$ respectively, and $c$ the ray between
+these sectors. Then $c\cdot u=b$, $c\cdot v=a$. The projection of $c$
+to $r^\perp$ lies strictly inside the angle $\beta$ between $u,v$
+by the supporting planes of the rectangles. We have $c\cdot r=-x<0$
+since otherwise $c$ is a positive combination of other rays. Thus
+\[
+ x=s\cos\lambda=d\cos\eta,\qquad
+ \cos\beta=ab-sd\cos\theta,
+\]
+where $\theta$ is the fold on $c$. The rectangle-to-rectangle fold
+is $180\dg-\beta$. The two angles from the projection to $u,v$
+add to $\beta$. Consequently, writing $q=1-x^2$,
+\[
+ q\cos\beta=ab-\sqrt{(q-a^2)(q-b^2)}.
+\]
+Here $q>a^2$ and $\cos\beta<b/a$. Conversely the two scalar products
+with $u,v$ specify the projected vector and hence $q$. Thus any one
+of the four folds determines all four.
+
+\medskip\noindent\textbf{Point contact.}
+Let the rays bordering the $60\dg$ sector be $t_1,t_2$ and those
+bordering $P$ be $r_1,r_2$, with $t_i\perp r_i$ in $R_i$. Put
+$C_i=\cos\lambda_i$. In the frame formed by $t_1,r_1$ and the
+inward normal of $R_1$,
+\[
+ t_2=(a,-s C_1,z),\qquad r_2=(-s C_2,b,w),\qquad z,w>0.
+\]
+Orthogonality gives $a C_2+b C_1=zw/s>0$ and similarly
+$a C_1+b C_2>0$. Since $a>|b|$, both $C_i$ are positive.
+The dot products give $d\cos\eta_1=s C_2$ and
+$d\cos\eta_2=s C_1$. Resolving $r_1,r_2$ parallel and normal to the
+plane of the $60\dg$ sector gives
+\[
+ b=-\tfrac12\cos\lambda_1\cos\lambda_2+
+           \sin\lambda_1\sin\lambda_2.
+\]
+The right side is strictly increasing in each fold on $(0,90\dg)$.
+Thus one known fold again determines all four.
+
+\section*{Propagation from a point}
+Suppose there is a point contact between two rectangles all of whose
+vertices are ordinary. Both sides of the $60\dg$ sector at this contact
+must end with $60\dg$ because their other endpoints are ordinary rectangle
+corners. Hence this sector belongs to a triangle $T$. All vertices
+of $T$ are ordinary. Its remaining side touches either $R$ or $P$.
+In the first case the monotone point-contact equation holds for all
+three pairs of its folds, making them equal. In the second case the
+remaining side has the same fold $\theta$ at both ends, so the
+shared-side equations again make the two rectangle folds equal.
+We obtain
+\[
+ \cos^2\lambda=2(1-b)/3,\qquad
+ \cos^2\eta=1/(2+2b).
+\]
+These positive cosines are consistent with both corner equations.
+At a shared side they yield $x^2=(1-b)/2$ and $\cos\beta=-2/\sqrt5$.
+The uniqueness proved above propagates these constants through every
+ordinary rectangle corner reachable from this pair by following rectangle
+sides and contacts. In particular, wherever there is a shared side at
+such a corner,
+\[
+ H=\tfrac b2+sd\cos\theta=b+2/\sqrt5>\tfrac12.
+\]
+
+Consider a rectangle with two ordinary endpoints on a side bordering
+a $60\dg$ sector at each end. The neighbor there is $T$ or the long base
+of $Z$. If the side of $Z$ is long, at an endpoint with a shared rectangle
+side its leg must meet $P$. At the opposite end of that leg the two
+outer rays of the $120\dg$ and $108\dg$ sectors have dot product
+$-b/2-sd\cos\theta=-H<-1/2$. The remaining sectors total at most $120\dg$,
+a contradiction by the spherical triangle inequality. At a point contact
+between ordinary rectangles the face must be $T$, as above.
+Likewise, a $T$ touching just one rectangle on the indicated side must
+have pentagons across both remaining sides. At their common vertex
+those two folds $\theta$ give outer pentagon rays with dot product
+$1-2H^2<1/2$. Indeed these rays are symmetric in the bisector plane of
+the triangle and their signed transverse components have magnitudes $H$.
+The remaining angles total at most $60\dg$, again impossible.
+
+Thus in a component consisting entirely of ordinary rectangles, any
+point contact forces each $60\dg$ neighbor to be a triangle with two or
+three rectangle neighbors. Follow any pentagon adjacent to a rectangle.
+At each endpoint of such a side the next side is on another rectangle
+or a triangle touching two rectangles. Across the latter side the far
+endpoint is again a shared-side rectangle corner with the next pentagon
+side on a rectangle. By following the whole pentagon, every side is
+accounted for. The rectangles and their neighboring triangles and
+pentagons are therefore closed under edge adjacency. They form the
+whole polyhedron, contradicting the presence of $Z$.
+
+\section*{Exceptional rectangle corners}
+Here $p=11$. We describe the two finite checks in \texttt{rectangles.cpp}.
+At a rectangle corner, remove its own $90\dg$ sector. The possible
+multisets of remaining angles are
+\[
+\begin{array}{cl}
+ h & \text{angles in degrees}\\ \hline
+ 0 & (108,90,60)\\
+ 1 & (90,90,60),(60,60,60,60),(120,60,60),(120,120),\\
+   & (108,120),(108,60,60),(108,108)\\
+ 2 & (108,90),(60,60,90),(120,90).
+\end{array}
+\]
+This is direct enumeration with positive defect. On each rectangle side
+the pair across it is one of $(60,60),(60,120),(120,60),(120,120),
+(90,90),(108,108)$. Choose four such pairs and a row at each corner,
+requiring $\sum h\le2$ and compatibility of the two bordering values
+$l,r$ with the multiset. This gives 914 oriented rows.
+
+Put the rectangle rays along the positive $y,x$ axes with the body
+on the positive $z$ side. For exterior folds $L,F$ on those axes, the
+next rays are
+\[
+ U=(-\sin l\cos L,\cos l,\sin l\sin L),\qquad
+ W=(\cos r,-\sin r\cos F,\sin r\sin F).
+\]
+Require $U_zW_x-U_xW_z\ge0$ and $U_yW_z-U_zW_y\ge0$ by support.
+The target for $U\cdot W$ is 1 for no intervening sector, its cosine
+for one, and $[-1/2,1]$ for two $60\dg$ sectors.
+Divide the cosine range $[-1,1]$ into 256 equal closed cells. Retain each
+pair of cells unless the interval bounds contradict a requirement.
+All arithmetic rounds outwards to multiples of $2^{-20}$ and square roots
+use checked integer bounds. Require a cyclic walk through the four tables,
+with one common cell on each side. This permits 346 rows. Of these, 18
+are ordinary and all 328 others have two adjacent $h=1$ corners.
+
+Every rectangle through either exception must therefore contain their
+common side. At each exception the number of incident rectangles is odd
+by the angle sums and at most two by the side. There is just one
+exceptional rectangle $R_*$, and 264 rows remain.
+It has at most one shared rectangle side, opposite the exceptional side.
+Consequently its component has a point contact, since paths of shared
+sides have two ends, each ordinary end having two point contacts.
+In fact there is a point contact between ordinary rectangles, since
+a rectangle receiving a point contact from $R_*$ has a second point
+contact with a different rectangle. More explicitly, from every ordinary
+rectangle of this component one can follow shared sides to an ordinary
+end (or start with an isolated ordinary rectangle). Such an end has
+at least one point contact away from $R_*$. Therefore the propagation
+argument applies to all ordinary corners of $R_*$ too.
+
+Restrict the three sides of $R_*$ with ordinary endpoints using the
+computed cosine of the corresponding fold, leaving the exceptional side
+unrestricted. The same 256-cell test now leaves 104 rows. The side
+opposite the exceptional side borders $Q=P$ or $R$ and both intervening
+sides have neighboring angle pairs $(60,60)$.
+
+Write the two intervening sides as $oe,o'e'$ with $o,o'$ ordinary
+and $e,e'$ exceptional. If $Q=R$, the flanks at $oe,o'e'$ touch
+pentagons along their legs or triangle sides from $o,o'$, excluding
+$Z$ by the $-H$ inequality. If $Q=P$, the corner $o$ is a point
+contact, in which the $60\dg$ face has a second side on an ordinary
+rectangle. Both sides of this face end with $60\dg$, so it is a triangle,
+and likewise at $o'$. Denote the two triangles by $oea,o'e'a'$.
+These triangles are distinct by proper face intersection.
+For $Q=R$, their sides $oa,o'a'$ touch pentagons.
+For $Q=P$, their sides $oa,o'a'$ touch ordinary rectangles, and
+$ea,e'a'$ must touch pentagons by the ordinary vertices $a,a'$,
+since neither tip can meet a second rectangle.
+
+Every other triangle bordering this component on a side with an ordinary
+endpoint has at least two
+rectangle neighbors. Indeed, point contacts of ordinary rectangles
+and corners with shared rectangle sides were already treated, and
+the two remaining point contacts, if any, are those of $R_*$.
+Follow the pentagon incident with the first flank triangle along its
+specified side, starting at the endpoint adjacent to a rectangle side
+of the pentagon (at $o$ for $Q=R$ and at $a$ for $Q=P$).
+The continuation through rectangle sides and two-rectangle triangles
+is forced, as in the ordinary case. It must reach the other flank because
+the far end of the starting side cannot continue this walk, since
+for $Q=R$ its endpoint $a$ lies across a triangle side $ea$ having
+no rectangle neighbor, and for $Q=P$ its endpoint $e$ has just the
+one rectangle $R_*$ and an intervening $60\dg$ sector.
+For clarity in the first case, if the next pentagon side at $a$
+were on a rectangle then the link at $a$ would contain $P,T,R$, hence
+another $R$, forcing $ea$ to border a rectangle, impossible.
+Thus the two indicated sides are on one pentagon.
+When $Q=R$ it contains $o,o'$, whose side already meets $Q$. When
+$Q=P$ it contains $e,e'$ and must share $ee'$ with $R_*$. Together
+with $oea$ this closes the star at $e$ with only $R_*,P,T$, impossible
+for $h=1$. This excludes all exceptional rectangle corners.
+
+\section*{Removing a closed belt}
+Every remaining rectangle meets exactly two others on opposite sides.
+A component forms a cycle with equal parallel shared sides. Orient
+these sides along a vertical direction. The orthogonal projection of
+each rectangle is a segment on a supporting line, and consecutive
+segments are on distinct lines. The resulting cycle traverses the
+boundary of the convex projection. Indeed consecutive intersections
+are extreme points, and two distinct generating edges cannot project
+to the same point since the fiber over an extreme point is a face.
+There is only one belt. For any direction perpendicular to its generators
+the maximizers form a whole belt facet or one of its generating edges.
+Two belts would have such a direction in common and thus intersect.
+The top and bottom rims are congruent horizontal polygons. Every
+other facet has nonvertical supporting plane, as a vertical facet
+would project to a side already occupied. The upper and lower caps
+are graphs of concave and convex functions. Translate so their
+boundaries agree. The upper graph is strictly above the common rim
+plane over the interior, and the lower strictly below it. Otherwise
+a graph is flat throughout, contrary to the two sectors at each rim
+vertex. This gives a convex polyhedron preserving both caps and their
+distinct facet normals.
+
+Each rim edge borders $P,T$ or a long base of $Z$ and hence has
+auxiliary length one. The removed belt can be assigned zero vertical
+lengths consistently. At any original rim vertex the acute sector,
+if on $Z$, has a leg on $P$ and therefore its short base collapses,
+away from this vertex. No other selected edge touches a belt
+generator. Thus the matching property lifts as claimed.
+\section*{The number of rectangles}
+In fact a nonempty belt contains exactly ten rectangles. At its rim, sides
+bordering $P$ alternate with sides bordering a $T$ or the long base of a $Z$.
+The shared-side identities propagate a single $\beta$ all the way around
+the rim via $\lambda,\eta$. Thus for $n$ rectangles the rim is equiangular
+with $\beta=180\dg-360\dg/n$. Since $\cos\beta<b/a$ and $n$ is even,
+$n\ge8$. In this section put
+\[
+ H=b/2+sd\cos\theta=b+\cos(360\dg/n).
+\]
+In particular $0<H<1$. At a bordering triangle the formula $1-2H^2$
+at its opposite vertex now gives exactly $1/2$ or $1$, according as
+the remaining sector is $60\dg$ or absent. Hence a triangle forces
+$H=1/2$, i.e. $n=10$. At a bordering trapezoid the outer-ray dot
+$-H$ at either far leg endpoint is at least $-1/2$, so $n\le10$.
+
+If $n=8$, every acute neighbor is therefore a trapezoid. There is at most
+one nonordinary vertex since all rectangle corners are ordinary and odd
+$h$ requires a rectangle. Choose a rim pentagon avoiding that vertex.
+There are eight distinct rim pentagons as the two caps are separate and
+each pentagon meets its rim plane in just one side. At most three pentagons
+can meet any given vertex.
+
+The two adjacent trapezoids share their respective legs with this
+pentagon. At the far end of either leg the other sectors total $120\dg$
+or consist of one pentagon. The dot product $-H$ is neither $-1/2$
+nor $b$, so there are two $60\dg$ sectors. Write $f$ for the exterior
+fold on the next side of our pentagon, and put $C=\cos f$. In the
+frame with pentagon rays $(1,0,0)$ and $e=(b,d,0)$ and the body
+on the negative $z$ side, the next two rays are
+\[
+ u=(-1/2,-s\cos\theta,-s\sin\theta),\qquad
+ v=(b/2-ds C,d/2+bs C,-s\sin f).
+\]
+The equation $u\cdot v=1/2$ becomes $A_0 C+B_0\sin f=D$ where
+\[
+ A_0=ds/2-3b\cos\theta/4,\quad B_0=3\sin\theta/4,\qquad
+ D=(1+H)/2.
+\]
+Since $v'=v\times e$, the derivative is $u\cdot(v\times e)>0$ by
+strict support of the facet between $v,e$. Thus
+\[
+ C=\frac{A_0D+B_0\sqrt{A_0^2+B_0^2-D^2}}{A_0^2+B_0^2}
+ \in(0.9609,0.9611).
+\]
+The same $C$ applies on both sides at the last pentagon vertex.
+Write $l,r\in\{60\dg,120\dg\}$ for the two neighboring angles there.
+The outer-ray dot is
+\[
+ b\cos l\cos r-ds C(\cos l+\cos r)
+       +s^2\bigl(1-(1+b)C^2\bigr).
+\]
+In order of increasing $l+r$ the bounds are $(-0.60,-0.59)$,
+$(0.34,0.36)$ and $(0.98,0.99)$. All decimal bounds here follow
+by interval substitution using
+$2.23606797<\sqrt5<2.23606798$,
+$0.70710678<1/\sqrt2<0.70710679$,
+$s\in(0.86602540,0.86602541)$, $d\in(0.95105651,0.95105652)$
+and rounding square roots outwards to eight places.
+In every case the separation exceeds $240\dg-l-r$, the greatest possible
+total of the remaining angles. This excludes $n=8$.
+
+\section*{What lies above the ten rectangles}
+The caps can also be determined directly. We describe the upper one.
+Write $P_i$ for the five rim pentagons in cyclic order and $q_i$ for
+the vertex of $P_i$ opposite the rim edge. The rim face $L_i$ between
+$P_i,P_{i+1}$ is a triangle or a trapezoid with long side on the rim.
+Here $H=1/2$.
+
+If $L_i=T$, its remote tip has the two neighboring pentagons with
+outer rays $60\dg$ apart. The remaining gap consists of a single
+$60\dg$ sector of a face $K_i$. If $L_i=Z$, both remote corners have
+outer rays $120\dg$ apart. The remaining sectors total at most
+$120\dg$, so there is exactly one $120\dg$ sector at each. Equality
+in the spherical triangle inequality would put an intervening edge
+ray inside the cone spanned by the two outer rays. Consequently the
+face $K_i$ across the short base is another trapezoid on that same
+short base. In either case $K_i$ shares the next edge of each neighboring
+pentagon, ending at $q_i,q_{i+1}$.
+
+Here are the necessary directions without any assumption on side lengths.
+Let $z$ be vertical up, $n_i$ the horizontal outward normal to the
+rim side of $P_i$ and $t_i$ the horizontal unit tangent in cyclic order.
+For $C=\cos36\dg$, $S=\sin36\dg$, the two rays in $P_i$ from $q_i$
+are
+\[
+ u_i^\pm=-S(-n_i+2z)/\sqrt5\ \pm C t_i,
+\]
+where the plus sign points toward $K_i$. This follows from
+$\cos\eta=2/\sqrt5$ at $n=10$ and the angle $108\dg$ at $q_i$.
+Define
+\[
+ e_i^\pm=-S n_i\pm C t_i,\qquad
+ w_i=e_i^\pm-u_i^\pm=-S(1+1/\sqrt5)n_i+(2S/\sqrt5)z.
+\]
+The five-fold directions give
+\[
+ |w_i|=1,\qquad e_i^+=-e_{i+1}^-=w_i-w_{i+1},\qquad
+ u_i^+=-w_{i+1},\qquad u_{i+1}^-=-w_i.
+\]
+The plane of $K_i$ therefore spans $w_i,w_{i+1}$. At $q_i$ its next
+ray is $e_i^+$ if its angle there is $60\dg$, and $w_i$ if its angle
+is $120\dg$. In each case the other turn would be outside the supporting
+half-space of $P_i$. The corresponding alternatives hold for $K_{i-1}$.
+
+The two angles of $K_{i-1},K_i$ at $q_i$ must agree. In the mixed
+case the remaining rays $e_i^\pm,w_i$ are $60\dg$ apart with at most
+$60\dg$ left, and the intervening facet would be coplanar with the
+$60\dg$ neighbor. If both angles are $120\dg$, the common outgoing
+edge points along $w_i$. If both are $60\dg$, the remaining rays
+$e_i^-,e_i^+$ are $108\dg$ apart. Two $60\dg$ sectors between them
+would require their separating ray to be either $w_i$ or its reflection
+in the horizontal plane. The former lies in the two neighboring planes.
+The latter is interior to the cone generated by $e_i^\pm,u_i^\pm$,
+since it equals
+$(1/2+1/\sqrt5)(e_i^-+e_i^+)+(u_i^-+u_i^+)/2$. Thus the gap is one horizontal pentagon.
+
+Call an index high when its two angles are $120\dg$. If both $i,i+1$
+are high then $L_i=T$ and $K_i=A$. In particular the edges along
+$w_i,w_{i+1}$ end at the same vertex. If a non-high index $i-1$
+precedes these two, $L_{i-1}=T$ and $K_{i-1}=Z$. Its fourth vertex
+$y$ is that same end of the edge along $w_i$, and lies on the horizontal
+pentagon through $q_{i-1}$. From $y$ the next horizontal pentagon ray
+after $e_i^-$ is $e_i^+$ because the previous vertex
+$q_{i-1}$ already has the two rays $e_{i-1}^-,e_{i-1}^+$, and the
+turn through $72\dg$ repeats with the same sign. But $e_i^+$ and the ray
+$-w_{i+1}$ from $y$ toward $q_{i+1}$ are $60\dg$ apart. At $y$ the
+three sectors already present have angles $108\dg,120\dg,60\dg$.
+The remaining facet of angle $60\dg$ would lie in the plane of $K_i$.
+This is impossible.
+
+If all indices are high, the five parallelograms meet at a common apex.
+This cap is the rotunda with the axial pentagon replaced by its
+pentagonal pyramid and the five coplanar triangle pairs merged.
+Otherwise all high indices are isolated. Every high $i$ gives two
+trapezoids $K_{i-1},K_i$ on the same short base along $w_i$. All
+horizontal pentagons are on one upper supporting plane and hence
+coincide. Its five vertices are the non-high $q_i$ and the upper ends
+of the high edges. These faces fill the cap. Collapse all paired short
+bases, both at high indices and at any trapezoidal $L_i$. Each pair
+becomes two triangles meeting at a point, and the cap becomes the
+pentagonal rotunda. The chosen edges are disjoint because a high
+index requires triangular rim faces on both sides. Thus no hypothesis
+on the rectangle-free case is needed for this branch.
+
+For twelve pentagons both caps reduce to rotundas. For eleven exactly
+one reduces to the augmented cap. After removing the belt, the two
+relative alignments give the orthobirotunda or icosidodecahedron,
+respectively their axial augmentations. The resulting unit model
+is a convex limit of the original since the selected zero and unit lengths
+close each face in its original oriented directions, so they integrate
+on the sphere. Along the linear interpolation of lengths before the
+endpoint, all edge directions stay fixed and every generic linear
+functional keeps its increasing paths to the old maximum. Hence all
+support inequalities persist, weakly at the endpoint. The surviving
+pentagons with distinct normals ensure a three-dimensional limit.
+
+\end{document}

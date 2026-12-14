@@ -1,0 +1,92 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\newtheorem{proposition}{Proposition}
+\title{Closing a parquet face tree and filling its complementary disks}
+\date{}
+\begin{document}
+\maketitle
+
+An oriented face table specifies an angular word for every corner star of
+the face. For an oriented side let its letter be the two cyclic star words,
+starting at the present face at each end. Gluing another face at that side
+determines its letter uniquely: reverse the endpoints and rotate each word
+one place onto the opposite face. Denote this involution by $s\mapsto\bar s$.
+A complete target supplies one such table row at each face.
+
+\begin{proposition}
+Cut a spherical map along the primal edges whose duals lie outside a spanning
+tree of its dual. The resulting disk has $2(V-1)$ boundary darts.
+Its paired boundary darts have mutually inverse letters and are noncrossing.
+For a disk with prescribed boundary letters there exists a noncrossing
+pairing respecting the letters exactly when successive free cancellation
+reduces its boundary word to the empty word.
+\end{proposition}
+\begin{proof}
+Gluing the face disks along the edges of the chosen tree gives a disk by
+induction. Its boundary has $2E-2(F-1)=2(V-1)$ darts. The edges omitted
+from the dual tree form a primal spanning tree: a primal cycle would
+disconnect the dual tree by separation in the sphere, and the forest has
+$V-1$ edges. Following the contour of a narrow neighborhood of the primal
+tree visits each of its edges twice, with nested or disjoint intervening
+subtrees. Therefore the pairing is noncrossing.
+
+A nonempty noncrossing pairing always has a consecutive paired couple.
+Removing it preserves the property. Conversely free cancellation records
+such consecutive couples and their removal order reconstructs a noncrossing
+pairing. Free reduction has a unique reduced normal form for this alphabet;
+this follows either by the stack algorithm or by observing that the only
+overlapping reductions are $s\bar s s\to s$. This argument includes
+self-inverse letters.
+\end{proof}
+
+All actual pairings are enumerated by matching the first dart to every
+compatible odd-distance dart and recursing on the two intervals. A pair
+identifies endpoints in reverse order. After the pairings one checks the
+number of distinct vertices, the cyclic degree and word at each vertex,
+the facet graph, the contact pattern, and the geometry. Periodic angular
+words could otherwise wind more than once. The disk pairing test is exact
+for its letter constraint. It requires these further map checks for the
+parquet enumeration. A blind triangle-only pilot on 4, 5 and 6 vertices
+gave the same canonical map sets as an independent planar-triangulation
+generator. At six vertices, even after degree colouring, there were
+2,478,888 complete tree descriptions, of which 417,912 passed free reduction
+and 2 distinct maps survived the topological checks.
+
+\section*{A join on a current partial map}
+A connected genus-zero partial map has complementary disks after taking
+a regular neighborhood. At a repeated rim vertex retain its separate
+boundary visits and its common original label. If the partial already
+has all the final vertices, each disk fills by a dissection of this
+boundary polygon into triangles and quadrilaterals. The unique tile at
+the last-to-first side gives two or three smaller boundary intervals.
+Forbid loops, existing chords and repeated vertices in a tile. Recheck
+incidences in the resulting sphere so that two copies of one rim vertex
+or two distinct disks cannot produce a spurious facet intersection.
+
+During interval recursion all vertices other than the two endpoints of
+the interval are settled as far as that interval is concerned.
+Track at each endpoint the multiset of its new angles, each drawn from
+$60^\circ,90^\circ,120^\circ$. A new triangle has just one marking;
+try all seven cyclic whole-face markings of a new quadrilateral.
+When the two sides of an internal corner meet, add their endpoint
+multisets and the tile corner, then use its defect and its actual old
+face domains. For a vertex with several gaps the check may allow other
+gaps their minimum number of future corners; exact consistency follows
+at terminal verification. Record the least total excess for each pair
+of endpoint multisets, charging a vertex with multiple gaps only at the
+final check. To enumerate a marked filling, trace all productions compatible
+with a supported endpoint pair. Remaining old $Q$ variables are resolved
+at a closed sphere and the canonical marked map codes are checked.
+
+For $k$ disconnected initial components one can still use negative disk
+tests. Form a bipartite graph with a vertex for each ribbon component and
+each global complementary region and one edge for each boundary walk.
+It is a tree, since all regions and all components have genus zero and
+the assembled surface has Euler characteristic two. Thus the sum of
+$\deg(R)-1$ over regions is $k-1$. At most $2(k-1)$ walks can belong
+to regions of degree at least two. A boundary for which no zero-interior
+filling exists must otherwise take its own new vertex. If $n$ of the
+target $V$ vertices already occur, more than $2(k-1)+V-n$ failed walks
+exclude the partial map.
+\end{document}

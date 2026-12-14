@@ -1,0 +1,161 @@
+\section*{The free trivalent vertices}
+
+There is now at least one pentagon, all pentagon corners are
+ordinary and a free nonapex is present. We work solely with
+incidences and the spherical tiling. Put
+\[
+    I=333,\quad N=366,\quad Q=3333,\quad F=3336 .
+\]
+These are all possible free nonapices. Their costs are
+$3,1,2,1$ respectively. In this section we remove $I,N$
+from consideration.
+
+Use the ordinary endpoint estimates and \emph{Every spoke
+bounding a free $6$ reaches another free vertex} from the
+eight-pentagon paper. The proofs of these facts do not use
+the four-unit bound there. Recall that $\beta=180-\alpha$.
+At $I$ the folds are all $\beta$. At $N$ they are $\alpha$
+on the two sides of its acute sector and $\beta$ between its
+obtuse sectors. An edge off pentagons of fold $\beta$ therefore
+has both ends among $I,N,Q_*$, where $Q_*$ denotes a $Q$ with
+alternating folds $\beta,\delta$ and $\delta=38.942\ldots$ by
+the four-acute link. Indeed ordinary ends have folds below $73$
+off pentagons and both an apex and an $F$ have folds strictly
+below $\beta$.
+
+\subsection*{A simultaneous contraction}
+If the $\beta$ edge at $N$ leads to another $N$, both incident
+faces are trapezoids presenting their short bases. In the normal
+tiling erase the common side of the two spherical triangles.
+At each endpoint two angles of $60$ combine to give $120$.
+The union is the convex four-sided cell of a $Q$ with all
+folds $\alpha$. The triangles are precisely the two halves of a
+regular octahedral vertex cell along its diagonal of length $\beta$.
+
+These pairs are disjoint, and each shortened face loses only
+its unique short base, becoming a triangle. The resulting
+tiling still has proper incidences, since the new cells are
+strictly convex spherical polygons in open hemispheres meeting
+edge to edge. The sum of the costs is unchanged. A free
+nonapex survives, and all pentagons survive. We allow the
+possibility that no trapezoid survives. From now on there
+is no $N,N$ edge at $\beta$.
+
+\subsection*{A triangular rim of $Q_*$ vertices}
+Suppose a cycle of three $Q_*$ vertices with edges at $\delta$
+bounds on one side either a pyramid with tip $I$ or a triangular
+frustum with three $N$ vertices at the top. Then the other side
+is one of the same two caps. Indeed opposite each rim edge the
+face has acute ends with both flanks at $\beta$. A triangle
+requires $I$ at the tip, and a trapezoid requires $N$ at both
+upper corners. The choice propagates since at each rim vertex
+there is a single spoke on this side. In the frustum case the
+three upper corners have one acute sector left apiece, making
+the top triangle. The resulting sphere has no pentagon.
+
+\subsection*{Neighbors of $Q_*$}
+An edge $UV$ of fold $\beta$ cannot join $N$ at $U$ to
+$Q_*$ at $V$. First suppose one incident face is a
+parallelogram $UVWO$. Its opposite obtuse corner $W$ has
+fold $\delta<\alpha$ on $VW$, so is ordinary. Its two
+sides in the face are off pentagons since $O$ is free by
+the spoke from $U$. Thus $W$ is $C=5363$. The next edge at
+$W$ across $VW$ is mixed at a fold $j$ with
+$\ell(j)=\delta>\ell(Y)$, hence $j<Y$. The face there is
+acute at $V,W$ and at the far end of the mixed side. This
+triangle sends the opposite fold $\beta$ at $V$ to an
+ordinary vertex, impossible.
+
+Thus both faces must be trapezoids with $UV$ a leg. The two
+short bases at $U$ have fold $\alpha$, so their other ends
+are again $N$, since they are free and obtuse. The face
+between the bases has three acute sectors and is a triangle.
+The other legs at these two new vertices have fold $\beta$,
+and end at $Q_*$ since they border a long base at $\delta$.
+Trivalence above forces the third trapezoid between the same
+two legs. We obtain the forbidden triangular frustum.
+
+Nor can $I$ meet $Q_*$ at fold $\beta$. Both incident faces
+have acute ends and flanks $\beta,\delta$. A trapezoid would
+have an upper $N$ at the first leg, forcing $N$ at the other
+upper corner and equal leg folds. A triangle forces $Q_*$
+at the tip, which receives $\beta,\delta$. This repeats on
+all three faces at $I$ and gives the forbidden pyramid.
+
+\subsection*{Counting the neighbors of $I$}
+Consequently every $N$ points along its $\beta$ edge to an
+$I$, and every $I$ has just $I,N$ neighbors. At an $I$
+any two neighbors lie in a common face with it. Two $I$
+neighbors give a triangle and two $N$ neighbors give a
+parallelogram, by the angles. One of each gives a trapezoid
+with a second $N$ at the other end of its short base.
+
+In the parallelogram the opposite acute corner receives
+$\alpha,\alpha$ along two spokes from free obtuse sectors.
+It is free and is either $N$ or a $Q$ with all folds $\alpha$.
+An apex cannot have two consecutive folds at least $\alpha$,
+and $F$ never has fold $\alpha$.
+Let $d$ count the $N$ neighbors of the chosen $I$.
+\begin{itemize}
+\item For $d=0$ three triangles force a fourth and close a
+tetrahedron. For $d=1$ the three $I$ vertices form a triangle.
+Two trapezoids rise from its sides. The third side must also
+carry a trapezoid, since its incident legs end at $N$.
+The three upper $N$ vertices close with a triangle.
+Neither sphere contains a pentagon.
+\item For $d=2$ the two trapezoids meet along the edge to
+the second $I$. They give four distinct $N$ vertices, as each
+has a unique $\beta$ edge and the faces meet properly.
+The two $I$ and four $N$ already cost ten. The corner opposite
+the chosen $I$ in the parallelogram is distinct from those
+vertices since otherwise a trapezoid would meet the
+parallelogram beyond their shared edge. A $Q$ costs two, and
+another $N$ would require a third $I$ since both existing
+$I$ links are full. Either exceeds the available $12-p\le11$.
+\item For $d=3$ the three opposite corners of the parallelograms
+are distinct, again by proper intersections. They cost six if
+all are $Q$. Otherwise at least one new $I$ must also occur,
+so together with it they still cost at least six. The initial
+$I$ and its neighbors already cost six.
+\end{itemize}
+Thus no $I$ occurs and no $N$ remains after contraction.
+
+\begin{center}
+\begin{tikzpicture}[line cap=round,line join=round,scale=1.03]
+\foreach \i in {0,1}{
+ \begin{scope}[xshift=\i*7.3cm]
+ \coordinate (l) at (-1.87,0);
+ \coordinate (r) at (1.87,0);
+ \coordinate (u) at (0,1.20);
+ \coordinate (v) at (0,-1.20);
+ \fill[Sea!12] (l)--(u)--(r)--(v)--cycle;
+ \ifnum\i=0
+ \fill[Clay!13] (l)--(v)--(r)--cycle;
+ \draw[Clay,very thick] (l)--node[midway,fill=white,inner sep=1pt] {$\beta$}(r);
+ \node at (0,.51) {$N$};
+ \node at (0,-.51) {$N$};
+ \node[left] at (l) {$Z_1$}; \node[right] at (r) {$Z_2$};
+ \else
+ \node at (0,0) {$Q$};
+ \node[left] at (l) {$\triangle$}; \node[right] at (r) {$\triangle$};
+ \fi
+ \draw[OCEAN,thick] (l)--node[above left] {$\alpha$} (u)
+ --node[above right] {$\alpha$} (r)--node[below right] {$\alpha$} (v)
+ --node[below left] {$\alpha$}(l);
+ \foreach \a in {l,u,r,v} \fill[OCEAN] (\a) circle(1.6pt);
+ \end{scope}
+}
+\draw[->,OCEAN,thick] (2.75,0)--(4.55,0);
+\end{tikzpicture}
+
+\small The contraction on the normal sphere. Each end of the erased
+diagonal combines two $60$ angles. In the original map each of
+the two trapezoids becomes a triangle.
+\end{center}
+
+\subsection*{Why there is no need to reverse this move yet}
+The new $Q$ carries four identical folds, a restriction on the link
+we retain even if the intermediate map cannot be realized with
+positive edge lengths. We will exclude this particular link at
+the end. First we must dispose of $F$, the only possible source
+of an obtuse sector off the pentagons.

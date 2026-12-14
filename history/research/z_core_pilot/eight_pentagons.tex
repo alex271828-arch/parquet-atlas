@@ -1,0 +1,110 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amssymb}
+\newtheorem*{theorem}{Theorem}
+\newcommand{\ang}{^\circ}
+\title{Eight disjoint pentagons with a quadrilateral exterior}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{theorem}
+Suppose a convex polyhedron has eight vertex-disjoint equiangular pentagonal
+facets, and their corners account for all forty vertices. Its remaining
+facets cannot all have angle words $4444$, $3636$, or $3366$, where
+$3,4,6$ denote $60\ang,90\ang,120\ang$, respectively.
+\end{theorem}
+
+\begin{proof}
+Each vertex has one $108\ang$ corner. Call the cyclic list of all face angles
+there its star. A facet collar records the stars at its successive corners,
+with the facet's angle distinguished at each. At a pentagon it suffices to
+give the ordered exterior sectors, omitting the $108\ang$ in each star.
+
+The finite check on the next page leaves exactly one possible pentagon collar,
+up to rotation and reflection. Its five exterior sectors are
+\[
+ (343,\ 46,\ 64,\ 343,\ 66).
+\]
+The first four have angle sum $210\ang$ each and the last has sum $240\ang$.
+Their respective vertex defects are therefore
+$42\ang,42\ang,42\ang,42\ang,12\ang$. Each pentagon accounts for
+$180\ang$. Its vertices belong to it alone among the eight pentagons.
+The total would be $1{,}440\ang$, twice the $720\ang$ available on a convex sphere.
+\end{proof}
+
+The argument uses angles at the actual facets. Their edge lengths can vary.
+The exclusion applies regardless of whether a trapezoid $Z$ occurs.
+In particular it covers every one of the 27 eight-site tree shapes and
+every choice of positions for the tree attachments.
+
+\section*{Replaying the finite check}
+From the project root, run
+\begin{verbatim}
+python3.10 -S research/z_core_pilot/eight_local_proof.py
+\end{verbatim}
+The input consists of the face words and the stratum hypotheses.
+The program computes its fold bounds afresh using Python's standard library.
+The output lists the surviving pentagon collars, their corner defects and
+all possible sums over eight pentagons. The program also checks that the
+fold and neighborhood tests preserve all supplied collars of a pentagonal
+frustum, a regular octahedron and a regular icosahedron. Replaying with
+\texttt{--bins 128} gives the same pentagon collar and curvature obstruction.
+
+\newpage
+\section*{The finite check}
+
+\textit{1. Generate the collars.}
+At a vertex append two, three, or four angles chosen from
+$60\ang,90\ang,120\ang$ to the pentagon angle. Keep positive defect and the
+strict spherical side inequalities. This gives 20 possible oriented stars
+starting with the pentagon sector. Rotate them to mark any incident facet.
+Enumerate successive stars around each allowed face word. The angles on the
+other side of each edge must be consecutive in an allowed face, and the two
+endpoints must admit a common fold. Identify rotations and reflections.
+One further bound follows from the defect formula
+$d_v=12\ang+30\ang h_v$ with $h_v$ a nonnegative integer and $\sum_v h_v=8$.
+A single facet visits distinct vertices and therefore spends at most eight
+units. These tests yield 1,832 pentagon and 309 quadrilateral collars.
+
+\textit{2. Match the folds.}
+At a vertex the successive unit edge rays form a strictly convex spherical
+polygon. Its side lengths are the listed face angles. The angle between
+successive sides is the interior dihedral along their common ray.
+A spherical triangle fixes its folds. For a quadrilateral, splitting along
+a diagonal relates two neighboring folds by the spherical cosine law.
+For a pentagonal link, a diagonal cuts off a triangle opposite the two
+given folds. At each end of the diagonal the angles of the two pieces
+must sum to less than $\pi$.
+
+For the preliminary single-fold bounds, the extreme values of a marked
+angle in a link with four or five sides occur on the boundary of the
+strictly convex configurations. Indeed, let $a,b$ neighbor the marked
+vertex and let $u$ be intermediate on the opposite chain. Hinging that
+chain about $u$ changes the distance $ab$ in both directions in strict
+position. The marked vertex follows by intersecting its two distance
+circles. In a weak limit contract straight runs. If the marked corner
+survives, the same argument applies until a triangle remains. Its sides are
+the sums along the three runs. Straight and collinear limits supply the
+endpoint angles $\pi$ and $0$ when applicable. Endpoint comparisons use
+exact algebraic arithmetic.
+
+For joint fold tests divide $[-1,1]$ into 64 closed cells for the dihedral
+cosine. Retain a cell on a facet edge if it belongs to a cycle of cells
+around the facet and a neighboring collar can use it across the edge
+with the same stars at both endpoints. Repeat to stability.
+Outward interval arithmetic keeps every true value, including cell
+boundaries. Any genuine polyhedron witnesses every one of these tests.
+
+\textit{3. Match the neighboring faces simultaneously.}
+For each collar choose one supported neighbor across each of its edges.
+At a vertex of degree $d$, the neighbors on its two sides must connect
+around the vertex through the other $d-3$ faces. Test for such a chain,
+matching both endpoint stars and a common fold cell across each edge.
+Require the same chosen neighbor at both ends of each central edge.
+Discard a collar if it admits no such ring, then repeat. Every actual
+facet supplies this ring in every round. Starting from 286 collars,
+the successive counts are $179,117,40,16,5,5$. Of the final five,
+four are quadrilateral collars. The fifth is the pentagon in the proof.
+\end{document}

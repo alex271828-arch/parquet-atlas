@@ -1,0 +1,142 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.9in]{geometry}
+\newtheorem{lemma}{Lemma}
+\newcommand{\dg}{^\circ}
+\title{Excluding $556$ on the pentagon cycle}
+\date{}
+\begin{document}
+\ifdefined\startpage\setcounter{page}{\startpage}\fi
+\maketitle
+Use the letters $3,5,6$ for $60,108,120$ degrees, and measure folds
+between the outward normals. The faces have words $333,55555,3636,3366$.
+
+\begin{lemma}
+With eleven or twelve pentagons, the star $556$ is impossible.
+\end{lemma}
+\begin{proof}
+At a vertex with $j$ pentagons the defect is $12j+60k$ with $k\ge0$.
+The budget $\sum k=12-p$ allows at most one exceptional vertex $k=1$.
+The ordinary stars, up to reversal and rotation, are
+\[
+ 555,\ 556,\ 566,\ 5353,\ 5533,\ 5363,\ 5633,\ 53333 .
+\]
+The exceptional stars on a pentagon are $553,536,5333$.
+At a $556$ vertex the two outgoing pentagon rays off the common
+pentagon edge span $120\dg$. The same fold and the same pentagon
+angles give this gap at the opposite end. Two $60\dg$ sectors cannot
+span $120\dg$ by strict convexity, and no other complementary sector
+works. Thus the opposite end also has type $556$.
+
+Let $b=\cos108\dg$, $d=\sin108\dg$, $s=\sin60\dg$. Both $5|6$
+edges at $556$ have fold
+\[
+ L=\arccos\frac{-3b}{2ds},\qquad 55.75\dg<L<55.76\dg .
+\]
+Call an edge of a pentagon small if it has a nonpentagonal neighbor
+and fold $\le24.5\dg$. Two facts about the five successive corners
+of a pentagon suffice.
+\begin{enumerate}
+\item When traversing the pentagon, an incoming edge of fold $L$ with
+a nonpentagonal neighbor either reaches another $556$ with outgoing
+$5|5$ edge, or the outgoing edge is small.
+\item Two small edges cannot meet at a corner of the pentagon.
+\end{enumerate}
+
+Indeed the two ends of the given $5|5$ edge force $L$ on both
+flanking edges. At the next two corners, if both outgoing edges
+are small, the fifth corner violates (2). If one is a $5|5$ edge,
+it forces $556$ at the fifth corner too. The remaining edge would
+then have fold $L$ at that corner, but must be small at the other
+end by (1), since that edge meets a $6$ sector at the fifth corner.
+
+For (1), write a quadrivalent star as $5qrh$ in the direction where
+the incoming side separates $h$ from $5$. Denote the actual angles of
+$q,r,h$ by $Q,R,H$. Put $z=b\cos H-d\sin H\cos L$, $D=\arccos z$,
+and write
+\[
+ C(u,v,w)=\arccos\frac{\cos w-\cos u\cos v}{\sin u\sin v}.
+\]
+Splitting the link along the diagonal of length $D$ gives the outgoing
+fold $E$ and the fold $J$ between $r,h$ as
+\[
+ E=180-C(108,D,H)-C(Q,D,R),\qquad
+ J=180-C(H,D,108)-C(R,D,Q).
+\]
+Here and below numbers in trigonometric arguments are in degrees.
+Substitution gives
+\[
+\begin{array}{c|rrrrrr}
+ 5qrh&5336&5363&5353&5533&5633&5333\\ \hline
+ \text{test}&11<E<12&8<E<9&24<E<24.5&J=0&J<0&D>120 .
+\end{array}
+\]
+For $5533$ the exact zero follows from $z=2b$.
+The trivalent $566,536$ have no incoming fold $L$, by the cosine law.
+At $553$ the $5|3$ fold is also different from $L$.
+
+It remains to check $53333$. Let $a,e$ be the folds at the endpoints of
+the $108\dg$ sector and set
+\[
+ z(t)=b/2-ds\cos t,\qquad
+ H(a,e)=b/4-\tfrac12ds(\cos a+\cos e)-\tfrac34b\cos a\cos e+
+ \tfrac34\sin a\sin e.
+\]
+The latter is the dot product of the two outer rays following the two
+adjacent $60\dg$ sectors. This is obtained by putting the two pentagon
+rays at $(1,0,0),(b,d,0)$ and using the inward tangent of the pentagon
+at each, with transverse components $s\sin a,s\sin e$.
+Strict convexity gives
+\[
+ -1/2<H(a,e)<1/2+\min\{z(a),z(e)\}.
+\]
+The lower bound is the strict triangle inequality across two $60\dg$
+arcs. For the upper bound draw their diagonal. At either end the sum
+of the two angles meeting the diagonal is below $180\dg$, so the sum
+of their cosines is positive. Clearing the common positive denominator
+gives the asserted bound.
+For $a=L$, the difference $H(L,e)-1/2-z(e)$ is positive at both
+$24.5\dg$ and $60\dg$, with values above $0.09$ and $0.15$.
+The difference $H(L,e)-1/2-z(L)$ is positive at both $60\dg$ and
+$180\dg$, with values above $0.20$ and $0.09$. Each difference has
+form $A+B\cos e+C\sin e$ with $C>0$, hence has no interior minimum
+on $(0,180\dg)$. Thus $e<24.5\dg$ as required.
+
+For (2), a small edge cannot meet a $6$ sector at the corner.
+Indeed the complementary arc for $5|6$ has length at most $120\dg$,
+giving a fold at least $\arccos((1-b)/(2ds))>37\dg$.
+Thus both adjacent sectors are $3$. The path remaining after removing
+these two sectors and the pentagon has length at most $120\dg$, requiring
+$H(a,e)\ge-1/2$. Yet $H$ increases separately in each variable for
+$0\le a,e\le24.5\dg$ by its formula, and
+$H(24.5,24.5)<-0.505$. This proves (2).
+\end{proof}
+
+\begin{lemma}
+The exceptional star $536$ is impossible.
+\end{lemma}
+\begin{proof}
+Its $5|6$ edge has fold $a=\arccos(-(1+b)/(2ds))$ with
+$114.80<a<114.81$. Mark all edges with this fold and exactly one incident pentagon.
+Every endpoint except the proposed vertex is ordinary. Only $5353$ can have such a
+marked edge among ordinary stars. Indeed $555,566$ have smaller
+folds, and $556$ has already been excluded. The star $5533$ has
+no such mixed fold, since its diagonal between $5|5$ and $3|3$
+must satisfy $z<2b$ by convexity at the $3|3$ end. In the quadrilateral test above, using $a$ in place of $L$
+gives $-8<E<-7$ for $5363$, $-73<J<-72$ for $5633$, and
+$-6<E<-5$ for its reflection $5336$. In $53333$ we have
+\[
+ \det(r_4,r_0,r_2)=(ds/2+bs^2\cos a)\sin e+s^2\cos e\sin a>0,
+\]
+where $r_0,r_1$ are the pentagon rays specified above and $r_4,r_2$
+the preceding and following rays, respectively. The right side
+decreases on $130\le e\le180$ and is less than $-0.04$ at $130$.
+On $0\le e\le130$, however, $H(a,e)-1/2-z(e)$ is positive
+at both ends (values above $0.06$) and has no interior minimum. This excludes $53333$.
+
+At $5353$ the opposite folds are equal by symmetry of the two
+congruent triangles across the opposite diagonal. Thus every
+ordinary vertex has even marked degree. The exceptional vertex has
+only one marked edge since its $5|3$ fold is $180-a$, impossible.
+\end{proof}
+\end{document}
+

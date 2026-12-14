@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" data-chapter="12">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f9fb">
+  <script src="theme.js"></script>
+  <title>Prisms and slabs · Parquet Atlas</title>
+  <link rel="stylesheet" href="explorer.css?v=infinite1">
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="rotundas.css">
+  <link rel="stylesheet" href="prisms.css">
+  <link rel="stylesheet" href="face-inspector.css?v=tiles1">
+  <script defer src="face-inspector.js?v=infinite1"></script>
+  <script defer src="views.js?v=infinite1"></script>
+  <script defer src="face-index.js"></script>
+  <script defer src="face-filters.js?v=infinite1"></script>
+  <script defer src="atlas-ui.js?v=infinite1"></script>
+  <script defer src="prisms-data.js"></script>
+  <script defer src="face-start.js" data-src="prisms.js?v=faces1"></script>
+  <link rel="stylesheet" href="face-filters.css?v=infinite1">
+  <link rel="stylesheet" href="theme.css">
+</head>
+<body class="prisms">
+<header>
+  <a class="brand atlas-index" href="classification.html" title="Open the classification and infinite families">
+    <img width="36" height="38" src="mark.svg" alt="">
+    <span>Parquet Atlas<span class="index-label"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><rect x="1.5" y="2" width="13" height="12" rx="1.6"/><path d="M2 6h12M2 10h12M6 6v8"/></svg>Classification</span></span>
+  </a>
+  <nav aria-label="Construction family">
+    <a href="./">Dodecahedra</a>
+    <a href="rotundas.html">Paired rotundas</a>
+    <a href="icosahedron.html">Icosahedral cuts</a>
+    <a href="beveled.html">Beveled rotundas</a>
+    <a href="beveled-cuts.html">Beveled cuts</a>
+    <a href="wheels.html">Pentagonal wheels</a>
+    <a href="diamonds.html" aria-label="Two disjoint diamonds">Two<span class="disjoint"> disjoint</span> diamonds</a>
+    <a href="one-diamond.html" aria-label="One diamond and its extensions">One diamond</a>
+    <a href="no-contacts.html" aria-label="No pentagon contacts">No<span class="pentagon"> pentagon</span> contacts</a>
+    <a href="paths.html" aria-label="Paths and disjoint paths">Paths</a>
+    <a href="triangles.html" aria-label="Triangles and their extensions">Triangles</a>
+    <a href="prisms.html" aria-current="page" aria-label="Prisms and slabs">Prisms and slabs</a>
+    <a href="cycles.html" aria-label="Cycles, prisms and antiprisms" title="Cycles, prisms and antiprisms">Cycles, prisms &amp; antiprisms</a>
+    <a href="infinite.html">Infinite</a>
+  </nav>
+  <div class="actions">
+    <button id="guide" class="plain"><i data-icon="book"></i>Guide</button>
+    <button id="copy" class="bordered" aria-label="Copy link to this type"><i data-icon="link"></i><span>Copy link</span></button>
+  </div>
+</header>
+<main aria-label="Prisms and slabs">
+  <div id="chooser">
+    <section id="families">
+      <div class="heading"><h2>Prisms and slabs</h2><span class="muted">155 types</span></div>
+      <table id="census" aria-label="Types by starting face and construction">
+        <thead><tr><th scope="col">Starting face</th><th scope="col">Bare<span>16</span></th><th scope="col">Attached<span>106</span></th><th scope="col">Slabs<span>33</span></th></tr></thead>
+        <tbody id="seeds"></tbody>
+      </table>
+    </section>
+    <section id="construction">
+      <div class="heading"><h2 id="constructionName">Construction</h2><button class="plain" id="reset" title="Return to Type 1 of 155"><i data-icon="reset"></i>Reset</button></div>
+      <div id="parameters">
+        <button id="base" aria-haspopup="dialog" title="Inspect this starting face"></button>
+        <div id="selectors"></div>
+      </div>
+      <div class="shelf">
+        <button class="plain" id="compare"></button>
+        <button class="plain" id="explain" aria-haspopup="dialog"><i data-icon="book"></i>Construction</button>
+      </div>
+    </section>
+  </div>
+  <section id="workspace" aria-label="Selected type">
+    <div class="toolbar">
+      <div class="segment" role="group" aria-label="Visualization">
+        <button id="model" aria-pressed="true"><i data-icon="cube"></i>3D model</button>
+        <button id="tiles" aria-pressed="false" title="Show one tiling of each face">Tiles</button>
+        <button id="map" aria-pressed="false"><i data-icon="gallery"></i>Compare</button>
+      </div>
+      <div class="actions">
+        <button id="labels" aria-pressed="false" class="bordered" aria-label="Construction labels" title="Show wall, band and face labels"><i data-icon="label"></i><span>Labels</span></button>
+        <button id="expand" class="square bordered" title="Expand viewer" aria-label="Expand viewer"><i data-icon="expand"></i></button>
+      </div>
+    </div>
+    <div id="stage">
+      <div id="viewport" aria-label="Drag to rotate. Use the arrow keys to turn, plus and minus to zoom, or Home to reset." tabindex="0">
+        <canvas id="solid" role="img" aria-label="Rotatable polyhedron"></canvas>
+      </div>
+      <div id="mapbox" hidden>
+        <div id="gallery"></div>
+      </div>
+      <div id="inspectHint" role="status" hidden>Select a face to inspect</div>
+      <div class="toolstack">
+        <button class="square" id="inspect" aria-pressed="false" aria-label="Inspect a face" title="Inspect a face · Control-click or right-click a face">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M1.8 8.4 9.5 3l7.8 5.4-3 9.1H4.8Z" fill="#d6ecfa"/><circle cx="15.3" cy="13.7" r="5.1" fill="white"/><path d="m19 17.4 3.3 3.3"/></svg>
+        </button>
+        <button id="plus" class="square" title="Zoom in" aria-label="Zoom in"><i data-icon="plus"></i></button>
+        <button id="minus" class="square" title="Zoom out" aria-label="Zoom out"><i data-icon="minus"></i></button>
+        <button id="turn" class="square" title="Rotate 30°" aria-label="Rotate 30 degrees"><i data-icon="turn"></i></button>
+        <button id="home" class="square" title="Reset view" aria-label="Reset view"><i data-icon="home"></i></button>
+      </div>
+      <div id="tip" hidden></div>
+    </div>
+    <div id="legend" aria-label="Construction colors"></div>
+    <div id="inspection">
+      <div id="status" role="status" hidden></div>
+      <div id="stats"></div>
+      <span id="gesture"><i data-icon="drag"></i>Drag to rotate · Scroll to zoom</span>
+      <button class="plain" id="details"><i data-icon="data"></i>Type data</button>
+    </div>
+    <div id="pager">
+      <button class="square bordered" id="prev" title="Previous type" aria-label="Previous type"><i data-icon="left"></i></button>
+      <div id="type-input"></div>
+      <button class="square bordered" id="next" title="Next type" aria-label="Next type"><i data-icon="right"></i></button>
+      <button id="random" class="plain" title="Random type across all 155 types"><i data-icon="shuffle"></i><span>Random</span></button>
+    </div>
+  </section>
+</main>
+<dialog id="dialog" aria-labelledby="dialog-title">
+  <div class="modal-title"><h2 id="dialog-title"></h2><button class="square" id="close" aria-label="Close"><i data-icon="close"></i></button></div>
+  <div id="content"></div>
+</dialog>
+<template id="help">
+  <section data-guide="0">
+  <h3>Choose a starting face</h3>
+  <p>Each row identifies a mixed polygon by its cyclic list of angles. The small pictures show one tiling of each polygon. The side lengths can vary within a row. Choose a number in the table to see the corresponding types. Click a row name to compare all its types. A dash means that construction is absent.</p>
+  <p>Each face has one bare right prism. Eight also allow wall attachments, and five allow slabs. The mixed octagon admits all three constructions. Compare shows every type in the selected row, including the bare prism.</p>
+  </section>
+  <section data-guide="1">
+  <h3>Attach a cap to a wall</h3>
+  <p>The colored sides of the base diagram locate the available walls A and B. A wall may stay flat or carry a cap ending in a rectangle, a point or a ridge. A vertical ridge is parallel to the prism axis. A horizontal ridge runs across the wall. A frustum ends in a smaller rectangle.</p>
+  <p>On P or K the last wall (A on P, B on K) can extend into a band before the end is chosen. A triangular band closes at a ridge. A trapezoidal band leaves a wall that can itself carry a cap.</p>
+  <p>Where available, choose the band first, followed by wall A and then B. The menus retain compatible choices and list one representative for each distinct type. The gallery shows the alternatives together.</p>
+  </section>
+  <section data-guide="2">
+  <h3>Read the slab bands</h3>
+  <p>Six panels of the first band narrow as they rise from the starting face. In cyclic order, T marks a triangle that ends at a point and Z marks a trapezoid that retains an edge. The remaining six panels widen.</p>
+  <p>When all six narrowing panels are triangles, the rim is a hexagon. It can close with a single face or support a second band in which rectangles (R) alternate with triangles or trapezoids. Select Labels to see the panel order in 3D.</p>
+  </section>
+  <h3>Inspect the surface</h3>
+  <p>Drag to rotate and scroll or pinch to zoom. Click a face to look straight at it. Tiles shows a possible dissection of every mixed face. Its legend counts tiles across the whole body. The seams lie within a face and do not count as edges.</p>
+  <p>Control-click or right-click a face, use the magnifying glass, or press I in the viewer. Select a side to set its length to one. The angle label <i>k</i> means 180° − 360°/<i>k</i>. Vertex numbers match Type data.</p>
+  <h3>Counting and data</h3>
+  <p>The sixteen rows follow the first sixteen passes of the census. If several starting faces or markings give the same angle-labelled map, the Atlas lists it once in the earliest pass. Reflections count once. The viewer gives one realization per type.</p>
+  <p>Type data includes the construction, map ID, coordinates, face cycles and a JSON download. Reset returns to Type 1.</p>
+  <p><a href="prisms.csv" download>Download all 155 parameter sets and map IDs (CSV)</a></p>
+</template>
+<noscript>This interactive catalogue requires JavaScript.</noscript>
+</body>
+</html>

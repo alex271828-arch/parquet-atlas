@@ -1,0 +1,139 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=0.92in]{geometry}
+\usepackage{booktabs,amsmath,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\dd}{^{\circ}}
+\newcommand{\run}{\texttt{v1.4}}
+\pagestyle{plain}
+\title{Two fold constraints for the five-face parquet search}
+\date{9 December 2026}
+\begin{document}
+\maketitle
+\noindent
+Between 11:38:10 and 11:50:31 Dubai time, the five-face search on
+\texttt{-01} advanced from 115,481,100 to 212,557,040 topology visits.
+During those 97,075,940 visits it accepted 4,655 additional canonical
+topologies for labeling and kept the same 129 distinct marked candidates.
+The experiments below isolate two obstructions that can already be read
+from an unfinished patch.
+
+\section{One vertex constrains several edges}
+Intersect a small sphere centered at a strictly convex vertex with the solid.
+The side lengths of the resulting spherical polygon are the face angles.
+Its interior angles are the interior dihedral angles along the incident edges.
+At a four-valent vertex, write the cyclic sides as $a,b,c,d$, and let
+$\alpha$ be the angle between $a$ and $b$. The diagonal $D$ joining their
+far ends satisfies
+\[
+ \cos D=\cos a\cos b+\sin a\sin b\cos\alpha .
+\]
+The two triangles with sides $(a,b,D)$ and $(c,d,D)$ now have all three
+sides fixed. Convexity places them on opposite sides of the diagonal.
+At either end of $D$, their two angles add to give the adjacent dihedral.
+Thus one fixed dihedral determines both its neighbors for each admissible
+choice of the four face angles. The prototype carries ranges of dihedrals
+through this relation, takes the union over unresolved face markings,
+and rejects a patch if a shared edge has empty intersection.
+
+For example, suppose all four face angles are $60\dd$. The diagonals of
+the equilateral spherical quadrilateral bisect its corner angles and meet
+orthogonally, by reflection symmetry. The spherical cosine law for angles
+in the resulting right triangle gives
+$\cot(\alpha/2)\cot(\beta/2)=\tfrac12$ for adjacent dihedrals.
+In particular $\cos\alpha=1/3$ forces $\cos\beta=-7/9$.
+Each adjacent edge could separately have cosine $1/3$, but the pair
+$(1/3,1/3)$ is impossible.
+
+\section{A forced flat edge inside a 46-face patch}
+For an edge $e$ write $Y_e=\sin a\,\sin b\,\cos\theta_e$, with $a,b$
+its flanking face angles at one endpoint. The value is the same at the
+other endpoint: every allowed face contributes the same sine at each
+end of each side, including the $60\dd$ and $120\dd$ corners of $A$ and $Z$.
+If $e'$ is opposite $e$ in a four-valent link, the two descriptions of the
+same diagonal give
+\[
+ Y_{e'}-Y_e=\cos a\cos b-\cos c\cos d .
+\]
+Along a path these increments add. The prototype transports enclosing
+intervals along the entire path and removes a marking only when it has no
+support. This can detect an incompatibility several vertices from its source.
+
+In native depth-first sample 112, write $u=\cos108\dd$. A closed trihedral
+vertex with face angles $120\dd,120\dd,108\dd$ forces
+$Y_0=-1/2+u/2$ on an edge flanked by $120\dd,108\dd$. The first
+four-valent vertex has equal cosine products on opposite sides, so
+$Y_1=Y_0$. At the next four-valent vertex the two products are
+$-u/2$ and $1/4$. Hence $Y_2=-3/4$.
+Both face corners at this edge are $60\dd$, forcing
+$\cos\theta_2=(-3/4)/(3/4)=-1$. A flat edge contradicts strict convexity.
+The patch still has free boundary edges. Its face words, pairings and an
+independent arithmetic replay accompany this note.
+
+\newpage
+\section{Effect on search work}
+All comparisons used the five-face alphabet. For the first test, the released
+engine traversed the first 100,000 topology visits from each available
+root in native depth-first order, or the entire root tree if smaller.
+Sampling visit 503 and then every 997th visit gave 100 triangle-rooted
+and 100 quadrilateral-rooted patches, with 23--58 faces. The pentagon
+root tree finished in 30 visits. All 200 sampled subtrees finished under
+the production 92-face limit, within the 20,000-visit per-subtree budget.
+Each timing is the median of nine local single-worker passes, alternating
+the order and excluding table initialization. Visits are summed over
+sampled subtrees, which can overlap.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Rule & Patches rejected at entry & Topology visits & Seconds \\
+\midrule
+Released \run & 0 & 7,766 & 0.851 \\
+Adjacent-edge transfer & 146 & 5,099 & 0.773 \\
+Adjacent transfer and weighted paths & 177 & 2,345 & 0.411 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+The joint rule saved 69.8\% of visits and ran $2.07\times$ as fast on this
+sample. A single-worker traversal cannot reconstruct the scheduling order
+of the 32-worker live job.
+
+\medskip
+\noindent
+A second test started from 100 distinct released-engine random-walk
+prefixes at each of 20 and 28 faces. Each engine could use the full 92-face
+limit with a work budget of 20,000 visits per prefix. The table gives
+observed work up to that budget.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{20 faces} & \multicolumn{2}{c}{28 faces} \\
+ & Visits & Hit budget & Visits & Hit budget \\
+\midrule
+Released \run & 544,064 & 25 & 264,667 & 11 \\
+Both rules & 104,196 & 4 & 278 & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+At 28 faces, 10 of the 11 prefixes that exceeded the budget under
+\run\ were rejected immediately by the prototype. The eleventh finished.
+The censored counts do not determine the total size of those original subtrees.
+
+\section{Exclusion checks and scope}
+An exhaustive five-face run through 12 faces reduced topology visits from
+550,365 to 419,852. Median end-to-end time, including initialization,
+fell from 6.22 to 5.62 seconds over three paired single-worker runs.
+The output went from 181 distinct marked maps to 160.
+All 160 are in the baseline set. A separate Cartesian reconstruction using
+outward-rounded rational intervals certified all 21 exclusions. The 75
+known $3^3,4^4,5^5$ reference maps survived guided construction and final
+marking through 1,770 expansion steps, up to 92 faces.
+
+The same checker certified incompatible dihedrals in 52 of the 129 maps
+in the 11:43:20 Dubai snapshot from \texttt{-01}. These are the same 52
+rejected by the native prototype on that snapshot. The remaining 77 still
+require realization checks. An additional prospective-boundary-face rule
+saved about 10\% of visits by itself on short tests, with smaller time
+savings. The two fold rules have the stronger case for a production trial.
+\end{document}

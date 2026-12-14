@@ -1,0 +1,141 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\newtheorem{proposition}{Proposition}
+\newcommand{\rk}{\operatorname{rank}}
+\title{Unit tangent vectors in partially marked parquet fragments}
+\date{}
+\begin{document}
+\maketitle
+
+Orient every edge of the fragment once and for all, and assign an unknown unit
+vector to it. Within one face write $u_0,\dots,u_{m-1}$ for the same tangents
+oriented along its boundary. Set $t=(\sqrt5-1)/2$. The tangent vectors on a
+triangle sum to zero. Those on a pentagon satisfy
+$u_i+u_{i+2}=t u_{i+1}$; its exterior angles are $72^\circ$.
+For a rectangle or a parallelogram, opposite tangents sum to zero. On a
+trapezoid, if $u_0$ is the long base, then $u_0+u_2=0$ and
+$u_0+u_1+u_3=0$. All these identities concern directions and hold for unequal
+side lengths.
+
+\begin{proposition}
+A patch with possible quadrilateral markings $M_f$ admits the following
+necessary linear Gram conditions over $K=\mathbb Q(\sqrt5)$.
+\end{proposition}
+\begin{proof}
+For each face intersect the spaces of homogeneous tangent relations of its
+allowed markings. Add the resulting equations, reversing each globally
+oriented edge as required. In a basis for the solution space write
+$u_e=\sum_j a_{ej} w_j$ with $a_{ej}\in K$. Introduce the symmetric
+variables $G_{ij}=2\langle w_i,w_j\rangle$. Each $2\langle u_e,u_h\rangle$
+is linear in $G$, and $2\langle u_e,u_e\rangle=2$.
+
+On a face, the ordered pairwise tangent inner products are known for each
+allowed marking. Intersect their affine-linear equations, or equivalently
+take the affine hull of their possible value tuples. Every realization
+satisfies those equations. An inconsistent linear system excludes every
+completion of the patch. Each realization gives a positive semidefinite
+Gram matrix of rank at most three. Thus each completely determined
+four-by-four principal minor vanishes. At a convex polyhedral vertex any
+three distinct incident rays are independent: slice the pointed tangent
+cone transversely to obtain a convex polygon with those rays as extreme
+vertices. Three collinear such vertices are impossible. Partial sets of
+incident rays inherit this property.
+\end{proof}
+
+For the common linear test we use a finite-field prescreen and rerun every
+prospective exclusion over $K$. For the strict version we also exclude an
+identically dependent triple at a vertex and check fixed Gram entries
+for parallel incident rays, singular vertex triples and nonzero fourth
+minors. All early exits pass only mathematically necessary tests. A surviving
+relaxation gives no existence assertion.
+
+\section*{A semidefinite certificate}
+Write the Gram equations as $\langle A_i,G\rangle=b_i$, where the inner
+product is the trace pairing on symmetric matrices. A certificate consists
+of rational multipliers $y_i$ and a rational matrix $C$. Put
+$M=\sum_i y_iA_i$. Check that $\sum_i y_i b_i<0$ and that every row of
+$M-CC^{\mathsf T}$ has diagonal entry strictly larger than the sum of
+the absolute values of its off-diagonal entries. These checks take place
+over the ordered real embedding of $K$. Symmetry and diagonal dominance
+give $M-CC^{\mathsf T}\succ0$, hence $M\succ0$. A positive semidefinite
+Gram solution would satisfy $\langle M,G\rangle\ge0$, contradicting the
+weighted equations. A floating-point solver proposes $y,C$ and plays no
+part in replaying the certificate.
+
+\section*{A conservation law for closed surfaces}
+Coherently orient all faces of a closed polyhedral sphere. Each edge
+contributes two opposite unit tangents when the boundary tangents are
+summed over all faces. A triangle, parallelogram, rectangle or equiangular
+pentagon contributes zero. A trapezoid $Z$ contributes $-u_{\rm long}$.
+Consequently $\sum_Z u_{\rm long}=0$, where the long bases are oriented by
+the face boundaries. In particular a sphere never has exactly one $Z$.
+For two $Z$ the oriented long bases are antiparallel. For three $Z$ they
+are coplanar and have pairwise inner product $-1/2$.
+
+If two trapezoids are the only $Z$ on the surface and meet at a vertex,
+each supplies a base edge there. These edges must coincide: an extremal
+ray of the pointed vertex cone has no opposite ray, and two edges cannot
+give the same ray. The shared bases must both be long or both be short.
+Indeed opposite base types would orient the long bases identically by the
+coherent boundary orientations. More generally, the circular distance between
+any two signed edge directions bounds from below the length of every
+spherical path joining them. Upper bounds $d_i\le180^\circ$ for the distances
+from a fixed pole to the oriented long bases satisfy $\sum_i\cos d_i\le0$
+by the conservation law. The engine checks these inequalities using rational
+lower bounds for the cosines.
+
+\section*{A four-face obstruction}
+Suppose two pentagons have two distinct ridge lines in common up to parallel
+translation, as witnessed by two quadrilateral facets. For each quadrilateral
+the opposite sides used by the pentagons must be a known parallel pair:
+either pair of a parallelogram, or the bases of a trapezoid. If the two
+sides selected on one pentagon are adjacent and those selected on the other
+are nonadjacent, no completion exists. The acute angles between the two
+unoriented directions would have to equal both $72^\circ$ and $36^\circ$.
+The pentagons themselves need not meet.
+
+More generally, two faces containing two common nonparallel line directions
+have parallel planes. A convex polyhedron has at most two maximal facets
+normal to a given unoriented line, and if there are two they are disjoint.
+In either facet all its boundary directions are parallel to the common
+plane. An external edge at a vertex of either facet cannot have one of
+those directions, since the supporting plane intersects the polyhedron
+precisely in its facet.
+
+\section*{Blind forty-vertex tests}
+Among 1,734 six-pentagon snapshots that survived the existing connected
+engine's filters, 220 failed the common linear equations. The stricter test
+rejected 431 in total. Exact replay gave the same 220 and 431 decisions as the
+finite-field and fixed-minor prescreens. Removing faces and enlarging marking
+sets from the first 220 witnesses left 15 distinct connected forbidden
+patches involving four to sixteen faces. Searching for just these patches
+in a later disjoint sample caught 175 of its 183 exact common-linear
+obstructions among 1,156 fragments.
+
+Shrinking the full collection of strict Gram witnesses gave 24 connected
+forbidden patches. They captured all 431 exclusions in the original sample
+and 318 of 329 in the later sample. Among a further set of 115 deep fragments
+which passed the strict test, semidefinite certificates excluded 16, yielding
+five smaller patches after minimization. Eight further strict patterns came
+from fragments grown from two nearby pentagon contacts, and ten from a
+search which begins with all six pentagons. The ten caught 103 out of 1,001
+previously unseen fragments after that search's existing filters. A mixed
+library of 47 patterns caught 608 of 6,443 waiting fragments before those
+filters. Counts on the waiting queue and after the existing filters refer
+to different populations.
+
+The full linear test can be decisive even when the vertex-link equations
+are expensive. For a generated forty-vertex sphere with fourteen triangles,
+twenty-two rectangles, and six pentagons, each vertex is four-valent.
+Normalizing the tangent vectors closes every face, so these vectors integrate
+over the sphere to an all-unit position model. Translation removes one
+degree of freedom. The linear position equations then leave five independent
+vector parameters, with fifteen independent scalar Gram entries before face
+distances are imposed. The augmented distance equations have rank sixteen.
+The contradiction has a second certificate over the integers of $K$: reducing
+at $101$ with $\sqrt5\mapsto45$ gives nonzero determinants $92$ and $86$
+for a $35\times35$ coordinate pivot minor and a $16\times16$ augmented
+distance minor, respectively. The first nonsingular minor parametrizes all
+solutions to those coordinate rows with five free positions. The second
+proves that their distance equations have no solution over the reals.
+\end{document}

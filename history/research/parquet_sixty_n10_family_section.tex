@@ -1,0 +1,342 @@
+\section{Independent bevels and closed decagonal families}
+\label{sec:decagonal-families}
+Let \(G\) be the edge graph of the dodecahedron. Choose a set \(C\) of
+pairwise nonadjacent pentagonal faces as cupola seats. Independently
+designate each cupola as whole or cut by a plane parallel to its base.
+Choose a set \(D\) of original faces that will become pentagons by
+contraction of the five alternating corner chords of their decagons.
+Members of \(D\) may be adjacent to one another. No member belongs to
+or shares an edge with a member of \(C\).
+For a set of faces \(I\), write \(\partial I\) for the \emph{union}
+of their five-edge perimeters, including edges interior to their union.
+
+\subsection{The free edges}
+Write \(S\) for the set of original edges to bevel. The conditions are
+\[
+ \partial D\subseteq S,\qquad S\cap\partial C=\varnothing .
+\]
+Every subset of the remaining edges is possible. To give the specified
+decagonal belt, an old vertex must be off \(C\cup D\) and incident to
+exactly two edges of \(S\). Indeed its old triangle then has precisely
+two clipped tips and three ordinary decagonal neighbors. On a collapsed
+panel an old vertex face meets a merged corner, or loses a side; at a
+cupola seat the required original decagonal neighbor is absent.
+
+At a chosen marking the three seed edges and nine visible edges have
+prescribed status. Write \(W\) for these twelve edges. Each \(Q\) must
+face a cupola seat and every other visible position must face an
+unaugmented panel. A visible edge on \(\partial D\) must carry the
+bevel block. After these checks the number of independent binary edge
+choices is
+\[
+ f=\bigl|E(G)\setminus(W\cup\partial C\cup\partial D)\bigr|
+   =18-5|C|+q-|\partial D|+p ,
+\]
+where \(q\) counts visible cupola positions and \(p\) counts visible
+edges on \(\partial D\). Before reflection this gives \(2^f\) edge
+choices and \(2^{|C|}\) cupola-cut choices for these particular \(C,D\).
+
+\subsection{Simultaneous realization and prescribed seed}
+Use inward affine deficits \(X_F\geq0\) for the regular dodecahedron,
+normalized identically by symmetry. At an original vertex, its three
+deficits \(X,Y,Z\) are independent affine coordinates. Truncate by
+\(X+Y+Z\geq t_v\); the new triangle is equilateral. Along an old edge
+common to \(X,Y\) impose \(X+Y\geq b_{XY}\).
+Take \(\epsilon>0\) sufficiently small. If \(j=1,2\) of the two
+panels are in \(D\), set \(b_{XY}=j\epsilon\). On any other edge take
+\(b_{XY}=\epsilon/4\) if selected, zero otherwise. At a vertex on
+\(k\geq1\) members of \(D\) put \(t_v=(k+1)\epsilon\).
+Elsewhere use the uniform truncation depth giving regular cupola seats.
+
+On \(X=0\) the corner chord has equations \(Y+Z=t_v\),
+\(Y\geq b_{XY}\), \(Z\geq b_{XZ}\). Its length is zero exactly when
+\(t_v=b_{XY}+b_{XZ}\), which holds exactly for \(X\in D\);
+all three individual bevel depths are strictly smaller than \(t_v\).
+The two ends of a vanished chord merge into a \(108^\circ\) corner.
+The original long sides persist because the cuts occupy separated
+neighborhoods of the old vertices and narrow strips along the edges.
+On \(X+Y=b_{XY}>0\) the long sides are parallel to the old edge.
+The two end chords are perpendicular to it by the reflection exchanging
+\(X,Y\), at each end separately. Thus every such facet is a rectangle.
+Every old vertex facet is an equilateral triangle with up to three tips
+cut off along lines parallel to its sides. Every positive-area polygon
+so obtained has angles \(60^\circ,120^\circ\) and belongs to the
+residual catalogue. It is parquet for arbitrary real lengths: clipping
+each remaining acute tip by a small equilateral triangle leaves an
+equiangular hexagon. The inequalities give positive area even when
+several side lengths vanish, since on the triangle \(X+Y+Z=t_v\)
+the upper bounds \(X\leq t_v-b_{YZ}\) and their cyclic copies are
+positive and their sum is strictly greater than \(t_v\).
+
+At a seat the five old corners keep the regular truncation depth and
+no seat edge is beveled. The whole cupola therefore fits. The support
+test for its eleven planes uses the fifteen original vertices outside
+the seat and the fifteen truncation points of the seat vertices.
+Their hull contains every allowed core with this seat. The verifier
+also checks strict support against all five crown vertices of each of
+the six possible other seats and, in the other direction, against the
+retained core planes. These finitely many inequalities cover every
+compatible seat set by symmetry. A parallel cut inside a cupola
+replaces its pentagonal crown by an equiangular decagon, its triangles
+by \((3,3,6,6)\), and its squares by rectangles.
+
+To prescribe any representative of \(B\), normalize its restored
+triangle to side one, with clipped fractions \(u,v>0,\ u+v<1\).
+At its old vertex use \(t_v=\epsilon^2\) and give its two selected
+edges depths \(u\epsilon^2,v\epsilon^2\). The coordinates
+\(X/t_v,Y/t_v,Z/t_v\) are barycentric coordinates of the equilateral
+triangle, so these are exactly the two desired fractions. At the far
+end of either edge its depth was optional. The change preserves every
+strict inequality and every required chord collapse there, since
+the edge borders no collapsed panel. The support check allows even
+the untruncated original vertex outside every cupola seat. Scaling
+now gives the desired size of \(B\).
+
+\subsection{Recovering the choices and counting orbits}
+A whole or cut crown is recognized from the unmarked face map. Across
+each of its five rectangular walls the opposite side touches an old
+vertex facet of word \(3^3\) or \((3,3,6,6)\). Every rectangular neighbor
+of an original five- or ten-sided panel is an edge bevel: its opposite
+side borders another original five- or ten-sided panel. Remove the
+detected crowns and their walls and restore their marked seat decagons.
+The remaining pentagons identify \(D\). Open their collapsed corners
+by restoring the short chords, recovering the ordinary truncated map.
+At a merged corner the two incident bevel rectangles determine its
+two ends, and the opposite old vertex facet acquires the corresponding
+short side. These operations recover the graph \(G\) and all bits of
+\(S\). Thus equivalence of two maps is precisely equivalence of their
+choices under the 120 dodecahedral symmetries.
+
+For fixed \(C,D\) and cut subset, use Burnside's lemma in their
+stabilizer. A fixed edge choice is one bit per free edge orbit.
+Discard the assignments with no vertex of selected degree two outside
+\(C\cup D\). For the marked count, sum instead over fixed eligible
+vertices. Independently enumerate the sets \(C,D\) over each of the
+\(1\,258\) rims and apply the free-edge formula. A symmetric rim
+requires the reflection-fixed edge and cupola choices. Both counts
+give \(138\,060\,005\) marked types and agree separately in all 35
+nonempty strata by \((|D|,|C|,\text{number of cut cupolas})\).
+\[
+\begin{array}{c|r|r}
+ |C|&D=\varnothing&D\ne\varnothing\\ \hline
+ 0&8\,969\,234&4\,406\,758\\
+ 1&6\,711\,318&1\,414\,632\\
+ 2&1\,246\,634&60\,084\\
+ 3&39\,664&0\\ \hline
+ \text{unmarked}&16\,966\,850&5\,881\,474
+\end{array}
+\]
+
+\subsection{A second choice of pentagonal cupola}
+Take \(X\) and all five of its neighboring original faces in \(D\).
+At each vertex of \(X\) the three bevel depths are \(2\epsilon\) and
+the vertex depth is \(4\epsilon\). The three vertices of the old
+corner triangle are the permutations of \((0,2\epsilon,2\epsilon)\).
+Replace the supporting plane \(X=0\) by \(X=2\epsilon\), keeping the
+side \(X\geq2\epsilon\). This removes the pentagon, its five bevel
+rectangles, and the five triangles at its corners. The new decagon
+alternately touches five original pentagons and five remaining bevel
+rectangles. Its five long sides are the opposite edges of the removed
+rectangles; its other five are bases of the removed triangles. Hence
+it is a positive equiangular decagon with fivefold symmetry. In the
+preceding families every pentagon touches only rectangles.
+
+There is a second way to close this hole by a cupola. Put equilateral
+triangles on the five sides of length \(a\) bordering original pentagons,
+and rectangles on the intervening sides of length \(b\). Place the top
+pentagon of side \(b\) above the center, with vertices in the radial
+directions of the five triangle-side midpoints. Its circumradius is
+\(b/(2\sin(\pi/5))\). The radial offset from each midpoint to its top
+vertex is \(a\cot(\pi/5)/2\), by adding the two concentric regular
+pentagon contributions to the alternating decagon. Consequently the
+height is \(h=(a/2)\sqrt{3-\cot^2(\pi/5)}\). These formulas give
+the stated triangles and rectangles for all positive \(a,b\).
+The inclinations of the new triangle and rectangle planes from the
+base have sines \(2h/(\sqrt3\,a)\) and \(h/a\), both less than
+\(\sin(\pi/4)\). The original pentagon and bevel neighbors have
+outward normals making angles greater than \(\pi/4\) with the base
+normal: their cosines are \(1/\sqrt5\) and
+\(\sqrt{2/(5+\sqrt5)}\), respectively. All new seams are strictly
+convex. The two convex pieces meet exactly in the common base, giving
+a convex union. This cap can again be kept whole or cut horizontally.
+The construction and cut are remote from the prescribed \(B\).
+
+For this fixed exterior disk these two phases exhaust the possible
+nonplanar caps. At a base vertex the exterior facets have angles
+\(108^\circ,90^\circ\). The unfilled angle budget is strictly less
+than \(162^\circ\), and the base rays enclose \(144^\circ\). A single
+sector makes the base plane supporting, closing the entire disk.
+The only split that reaches the gap is \(60^\circ+90^\circ\).
+No residual face has \(60^\circ\) and \(90^\circ\) at consecutive
+vertices. Therefore whole base edges alternate between pairs of
+\(60^\circ\) ends and pairs of \(90^\circ\) ends, with just two phases.
+The intervening spoke direction is determined by its angles with the
+two base sides and by lying on the outer side of the base plane.
+The \(90^\circ\)-edge facets are rectangles. Each \(60^\circ\)-edge
+facet is a triangle or a \((3,3,6,6)\) trapezoid, whose far side is
+parallel to its base. Each wall thus terminates at one height, and
+shared spokes propagate that height around the entire disk. At full
+height the remaining pentagonal hole has three known sectors totaling
+\(240^\circ\) at each vertex, allowing just one new sector. At a smaller
+height the decagonal hole has a \(144^\circ\) gap and known sectors
+totaling \(210^\circ\); two new sectors of total less than \(150^\circ\)
+can only be two \(60^\circ\) sectors, too short. Both holes close by a
+single crown. The original phase, whole or cut, belongs to the earlier
+families (retain \(X\) as a pentagon or reopen it as a decagon).
+The planar base and the other phase, whole or cut, supply the new types.
+
+In either rotated construction the new crown is the unique pentagon
+or decagon that meets a rectangle whose opposite side also meets a
+rectangle. Across an old bevel, an original panel meets another original
+panel on the opposite long side; the new rectangular walls attach
+to the short sides of five old bevels. Removing the detected crown
+and flanks recovers the diminished decagon. In the uncapped diminished
+map this decagon is the unique decagon adjacent to pentagons. Its five
+pentagon contacts and five rectangle contacts specify the inverse
+attachment. Thus the three new choices are pairwise disjoint, and
+their parents are counted up to the stabilizer of \(X\) of order ten.
+
+Only vertices on the antipodal original face can carry the marked
+decagonal belt. An additional cupola seat would have to be that face,
+eliminating every mark. Other original panels can still be collapsed,
+and all free bevel choices persist. The counts for each of the three
+new choices are
+\[
+\begin{array}{c|rrrr|r}
+ |D|\text{ before removal}&6&7&8&9&\text{total}\\ \hline
+ \text{unmarked}&112&51&15&2&180\\
+ \text{marked}&200&74&16&2&292 .
+\end{array}
+\]
+For instance, on rim \((33,20,24)\) there is a diminished closure
+with \((V,E,F)=(69,111,44)\); the rotated whole and cut cupolas give
+\((74,126,54)\) and \((79,131,54)\). Each has a unique \(B\).
+Direct recovery of the uncapped map agrees for both caps. Over all
+rims the three choices add 540 unmarked types and 876 marked types.
+
+Full removals at two eligible centers are not independent. With a
+marking fixed, exactly three original panels have their entire closed
+dual neighborhood disjoint from the three seed panels. They form a
+triangle in the dual icosahedron. On a shifted plane \(X=2\epsilon\),
+shifting its neighbor \(Y\) imposes \(Y\geq2\epsilon\). At either end
+of that common edge this makes the corner-chord bound
+\(Y+Z\geq2\epsilon\) redundant. The angle there becomes \(108^\circ\).
+Two shifted centers therefore give each section the word
+\((5,5,10^6)\); shifting all three gives \((5,5,5,10^4)\).
+Neither belongs to the residual catalogue.
+
+\subsection{What the first layer determines}
+Keep all three rooted strip assignments and the three entire
+bridge words. The exact fold test gives \(63\,016\) word assignments
+with one fixed orientation per angular rim. The continuous end-fold
+family on \(DDD\) requires terminal label \(3\); the incident bridge
+at that signature offers only \(5,10\). Thus no continuous branch is
+lost on joining. Of the 1,258 rims, 108 have a reflection symmetry.
+Their 6,137 assignments include 1,087 fixed by reflection. The other
+rims contribute 56,879 assignments, so the marked count up to reflection
+is \(60\,491\): \(29\,441\) on entirely trivalent rims and \(31\,050\)
+on the others.
+
+As a separate comparison, enumerate the six visible outside panels as
+ordinary, collapsed, whole cupola, or cut cupola. On these panels use
+the forced and protected edges and the free bits on the nine visible
+edges and the six other edges at their junctions. Read the face words
+from each resulting assignment. The two sets of triples of rooted
+strip words and rooted bridge words agree exactly. In particular
+every one of the 115 oriented single-strip assignments occurs.
+This proves exhaustion of the first-layer word data for arbitrary
+parquet representatives. An arbitrary closure may identify more remote
+faces or have a different continuation beyond those words. The
+\(22\,848\,864\) unmarked closed types are a lower bound until these
+possibilities are resolved.
+
+\subsection{Exhaustion of the rim \texorpdfstring{\((17,17,17)\)}{(17,17,17)}}
+Each of the three strips here is \(UQU\). Write \(T\) if its middle
+edge carries \(3^3\) and \(Z\) if it carries \((3,3,6,6)\).
+The joined fold test fixes the three bridge words and permits all eight
+oriented \(T,Z\) triples. Reversing the belt gives the six rows below.
+\[
+\begin{array}{c|rrrrrr|r}
+ \text{Strip choices}&TTT&TTZ&TZT&TZZ&ZTZ&ZZZ&\text{Total}\\ \hline
+ \text{Partial surfaces visited}&755&795&767&807&795&807&4\,726\\
+ \text{Closed leaves}&64&64&64&64&64&64&384\\
+ \text{Distinct marked types}&40&64&40&64&40&40&288
+\end{array}
+\]
+
+Each starting surface consists of 27 maximal facets. Fix the plane
+and first directed edge of the seed. Its trivalent vertex links fix the
+five adjoining folds; transporting the folds and directed edges along
+the marked panels fixes a frame for each of the 27 facets. Their side
+lengths remain variables. At an exposed edge enumerate the possible
+next facet using the consecutive known fan at each endpoint. If a
+fan covers at least \(\pi\), its missing sectors have total angle
+strictly less than \(\pi\). There can be one spanning sector, whose
+label is recovered from its angle, or two with labels among \(3,4,5\).
+The spherical link determines the possible folds in these cases.
+A finite menu at either end suffices: complete the new facet's full
+rooted word and test its fold and sector at the other end. An edge
+whose two ends both have undetermined folds can be deferred.
+
+Choose an exposed edge with the fewest available extensions among the
+finite menus. Each extension either adds a whole facet or identifies it
+with the existing maximal facet of the same outward normal, matching
+its cyclic word and all side directions. Whenever two edges at a known
+vertex have the same ray, their other endpoints must coincide. Iterate
+these identifications. Test strict positive defect, edge incidence,
+and the supporting plane of each facet at a shared vertex: all other
+incident edge rays must enter its inner halfspace strictly. Separate
+open fans at one vertex are allowed. No closure in this search requires
+a choice of representative for a face word or a depth cutoff.
+
+For exhaustiveness, follow any proposed convex completion. Its
+neighbor across the chosen edge is in the enumerated menu. The
+prescribed finite face and every forced identification agree with
+that completion. Distinct provisional vertices may still represent
+a common vertex. When every edge is paired, the terminal surface
+contains every facet of the completion by connectedness of its dual.
+Its facets have distinct outward normals, and each directed edge in
+a strictly convex facet has a unique position. The completed vertex
+links therefore recover the entire incidence map.
+
+All six searches terminated without an unresolved boundary.
+Reversing the priority between tied edges visited \(9\,512\) partial
+surfaces and gave the identical sets of canonical marked maps in every
+row. Only after this enumeration were the maps compared with the
+realized controls: three cupolas, with the six free old edges beveled
+independently, and the three independent crown cuts. Comparing full
+canonical incidence codes gives equality in each row, providing a
+convex parquet realization for every terminal type. Forgetting the
+mark leaves 288 distinct types. Thus the family count is exact for
+this angular rim.
+
+\subsection{Two further complete rims and three exceptional first layers}
+The same independent search gives the following two exact counts.
+\[
+\begin{array}{c|r|r|r|r}
+\text{Rim}&\text{First layers}&\text{Search nodes}&
+\text{Marked types}&\text{Unmarked types}\\ \hline
+(17,18,17)&8&6\,248&512&512\\
+(9,9,9)&6&25\,698&2\,112&2\,112
+\end{array}
+\]
+Every branch terminates. In each row the number of angular candidates
+equals the previously proved number of realized marked types. The
+first rim has three cupolas and six free bevels; the second has three
+cupolas and nine free bevels before reflection. The two rows have 24
+unmarked types in common. Rim \((17,17,17)\) shares 14 types with
+\((9,9,9)\) and none with \((17,18,17)\), giving 2,874 distinct
+unmarked types across the three completely searched rims.
+
+On rim \((33,20,24)\) consider the strip-assignment triples
+\((1,1,1),(1,2,1),(1,4,1)\). Their three bridge words are
+\((3,6,6,3),(3,6,6,3),(6,3,6,3)\).
+The searches close with respectively 109, 189 and 109 marked types;
+all 407 unmarked maps are distinct. To obtain the corresponding
+geometric lower bounds, sort the dodecahedral choices by their rooted
+strip and bridge words before quotienting by the marked reflection.
+This gives 106, 186 and 106 in the ordinary construction and, for
+each triple, one diminished, one whole rotated, and one cut rotated
+cupola. All nine special maps also match the independently constructed
+marked and unmarked controls. The other 73 first layers of this rim
+remain outside this search.

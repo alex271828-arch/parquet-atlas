@@ -1,0 +1,115 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amssymb}
+\newtheorem{lemma}{Lemma}
+\title{A twelve-site search for pass $Z$}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+A type is a convex facet map with prescribed cyclic corner angles, up to
+reflection. The alphabet consists of the equilateral triangle, rectangle,
+equiangular pentagon and the two quadrilaterals with two angles of
+$60^\circ$ and two of $120^\circ$. At least one quadrilateral must be the
+trapezoid $Z$. Geometry is tested on the original maximal facets.
+
+\begin{lemma}
+Every target has a spanning tree built from $s\le12$ sites. If $b$ ordinary
+vertices have to be attached singly, then $2s+b\le24$.
+\end{lemma}
+\begin{proof}
+Let $p$ be the number of pentagons. At a vertex incident to $j$ pentagons
+the defect in degrees is $12j+30h$, since replacing $108^\circ$ by
+$120^\circ$ leaves only multiples of $30^\circ$. Positivity gives
+$h\ge0$ for $j=1,2$, and $h\ge1$ for $j=0$. Three pentagons fill the
+star and give $h=0$. Summing the defects gives $\sum h=24-2p$.
+In particular at most $24-2p$ vertices are ordinary, meaning incident
+to no pentagon.
+
+Put a combinatorial center in each pentagon. Assign every pentagon-bearing
+vertex to one incident center and join it by a spoke. On the graph of
+ordinary vertices take a maximal matching of $m$ edges. These edges
+and the $p$ pentagonal centers are the sites. Every unmatched ordinary
+vertex has a neighbor on a pentagon or at a matched endpoint. Attach
+it by one such edge. These attachments form a spanning forest of the
+augmented map with one component per site. Its $2m+b$ ordinary
+vertices give $2(p+m)+b\le24$. Join the components by a tree of
+$s-1$ edges of the augmented map. Contracting the site components
+in this tree leaves a plane tree on $s$ vertices.
+\end{proof}
+
+\begin{lemma}
+Cut the augmented sphere along this spanning tree. For each boundary
+occurrence record the ordered list of face sizes in its sector, from
+the incoming to the outgoing boundary edge. These lists and the tree
+determine at most one dissection of the disk.
+\end{lemma}
+\begin{proof}
+All vertices occur on the boundary. The dual graph of the faces joined
+across internal diagonals is a tree. A leaf of size $k$ has $k-2$
+consecutive intermediate boundary occurrences with one sector apiece.
+Their adjacent boundary edges belong to the same face, so these
+occurrences force the closing diagonal when the flanking sectors
+also have size $k$. Remove that ear and its incident sectors. Any leaf
+so identified gives the same obligation in every possible dissection.
+Induction ends at one face or at an inconsistency. The cyclic contour
+of the tree records which occurrences represent the same original
+vertex. Reassemble the five marked triangles around each auxiliary
+pentagon center before using any angles. The construction assigns no
+geometric shape to these triangles.
+\end{proof}
+
+\newpage
+\section*{From the representation to a certificate}
+There are 2,256 unlabelled plane trees on one through twelve vertices
+up to reflection. Sites and their internal slots have yet to be assigned.
+For each tree, give each vertex a pentagon or a matched edge, distribute
+the allowed singly attached vertices, choose the tree connectors and their
+cyclic positions, and impose the prescribed incidence at the pentagonal
+centers. Each pentagon owns at most five corners. Every physical corner
+has degree between three and five before the extra spokes are inserted.
+
+At each physical vertex keep a single domain of cyclic stars, including
+the places occupied by tree edges and pentagon sectors. Every occurrence
+of that vertex on the contour refers to the same variable. For a
+quadrilateral keep all allowed angular words until its corners constrain
+them. A suitable first implementation uses interval subproblems for
+disk dissection. A closed interval may be pruned when no triangular or
+quadrangular face and subdivision of its remaining intervals fits the
+sector domains. Combinations must agree on all shared assignments before
+acceptance. The deterministic ear routine on a completed word provides
+a small independent check. Keep constraints for positive curvature and
+common dihedrals on original edges active while solving. Record exhaustive
+partitions or checkable infeasibility proofs for empty branches.
+
+For each completed map check sphere incidences, the original face words,
+positive shared side lengths, and exact convex realizability. Keep coordinates
+and strict facet supports for acceptance. Each exclusion needs a replayable
+reason. An undecided metric case keeps that branch open. Emit canonical
+angle-labelled maps, forgetting all site choices and identifying reflection.
+The two lemmas prove that any convex target supplies an input to this search.
+
+\section*{Evidence and first blind experiment}
+The independent contour decoder recovered the exact face cycles and labels
+of all 6,202 archived maps; it also recovered their topology with every
+angle label erased. This is a test of the inverse only. The forward search
+must start with the alphabet and an empty output. The previous eight-site
+inverse at $V=40$ and $p=8$ counted more than $10^{28}$ indexed possibilities
+before geometric screening when both exterior face arities were allowed.
+Use the same sector of eight disjoint pentagons, starting with quadrangular
+exteriors and then admitting triangles. There are only 27 bare plane trees
+on eight sites up to reflection. One fixed path layout gives a 54-gon. An exact interval recurrence counted
+$6{,}568{,}517{,}413{,}771{,}094{,}628$ quadrangulations in the unrestricted
+case and $50{,}497{,}058{,}210$ after tests on face contacts and on the
+number of sectors at each boundary occurrence, in under one CPU second.
+These are indexed fillings before angle assignments. In this sector
+$F=34$, $E=72$, and $n_3-n_5=16$. Consequently every body already has at
+least sixteen vertices where the angles fix the dihedrals. The next test
+must impose those stars, shared folds and repeated-vertex constraints
+inside the interval search and measure the number of surviving states.
+A second benchmark should allow both ordinary edge sites and shared
+pentagon corners, for example all $p=6$ maps. Compare canonical map sets
+with the archive only after the blind runs. An all-strata certificate
+requires exhaustion over $p=0,\dots,12$ with every geometric decision
+settled.
+\end{document}

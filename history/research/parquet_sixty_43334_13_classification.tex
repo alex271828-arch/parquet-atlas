@@ -1,0 +1,177 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[hmargin=0.92in,vmargin=0.74in]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\newtheorem{proposition}{Proposition}
+\title{The ten first layers of belt 13 and the census for pattern 43334}
+\date{}
+\begin{document}
+\maketitle
+
+In the residual pass for \(B=(3,6,6,6,6)\), exactly \(11{,}185{,}721\)
+unmarked types admit belt 13, up to reflection. They form 765 disjoint
+families under maximal ordinary-edge contraction. The full degree pattern
+43334 admits \(16{,}262{,}483\) types, of which \(470{,}483\) have no
+marking in an earlier \(B\) degree-pattern pass. Throughout, \(k\) denotes
+the face angle \(\pi-2\pi/k\). The other mixed face words in the residual
+catalogue are \((3,3,6,6)\) and \((3,6,3,6)\). The constant face words
+are \(k^k\) for \(k=3,4,5,6,8,10,12,16,20\).
+
+\section{The first layers}
+Read the marked pentagon from its acute corner in the direction giving
+degrees \((4,3,3,3,4)\). The five lists of sectors outside it are
+\[
+ ((3,5,5),(5,6),(6,5),(5,6),(3,5,3)).
+\]
+The first layer specifies the five edge neighbours of \(B\) and its
+two further corner neighbours. Of 30 assignments, ten pass the outer
+vertex-link test and all ten admit positive shared lengths on this disk.
+The table counts unmarked types carrying each indicated layer.
+One type can carry several different layers on different pentagons.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Layer & Contributing cores & Types & Also Q27 & Also belt 19\\
+\midrule
+1 &327&1,617,770&1,532,879&791,098\\
+2 &327&1,820,035&1,748,640&870,182\\
+3 &327&1,699,450&1,699,450&816,418\\
+4 &327&1,900,323&1,900,323&894,414\\
+5 &449&357,264&285,912&157,056\\
+6 &449&358,338&306,876&157,160\\
+7 &327&1,920,039&1,920,039&919,122\\
+8 &327&1,943,799&1,943,799&927,418\\
+9 &382&2,057,066&2,002,306&962,255\\
+10&382&2,057,322&2,017,450&962,255\\
+\midrule
+Union&765&11,185,721&10,874,470&5,597,973\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Contraction and angular exhaustion}
+An ordinary edge separates two \(6\)-sectors at each of its endpoints,
+both with vertex star \((5,6,6)\). These edges form a matching. Removing
+all their dual sides in the normal fan defines the core. Indeed, the two
+triangular normal cells at each such side merge into a convex spherical
+quadrilateral. At either end of the deleted side the new angle is
+\(2(\pi-\alpha_6)=2\pi/3\), where \(\alpha_6=2\pi/3\). The other two
+angles remain strictly less than \(\pi\). The cells use disjoint triangle
+interiors. The resulting complete fan retains every facet normal and the
+directions of the surviving edges. The contracted map need not itself
+admit positive lengths in this frame.
+
+\begin{proposition}
+The restriction of maximal contraction to a marked first layer of belt
+13 is among twenty cases on five framed eight-face disks.
+\end{proposition}
+\begin{proof}
+Number the seed vertices from zero. The edge \(\{1,2\}\) is ordinary on
+every layer. For each remaining patch edge, an incident face must have
+consecutive endpoint labels \(6,6\) for the edge to be ordinary. Intersect
+the two endpoint links with the required ordinary dihedral and test the
+admissible opposite faces, including identification with an existing
+facet. At an edge with a freely varying fold only the ordinary value
+needs testing for the proposed contraction. The complementary branch
+remains available. On every even layer this test forces a second
+contraction on the quadrilateral at the acute end of the seed.
+
+The local ledger checks every pair of named vertices for a possible
+identification by face incidence, positive curvature and supporting
+halfspaces. An ordinary edge leaving the patch and not lying on a known
+facet must leave one of six singleton pentagon corners. Its oriented
+unit tangent there is determined by its \(120^\circ\) angles with both
+pentagon edge rays and its choice of the inner halfspace. None of the
+fifteen pairs of these six tangents is opposite. Thus an exterior
+ordinary edge cannot join two named vertices. Enumerating the disjoint
+subsets of candidate patch edges gives respectively
+\(1,1,2,2,1,1,2,2,4,4\) restrictions. Matching normals, cyclic edge
+directions and incidences gives roots \(1,3,5,7,9\). As an inverse
+check, inserting the prescribed splits in each of the twenty cases
+recovers the eight original faces with their oriented tangents.
+\end{proof}
+
+At each exposed edge with a finite menu, try all admissible hinges and
+oriented face words, identifying an already-present supporting plane
+whenever required. A complete fan with the marked patch passes the
+endpoint link and supporting-plane tests along its branch. Maximality
+excludes a surviving ordinary edge. For this residual catalogue the
+finite angular search has facet bound 122, obtained by summing the
+vertex deficits as in the belt-19 proof. Two edge orders gave the
+same marked closed placements and the same single frontier with a free
+fold. It is the decagon of root 1. Reducing the independently saved
+frontiers of layers 1 and 2 gives this same framed disk. Its rim-link
+classification leaves two uniform choices for the eight ordinary rim
+vertices. Imposing all ten boundary hinges in each case gives zero
+marked completions for the \((4,3)\) choice and five for \((5,3)\),
+with identical sets in the two orders.
+
+Including the decagon, the five roots give \(391,0,523,0,60\) marked
+placements. Roots 3 and 7 have no direct closure. The associated original
+layers can still close through one of their other marked contractions.
+The combined 974 placements yield 765 distinct angle-labelled cores.
+
+\section{Opening and realization}
+For each alternating \((3,5,3,5)\) vertex, the four facet normals test
+whether its diagonal between the two nonpentagonal facets recovers the
+two ordinary spherical triangles. Opening an eligible vertex replaces
+the acute corner on either nonpentagon by two \(120^\circ\) corners and
+assigns one endpoint to each pentagon. Require the splits prescribed by
+the marked contraction and forbid all other splits that change its
+eight-face patch. A split on the outer corner of a singleton pentagon
+can remain free. The resulting opening conditions are checked by
+recovering the layer from the expanded face incidences.
+
+Given a set of open sites \(S\), require common lengths strictly positive
+on permanent edges and on the new edges indexed by \(S\), with all other
+split lengths zero. In each facet the oriented edge vectors must sum to
+zero. The exact projection of these equations gives a Boolean condition
+on \(S\). One part tests the possible positive support of the split
+lengths. A second tests positivity of all permanent lengths with splits
+allowed in \(S\). Adding a sufficiently small positive multiple of a
+solution of the first system to one of the second establishes their
+joint sufficiency. The certificate stores these conditions per core.
+
+The vectors of a solution integrate on the cellular sphere to vertex
+positions. On each cone of the complete expanded fan take the linear
+function with the corresponding vertex position as gradient. The
+functions agree on shared walls, and positivity of the corresponding
+edge gives strict convex bending there. This is the support function of
+a polytope with exactly the specified fan. Each constant-word facet is
+already equiangular. On every mixed facet, cutting a sufficiently small
+equilateral triangle at each acute corner leaves an equiangular hexagon.
+Thus positive shared lengths suffice for the parquet condition for all
+these face representatives.
+
+Take the union of allowed sets on each core over marked placements and
+over the full automorphism group on the sites. Burnside's lemma then
+counts unmarked types. Recontracting an opening recovers its canonical
+core. All 765 cores have positive openings. As a small independent
+check, a 27-facet core absent from both earlier archives has four sites.
+In the ordering of the direct certificate their widths obey
+\(z_1+z_4=z_2+z_3\). Directly solving all sixteen subsets gives ten
+feasible subsets and six exact obstructions. Reading the expanded
+polyhedra gives two unmarked types on layer 5 and four on layer 6,
+with one in common.
+
+\section{Reconciliation of the pattern}
+Independent marking on the earlier normal fans gives \(10{,}874{,}470\)
+belt-13 types also carrying Q27. Reading belt 13 on the belt-19
+catalogue and belt 19 on the present catalogue gives the same
+\(5{,}597{,}973\) types. Of these, \(117{,}896\) have no earlier
+\(B\) degree-pattern marking. The seventeen other belts of 43334
+contain \(17{,}361\) distinct types. Reading the physical markings
+on every one finds no intersection with either belt 13 or belt 19.
+Consequently the full pattern has
+\[
+ 17{,}361+10{,}657{,}374+11{,}185{,}721-5{,}597{,}973
+ =16{,}262{,}483
+\]
+types. The same union restricted to types without an earlier degree
+marking gives
+\[
+ 2{,}739+312{,}174+273{,}466-117{,}896=470{,}483.
+\]
+Thus the last belt adds \(5{,}587{,}748\) types to the other eighteen
+belts of this pattern, of which \(155{,}570\) are additional to the
+earlier pass-\(B\) catalogue as well.
+\end{document}

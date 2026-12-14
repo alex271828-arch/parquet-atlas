@@ -1,0 +1,123 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.87in]{geometry}
+\usepackage{booktabs}
+\title{The final degree pattern $54444$ at the parquet pentagon $B$}
+\date{}
+\begin{document}
+\maketitle
+\noindent
+Exactly $117{,}383$ closed convex parquet polyhedron types in the residual pass
+contain a face $B=(3,6,6,6,6)$ whose degrees, read from its acute corner, are
+$(5,4,4,4,4)$. Of these, $634$ are new to the catalogue.
+The count forgets the choice of the marked face and identifies mirror images.
+
+Write $k$ for the face angle $\pi-2\pi/k$. The residual palette comprises
+$B$, $(3,3,6,6)$, $(3,6,3,6)$, and the constant words $k^k$ for
+$k\in\{3,4,5,6,8,10,12,16,20\}$. A belt lists in order the sectors
+exterior to $B$ at its five vertices. The three belts that occur have
+the common first three entries $(3,3,3,3),(3,3,4),(4,3,3)$.
+The numbers in the first column are the indices in the original screen
+of 434 candidate belts up to reflection.
+\begin{center}
+\begin{tabular}{rllrrr}
+\toprule
+Belt & Fourth entry & Fifth entry & Positive cores & Closed types & New\\
+\midrule
+39 & $(3,3,4)$ & $(4,3,3)$ & 167 & 2,477 & 64\\
+41 & $(3,4,3)$ & $(3,4,3)$ & 38 & 100 & 13\\
+44 & $(3,5,3)$ & $(3,5,3)$ & 154 & 114,806 & 557\\
+\midrule
+&\multicolumn{2}{l}{Union}&359&117,383&634\\
+\bottomrule
+\end{tabular}
+\end{center}
+The three rows are disjoint. Exactly 108 of the 359 cores yield the
+634 new types. Each of the $116{,}749$ previously classified types
+has a $B$ of an earlier degree pattern.
+
+\section*{How the rim fixes the fold}
+Let $x$ be the interior dihedral cosine on the outgoing edge of the
+acute corner in the recorded reading. Each of the four quadrivalent
+spherical links transfers an incoming cosine to an outgoing cosine by a
+strictly decreasing map. Reversing the link inverts the transfer.
+Their common domain is an interval. At the acute corner the two
+end spokes are now known. The fifth ray is the exterior intersection
+of two small circles. Inside the four-link domain a boundary of
+strict convexity at this corner merges two consecutive sectors.
+Each merged link gives a decreasing return across the acute corner,
+whereas the composition of the four other transfers is increasing.
+Each of the three candidate mergers therefore gives at most one crossing.
+
+Of 851 oriented rings, 17 are fixed by the marked reflection. Of the
+434 resulting rings, 251 admit the four consecutive quadrivalent links;
+129 admit the pentavalent link as well. Each of these 129 admits an
+open interval of values of $x$.
+
+For each ring, assign entire oriented face words to the five edge
+neighbors and the six additional faces incident at the seed vertices.
+Propagate the spoke folds to their outer ends. A shared side gets one
+length variable, and each face imposes its two planar vector-closure
+equations. Strict positivity permits every compatible choice of
+side lengths. The rim tests use the same choice of exterior sectors
+on both sides of a vertex and the same dihedral at both ends of a
+shared edge. Interval comparisons exclude entire parameter intervals.
+
+\newpage
+\section*{The two surviving values}
+In the recorded reading the only possible folds in a closed polyhedron are
+\[
+ x=-\frac{\sqrt5}{3}\quad(39,41,44),\qquad
+ x=-\sqrt{\frac23}\quad(39).
+\]
+For example, every surviving layer on belt 41 or 44 has a rim vertex
+with consecutive known sectors $(6,3,k)$, where $k=4$ or $5$ respectively.
+The end rays are distinct. Positive curvature leaves room for exactly one
+further sector, of label 3. Its gap cosine must equal $1/2$.
+On the remaining interval this cosine is strictly decreasing and takes
+the required value at $-\sqrt5/3$.
+
+Belt 39 requires both isolated values to be checked. Intersecting
+the rim and supporting-plane tests leaves three disjoint groups of
+parameter intervals. Further facet extensions exclude the middle group.
+Near $-\sqrt5/3$, 1,228 indexed assignments pass the preceding necessary
+tests. On the interval with that single point removed, none passes the
+sector and shared-fold equalities. The calculation encloses their
+derivatives on the whole interval and checks the equality at the
+central point over the real algebraic numbers.
+Near $-\sqrt{2/3}$, 40 of the 42 assignments already fix a spoke fold
+through a $(6,6)$ or $(6,3,6)$ fan. For the other two, both sides
+of a central $(3,3)$ fan must fit. If $h$ is the adjacent tip-spoke
+cosine, set $t=\sqrt{1+3h}$. The required gap cosine equals $1/2$ at
+$t=0$ and has strictly negative derivative on the remaining interval
+$0\le t\le 1/128$. Thus the exact fold survives at $t=0$ alone.
+
+\section*{Closures and counting}
+At $x=-\sqrt5/3$, the acute vertex has the regular icosahedral cone.
+Contract ordinary edges separating the two $120^\circ$ sectors at each
+of two $(5,6,6)$ endpoints. Such an edge cannot lie on the marked $B$, since all five of its
+corners have degree four or five. An ordinary edge joining two other
+corners cannot run across a facet of a convex polyhedron. For each marked disk, test the possible boundary contractions
+and search its continuations on the contracted map.
+At each step enumerate the compatible whole facets across a determined
+edge, allowing a return to a facet already present. Forward and reverse
+tie orders on the 530 starting layers agree on the terminal core maps
+and their allowed opening sites. They visit 36,061 and 32,905 states,
+respectively, and leave no free rim.
+
+Of 455 angular cores, 333 admit a positive metric for some subset of
+ordinary openings. Count the positive subsets modulo the full symmetry
+group of each core. An independent expansion reads the degrees around
+every $B$ on all $117{,}357$ positive types at this fold. Exactly 608
+have only $54444$ marks. At $x=-\sqrt{2/3}$, direct searches in two
+edge orders close 40 of the 42 indexed first layers. Forgetting the
+mark leaves 26 types on 26 further cores. Every one admits
+positive shared lengths and strict supporting planes, and every $B$
+on these types has degree pattern $54444$.
+
+At an obtuse corner of $B$, five incident sectors would use at least
+$120^\circ+4\cdot60^\circ=360^\circ$. Thus the four obtuse corners can
+have only degrees three and four. Their binary degree words give ten
+orbits under reversal. The acute corner can have degree three, four,
+or five. The present classification completes the last of the resulting
+30 degree patterns in pass $B$.
+\end{document}

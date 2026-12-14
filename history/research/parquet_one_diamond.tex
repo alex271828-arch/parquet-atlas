@@ -1,0 +1,176 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,tikz,microtype,amssymb}
+\usepackage[left=.73in,right=.73in,top=.64in,bottom=.60in]{geometry}
+\usepackage[hidelinks,pdftitle={One diamond and its extensions in the Parquet Atlas}]{hyperref}
+\definecolor{ink}{HTML}{152F46}
+\definecolor{sea}{HTML}{006C6D}
+\definecolor{steel}{HTML}{42627A}
+\definecolor{pale}{HTML}{EAF3F7}
+\definecolor{mint}{HTML}{B9E6DD}
+\definecolor{rule}{HTML}{C3D6DE}
+\definecolor{orange}{HTML}{B44713}
+\definecolor{sand}{HTML}{FFDAAC}
+\color{ink}
+\pagestyle{empty}\raggedbottom
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\newcommand{\banner}[3]{\noindent{\small\sffamily\bfseries\color{sea}PARQUET ATLAS\quad /\quad #2\hfill #1 OF 17\par}
+\vspace{3pt}{\sffamily\bfseries\fontsize{22}{24}\selectfont #3\par}}
+\newcommand{\sect}[1]{\par\vspace{5pt}{\large\sffamily\bfseries\color{sea}#1\par}\nobreak}
+\newcommand{\key}[1]{{\color{sea}\bfseries #1}}
+\newcommand{\sm}[1]{{\small\color{steel}#1\par}}
+\newcommand{\tagw}[1]{\texttt{#1}}
+\newcommand{\hit}[1]{[\,#1\,]}
+\newcommand{\n}[1]{\textsf{#1}}
+\newcommand{\patchface}[2]{\draw[draw=ink,fill=#1,line join=round,line width=.67pt]#2--cycle;}
+\definecolor{blue}{HTML}{A6D6F7}
+\definecolor{mauve}{HTML}{DDD9F1}
+\definecolor{ice}{HTML}{DCEFEF}
+\newcommand{\pt}[3]{\node[draw=ink,fill=mint,circle,inner sep=0pt,minimum size=4.3mm,font=\footnotesize] at (#1,#2){$#3$};}
+\newcommand{\graphshape}[1]{
+\begin{tikzpicture}[x=1mm,y=1mm]
+\path[use as bounding box] (-19,-10)rectangle(21,10);
+\draw[steel,line width=1.05pt](-8,0)--(0,-7)--(8,0)--(0,7)--cycle (0,-7)--(0,7);
+\ifnum#1=5\draw[orange,very thick](16,-6)--(16,6);\pt{16}{-6}{E}\pt{16}{6}{F}\fi
+\ifnum#1>5\draw[orange,very thick](-8,0)--(-16,0);\pt{-16}{0}{E}\fi
+\ifnum#1=6\draw[orange,very thick](8,0)--(16,0);\pt{16}{0}{F}\fi
+\pt{-8}{0}{A}\pt{0}{-7}{B}\pt{8}{0}{C}\pt{0}{7}{D}
+\end{tikzpicture}}
+\begin{document}\thispagestyle{empty}
+\banner{1}{THE CONSTRUCTION}{One diamond and its extensions}
+The \key{4,185 types} in rows 4--7 of the remainder register have a common nine-face disk after completion. A type is determined by the way the rest of the surface closes this disk, the pentagons restored to fivefold tips, and the contacts opened into edges.
+\sect{Which bodies belong here?}
+Close every ordinary opening. Its ends are trivalent with angles $108^\circ,120^\circ,120^\circ$, and the edge lies between the two $120^\circ$ sectors at each end. This gives the \emph{ordinary core}. Clip each tip surrounded by five $60^\circ$ angles and close the resulting ordinary openings. Call this labelled map the \emph{fivefold completion}.
+
+Draw one node for every equiangular pentagon that participates in a contact. Two nodes are adjacent for each common vertex with cyclic angles $(108^\circ,60^\circ,108^\circ,60^\circ)$. The four possible graphs in this family are shown below. The two triangles in each diamond share $BD$.
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cccc@{}}
+\graphshape{4}&\graphshape{5}&\graphshape{6}&\graphshape{7}\\[-2pt]
+\small Diamond&\small Separate edge&\small Two leaves&\small One leaf\\
+\end{tabular*}
+\smallskip
+
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule Row & Additional contacts & Templates & Completions & Cores & Types\\\midrule
+4 & None & 55&61&277&2,029\\
+5 & $EF$ & 12&12&69&1,320\\
+6 & $AE,CF$ & 6&9&93&742\\
+7 & $AE$ & 1&1&7&94\\\midrule
+&\textbf{Total}&\textbf{74}&\textbf{83}&\textbf{446}&\textbf{4,185}\\\bottomrule
+\end{tabular*}
+\end{center}
+\sect{The common disk}
+\begin{minipage}[c]{.44\linewidth}\centering
+\begin{tikzpicture}[x=8.6mm,y=8.6mm]
+\foreach \i/\x/\y in {0/-1.8/-1.7,1/-1.65/-4,2/1.65/-4,3/1.8/-1.7,4/4/-1.65,5/4/1.65,6/2.45/1.72,7/1.40/.55,8/.95/1.55,9/-.95/1.55,10/-1.40/.55,11/-2.45/1.72,12/-4/1.65,13/-4/-1.65,14/0/-.52,15/.95/2.65,16/-.95/2.65}
+\coordinate (v\i) at (\x,\y);
+\patchface{mint}{(v10)--(v11)--(v12)--(v13)--(v0)}
+\patchface{mint}{(v0)--(v1)--(v2)--(v3)--(v14)}
+\patchface{mint}{(v3)--(v4)--(v5)--(v6)--(v7)}
+\patchface{mint}{(v7)--(v8)--(v9)--(v10)--(v14)}
+\patchface{white}{(v0)--(v14)--(v10)}
+\patchface{white}{(v3)--(v7)--(v14)}
+\patchface{sand}{(v8)--(v7)--(v6)--(v15)}
+\patchface{sand}{(v15)--(v16)--(v9)--(v8)}
+\patchface{sand}{(v11)--(v10)--(v9)--(v16)}
+\draw[sea,line width=1.4pt](v0)--(v1)--(v2)--(v3)--(v4)--(v5)--(v6)--(v15)--(v16)--(v11)--(v12)--(v13)--cycle;
+\foreach \i in {0,...,16}\node[inner sep=.35pt,minimum size=4.1mm,circle,draw=steel,fill=white,font=\scriptsize\sffamily] at (v\i){\i};
+\foreach \i in {0,3,7,10,14}\node[inner sep=.35pt,minimum size=4.1mm,circle,draw=orange,fill=orange,text=white,font=\scriptsize\sffamily] at (v\i){\i};
+\foreach \x/\y/\l in {-2.8/0/A,0/-2.45/B,2.8/0/C,0/.65/D}\node at (\x,\y){$\l$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.54\linewidth}
+\small A label $k$ denotes $180^\circ-360^\circ/k$. Read each word in the order of its vertex cycle.\par\smallskip
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule Face&Word&Vertex cycle\\\midrule
+$A$&55555&10,11,12,13,0\\
+$B$&55555&0,1,2,3,14\\
+$C$&55555&3,4,5,6,7\\
+$D$&55555&7,8,9,10,14\\
+Triangle&333&0,14,10\\
+Triangle&333&3,7,14\\
+Parallelogram&6363&8,7,6,15\\
+Trapezoid&3366&15,16,9,8\\
+Parallelogram&6363&11,10,9,16\\\bottomrule
+\end{tabular*}
+\end{minipage}
+\par\smallskip
+The marked rim runs $0,1,2,3,4,5,6,15,16,11,12,13$. Glue one of the 83 complementary disks along it, matching vertex numbers. The five orange vertices are the diamond contacts. When present, $AE$ is at vertex 12 and $CF$ is at vertex 5. The separate edge $EF$ belongs to the complementary disk.
+
+\sm{The two parallelograms have alternating $60^\circ$ and $120^\circ$ angles. The angle word alone makes no assertion that all four sides have the same length. All drawings are schematic.}
+\newpage
+\banner{2}{THE PARAMETERS}{From a completion to a type}
+Let $F$ denote one of the 83 numbered forms in the illustrated register. A form is the full fivefold completion, with its face cycles and angle labels. A form can serve as a formal intermediate even when its unmodified version has no realization.
+\sect{1. Choose the form $F$}
+The 74 templates in the original register also clip tips of degrees three and four surrounded by $60^\circ$ angles. They contract all edges separating $120^\circ$ sectors at two trivalent ends and repeat to stability. Keeping the extra information in a fivefold completion simplifies reconstruction. Templates 7, 52 and 71 each have four forms. Each of the other 71 has one. Thus $71+3\cdot4=83$.
+\sect{2. Choose the restored tips $S$}
+A candidate is an equiangular pentagon with five distinct edge neighbours. At every corner, the other sectors in cyclic order must be $(120^\circ,120^\circ)$ or $(60^\circ,108^\circ,60^\circ)$. Some candidates are isolated in the contact graph. Forms 3, 13 and 18 name these $U$ and, when needed, $V$.
+
+For \key{60 forms} every subset of candidates is allowed. For \key{19 forms} take any subset of one of the listed maximal sets. For \key{four forms} (6, 15, 19 and 76) only the exact set shown is allowed. These four cases use the census classification. Face closure alone would admit extra choices.
+
+Split every contact incident to $S$, once even if both ends belong to $S$. A split separates the pentagons, replacing the single vertex by an edge. In each of the other two faces, the $60^\circ$ corner becomes two consecutive $120^\circ$ corners. Now shrink each selected pentagon to a point. On each of its five neighbours merge the two $120^\circ$ corners along the removed side into one $60^\circ$ corner. This gives the ordinary core.
+\sect{3. Choose the ordinary openings $O$}
+Write $E_S$ for the contacts of $F$ with neither endpoint in $S$. Choose $O\subseteq E_S$ and split exactly those contacts. The splits used to restore tips are excluded from $O$. Write $h_O(L)=1$ if $O\cap L\ne\varnothing$ and $0$ otherwise.
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule Rule&Condition&Cores&Types\\\midrule
+Free & Any subset &365&2,855\\
+Balance & $h_O(L)=h_O(R)$ &45&788\\
+Required & $h_O(L)=1$ &36&542\\\midrule
+Total&&446&4,185\\\bottomrule
+\end{tabular*}
+\end{center}
+Every restriction can be read along a path of two or four edges or around the four-cycle. Take alternate edges as $L$ and $R$. For the four-cycle these are $\{AB,CD\}$ and $\{AD,BC\}$. On the path $E,A,D,C,F$, for instance, they are $\{AE,CD\}$ and $\{AD,CF\}$.
+\sect{4. Remove repetitions}
+Use the automorphism group $G_F$ of the full angle-labelled map, including reflections. Its action preserves the diamond and is determined by its action on $A,B,C,D$. The four possible actions on these letters independently exchange $A,C$ and $B,D$. A particular form may realize only some of them.
+
+Take the lexicographically first spelling of $S$ in its orbit. Then use only its setwise stabilizer to select the first spelling of $O$. Sort letters within each pair and sort the pairs. The catalogue orders triples by form, then size and spelling of $S$, then size and spelling of $O$.
+
+Equivalently, let $\mathcal S_F$ be the allowed tip sets and $\mathcal O_{F,S}$ the allowed opening sets. With $S$ ranging over orbit representatives, the family is
+\[
+ \bigsqcup_{F=1}^{83}\ \bigsqcup_{S\in\mathcal S_F/G_F}
+           \mathcal O_{F,S}\big/\operatorname{Stab}_{G_F}(S).
+\]
+\newpage
+\banner{3}{EXAMPLE AND VERIFICATION}{A diamond with one leaf}
+\begin{minipage}[c]{.39\linewidth}\centering
+\input{parquet_one_diamond_example.tex}
+\end{minipage}\hfill
+\begin{minipage}[c]{.57\linewidth}
+\key{Form 83}\quad Template 74\quad Types 4,092--4,185
+
+The extra contact is $AE$. The map has trivial symmetry. Take $S\subseteq\{A,D\}$ or $S\subseteq\{B,C\}$. With $S=\varnothing$, at least one of $AB,CD$ must open. There are three ways to choose a nonempty subset of that pair and four independent contacts left, giving $3\cdot2^4=48$.
+
+For every nonempty allowed $S$, all the surviving contacts are free.\par\smallskip
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule $S$&$\varnothing$&$A$&$B$&$C$&$D$&$AD$&$BC$\\
+Available&6&3&3&4&3&1&2\\
+Types&48&8&8&16&8&2&4\\\bottomrule
+\end{tabular*}
+\par\smallskip These seven contributions total \key{94}.
+\end{minipage}
+\sect{Why these opening rules work}
+Allow all ordinary contacts to split. Write $x_e\ge0$ for their lengths, zero meaning closed, and $\ell_a>0$ for each old edge. The angles determine the successive unit edge directions of each face up to a common rotation. The two scalar equations for closing its boundary are linear in the lengths. Use one length variable for the two occurrences of each edge.
+
+On the 45 balanced cores exact elimination gives $\sum_{e\in L}x_e=\sum_{e\in R}x_e$. On the 36 required cores one can choose $L,R$ so that
+\[
+ \sum_{e\in L}x_e-\sum_{e\in R}x_e
+ =\varphi^{-j}\sum_{a\in I}\ell_a>0,\qquad
+ \varphi=(1+\sqrt5)/2,\quad j\in\{0,1,2\},\quad |I|\in\{1,2\}.
+\]
+One can locate the two groups directly. Try each alternating partition of each such path or cycle in both orders. Test whether either identity holds on the kernel of the face equations by row reduction, trying old edges singly and in pairs. On this list the test gives at most one restriction per core, up to interchanging balanced sides.
+
+These identities imply the stated conditions. Sufficiency here is a finite check against the realized census. Of 597 locally eligible tip orbits, face closure excludes 98. The four exact-set forms exclude 53 more. For each remaining core the opening rules give precisely its recorded number of realized orbits.
+\sect{Counting once}
+There are 5,927 subsets on the 446 representative cores. Of these 4,975 satisfy the opening conditions. Group the cores by the order of the stabilizer action on their remaining contacts. The 330 trivial actions, 110 actions of order two and six of order four give, by Burnside's lemma,
+\[
+ 2,873+\frac{1,622+594}{2}
+       +\frac{480+48+96+192}{4}={\color{sea}\mathbf{4,185}}.
+\]
+Contraction and fivefold completion recover the form and the marks up to symmetry. The 4,185 reconstructed maps are distinct. Their first census passes are $B$ (4,028), $Z$ (117), $C_6$ (24), $C_{10}$ (12), $C_4$ (3) and $C_5$ (1).
+\sect{Reading the register}
+\sm{Drawings show incidence. Green marks the diamond pentagons. Gold marks the three quadrilaterals along $D$. Small dark dots mark $60^\circ$ corners in mixed faces. All other corners there are $120^\circ$. The outer word starts at the topmost vertex (leftmost in a tie) and runs clockwise. Repeated labels use exponents.}
+\sm{The generators $x,y$ exchange $A,C$ and $B,D$ respectively. When present, $x$ also exchanges paired leaves or the pair $U,V$. The symbol $1$ means trivial symmetry. Each listed opening rule follows the canonical tip set. A double arrow means balance. A hit requires at least one of the listed contacts. Other allowed representatives have free openings.}
+\input{parquet_one_diamond_plates.tex}
+\end{document}

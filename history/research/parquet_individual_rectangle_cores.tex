@@ -1,0 +1,197 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\dg}{^\circ}
+\newcommand{\rect}{R}
+\newcommand{\pent}{P}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\raggedbottom
+\title{Twelve sites suffice with individual rectangles}
+\date{11 December 2026}
+\begin{document}
+\begin{abstract}
+Every five-face parquet polyhedron has a decorated planar core on at most
+twelve sites, using all its pentagons, individual rectangles, and single
+vertices. A parity rule constructs the cover. Its curvature estimate has
+one exceptional cyclic vertex type. The pentagon-belt classification, one
+additional interval exclusion, and an explicit cover check settle that type.
+The regular icosahedron attains the bound.
+\end{abstract}
+\maketitle
+
+\section{A cover from marked rectangle corners}
+We use the strictly convex facet maps of \cite{seeds}. The five allowed
+facets are the equilateral triangle, the rectangle, the equiangular
+pentagon, and the two quadrilaterals with two $60\dg$ and two $120\dg$
+corners, distinguished by cyclic order. Edge lengths may vary subject to
+the face equations. Call a vertex \emph{ordinary} if it is on no pentagon.
+
+\begin{theorem}\label{thm}
+Every such map admits a cover of its vertices by at most twelve sites
+consisting of all its pentagons, individual rectangles and individual
+ordinary vertices. The cover yields a decorated planar core. The bound is sharp.
+\end{theorem}
+
+Write $p$ for the number of pentagons and $p_v,r_v$ for the numbers of
+pentagons and rectangles at $v$. Replacing $108\dg$ by $120\dg$ at every
+pentagon corner leaves a residual angle defect of $30\dg s_v$. Thus
+\[
+ \kappa_v=12\dg p_v+30\dg s_v,\qquad s_v\equiv r_v\pmod 2,\qquad
+ \sum_v s_v=24-2p .
+\]
+The parity follows since a replaced corner or a $60\dg$ or $120\dg$ corner
+contributes an even number of $30\dg$ units. For $p_v\le 2$, positivity
+of $\kappa_v$ forces the integer $s_v$ to be nonnegative. Three pentagons
+occupy a whole vertex star and give $s_v=0$. The sum follows from total
+defect $720\dg$ and $\sum_v p_v=5p$. An ordinary vertex has $s_v\ge 1$.
+
+Flag a side of a rectangle if the facet across that side is a rectangle.
+Mark a corner of the rectangle when its two incident sides have the same
+flag status. There are $0,2$, or $4$ marks per rectangle, since walking
+around its four sides changes flag status an even number of times. Let
+$m_v$ count the marks at $v$. Construct the cover in three steps.
+\begin{enumerate}
+\item Select every pentagon.
+\item Select every rectangle marked at an ordinary vertex with $s_v=1$.
+\item Select a singleton at every vertex still uncovered.
+\end{enumerate}
+
+\newpage
+\begin{lemma}\label{marks}
+Every ordinary vertex with $s_v=1$ has a mark. Moreover $m_v\le s_v$
+except at a vertex with cyclic angles
+\[
+                  (108\dg,90\dg,60\dg,90\dg).
+\]
+There $m_v=2$ and $s_v=0$.
+\end{lemma}
+\begin{proof}
+Strict convexity gives $r_v\le3$. For $r_v=0$ there is no mark.
+For $r_v=1$ the unique rectangle has both sides unflagged and $s_v$ is
+odd. For $r_v=2$ consecutive rectangles share an edge and both have
+exactly one flagged side at $v$. Separated rectangles each contribute
+a mark. In this last case $s_v$ is even, and if it vanishes the vertex
+must lie on a pentagon. The two right angles and the pentagon leave room
+for just one separating sector, necessarily $60\dg$, in addition to the
+pentagon. For $r_v=3$ the rectangles either fill the star, giving three
+marks and $s_v=3$, or leave room for one $60\dg$ sector. Then only the
+middle rectangle of the three is marked and $s_v=1$. These cases also
+give the first assertion, since $s_v=1$ forces $r_v$ odd.
+\end{proof}
+
+If the exceptional cyclic order is absent, each selected rectangle
+uses at least two marks, and every singleton has $s_v\ge2$ by
+Lemma~\ref{marks}. A singleton belongs to no selected rectangle, so
+its budget is disjoint from all marks used by those rectangles. For $t$
+selected rectangles and $u$ singletons this gives
+\[
+           2(t+u)\le\sum_v s_v=24-2p,\qquad p+t+u\le12 .
+\]
+
+\section{Maps containing the exceptional vertex}
+We use the computational pentagon-belt classification of \cite{pass}
+as a prior result. Its labels $3,4,5,6$ stand for angles
+$60\dg,90\dg,108\dg,120\dg$. A belt specifies the intervening exterior
+facets, in order, at each of the five vertices of a marked pentagon.
+The exceptional star in Lemma~\ref{marks} gives the exterior word
+$434$ at one of them. Of the 900 angular belts in the classification,
+25 contain this word. Twenty are excluded. Four have exhausted closure
+lists of the following sizes.
+\[
+\begin{array}{c|rrrr}
+  \text{belt}&Q640&Q982&Q985&Q1005\\ \hline
+  \text{number of types}&1&4&2&118
+\end{array}
+\]
+The union has 119 distinct marked-map types, since a map can occur in
+more than one list. The sole remaining belt is $H381$, with exterior
+words $3333,344,434,443,353$. Section~\ref{h} excludes it.
+
+For each of the 119 maps we apply the three steps on page~1 directly to
+the face cycles. The site counts are
+\[
+\begin{array}{c|rrrrrr}
+  \text{sites}&7&8&9&10&11&12\\ \hline
+  \text{maps}&13&7&23&13&16&47 .
+\end{array}
+\]
+This covers every map containing the exceptional star. To obtain the
+planar core, insert a center in each selected face, assign each covered
+corner to one incident selected face, and contract the spokes to owned
+corners. These spokes form disjoint stars. Retain the cyclic corner
+slots, shared-corner identifications, surviving original edges, and angle
+labels. Expanding the stars and restoring the perimeters recovers the
+marked map. Finally the regular icosahedron has twelve vertices and only
+triangular faces, so each of its vertices needs a singleton. This proves
+Theorem~\ref{thm} subject to the following interval check.
+
+\newpage
+\section{The interval exclusion of \texorpdfstring{$H381$}{H381}}\label{h}
+Use the cosine $x$ of the interior dihedral along the basal edge from the
+$3333$ corner to the $344$ corner. The remaining four basal corners
+are quadrivalent. At each, the four face angles and the incoming
+dihedral determine the outgoing dihedral by the spherical cosine rule.
+One can see this by cutting an ear off the convex spherical quadrilateral
+and restoring it to the triangle with the known side lengths. The two
+resulting dihedrals at the $3333$ corner determine its spherical pentagon
+by the same ear construction twice. Thus $x\in[-1,1]$ suffices to
+enclose all the folds of the first layer. The four-link transfers are
+decreasing on their strict domains \cite{pass}. The interval calculation
+intersects with those domains and propagates outward enclosures.
+
+We enumerate all allowed whole faces meeting the basal pentagon, including
+faces meeting it only at a corner. Along a basal edge both prescribed
+endpoint angles must occur consecutively on the same face. There are
+512 choices for this belt. For each choice the exposed boundary gives
+cyclically ordered partial spherical vertex links. The angles of the
+known facets are the side lengths in those links.
+
+Here is the necessary rim test. If at most $180\dg$ of angle remains
+at an exposed vertex, strict convexity allows at most two further
+sectors. Write $a,b$ for their putative side lengths and $u,v$ for the
+two known end rays, represented by unit vectors. A single sector requires
+$u\cdot v=\cos a$. For two sectors their intermediate unit ray $w$ must
+satisfy
+\[
+          u\cdot w=\cos a,\qquad v\cdot w=\cos b,\qquad w\cdot w=1 .
+\]
+These equations and convex cyclic order enclose the two exterior rim
+dihedrals. Coincident end rays are allowed for an already complete link.
+A larger angular gap is initially left unrestricted. At consecutive
+vertices the two proposed dihedrals on the common edge must agree and
+its endpoint angles must occur in one face word. When both neighboring
+vertices prescribe a fold at a previously unrestricted vertex, the two
+folds must extend the \emph{same} partial link there. The code tests whether
+the link choices can be made consistently around the whole rim. All these
+conditions are necessary even when distant positions on the rim meet
+in the polyhedron.
+
+Beginning with the full closed interval $[-1,1]$, bisect each interval
+that retains a layer and pass its survivors to both closed children.
+The replay uses outward-rounded Arb enclosures. It keeps unresolved
+possibilities. It visits 51 intervals, and the 26 terminal intervals
+cover the full starting interval. The deepest subdivision is 18.
+Every terminal interval excludes all its layers. Thus $H381$ cannot
+occur on a five-face polyhedron.
+
+\smallskip
+\noindent\textit{Replay.} In the project's \file{research} directory,
+run these two commands using Python with python-flint 0.9.0.
+\begin{quote}\small\ttfamily
+python parquet\_individual\_rectangle\_cores.py\\
+python parquet\_individual\_rectangle\_h381.py
+\end{quote}
+The first reads the December~8 belt ledger and face register. The second
+uses the project's spherical-link modules and starts at $[-1,1]$.
+
+\begin{thebibliography}{2}
+\bibitem{pass} \emph{The pentagon pass for convex parquet polyhedra},
+project census and accompanying belt ledger, 8 December 2026.
+\bibitem{seeds} \emph{Seeds for five-face parquet polyhedra},
+10 December 2026, \S3.
+\end{thebibliography}
+\end{document}

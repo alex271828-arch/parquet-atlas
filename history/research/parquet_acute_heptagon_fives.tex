@@ -1,0 +1,36 @@
+\section{Degree five on the marked heptagon}
+The four \(150^\circ\) and two \(120^\circ\) corners cannot have degree
+five because the four additional angles would contribute at least \(240^\circ\).
+At the unique \(60^\circ\) corner, the four additional labels in order
+must be \((3,3,3,3)\), or this word with one entry replaced by 4 or 5.
+
+The five consecutive corners centered at \(60^\circ\) are
+\((12,12,3,12,12)\). On either side, the two successive \(150^\circ\)
+corners have reversed trivalent states, or both have the quadrivalent
+state \((3,3,3)\). The latter choice gives one free fold cosine on that
+side. The degree-five test for the symmetric hexagon uses precisely
+these five corners. Its exposed chain starts on the face across the
+first \(12\)--\(12\) edge and ends on the face across the other such edge.
+At each end it requires only the panel angle at the adjoining spoke tip.
+Consequently the two \(120^\circ\) corners on the complementary part
+of the heptagon place no hypothesis on this test.
+
+Running the local certificate with the symmetric hexagon and earlier
+face types excluded gives the following counts. The cases use unordered
+pairs of arms and all nine orientations of the acute state. Mirror-related
+acute states can both occur when the arms agree.
+\[
+\begin{array}{c|rrr}
+ \text{Free arms}&\text{Cases}&\text{Terminal boxes}&
+   \text{Cases admitting the first rim}\\ \hline
+ 0&212&212&0\\
+ 1&44&127&0\\
+ 2&5&97&0
+\end{array}
+\]
+Every free cosine lies in \([-5/32,5/32]\), and each terminal box
+is ruled out by outward-rounded inequalities at 160 bits. The
+calculation uses the allowed oriented face words and the spherical
+links of their angles. It therefore excludes every parquet representative
+in the degree-five branch. The verifier is
+\texttt{parquet\_acute\_heptagon\_fives.py}.

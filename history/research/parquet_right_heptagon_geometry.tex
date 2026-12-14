@@ -1,0 +1,48 @@
+\section{Closure of the rectangular belt}
+In the trivalent belt every vertex of the marked face \(G\) has state
+\((4,4)\). Each side panel therefore begins with consecutive right
+angles. The only such residual word is \((4^4)\), so the seven panels
+are rectangles. At every base vertex their common spoke is perpendicular
+to both incident base edges, hence perpendicular to the base plane.
+The opposite sides of each rectangle give equal spoke lengths.
+Consequently the upper rim is a translate of the entire heptagon,
+at some height \(h>0\).
+
+If one facet meets both consecutive rim edges at any rim vertex, their
+horizontal plane is supporting. The seven vertical supporting planes
+then confine the solid to the right prism of height \(h\), while convexity
+puts that entire prism in the solid. To prove that this happens, suppose
+instead that every rim vertex splits between upper facets. Its two
+known rectangular sectors use \(180^\circ\). The minimum angle
+\(60^\circ\) and strict positive defect allow exactly two more sectors.
+For their labels \(a,b\), ordered from a specified incident rim edge,
+the angle between the rim rays is \(\alpha_f\), where
+\(\alpha_n=\pi-2\pi/n\). Strict convexity yields
+\[
+       \alpha_f<\alpha_a+\alpha_b<\pi .
+\]
+Thus \(a,b\in\{3,4,5\}\). The dihedral of the first upper sector to
+the inward horizontal half-plane along the specified rim edge has cosine
+\[
+     C(f,a,b)=\frac{\cos\alpha_b-\cos\alpha_f\cos\alpha_a}
+                     {\sin\alpha_f\sin\alpha_a}.
+\]
+Both ends of the same rim edge must give the same cosine. Consider a
+\(4\)--\(12\) edge. At its \(4\) end the possible values belong to
+\((-0.357,-0.356)\), \(\{0\}\), \(\{1/2\}\),
+\((0.525,0.526)\), or \((0.577,0.578)\).
+At its \(12\) end the pairs are \((3,5)\) and \((5,3)\), with
+values in \((0.286,0.287)\) and \((0.488,0.489)\). These sets are
+disjoint; the shared-edge test is also verified in exact algebraic
+arithmetic by \texttt{check\_prism\_cap}. This proves the asserted
+horizontal closure for arbitrary base edge lengths.
+
+For every parquet representative of \(G\) and every \(h>0\), the
+right prism is itself parquet, since its additional faces are rectangles.
+For an explicit witness, take unit edges in the successive directions
+\(0,1,2,5,6,8,9\) in units of \(30^\circ\) and height one.
+The heptagon has a dissection into two unit squares and three unit
+equilateral triangles. The replay word \texttt{STTTS}
+in \nolinkurl{parquet_right_heptagon_geometry.py} checks the tiling
+by exact cancellation of oriented tile boundaries. This gives two
+heptagonal faces, seven rectangles, fourteen vertices and twenty-one edges.

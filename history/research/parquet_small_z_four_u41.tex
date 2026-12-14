@@ -1,0 +1,48 @@
+\documentclass[11pt]{amsart}
+\usepackage{booktabs,url}
+\newtheorem{proposition}{Proposition}
+\begin{document}
+\title[The four-face disk and $U41$]{A reflection obstruction for the four-face disk on a pentagon of type $U41$}
+\maketitle
+
+\begin{proposition}
+The four-face disk shared by belts $3355.31$ through $3355.41$ admits no additional strict convex closure with its marked pentagon carrying $U41$.
+\end{proposition}
+
+\begin{proof}
+Cyclically label the pentagon corners $0,1,2,3,4$. The other face angles there, in polygon-label notation, are
+\[
+ (3,3,3,3),\quad (3,6,3),\quad (3,3,3,3),\quad(6,6),\quad(6,6).
+\]
+The archived disk consists of the pentagon, an isosceles trapezoid along edge $3$, and two parallelograms along edges $2,4$. For each of the eleven source disks the labelled incidence map and all internal hinge cosines admit both placements, related by $i\mapsto 2-i\pmod 5$ on the pentagon. Thus an actual realization has both readings. Writing $\theta$ for the interior dihedral on edge $0$, its other reading begins at the dihedral $\psi$ on edge $1$. Reversing the reading does not require two equal hinges on the same polyhedron.
+
+There are two choices each for the panels on edges $0,1$, four choices for each of the four $60^\circ$ intermediate sectors at the pentavalent corners, and three choices for the $120^\circ$ intermediate sector at corner $1$. Of the $2^2\cdot4^4\cdot3=3072$ complete collars, $88$ admit all required whole-face $Z$ marks. These $88$ are closed under the stated reversal.
+
+The hinge cosines at edges $2,3,4$ are fixed by the trivalent corners. To transport $x=\cos\theta$, $y=\sin\theta$ across the middle quadrivalent corner, write $F=108^\circ$, $a=60^\circ$, $b=120^\circ$, and set
+\begin{align*}
+ t&=\cos a\cos F+\sin a\,x\sin F,&
+ \ell&=(\cos a-t\cos F)/\sin F,\\
+ h&=\sin a\,y,&p&=(\cos b-t\cos a)/\sin a,\qquad D=\ell^2+h^2.
+\end{align*}
+For a strict convex link,
+\[
+ \cos\psi=\frac{\ell p-h\sqrt{D-p^2}}{D}.
+\]
+Indeed the last two components $(X,Y)$ of the unknown spoke, after scaling by $\sin a$, satisfy $\ell X+hY=p$ and $X^2+Y^2=1$; convex order gives $\ell Y-hX>0$.
+
+On the closed interval $0\le\theta\le\pi$, apply the whole-mark fold bounds, local support at the known vertices, and the cyclic exposed-link test. For each exposed vertex this test retains all admissible missing sectors; along a common boundary edge both face word and fold intervals must agree. Larger undetermined gaps and singular intersections may retain additional choices. Interval arithmetic places every surviving word in the same interval
+\[
+  \frac{1854}{2048}\le\frac{\theta}{\pi}\le\frac{1869}{2048}.
+\]
+The six surviving words occupy forty word--interval pairs. Evaluation of the four-link formula on each of the fifteen intervals gives
+\[
+ \frac{789}{1000}<\frac{\psi}{\pi}<\frac{809}{1000}.
+\]
+The reversed placement would require $\psi/\pi\ge1854/2048$. The disjoint intervals exclude every strict closure.
+
+A second computation uses plane support for the newly attached face and positive shared edge lengths. On the same mesh it keeps two words; adaptive refinement excludes both directly. Neither proof fixes side lengths in advance.
+\end{proof}
+
+\paragraph{Certificates.}
+The script \path{research/parquet_small_z_four_u41_audit.py} rechecks the exact placements and compares the closed interval covers under reflection. Pass \texttt{--angular} to replay the shorter range check. The corresponding search and audit results are saved in the project output directory.
+\end{document}

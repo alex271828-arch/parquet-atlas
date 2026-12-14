@@ -1,0 +1,251 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=.95in]{geometry}
+\usepackage{amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{The equiangular hendecagon in the residual parquet classification}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+\raggedbottom
+A letter \(j\) represents \(\alpha_j=\pi-2\pi/j\). We work with maximal facets
+of convex three-dimensional polyhedra. The residual menu consists of
+equiangular facets and the three mixed words
+\[
+ B=(3,6,6,6,6),\qquad Z=(3,3,6,6),\qquad A=(3,6,3,6).
+\]
+A type records the face incidences and cyclic angle words. The faces may
+have arbitrary positive side lengths consistent with the realization.
+
+\begin{theorem}
+The only residual types with a facet \(N\) of word \(11^{11}\) are the
+hendecagonal prism, the hendecagonal antiprism, and the singly clipped
+hendecagonal antiprism retaining an original base. In particular a
+residual polyhedron containing \(B\) cannot have an \(11^{11}\) facet.
+\end{theorem}
+The regular-faced proof of Gr\"unbaum and Johnson
+\cite[Lemma~2]{gj} gives an obstruction modulo three. The same obstruction
+survives the addition of \(A,B,Z\). The new issue is that a corner of
+\(60^\circ\) can now occur on four different face words. We retain those
+possibilities until an angle test at the far end of an edge excludes them.
+
+\section{Corner stars and fold propagation}
+It suffices to consider a hypothetical type outside the four infinite
+families. By the preceding large-face theorem \cite{large}, its
+constant labels belong to \(\{3,4,5,6,7,8,9,10,11,12,16,20\}\).
+Write \(f=\alpha_{11}\), \(c_j=\cos\alpha_j,\ s_j=\sin\alpha_j\).
+In cyclic order around a vertex of \(N\), record the sectors outside
+\(N\). Their sum lies strictly between \(f\) and \(2\pi-f\), by
+strict convexity of the spherical link. The possible lists, up to
+reversal, are
+\[
+ (3,k)\ (4\le k\le12),\quad (4,4),(4,5),(4,6),\qquad
+ (3,3,3),(3,4,3),(3,3,4).
+\]
+The list has 23 ordered pairs and four ordered triples.
+Two consecutive stars have the same dihedral along their common base
+edge. The basal labels of its side facet at the two ends can agree,
+or they can be 3 and 6.
+
+For a pair \((a,b)\) the cosine of the fold at its \(a\)-end is
+\[
+ t(a,b)=\frac{c_b-c_{11}c_a}{s_{11}s_a}.
+\]
+For an ordered triple \((a,b,c)\), write \(P,U,V,Q\) for the rays in
+its spherical link, with consecutive distances
+\(\alpha_a,\alpha_b,\alpha_c,f\). For the fold \(\theta=\angle QPU\)
+we have the necessary strict inequalities
+\[
+ \frac{\cos(\alpha_b+\alpha_c)-c_{11}c_a}{s_{11}s_a}
+ <\cos\theta<
+ \frac{c_c-c_{11}\cos(\alpha_a+\alpha_b)}
+      {s_{11}\sin(\alpha_a+\alpha_b)} .
+\]
+Indeed \(QU<\alpha_b+\alpha_c\). Extending \(PU\) through \(U\) by
+\(\alpha_b\) gives a point \(W\) with \(QW>QV\), because \(UQ\) lies
+inside the angle \(PUV\). Apply the spherical cosine rule at \(P\).
+For reference, the resulting open intervals for the fold angle are
+as follows (endpoints in degrees, rounded).
+\[
+\begin{array}{c|rrrr}
+(a,b,c)&(3,3,3)&(3,4,3)&(3,3,4)&(4,3,3)\\ \midrule
+\text{lower}&80.240&147.722&153.945&147.722\\
+\text{upper}&99.760&162.042&162.042&157.642
+\end{array}
+\]
+The comparisons at endpoints must be exact. Substituting the 23 values
+of \(t\) into the two formulas gives the following complete list of
+exceptions to propagation of an identical pair, read from its incident
+side at each end.
+\begin{itemize}
+\item The only distinct pairs with compatible basal labels and equal
+folds are \((3,11)\) and \((6,4)\).
+\item The only pair-to-triple transitions that pass the strict
+inequalities are \((3,11)\) or \((6,4)\) meeting the \(3\)-end of
+\((3,4,3)\).
+\item The triple \((3,3,3)\) cannot meet any other triple. Its fold
+interval is disjoint from each compatible \(3\)-end interval.
+\end{itemize}
+The companion calculation checks these statements by exact real
+algebraic comparisons, including every possible change of basal label.
+An isolated unequal pair forces alternation around \(N\), impossible
+at odd length. The pair \((4,4)\) gives the rectangle belt dealt with
+below.
+
+\section{One-corner and two-corner blocks}
+Write \(M\) for a corner of type \((3,4,3)\). Its incoming fold determines
+the outgoing one uniquely: the first three spherical rays \(Q,P,U\) are
+fixed by the incoming fold, and the last, \(V\), is the unique intersection
+of two prescribed spherical circles on the side of \(QU\) opposite \(P\).
+Reversing the link inverts the transfer, so for \(M\) the transfer \(J\)
+is an involution. A corner \((3,3,4)\) must be paired across its
+rectangle edge with \((4,3,3)\). Denote that pair by \(D\). Its two
+transfers are inverses and their composition preserves the incoming fold.
+
+If a trivalent corner from the exceptional pair component occurs, there
+are also two possible two-corner blocks, paired across an \(11\)-edge
+or a rectangle edge. Their two outer folds equal the common value
+\(\theta_0\) with \(\cos\theta_0=t(3,11)=t(6,4)\). Each such block thus
+preserves the fold at its ends. A cycle of length 11 has an odd number
+of one-corner blocks, giving \(J(\theta_0)=\theta_0\).
+
+The unique fixed fold \(\theta_*\) of \(J\) can be calculated explicitly.
+A symmetric link may be placed with
+\(P,Q=(\cos(f/2),\pm\sin(f/2),0)\) and
+\(U,V=(u,\pm1/\sqrt2,w)\). The signs are paired in this order by
+strict convexity. Unit length and \(P\cdot U=1/2\) determine \(u\)
+and \(w>0\). Consequently, writing \(E=Q\cdot U\),
+\[
+ E=\tfrac12-\sqrt{1-c_{11}},\qquad
+ \cos\theta_*=\frac{E-c_{11}/2}{s_{11}s_3}.
+\]
+The fixed-fold link and the \(D\) transfer at this input both satisfy
+strict convexity. One finds \(158^\circ<\theta_*<159^\circ\), whereas
+\(153^\circ<\theta_0<154^\circ\). This excludes every belt using one
+of those trivalent blocks.
+
+In a quadrivalent belt of this component the same odd-length argument
+fixes every outer block fold at \(\theta_*\). Its possible corner words
+are thus tilings of the 11-cycle by \(M\) and \(D\). Equivalently choose
+a matching on the cycle, one edge for each \(D\). The numbers surviving
+the shared-fold test up to rotations and reflections are
+\[
+\begin{array}{c|rrrrrr|r}
+\#D&0&1&2&3&4&5&\text{total}\\ \midrule
+\text{corner words}&1&1&4&5&4&1&16 .
+\end{array}
+\]
+They count corner words before assigning actual side facets.
+
+\section{Why the blocks must alternate}
+At the join of two blocks, the side facet of \(N\) has two consecutive
+\(3\)'s. It is an equilateral triangle or a trapezoid \(Z\) with
+acute basal angles. At an \(M\) end its flanking middle facet is a
+rectangle and its far corner has label 4. At a \(D\) end its flanking
+middle facet has a basal \(3\), hence a far corner of label 3 or 6.
+Let \(g_M,g_D\) denote the cosines of the interior folds on the
+ascending sides of this panel. They come from the two links at
+\(\theta_*\); they do not depend on any edge length. For clarity one
+can compute them without inverse trigonometric functions:
+\[
+\begin{split}
+ g_M&=E/s_3,\quad h=s_{11}s_3\sin\theta_*,\\
+ z&=\frac{\tfrac12(\tfrac12-Ec_{11})
+                 -h\sqrt{3/4-E^2}}{1-E^2},\qquad
+ g_D=(z-1/4)/(3/4).
+\end{split}
+\]
+Here \(z=P\cdot V\) in the link with side labels \(3,3,4\). Resolve
+\(P,V\) into the span of \(Q,U\) and its orthogonal direction; their
+orthogonal components have opposite signs by convexity. The two
+fold angles are between \(171^\circ,172^\circ\) and \(173^\circ,174^\circ\),
+respectively.
+
+The following table bounds the angle between the free rays after the
+known sectors at a far vertex. For \(Z\), the two known sectors have
+labels \(6,k\), giving gap cosine \(c_6c_k+s_6s_k g\). For a triangle
+place the two unit rays to its basal vertices at
+\((s_3,\pm1/2,0)\). The next ray in the neighboring middle facet has
+coordinates
+\[
+ \bigl(s_3c_k+s_kg/2,\ 
+       \pm(c_k/2-s_3s_kg),\ s_k\sqrt{1-g^2}\bigr).
+\]
+Take the dot product of the two such rays to obtain the gap. If there
+are no other sectors the rays must coincide. Otherwise their angular
+distance cannot exceed the sum of the remaining sectors.
+\[
+\begin{array}{llcl}
+\text{panel}&\text{far middle labels}&\text{gap, degrees}&
+       \text{obstruction}\\ \midrule
+Z &M:4 &(148,150)&\text{remaining sum }<150^\circ,\ \text{maximum }\alpha_{11}\\
+Z &D:3 &(174,175)&\text{remaining sum }<180^\circ,\ \text{maximum }168^\circ\\
+Z &D:6 &(119,120)&\text{remaining sum }<120^\circ,\ \text{maximum }108^\circ\\ \midrule
+\triangle &M:4,\ M:4 &(117,119)&\text{remaining sum }<120^\circ\\
+\triangle &D:3,\ D:3 &(169,170)&\text{remaining sum }<180^\circ\\
+\triangle &D:3,\ D:6 &(119,120)&\text{remaining sum }<120^\circ\\
+\triangle &D:6,\ D:6 &(59,60)&\text{remaining sum }<60^\circ
+\end{array}
+\]
+The maxima use the residual face alphabet, in particular
+\(\alpha_{20}=162^\circ\) for a single sector and \(60^\circ+108^\circ
+=168^\circ\) for two sectors with sum below \(180^\circ\).
+The two flanking middle facets of a triangle are distinct since they meet
+\(N\) at different single vertices. The computed angles thus apply to
+the actual sectors at that apex.
+
+Every trapezoid is impossible, and a triangle can join neither two
+\(M\)'s nor two \(D\)'s. The cyclic sequence would have to alternate
+\(M,D\). Each pair uses \(1+2=3\) base corners, contrary to \(3\nmid11\).
+This eliminates all 16 words for arbitrary parquet representatives.
+
+\section{The two exceptional belts}
+With \((4,4)\) at every corner, the belt consists of rectangles.
+Their opposite edges form a translated copy of \(N\) in a parallel
+plane. A single additional sector at one rim vertex would lie in that
+plane, closing the entire facet. Otherwise the upper sector sum is
+strictly above \(\alpha_{11}\) and below \(180^\circ\) at every
+vertex. The only pairs are \((3,4)\) and \((3,5)\). An upper edge with
+a \(3\) retains that label at its other end, since no facet contains
+both 3 and 4 or both 3 and 5. These edges would form a perfect matching
+on the odd cycle. Thus the belt closes as the prism.
+
+With \((3,3,3)\) at every corner, the outside-fold transfer is again
+an involution. The odd cycle fixes its unique symmetric fold, the
+one realized by the ordinary 11-antiprism. Make a parallel cut just
+above \(N\), retaining all old vertices off \(N\). The symmetry bisects
+each middle \(60^\circ\) corner. Its new trace lies halfway between
+the adjacent basal edge directions, giving equal turns of \(\pi/11\)
+on the cut, whatever the basal lengths. The new face is \(22^{22}\)
+with an all-\((3,6)\) belt. Every new middle-panel word is obtained
+by replacing a single \(3\) with \(6,6\) and is still in the menu.
+The planar-cap result for precisely this \(22\)-gon belt, proved in
+\cite[\S2]{large}, gives a singly or doubly clipped antiprism,
+closing on a parallel plane. Thus all original off-base vertices
+lie in that opposite plane. Each original middle facet met \(N\)
+in just one vertex and hence was a triangle. The cut turns all eleven
+of these into trapezoids. In a singly clipped closure the other
+eleven side panels must all be triangles; in a doubly clipped closure
+they must all be trapezoids. Before the cut the original type was
+respectively an antiprism or a singly clipped antiprism. These types and
+the prism exist. None has a \(B\) facet. This proves the theorem. The remaining candidate equiangular
+sizes in pass \(B\) are consequently
+\[
+ 3,4,5,6,7,8,9,10,12,16,20.
+\]
+With the three mixed words the residual menu has 14 candidates.
+The argument leaves \(7^7\) and \(9^9\) open.
+
+The exact transition table, bracelet count and independently computed
+outer gaps are reproducible with \nolinkurl{parquet_hendecagon_anchored.py}
+and \nolinkurl{parquet_hendecagon_outer.py}.
+\begin{thebibliography}{9}
+\bibitem{gj} B.~Gr\"unbaum and N.~W.~Johnson,
+\emph{The faces of a regular-faced polyhedron}, J. London Math. Soc.
+\textbf{40} (1965), 577--586.
+\href{https://doi.org/10.1112/jlms/s1-40.1.577}{doi:10.1112/jlms/s1-40.1.577}.
+\bibitem{large} Project note, \emph{Divisibility by four for large
+equiangular facets in the residual parquet classification}, 6 December
+2026, \nolinkurl{parquet_gj_residual.tex}.
+\end{thebibliography}
+\end{document}

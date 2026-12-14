@@ -1,0 +1,241 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,left=.98in,right=.98in,top=.9in,bottom=.9in,headheight=14pt,headsep=16pt]{geometry}
+\usepackage{amssymb,booktabs,xcolor}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{173850}
+\colorlet{NAVY}{navy}
+\definecolor{sea}{HTML}{006C65}
+\hypersetup{pdftitle={The five-word census of parquet polyhedra},colorlinks=true,linkcolor=sea,urlcolor=sea}
+\newtheorem*{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\head}[1]{\par\medskip\noindent{\bfseries\color{sea}#1.}\enspace}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\page}[1]{\newpage\section*{\color{navy}#1}}
+\title[The five-word census]{\color{navy}The five-word census of parquet polyhedra\\
+\large Angular bases, ordinary cores and finished types}
+\date{}
+\begin{document}
+\maketitle
+\raggedbottom
+\setlength{\parskip}{2pt}
+\noindent
+Use $k$ for the angle $180^\circ-360^\circ/k$ and allow the five cyclic face words
+\[
+ T=333,\quad R=4444,\quad P=55555,\quad A=3636,\quad Z=3366 .
+\]
+A type is a sphere map of the maximal faces of a convex polyhedron
+with positive vertex defects, labelled by the corner angles. We identify
+reflection. The lengths are free, subject to closing every face and agreeing
+on each common edge.
+
+\begin{theorem}
+With the angular reduction of pass $B$, the five words give
+\[
+\text{\color{navy}\bfseries 410 angular bases}\ \longrightarrow\
+\text{\color{navy}\bfseries 1,169 ordinary cores}\ \longrightarrow\
+\text{\color{navy}\bfseries 6,325 types}.
+\]
+The arrows mean taking all successful inverse images.
+\end{theorem}
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Condition on the finished body & Bases & Cores & Types\\
+\midrule
+Contains $Z$ &364&1,079&6,202\\
+Contains no $Z$ &103&123&123\\
+Shared ancestors &57&33&0\\
+\midrule
+Union &410&1,169&6,325\\
+Union outside the standard families &405&1,163&6,319\\
+\bottomrule
+\end{tabular}
+\end{center}
+One tests for $Z$ on the finished body. An opening can create a trapezoid.
+For instance the icosahedral base gives $576$ types, of which $570$
+contain $Z$. The standards here are the prisms and antiprisms on three,
+four and five sides. Removing them retains the octahedral base through
+another descendant.
+
+\head{The curvature account}
+At a vertex $v$ let $j_v$ be the number of pentagon corners and let
+$a_v=1$ for a $33333$ star, zero otherwise. In degrees put
+\[
+ \delta_v=360-\sum_i\alpha_i,\qquad
+ h_v=\frac{\delta_v-12j_v}{30},\qquad q_v=h_v-2a_v.
+\]
+We call $h_v$ the \emph{charge} and $q_v$ the \emph{residual charge}. Replacing every $108$
+by $120$ leaves only multiples of $30$. At most three pentagons meet.
+For $j_v\le2$, positivity implies $\delta_v-12j_v\ge0$ by integrality.
+For $j_v=3$ the star is $555$ and the difference vanishes. An apex
+has defect $60$. Thus $q_v$ is always a nonnegative integer.
+
+If $p$ counts pentagons and $u$ counts apices, Gauss--Bonnet gives
+\[
+ \sum_v q_v=(720-60p-60u)/30=2(12-p-u).
+\]
+The star $555$ has charge zero and $33333$ has charge two. Both have zero residual charge, whereas $43333$ contributes one. Every defect is at least $12$ degrees,
+so the search needs at most $60$ vertices.
+\head{The earlier 52 roots}
+Assign each base to its least collar in the original order.
+Of the $52$ formerly open indices, $467$ accounts for $40$ bases,
+$654$ for two, and $800$ and $1782$ for one each. The other $48$
+are never least. These $44$ bases give $322$ cores and $1\,900$
+types, including $1\,890$ with $Z$. All were already present in the
+bounded search. The new conclusion is exhaustiveness.
+
+\page{How the search covers every root}
+
+\head{Angular reduction}
+Use the normal fan, whose cells correspond to the vertex stars.
+Apply the pair, wheel and bevel reductions of the pass $B$ proof [1].
+Joining two $566$ cells across the edge between their obtuse
+sectors gives a $3535$ cell and produces the ordinary core.
+The remaining $k66$ pairs for $k=3,4$ similarly become $3k3k$.
+Remove the pentagonal wheels, splitting their alternating contacts as
+needed, and suppress rectangular bevels with four $456$ corners.
+The result is an angular base. Each wheel exchanges one pentagon for
+one apex. All operations preserve $p+u$.
+
+The reduction preserves a strict spherical fan. The planar face equations
+of the reduced map need only hold with the corrections in [1].
+A cut at the $3$ sector of $F$ contributes $c_{Fv}\ge0$ to both
+adjacent sides. In a wheel the five corrections close a pentagon. Thus
+for the planar unit directions $u_{Fe}$ we use
+\[
+ \sum_{e=vw\in\partial F}(x_e+c_{Fv}+c_{Fw})u_{Fe}=0 .
+\]
+One can take every old $x_e>0$ by shifting an arbitrarily small common
+amount from a removed wheel to its radii. Demanding an uncorrected
+positive solution here would lose contributing bases.
+
+\head{Root choice}
+A collar records all cyclic vertex stars around one face. List the
+$148$ oriented stars of degrees three to five with positive defect
+and largest sector smaller than the sum of the others. The local reduction
+tests, fold bounds and mutual edge compatibility of [1] leave $4\,862$
+collars. The file \code{angular_order.txt} gives priority to $4\,436$
+distinct indices. Its role is solely computational. Every unlisted index
+is appended. In the remaining $426$, give priority to $R$, then
+$Z,A,P,T$. The least collar present on a map determines its search.
+Repetitions of the minimum are harmless.
+
+\begin{lemma}
+Within the suffix of $426$ collars, a contributing angular base having
+$Z$ and no $R$ has no cyclic $3356$ star in either orientation.
+\end{lemma}
+\begin{proof}
+The rectangle-free suffix has just the stars $33333$, $53333$,
+$3355$, $3356$, $3535$, $3536$, $566$ up to symmetry. All have
+$q_v=0$. Thus $p+u=12$. If a realized descendant contains $Z$,
+the equality lemma [2] excludes $3356$ there. None of the reductions
+creates that star.
+
+Otherwise give the descendant unit edges. Every face then closes in
+the given directions. There are no $66$ sides, so only wheels can be
+removed. Their five corrections are all one. Transfer the full unit to
+each incident radius at each wheel. This preserves the corrected lengths,
+makes all old edges positive, including vanished contacts, and leaves
+all corrections zero. Hence the base itself is realizable, by the
+direction argument on the next page. Since it contains $Z$, [2] applies.
+\end{proof}
+
+This leaves eight possible $Z$ roots here. For bases without $Z$ we
+restore the full list of stars. No restriction on $3356$ is used in
+the rectangle searches.
+
+\head{The last rectangle}
+If all earlier rectangle collars are absent, a rectangle has four
+$43333$ corners. Discard every collar presenting a different star
+on a rectangle. The search may mark the rectangle and orientation
+with lexicographically least tuple of the four neighboring collar
+indices. It rejects a comparison only if the first unequal entry
+is known and all preceding entries are known equal. This retains
+at least one rooting of each map, including ties.
+
+Write $r$ for the number of rectangles. Here all stars away
+from rectangles have zero residual charge. Thus $2d=4r$.
+The search without $Z$ includes every $d$. For a base with $Z$,
+$r=1$ would give $d=2$. Its $43333$ corners persist under all
+inverse operations. The isolated rectangle lemma [3] requires at
+least two short bases of trapezoids on such a rectangle, although
+each would need a $6$ there. Apply the lemma to a descendant
+containing $Z$, or to the base by the unit argument above.
+It remains to search $d\ge4$.
+\page{From a rooted face to the full list}
+
+\head{Completion lemma}
+Place the stars of the root around its face.
+At each step select one unpaired half-edge. Its other end either
+is already present, in which case we pair two free half-edges, or
+belongs to a new vertex, in which case we install a whole marked
+star. Try every choice consistent with the data so far.
+
+For a fixed completion this procedure always has a correct next move.
+Its partial face paths occur in the collar table, its spherical links
+supply common fold values, and its corrected lengths satisfy every
+imposed row. The checks on each open disk use its exact defect from
+Euler's formula [1]. The worker keeps all thirteen possibilities for
+$d=12-p-u$ simultaneously. Vertex insertion is bounded and a pairing
+uses up two free ends. The procedure therefore terminates.
+Full sphere maps are identified by canonical labelled dart codes,
+allowing both orientations.
+
+\head{Direction lemma}
+Given a strict normal fan, any consistent positive lengths closing
+the faces integrate to a convex realization with that fan.
+Indeed the oriented edge vectors form a closed cochain on the sphere,
+hence they are differences of vertex positions. A generic linear
+functional attains its maximum at some vertex. At a maximizer its
+direction belongs to the cone of functionals nonpositive on the outgoing rays, exactly
+the specified normal cone. The interiors of these cones partition
+generic directions, so each cone interior selects its own unique
+maximizer. The resulting convex hull has the prescribed fan.
+
+\head{Certification}
+Interval exclusion and verified weak fans with a flat fold rule out
+strict fans by the link comparison of [1]. The corrected equations
+then test simultaneous positivity, including the permitted zero
+contacts at removed wheels. For each remaining purely equiangular
+map unit lengths would close every face. Where direct recognition
+fails, we triangulate that unit metric and change diagonals inside
+intrinsically convex quadrilaterals. Interval Newton inclusion and
+support inequalities certify a convex embedding of the same metric
+with strictly more maximal edges. Alexandrov uniqueness excludes
+the proposed map. No table of regular-faced solids is needed.
+
+\head{Development}
+Reverse the bevels, split the eligible $3333$ and $3434$ cells
+and restore wheels at selected $33333$ cells. Recontract ordinary
+contacts. For each resulting ordinary core enumerate all compatible
+sets of $3535$ openings, including the empty set. Require the prescribed
+folds, the final face words and simultaneous positive edge lengths.
+By the inverse construction of [1] this recovers every possible type.
+The strict link and length certificates prove existence. Contracting
+each output checks its unique ancestry.
+
+\head{Numerical audit}
+The $53\,552\,844$ search nodes yield $21\,623$ rooted records
+and $8\,814$ distinct maps. The fan tests exclude $7\,266$ by
+flat certificates and $1\,059$ by intervals. The support test removes
+$58$ more. The $21$ unit-metric certificates each exhibit between
+two and $24$ additional edges. The $410$ remaining bases produce
+$1\,688$ trial cores, of which $1\,169$ have descendants.
+There are no unresolved core decisions.
+
+\head{Reproduction}
+Run \code{angular_complete.py} with
+\code{--equality}, \code{--strip} and \code{--symmetry} in
+\code{research/z_universal}. The separate comparison with the earlier
+enumeration plays no role in the proof.
+
+\smallskip
+{\small\noindent[1] \emph{Angular reduction of the ordinary cores of pass $B$},
+\S\S2--3, and the corrected-length lemma and search in \code{b_universal/five/five.tex}.\par
+\noindent[2] \emph{Excluding the cyclic star $3356$ in the equality case of pass $Z$},
+\code{z_universal/no_h/main.tex}, with its local fold lemmas.\par
+\noindent[3] \emph{The first two deficits with rectangles},
+\code{z_universal/strict/rectangles/four.tex} and the preceding
+isolated rectangle tests.\par}
+\end{document}

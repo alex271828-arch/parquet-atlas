@@ -1,0 +1,164 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb,booktabs}
+\usepackage[margin=.88in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Ico}{\mathcal I}
+\title{Icosahedral circulations and the Q27 parquet belt}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+Let \(\Ico\) be the regular icosahedron, and let \(R\) be the convex hull
+of its thirty edge midpoints. The 32 facets of \(R\) correspond to the
+twelve vertices and twenty triangles of \(\Ico\). A parquet facet
+admits a finite dissection into convex equiangular polygons, one tile
+being allowed. In pass \(B\), the permitted nonconstant words are
+\(B=(3,6,6,6,6)\), \((3,3,6,6)\), and \((3,6,3,6)\), where a label
+\(j\) means angle \(\pi-2\pi/j\).
+
+\begin{theorem}
+Among sufficiently small independent parallel displacements of the 32
+facet planes of \(R\), exactly \(6{,}169{,}903\) distinct unmarked
+residual PP types have belt Q27. They are indexed by certain unions of
+directed cycles on six vertices, modulo the full icosahedral group.
+\end{theorem}
+
+\begin{proof}
+Write \(p_u\) for the vertex vector from the centre of \(\Ico\), and
+choose a common positive multiple \(n_f\) of the outward unit normals
+of its triangles. At each edge \(e=uv=f\cap g\), the vectors
+\(p_u+p_v\) and \(n_f+n_g\) are positive multiples of the same midpoint
+ray by reflection in the two planes of symmetry through that ray.
+Edge transitivity permits the common normalization
+\[
+                 p_u+p_v=n_f+n_g.
+\]
+Let \(a_u,b_f\) be the changes of the right hand sides in the support
+inequalities of \(R\) with these normals. Put
+\[
+                    z_e=a_u+a_v-b_f-b_g.
+\]
+At the midpoint of \(e\), exactly the four corresponding planes meet.
+Each three normals are independent. The other inequalities are strict.
+For sufficiently small changes all original facets and edges persist,
+and the only possible changes are these local four-plane resolutions.
+Indeed, vertices are intersections of triples with independent normals.
+Every such triple intersection outside \(R\) violates some inequality
+strictly and continues to do so in a sufficiently small neighborhood.
+For triples meeting in \(R\) only their old tight constraints can
+affect their feasibility in this neighborhood.
+
+When \(z_e=0\) the common vertex remains. When \(z_e>0\) the triangle
+planes \(f,g\) acquire a shared edge, with endpoints on the two
+pentagon planes of \(u,v\). This follows by restricting the two
+pentagon inequalities to the line of intersection of \(f,g\);
+their sum has slack \(z_e\), and their slopes are opposite and
+nonzero. The new edge is parallel to the original edge \(uv\).
+In the two triangular remnants the old \(60^\circ\) angles each
+become two \(120^\circ\) angles. The pentagonal sectors keep their
+\(108^\circ\) angles. For \(z_e<0\) the reverse resolution clips the
+original angles of the two pentagons. The new edge cuts these angles
+symmetrically in the sense that it is perpendicular to their
+bisectors in the respective facet planes, by the reflection swapping
+\(f,g\) through the plane of \(u,v\) and the centre. Both new angles
+are \(144^\circ\). A pentagon incident to a negative sign and to a
+nonnegative sign would thus have both \(108^\circ\) and \(144^\circ\)
+angles. The residual catalogue excludes this. A negative sign forces
+all incident signs to be negative at both endpoints and hence, by
+connectedness, at every old vertex. The resulting pentagonal remnants
+are equiangular decagons, the triangular remnants are equilateral,
+and there is no \(B\).
+
+Suppose now \(z\ge0\). A triangular remnant with \(k=0,1,2,3\)
+positive incident entries has respectively the angle word
+\(3^3,(3,3,6,6),B,6^6\). Clipping a small equilateral triangle at
+each remaining acute corner dissects any mixed remnant into equiangular
+facets. The twelve pentagons are equiangular. Every \(B\) has two
+opened corners and one unopened corner in its original triangle.
+The unopened corner has sectors \((3,5,3,5)\), and each other corner
+has sectors \((6,5,6)\) in the cyclic order inherited from the
+triangle. This is Q27.
+
+The unmarked angle-labelled face map recovers the opening mask.
+Identify the twelve equiangular pentagons with old vertices. Two
+such pentagons either meet at a retained four-valent vertex or occur
+at opposite ends of a new edge between two triangular remnants.
+These are the two ways an old edge joins a pair of old vertices, and
+they distinguish closed and open entries. Every automorphism of the
+recovered graph is an icosahedral symmetry. The incidences and
+corner angles depend only on the mask, giving the orbit rule.
+
+Let \(A\) be the \(30\)-by-\(32\) integer matrix of the displayed
+linear map \((a,b)\mapsto z\). The following small exact linear-algebra
+certificate is supplied with the computation. The rank of \(A\) is
+25. A matrix \(K\) whose five columns span \(\ker A^{\mathsf T}\) has
+as its 30 rows all the directed differences of six affinely independent
+vectors \(s_0,\dots,s_5\). In the certificate these are
+\[
+\begin{split}
+&(0,0,0,0,0),\ (0,0,-1,0,0),\ (0,0,0,0,1),\\
+&(0,1,0,-1,1),\ (0,1,0,0,1),\ (1,0,-1,0,0).
+\end{split}
+\]
+Equivalently one can form \(K\) from the published arc table and these
+six vectors, then verify \(A^{\mathsf T}K=0\) and the two ranks directly.
+Interpret a row \(s_i-s_j\) as the arc \(i\to j\) of the complete
+directed graph on six vertices. By affine independence,
+\(K^{\mathsf T} z=0\) is flow conservation at each vertex.
+Consequently \(z\ge0\) occurs exactly when its support is a union of
+directed cycles. Indeed, each positive arc of a conserved nonnegative
+flow lies on a directed cycle, and summing the indicator flows of
+cycles witnessing a support realizes it. Solving \(A(a,b)=z\)
+and scaling by a sufficiently small positive factor gives the
+required metric witness for every such support.
+
+It remains to require that some original triangle have exactly two
+positive entries. Burnside's lemma gives the table, where classes
+with identical rows have been combined in the first column.
+Reflections are included.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Group elements & Cycles on 30 edges & Fixed supports & Fixed supports with Q27\\
+\midrule
+1 &30&738,218,192&738,147,569\\
+15&17&115,088&113,715\\
+15&16&32,800&32,469\\
+1&15&32,768&32,143\\
+20&10&800&746\\
+24&6&32&19\\
+20&5&32&22\\
+24&3&8&3\\
+\bottomrule
+\end{tabular}
+\end{center}
+For nonidentity elements the checker tests unions of permutation cycles
+for mutual reachability of the endpoints of every selected arc, then
+the twenty original triangle masks. For the identity, a support is a
+set of disjoint strongly connected components with no intervening
+arcs. The numbers of labelled strongly connected digraphs on one
+to six vertices are \(1,1,18,1606,565080,734774776\). Summing their
+products over all set partitions gives the first entry in the third
+column. The checker obtains the strongly connected counts by separating
+each digraph into its strongly connected components and counting their
+acyclic condensations by inclusion--exclusion over sinks. To count
+the identity's exceptions directly, assign bits to the thirty edges,
+prune any branch as soon as a completed triangle has exactly two
+positive entries, and check flow support at each surviving leaf.
+An independent audit enumerates these exceptions by full stars and matchings
+of the dodecahedral dual, and checks all 120 automorphisms individually.
+Both procedures give \(70{,}623\) exceptions. The weighted mean of the last
+column is \(6{,}169{,}903\).
+\end{proof}
+
+\noindent The result describes the neighborhood of \(R\). The project
+has also certified a 33-face Q27 whose forced normals do not belong
+to the icosahedral axes. Thus a global Q27 classification requires
+additional families.
+
+\smallskip
+\noindent\small\raggedright
+Reproducer: \nolinkurl{research/parquet_sixty_q27_icosahedral_circulations.py}.
+The independent checker is \nolinkurl{research/parquet_sixty_q27_circulation_audit.py}.
+Both JSON certificates are in \nolinkurl{output/parquet-sixty-single-quad/}.
+\end{document}

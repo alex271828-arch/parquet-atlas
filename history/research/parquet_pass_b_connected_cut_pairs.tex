@@ -1,0 +1,57 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,left=.86in,right=.86in,top=.59in,bottom=.55in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,xcolor,microtype}
+\definecolor{ink}{HTML}{193440}\definecolor{teal}{HTML}{00645F}
+\color{ink}\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}\pagestyle{empty}
+\newcommand{\head}[1]{\par\smallskip{\color{teal}\sffamily\bfseries\large #1}\par}
+\begin{document}
+{\small\sffamily\bfseries\color{teal}PASS B\quad /\quad CONNECTED CONTACT GRAPHS}\par
+{\sffamily\bfseries\fontsize{22}{26}\selectfont Reversible pentagonal cuts}\par
+A row pairs every unmarked core in the first family with a unique core in
+the second, up to reflection. The numbers count cores on each side.
+The partner is obtained by cutting a tip with five $60^\circ$ sectors.
+Both the forward cut and the inverse restoration were checked on the full angle-labelled maps.
+
+\head{Thirteen pairs with all five rim contacts}
+The new pentagon is surrounded by five triangles. Removing it restores five
+$(3,6,3,6)$ parallelograms. Orient the host icosahedron with hub
+\texttt{N} and rim \texttt{ABCDE}. The last column lists the active vertices
+outside this rim and hub, up to its dihedral symmetries. Each row has
+the same exterior before and after the cut. The first two columns use the atlas's
+representative for each graph.
+\begin{center}\begin{tabular*}{.89\linewidth}{@{\extracolsep{\fill}}llrl@{}}\toprule
+Pointed family & Capped family & Cores & Exterior $X$\\\midrule
+\texttt{NACab} & \texttt{NABCDE} & 143 & $\emptyset$\\
+\texttt{NABDbc} & \texttt{NABCDEa} & 10 & \texttt{a}\\
+\texttt{NABDbcd} & \texttt{NABCDEac} & 5 & \texttt{ac}\\
+\texttt{NABDbce} & \texttt{NABCDEaS} & 4 & \texttt{aS}\\
+\texttt{NABCDbde} & \texttt{NABCDEabd} & 2 & \texttt{abS}\\
+\texttt{NABCDdeS} & \texttt{NABCDEabd} & 2 & \texttt{abd}\\
+\texttt{NABDbcde} & \texttt{NABCDEacS} & 2 & \texttt{acS}\\
+\texttt{NABCDEacS} & \texttt{NABCDEabcd} & 2 & \texttt{abcS}\\
+\texttt{NABCDacde} & \texttt{NABCDEabcd} & 2 & \texttt{abcd}\\
+\texttt{NABCDbdeS} & \texttt{NABCDEabdS} & 1 & \texttt{abdS}\\
+\texttt{NABCDEabdS} & \texttt{NABCDEabcde} & 1 & \texttt{abcdS}\\
+\texttt{NABCDacdeS} & \texttt{NABCDEabcde} & 1 & \texttt{abcde}\\
+\texttt{NABCDEabcde} & \texttt{NABCDEabcdeS} & 1 & \texttt{abcdeS}\\
+\bottomrule\end{tabular*}\end{center}
+Two other exterior patterns give surjections. With $X=\mathtt{ab}$ five pointed
+cores give four capped cores. With $X=\mathtt{abc}$ three give two. In each case
+one capped core admits two inequivalent restorations to the pointed family.
+
+\head{Four further pairs with fewer contacts}
+\begin{center}\begin{tabular*}{.89\linewidth}{@{\extracolsep{\fill}}llrr@{}}\toprule
+Pointed family & Capped family & Cores & New contacts\\\midrule
+\texttt{NABCDbde} & \texttt{NABCDEacS} & 2 & 4\\
+\texttt{NABCDdeS} & \texttt{NABCDacde} & 2 & 4\\
+\texttt{NABCDEabc} & \texttt{NABCDEabcd} & 2 & 3\\
+\texttt{NABCDEabd} & \texttt{NABCDEabcd} & 2 & 4\\
+\bottomrule\end{tabular*}\end{center}
+All eight two-core families in the tables follow one rule. One member comes
+from clipping the icosahedron. Its partner has one rectangular bevel.
+Each of the nine cuts between these families preserves that distinction.
+
+Taken together the 17 correspondences organize 21 families into six groups.
+The other 35 connected graph families stand alone under this equivalence.
+\end{document}

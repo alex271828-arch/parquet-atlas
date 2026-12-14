@@ -1,0 +1,157 @@
+\section*{Twelve triangles at an isolated rectangle}
+
+Suppose $d=2$ and there is just one rectangle $R$, with corners
+$U_i$ indexed modulo four, all of type $43333$. The component lemma
+leaves every other vertex ordinary or an apex. In particular every
+pentagon is ordinary. Use the notation of \emph{Local tools} and
+\emph{The short pentagon arguments} from the rectangle-free proof.
+The ordinary pentagon bounds apply unchanged since none of the
+$U_i$ touches a pentagon.
+
+\medskip\noindent
+\textbf{Lemma.}
+Suppose the faces at the corners besides $R$ are the twelve triangles
+\[
+ U_iU_{i+1}S_i,\qquad U_iS_iV_i,\qquad U_iV_iS_{i-1}.
+\]
+Then the eight tips $S_i,V_i$ cannot all be five-acute apices.
+
+\begin{proof}
+Assume the contrary. The tips are distinct. In fact consecutive $S$'s
+differ by the link at $U_i$, and $V_i\ne V_{i+1}$ since equality
+would close the link at $S_i$ in three steps. Opposite $S$'s would
+need four $U$ neighbors and two $V$ neighbors. If a $V$ equals an
+$S$, by reflection take $V_0=S_1$. Its neighbors include
+$U_0,U_1,U_2,S_3,S_0$, so $V_1=S_3$, $V_2=S_0$ since $V_1\ne S_0$.
+Then $S_0$ needs $U_0,U_1,U_2,S_1,S_2,S_3$, impossible.
+Finally opposite $V$'s would need two $U$'s and four $S$'s.
+
+For $j=i,i+1$ write $D_{ij}$ for the face across $S_iV_j$ from
+the patch. It is a triangle or a trapezoid with this long base.
+Let $X_i$ be the fifth neighbor at $S_i$ and let $Y_{ij}$ be the
+neighbor at $V_j$ along $D_{ij}$ other than $S_i$. Thus
+$X_i=Y_{ij}$ in the triangle case. Denote the folds on $S_iX_i$
+and $V_jY_{ij}$ by $r_i$ and $g_{ij}$ respectively. The fifth
+face $F_j$ at $V_j$ lies between its two $g$ edges.
+
+\subsection*{Two reference links}
+We use four reference folds $a,q,m,v$ on the edges of $R$,
+the $US$ edges, the $UV$ edges, and the $SV$ edges, respectively.
+On $S_iX_i$ use $m$, and on $V_jY_{ij}$ use $q$.
+The required strictly convex spherical links have fold lists
+\[
+ \begin{array}{c|c}
+ U & a,q,m,q,a\quad\text{with the right sector between the two }a\\
+ S & q,q,v,m,v\\
+ V & m,v,q,q,v .
+ \end{array}
+\]
+The last two links agree up to cyclic shift. The bounds we need are
+\[
+ 34.55<a<34.56,\quad 35<q<36,\quad 15<m<16,\quad 64<v<67 .
+\]
+For existence, take the adjacent folds $a,a$ on the two rays of
+the right sector and complete the five-ray link. This gives $q,m$.
+Complete the all-acute link with adjacent folds $q,q$ in the same
+way, obtaining $v,m'$ in place of $q,m$. On the indicated closed
+$a$ interval both completions are strictly convex and continuous,
+with $m'-m$ positive on the left and negative on the right.
+Thus $m'=m$ somewhere. The calculation is in
+\texttt{snub\_check.py}. For the four rays $r_0,\ldots,r_3$
+determined by the two given folds at $r_1,r_2$, put $t=r_0\cdot r_3$.
+The last ray is
+\[
+ \frac{r_0+r_3}{2(1+t)}
+ +\sqrt{\frac{1-1/(2(1+t))}{1-t^2}}\,(r_0\times r_3).
+\]
+The check verifies that the remaining rays lie strictly to the left
+of each oriented side.
+
+\subsection*{Counting changes}
+Compare the actual folds with these reference values. At a link
+which differs from the reference, Cauchy's spherical sign lemma
+gives at least four cyclic sign changes with zeros discarded.
+Assigning arbitrary signs to its zeros retains four changes.
+Call a link exact if all its folds agree. If two exact links share
+an edge in the patch, the third link of any incident patch triangle
+has two consecutive exact folds, hence is exact. Propagation through
+the twelve triangles then gives the entire patch.
+
+Suppose some link differs. Exact links are then isolated in the patch.
+We may choose signs for their zero comparisons giving four changes
+at each, maintaining agreement along patch edges. Comparisons on
+edges leaving the patch are used only at their indicated ends.
+The twelve links require $48$ changes. The twelve triangles admit
+at most $24$, the rectangle at most four, and the remaining sectors
+at $S,V$ at most $4(2+3)=20$. Thus every outside sector changes sign
+and the rectangle alternates. No link can be exact, since at such
+a link we could place its one nonchange in an outside sector or
+the rectangle. No comparison bounding an outside sector can vanish
+either, since we could flip its assigned sign.
+
+It follows that the two $SV$ comparisons at each $S_i$ agree, and
+their signs alternate with $i$. At a positive $S_i$,
+\[
+                   r_i<m,\qquad g_{ij}<q\quad(j=i,i+1),
+\]
+and at a negative $S_i$ both inequalities reverse.
+
+\subsection*{The next faces}
+At an ordinary endpoint the fold of any edge off pentagons
+bordering a $6$ is greater than $16$. Indeed at $B=566$ it is
+$X$, and at $C=5363$ or $H=5633$ it is $h_0(t)$ for some mixed
+fold $t>8.12$, with $h_0(8.12)>16$.
+At $H$ we also have $\min(k(t),h_0(t))<35$, by opposite
+monotonicities and the bounds at $20$.
+
+Whenever $r_i\le m$ and both $g_{ij}\le q$, the two $D_{ij}$
+must be triangles, since otherwise $X_i$ has a $6$.
+The three consecutive edges at $X_i$ to $V_i,S_i,V_{i+1}$
+are off pentagons, since the outside faces $F_i,F_{i+1}$ are acute
+at $V_i,V_{i+1}$. The tip $X_i$ cannot be a $U$, since no $U$
+has two $V$ neighbors. It cannot be an apex since the outer-ray
+product across three acute sectors there would be at most
+$K(16,36)<-1/2$, inconsistent with the remaining two sectors.
+Here $K$ increases in each variable up to $90$.
+Thus $X_i$ is $G=53333$, the only ordinary star with three
+consecutive edges off pentagons. This also rules out the case of
+twelve exact links, since the three internal folds $q,m,q$ would
+then span the four acute sectors at $X_i$ exactly as at $U_i$.
+The remaining sector would have to be $90$.
+
+Consider a negative $S_i$. If just one of its $D_{ij}$ is a
+trapezoid, the $6$ at $X_i$ adjoins a triangle bounded by two
+edges off pentagons, forcing $H$. Its short base is mixed at
+$i(t)>Y$, so its other end is also $H$ with the same folds.
+The two $g_{ij}$ are therefore $h_0(t)$ and $k(t)$, yet both
+exceed $35$.
+
+If both are trapezoids, $X_i$ is $B$ and both short bases run
+along a single pentagon at fold $Y$. Their other ends $Y_{ij}$
+are again $B$. On each side $F_j$ has an acute sector at $V_j$,
+an obtuse one at $Y_{ij}$ and an acute one at the neighboring
+positive tip $X_{i-1}$ or $X_{i+1}$ of type $G$. It is a
+trapezoid with short base on the same pentagon at fold $Y$.
+Its other short-base endpoint $L$ is again $B$. The leg from
+$L$ to the positive tip therefore separates the two $6$ sectors
+at $L$. Yet at the positive tip this leg is a pentagon side,
+since $F_j$ is the last of the four acute sectors of $G$.
+
+All the $D_{ij}$ are therefore triangular. At a negative tip
+$X_i$ the same three edges off pentagons force $G$ or an apex.
+Hence $F_j$ has three acute sectors and is the triangle
+$V_jX_{j-1}X_j$. Its side $X_{j-1}X_j$ is on a pentagon at the
+positive tip, forcing $G$ at the negative tip too.
+At every $X_i$ these sides are now the two distinct sides of
+the unique pentagon sector. This would close a pentagon in four
+successive steps.
+\end{proof}
+
+\medskip\noindent
+\textbf{Corollary.}
+Under the assumptions on $R$, at least one edge leaving $R$ ends
+on a pentagon. Otherwise every such edge reaches an apex. Each
+nonrectangular face through a $U_i$ then has three consecutive
+acute sectors, one at $U_i$ and one at each neighboring vertex
+of that face. Hence all these faces are triangular and give
+precisely the configuration excluded above.

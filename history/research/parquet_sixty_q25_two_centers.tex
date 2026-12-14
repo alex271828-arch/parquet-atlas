@@ -1,0 +1,77 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.95in]{geometry}
+\usepackage{amssymb}
+\newtheorem{theorem}{Theorem}
+\title{Two modified centers in a dodecahedral Q25 closure}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+A modified center is a formerly collapsed original panel whose five
+neighboring original panels are also collapsed. Its three phases are
+the flat diminished decagon $D$, the whole gyrated cupola $T$ and
+the shallow cut gyrated cupola $Z$. The letters record the neighbor
+opposite the marked corner when a Q25 pentagon borders such a center.
+
+\begin{theorem}
+Exactly six distinct unmarked Q25 types arise from two nonadjacent
+modified centers on a decorated dodecahedron without an ordinary
+cupola seat. All lie outside the previously counted ordinary and
+single-center families. Each has exactly two Q25 markings.
+\end{theorem}
+\begin{proof}
+Use the icosahedron on the twelve panel labels as dual graph. The
+union of the two closed neighborhoods must consist of collapsed panels.
+At distance three it includes all twelve labels. Every old vertex then
+lies on three collapsed panels and cannot furnish Q25. At distance two
+the union consists of ten labels, and the other two are adjacent.
+These assertions follow by inspecting the icosahedral distance layers
+$1,5,5,1$. Alternatively the finite verifier checks them for all
+thirty distance-two and all six distance-three pairs. A Q25 mark
+requires an old vertex on exactly one collapsed panel, with all three
+incident edges beveled. Thus both remaining labels must be uncollapsed.
+Every old edge except their shared edge is already forced to be
+beveled. Their shared edge must be beveled as well and its endpoints
+are the only possible markings. Surgery at a center affects only its
+old vertex triangles, all on three collapsed panels, and introduces
+no $B$ faces. In particular both markings remain. All thirty pairs
+form one orbit under the group of order 120, and their stabilizer
+interchanges the two centers. There are at most six unordered phase pairs.
+
+To establish existence and distinguish the maps, use the exact regular
+dodecahedral model with affine panel deficits $X_i$. Take
+$\epsilon=1/100$. Along an old edge with $j>0$ incident collapsed
+panels impose $X_i+X_k\ge j\epsilon$; use $\epsilon/4$ on the
+single remaining edge. At an old vertex on $j$ collapsed panels use
+the truncation inequality $\sum X_i\ge(1+j)\epsilon$. At the two
+centers replace $X_i\ge0$ by $X_i\ge2\epsilon$.
+Their resulting decagons have disjoint boundaries. For each nonflat
+phase erect the gyrated pentagonal cupola, with triangles on the sides
+touching old pentagons and rectangles on the alternate sides. A cut at
+half height gives phase $Z$. Exact verification on each completed
+model checks every face plane and angle and strict support at every
+off-face vertex, including vertices belonging to the other cap.
+The full face and vertex counts already distinguish the six types:
+\[
+\begin{array}{c|rrrrrr}
+&DD&DT&DZ&TT&TZ&ZZ\\ \hline
+\text{vertices}&60&65&70&70&75&80\\
+\text{facets}&42&52&52&62&62&62 .
+\end{array}
+\]
+Reading all $B$ faces on each map gives the two predicted markings.
+For disjointness from the earlier families, the decorated-map
+recognizer reads all cupola crowns and their opposite-side contacts,
+restores original panels, and compares the full canonical angle-labelled
+map on reconstruction. The six maps all fail its necessary earlier-family
+conditions. Equivalently, erasing the two detected rotated caps, if
+present, leaves two diminished decagons with alternating pentagon and
+rectangle contacts. In the original constructions a deep pentagon
+touches only rectangles; a single modified center produces exactly
+one such diminished decagon after restoring the flats.
+\end{proof}
+
+The finite enumeration, exact coordinates and full-map checks are
+reproducible with \texttt{parquet\_sixty\_q25\_two\_centers.py}. The
+orbits and six canonical map digests are recorded in
+\texttt{q25-two-centers.json}.
+\end{document}

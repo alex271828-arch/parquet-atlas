@@ -1,0 +1,222 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amssymb,booktabs}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\dg}{^\circ}
+\newcommand{\co}{\cos}
+\newcommand{\si}{\sin}
+\title{A local contraction criterion in the twelve-pentagon stratum}
+\date{}
+\begin{document}
+\ifdefined\startpage\setcounter{page}{\startpage}\fi
+\maketitle
+Angles in formulas are in degrees. Write $3,5,6$ for $60,108,120$.
+The faces are $T=333,\ P=55555,\ A=3636,\ Z=3366$.
+A fold is an exterior dihedral angle, measured between the outward normals.
+The spherical vertex link has sides equal to the face angles and interior
+angles supplementary to the folds. Convexity is strict.
+
+\begin{theorem}
+Suppose a polyhedron on this alphabet has twelve $P$ faces.
+Suppose that whenever a pentagon and an obtuse corner meet along a side,
+the star is $566$. Equivalently, exclude cyclic $556$ and $3356$,
+including reversals. No restriction is placed on the number of
+five-valent vertices. Then the following local rule works.
+\begin{itemize}
+\item Keep every $P,T,A$ edge and every long base at one.
+\item If a short base meets a short base or a trapezoid leg, put
+zero on that short base and one on both legs.
+\item Otherwise put one on the short base and zero on both legs.
+\end{itemize}
+The two faces at each edge agree and the zero edges form a matching.
+\end{theorem}
+
+\section*{The link calculations}
+A vertex on $j$ pentagons has defect $12j+60k$ with $k\ge0$.
+The twelve pentagons use all the curvature. Thus every vertex lies on a
+pentagon and the allowed stars, up to cyclic order and reversal, are
+\[
+ 555,\quad B=566,\quad C=6353,\quad D=3535,\quad E=3355,\quad G=53333.
+\]
+Use the constants
+\[
+ X=\arccos(\sqrt5/3),\qquad
+ Y=\arccos\frac{\co120\,\co108-\co120}{\si120\,\si108}.
+\]
+In the triangle with sides $60,108,144$ let $u$ be the angle between
+$60,144$ and $v$ that between $108,144$. Put
+$x=180-2u$ and $y=u-v$. The following bounds suffice.
+\[
+ 41<X<42,\quad 37<Y<38,\quad 21<x<22,\quad 15<y<16.
+\]
+All evaluations follow by the spherical cosine law and
+$\co108=(1-\sqrt5)/4$, $\co144=-(1+\sqrt5)/4$.
+In particular $x+y=Y$ by the identity $u+v=180-Y$,
+obtained from the cosines of $u,v$.
+\begin{itemize}
+\item In $B$ the $6$--$6$ fold is $X$, either $5$--$6$ fold is $Y$.
+\item In $C$, list folds in order across $6|3,3|5,5|3,3|6$.
+One specified fold fixes the whole link, by splitting it along the
+opposite diagonal into two rigid spherical triangles.
+In particular the following example fixes four implications and their reversals. The list $(X,y,Y,x)$ occurs, as does its reversal.
+Indeed a fold $X$ across $6|3$ gives diagonal $144$.
+The two triangles have sides $(60,108,144)$ and $(120,60,144)$.
+The latter has angles $u,180-u$ adjacent to $144$,
+respectively at its $120$ and its $60$ end.
+In particular, if a $3|5$ or $5|3$ fold equals $Y$ or $y$,
+or a $6|3$ or $3|6$ fold equals $X$ or $x$, the entire list is
+the displayed one or its reversal.
+The two folds at the $6$ sector cannot both be $\le x$.
+If the first is $\le x$, its diagonal $d$ is $>161$ and $<168$.
+At the other end of the $120$ sector the link angle is a sum of
+the angles between $120,d$ opposite $60$ and $60,d$ opposite $108$.
+The first is $<90$ and the second is $<55$, since the second decreases
+for $161\le d<168$ by the cosine law. So its fold is $>35$.
+\item At $D$ the folds on the two sides of a $3$ sector are either both
+$Y$ or on opposite sides of $Y$. Indeed a diagonal cuts the link into
+congruent triangles of sides $60,108,d$. The opposite folds are equal.
+The transformation exchanging adjacent folds is a continuous involution
+of an interval. To see the interval property, take $48<d<168$ and
+glue the triangles across $d$. At either end the sum of the angles there
+is $<180$ precisely when
+$\si168(\co48-\co d)>0$, which always holds.
+The involution is strictly decreasing since as $d$ tends to $168$,
+the fold opposite the diagonal tends to zero and its neighbor tends
+to $180$. The fixed point occurs at $d=144$ where both folds are $Y$.
+\item At $E$, let $\theta$ be either mixed $3$--$5$ fold, equal by
+symmetry, and let $p,q$ be the $5$--$5$ and $3$--$3$ folds.
+The diagonal from the $5$--$5$ vertex to the $3$--$3$ vertex cuts the
+link into two congruent triangles $60,108,d$, with
+\[
+ z=\co d=\co60\co108-\si60\si108\co\theta,
+\]
+\[
+ \si(p/2)=\frac{\co60-z\co108}{\si108\sqrt{1-z^2}},\quad
+ \si(q/2)=\frac{\co108-z\co60}{\si60\sqrt{1-z^2}}.
+\]
+In particular $z<2\co108$ and $\theta<56$. Both $p,q$ strictly
+decrease as $\theta$ increases in the admissible range, by differentiation.
+At $\theta=Y$ they are $Y+y$ and $x$ respectively.
+At $\theta=y$ one has $q>70$. Thus $q=X$ implies $\theta<Y$.
+\end{itemize}
+
+\begin{lemma}
+At $G$ write the folds, starting between $5$ and the first $3$, as
+$(a,b,c,d,e)$. Then $c\ne X$.
+If $b=X$ then $a<y,\ c<19,\ d<x$.
+If $a=Y$ then $b<x$. If $a=y$ then $b>19$.
+\end{lemma}
+\begin{proof}
+The two $60$ sides flanking an $X$ fold have endpoints at distance
+$108$, since $\co^2 60-\si^2 60\co X=\co108$.
+Cutting off this pair leaves a quadrilateral. Each of the two folds
+at the ends of the new diagonal increases by $Y$, the base angle of the
+removed triangle. Thus $c=X$ would give $D$ with adjacent folds both
+$>Y$, impossible. For $b=X$ the quadrilateral is $E$, with
+$p=a+Y,\ \theta=c+Y,\ q=d$. Its bounds give the claims.
+
+For the last two assertions let $r_0,\ldots,r_4$ be unit rays, with
+successive sides $108,60,60,60,60$ and folds $a,b$ at $r_1,r_2$.
+Put $z=r_0\cdot r_2$ and $h=r_0\cdot r_3$. Strict convexity implies
+\[
+ -1/2<h<1/2+z.
+\]
+The lower bound is the strict triangle inequality through $r_4$.
+For the upper bound, continue the great circle from $r_2$ through
+$r_3$ another $60$ to $r_4^*=r_3-r_2$. At $r_3$ the direction toward
+$r_0$ lies strictly between the directions to $r_2$ and $r_4$.
+Thus the angle from $r_0$ to $r_4^*$ there exceeds that to $r_4$.
+The cosine law gives $r_0\cdot r_4^*<1/2$.
+At fixed $a$, the angle from $r_0$ to $r_3$ at $r_2$ is $180-b$
+minus the fixed angle from $r_1$ to $r_0$ there. Hence $h$ increases
+strictly with $b$. If $a=Y$, the value at $b=x$ is $\co108=1/2+z$.
+If $a=y$, the value at $b=19$ is less than $-0.55$.
+For substitution, writing $s=\si60,\ t=\co60$ gives
+\[
+ h=\co108(t^2-s^2\co b)-\si108\co a\,st(1+\co b)
+     +\si108\si a\,s\si b .
+\]
+\end{proof}
+
+\section*{Parallelograms}
+No $A$ can have an obtuse corner at $B$.
+Indeed, at each such corner one incident side meets a pentagon at
+fold $Y$ and the other meets an obtuse corner at fold $X$.
+At an acute corner the adjacent pair $Y,X$ with one neighboring
+pentagon is impossible, by $C,E,G$ respectively. A pair $X,X$
+there without any neighboring pentagon would require $G$, impossible
+by the lemma. This excludes $B$ at both obtuse corners, since
+the two pentagon edges are then disjoint or meet at one acute corner.
+
+If one obtuse corner is $B$ and the other $C$, at the acute corner
+on the $Y$ side the remaining fold is at most $x$ by $C,E,G$.
+At the acute corner on the $X$ side neither neighboring face is a
+pentagon, so the link is $G$. The other fold there is $<19$, since
+the middle acute crease cannot carry $X$. This contradicts the bound
+on the two folds at the obtuse corner of $C$.
+Thus both obtuse corners of $A$ have type $C$. This also precludes
+any pentagon edge on $A$. Its acute corners must therefore be $G$,
+since both adjacent sectors are nonpentagonal.
+All neighbors of $A$ have acute corners along their whole shared side.
+In particular an $A$ never meets a short base or a leg of $Z$.
+
+\section*{Trapezoids}
+If a short base meets another short base, both ends have type $B$
+and the legs meet pentagons. If it meets a leg, its endpoint with two
+obtuse sectors has type $B$. The other leg of the first trapezoid
+at this endpoint meets a pentagon. On the second trapezoid its short
+base meets that same pentagon. More generally whenever the short
+base meets a pentagon both ends have type $B$, its legs have folds
+$X$, and each meets a short base or leg of another trapezoid.
+If a trapezoid with its short base on a pentagon meets another
+trapezoid leg to leg, the two obtuse corners coincide, so both short
+bases meet the same pentagon. These choices agree. A trapezoid whose
+short base meets a leg may have its remaining leg on a leg as well.
+It suffices to check that no trapezoid with short base on a triangle
+or a long base can demand a conflicting choice.
+
+Now let a trapezoid $F$ have its short base on a face $N$ that is
+either a triangle or a trapezoid presenting its long base. Both ends have type $C$. The two
+edges of $N$ leaving that side meet pentagons at equal folds by
+reflection of the two links $C$ in the common fold.
+If $N$ is triangular its apex has type $D$, so these equal folds are
+$Y$. If $N$ is trapezoidal its two legs on pentagons give type $B$
+at the other ends, again forcing $Y$. In either case the short base
+of $F$ has fold $x$ and both legs have fold $X$. At each short-base
+endpoint the face across the leg touches a pentagon at fold $y$.
+
+Consider a leg of $F$. Its neighbor $M$ is acute at the short-base
+end. Suppose $M$ is also acute at the long-base end.
+There the two acute sectors of $F,M$ meet at fold $X$, so the star is
+$E$ or $G$. In $G$ this cannot be the middle acute crease.
+Consequently either $M$ or $F$ borders a pentagon there.
+\begin{itemize}
+\item If $M$ borders a pentagon there, that fold is $<Y$ by $E$ or
+the lemma. But $M$ is a triangle or a trapezoid on its long base,
+with its two neighboring edges on pentagons and one fold $y<Y$.
+A triangle would require a $D$ apex with both folds below $Y$.
+A trapezoid would require both folds equal to $Y$ by $B$.
+\item Otherwise $F$ borders the pentagon in a $G$ link.
+The fold on the other side of the acute sector of $M$ is $<19$ by
+the lemma. Since $M$ has a pentagon edge at fold $y$, it cannot be
+a trapezoid with that leg incident to a $B$ corner. Thus it is a
+triangle. Its remaining corner has one fold $y$ against a pentagon
+and one fold $<19$. The latter neighbor is nonpentagonal, since
+it has an acute sector at the $G$ vertex. This is impossible by
+$C,E,G$ and the lemma.
+\end{itemize}
+Therefore $M$ has an obtuse corner at the long-base end of the
+leg of $F$. It must be a trapezoid on a leg. At that corner the star
+is $C$. If its short base met a leg, the opposite endpoint of that
+short base would be $B$, giving fold $X$ on its short base.
+The two folds at the obtuse corner of $C$ would then both be $X$.
+This contradicts the link calculation. The short base of $M$ thus
+meets a triangle or another long base, so that both trapezoids select
+the shared leg. This settles all disputes.
+
+Two selected edges at one vertex cannot be consecutive, and neither
+can touch a pentagon along a side. At valence at most four this
+already precludes two. At valence five each selected edge is a leg
+with fold $X$. The lemma permits at most one. This proves the theorem.
+\end{document}

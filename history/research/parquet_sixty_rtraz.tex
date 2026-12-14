@@ -1,0 +1,89 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[margin=0.94in]{geometry}
+\usepackage{amssymb}
+\newtheorem*{theorem}{Theorem}
+\title{The \(RTRAZ\) layer of the fifth trivalent belt around \(B=(3,6,6,6,6)\)}
+\date{}
+\begin{document}
+\maketitle
+The edges \(e_0,\ldots,e_4\) of the marked face run counterclockwise
+from its acute corner. The side faces of this layer are, in order,
+a rectangle \(R\), an equilateral triangle \(T\), a rectangle \(R\),
+a \(60^\circ\)--\(120^\circ\) parallelogram \(A=(3,6,3,6)\), and a
+trapezoid \(Z=(3,3,6,6)\) whose two acute corners lie on \(e_4\).
+All facets are maximal. The pair of sectors complementary to \(B\) at
+its successive corners is \((3,4),(4,3),(3,4),(4,3),(6,3)\).
+
+\begin{theorem}
+For each metric \(B\) with its edges indexed as above, there is exactly
+one completion up to congruence with this layer. The remaining facet is a
+horizontal \(Z\), and the closed map has \((V,E,F)=(9,14,7)\).
+\end{theorem}
+
+\begin{proof}
+Write the seed as an equilateral triangle with two tips of sizes
+\(u,v>0\) removed, and let \(w>0\) be the length left between the two
+cuts. The original triangle has side \(u+v+w\); the five seed widths
+are \((w+v,u,w,v,w+u)\). These describe every representative of \(B\).
+Each side face has equal legs from its two basal vertices, by the
+rectangle, triangle, parallelogram or isosceles-trapezoid rule.
+Sharing these legs around the cycle makes all five spoke lengths
+equal. The equilateral triangle on \(e_1\) fixes that length at \(u\)
+and identifies the two spoke endpoints above the ends of \(e_1\).
+
+Each quadrilateral's opposite edge is parallel to its seed edge.
+The four exposed edges consequently form a horizontal rim. Their
+lengths in cyclic order, starting over \(e_0\), are
+\[
+                w+v,\quad w,\quad v,\quad w .
+\]
+In particular the top of the \(Z\) panel has width
+\((w+u)-2u\cos 60^\circ=w\). The upper rim is a trapezoid of word
+\((3,3,6,6)\) with two positive bases. At the apex of \(T\), the known
+sectors of the two rectangles and the triangle contribute
+\(90^\circ+60^\circ+90^\circ=240^\circ\). Positive curvature leaves
+strictly less than \(120^\circ\), and every parquet sector is at least
+\(60^\circ\). Exactly one further sector fills the gap. Its horizontal
+boundary rays meet at \(60^\circ\), forcing its supporting plane to
+be horizontal. All four upper vertices lie in that plane. The four
+incident side planes bound the trapezoid there, so the single maximal
+face fills the entire rim.
+
+For existence and metric uniqueness let \(p_i\) be the seed vertices in
+the plane \(z=0\), take \(e_0\) in the positive \(x\) direction, and
+choose the solid above the seed. In units of \(60^\circ\), the five
+edge directions are \(0,1,2,3,4\). Write \(c=\sqrt{2/3}\). The unit
+vectors of the five spokes are
+\[
+ d_0=d_1=(0,1/\sqrt3,c),\qquad
+ d_2=d_3=d_4=(-1/2,-1/(2\sqrt3),c).
+\]
+Indeed the dot products with the two incident seed rays are the cosines
+of the prescribed side-face angles. These determine the horizontal
+coordinates uniquely, and the positive vertical component fixes the
+remaining sign. The upper vertices are \(p_i+u d_i\), with the endpoints
+for \(i=1,2\) coinciding. For \(0\le s\le u\), the intermediate section
+through \(p_i+s d_i\) has the five successive widths
+\[
+             w+v,\quad u-s,\quad w,\quad v,\quad w+u-s .
+\]
+They are all positive before \(s=u\), and only the second vanishes
+there. The edge directions stay fixed and the five line offsets vary
+affinely with \(s\). The swept solid is therefore the intersection of
+the corresponding half-spaces with the two horizontal bounds. This
+proves convexity and realizes the required maximal faces throughout
+the stated parameter range. The mixed \(60^\circ\)--\(120^\circ\)
+faces are parquet: clipping small equilateral triangles at their acute
+corners leaves an equiangular hexagon.
+\end{proof}
+
+On an unindexed seed the two readings from the acute corner exchange
+\(u\) and \(v\). If \(u\ne v\), the respective heights
+\(\sqrt{2/3}\,u\) and \(\sqrt{2/3}\,v\) distinguish two metrics of
+the same unmarked type. For \(u=v\) a reflection exchanges the readings.
+
+The \(ZTZ\) closure of belt \(\#1\) also has \((9,14,7)\) and the same
+face inventory. Each map has only one \(B\). Its acute corner has
+complementary pair \((3,4)\) here and \((3,3)\) in belt \(\#1\), so
+the unmarked types are distinct.
+\end{document}

@@ -1,0 +1,26 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\newtheorem{proposition}{Proposition}
+\title{A fullerene obstruction at forty vertices and six pentagons}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+Let $R,A,Z$ denote the numbers of the three quadrilateral types, and put $Q=R+A+Z$. Let $p,r,o,d$ count pentagonal corners, right corners, obtuse corners and valence at a vertex. A convex star satisfies $d+o\le5$, since every corner has angle at least $60^\circ$ and each obtuse corner contributes another $60^\circ$. Write $j=5-d-o$. Euler's formula and the two obtuse corners per $A$ or $Z$ give
+\[
+     \sum_v j_v=2R-4 .
+\]
+For defect $\delta$ put $h=(\delta-12^\circ p)/30^\circ=2(j+1-p)-r$. The local angle budget implies $h\ge0$, and $h\ge1$ when $p=0$.
+
+\begin{proposition}
+No forty-vertex polyhedron in the five-face family has six pentagons, two rectangles and no $Z$. This includes any number of $A$ facets and exhausts the entire stratum with $Q=2$.
+\end{proposition}
+\begin{proof}
+If $R=2$, all $j_v=0$. No two pentagons meet, since $h=2-2p-r$. At a vertex on a pentagon $r=0$, and at each ordinary vertex $r\le1$. The two rectangles are therefore disjoint from each other and from all pentagons. If $Z=0$, draw the diagonal joining the two obtuse corners of each $A$. This operation is combinatorial and needs no restriction on edge lengths. It increases each vertex valence by exactly $o$, so every vertex of the new map has valence five. Its other facets are triangles, the six original disjoint pentagons, and the two original disjoint rectangles.
+
+Place a new vertex inside each pentagon, join it to its corners, and insert either diagonal in each rectangle. The resulting simple spherical triangulation has 46 vertices. Six new vertices and six ordinary vertices have degree five and the other 34 have degree six. Consequently it appears among the triangulations dual to cubic fullerenes on 88 vertices. The six inserted centers must have disjoint five-vertex neighborhoods consisting entirely of degree-six vertices. Of the 34 degree-six vertices, thirty lie in those neighborhoods. The four others are the endpoints of the chosen rectangle diagonals, so they admit a perfect matching using two edges of the triangulation.
+
+Generating all 46-vertex triangulations having degrees five and six with Buckygen 1.0 gives 81,738 inputs. On 14,945 of them there are at least six degree-five vertices whose neighbors all have degree six. Exhausting the six-center choices on those inputs gives just 19 with disjoint neighborhoods. In every case the four remaining degree-six vertices have no perfect matching. This proves the exclusion. The second traversal generated the cubic graphs instead, traced their faces independently from the oriented rotation lists, and obtained the same counts. The search includes adjacent pentagonal faces in the cubic graphs. Finally, the nonnegativity of $j$ implies $R\ge2$, so $Q=2$ already forces $R=2$ and $A=Z=0$.
+\end{proof}
+The independent cubic traversal is implemented in \texttt{engine\_q2\_dual\_check.py}. Its receipt records the source ordinal, six selected faces and four residual faces of every one of the nineteen possibilities. No catalogue of parquet polyhedra enters either computation.
+\end{document}

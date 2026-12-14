@@ -1,0 +1,127 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,tabularx,array,geometry,xcolor,hyperref}
+\geometry{left=.88in,right=.88in,top=.78in,bottom=.78in}
+\definecolor{ink}{HTML}{194859}
+\hypersetup{hidelinks,pdftitle={A construction tree for convex parquet polyhedra}}
+\pagestyle{plain}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.1}
+\newcommand{\head}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\entry}[1]{\textbf{#1.}\enspace}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries A construction tree for convex parquet polyhedra}\\[5pt]
+{\large The 53,319,718 types outside the four standard families}
+\end{center}
+
+A type records the incidence map of the maximal facets and every corner
+angle, up to isomorphism and reflection. A construction can produce types
+in several passes of the census. The six branches below assign one place
+to each type. The first four together contain 53,318,580 types.
+
+\smallskip
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}\toprule
+Construction branch & Pass \(B\) & All other passes & All types\\\midrule
+Dodecahedron and its decorations &22,916,715&48,590&22,965,305\\
+Two pentagonal rotundas &17,451,051&12,510&17,463,561\\
+Midpoint cuts of the icosahedron &10,376,999&1,825&10,378,824\\
+Openings of the other 5,517 pass-\(B\) cores &2,507,850&3,040&2,510,890\\
+Prisms and slabs on the early mixed faces &0&155&155\\
+Other caps, belts and small-face constructions &0&983&983\\\midrule
+\textbf{Total} &\textbf{53,252,615}&\textbf{67,103}&\textbf{53,319,718}\\\bottomrule
+\end{tabularx}
+
+\head{The four largest branches}
+\entry{Dodecahedron} Include the bare founder. On the truncated
+dodecahedron choose compatible edge bevels, panels to collapse to
+pentagons, and mutually nonadjacent sites for whole or cut pentagonal
+cupolas. A removable cupola also permits a change at its center.
+The catalogue divides into 22,964,388 ordinary decorations, 834 one-center,
+30 two-center and 10 three-center variants, 42 antipodal cupola variants,
+and the founder.
+
+\entry{Two rotundas} Join pentagonal rotundas across their decagonal rims.
+The five seam positions admit a straight join or a trapezoid towards
+either cap. Their 22 symmetry classes and four whole-belt joins give
+26 prototypes. Restoring subsets of eligible pentagons to five-valent
+corners gives 779 cores. Feasible openings supply the counted descendants.
+
+\entry{Icosahedron} Choose a subset of the twelve vertices and cut each
+chosen vertex through the five incident edge midpoints. Neighboring cuts
+meet at a contact that can be opened. The 82 subset orbits include the
+bare icosahedron and the 77 core maps with at least one such contact.
+For each core retain the opening choices admitting a convex parquet realization.
+
+\entry{The other pass-\(B\) cores} The construction register specifies
+corner clips, vertex splits, edge bevels, rectangular bands, cap attachments
+and face diagonals. Apply the recorded operations to obtain the core and
+then open its compatible sites. The branches with two, one and zero
+connected components of the pentagon contact graph give respectively
+1,341,363, 1,167,704 and 1,823 types.
+
+\head{What an opening does}
+At an ordinary contact the four sectors have cyclic labels \((3,5,3,5)\).
+Separate the two pentagons by a short edge. Each adjacent
+\(60^\circ\) corner is replaced by two \(120^\circ\) corners, and each
+end of the new edge has link \((5,6,6)\). Several such operations on
+one core can compete for the same face. The catalogue uses the
+compatible sets of sites and the positive-length conditions for their
+simultaneous opening. Contracting the distinguished edges recovers the
+core even when a type has many copies of its census face.
+
+\newpage
+\head{How descendants cross the pass boundaries}
+Write \(C_n=n^n\) for the equiangular \(n\)-gon. In the table, \(Z\) is the
+trapezoid \((3,3,6,6)\). Each entry gives the descendants in that
+construction branch assigned to the specified pass of the original census.
+
+\begin{tabularx}{\linewidth}{@{}Xrrrrrrr@{}}\toprule
+Beyond pass \(B\) & \(C_{20}\) & \(C_{10}\) & \(C_6\) & \(Z\) & \(C_5\) & \(C_3\) & Total\\\midrule
+Dodecahedron &0&48,584&0&0&6&0&48,590\\
+Two rotundas &0&0&7,851&4,638&21&0&12,510\\
+Icosahedron &0&0&1,249&570&5&1&1,825\\
+Other pass-\(B\) cores &25&595&1,906&500&14&0&3,040\\\bottomrule
+\end{tabularx}
+
+The six pentagon-pass entries in the first row are the dodecahedron,
+the rhombicosidodecahedron and its four gyrated variants. To lose the
+last decagon of the truncated host, all twelve original panels must
+collapse and all thirty edges must be beveled. Gyrating whole cupolas
+at zero, one, two or three mutually nonadjacent centers gives
+\(1,1,2,1\) types.
+
+\head{The two smaller branches}
+The sixteen early mixed face words give 106 types with attachments on
+prism walls, 33 triangular or trapezoidal slabs, and 16 bare right
+prisms. The remaining 983 types have the following subdivision.
+
+\begin{tabularx}{\linewidth}{@{}lXr@{}}\toprule
+Pass sector & Construction or catalogue description & Types\\\midrule
+\(Z\) & 162 have an icosahedral triangulation encoding.
+       The other 332 use other triangulated hosts. &494\\
+\(C_6\) & 35 with a cut triangular cupola, 204 other certified hexagon closures. &239\\
+\(C_8\) & 80 cube decorations, 27 further cut-square-cupola types, 10 other octagon closures. &117\\
+After \(Z\) & 52 ordinary regular-faced types and 18 obtained by merging coplanar equilateral triangles in pairs. &70\\
+\(C_{10}\) & 37 cut-cupola types, 13 five-block pentagon/hexagon belts, 6 uniform-belt closures. &56\\
+\(C_{20},C_{16},C_{12}\) & Two pentagonal cupola caps, two square cupola caps and three hexagonal-rim roofs. &7\\\midrule
+\multicolumn{2}{@{}l}{Total}&\textbf{983}\\\bottomrule
+\end{tabularx}
+
+\head{Why the counts add}
+First assign the sixteen early passes, then the documented dodecahedral
+recipes and the bare founder. On the remaining maps contract every edge
+between two trivalent \((5,6,6)\) vertices that separates the two
+\(120^\circ\) sectors at both ends. These edges form a matching.
+The resulting maximal ordinary core has a canonical angle-labelled map.
+Its identifier determines membership in the core branches, including
+an identity opening when appropriate. The icosahedral branch also includes
+the midpoint cuts at independent vertex subsets. The final branch
+preserves the realized maps and their archived cap, belt or host
+descriptions. Further geometric subdivision is possible there.
+
+{\footnotesize The pass and construction totals can be replayed with
+\path{research/parquet_construction_tree.py}. The complete tree is in
+\path{output/parquet-construction-tree.json}.}
+\end{document}

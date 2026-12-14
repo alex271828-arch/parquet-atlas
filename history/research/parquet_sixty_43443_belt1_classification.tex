@@ -1,0 +1,81 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[hmargin=0.94in,vmargin=0.75in]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\title{The first angular belt of 43443 in the residual pentagon pass}
+\date{}
+\begin{document}
+\maketitle
+Exactly \(66\) unmarked parquet-polyhedron types up to reflection admit this belt.
+Of these, \(48\) have a previously classified \(B\) degree pattern and \(18\)
+are additional. Write \(k\) for the face angle \(\pi-2\pi/k\).
+The seed is \(B=(3,6,6,6,6)\). The remaining mixed words are
+\((3,3,6,6)\) and \((3,6,3,6)\); constant words belong to the established
+residual face catalogue.
+
+\section*{The nine-face patch}
+Starting at the acute corner, the lists of sectors outside \(B\) are
+\[
+ ((4,3,4),(4,6),(3,4,3),(3,4,3),(6,4)).
+\]
+The trivalent corners determine four seed-edge dihedrals. The links of
+the two consecutive quadrivalent corners give the same value for the
+fifth. The cosines, starting at the edge leaving the acute corner, are
+\[
+ (-1/\sqrt3,\ -1/3,\ -7/9,\ -1/3,\ -1/\sqrt3).
+\]
+They fix the frames of the seed, its five edge neighbours, and its three
+corner-only neighbours. There are 54 first-layer assignments up to
+reflection. Eight pass both the exterior vertex-link test and the local
+positive-length test. In each such patch the distinct named vertices
+cannot coincide: they share a strict facet, exceed the strict angle
+budget upon identification, or have an incident ray outside a required
+supporting halfspace.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Layer & Angular maps & Positive lengths & Earlier types & Additional types\\
+\midrule
+1 &12&8&5&3\\
+2 &15&9&6&3\\
+3 &7&7&3&4\\
+4 &15&11&11&0\\
+5 &12&8&4&4\\
+6 &15&9&7&2\\
+7 &7&7&3&4\\
+8 &15&11&11&0\\
+\midrule
+Unmarked union&94&66&48&18\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Exhaustion and verification}
+At a chosen exposed edge with a finite menu, a convex completion has a
+neighbouring facet whose hinge and oriented corner word match both
+endpoint links. The recursion tries every such option. When its normal
+is already present, convexity requires identification with that maximal
+facet. An incompatible spherical link or supporting halfspace excludes
+the branch. Both edge orders exhausted all eight trees; neither left a
+boundary with undetermined folds. They agreed on the marked terminal
+maps and facet frames. The two traversals visited \(1{,}186\) and
+\(1{,}276\) partial states in total.
+
+For a closed angular map, take a common variable for each edge length
+and impose planar vector closure on every facet. For 28 distinct maps
+an exact dual multiplier makes all coefficients nonnegative and at least
+one positive, excluding every strictly positive solution. For the other
+66, the exact coordinate witnesses reproduce the prescribed corner
+angles, with every vertex outside each facet strictly behind its plane.
+Each equiangular facet is itself a tile. On a mixed facet, disjoint small
+equilateral triangles cut off its \(60^\circ\) tips, leaving an equiangular
+hexagon. Thus the witnesses are parquet, and the census permits all
+shared side lengths satisfying the geometric conditions.
+
+There are two common types on layers 1 and 5 and two on layers 2 and 6.
+All other types occur on just one layer. Reading every \(B\) face of
+each realized map gives the earlier-type column. The 39 types in the
+original control archive and nine further types from earlier catalogues
+are all recovered. Among the 18 additional types, eleven have 16 facets
+and seven have 17.
+\end{document}

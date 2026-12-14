@@ -1,0 +1,64 @@
+\subsection*{Testing a base before reconstruction}
+
+\begin{lemma}
+Every angular base of a type in pass $B$ passes the following test on
+the labelled base alone.
+\end{lemma}
+
+Put $\alpha_i=\pi-2\pi/i$ and
+$h(i,j,k)=\cos\alpha_k-\cos\alpha_i\cos\alpha_j$.
+Assign a nonnegative correction $z_{Fv}$ to each eligible $3$ of a
+face $F$ at $v$, and zero elsewhere. Use the following columns.
+\begin{itemize}
+\item At $3k3k$, $k=3,4,5$, give opposite $3$'s one common variable.
+At $3333$ allow both opposite pairs independently.
+\item At $33333$ allow five variables in cyclic order satisfying
+the two closure equations of an equiangular pentagon.
+\item At an edge between equal constant faces of size $k=5,8,10$
+with two $3kk$ ends, give both end $3$'s one common variable.
+\end{itemize}
+In the first two rules suppress the choice if any incident edge has
+a trivalent neighbour whose scaled fold disagrees with $h(6,k,6)$
+for the pair or $h(6,6,5)$ for the wheel.
+
+Require shared variables $x_e>0$ and, on each face of at most six sides,
+\[
+  \sum_{e=vw\subset\partial F}(x_e+z_{Fv}+z_{Fw})u_{Fe}=0 ,
+\]
+where the planar unit directions $u_{Fe}$ follow the face word.
+Mark one face on $\{3,6\}$. Require positive corrections at all its
+$3$'s except one, where the correction is zero. Alternatively, allow
+all its $3$'s to have positive corrections if at least one is a wheel
+corner. Accept if any marking is feasible.
+
+\begin{proof}
+The scaled fold between sectors $i,j$ is the cosine of the interior
+dihedral times $\sin\alpha_i\sin\alpha_j$. At a trivalent end with
+third sector $k$ the cosine law gives $h(i,j,k)$. The two reflected
+$k66$ triangles and the five $566$ triangles of a wheel therefore
+force exactly the boundary folds tested above.
+
+Read the lengths from a realization, temporarily splitting each closed
+wheel contact with length zero. Restoring an equilateral tip adds its
+base length to both adjacent sides. A split uses the same length twice,
+a rectangular bevel has equal opposite sides, and a wheel contributes
+the five actual pentagon sides. This proves the equations. Only wheel
+radii can have zero length. At each inserted wheel subtract a common
+small $\epsilon>0$ from its five sides and add it to its five radii,
+adding both increments at a shared radius. The five unit directions
+sum to zero, so pentagon closure persists. Every corrected length is
+unchanged and all radii are now positive. The unique $3$ of $B$ either
+survived uncut or arose when two $6$'s met at a wheel contact. In the
+latter case every old $3$ was cut. The perturbation preserves these
+correction signs.
+\end{proof}
+
+\noindent
+For exact sign tests use $\tau=(\sqrt5-1)/2$. In a basis of two
+successive directions the rows lie in $\mathbb Q(\tau)$. Replace
+each column $v$ by the rational coordinates of $v,\tau v$. On any
+fixed positive support, approximate a solution in a field kernel basis
+and scale by a large power of $1+\tau$. Its conjugate tends to zero,
+so both coefficients of every positive entry become positive.
+The converse follows from $\tau>0$. Exact rational balances or
+separating rows certify feasibility or force further variables to zero.

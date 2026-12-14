@@ -1,0 +1,75 @@
+\section*{Local tools}
+All angles, including arguments of trigonometric functions, are in
+degrees. A \emph{fold} is the angle between outward normals. A mixed
+edge is incident to exactly one pentagon. A crease off pentagons
+has neither incident face pentagonal. The long base of $Z$ joins its
+acute corners. A nonpentagonal face with two consecutive acute
+corners is a triangle or presents a long base.
+
+\head{Reading a link}
+Intersect the tangent cone with the unit sphere. The resulting
+strictly convex link has sides equal to the sector angles and interior
+angles supplementary to the folds. Across consecutive sectors $r,s'$
+with fold $a$ the outer unit rays have scalar product
+$\cos r\cos s'-\sin r\sin s'\cos a$.
+One fold therefore determines a quadrilateral link by two triangles.
+Opposite folds increase together, adjacent ones vary oppositely.
+With five rays, two consecutive folds fix four rays, and convexity
+selects the fifth. We use these elementary formulas as in the
+contraction proof \cite{companion}, pp.~7--8, 12 and 16.
+Put $b=\cos108$, $d=\sin108$, $s=\sin60$ and
+\[
+ z(a)=b/2-ds\cos a,\quad Z_3(a)=(1-3\cos a)/4,\quad
+ X=\arccos(\sqrt5/3),\quad Y=\arccos((1-b)/(2ds)).
+\]
+Every $5|6$ fold is at least $Y$ since the complementary sectors
+span at most $120$. At $B$ the folds are $Y,X,Y$ with $X$ on $6|6$.
+List four folds starting immediately before the first sector.
+\[
+\begin{array}{c|c|l}
+  &\text{sectors}&\text{folds}\\\hline
+ C &3,6,3,5 &a,\ell(a),h_0(a),t_C(a)\\
+ H &3,3,6,5 &a,k(a),h_0(a),i(a)\\
+ D &3,5,3,5 &a,D(a),a,D(a)\\
+ E &3,3,5,5 &a,q_E(a),a,p_E(a)
+\end{array}
+\]
+In particular $h_0$ increases, all the displayed adjacent transfers
+decrease, $D(Y)=Y$, and $C$ has the reference list $(y,X,x,Y)$,
+where $(y,x,Y,X)\simeq(15.753,21.625,37.377,41.810)$.
+At $H$ we have $a<Y$, $i(a)>Y$ and $h_0(a)<X$.
+
+\head{Five rays at $G$}
+For sectors $3,3,3,3,5$ let the folds be $a,q,c,t,e$ in the same
+convention. The scalar products across $3,5,3$ and $5,3,3$ give
+\[
+\begin{aligned}
+ Z_3(c)=J(a,e)&=b/4-ds(\cos a+\cos e)/2-3b\cos a\cos e/4+
+                       3\sin a\sin e/4,\\
+ Z_3(t)=h(a,q)&=b Z_3(q)-ds\cos a(1+\cos q)/2+ds\sin a\sin q .
+\end{aligned}
+\]
+Both lie strictly between $-1/2$ and $1/2+z(a)$, and $J$ also
+lies below $1/2+z(e)$. For the lower bound use the two remaining
+sectors. For the upper bound extend an end sector of $60$ by
+another $60$ and use strict convexity at the last ray, as on
+pp.~5--8 of \cite{companion}. The products increase with either
+fold up to its admissible value by strict support. In particular
+$\min(a,e)<Y$ (ibid., p.~14), whence $c<X$. If $a\le Y$, then
+$k(a)<q<\ell(a)$ since the corresponding values of $h$ are
+$-1/2,1/2+z(a)$. Also $c,t<h_0(a)$ since
+$Z_3(h_0(a))=1/2+z(a)$. Here and below, splitting a $6$ inserts
+a zero fold between its two halves.
+
+\head{A uniform bound}
+At $C,H,G$ every fold is below $94$. To maximize a positive
+fold, allow straight angles in a weakly convex link. With four
+or more strict corners one can still vary the diagonal between the
+neighbors of the chosen corner, keeping the other diagonals of a
+triangulation fixed. A straight angle simply groups sectors. A
+segment would require a consecutive sum of $174$, and a great circle
+would need perimeter $360$. The possible final triangles have sides
+$(60,120,168)$ or $(108,120,120)$, both giving the stated bound
+by the cosine law. For $a\ge Y$ at $G$ we also have $q<x$.
+Indeed $h(a,x)-1/2-z(a)$ is zero at $Y$, positive at $94$, and
+has no interior minimum on this interval.

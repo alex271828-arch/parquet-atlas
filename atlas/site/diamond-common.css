@@ -1,0 +1,33 @@
+#grid.placements{grid-template-columns:repeat(4,minmax(0,1fr))}
+#grid.placements svg{width:99%;max-width:190px;margin:6px 0 9px}
+#grid.placements text{font-size:47px}
+.drawing.simple text,#graph.drawing.simple text{font-size:34px}
+.drawing .facet{stroke-width:2.6}
+#graph.drawing.simple{max-width:min(880px,88%)}
+#graph.drawing.simple text{font-size:33px}
+#graph.drawing.simple [role=button]:is(:hover,:focus-visible)>line:first-child,
+.drawing.simple [role=button]:is(:hover,:focus-visible)>line:first-child{stroke-width:15}
+#graph.drawing:not(.simple) text,.drawing:not(.simple) text{font-size:28px}
+#content .rulePicture{max-width:430px;margin:14px auto}
+#content .rulePicture text{font-size:34px}
+#content .ruleInfo{grid-template-columns:37% 1fr;margin-block:12px;gap:5px 11px}
+#content .ruleInfo dt{font:600 .94rem/1.6 "DM Sans",sans-serif}
+#content .teal{color:#006f70}
+#content .brown{color:#9d4b16}
+#grid.placements small{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.outcomes{display:grid;gap:7px;margin-top:12px}
+.outcomes label{display:flex;align-items:center;gap:12px;padding:6px 10px;border-radius:8px;cursor:pointer;border:1px solid var(--rule)}
+.outcomes label:hover{border-color:#518eb4}
+.outcomes label:has(:checked){background:#eaf6ff;border-color:#1973a5}
+.outcomes input{accent-color:#126491;flex:none}
+.outcomes svg{width:36%;max-width:155px;flex:none}
+.outcomes text{font-size:46px}
+.outcomes span{font-size:.88rem;color:var(--muted)}
+.outcomes strong{font-size:.97rem}
+#content:has(.outcomes){padding-block:14px 16px}
+#content .outcomes+.close-actions{position:sticky;bottom:0;background:white;padding-block:7px 1px}
+#content .outcomes+.close-actions button{margin-top:2px}
+@media(max-height:740px){
+ .outcomes label{padding-block:4px}
+ .outcomes svg{max-width:132px}
+}

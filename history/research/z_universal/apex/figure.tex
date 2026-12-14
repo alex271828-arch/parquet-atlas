@@ -1,0 +1,34 @@
+\begin{center}
+\begin{tikzpicture}[scale=1.43,line join=round]
+\foreach \j/\lab in {0/T,1/A,2/Z,3/T_2}{
+\begin{scope}[xshift=2.55cm*\j]
+\coordinate (a) at (0,0);
+\coordinate (b) at (1,0);
+\coordinate (c) at (.5,.8660254);
+\coordinate (e) at (-.5,.8660254);
+\coordinate (d) at (1.5,.8660254);
+\coordinate (f) at (.5,-.8660254);
+\fill[TealBlue!27] (a)--(b)--(c)--cycle;
+\ifnum\j>0 \fill[BurntOrange!19] (a)--(e)--(c)--cycle; \fi
+\ifnum\j>1 \fill[BurntOrange!19] (b)--(d)--(c)--cycle; \fi
+\ifnum\j>2 \fill[BurntOrange!19] (a)--(b)--(f)--cycle; \fi
+\draw[INK,dashed] (a)--(b)--(c)--cycle;
+\ifcase\j
+\draw[INK,thick] (a)--(b)--(c)--cycle;
+\or
+\draw[INK,thick] (a)--(b)--(c)--(e)--cycle;
+\or
+\draw[INK,thick] (a)--(b)--(d)--(e)--cycle;
+\or
+\draw[INK,thick] (e)--(d)--(f)--cycle;
+\fi
+\ifnum\j>0 \fill[BurntOrange!80!black] (e) circle (1.65pt); \fi
+\ifnum\j>1 \fill[BurntOrange!80!black] (d) circle (1.65pt); \fi
+\ifnum\j>2 \fill[BurntOrange!80!black] (f) circle (1.65pt); \fi
+\node at (.5,-1.18) {$\lab$};
+\end{scope}}
+\end{tikzpicture}
+
+\small Four ways a unit triangle survives the cuts. Dots mark the apices
+to remove.\\ The blue triangle remains. The last face has side two.
+\end{center}

@@ -1,0 +1,123 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=0.9in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\title{A lower bound on the number of rectangular facets at 57 vertices}
+\begin{document}
+\maketitle
+
+Consider a three-dimensional convex polyhedron whose faces have the five
+marked angle words $3^3,4^4,5^5,A,Z$. Write $P$ for an equiangular
+pentagon and $R$ for a rectangle. Vertices and facets are proper faces
+of the convex polyhedron. We consider the curvature stratum with
+two vertices on no pentagon and 55 vertices on one pentagon each.
+
+\begin{theorem}
+Under the local rectangle conditions below there are at least seven rectangles.
+\end{theorem}
+
+The local conditions are outputs of the catalogue-free spherical-link
+screen for this stratum. Every uncovered vertex lies on exactly one
+rectangle; the two uncovered vertices are the endpoints of an edge of
+the same rectangle $R_*$. This rectangle shares one side, opposite the
+uncovered edge, with another rectangle. At each of its other two vertices
+that neighboring rectangle is the only other rectangle. On every
+ordinary rectangle each of the four vertices belongs to exactly two
+rectangles. The link at a vertex where two rectangles meet only at a
+point contains a pentagon and one $60^\circ$ sector in addition to the
+two right angles. These statements can be checked directly in the 13
+oriented rectangle rows of the accompanying \texttt{cover64} table.
+They use angle words, outward-rounded dihedral cells, and convex facet
+intersection, without a list of realized polyhedra.
+
+Construct one graph on the rectangles for shared sides, and a second
+graph for point-only contacts. Both graphs are simple, since two
+distinct convex facets intersect in a face of each.
+An ordinary rectangle of degree $k$ in the first graph has degree
+$4-2k$ in the second. Its shared sides are disjoint because at most
+two rectangles meet at a vertex. Thus $k\in\{0,1,2\}$. Each ordinary
+degree-one rectangle has a \emph{terminal side}, opposite its shared side.
+Its two point contacts are the endpoints of this terminal side.
+The exceptional rectangle has side degree one and point degree zero.
+Let $u,v,w$ count the ordinary rectangles of side degree zero, one and
+two, respectively.
+
+In the side graph, paths pair up the degree-one rectangles; $v$ is
+odd. Along any such path the terminal sides of its two ends are parallel
+and have equal lengths, since each rectangle has equal opposite sides.
+Two ordinary ends of the same path cannot have a point contact, since
+their respective terminal sides would be distinct parallel edges
+incident to the same proper vertex. Consequently the point graph is a
+simple graph on $u+v$ vertices with degrees $4$ and $2$, and all but one
+of the $v$ vertices of degree two must be matchable in pairs that are
+nonedges of this graph.
+
+\begin{lemma}
+If there are at most six rectangles, these conditions leave exactly
+$(u,v,w)=(0,5,0)$ and $(2,3,0)$.
+\end{lemma}
+\begin{proof}
+We have $u+v+w\leq 5$. If $u=0$, a simple 2-regular graph needs at
+least three vertices. Three form a triangle and give no admissible
+matched pair. Thus $v=5$ and the point graph is a 5-cycle.
+If $u>0$, then $u+v=5$, since a point degree of four requires four other
+vertices. The odd positive values of $v$ allow $(u,v)=(4,1)$ or $(2,3)$.
+In the first case each degree-four vertex is adjacent to the remaining
+vertex, which would have degree at least four. In the second case the
+two degree-four vertices meet each other and all three degree-two
+vertices, accounting for all their required incidences.
+\end{proof}
+
+\begin{proof}[Proof of the theorem]
+Suppose first that $(u,v,w)=(0,5,0)$. The five terminal sides form a
+simple five-cycle in space. Its five distinct vertices are the point
+contacts of consecutive rectangles in the point graph. Two disjoint
+pairs of sides have equal parallel vectors up to sign, coming from the
+two paths with ordinary ends. Closure of the cycle puts the remaining
+side vector in the span of the two paired directions. The five-cycle
+is therefore planar. The intersection of its plane with the body is
+convex. Every physical edge of the cycle lies on the boundary of this
+plane section, as can be seen by intersecting the plane with a supporting
+plane of that edge transverse to the section plane. The simple closed
+cycle therefore traverses the section boundary. On a convex planar
+polygon distinct parallel sides are oppositely directed. Each equal
+parallel pair cancels, leaving one nonzero side, a contradiction.
+
+Now suppose $(u,v,w)=(2,3,0)$. Denote the two degree-zero rectangles
+by $U,V$, and their common point by $x$. Write $A_0,B_0,C_0$ for the
+three ordinary degree-one rectangles, with $A_0$ paired to $R_*$ and
+$B_0,C_0$ paired to each other in the side graph. Write $u_D,v_D$
+for the points where rectangle $D$ touches $U,V$, respectively.
+The segments $[u_B,v_B]$ and $[u_C,v_C]$ are distinct parallel equal
+terminal sides, suppressing subscripts on $B_0,C_0$ for readability.
+They span a plane. In this plane their lines support the body section,
+as do the lines through $u_B,u_C$ and $v_B,v_C$ from the supporting
+planes of $U,V$. Consequently the four segments form a convex
+quadrilateral, with the two terminal sides opposite. No three of these
+distinct extreme points are collinear. Their oriented translations
+satisfy
+\[
+ v_B-u_B=v_C-u_C=L,\qquad u_C-u_B=v_C-v_B.
+\]
+
+The supporting planes of $U$ and $V$ intersect on the line through
+$x$ parallel to $u_C-u_B$. If $u_B,u_C$ were adjacent corners of $U$,
+a side of $U$ through $x$ would be on that line, and would belong
+to $V$ as well. This contradicts $U\cap V=\{x\}$. The same argument
+applies to $v_B,v_C$. Thus $u_B,u_C$ are the two corners of $U$
+adjacent to $x$, and $v_B,v_C$ are the two corners of $V$ adjacent to $x$.
+
+Project parallel to $L$. Its direction lies outside the plane of $U$,
+since otherwise $v_B$ would belong to $U$. The four incident edge rays
+of the vertex $x$, pointing toward $u_B,u_C,v_B,v_C$, now project onto
+two linearly independent rays. Each of the two planes through $x$ and a
+matched pair $u_D,v_D$ is therefore a supporting plane of the tangent
+cone at $x$, and hence of the entire polyhedron. It contains three actual
+edges, $[x,u_D]$, $[x,v_D]$ and $[u_D,v_D]$. These bound its triangular
+facet. For $D=B,C$ the two planes are distinct. This gives two
+rectangles and two triangles as the entire star at $x$, contradicting
+the pentagon required there.
+\end{proof}
+
+\end{document}

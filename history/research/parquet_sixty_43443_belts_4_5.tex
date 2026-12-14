@@ -1,0 +1,131 @@
+\documentclass[10pt]{amsart}
+\usepackage[hmargin=0.95in,vmargin=0.82in]{geometry}
+\usepackage{booktabs}
+\title{Belts 4 and 5 of \(43443\) in the residual pentagon pass}
+\date{}
+\begin{document}
+\maketitle
+
+For \(B=(3,6,6,6,6)\), belt 4 occurs in \(3{,}994\) closed types and
+belt 5 in \(6{,}356{,}329\). Their union consists of \(6{,}360{,}323\)
+unmarked angle-labelled types up to reflection. Of these, \(50{,}765\)
+are additional to the previously classified degree patterns and belts
+1 and 2 of \(43443\).
+
+\section*{The two belts}
+Write \(k\) for the angle \(\pi-2\pi/k\). Starting at the acute corner
+of \(B\), the exterior sectors in belt \(b\), for \(b=4,5\), are
+\[
+ ((5,3,5),(5,6),(3,b,3),(3,b,3),(6,5)).
+\]
+Each belt has 54 assignments of whole first-layer words up to reflection.
+Eight pass the exterior vertex-link test; each of the eight admits positive
+shared lengths and strictly supporting face planes. The assignments differ
+in two places. The \emph{middle panel} lies on the seed edge joining
+the two consecutive quadrivalent corners. The \emph{acute panel} meets the
+seed only at its acute corner. Put \(T=(3,3,3)\), \(Z=(3,3,6,6)\) and
+\(A=(3,6,3,6)\).
+
+\begin{center}
+\begin{tabular}{rccrr}
+\toprule
+Layer & Middle panel & Acute panel & Types with belt 4 & Types with belt 5\\
+\midrule
+1 & \(T\)&\(T\)&557&855,337\\
+2 & \(T\)&\(Z\)&1,018&1,756,514\\
+3 & \(T\)&\(A\)&112&181,251\\
+4 & \(T\)&\(B\)&570&943,708\\
+5 & \(Z\)&\(T\)&598&868,717\\
+6 & \(Z\)&\(Z\)&1,098&1,771,612\\
+7 & \(Z\)&\(A\)&116&181,251\\
+8 & \(Z\)&\(B\)&613&943,708\\
+\midrule
+\multicolumn{3}{r}{Unmarked union}&3,994&6,356,329\\
+\bottomrule
+\end{tabular}
+\end{center}
+Several \(B\) faces on one polyhedron can contribute to different rows.
+The two belt columns are disjoint even at the level of their maximal cores.
+
+\section*{Catalogue intersections}
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+ & Belt 4 & Belt 5\\
+\midrule
+Angular cores &98&475\\
+Cores with a realizable marked opening &95&475\\
+Types with an earlier degree pattern &3,534&6,306,024\\
+Types with Q27 &3,059&6,137,799\\
+Types with \(43334\) &2,577&5,435,852\\
+Types with \(43443\) belt 1 or 2 &0&0\\
+Types with \(43443\) belt 3 &38&74,161\\
+Additional to the completed branches &460&50,305\\
+\bottomrule
+\end{tabular}
+\end{center}
+The intersection rows can overlap. Belt 3 is still open. Of the
+\(50{,}765\) additions, \(2{,}339\) also carry belt 3. Assigning those
+to belt 3 in advance leaves \(443\) and \(47{,}983\) types, respectively.
+
+\newpage
+\section*{Why the core census is exhaustive}
+An ordinary edge has two trivalent endpoints of type \((5,6,6)\); it
+separates their two \(6\)-sectors. Contract all such edges in the normal
+fan. These edges form a matching. Deleting the corresponding dual sides
+merges pairs of spherical triangles into convex quadrilaterals. All
+facet normals and all surviving edge directions are retained, including
+in cases where the contracted map does not itself admit positive lengths.
+
+For either marked belt, the two trivalent corners of \(B\) are isolated.
+At each, the unique edge between its \(6\)-sectors lies along \(B\) and
+ends at a quadrivalent corner. Hence no ordinary edge can contract there.
+At the other three seed vertices the degree already rules out an ordinary
+edge. The whole seed and its five cyclic lists of sectors therefore survive
+in the core. In the inverse operation its alternating acute star stays
+closed. Opening a site on a putative smaller seed would create consecutive
+trivalent corners, which the marked pattern excludes.
+
+In the expanded first layers all distinct named vertices are distinct in
+every convex realization. The local certificate checks each pair by its
+common facet, strict angle budget or a supporting halfspace. Contracting
+the possible ordinary edges on these disks gives 16 local choices per belt,
+including the forced contraction on layers 5--8 of belt 5. In each case an
+inverse opening reconstructs the marked nine faces. The independent search
+on the angular first layers of the cores includes all eight word assignments
+per belt before imposing any global length equations.
+
+\section*{Angular and metric verification}
+At a finite boundary edge the two endpoint links enumerate the permitted
+hinges and the oriented angle words of the incident face. An already
+present outward normal identifies the existing maximal facet.
+Two gluing orders agree on all terminal frames. Belt 4 gives 190 marked
+presentations of 98 unmarked cores. Belt 5 gives 969 marked presentations
+before resolving a single folded decagonal rim. The two full assignments
+in the folded-decagon link table impose their hinges on all ten sides.
+They yield zero and five further cores respectively; the total is 974
+marked presentations of 475 unmarked cores.
+
+An inverse opening is possible at an alternating \((3,5,3,5)\) star
+when the proposed new edge directions from the two \(60^\circ\) corners
+are opposite. On each complete fan, enumerate the permitted subsets of
+these sites. The original marked patch is read back by its vertex
+incidences and face angles. A width is positive precisely when its site
+is opened. The edge-vector closure equations impose one shared positive
+length on every surviving edge; their exact projection determines the
+permitted width supports. In a complete convex normal fan, the integrated
+edge vectors give a support function with a strict bend across every
+retained wall. Its polyhedron realizes the resulting angle-labelled map.
+The equiangular facets are themselves tiles; on each mixed facet small
+equilateral cuts at the acute corners leave an equiangular hexagon.
+This permits all representatives satisfying the equations.
+
+Each resulting map determines its maximal core by contraction.
+Within one core, quotienting the permitted sets by the full automorphism
+group, including orientation reversal, counts each type once.
+Decision diagrams and a separate count with finite sets of allowed
+supports agree for every core and first layer. Direct solutions of the
+expanded edge equations verify all 24 choices on two small cores and four
+choices on a folded core, including two infeasible choices. Earlier
+catalogues independently reproduce the Q27 and \(43334\) intersections.
+\end{document}

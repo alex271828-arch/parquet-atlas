@@ -1,0 +1,142 @@
+\section{The translated heptagon and its crown}
+\label{sec:acute-heptagon-geometry}
+
+Number the vertices \(v_0,\ldots,v_6\) in the order
+\((3,12,12,6,6,12,12)\). The crown is the edge \(v_3v_4\) between the
+two \(120^\circ\) corners. Consider the rectangular belt and the belt
+in which both crown endpoints have two \(60^\circ\) sectors on the crown
+side of their upright rectangle. Both have six rectangles along the
+complementary boundary chain, from \(v_4\) through \(v_0\) to \(v_3\).
+We prove the completion result for every parquet representative of \(W\).
+
+\subsection{Horizontal support}
+Place the marked facet at \(z=0\), with the solid above it. At any
+internal chain vertex the common edge of the two rectangles is
+perpendicular to both incident base edges, hence vertical. The opposite
+edges of each rectangle are parallel and equal. Consequently all seven
+verticals have a common height \(h>0\), and the upper chain is the
+translate of the lower chain at height \(h\).
+
+At the translated vertices \(v_0,v_1\), the rim angle \(f\) has label
+3 and 12 respectively. If a single upper sector fills the gap at
+either vertex, its two horizontal rays give a horizontal supporting
+facet. Suppose the gaps at both vertices split. The two rectangles
+already use \(180^\circ\) at each tip, so there are exactly two further
+sectors. In their order from the common edge, their labels \(a,b\)
+satisfy
+\[
+     \alpha_f<\alpha_a+\alpha_b<\pi,\qquad a,b\in\{3,4,5\}.
+\]
+The first inequality is strict by the spherical triangle inequality
+and extremality of the separating ray. The spherical cosine law gives
+the following inclination cosine for the first upper facet, measured
+from the inward horizontal half-plane,
+\[
+ C(f,a,b)=\frac{\cos\alpha_b-\cos\alpha_f\cos\alpha_a}
+                 {\sin\alpha_f\sin\alpha_a}.
+\]
+For \(f=3\) the possible ordered pairs are
+\((3,3),(3,4),(3,5),(4,3),(5,3)\). For \(f=12\) they are \((3,5),(5,3)\).
+The latter two cosines lie in \((0.286,0.287)\) and \((0.488,0.489)\).
+The positive values at \(f=3\) are \(1/3,\ 1/\sqrt3\) and one value
+in \((0.794,0.795)\). Thus no common inclination exists along the
+edge. The verifier compares the two sets as real algebraic numbers.
+
+The supporting plane \(z=h\) contains the entire translated chain.
+Its six segments are upper edges of actual rectangular facets, so
+they lie on the boundary of the horizontal facet. Its five internal
+corners have successive labels \(12,12,3,12,12\). In the remaining
+catalogue only \(W\) contains both 3 and 12. The seven chain vertices
+are distinct vertices of this facet, exhausting its seven corners.
+Its remaining edge is the translated crown, and the upper \(W\) is
+exactly the translate of the seed. The enclosed solid contains the
+right prism between these two facets by convexity. In the rectangular
+belt the seventh rectangle closes the prism, yielding one type.
+
+\subsection{The four capped endings}
+Write \(w>0\) for the crown width. At a crown endpoint take \(x\)
+inward along the crown, \(y\) outward perpendicular to it in the seed
+plane, and \(z\) upward. In the capped belt the outgoing ray between
+the two lower \(60^\circ\) sectors makes angle \(60^\circ\) with
+both the inward crown ray and the upward vertical. Its inward choice
+would enter the prism, so its unit components are
+\((1/2,1/\sqrt2,1/2)\). The corner-only face lies in the vertical
+plane spanned by this ray and the vertical edge. At the top of the
+vertical edge the next boundary ray must descend. Horizontal support
+excludes an ascending ray. A horizontal ray would make a right angle,
+and no remaining face has both a \(60^\circ\) and a right angle.
+Thus its angle to the downward vertical is less than \(90^\circ\)
+and must be \(60^\circ\). There is still a gap between its descending
+ray and the upper crown. The upper \(W\), upright rectangle, and
+corner-only face already use \(120^\circ+90^\circ+60^\circ\).
+Only one further sector is possible, of \(60^\circ\). The same
+description holds at the other end of the crown.
+
+Each of the four panels outside the \(w\)-by-\(h\) crown rectangle now
+has two consecutive \(60^\circ\) angles. It is either an equilateral
+triangle or a \(60^\circ\)--\(120^\circ\) isosceles trapezoid, with
+the indicated edge its long base. Its two slanted rays reach the same
+terminal \(y\), since their tips coincide or form an edge parallel
+to the base. Adjacent panels share a ray, so this terminal depth
+\(t>0\) is common to all four panels. In coordinates with
+\(0\le x\le w\) and \(0\le z\le h\) on the original rectangle, the
+four supporting planes bound the section at depth \(0\le y\le t\) by
+\[
+ y/\sqrt2\le x\le w-y/\sqrt2,\qquad
+ y/\sqrt2\le z\le h-y/\sqrt2 .
+\]
+The four corner rays attain its four corners, so convexity gives
+equality. Put \(g=\sqrt2\,t\). If \(g<\min(w,h)\), each of the four
+terminal vertices has two trapezoid angles of \(120^\circ\), leaving
+room for only one more facet. The terminal rectangle closes the solid.
+If either dimension vanishes, the four supports rule out greater depth.
+This gives the following alternatives.
+\[
+\begin{array}{l|l|rrr}
+\text{Crown ending} & \text{Condition} & V&E&F\\ \hline
+\text{flat} & g=0 &14&21&9\\
+\text{rectangular frustum} & 0<g<\min(w,h) &18&29&13\\
+\text{point} & g=w=h &15&25&12\\
+\text{vertical ridge} & g=w<h &16&26&12\\
+\text{horizontal ridge} & g=h<w &16&26&12
+\end{array}
+\]
+In the vertical ridge case the facet across the crown of each \(W\)
+is triangular. In the horizontal ridge case it is trapezoidal.
+The two \(W\) facets and their crowns are identifiable in the
+unmarked map, which distinguishes the two ridges.
+
+\subsection{Existence for every parquet representative}
+With \(W\) fixed, take its right prism of height \(h\) and attach the
+rectangular sections just described. To verify convexity across the
+crown, extend the two adjacent sides of \(W\) through its crown
+vertices until they meet. This adds an equilateral triangle on the
+crown. The enlarged boundary has positive side lengths, cyclically
+increasing directions and six turns summing to \(2\pi\), so it is convex.
+Its triangle therefore satisfies the six supporting half-planes of
+the original chain. At \(y>0\) the cap lies in this triangle in
+projection, since it recedes by \(y/\sqrt2\) at each side, while
+the triangle recedes by \(y/\sqrt3\). On \(y\le0\) the two adjacent
+chain supports bound the prism by
+\(y/\sqrt3\le x\le w-y/\sqrt3\). These bounds and \(0\le z\le h\)
+imply all four cap inequalities there. The chain and cap planes
+thus support both parts. Their strict slope difference keeps all stated
+facets maximal.
+
+The two bases are copies of the prescribed parquet polygon.
+Rectangles and equilateral triangles are equiangular. Cutting off a
+sufficiently small equilateral triangle at each acute corner of a
+\(60^\circ\)--\(120^\circ\) trapezoid leaves an equiangular hexagon,
+so every trapezoidal panel is parquet. For every \(w>0\) one may
+choose \(h\) and \(g\) in each row of the table.
+
+A common explicit base for the five certificates comes from a square of
+side two with equilateral triangles of side two on opposite sides.
+Remove a unit equilateral triangle from the tip of one ear. The
+heptagon is tiled by four unit squares and seven unit triangles.
+Double this heptagon to give crown width two. With the rows in the
+order of the table the respective choices of \((h,g)\) are
+\((2,0),(2,1),(2,2),(3,2),(1,1)\).
+The verifier \texttt{parquet\_acute\_heptagon\_geometry.py} checks the
+planar tile certificate, coplanarity, strict supporting inequalities,
+all cyclic corner angles, and distinctness of the five unmarked maps.

@@ -1,0 +1,61 @@
+\section*{Reading the proof}
+
+The strict-branch paper supplies the realizations and the
+trivalent tests at a pentagon. The eight-pentagon paper supplies
+the local inequalities on links. We specify the arguments used
+from that paper because its global assumption $p\ge8$ is absent
+here. We recall the principal notation.
+
+\subsection*{Defect}
+With $p$ pentagons, let $j_v$ count the pentagon sectors at $v$.
+Since $108=2\cdot60-12$, each defect is $12j_v+60k_v$.
+The integer $k_v$ is nonnegative by positive curvature and
+$j_v\le3$. Total defect $720$ gives
+\[
+                           p+\sum_v k_v=12.
+\]
+A pentagon corner with $k_v=0$ is called ordinary. After setting aside the $533$ frustum and applying the
+trivalent tests the ordinary stars are
+$555,B=566,C=5363,D=5353,E=5533,H=5633,G=53333$.
+The remaining pentagon stars $T=5333,U=553$ both cost one.
+The free stars $33333,366,3336,3333,333$ cost $1,1,1,2,3$.
+A free nonapex is a free vertex of any of the last four kinds.
+
+\subsection*{Links}
+The unit rays along incident edges form a strictly convex
+spherical polygon. Its sides are the sector angles, and its
+angles are supplementary to the folds. The scalar product across
+sectors $r,s'$ separated by fold $a$ is
+$\cos r\cos s'-\sin r\sin s'\cos a$. Across $5,3$ and $3,3$
+denote this by $z(a)$ and $Z_3(a)$ respectively.
+Across $3,3,3$ use $K(a,t)$, displayed in the upper-corner
+argument, and put $W(a,t)=K(a,t)-Z_3(t)$. Angles are in degrees.
+
+One fold fixes a four-sector link by splitting along a
+diagonal. The next fold decreases with it, the opposite
+one increases. The table names the resulting functions.
+In each row the first fold precedes the first sector.
+\[
+\begin{array}{c|c|cccc}
+\text{Star}&\text{Sectors}&\multicolumn{4}{c}{\text{Folds}}\\
+\hline
+ C &3635 &a&\ell(a)&h_0(a)&t_C(a)\\
+ H &3365 &a&k(a)&h_0(a)&i(a)\\
+ D &3535 &a&D(a)&a&D(a)\\
+ E &3355 &a&q_E(a)&a&p_E(a)\\
+ F &3336 &a&\tau(a)&\tau(a')&a'
+\end{array}
+\]
+Write $\alpha=\arccos(1/3),\ \beta=180-\alpha$. The folds
+$a,a'$ at $F$ lie strictly between them. At a five-acute apex
+every fold is below $\beta$, no consecutive pair is at least
+$\alpha$ in both entries, and the neighbors of $a>\alpha$
+are strictly below $\tau(a)$. In any five-sector link two
+consecutive folds fix four unit rays. The fifth ray has given
+scalar products with the outer two and lies across their
+diagonal from the middle two. This is the construction used in
+the interval checks.
+
+At $B$ the $6|6$ fold is $X=\arccos(\sqrt5/3)$ and the two
+others are $Y=37.377\ldots$. The reference $C$ row is
+$(y,X,x,Y)$ with $y=15.7527\ldots$ and $x=21.6246\ldots$.

@@ -1,0 +1,130 @@
+\documentclass[10pt]{amsart}
+\usepackage[hmargin=0.95in,vmargin=0.82in]{geometry}
+\usepackage{booktabs}
+\title{Belt 3 and the complete pattern \(43443\) in residual pass \(B\)}
+\date{}
+\begin{document}
+\maketitle
+
+Exactly \(1{,}007{,}964\) closed parquet-polyhedron types carry belt 3.
+The census counts unmarked angle-labelled maps up to reflection. Write
+\(k\) for the sector angle \(\pi-2\pi/k\). The seed is
+\(B=(3,6,6,6,6)\). Starting at its acute corner, the lists of
+sectors exterior to the seed are
+\[
+ ((5,3,5),(5,6),(3,3,4),(4,3,3),(6,5)).
+\]
+In particular, a rectangle borders the seed edge between its consecutive
+quadrivalent corners, and equiangular pentagons border the two edges
+at its acute corner.
+
+\section*{First layers and closures}
+There are 1,125 indexed assignments of the adjacent face words, or 585 up
+to reflection. Every one of these nine-face disks passes the outer-link test
+and admits positive shared lengths with every nonincident vertex strictly
+behind its supporting planes.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Stage & Count\\
+\midrule
+First layers admitting a positive nine-face disk &585\\
+First layers occurring on a closed reduced angular core &42\\
+Distinct unmarked angular cores &1,810\\
+First layers occurring after angular reopening &80\\
+First layers occurring on realized polyhedra &79\\
+Core families with a realized belt-3 opening &1,391\\
+Distinct unmarked realized types &1,007,964\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Layer 41 is the only loss between angular reopening and the global metric
+test. Its three angular cores have 22, 24 and 25 facets. In each core the
+sole optional site has to stay shut to preserve this layer. Number the
+vertices of \(B\) from 0 at its acute corner in the stored orientation.
+In all three maps a linear combination of the face-closure equations
+gives \(\ell_{\{3,4\}}=0\), precluding a positive-length seed.
+At the other extreme, layer 407 occurs on 128,469 types. A single type
+can have different first layers at different \(B\) faces; the sum of all
+585 layer counts is 1,193,461 before these overlaps are removed.
+
+\section*{The completed pattern}
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+Belt &1&2&3&4&5&Unmarked union\\
+\midrule
+Closed types &66&0&1,007,964&3,994&6,356,329&7,294,154\\
+\bottomrule
+\end{tabular}
+\end{center}
+The only nonempty pairwise intersections are \(3\cap4\) with 38 types
+and \(3\cap5\) with 74,161. Thus belt 3 adds 933,765 types within
+pattern \(43443\). Of its types, 15,443 have no \(B\) with an earlier
+degree pattern. Among these, 17 belong to belt 4 and 2,322 belong to
+belt 5, leaving \textbf{13,104} additions to the catalogued portion of
+pass \(B\). The complete pattern accounts for \textbf{63,887} types
+beyond the earlier degree patterns.
+
+\newpage
+\section*{Core reduction}
+An ordinary edge separates two \(6\)-sectors at both ends, both endpoints
+having star \((5,6,6)\). All ordinary edges contract simultaneously in
+the normal fan. The two normal triangles along each deleted side form a
+strictly convex spherical quadrilateral; distinct deletions use disjoint
+triangle interiors. All facet normals and the directions of retained
+edges survive the operation. This argument also permits a formal core
+whose edge lengths cannot all be positive in the contracted frame.
+
+The two trivalent corners of this marked \(B\) are isolated. At either,
+the only possible ordinary edge runs along the seed to a quadrivalent
+corner. It therefore cannot contract. At the other three corners degree
+four excludes an ordinary endpoint. Hence the marked \(B\) and its five
+sector lists survive contraction. In reverse, opening the alternating
+\((3,5,3,5)\) site at the seed's acute corner would destroy the mark.
+Openings elsewhere can change words on the eight surrounding faces.
+This explains why the 42 closed core layers produce more than 42
+layers after reopening.
+
+For all 585 disks, every potential coincidence of named vertices is
+excluded by a common facet, the strict angle sum, or an incident
+ray violating a supporting halfspace. The local ordinary-edge tests
+give 2,090 contraction choices. Re-expanding each recovers its marked
+disk, allowing reflection. At a finite exposed edge, growing the core
+enumerates all hinge and whole-word possibilities consistent with its
+two endpoint links. The two gluing orders agree on every closed frame;
+neither leaves a boundary with undetermined folds. Their trees contain
+107,515 and 112,508 nodes. The 2,845 marked terminal frames account
+for the 1,810 unmarked angular cores in the table.
+
+\section*{Expansion, lengths and independent checks}
+At an alternating star, the two inserted oriented edges, calculated in
+the two acute faces, must have opposite unit tangents. This fixes which
+sites can open on each fan. Reading the full marked disk after expansion
+and independently transporting its mark through contraction agree on
+all 10,175 marked opening choices.
+
+Each surviving edge has one shared length; an opened site has positive
+width and a closed one has zero width. The vector sums round every facet
+must vanish. The exact projection of these equations gives the feasible
+opening sets. For a complete convex normal fan, positive lengths integrate
+to a convex polyhedron: positions give the linear pieces of a homogeneous
+support function, with a strict bend across each retained wall. The
+equiangular facets are parquet by themselves. On a mixed facet,
+disjoint equilateral cuts at its acute corners leave an equiangular
+hexagon. The equations impose no choice of representative within a face
+class.
+
+Every expanded map recovers its maximal core by contraction. Within
+each core, the full automorphism group acts on the feasible opening
+sets. A decision-diagram computation and a second calculation with
+finite sets of opening masks agree, core by core and layer by layer,
+on the orbit counts. All 3,291 explicit archive controls recover their
+original dart maps and layer markings. Independent intersections with
+earlier family archives give 928,860 types also in Q27, 104,535 also in
+\(43334\) belt 13, and 140,405 also in \(43334\) belt 19. These
+intersections overlap. The accompanying layer ledger records all 585
+assignments, including the zero counts, with oriented panel words.
+\end{document}

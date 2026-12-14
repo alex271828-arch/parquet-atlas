@@ -1,0 +1,101 @@
+\section*{Rectangles and the conclusion}
+Under $p+u=12$ every rectangle corner is ordinary, with angles
+$90,90,108,60$ in some order. We can therefore use the ordinary
+part of the rectangle proof of \cite{companion}, pp.~46--51,
+directly. Here are the hypotheses needed in its successive steps.
+\begin{enumerate}
+\item A point contact of two rectangles forces a system of rectangles,
+triangles and pentagons closed under edge adjacency, impossible
+since $Z$ occurs. The propagation uses only ordinary rectangle
+corners and the positive defect at other vertices.
+\item Consequently every rectangle shares two opposite sides with
+other rectangles. Projection along their parallel edges gives
+one belt. The ordinary corner equations force an equiangular rim
+with even size $n$ between eight and ten. At $n=8$ the contradiction
+uses one rim pentagon all of whose vertices are ordinary. Here
+every rim pentagon has that property.
+\item For $n=10$ the direction calculation in \emph{What lies above
+the ten rectangles} determines both caps without any further apex
+restriction. The five rim pentagons of a cap alternate with triangles
+or trapezoids. The far tip of a triangle is $D$ and the far ends
+of a trapezoid are $B$. At the opposite vertex of each rim pentagon
+the two new sectors are both acute with a pentagon between them
+($D$), or both obtuse ($B$). An isolated high index has an additional
+$B$ at the far end of its shared short base. If all five indices
+are high there is a single axial apex.
+\end{enumerate}
+In particular neither $556$ nor $H$ occurs. The cap has six
+pentagons or five and one apex. Two caps with apices would contain
+no trapezoid, so $p=11$ or $12$. This proves the exclusion theorem.
+\hfill$\square$
+
+\begin{corollary}
+Under $p+u=12$ the contraction and cutting prescriptions of
+Conjecture~II hold. The unit sources are the dodecahedron,
+icosidodecahedron, pentagonal orthobirotunda $J_{34}$ and
+gyroelongated pentagonal birotunda $J_{48}$.
+\end{corollary}
+\begin{proof}
+Without rectangles the exclusion theorem supplies the missing
+hypothesis of \cite{apex}. With rectangles the cap calculation
+just used gives two rotundas after contraction, at most one with
+its axial pentagon augmented. Removing this unit pyramid if
+present gives the icosidodecahedron or $J_{34}$.
+\end{proof}
+\newpage
+\section*{Using and checking the reduction}
+\head{The prescription}
+Give every edge joining two apices length two. Keep all other
+edges at one except for the following zero edges.
+\begin{itemize}
+\item Collapse shared rectangle sides.
+\item On a trapezoid with ordinary long-base ends, collapse the
+short base when it faces another short base or a leg. Otherwise
+collapse both legs.
+\end{itemize}
+The prescriptions agree on shared edges and the zero edges form
+a matching disjoint from the apices. Keeping the old directions,
+interpolate lengths linearly. The map persists up to the endpoint,
+where the indicated contractions give a three-dimensional convex
+limit. At each apex the five points one unit along its rays form
+a regular pentagon. The cuts remove unit pentagonal pyramids with
+pairwise disjoint interiors. Their new base pentagons share no edges.
+The details of this implication are in \cite{apex} for the
+rectangle-free case and the last section of \cite{companion} for
+the belt. This proves a necessary reduction. Inverting the operations
+still requires tests of convexity and positive lengths. The argument
+does not imply $p+u=12$ from a lower bound on $p$.
+
+\head{Verification}
+From the project root run
+\begin{center}
+\texttt{python3.10 research/z\_universal/no\_h/verify.py}
+\end{center}
+The new code uses Python and Arb via \texttt{python-flint}.
+The full run includes the two earlier verifiers and requires
+SymPy and a C++17 compiler. The Johnson list inspection in
+\cite{apex} reads the local face cycles of those solids.
+No list of pass $Z$ polyhedra enters any step.
+
+The file \texttt{hh\_small\_check.py} verifies the endpoint
+comparisons and the three spoke bounds in the case where $S$
+is an apex. The file \texttt{hh\_apex\_check.py} treats ordinary
+$S,S'$ with two apices on the long base. Its variables are
+cosines of the indicated angles, obtained by outward enclosure of
+each closed angle box. The file \texttt{identities.py} repeats
+the last exclusion with the three equations on p.~6. An exclusion uses a strict separation or
+an impossible link. Otherwise the longer angle interval is bisected.
+An undecided box at the depth limit causes failure. The code checks
+the numerical implications. The incidence arguments and the
+applicability of the earlier lemmas are supplied in the text.
+
+\begin{thebibliography}{3}
+\bibitem{companion}
+Project notes, \emph{The contraction theorem for pass $Z$,
+eleven and twelve pentagons}.
+\newline\texttt{pass-z-contraction-theorem.pdf}.
+\bibitem{mixed} Project notes, \emph{The mixed fold lemma in pass $Z$}.
+\newline\texttt{pass-z-mixed-fold-lemma.pdf}.
+\bibitem{apex} Project notes, \emph{Apex rigidity in pass $Z$}.
+\newline\texttt{pass-z-apex-rigidity.pdf}.
+\end{thebibliography}

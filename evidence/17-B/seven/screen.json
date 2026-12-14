@@ -1,0 +1,16 @@
+{
+  "inputs": 7476,
+  "retained": {
+    "by_faces": {
+      "small with P": 466,
+      "small without P": 178
+    },
+    "total": 644
+  },
+  "screening": {
+    "flat": 4211,
+    "interval exclusion": 2559,
+    "no possible B": 62,
+    "screened": 644
+  }
+}

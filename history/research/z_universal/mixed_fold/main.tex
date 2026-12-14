@@ -1,0 +1,226 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,margin=.89in]{geometry}
+\usepackage{amssymb,booktabs,tikz}
+\usepackage{hyperref}
+\definecolor{INK}{HTML}{154D63}
+\definecolor{WARM}{HTML}{AB451E}
+\hypersetup{colorlinks=true,allcolors=INK,pdftitle={The mixed fold lemma in pass Z}}
+\newtheorem{lemma}{Lemma}
+\newtheorem*{theorem}{Mixed fold lemma}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{\color{INK}#1.}\quad}
+\title[The mixed fold lemma in pass $Z$]{\color{INK}The mixed fold lemma in pass $Z$\\
+\large A minimum argument with any number of apices}
+\date{}
+\begin{document}
+\maketitle
+\raggedbottom
+\emergencystretch=1.55em
+Use $3,5,6$ for angles of $60,108,120$ degrees. Write $T=333$,
+$P=55555$, $A=3636$, $Z=3366$ for the maximal facets. A fold
+is the angle between the outward normals. A vertex with five
+$60$-degree sectors is an \emph{apex}. We allow the vertex
+$H=3356$ throughout, in both orientations.
+
+\begin{theorem}
+Let a convex three-dimensional polytope have only the above face
+words, with at least one $Z$. If the number $p$ of pentagons and
+the number $u$ of apices satisfy $p+u=12$, then every edge
+between a pentagon and a face with a $60$-degree corner there
+has exterior fold at least
+\[
+ \boxed{ y=15.7527342135\ldots^\circ. }
+\]
+In a spherical triangle with sides $60,108,144$, let $\alpha,\gamma$
+be the angles between $144$ and $60,108$, respectively.
+Then $y=\alpha-\gamma$. No side lengths are prescribed.
+\end{theorem}
+
+\head{Why take the minimum?}
+Assume the bound fails. Choose the least such fold $m$ in the
+entire body. The earlier pentagon argument puts it on the base
+of a triangle at an apex $U$. The difficult change from the
+eleven-pentagon case is that an edge of $U$ can now lead to a
+second apex. The proof controls the adjacent spokes first. This
+leaves only one spoke along which a second apex could intervene.
+\begin{center}
+\begin{tikzpicture}[scale=1.05,every node/.style={font=\small},line join=round]
+\coordinate (U) at (0,0);
+\foreach \name/\ang in {A/126,B/54,R/-18,V/-90,W/198}
+  \coordinate (\name) at (\ang:1.75);
+\fill[INK!11] (U)--(A)--(B)--cycle;
+\draw[INK,thick] (W)--(A)--(B)--(R);
+\foreach \name in {A,B,W,R}\draw[INK,thick] (U)--(\name);
+\draw[INK,dashed] (W)--(V)--(R);
+\draw[WARM,very thick] (A)--(B) node[above,midway] {$m$};
+\draw[WARM,very thick] (U)--(V);
+\foreach \name/\dir in {A/left,B/right,U/above,V/below,R/right,W/left}
+   \fill[INK] (\name) circle (1.8pt) node[\dir=2pt] {$\name$};
+\node[anchor=west,align=left,text width=7.2cm] at (2.8,.05)
+{The five spokes at $U$. The line $UV$ is opposite the chosen
+triangle. The outer lines represent the rest of each face boundary. Each may consist of more than one edge.};
+\end{tikzpicture}
+\end{center}
+\noindent
+The proof uses the local results in the companion contraction
+proof \cite{companion}, with their hypotheses checked below.
+It uses neither the apex rigidity theorem nor the saved pass $Z$
+catalogue. The new numerical tests are outward interval bounds on
+at most three angles. The next page gives the cases. The core observation is that
+an ordinary vertex between the two apices can impose conditions
+on both of their links. For instance, when a trapezoid joins
+two apices, its two legs must have equal folds. Together with
+the common long base this determines identical spherical links
+at those two apices.
+
+\newpage
+\section*{The cases and the local language}
+\head{Ordinary vertices}
+At a vertex on $j$ pentagons the defect in degrees is $12j+60k$
+with $k\ge0$ integral, by congruence and $j\le3$.
+Hence $\sum k=12-p=u$. Every vertex except the apices is ordinary
+($k=0$), and lies on a pentagon. The pentagon-cycle exclusion of
+$556$ on pages 5--6 of \cite{companion} uses only pentagon
+corners, so it applies. Up to reversal and cyclic order the list is
+\[
+ 555,\quad B=566,\quad C=6353,\quad D=5353,\quad
+ E=5533,\quad G=53333,\quad H=5633.
+\]
+For the chosen base, only $C,H,G$ will be possible. Here is the
+division of the proof after the preliminary lemmas. A pair in the
+right column concerns the two sectors at $U$ that do not touch
+the chosen triangle along an edge. Letters denoting vertices and
+folds are local to each argument.
+\[
+\begin{array}{ll}
+\toprule
+\text{Base ends}&\text{What must be checked}\\
+\midrule
+H\text{ at either end}&\text{A smaller fold or two equal spokes}\\
+C,C&\text{Two parallelograms, then reflection}\\
+C,G&\text{One parallelogram, one triangle, then the opposite spoke}\\
+G,G\text{ with opposite apex}&T,T\quad Z,T\quad Z,Z\\
+G,G\text{ with ordinary opposite end}&
+  PNPNN,\quad PNPAN,\quad PNPPN\\
+\bottomrule
+\end{array}
+\]
+In the last line $P,N$ indicate triangles with or without a pentagon
+opposite $U$. In the $C,G$ case the opposite spoke can also end at
+an ordinary vertex. A direct comparison then suffices.
+
+\head{Spherical links}
+The sides of the strictly convex spherical link are the sector
+angles, and its interior angles supplement the folds. In a link
+with four given sides one fold determines the rest, by cutting
+along the diagonal spanning this fold. Adjacent folds vary
+strictly oppositely, opposite folds together (page 12).
+At five rays two consecutive folds suffice. Indeed they place
+four rays. The fifth is fixed by its two distances and the
+side of the diagonal dictated by convexity. We write
+\[
+ (u_1,u_4,u_5)=\mathcal L_{PQR}(u_2,u_3)
+\]
+for sector angles $P,60,60,Q,R$ and folds $u_1,\ldots,u_5$
+beginning between $R,P$. It is evaluated by spherical triangle
+splitting or the five-ray formula on page 16 of \cite{companion}.
+Here and below numerical trigonometric arguments are in degrees.
+
+\head{Reference values}
+Put $b=\cos108$, $d=\sin108$, $s=\sin60$ and
+\[
+ X=\arccos(\sqrt5/3),\qquad
+ Y=\arccos\frac{1-b}{2ds},\qquad x=180-2\alpha.
+\]
+Then $x+y=Y$, $41.81<X<41.82$, $37.37<Y<37.38$ and
+$21.62<x<21.63$. At $B$ the $6|6$ fold is $X$ and the others
+are $Y$. At $D$ the partner $D(t)$ decreases, with $D(Y)=Y$.
+At $E$ the mixed folds agree, and the $3|3$ fold $q_E(t)$
+decreases from $q_E(y)>72$ to $q_E(Y)=x$ on this interval.
+
+\head{The two quadrilaterals}
+Starting on the edge against the pentagon, read the adjacent
+acute sector first. At $C$ and $H$ the lists have the form
+\[
+ \begin{array}{c|c|c}
+ &\text{sectors in order}&\text{folds starting before the first sector}\\
+ C&3,6,3,5 & a,\ell(a),h_0(a),t(a)\\
+ H&3,3,6,5 & a,k(a),h_0(a),i(a)
+ \end{array}
+\]
+The common opposite-fold formula is $Z_3(h_0(a))=1/2+z(a)$, where
+\[
+ z(a)=b/2-ds\cos a,\qquad Z_3(v)=(1-3\cos v)/4.
+\]
+The functions $\ell,k,t,i$ decrease, $h_0$ increases.
+At $a=y$ we have $\ell=X$, $h_0=x$, $t=Y$ and
+$30.9<k<31$. At $H$ we have $a<Y$, $i>Y$ and $h_0<X$.
+We also write $\eta(h_0(a))=k(a)$. These are the transfers of
+pages 7, 12, 14 and 22. A $5|6$ fold is always at least $Y$.
+
+\head{Endpoint comparisons}
+Use the following dot products for chains with intervening folds $a,v$.
+\[
+\begin{aligned}
+ 3,3,3:\quad K(a,v)&=\tfrac18[1-3(\cos a+\cos v+\cos a\cos v)
+                                      +6\sin a\sin v],\\
+ 5,3,3:\quad h(a,v)&=b Z_3(v)-ds\cos a(1+\cos v)/2+ds\sin a\sin v.
+\end{aligned}
+\]
+At an apex $K(a,v)=Z_3(w)>-1/2$ where $w$ is adjacent to neither
+fold. At $G$ write the folds $(a,q,c,j,e)$ beginning between
+the pentagon and the first acute sector. Then
+\[
+ -1/2<h(a,q)<1/2+z(a),\quad K(c,j)=z(a),\quad
+ Z_3(c)=J(a,e)<1/2+\min(z(a),z(e)),
+\]
+where $J(a,e)=b/4-ds(\cos a+\cos e)/2-3b\cos a\cos e/4+
+3\sin a\sin e/4$ spans $3,5,3$.
+The strict bounds follow by the complementary path and continuation
+of an acute side (pages 5--8). The lower and upper endpoints for
+$h$ occur at $H$ and $C$ respectively, splitting the $6$ at $C$
+into two equal parts. The dot product increases in $q$ up to the
+admissible crease. Thus, for $8.12<a<y$, we have
+$30.9<k(a)<q<\ell(a)<61$, and $c<h_0(a)<x$.
+At an outer crease with $a\ge y$ one has $q<X$, and for
+$a\ge Y$ one has $q<x$, by comparison at $y,Y$ and $80$ as on
+page 14 and in \cite{apex}, pages 2--4. Also $c<X$ since
+$\min(a,e)<Y$, and $a,e<64$ by the local bounds on pages 14 and 21.
+
+Every spoke of a triangle at an apex with base on a pentagon
+has a nonpentagonal neighbor. The base fold must be below $Y$.
+Indeed for a mixed fold at least $Y$, only $C,E,G$ are possible
+at either end and both spokes have folds at most $x$, whereas
+$K(x,x)<-1/2$. On a base at $m<y$, when $D,E$ have been excluded,
+the two spoke folds both belong to $[k(m),\ell(m)]$.
+
+We use two elementary properties of an apex link. Three successive
+folds cannot all be at most $X$ with one strict, by the four-sector
+dot product in \emph{The five triangles at the exceptional vertex}
+of \cite{companion}. And when a pair of sectors straddling a fold
+$X$ is removed, the new diagonal is $108$ and both adjacent folds
+increase by $Y$. Comparing the remaining quadrilateral with the
+regular link shows that a second $X$ forces regularity. Otherwise
+the four remaining folds alternate strictly about $X$.
+
+\input{nonapex}
+\input{z_large_leg}
+\section*{The two neighboring spokes}
+At a $G$ endpoint of the chosen base an adjacent triangle is forced.
+The following lemma is what prevents an arbitrary cluster of
+apices from entering the minimum argument through this triangle.
+\input{middle_all}
+\input{mixed_h}
+\input{first_c}
+\input{cb}
+\input{cc}
+\input{ordinary_c}
+\section*{Two triangles on an edge between apices}
+We handle the opposite apex for $G,G$ first. The same comparison
+will then finish the deferred $C,G$ case.
+\input{opposite}
+\input{opposite_ch}
+\input{zt}
+\input{zz}
+\input{pn_extension}
+\input{end}
+\end{document}

@@ -1,0 +1,37 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newcommand{\degm}{\operatorname{deg}}
+\title{One trapezoid, two rectangles and six pentagons at forty vertices}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+Let $R,A,Z$ denote the counts of the three quadrilateral face types. Consider forty vertices, six pentagons, $R=2$, $Z=1$, and any number of $A$ faces. If $d,o$ count the valence and obtuse corners at a vertex then $d+o\le5$ and $\sum_v(5-d-o)=2R-4=0$. Each vertex on a pentagon meets neither another pentagon nor a rectangle. The remaining ten vertices have at most one rectangular corner each. These statements follow from $h=(\delta-12^\circ p)/30^\circ=2-2p-r$, where $p,r$ are the pentagonal and rectangular corner counts, $h\ge0$, and $h\ge1$ off the pentagons. Draw the diagonal joining the two obtuse corners of every $A$. In the resulting map only the two obtuse corners of $Z$ have degree four, and all other vertices have degree five. Subdivision here is combinatorial.
+
+\begin{theorem}
+Every such marked surface has an encoding in a triangulation on 47 or 48 vertices, all of whose degrees are five or six.
+\end{theorem}
+\begin{proof}
+Write $uv$ for the long base of $Z$. Place a vertex $m$ in this edge and join it to both obtuse corners. This produces three triangles. The two previously four-valent vertices now have degree five. The face $F$ across $uv$ is a triangle, rectangle or pentagon. A pentagon can be capped by a central vertex joined to its rim, and a rectangle can be split by a diagonal. The six pentagons and the two rectangles are pairwise vertex-disjoint.
+
+If $F$ is a pentagon, cap its subdivided six-edge boundary with six spokes. This gives a degree-six center and a degree-five midpoint. Cap the other five pentagons and split both rectangles. All degrees are five or six.
+
+If $F$ is a rectangle, join $m$ to its two corners opposite $uv$. All six sectors of $m$ are now triangles, and the two last corners rise to degree six. Cap all pentagons and split the remaining rectangle.
+
+If $F=uvw$ is a triangle, join $m$ to $w$. Cap all pentagons and split both rectangles. If $w$ belongs to a rectangle, choose its diagonal avoiding $w$. If $w$ lies off the pentagons the construction is complete. Otherwise $w$ has degree seven. Its original star consisted of one pentagon $P$ and four triangles. The vertex $w$ cannot also be on $Z$, since the two distinct facets $F,Z$ already share $uv$. Let $c$ be the new center of $P$.
+
+If $F$ and $P$ share a side, write that side $wu$, interchanging $u,v$ if needed. The two triangulation faces on $wu$ have opposite vertices $c,m$. Flip $wu$ to $cm$. This is a new edge, since $m$ lies outside $P$. The degrees of $w,u$ drop from seven and six to six and five. Those of $c,m$ increase from five to six.
+
+If $F$ and $P$ meet just at $w$, their sectors are nonconsecutive among the original five. The rays $wc,wm$ occupy those sectors. They cut the new seven-cycle around $w$ into paths of lengths three and four. Split $w$ into two adjacent vertices along those paths, joining the endpoints $c,m$ to both. The new vertices have degrees five and six, and $c,m$ each gains one edge. Splitting an embedded star along two such rays triangulates the same topological disk and produces a simple graph. In all earlier cases there are 47 vertices, and this last case has 48.
+\end{proof}
+
+\section*{Inverting the construction}
+Generate all such triangulations with Buckygen, with the isolated-pentagon option off. Equivalently the duals are cubic fullerenes on 90 or 92 vertices. Ordinary pentagon centers are degree-five vertices with five degree-six neighbors. The five or six ordinary centers have disjoint neighborhoods. In the first, flip, and split cases an exceptional pentagon center has degree six, and is adjacent to exactly one degree-five vertex. In the first case that neighbor is $m$. In the flip case it is $u$ and one of its two neighbors around $c$ is $m$. In the split case it is the five-valent image of $w$; one neighboring vertex around $c$ is the six-valent image. The other face of the edge between these two images has third vertex $m$. These choices allow the flip or split to be undone.
+
+In the ordinary triangle case $m$ is a degree-five vertex outside the six centers and their rims. The vertex $w$ is one of the five degree-six vertices outside those rims. The other four degree-six vertices have to be matched by the two square diagonals. For a facing rectangle $m$ and the two corners of $F$ opposite $uv$ are three of those five residual degree-six vertices. The other two are the diagonal of the remaining rectangle. In the exceptional cases one similarly knows the four possible endpoints of the two square diagonals from the six pentagonal rims and the added vertices. Each required ordinary rectangle consists of the two triangles incident with its diagonal in the source triangulation: the local flip or split modifies only triangles at the exceptional pentagon. Checking these two-triangle regions requires no estimate on dihedral angles or side lengths.
+
+The program \texttt{engine\_q3z.cpp} recovered 171 ordinary triangle, 930 rectangle, 219 pentagon and 438 flipped triangle configurations from all 99,918 triangulations of order 47, and 347 split triangle configurations from all 126,409 triangulations of order 48. None extends to the required vertex-disjoint rectangles. An independent replay in the cubic representation used only the necessary corner-disjointness of the squares. Among the 219 exceptional pentagon or flipped setups, 13 gave diagonal matchings; among the 171 ordinary triangle setups, 15 gave matchings; among the 347 split setups, nine gave matchings. None gave two legitimate vertex-disjoint squares away from all pentagons. In the rectangle case, no setup has even the necessary location for the other rectangle. Independent oriented disk fixtures checked the three simple refinements and all 40 rotations and reflections of the two exceptional operations, reversing each flip and contraction. Thus there is no marked surface in the stated stratum.
+
+For completeness, if $Q=R+A+Z=3$, the global defect identity forces $R\ge2$. The alternatives $(R,Z)=(2,0),(3,0)$ have separately been excluded by enumeration of all 81,738 dual fullerene hosts of order 46. The only remaining case is $(2,1)$, just excluded. Hence the entire $Q=3$ stratum at forty vertices and six pentagons is empty.
+\end{document}

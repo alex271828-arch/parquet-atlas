@@ -1,0 +1,132 @@
+\newpage
+\section*{Four corners of type $43333$}
+\phantomsection\label{fourcorners}
+
+\noindent\textbf{Selecting a side.}
+Take any side $UV$ of $R$ with greatest exterior fold $\rho$.
+Ties are allowed. Both sectors facing $UV$ are acute, so
+the adjacent face is a triangle $UVS$ or a trapezoid with
+long base $UV$ and leg $US$. In both cases start at $S$ on
+the ray $SU$ and read through this face. Proper intersection
+puts $S$ off $R$. The edge $US$ is off pentagons. For a triangle the edge $VS$ is off pentagons too.
+Thus on the preceding list of stars we require the last letter
+to differ from $5$, and for a triangle also the second letter.
+Interchanging $U,V$ is allowed. This gives exactly the following
+six starts. A $6$ in the first position puts $S$ on the short base.
+For an independent way to generate the list, take words in
+$3,5,6$ of lengths three to five. Away from an apex the ordinary
+defect equation requires at least one $5$ and
+$\#3+2\#5+2\#6=6$. Add the apex $33333$, then apply the two
+incidence tests above.
+
+\begin{center}
+\begin{tabular}{ccrrr}
+\toprule
+Face&Star at $S$&Parameters&Terminal boxes&Max.\ bisections\\
+\midrule
+$T$&$3653$ &2&533&20\\
+$T$&$33353$&3&114\,299&40\\
+$T$&$33333$&3&34\,586&36\\
+$Z$&$656$ &1&19&8\\
+$Z$&$6533$&2&9\,338&31\\
+$Z$&$6353$&2&90&13\\
+\midrule
+\multicolumn{3}{r}{Total}&158\,865&40\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent\textbf{Why three parameters suffice.}
+At $S$ take $\deg S-3$ consecutive folds starting with $SU$.
+The link calculation gives all the rest. Take $\rho$ as the
+only further parameter. At $U$ the two consecutive folds on
+$UV,US$ now determine its whole link. For a triangle the same
+holds at $V$. At every visit to a corner of $R$ bound both
+rectangle folds above by $\rho$.
+
+For a trapezoid apply the local test to both faces along $US$.
+In particular when completing the trapezoid from $US$, its
+other obtuse corner receives the short-base fold from $S$.
+It supplies the other leg fold at $V$, where $\rho$ is known.
+For a triangle apply it across $US$ and $VS$ away from the
+triangle. When a walk returns to $R$, it may select a fresh link
+with both rectangle folds bounded by $\rho$. This relaxation
+preserves every actual continuation.
+
+\medskip
+\noindent\textbf{One repeated vertex.}
+When $S$ has five acute sectors, name the rays in order
+$SU,SV,SB,SX,SA$. Across $SU$, two applications of the same
+face rule give stars at $A$ and $X$. Across $SV$ two give
+stars at $B$ and $X$. Keep the two predictions at $X$ together.
+With $XS$ as ray zero and the two readings in opposite directions,
+ray $i$ matches ray $-i$, and sector $i$ matches sector $-1-i$.
+Require equal words in this alignment, intersect corresponding
+fold bounds and comparison cells, and apply the link calculation.
+Every actual body supplies such a match.
+
+\newpage
+\begin{center}
+\begin{tikzpicture}[scale=.96,line cap=round,line join=round]
+\coordinate (U) at (-1.65,0);
+\coordinate (V) at (1.65,0);
+\coordinate (S) at (0,1.52);
+\coordinate (A) at (-2.45,2.28);
+\coordinate (B) at (2.45,2.28);
+\coordinate (X) at (0,3.48);
+\draw[draw=INK,thick,fill=INK!7] (U) rectangle (1.65,-1.18);
+\draw[draw=INK,thick,fill=Teal!8] (U)--(S)--(V)--cycle;
+\draw[INK,very thick] (U)--(V);
+\draw[Teal,thick] (S)--(A) (S)--(B);
+\draw[Rust,very thick] (S)--(X);
+\fill[INK] (S) circle (1.8pt) node[below,inner sep=7pt] {$S$};
+\foreach \n/\pos in {U/left,V/right,A/left,B/right,X/above}{
+ \fill[INK] (\n) circle (1.8pt) node[\pos,inner sep=4pt] {$\n$};}
+\node[INK] at (0,-.7) {$R$};
+\node[INK] at (0,-.22) {$\rho$};
+\draw[Teal,->,thick] (-1.07,.78) to[bend left=30] (-1.37,1.76);
+\draw[Teal,->,thick] (-1.37,2.13) to[bend left=19] (-.19,2.9);
+\draw[Teal,->,thick] (1.07,.78) to[bend right=30] (1.37,1.76);
+\draw[Teal,->,thick] (1.37,2.13) to[bend right=19] (.19,2.9);
+\end{tikzpicture}
+
+\small The two walks around $S$ must give the same link at $X$.
+The arcs show the order of the tests.\\
+Only the starting face $UVS$ is required to be a triangle in this diagram.
+\end{center}
+
+\noindent\textbf{Could $X$ be another corner of $R$?}
+Allow this identification except when the following elementary
+angle test rules it out. If a fold $g$ separates two acute
+sectors, their outer rays have scalar product
+$(1-3\cos g)/4$. Hence if the cosines of both folds on $SA,SB$
+exceed $1/3$, the angles $USX$ and $VSX$ are both obtuse.
+
+If $X$ were on $R$, it would be the transverse neighbor of $U$
+or $V$, say $U$. The angle $SUX$ spans a $60$ and a $90$ sector
+with intervening fold $\rho$. Its cosine is
+$-\sin60\cos\rho$. When $\cos\rho\ge0$, the triangle $USX$
+would have an obtuse angle and another of at least $90$ degrees.
+This proves the test. It uses only directions, even when the
+three points do not bound a face.
+
+\medskip
+\noindent\textbf{Verification.}
+In \texttt{side\_visit} each parameter $g$ is represented by
+$t=\tan(g/4)$ on the full interval $[0,1]$. Its cosine
+$2((1-t^2)/(1+t^2))^2-1$ decreases, so the two endpoints give
+outward bounds. Bisect a widest parameter. With $k$ parameters
+and $j$ bisections the test depth is
+$\min(7,2+\lfloor j/(3k)\rfloor)$. From depth four onwards
+\texttt{close\_tip} also requires the match at $X$ when applicable.
+All six searches finish without reaching the safety limits.
+The test rejects all $158\,865$ terminal boxes. The longest
+path takes $40$ bisections. Along with the first $203$ collars,
+this accounts for every arrangement with fewer than two marks.
+\end{proof}
+
+\medskip
+\noindent\textbf{Conclusion.}
+Every isolated rectangle has at least two marks. The two-mark
+lemma therefore places every body at $d=2$ with rectangles in
+the inverse enumeration. The $103$ types there exhaust this class.

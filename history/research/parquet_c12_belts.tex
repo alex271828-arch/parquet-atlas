@@ -1,0 +1,112 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,left=.94in,right=.94in,top=.8in,bottom=.82in]{geometry}
+\usepackage{amssymb,booktabs,xcolor,microtype,graphicx}
+\definecolor{ink}{HTML}{1B3542}\definecolor{teal}{HTML}{006C65}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\topic}[1]{{\small\sffamily\bfseries\color{teal} PASS 12\quad AFTER PASSES 20 AND 16}\par
+{\Large\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\subhead}[1]{\par\smallskip{\sffamily\bfseries\color{ink}#1}\par}
+\begin{document}
+\topic{Seven angular belts and three nonfamily types}
+Mark an equiangular dodecagon \(C_{12}\). Write \(C_j=j^j\) and
+\(\alpha_j=\pi-2\pi/j\). The available constant labels are
+\(3,4,5,6,8,10,12\); the mixed words are \(Z=(3,3,6,6)\) and
+\(A=(3,6,3,6)\). We use maximal facets and positive vertex defects.
+The seed can be any parquet representative of its angle word.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}\toprule
+Exterior sectors at every seed vertex & Outcome in a closed polyhedron\\\midrule
+\((3,5),\ (3,8),\ (3,10),\ (4,5)\) & impossible\\
+\((4,4)\) & prism only\\
+\((3,3,3)\) & antiprism only\\
+\((3,6)\) & clipped antiprism families and three further types\\
+\bottomrule\end{tabular}
+\end{center}
+In each of the three further types, six triangles alternate with six
+\(Z\)-trapezoids around the dodecagon. Their opposite rim is an
+equiangular hexagon. Above it three rectangles alternate with three
+panels, each a triangle \(T\) or a trapezoid \(Z\).
+\begin{center}\small
+\begin{tabular}{@{}llrrrl@{}}\toprule
+Three panels & Top face & Vertices & Edges & Facets & Facet inventory\\\midrule
+\(TTT\)&triangle&21&39&20&\(C_{12},10C_3,3C_4,6Z\)\\
+\(TTZ\)&trapezoid&22&40&20&\(C_{12},8C_3,3C_4,8Z\)\\
+\(ZZZ\)&hexagon&24&42&20&\(C_{12},C_6,6C_3,3C_4,9Z\)\\\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}
+\includegraphics[width=.98\linewidth]{../output/parquet-c12-examples.pdf}
+\end{center}
+\subhead{Why the middle type forces a nonregular dodecagon}
+The twelve ascending edges of the lower collar have a common length
+\(a\): consecutive ones are sides of an equilateral triangle or legs of
+the same isosceles trapezoid. If the marked dodecagon were regular, each
+basal edge would also have length \(a\); each hexagonal rim edge would
+then have length \(2a\). In the upper band the slants again have a
+common length \(b\), by the rectangles and the \(T/Z\) panels. A
+triangular panel needs a rim edge of length \(b\), while a genuine
+\(Z\) needs a rim edge strictly longer than \(b\). Thus these two
+panels cannot coexist on a regular seed. In the middle example shown,
+two opposite seed edges have length twice that of the other ten.
+\newpage
+\topic{Enumeration and exclusions at the first rim}
+At a dodecagon corner the sum \(S\) of the exterior sectors satisfies
+\(150^\circ<S<210^\circ\). The first inequality follows from the
+strict spherical polygon inequality, the second from positive defect.
+There are seven unordered possibilities, as on page 1. The five unequal
+pairs have two orientations each; the equal pair and triple have one each.
+In the 12-fan cycle, the end sectors across an edge must appear at the
+two ends of an edge of the same allowed face. Besides equal labels the
+only allowed pair is \(3,6\) in either order.
+
+Write \(c_j=\cos\alpha_j,\ s_j=\sin\alpha_j\). At a trivalent vertex
+the interior fold on the edge between sectors \(k,a\) has cosine
+\[
+ d(k,a;b)=(c_b-c_kc_a)/(s_ks_a)
+\]
+when the opposite sector is \(b\). Match these values at the two ends
+of each edge. At a quadrivalent vertex use the strict interval of its
+spherical link, as on page 4. Exactly one transition survives from each
+oriented fan: its reversal. Thus unequal pairs alternate in orientation
+around the seed, while \((4,4)\) and \((3,3,3)\) each repeat.
+The quadrivalent transfer is an involution and returns after twelve
+steps. Counting closed walks modulo the dihedral action gives
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+Condition & Oriented with fixed start & Up to rotation and reflection\\\midrule
+Endpoint labels agree with a panel & \(9{,}463{,}202\)&\(396{,}950\)\\
+Dihedrals also agree &12&7\\\bottomrule
+\end{tabular}
+\end{center}
+\subhead{The first trivalent exclusions}
+\input{parquet_c12_trivalent.tex}
+\newpage
+\topic{The six-triangle, six-trapezoid collar}
+\input{parquet_c12_collar.tex}
+
+\subhead{Verification of the closed types}
+With a planar hexagon as temporary base, the cap search starts all four
+binary bracelets of length three on the alternating panel positions.
+Two choices of the order of extension each visit twelve partial maps
+and produce the same three marked caps. Reattach the collar and compare
+the unmarked closed maps up to reflection. Each has a unique \(C_{12}\);
+their vertex counts distinguish them. The direct witnesses satisfy
+the face equations and strict support conditions. The three independent
+constructions shown on page 1 also verify every corner angle, every
+facet plane and the strict side of that plane for all off-face vertices
+by exact algebraic comparison.
+\newpage
+\topic{Exhausting the continuous quadrivalent belt}
+\input{parquet_c12_quad.tex}
+\newpage
+\topic{The isolated pentagonal gap on a quadrivalent belt}
+\input{parquet_c12_mixed_quad.tex}
+\subhead{Reproducibility}
+Run \texttt{python3.10 research/parquet\_c12\_pass.py} in the project.
+The calculation saves the transition counts, exact comparisons for
+each belt, cap witnesses and unmarked catalogue in the output directory.
+The virtual strip and hinge formulas used on pages 3--5 are derived in
+the project's large-face note, \emph{Divisibility by four for large
+equiangular facets in the residual parquet classification}, Sections 2--3.
+\end{document}

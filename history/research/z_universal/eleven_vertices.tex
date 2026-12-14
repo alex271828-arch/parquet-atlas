@@ -1,0 +1,67 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,margin=.95in]{geometry}
+\newtheorem*{theorem}{Theorem}
+\newcommand{\ang}{^\circ}
+\title{The eleven-vertex, one-pentagon stratum of pass $Z$}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{theorem}
+Up to reflection there is exactly one type on eleven vertices with one
+equiangular pentagon, at least one $60\ang/120\ang$ trapezoid $Z$, and the
+remaining facets drawn from triangles, rectangles, $60\ang/120\ang$
+parallelograms and $Z$. A regular pentagonal bipyramid with one apex cut
+off parallel to its equator realizes this type.
+\end{theorem}
+
+\begin{proof}
+\emph{Enumerate the facet maps.}
+A convex polyhedron has a simple, three-connected plane graph.
+The plane-map generator \texttt{plantri} gave 55,258 possibilities with
+eleven vertices, degrees three through five and facet sizes three through
+five. The search assigned the
+allowed corner words to the facets, retaining one pentagon and the required
+trapezoids. It pruned assignments by positive vertex defect, common folds at
+the ends of an edge, and necessary shared-length relations.
+The result was eleven distinct marked maps, with mirror images identified.
+Facet side lengths were free variables.
+
+\emph{Match the folds.}
+A convex vertex link is a spherical polygon with prescribed side lengths
+(the face angles) and interior angles (the edge dihedrals). At degrees
+three, four and five, respectively, zero, one or two neighboring folds
+determine the other folds up to the strictly convex choice. The checker
+enclosed the possible folds of each link jointly, using 32 closed cells
+for the dihedral cosine and outward interval arithmetic. It removed a cell
+on an edge if either endpoint could no longer use it. Ten maps lost every
+possibility at a vertex. Any realization supplies a common value on every
+edge throughout the test.
+
+\emph{Verify a realization.}
+The remaining map has five triangles and five $Z$ facets. Put
+$h=(\sqrt 5-1)/2$ and $u_j=(\cos(2\pi j/5),\sin(2\pi j/5))$ for
+$j=0,\ldots,4$. The upper apex is $(0,0,h)$, the equator is $(u_j,0)$,
+and the lower pentagon is $(u_j/2,-h/2)$. These are the vertices left by
+cutting the bipyramid midway between the equator and its lower apex.
+Indeed $1+h^2=\lVert u_{j+1}-u_j\rVert^2$ (indices modulo five), so its
+uncut sides are equilateral. The cut sides are trapezoids with the required
+angles. An exact coordinate check verifies all face angles and all 81
+strict supporting-plane inequalities. Six vertices lie off the pentagon.
+The degree-five apex puts the type outside the four standard families.
+\end{proof}
+
+\smallskip
+\noindent\textbf{Independent construction from neighborhoods.}
+For the inventory of one pentagon, five triangles and five trapezoids,
+a second search starts with the face words alone. A collar records all
+cyclic vertex stars around one facet. Remaining vertices must account for
+all unused corners in the prescribed inventory. This budget, the limit
+on contacts with the sole pentagon and the single-edge tests give 462 collars. Simultaneous folds around a facet and shared-edge
+support reduce these to 91. Counting copies of collars, vertex stars and
+paired edges leaves seven integral inventories. Requiring a compatible
+neighbor ring within each inventory leaves five. Exhaustive gluing of
+these five visits 125 search states and gives one marked map up to reflection.
+Its canonical identifier agrees with the map found in the complete stratum.
+
+\end{document}

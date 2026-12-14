@@ -1,0 +1,163 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=.87in]{geometry}
+\usepackage{amssymb}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Triangular-lattice cores for five-face parquet polyhedra at 57 vertices}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+Write $P=5^5$, $R=4^4$ and $T=3^3$. Faces of type $A$ have
+alternating angles $60^\circ,120^\circ$, and faces of type $Z$ have
+cyclic angles $60^\circ,60^\circ,120^\circ,120^\circ$. All original
+side lengths may vary subject to the five face definitions.
+\begin{theorem}
+Every convex $57$-vertex type in $\mathrm{PP}(A,Z,T,R,P)$ can be
+recovered by marking and coarsening a simple sphere triangulation with
+twelve pairwise nonadjacent vertices of degree five and all other
+vertices of degree six. The triangulation can be chosen with at most
+$2+603\cdot 4^{165}$ vertices. Its faces are unit equilateral
+triangles in an auxiliary intrinsic metric. This conclusion allows
+every incidence of trapezoid long bases.
+\end{theorem}
+The bound gives a finite set of possible parents. Its size leaves the
+cost of exhausting that set a separate question.
+
+\section*{Changing the angles}
+The angle-defect budget gives two cases. For twelve pentagons, 54
+ordinary vertices belong to one pentagon each and three vertices to
+two each. Their defects are $12^\circ$ and $24^\circ$, respectively.
+For eleven pentagons, there are 55 ordinary vertices and two uncovered
+vertices of defect $30^\circ$. These signatures follow by counting
+the $36^\circ$ surplus above $57\cdot12^\circ$. A point incident to
+three pentagons would also force three other multiple points.
+We use the independently certified rectangle lemma in the
+\emph{Catalogue-independent exclusion at 57 vertices}: in the latter
+case each uncovered vertex belongs to precisely one rectangle, and
+the two vertices are endpoints of a side of that same rectangle.
+
+Give each pentagon corner auxiliary angle $120^\circ$. Replace the
+four right angles of each rectangle with alternating angles
+$60^\circ,120^\circ$. Choose the alternation by embedding the
+incidence graph with arcs from each rectangle center to its corners.
+Each ordinary vertex in this graph has degree two. Multiple-pentagon
+vertices have no right angles. In the eleven-pentagon case add an arc
+between the two degree-one tips, just inside their common rectangle
+and clear of its center. The resulting spherical graph is even.
+Checkerboard its faces and orient its edges with black on the left.
+Directions alternate at each center. Assign $120^\circ$ to incoming
+rectangle corners and $60^\circ$ to outgoing corners. The two right
+angles at each ordinary rectangle-bearing vertex still contribute
+$180^\circ$ in total. Removing the extra arc leaves one tip of each
+sign. Ordinary and double-pentagon vertices now have total
+$360^\circ$. The tips have totals $300^\circ$ and $360^\circ$.
+
+\section*{A cap for an arbitrary equiangular pentagon}
+\begin{lemma}
+Let $l_i>0$ for $i\in\mathbb Z/5$. If
+\[
+              l_i<l_{i+2}+l_{i+3}\quad(0\le i<5),
+\]
+then there is a pentagonal disk in the Euclidean cone of angle
+$300^\circ$ with these consecutive side lengths, five boundary angles
+of $120^\circ$, and the apex in its interior. Every equiangular
+Euclidean pentagon satisfies the inequalities.
+\end{lemma}
+\begin{proof}
+Project the closing vector equation of the actual pentagon onto its
+$i$th oriented edge. It gives
+\[
+ l_i=\cos(36^\circ)(l_{i+2}+l_{i+3})
+      -\cos(72^\circ)(l_{i+1}+l_{i+4})<l_{i+2}+l_{i+3}.
+\]
+For the construction put $q=e^{\pi i/3}$, $b_0=0$ and
+$b_{j+1}=b_j+l_j q^j$ for $0\le j<5$. Set
+$c=b_5/(1-q^{-1})=q^{-1}b_5$. Rotation about $c$ by $300^\circ$
+takes $b_0$ to $b_5$. The signed altitude of $c$ to side $j$ is
+\[
+ h_j=\frac{\sqrt3}{2}(l_{j+2}+l_{j+3}-l_j)>0.
+\]
+For $j=0$ this is the imaginary part of $q^{-1}b_5$. Starting the
+same development at any other side gives the cyclic formula. Thus
+each angle from $b_j-c$ to $b_{j+1}-c$ is strictly between zero and
+$180^\circ$. The sum equals $300^\circ$ modulo $360^\circ$. It is
+continuous on the convex domain of the inequalities and equals
+$300^\circ$ at equal lengths. The five triangles with apex $c$
+therefore have disjoint open angular sectors in the cone and fill a
+disk. The turn of $60^\circ$ at each boundary corner gives its
+prescribed interior angle.
+\end{proof}
+
+\section*{A common integral grid}
+For each original edge introduce a length $x_e$. Impose equality of
+all three sides in $T$, and of opposite sides in $A$ and $R$. For
+$Z$ impose equality of the legs and the equation
+$L_{\rm long}=L_{\rm short}+L_{\rm leg}$. Impose strict positivity
+and the five inequalities of the lemma at each $P$. These are
+homogeneous rational conditions. Actual lengths witness feasibility.
+Rational points are dense in the rational linear solution space,
+and strict inequalities persist under a sufficiently small
+perturbation. Scaling gives a positive integral solution. The
+auxiliary lengths need only preserve the original side identifications.
+
+At these lengths the nonpentagonal faces develop as polygons of the
+unit triangular lattice. The cap lies in the triangular cone grid
+because $b_j$ and $c$ belong to $\mathbb Z[q]$, and the gluing
+rotation by $300^\circ$ about $c$ preserves that lattice. One can
+cut the cap along a lattice ray from $c$ to its boundary. The sides
+are lattice paths, so the cap consists of whole unit triangles.
+The two copies of any original side are divided into the same number
+of unit edges. Gluing the disks recovers the marked sphere. Its only
+points of valence five are the pentagon apices and, when there are
+eleven pentagons, one uncovered tip. All other vertices have valence six.
+
+For a uniform simplicity guarantee, trisect every mesh edge and
+subdivide each triangular tile into nine. Old vertices cease to be
+adjacent. To check simplicity, distinguish the two near-end third
+points even on a loop of the coarse map. Each is incident to its own
+old half-edge. Edges between third points around an old corner
+correspond to consecutive half-edges in its cyclic link. That link
+has length five or six, so an unordered consecutive pair occurs
+once. A tile cannot be glued to itself across two sides: the corner
+between those sides would then have valence one. Hence its six third
+points are distinct, and its interior grid vertex joins each once.
+Together with the subdivided old edges these give a simple graph.
+Two triangles with the same three edges would constitute a whole
+two-face sphere, excluded by the vertex degrees. This proves the
+claimed isolated degree-five structure.
+
+\section*{A finite bound and recovery}
+There are $E\le 3\cdot57-6=165$ original edges. Replace strict
+positivity and the strict cap inequalities by integer right-hand
+side one, which a common scaling permits. Minimize $\sum_e x_e$
+in this nonempty polyhedron and take a vertex of its compact optimal
+face. There are $E$ independent tight rows. The coefficients of
+each row are in $\{0,1,-1\}$ with at most three nonzeros. Replacing
+a column by the right-hand side gives row norms at most two.
+Cramer's rule and Hadamard's inequality give an integral solution
+with $1\le x_e\le L=2^E$ after multiplication by the absolute
+determinant. A cap contains
+\[
+     \sum_i l_i(l_{i+2}+l_{i+3}-l_i)\le5 L^2
+\]
+unit triangles by its five signed altitudes. A triangle contains at
+most $L^2$ unit triangles and each other quadrilateral at most
+$2L^2$. If $t,d,p$ count original triangles, quadrilaterals and
+pentagons, then $t+2d+3p=110$. The refined mesh has at most
+$9(110+2p)L^2$ triangles, giving the stated bound by Euler's formula.
+
+To recover possible types, mark 57 original vertices and the
+corresponding straight lattice side paths. Retain disk decompositions
+with the five allowed auxiliary face patterns and restore the original
+face and corner labels, including both possible quadrilateral labels
+when appropriate. Realizability on the original labels is a finite
+semialgebraic feasibility question. Use coordinates, positive edge
+lengths, and a supporting plane for each face. Require each
+nonincident vertex strictly on the inner side, the marked face
+cycle strictly convex in its plane, and the adjacent edge vectors
+to have the prescribed scalar product at each corner. The cosines
+of all marked angles are real algebraic. These conditions can thus
+be decided by real quantifier elimination, independently of any
+list of examples. The construction above supplies one such marking for
+every genuine type. A single type can admit several integral grids.
+\end{document}

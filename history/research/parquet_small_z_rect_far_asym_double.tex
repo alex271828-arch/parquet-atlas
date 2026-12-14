@@ -1,0 +1,143 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\newcommand{\half}{\tfrac12}
+\newcommand{\spn}[2]{\langle#1,#2\rangle}
+\begin{document}
+\title{The asymmetric short-base rectangle on pass $Z$}
+\maketitle
+Fix a $4455$ seed with a rectangle on its short base. At each tip $M_i$ of the
+two adjacent leg triangles and each endpoint $U_i$ of the far rectangle edge,
+suppose two more sectors occur. Then
+\emph{none of the $47$ surviving asymmetric first-layer words has a skew closure}.
+Each of these short caps also misses the archive of planar closures.
+The result concerns this marked rectangle. The separate calculation for
+singleton sectors is needed to exhaust these same $47$ marked first layers.
+
+\begin{center}
+\begin{tabular}{lrrrrrrrrr}
+Angular belt suffix&34&35&36&39&40&42&43&44&47\\
+First-layer words&6&5&3&4&5&3&5&8&8\\
+Skew closures&0&0&0&0&0&0&0&0&0
+\end{tabular}
+\end{center}
+
+\paragraph{The two ends in the same coordinates.}
+Use the notation of the $4455.36$ calculation. Reflect the two ends of the
+cap into one frame. The short-basal vertex is the origin, $U=u=(0,1,0)$,
+$e=(1,0,0)$ points along the short edge, and the triangle tips and acute
+corners have coordinates $M=(k,1/2,m)$, $V=(-1/2,p,q)$. Put $w=M-V$,
+$a=u-M$. All vectors describing edge directions have unit length.
+The double-sector budget forces both new angles at $U$ to be $60^\circ$
+and both ends of the $UM$ panel to be $60^\circ$. The shared outgoing
+rectangle-edge fold determines the same far ray at both ends, and spherical
+triangle uniqueness on the prescribed side of the diagonal gives the same
+outgoing $UM$ ray $A$ at both $M$. The long panel also has the same outgoing
+direction $E$ in each reflected frame.
+
+Write $c_j=\cos(\pi-2\pi/j)$, with $c_0=1$ for an edge identification.
+Let $W_i$ denote the old face on $VM$ at end $i$. Its angle label at both
+ends of $VM$ is $b_i$ in these words. Its next edge direction $d_i$ at $V$
+satisfies $w\cdot d_i=c_{b_i}$, $E\cdot d_i=c_{\gamma_i}$.
+The corresponding direction at $M$ is $D_i=d_i-2c_{b_i}w$.
+The next face at $M$ has label $g_i$, whence $D_i\cdot A=c_{g_i}$.
+Thus all these directions depend on a single scalar $s=w\cdot E$ up to
+finitely many circle intersections. Set
+\[
+ w=(0,0,1),\quad E=(\sqrt{1-s^2},0,s),\quad
+ D_i=(X_i,-\sqrt{1-c_{b_i}^2-X_i^2},-c_{b_i}),\quad
+ X_i=\frac{c_{\gamma_i}-c_{b_i}s}{\sqrt{1-s^2}} .
+\]
+The sign follows from the order of the acute link. On the initial fold
+cells $x\le5/32$ and $p=\sqrt3 x/2$,
+so $\det(-V,e,w)=pm-q/2<0$ throughout. At least one end excludes
+$s=\pm1$ by its prescribed angles. The code checks circle feasibility
+before dividing, and retains any undecided box. At each tip of $W_i$, the
+missing-sector lengths bound the angular gap between known rays. A
+triangular $W_i$ can join both known faces at one tip. If at most one more
+sector can fit there, its Gram equation gives a univariate resultant in $s$.
+For a quadrilateral $W_i$, the two distinct far tips lie on the same
+exposed edge. A single returning whole panel on that edge must give the
+same fold at both tips. We try every adjacent pair of labels on that panel
+and every positive-curvature link allowed at the tips. A possible
+five-sector free link is conservatively retained whenever its fold cannot be
+fixed from the incident panels.
+
+\paragraph{Returning the directions to the actual cap.}
+For physical cap coordinates $-\sqrt3/2<k<0$, $m=\sqrt{3/4-k^2}$,
+the two circle equations $p^2+q^2=3/4$ and $p/2+mq=(1+k)/2$
+determine the two transverse components of $V$, subject to its convex
+orientation. For fixed $k,s$ the basal ray $E$ follows from
+$e\cdot E=1/2$, $w\cdot E=s$, and the original long fold is
+$y=(4(-V)\cdot E-1)/3$. In this frame we test all three strict links at
+$V,M,U$ and both tip menus using outward enclosures. In particular,
+$a\cdot A=1/2$ and the return ray at $U$ has inner product $1/2$ with
+both $e$ and $A-a$. The full range of both $k$ and $s$ is subdivided;
+a box is removed only if a necessary condition fails on that entire
+closed box. Subsets left by finite-resultant branches use their isolating
+intervals for $s$.
+
+\paragraph{A reflection that removes the nearly flat folds.}
+If $g_i=\gamma_i$ at both ends, reflection in $w^\perp$ carries $E$
+to an exact solution $A=E-2sw$. The second solution is its reflection
+in the span of $D_0,D_1$, so it can also be bounded directly.
+For the first solution put $B=a+2pw$ and $b=e\cdot B$. Then
+$B\cdot E=1/2$ and $B\cdot(-V)=1/2$.
+Resolving $E$ in the transverse plane gives
+\[
+ E=(1/2,-yp+q\sqrt{1-y^2},-yq-p\sqrt{1-y^2}).
+\]
+For $b<1$ the two identities imply
+\[
+ y=-\frac{1+5b}{3+3b},\qquad qB_y-pB_z\ge0.
+\]
+Indeed $pB_y+qB_z=(b-1)/2$ and
+$(qB_y-pB_z)^2=(1-b)(1/2+b)$. These remove the apparent
+singularity as $y$ tends to $-1$. If $b=1$, the cap equations give
+$4k^2+2k-1=0$, hence $k=-(1+\sqrt5)/4$ and
+$x=(1-\sqrt5)/(2\sqrt3)$. The transverse projections of $U,M,V$ then
+lie on one line, independently of the original short-edge length.
+This is exactly the previously exhausted planar six-rim.
+The only marked physical planar archive belt is $4455.33$.
+
+\paragraph{The last word.}
+After these tests the sole remaining word is \texttt{4000000453} on belt
+$4455.42$, with $g_0=4$, $g_1=3$. At its left end
+$W=(3,3,6,6)$. Its far edge is directed by $K=-w$.
+At its two tips the prescribed sectors consume respectively $210^\circ$
+and $228^\circ$. After choosing the panel across $K$, at most one extra
+sector fits at either tip. Let its endpoint labels be $h,j$ and the
+intervening-sector labels $i,l$, putting $0$ whenever the outgoing edges
+coincide. The two outer directions of the existing neighboring faces
+are $A$ and $J=E-2c_5d_0$. If $R$ is the new panel ray at the first end,
+its return ray is $R-(c_h+c_j)K$ at the second. Necessarily
+\[
+ K\cdot R=c_h,\quad A\cdot R=c_i,\quad
+ J\cdot R=c_l+(c_h+c_j)(c_5-s).
+\]
+The determinant of the Gram matrix of $K,A,J,R$ therefore vanishes.
+Its entries use $K\cdot A=-A_z$, $K\cdot J=c_5-s$ and
+$A\cdot J=E\cdot A-2c_5A_z$.
+
+There are eleven label quadruples and two choices of $A$. The three
+input cells reduce to $1{,}230$ small closed $(k,s)$ cells, projecting to
+25 contiguous $s$ intervals. On those intervals, the 22 determinants
+either exclude zero directly or give only $s_0=-(1+\sqrt5)/4$. In the
+exceptional case $(h,j,i,l)=(3,6,3,0)$ the identity of the returning ray
+directly gives $c_5-s=1/2$. The other root checks use exact values at
+$s_0$ and directed interval derivatives on paths from $s_0$ to the boxes.
+At $s_0$, only $A=\phi(E+w)$ fits the tips, with $\phi=(1+\sqrt5)/2$.
+Consequently $a\cdot E=p+1/(2\phi)$. Eliminating $p$ from the cap Gram
+equation and the Gram equation for $a,w,e,E$ leaves a quadratic and a
+degree-ten polynomial in $k$. Exactly one real root lies in the permitted
+cells: $k=s_0$, on the archived planar cut. This excludes the final skew
+assignment.
+
+\paragraph{Replay.}
+The pilot and the eight-belt replay drivers are, respectively,
+\begin{center}\small\ttfamily
+parquet\_small\_z\_rect\_far\_36\_double.py\\
+parquet\_small\_z\_rect\_far\_asym\_replay.py
+\end{center}
+The final masks retain all singleton families so that the independent
+singleton certificates can be intersected without discarding another branch.
+\end{document}

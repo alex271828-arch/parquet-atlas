@@ -1,0 +1,89 @@
+\section{The four quadrivalent roof corners}
+\label{sec:k-quad-roof}
+Suppose both \(120^\circ\) vertices have link \((3,m,3)\) and both
+\(150^\circ\) vertices have link \((3,3,3)\). Write \(y\) for the cosine
+of the dihedral on a \(6\)--\(12\) edge. These two edges have the same
+fold by reversibility at the two \(120^\circ\) vertices. The exact
+eave-link domain is \(-u<y<u\), where \(u=2/\sqrt3-1\).
+
+The three successive panels on the \(12\)--\(6\), \(6\)--\(6\), and
+\(6\)--\(12\) edges are each a triangle \(T\) or a trapezoid
+\(Z=(3,3,6,6)\). At a triangular panel the two spokes end at the same
+vertex, determining three consecutive sectors and their two folds.
+At a trapezoid they end at different vertices, determining two sectors
+and one fold at each end. Along its opposite edge both vertices must
+give the same dihedral and adjacent labels of a residual face word.
+For every bounded link completion we retain the labels and folds at
+both ends of the completed chain. This is the spherical-circle test
+of \texttt{parquet\_octagon\_33\_rim.py}; positive curvature allows
+at most two additional sectors when the known angles total at least
+\(180^\circ\).
+
+Let \(B\) be the entire face attached only at one of the
+\(120^\circ\) vertices. Each end of its exposed boundary already has a
+link menu from the adjacent panel. If \(B\) is triangular, the two
+menus must agree along its single exposed edge. If \(B\) has four
+sides, the two menus determine the two folds around its opposite
+vertex, and the neighboring exterior labels range over the neighbors
+in residual face words. This determines a three-sector chain to test
+there. If \(B\) has five sides, there are two intermediate vertices.
+At either one, a menu for the known sector of \(B\) and its first
+exterior sector can be transported across the common edge. If only
+one of those two menus is bounded it still gives a three-sector test
+at the other vertex. Longer boundary arcs may be left unrestricted for
+this necessary test. All steps allow arbitrary side lengths.
+
+The program \texttt{parquet\_k\_quad\_roof.py} checks every pair of
+oriented corner words and all three panel choices by outward-rounded
+interval subdivision. For \(m=4\) and \(5\), respectively, the
+closed interval \([-5/32,5/32]\) is exhausted by \(65\) and \(69\)
+terminal intervals of exclusion. These two roofs cannot occur, for any
+choice of floor. For \(m=3\) the same test confines \(y\) to the six
+rational windows recorded in the program, and both corner-only words
+must be triangles throughout these windows.
+
+One may remove the window next to \(-u\) without using any floor
+information. At the endpoint the three spoke cosines agree, so a
+closed interval test by itself does not resolve the limiting equality.
+Let \(d,s,e\) denote the central spoke at a \(120^\circ\) vertex, its
+mixed spoke, and the mixed spoke at the eave. With \(d_0\) their common
+endpoint value, \(e<s<d_0<d\) sufficiently near the endpoint from the
+strict side. Indeed the four-link cosine transfer is strictly
+decreasing. To obtain \(e<s\), use the opposite eave-edge cosine
+\(x\) as parameter, for which \(x\uparrow u\), and differentiate
+\(e-s\). Its derivative is positive on \([u-10^{-4},u]\).
+
+For a mixed \(Z\) the only possible end chains are \((6,3)\), with
+spokes \(e,s\) respectively. Their gap cosines \((3v-1)/4\) lie
+strictly below \(\cos150^\circ\). Only the ordered pairs
+\((3,5),(5,3)\) can complete them. Their boundary folds on \(Z\) lie
+in disjoint intervals and are strictly decreasing functions of \(v\),
+so they disagree on its opposite edge. For a mixed \(T\) the only
+possible chain is \((3,3,3)\). Its gap exceeds \(120^\circ\), leaving
+only \((3,4),(4,3)\). Each candidate rim fold is strictly decreasing
+in both internal spoke cosines. The corresponding rim fold at a
+central \(T\) uses \((d,d)\) in place of \((s,e)\), and differs
+strictly. All other branches at the center, including either tip of
+a central \(Z\), have separated fold intervals. Exact endpoint
+equalities and interval enclosures of all derivatives are verified by
+\texttt{parquet\_k\_roof\_endpoint.py}.
+
+A final subdivision compares both cosines and sines along the shared
+rim edges. For three consecutive link rays \(w,u,v\) at the boundary
+dihedral about \(u\), its sine is
+\[\frac{\det(w,u,v)}{\sin\angle(w,u)\sin\angle(u,v)}.\]
+This keeps the test well conditioned near a flat angle. With the
+one-sided endpoint exclusion, the only remaining \(y\) values lie in
+the following six rational intervals. The table gives both endpoints
+in units of \(10^{-8}\).
+\[
+\begin{array}{r@{\quad}r}
+-9542870&-9542760\\
+-7880832&-7880819\\
+-7879384&-7879373\\
+-7149429&-7149410\\
+-7022297&-7022283\\
+ 4385312& 4385386
+\end{array}
+\]
+The floor tests apply to every point in each of these enclosures.

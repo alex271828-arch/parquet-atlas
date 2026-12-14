@@ -1,0 +1,251 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,top=.8in,bottom=.75in,left=.95in,right=.95in]{geometry}
+\usepackage{booktabs,graphicx,xcolor,microtype}
+\definecolor{ink}{HTML}{243A43}
+\definecolor{accent}{HTML}{006A62}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\pagestyle{empty}
+\newcommand{\pagehead}[1]{{\small\sffamily\bfseries\color{accent} PASS \(Z\)\quad DEGREE PATTERN \(3444\)}\par
+  {\LARGE\sffamily\bfseries\color{ink}#1}\par}
+\begin{document}
+\pagehead{The closed types of degree pattern \(3444\)}
+\textbf{Exactly 10,618 distinct PP types occur, up to reflection.}
+The earlier pass-\(Z\) catalogue supplies 10,580 of them. The other 38 are
+new to this pass. Sixteen of the eighteen angular rings close. Rings 3
+and 7 are impossible, and all first layers of every ring are exhausted.
+
+\textbf{How the fold test works.}
+Number the corners of \(Z\) by \(v_0,v_1,v_2,v_3\), starting with its short base
+\(v_0v_1\). Their face angles are \(120^\circ,120^\circ,60^\circ,60^\circ\).
+Intersect the cone at a corner with a small sphere about that corner.
+After rescaling to the unit sphere, the sides of the resulting spherical polygon
+are the prescribed face angles, and its interior angles are the polyhedron's
+interior dihedrals. At the trivalent \(v_0\) the link is a triangle.
+For the edge between faces of angles \(\alpha,\beta\), with third face angle \(\gamma\),
+its interior dihedral \(\delta\) satisfies
+\[
+  \cos\delta=\frac{\cos\gamma-\cos\alpha\cos\beta}{\sin\alpha\sin\beta}.
+\]
+This fixes both seed-edge folds at \(v_0\). Carry one to \(v_1\) and the other
+to \(v_3\). At each of these quadrivalent corners a diagonal splits the link
+into two spherical triangles. The given fold fixes that diagonal. If both triangles
+exist and form a strictly convex quadrilateral, they fix the outgoing fold.
+At \(v_2\) the two incoming folds now locate both outer spokes. Their angular
+separation must equal the prescribed middle face angle, and the four rays
+must form a strictly convex link. All these identities and inequalities
+are decided over the real algebraic numbers.
+
+Of 6,325 edge-compatible rings, 565 pass the tests at both neighboring
+corners and 18 also pass at the opposite corner. Reflection gives the
+same rings. Assigning whole face words gives \(1{,}000\) first layers.
+Of these, 616 pass the outer-link and positive shared-length tests,
+and 246 pass the first exposed-edge test.
+
+\begin{center}\small
+\begin{tabular}{@{}r r r r@{\hspace{.45in}}r r r r@{}}
+\toprule
+Ring&Closing layers&New types&All types&Ring&Closing layers&New types&All types\\
+\midrule
+1&6&0&12&10&16&8&257\\
+2&11&0&14&11&4&6&93\\
+3&0&0&0&12&6&14&123\\
+4&1&2&7&13&2&3&19\\
+5&1&1&1&14&1&0&1\\
+6&17&6&41&15&8&0&142\\
+7&0&0&0&16&1&0&1\\
+8&1&0&1&17&8&0&9,061\\
+9&2&1&2&18&15&0&5,583\\
+\bottomrule
+\end{tabular}
+\end{center}
+Exactly 100 first layers close. The last two columns for each half of the
+table count unmarked polyhedron types. A single type can carry distinct
+rings on different trapezoids. In particular, three new types occur on
+both rings 11 and 12, accounting for the difference between the sum of
+41 new per-ring occurrences and 38 distinct additions. The finite
+pass-\(Z\) catalogue now contains \(66{,}386+38=66{,}424\) types.
+
+\newpage
+\pagehead{Exhaustion of the remaining thirteen rings}
+There were 504 positive first layers on rings \(4,6,8,\ldots,18\)
+after the five earlier rings had been settled. The exposed-edge test
+eliminated 314 of them. On each of the remaining 190, a finite
+search grows the marked patch. Fix one exposed edge at which a known
+endpoint link permits finitely many folds. Try every compatible fold
+and whole face word, including the case where this identifies an
+already present facet. If any obligatory edge has no option, the
+patch has no continuation.
+
+When any second trapezoid is forced into an exhausted earlier degree
+pattern, its continuations are covered by the prior catalogue. The
+inverse census read every \(3444\) marking on those polyhedra, including
+multiple markings on a single type. Reconstructing the vertex degrees
+from the partial face cycles certified each use of this rule.
+
+The forward search visited 99,837 patches. It discharged 8,301 through
+an earlier pattern and reached 84 closed angular maps counted with their
+search occurrences. Up to reflection these gave 70 distinct maps.
+Thirty-three have an intrinsic obstruction to positive shared lengths.
+For the other 37, exact spatial coordinates certify strict support,
+the prescribed angles and positive shared lengths. Every marked \(3444\)
+layer read from each completed map also occurs in its forward search.
+No undetermined rim or undecided metric remains. A second traversal in
+the reflected \(4344\) orientation visited 271,238 patches across all 504
+first layers. On every layer it recovered the same realizable maps and
+the same maps excluded by the length equations.
+
+\textbf{Where the large counts come from.} Rings 17 and 18 have 4,643
+types in common. Their union comprises 10,001 types, all represented
+in the prior catalogue. In the project's core classification these
+10,001 types come from just 308 distinct cores. Opening 234 \(Q27\)
+cores gives 9,927 types in the archived opening families. The remaining
+74 types have direct coordinate witnesses and reduce to 74 other cores.
+The map and all its marked layers were reconstructed for each of the
+10,001 types.
+
+\textbf{Checking the faces as parquet representatives.} The 38 additions
+have between 14 and 34 faces. Every equiangular face is itself an allowed
+tile. On each mixed quadrilateral, take the same sufficiently short
+distance along both sides from each of its two \(60^\circ\) corners.
+Cutting there gives two equilateral triangles and an equiangular hexagon.
+The certificate for each representative includes a positive cut length
+and verifies all six angles of the residual hexagon.
+
+\newpage
+\pagehead{Ten types require a nonregular pentagon}
+Of the 38 additions, 28 admit a representative in which every pentagonal
+face is regular. In each of the other ten, at least one pentagonal face
+must be nonregular. All pentagonal faces in question have the same word
+\(5^5\).
+
+\begin{center}
+\includegraphics[width=.97\linewidth]{../output/parquet-z-3444-nonregular-views.pdf}
+
+{\footnotesize The face-on view of \(P\) has side lengths
+\(\varphi,\varphi,1,2,1\), where \(\varphi=(1+\sqrt5)/2\).}
+\end{center}
+In this representative of layer \(10.1\), consider the two pentagons \(P,Q\)
+incident to an acute corner of the marked \(Z\). One is attached along
+the long base, the other along a leg. An equilateral triangle \(T\) separates
+them at that corner. If both pentagons were regular, the long base and
+the leg would each have the length of a side of this triangle. Yet a
+\(60^\circ\) trapezoid satisfies
+\[
+  b_{\rm long}-\ell_{\rm leg}=b_{\rm short}>0 .
+\]
+This obstruction uses only face incidences and angles. It therefore
+applies to every representative of this type.
+
+For the general test, impose equality of the five side lengths within
+each pentagon separately, and close the other faces with their prescribed
+edge directions. For these types the resulting homogeneous system
+\(A\ell=0\) has integer coefficients in the square and triangular
+lattice bases. For 28 types an explicitly verified positive integer
+solution integrates to a strictly supported convex polyhedron. For ten
+types there is an integer vector \(y\) with \(A^{\mathsf T}y\geq0\)
+and at least one positive entry. This precludes \(\ell>0\) independently
+of the dihedral angles.
+
+\newpage
+\pagehead{The three rings without earlier witnesses}
+\textbf{Ring 3.} None of its four first layers extends to a closed angular map.
+The exact search exhausted their continuations in \(19,36,13,18\) patches,
+respectively. At every nonterminal step an exposed edge had finitely many
+possible incident faces and folds.
+
+\textbf{Ring 5.} Of its 36 first layers, eight pass the exposed-edge test.
+Four angular maps close. Two are on \(5.1\), one is on \(5.5\), and one
+is on \(5.13\). Only \(5.5\) admits positive shared side lengths.
+The forward and reflected searches recovered the same four angular maps.
+
+\begin{center}
+\includegraphics[width=.9\linewidth]{../output/parquet-z-3444-ring5-views.pdf}
+\end{center}
+The \(5.5\) witness has fourteen faces and fourteen vertices. Its six
+triangles, two squares and two pentagons are unit regular polygons.
+The four \(60^\circ\) trapezoids have side lengths \(2,1,1,1\).
+They meet in two pairs along their long bases. Dividing each trapezoid
+into three unit equilateral triangles gives an explicit parquet tiling
+of the entire surface. Marking any of the four trapezoids gives layer \(5.5\).
+
+\textbf{Ring 7.} Twenty of its 48 first layers pass the exposed-edge
+test. One angular map closes on \(7.1\) and five on \(7.2\).
+For each of the six, the intrinsic face equations \(A\ell=0\)
+have an exact certificate \(y\) with \(A^{\mathsf T}y\geq 0\) and a strictly
+positive entry on the rectangle edge opposite the short base of the marked \(Z\).
+For \(\ell\geq 0\), the equality
+\(\ell^{\mathsf T}A^{\mathsf T}y=0\) forces that edge to vanish.
+Opposite rectangle sides are equal, so the marked short base itself must
+vanish. This rules out every positive-length representative.
+
+\textbf{Scope.} The census uses the residual pass-\(Z\) face words and ordinary
+labels \(3,4,5,6,8,10,12,16,20\). The four standard infinite families give
+no further \(3444\) marking. In prisms and ordinary antiprisms no face
+has type \(Z\). In the singly and doubly clipped antiprism families the
+marked \(Z\) has degree pattern \(3344\) and \(3333\), respectively.
+\newpage
+\pagehead{Exactly twenty-two types on rings 1 and 2}
+The two rings have the same four dihedrals along the marked \(Z\). One
+acute corner changes from \((3,4,4)\) on ring 1 to \((6,3,4)\) on ring 2.
+The table counts distinct unmarked types up to reflection. A type can
+occur on more than one first layer.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+&First layers&Closing layers&Angular maps&Closed PP types\\
+\midrule
+Ring 1&8&6&19&12\\
+Ring 2&16&11&17&14\\
+Union&24&17&29&22\\
+\bottomrule
+\end{tabular}
+\end{center}
+Four closed types carry both rings. Each occurs on \(1.j\) and \(2.j\)
+for one value \(j\in\{1,4,5,8\}\), with a single marking of each kind.
+Reading the face incidences of the exact coordinate representatives
+recovers those four pairs and all other markings. All 22 types already
+occur in the earlier catalogue, and all 22 contain a second \(Z\) with
+corner degrees \(3344\).
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Layer suffix \(j\)&1&2&3&4&5&6&7&8\\
+\midrule
+Types on \(1.j\)&2&3&0&2&2&2&0&2\\
+Types on \(2.j\)&2&1&0&2&2&1&0&2\\
+\midrule
+Layer suffix \(j\)&9&10&11&12&13&14&15&16\\
+\midrule
+Types on \(2.j\)&1&0&0&1&1&2&0&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Testing the earlier-pattern reduction.}
+Suppose an exposed corner of another \(Z\) already has \(k\) known sectors
+with angle sum \(s\) and \(r\) distinct rays. Its final degree \(d\)
+satisfies \(d\ge\max(3,r)\) and
+\(
+ s+(d-k)\pi/3<2\pi
+\),
+since each missing sector is at least \(\pi/3\). A completed link fixes
+the degree exactly. Apply these bounds to the four corners of the same
+second \(Z\). Whenever every remaining degree word belongs to an exhausted
+pattern, all realizable descendants are covered by the earlier catalogue.
+
+The search stopped 35 branches of ring 1 and 28 of ring 2 by this rule.
+Of these 63 branches, 59 already force \(3344\), up to reflection.
+The other four, all on ring 1, allow \(3334\) or \(3344\).
+An independent count directly from the partial face cycles verified every
+bound. Reopening all 63 branches reproduced the full forward search of
+1,259 patches. The full reflected search visited 1,335 patches and gave
+the same angular and metric verdicts on each layer.
+
+Of the 29 angular maps, seven force the marked short base to vanish.
+An exact nonnegative combination of edge lengths, equal to zero by the
+face equations, has a strictly positive coefficient either on that base
+or on the equal opposite leg of an adjacent trapezoid. The remaining 22
+maps all admit positive convex representatives tiled by unit equilateral
+triangles and unit squares.
+\end{document}

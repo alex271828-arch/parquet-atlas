@@ -1,0 +1,149 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=0.93in]{geometry}
+\usepackage{booktabs,amssymb}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{INK}{HTML}{173D57}
+\definecolor{ruleblue}{HTML}{236C73}
+\newcommand{\head}[1]{\par\medskip\noindent{\color{INK}\bfseries #1}\quad}
+\newcommand{\dg}{^\circ}
+\newtheorem{lemma}{Lemma}
+\pagestyle{plain}
+\title{\color{INK}Nine parents for the recorded pass $Z$ types\\ with eleven or twelve pentagons}
+\date{}
+\begin{document}
+\maketitle
+\noindent
+A single local rule contracts the 2,535 recorded types in these two strata to
+nine maps, up to reflection. A short lemma bounds how far a choice can
+propagate in the rectangle-free case. Proving that the rule always succeeds
+remains open.
+
+\head{The rule.}
+Give every edge an auxiliary length of zero or one. Keep all sides of
+every equiangular pentagon $P$, equilateral triangle $T$ and $60\dg$--$120\dg$
+parallelogram $A$ at one. The two choices on each remaining face are
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Face & First set of zero edges & Second set of zero edges\\
+\midrule
+Trapezoid $Z$ & Short base & Both legs\\
+Rectangle $R$ & One opposite pair & The other opposite pair\\
+\bottomrule
+\end{tabular}
+\end{center}
+All other sides have length one. In each round delete a choice whenever
+the neighboring face has no choice agreeing on their common side.
+Check agreement after the last round. Separately test whether the zero
+edges form a matching, so no two have a common endpoint.
+
+\head{Why a consistent choice gives a convex limit.}
+Keep the oriented edge directions of a realization. Every face closes
+at the auxiliary lengths. In particular, for a trapezoid the long base is
+the sum of the short base and one leg. It becomes either a unit triangle
+or a segment. The new vectors integrate on the sphere because the face
+boundaries generate the cycle space.
+
+Interpolate linearly from the initial lengths to the auxiliary ones.
+Until the endpoint all lengths are positive, and the directions of
+increase of every generic linear functional along edges stay fixed.
+The paths to its original maximizing vertex are therefore still increasing.
+This preserves the normal fan, with weak inequalities at the limit.
+A surviving pentagon remains an exposed regular pentagon. A planar
+limit could have exposed two-dimensional faces in at most two normal
+directions, so the limit here is three-dimensional. In this argument
+the initial pentagons may have arbitrary admissible side lengths.
+
+\begin{lemma}
+Suppose there are eleven or twelve pentagons and no rectangles.
+In at most two simultaneous rounds every trapezoid is forced, or a
+conflict occurs. With twelve pentagons one round suffices.
+\end{lemma}
+\begin{proof}
+At a vertex with $j$ pentagons the defect in degrees is $12j+60k$,
+where $k\ge0$ since $0\le j\le3$ and the defect is positive.
+Summing gives $\sum k=12-p$ for $p$ pentagons. At most one vertex
+$w$ can be off the pentagons.
+
+Call a short base or leg flexible. For a trapezoid to have both choices
+left after one round, all three flexible sides must meet flexible sides.
+Across its short base the other trapezoid has a $120\dg$ corner at
+some endpoint. If that endpoint were on a pentagon, the two $120\dg$
+sectors and $108\dg$ would leave no room for a fourth face.
+The adjacent leg would meet that pentagon. Thus every undecided
+trapezoid contains $w$ on its short base. The neighbor across its
+leg away from $w$ cannot contain $w$ too, since two distinct facets
+meet in at most one edge or one vertex. That neighbor is already
+decided and fixes the choice in the second round.
+\end{proof}
+
+\newpage
+\begin{center}
+{\large\color{INK}\bfseries The nine maps and the scope of the evidence}
+\end{center}
+\noindent
+In every recorded case a single round sufficed and the zero edges
+formed a matching. The two middle columns separate types by the
+presence of rectangles. The final column counts the subset with at
+least 40 vertices in the original type.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Parent map & No $R$ & With $R$ & Total & $V\ge40$\\
+\midrule
+\multicolumn{5}{@{}l}{\color{ruleblue}\bfseries Twelve pentagons}\\
+Pentagonal orthobirotunda $(J_{34})$ &320&42&362&179\\
+Icosidodecahedron &84&42&126&86\\
+Dodecahedron &4&0&4&0\\
+Gyroelongated pentagonal birotunda $(J_{48})$ &2&0&2&2\\
+\midrule
+\multicolumn{5}{@{}l}{\color{ruleblue}\bfseries Eleven pentagons, after one augmentation}\\
+$J_{34}$, lateral pentagon &1,495&0&1,495&124\\
+$J_{34}$, axial pentagon &319&15&334&50\\
+Icosidodecahedron &193&15&208&31\\
+Dodecahedron, giving $J_{58}$ &3&0&3&0\\
+$J_{48}$, axial pentagon &1&0&1&1\\
+\midrule
+All nine &2,421&114&2,535&473\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+To construct the five lower maps, replace the indicated pentagon by
+the five triangles of a pentagonal pyramid. Merge each new triangle
+with the old triangle across its base when present. This gives a rhombus
+with the endpoints of the erased edge obtuse. The identification uses
+the full cyclic incidence and corner labels. The formal lateral
+augmentation of $J_{48}$ has no match in this calculation.
+
+\head{Two checks.}
+The first solver fixes only pentagon edges at one and enumerates
+all binary solutions of the face equations. Each of the 2,421 types
+without rectangles has one solution. Each of the other 114 has two,
+exactly one of which collapses the rectangles. The second solver
+uses only the local rule on page 1. The two procedures give the same
+counts for every selected map. A separate traversal compares the
+maps with explicit constructions in both orientations. As a control,
+among 1,319 rectangle-free types with ten pentagons, 694 have
+no binary solution keeping all pentagons. The threshold matters.
+
+\head{Why start with these parents?}
+Arranging the pentagons first and then filling the regions gives
+970,815,909 possible contact forests alone for $p=12$, no rectangles
+and $40\le V\le60$, even after excluding three consecutive forced
+$60\dg$ sectors on a longer boundary. At $V=60$ the unique arrangement
+of disjoint pentagons produced 92,462 search paths after just seven
+additional faces in a test with regional angle bounds. These numbers
+measure intermediate work.
+
+\head{What a proof from zero still needs.}
+For the rectangle-free strata the lemma reduces a failed choice to
+a local disagreement, or two selected edges at a vertex if one requires
+a matching. One must exclude such patches in convex completions or
+classify their exceptions. The successful branch also needs a complete
+list of possible parents and a proof that every admissible inverse
+operation has been enumerated. The table uses the recorded catalogue
+and cannot serve as that proof.
+\end{document}

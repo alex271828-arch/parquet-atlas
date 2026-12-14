@@ -1,0 +1,178 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,booktabs,array,longtable}
+\usepackage[margin=1in]{geometry}
+\usepackage{url}
+\newtheorem{proposition}{Proposition}
+\newcommand{\TT}{\mathrm T}
+\title{Parquet polyhedra with belt 19 in the 43334 pass}
+\date{}
+\begin{document}
+\maketitle
+\input{belt-19-counts.tex}
+
+\section{The marked problem}
+Write $k$ for the face angle $\alpha_k=\pi-2\pi/k$.
+A type is the spherical face map with its corner angles, up to
+isomorphism including reflection. We use maximal facets and genuine
+vertices of a convex three-dimensional polyhedron. The residual face
+catalogue consists of
+\[
+ B=(3,6,6,6,6),\quad (3,3,6,6),\quad (3,6,3,6),\quad
+ k^k\quad(k=3,4,5,6,8,10,12,16,20).
+\]
+Number a marked $B$ from its acute corner in the direction that gives
+vertex degrees $(4,3,3,3,4)$. Belt 19 specifies the consecutive sectors
+outside $B$ at these five vertices as
+\[
+ ((6,3,5),(5,6),(6,5),(5,6),(3,5,3)).
+\]
+The first layer specifies the five facets sharing seed edges and the two
+additional facets at the quadrivalent corners. Of the 225 oriented
+word assignments, 30 pass the outer vertex-link test. All 30 admit
+positive shared lengths on the patch. The trivalent links fix the
+incident dihedrals, and the links at the two quadrivalent ends of the
+remaining edge fix and agree on its fold. Thus each assignment supplies
+the eight framed facets (normals and directed edge tangents) without
+specifying a representative of any face word.
+
+\section{Restriction of maximal contraction}
+Call an edge ordinary if both its endpoints have star $\TT=(5,6,6)$
+and it separates the two $6$ sectors at each endpoint. Such edges form
+a matching, since a $\TT$ vertex has only one such edge. Delete all their
+dual sides in the spherical normal fan. At each deletion two triangular
+normal cells form a quadrilateral. At each end of the erased side the
+angles add to $2(\pi-\alpha_6)=2\pi/3$; the other two angles are
+unchanged. The oriented planes of the four boundary sides have the
+other rays strictly on their inner sides, so the quadrilateral spans
+a pointed convex cone. The erased sides use disjoint triangle interiors.
+The resulting complete fan retains the facet normals and all surviving
+edge tangents. Its labelled face map is the \emph{core}. This
+construction needs no length-preserving collapse of the marked patch.
+
+\begin{proposition}
+Every completion of a belt-19 first layer induces one of the 80 marked
+restrictions recorded in \path{belt-19-reduced-patches.json}. Upon
+forgetting the prescribed openings, they give 30 framed eight-face disks.
+\end{proposition}
+\begin{proof}
+The seed edge $\{1,2\}$ (vertices numbered from zero) is ordinary in every
+layer. For every other side of the disk, its known incident facet must
+have word $6,6$ at the two ends to contribute an ordinary edge. Intersect
+the admissible endpoint links with the $\TT$ dihedral and test all
+compatible opposite words. A negative supporting-plane or link test
+excludes the proposed attachment. At a free fold this test may exclude
+the ordinary event; it leaves the complementary continuation available.
+Coincidence of two pre-existing patch vertices is excluded by their
+common facet, the strict angle budget, or a tangent outside an incident
+supporting halfspace. An ordinary edge with an endpoint in the patch
+and no known incident $6$ there must leave a singleton pentagon corner.
+At each such corner the possible outgoing unit ray makes angle
+$120^\circ$ with both pentagon edge rays and points into its supporting
+halfspace. The four singleton corners have no oppositely directed pair
+of such rays, so an exterior ordinary edge cannot identify two of them.
+
+Contract the mandatory edge and each compatible subset of the remaining
+candidate sides. Identify the reduced disks by the incidence of each
+facet normal and outgoing tangent. Keep the required opening sites and
+the remaining acute sites that must stay closed. The independent inverse
+check splits the required sites on each of the 80 restrictions and
+recovers the original eight faces, with their incidence, angles and
+oriented tangents. This is an exhaustion of local possibilities;
+the closed fan and the metric equations decide which extend.
+\end{proof}
+
+\section{Angular exhaustion}
+At an exposed edge with a finite menu the search tests every hinge and
+oriented whole face word compatible with both endpoint links. A normal
+already present must identify the same maximal facet. The search rejects
+an inconsistent identification, a nonpositive-curvature link, an
+incompatible supporting halfspace, or an ordinary edge still present
+in a proposed core. In particular, two facing $6,6$ ends with the
+ordinary dihedral force a $5$ sector at each vertex by the spherical
+cosine law and strict curvature. These tests apply to the formal fan
+inherited by contraction.
+
+There is a finite facet bound. For a vertex of degree $d$ put
+$D(v)=1-d/2+\sum_{j=1}^d 1/k_j$, the normalized deficit for its
+incident angle labels $k_1,\ldots,k_d$. The
+minimum sector is $60^\circ$, hence $3\leq d\leq5$. Over the
+positive-deficit stars of the displayed label set the minimum of
+$60D(v)-(d/2-1)$ is respectively $0,0,1/2$ at degrees $3,4,5$.
+These are finite rational comparisons. Summing, using $\sum_vD(v)=2$
+and Euler's formula, gives $F\leq122$.
+
+Both edge orders exhaust each of the 30 disks and agree on the framed
+leaves. The sole boundary with no finite edge menu is the folded
+decagon of root 4. Its link calculation simultaneously imposes both
+halves of the rim and their two common tips. It leaves two assignments,
+with the eight ordinary boundary modes uniformly $(4,3)$ or uniformly
+$(5,3)$, respectively. Pinning those hinges exhausts the remaining
+continuations. The ledger records 2,498 rooted presentations on 1,337
+distinct unmarked angular cores. In transporting a marking through the
+folded disk we enforce its original eight faces. Openings on faces
+introduced later in the core search remain available whenever the fan
+permits them.
+
+\section{Realizations and the count}
+A site of a core can reopen only at an alternating $(3,5,3,5)$ star.
+The diagonal between its two nonpentagon normals must divide its
+spherical cell into the two $\TT$ triangles. Exact Gram products of
+the four normals test this condition. Opening an admissible site changes
+one $3$ to $6,6$ on each incident nonpentagon and gives the pentagons
+one endpoint each. The new vertices have just one eligible ordinary edge,
+joining them to each other. A surviving old vertex retains its sectors.
+Consequently maximal contraction recovers the same core from every
+counted opening.
+
+\begin{proposition}
+For a fixed complete fan and admissible opening set $S$, the expanded
+map has a residual parquet realization precisely when the edge-direction
+equations around its facets admit positive shared lengths.
+\end{proposition}
+\begin{proof}
+The lengths are necessary. Conversely the edge vectors of the chosen
+lengths sum to zero around each face. On the cellular sphere they
+integrate to positions, unique up to translation. Use the position of
+each vertex as the gradient of a linear homogeneous function on its
+normal cone. Across a common wall the two functions agree because the
+edge is perpendicular to the wall. The positive edge length gives a
+strict convex bend with the orientation of the complete fan. The
+resulting convex homogeneous function is a polytope support function
+with exactly the prescribed cones of linearity. Its maximal facets
+have the given corner angles.
+
+A parquet face admits a finite dissection into convex equiangular
+polygons; one tile is allowed. An equiangular facet is already such a
+tile. On a residual mixed facet cut off a small equilateral triangle at
+each $60^\circ$ corner, taking all cuts disjoint and leaving a positive
+part of each old edge. Each cut contributes two $120^\circ$ corners.
+The remaining convex hexagon is equiangular. This works on every
+representative produced by the length equations.
+\end{proof}
+
+For the family calculation give each potential split a nonnegative
+length and retain strict positivity on the permanent edges. Elimination
+of the planar face equations gives homogeneous relations on the split
+lengths. The exact sign separators of the projected columns test
+whether their positive support can be exactly $S$. A second projection
+gives clauses testing whether the permanent lengths can be positive
+with all splits outside $S$ zero. To see their joint sufficiency, add
+a sufficiently small positive multiple of a solution with exact split
+support $S$ to a solution satisfying permanent-edge strictness.
+The certificate records the metric conditions on the canonical site
+indices for each core.
+
+Within each framed occurrence, required, forbidden and free opening
+flags encode the marked restriction. Take their union on a canonical
+core over all occurrences and all automorphisms of its labelled map,
+including those reversing orientation. Intersect with metric
+feasibility. Burnside's lemma counts the orbits of the resulting
+set of masks. For a layer use only its marking conditions; for the
+belt union combine all 30 layers before counting. Distinct canonical
+cores give disjoint sets by maximal contraction. Predicates on all
+$B$ facets of the expanded map detect overlap with earlier passes
+without requiring the same marked seed. Independently intersecting
+the archived Q27 families with the 30 original layer words verifies
+the Q27 overlap.
+
+\end{document}

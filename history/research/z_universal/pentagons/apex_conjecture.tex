@@ -1,0 +1,164 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,margin=.89in]{geometry}
+\usepackage{booktabs,amssymb}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tikz}
+\definecolor{INK}{HTML}{17445B}
+\newcommand{\head}[1]{\par\medskip\noindent{\color{INK}\bfseries #1.}\quad}
+\newcommand{\ap}{\mathcal U}
+\title[The pentagon and apex conjecture]{\color{INK}The pentagon and apex conjecture for pass $Z$}
+\date{}
+\begin{document}
+\raggedbottom
+\maketitle
+\noindent
+Let $Q$ be a convex three-dimensional polytope. Its maximal facets have
+cyclic angle words
+\[
+  T=333,\quad R=4444,\quad P=55555,\quad A=3636,\quad Z=3366
+\]
+in the alphabet $3,4,5,6$ for $60^\circ,90^\circ,108^\circ,120^\circ$.
+Require at least one $Z$. All original side lengths are free subject to
+realizability. Let $p$ count the pentagons. Call a vertex an \emph{apex}
+if its link has five $60^\circ$ sectors, regardless of which faces
+supply them. Write $\ap$ for the apex set and $u=|\ap|$.
+
+\head{Curvature}
+If $j_v$ pentagons meet at $v$, its defect in degrees is
+$\delta_v=12j_v+30h_v$ with $h_v$ a nonnegative integer.
+Indeed the congruence follows from the angles, positivity suffices
+when $j_v\le2$, and $j_v=3$ forces $555$.
+Each apex has $h_v=2$. Summing yields the identity
+\[
+  \boxed{\displaystyle 12-p-u=\tfrac12\sum_{v\notin\ap} h_v\ \ge 0.}
+\]
+Thus equality means that every other vertex has defect exactly
+$12j_v$ degrees.
+
+\head{Conjecture I. When equality is forced}
+If $Q$ has no rectangles and $p\ge8$, then $p+u=12$.
+The threshold concerns this implication alone.
+
+\head{Conjecture II. The reduction}
+Suppose $p+u=12$, with no lower bound on $p$ and with rectangles
+allowed. The following assertions hold for every realization of $Q$.
+\begin{enumerate}
+\item Neither $556$ nor $3356$ occurs, up to cyclic order and reversal.
+Rectangles, if present, form one belt of ten joined along opposite
+sides, and $p\in\{11,12\}$.
+\item The following prescriptions give consistent auxiliary edge lengths.
+Use length one unless specified otherwise.
+\begin{itemize}
+\item Give every edge joining two apices length two. A triangle
+with such an edge has three apices. A trapezoid meeting an apex has
+both ends of its long base in $\ap$. Keep its three other sides at one.
+\item For each remaining trapezoid, collapse its short base if the
+face across that edge uses it as a short base or a leg.
+Otherwise collapse both legs.
+\item Collapse the edges shared by consecutive rectangles.
+\end{itemize}
+Here collapse means length zero. The zero edges form a matching
+disjoint from $\ap$. Write $m_e$ for the prescribed length and $\ell_e$ for the original length.
+Keep the original edge directions and set
+\[
+                 \ell_e(t)=(1-t)\ell_e+t m_e,\qquad 0\le t\le 1.
+\]
+For $t<1$ this gives convex polyhedra with the same labelled map.
+At $t=1$ it gives a three-dimensional convex limit $Q_0$.
+\item On each of the five rays from an apex of $\ap$ in $Q_0$, mark
+the point at unit distance. The five points form a regular pentagon
+and cut off a unit pentagonal pyramid. All $u$ pyramids can be
+removed simultaneously. Their interiors are disjoint and their new
+pentagonal bases share no edges. The resulting solid is congruent to
+a unit-edge member of the set
+\[
+\{\,\text{dodecahedron},\quad\text{icosidodecahedron},\quad
+ J_{34},\quad J_{48}\,\}.
+\]
+\end{enumerate}
+\newpage
+\section*{Meaning and evidence}
+\head{Reading the construction backwards}
+The sources $J_{34}$ and $J_{48}$ are the pentagonal orthobirotunda
+and the gyroelongated pentagonal birotunda. The conjecture says
+that $Q_0$ comes from a source by augmenting $12-p$ pentagons with
+unit regular pentagonal pyramids and merging coplanar pieces into
+maximal facets. Chosen pentagons may meet at vertices. In particular,
+when two apices are adjacent the two cuts meet at their edge midpoint.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.4,line join=round]
+\foreach \j in {0,1,2,3}{
+\begin{scope}[xshift=2.4cm*\j]
+\coordinate (a) at (0,0);
+\coordinate (b) at (1,0);
+\coordinate (c) at (.5,.8660254);
+\coordinate (d) at (1.5,.8660254);
+\coordinate (e) at (-.5,.8660254);
+\coordinate (f) at (.5,-.8660254);
+\fill[INK!9] (a)--(b)--(c)--cycle;
+\ifnum\j>0 \fill[TealBlue!24] (a)--(e)--(c)--cycle; \fi
+\ifnum\j>1 \fill[BurntOrange!28] (b)--(d)--(c)--cycle; \fi
+\ifnum\j>2 \fill[OliveGreen!27] (a)--(b)--(f)--cycle; \fi
+\draw[densely dashed,INK!75] (a)--(b)--(c)--cycle;
+\ifcase\j
+\draw[thick,INK] (a)--(b)--(c)--cycle;
+\or
+\draw[thick,INK] (a)--(b)--(c)--(e)--cycle;
+\or
+\draw[thick,INK] (a)--(b)--(d)--(e)--cycle;
+\or
+\draw[thick,INK] (e)--(d)--(f)--cycle;
+\fi
+\node at (.5,-1.18) {\small $\j$ added};
+\end{scope}}
+\end{tikzpicture}
+
+\small One source triangle with zero through three coplanar pyramid
+triangles.\\ The resulting facets are $T$, $A$, $Z$ and a triangle of side two.
+\end{center}
+
+\head{Scope}
+This is a necessary construction of the contracted parent. It does
+not assert that every choice of augmentation sites is convex or that
+every augmented solid admits an opening in pass $Z$. Reversing the
+zero-edge contractions requires a separate compatibility and positive
+length test. The conjecture imposes no unit length on the original
+pentagons. Its geometric part would in particular force the five
+exterior folds at every original apex to equal $\arccos(\sqrt5/3)$.
+
+\head{Catalogue test}
+The columns count recorded types up to reflection, then distinct
+maps of $Q_0$ for the equality cases. The last four columns count
+the original equality cases by the source obtained after cutting.
+\[
+\begin{array}{r|rrr|rrrr}
+\toprule
+p &\text{Saved}&p+u=12&\text{Parents}&
+ \text{Dodec.}&\text{Icosidodec.}& J_{34}&J_{48}\\
+\midrule
+12&494&494&4&4&126&362&2\\
+11&2041&2041&5&3&208&1829&1\\
+10&1321&1319&10&1&106&1212&0\\
+9&787&785&18&0&93&692&0\\
+8&423&359&32&0&57&302&0\\
+7&218&124&32&0&32&92&0\\
+6&135&55&32&0&30&25&0\\
+5&118&19&16&0&15&4&0\\
+4&146&11&10&0&11&0&0\\
+3&126&5&5&0&5&0&0\\
+2&109&3&3&0&3&0&0\\
+1&31&1&1&0&1&0&0\\
+0&253&0&0&0&0&0&0\\
+\midrule
+\text{Total}&6202&5216&168&8&687&4518&3\\
+\bottomrule
+\end{array}
+\]
+The test uses only the labelled maps. It checks edge agreement,
+matching and the maps obtained by contraction and cutting.
+It does not certify the spatial cuts or catalogue completeness.
+At $p=7$, seven of the 131 rectangle-free examples fail equality.
+The two rectangular examples at $p=10$ also fall outside equality.
+
+\end{document}

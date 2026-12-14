@@ -1,0 +1,125 @@
+\section*{Restoring caps in the normal fan}
+
+\begin{lemma}
+The strict bodies with a pentagon, no $533$, and every free
+vertex an apex are precisely the twenty-six outputs of the
+cap-removal construction containing $Z$.
+\end{lemma}
+\begin{proof}
+Replace every selected pentagon combinatorially by five triangles
+meeting a fresh central vertex. Each old $T$ has become $33333$.
+At $U$ the two pentagons each supply two acute sectors in place of
+one pentagonal sector, again giving $33333$. All new centers are
+apices as well. Thus all remaining nonapices are ordinary and the
+new counts satisfy equality by the defect identity.
+
+\head{What can be attached before the lengths are solved}
+Give each fan the directions of the lateral faces of a regular
+pentagonal pyramid with equilateral sides, oriented by the directed
+sides and normal of the original pentagon. These depend only on
+edge directions. At a base edge its lateral normal is obtained by
+turning through $Y$ from the pentagon normal toward the neighboring
+normal. Thus the new folds along the rim are
+\[
+                         M-Y=X,\qquad \rho-2Y=X
+\]
+according as one or two fans touch the edge. These identities
+follow by the cosine law, with both values in $(0,90)$.
+All spokes have fold $X$, and the other two creases at $T$ also
+have fold $X$. Every changed vertex now has the regular five-acute
+link. This gives consistent directions and strict local links.
+
+For clarity, the spherical normal polygons of these links fit
+globally. Glue along their common sides of equal length, the fold
+angles. Around each dual vertex the angles sum to $360$ because
+they are the exterior turns of one face. The resulting spherical
+metric on the sphere is locally isometric to the unit sphere, hence
+globally isometric by development and simple connectivity. This
+step requires no positive lengths on the modified map.
+
+\head{Why the order matters}
+Even when all five local links are regular, a fan of five
+equilateral triangles would force the five base sides equal.
+The original pentagon need only be equiangular. In the enumeration
+two outputs, both from $J_{34}$ with seven remaining pentagons,
+fail positive closure while their fan is present. Both pass after
+its removal.
+
+\head{Use of the earlier reduction}
+Only the angular part of the earlier proof is needed before the
+limit. More explicitly, the hypotheses used in the following
+steps are still available.
+\begin{enumerate}
+\item The polygonal sphere has the same allowable face words, a
+trapezoid, ordinary pentagon corners, strict convex spherical links,
+and agreeing folds at opposite ends of each edge. Each fan is
+a subdivision of a disk, and distinct facets still meet properly.
+The pentagon bounds and the mixed-fold argument of \cite{mixed}
+use these data and the return of frames on closed walks, which
+holds for the assigned directions. The same applies to the
+exclusion of $3356$ in \cite{eq}.
+\item The parallelogram and trapezoid lemmas of \cite{apex} use
+the resulting bounds, incidence and the link transfers. They mark
+the regular apices and give the matching prescription in
+\emph{The global argument}, through \emph{Auxiliary lengths}.
+These steps require just incidence and directions on the modified sphere.
+\end{enumerate}
+
+\newpage
+\head{The first genuine metric}
+The matching gives lengths zero on the selected ordinary edges,
+two on edges between marked apices, and one otherwise. They close
+every face. All fan centers and all their neighbors are marked,
+so all fan triangles have side two. One may now integrate these
+lengths on the modified sphere directly. Here is the justification
+for a possibly degenerate assignment.
+
+Let $v_i$ denote the integrated position corresponding to a cone
+$C_i$ of the normal fan. Integration is possible since the facial
+cycles generate the cycle space of a sphere. The function
+$h(n)=n\cdot v_i$ on $C_i$ is continuous across each wall.
+The gradient jump points across the wall in the direction of
+passage and has magnitude the assigned edge length. Thus $h$
+is convex by restriction to lines, first on generic lines and
+then by continuity. Its domains of linearity merge precisely across
+zero walls. It is the support function of the convex hull of
+the $v_i$. The hull is three-dimensional because at a fan center
+the five positive spokes span three-space. In particular the only
+vertex identifications come from the matching. A fan remains
+intact.
+
+Now the cutting and regular-face argument of \cite{apex} applies
+literally to this convex limit. Any unmarked apex would survive
+all cuts unchanged, so the same regular-face classification excludes it.
+Consequently the limit is obtained from one of the four unit
+sources in \cite{enum} by augmentations. Each restored center
+is surrounded by five triangular faces of side two. Distinct
+restored centers are nonadjacent because they were introduced in
+distinct disks.
+
+\head{The inverse}
+Enumerate the allowed pyramid placements, allowing also the
+fully augmented icosidodecahedron. For each parent select a
+nonempty independent set of apices surrounded by five doubled
+triangles. This requires at least six augmented sites. Enumerate
+the locally compatible openings of \cite{enum}, omitting rectangle
+insertions. No opening changes a fan triangle since it lies
+entirely on apices. Replace the chosen fans by pentagons and
+\emph{then} solve positive face closure on the whole resulting map.
+
+For sufficiency the chosen apices can be removed at the limit.
+Each is cut at the plane of its five neighbors. The cuts retain
+each other's neighbors. The new folds are $X+Y$ or $X+2Y$,
+both strictly less than $180$, and the surviving portions have
+the specified local links. Equivalently reverse the spherical
+substitution above. Each removed fan gives a regular pentagon
+of side two at the limit. The opening directions elsewhere are
+unchanged. Around any surviving apex at most two chosen neighbors occur, since they are independent in a five-cycle. Removing one or two fans there gives $T$ or $U$, respectively, with the rim angles $108$ degrees. A positive solution then integrates to a strictly
+convex realization by the same support-function argument, now
+with every gradient jump positive.
+
+There are $18,4,1$ marked parents with one, two, three centers
+respectively. The openings give $42$ different labelled maps up
+to reflection. Of the $30$ passing lengths, four have no $Z$.
+The remaining $24+2$ prove the lemma.
+\end{proof}

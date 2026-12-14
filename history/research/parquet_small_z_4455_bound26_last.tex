@@ -1,0 +1,71 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{booktabs,microtype}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\title{Pass $Z$\\The last three bound-26 words of pattern $4455$}
+\date{10 December 2026}
+\begin{document}
+\maketitle
+\textbf{Result.} None of the three words occurs in a closed convex parquet
+polyhedron on the current budget. Together with the two previously exhausted
+reflection pairs this settles all seven words in the bound-26 group.
+
+\begin{center}
+\begin{tabular}{llcrrr}
+\toprule
+Belt & First-layer word & Rim & Rooted maps & Distinct maps & PP types\\
+\midrule
+$4455.2$ & \texttt{0000000314} & 9 & 299 & 279 & 0\\
+$4455.33$ & \texttt{4000203020} & 10 & 0 & 0 & 0\\
+$4455.46$ & \texttt{4000004314} & 11 & 0 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The map columns count simple-rim completions through 26 interior vertices.
+The distinct-map count forgets the root and identifies reflections. The
+three searches visited 1,641, 3 and 19,086 nodes, respectively.
+
+\textbf{Why none of the 279 angular maps closes.} Positive shared lengths
+exclude 180 maps. Linear Gram and spherical-link tests exclude another 19
+(six three-ray determinants, four ray-pair separations and nine incompatible
+links). The remaining 80 all fail at the marked trapezoid itself.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+Interior & Rooted & Distinct & Failed lengths & Failed Gram/link & Nonplanar $Z$\\
+\midrule
+7 & 45 & 25 & 0 & 5 & 20\\
+8 & 47 & 47 & 0 & 13 & 34\\
+12 & 35 & 35 & 8 & 1 & 26\\
+14 & 172 & 172 & 172 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each of the 80 maps, exact row reduction gives a single free length
+parameter. Thus the positive metric is unique up to scale. Let $p_0,\dots,p_3$
+be the four corners of $Z$ in the certified convex realization of that metric.
+With the short base normalized to one, all 80 interval certificates give
+\[
+ \left|\det(p_1-p_0,\,p_2-p_0,\,p_3-p_0)\right|>0.12 .
+\]
+Uniqueness of the convex realization and invariance of coplanarity under
+scaling rule out every parquet representative of each prescribed map.
+
+\textbf{Rim identifications.} The respective numbers of nontrivial
+partitions passing the preliminary incidence and angle bounds are 104, 408
+and 1,616. Local star and curvature tests leave 2, 8 and 9. Of these, 2, 5
+and 8 pass planarity, positive shared lengths and the Gram test. Certified
+fold matching excludes all 15 on their full fold domains.
+
+An independent test uses the folds of the whole first layer while retaining
+possible rim contacts. At subdivision depth eleven it excludes every original
+cell of $4455.33$ and $4455.46$, and eight of ten on $4455.2$. Subdivision
+to depth eighteen excludes the last two cells. The same test retains all
+eight oriented readings of a known $4455.37$ body.
+
+\textbf{Remaining census.} There are 454 open words on 54 belts, covering
+4,245 original word--cell pairs. The smallest remaining bound is 27, attained
+by ten words after updating the available neighboring markings. The reduced
+catalogue still has 6,191 known types, including 1,418 with a $4455$ marking.
+\end{document}

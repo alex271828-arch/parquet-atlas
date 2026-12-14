@@ -1,0 +1,125 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.9in]{geometry}
+\newtheorem{theorem}{Theorem}
+\title{A single exceptional vertex of type $33333$}
+\date{}
+\begin{document}
+\ifdefined\startpage\setcounter{page}{\startpage}\fi
+\maketitle
+Use the notation and link calculations of \emph{A local contraction
+criterion in the twelve-pentagon stratum}. In particular $X,Y,x,y$ are
+the four exterior folds there. Angles are in degrees.
+
+\begin{theorem}
+Suppose there are eleven pentagons, no rectangles and a vertex $U$
+of type $33333$. Exclude the cyclic stars $556$ and $3356$, including
+reversals. Then no trapezoid touches $U$, and the same local contraction
+rule gives compatible choices and a matching.
+\end{theorem}
+
+\begin{proof}
+The pentagons and the defect at $U$ account for all the curvature.
+Every other vertex therefore has one of the six stars in the
+twelve-pentagon proof. We first allow arbitrary faces around $U$.
+
+\smallskip
+\noindent\textbf{Two bounds at $U$.}
+Two consecutive folds $a,b$ there cannot satisfy $a=X,\ b\le19$
+or $a,b\le x$. Indeed the rays at the ends of the intervening
+three $60$ sectors are at distance strictly less than $120$ by
+the two remaining sectors. Their dot product is
+\[
+ \tfrac18-\tfrac38(\cos a+\cos b+\cos a\cos b)
+          +\tfrac34\sin a\sin b .
+\]
+This is increasing in each argument up to $90$ when the other is in
+that same range. At $(42,19)$ it is below $-0.59$, and at
+$(22,22)$ below $-0.78$. These contradict the strict lower bound
+$-1/2$.
+
+\smallskip
+\noindent\textbf{Excluding trapezoids at $U$.}
+Suppose $F$ is a trapezoid at $U$. Denote the other endpoint of its
+long base by $V$. The long base cannot meet a pentagon.
+The short base cannot meet a parallelogram. Indeed, such a
+parallelogram could not contain $U$ as the intersection with $F$ is
+already their common side. Its own corners satisfy the original
+parallelogram proof. For the same reason the neighbor across the
+leg at $V$ cannot be a parallelogram.
+
+If the short base meets a short base, both legs must be on pentagons,
+impossible at $U$. Three cases remain.
+
+\smallskip
+\noindent\emph{The short base meets a leg.}
+Its ends have stars $B$ and $C$, with short-base fold $X$.
+The leg at the $B$ end meets a pentagon at fold $Y$, hence runs
+to $V$. The other leg runs to $U$ and has fold $x$ by $C$.
+At $V$ the acute corner of $F$ has a pentagon neighbor at fold $Y$.
+Its other neighbor cannot be a pentagon. In $C,E,G$ the fold on
+the long base is therefore at most $x$. This violates the second
+bound at $U$.
+
+\smallskip
+\noindent\emph{The short base meets a pentagon.}
+Both legs have fold $X$, from stars $B$. The other face on the leg
+at $V$ has an obtuse corner at the $B$ end. If it is obtuse at $V$
+too, the star at $V$ is $C$, forcing the long base onto a pentagon.
+Otherwise two acute sectors meet at $V$, giving $E$ or $G$.
+In $E$ the long base again meets a pentagon. In $G$ the leg fold
+$X$ cannot be the middle acute crease. Since the sector of $F$
+is not adjacent to the pentagon, its other crease must be the
+middle one, with fold less than $19$ by the five-valent lemma.
+This violates the first bound at $U$.
+
+\smallskip
+\noindent\emph{The short base meets a triangle or long base.}
+Both short-base ends are $C$. The neighbor across the short base
+has its two adjacent sides on pentagons, so the same calculation
+as in the twelve-pentagon proof gives fold $x$ on the short base,
+$X$ on each leg and $y$ on the neighboring pentagon edge across each
+leg. If the other face on the leg at $V$ is obtuse at $V$, then
+$C$ forces the long base onto a pentagon. Otherwise the star is $E$
+or $G$, with the $X$ fold between two acute sectors.
+In either case the neighboring face along this leg has its other
+edge through $V$ on a pentagon at a fold less than $Y$. Indeed
+$G$ cannot have $X$ on the middle acute crease, and $F$ itself
+cannot touch the pentagon along its long base. This neighboring face
+has acute angles at both ends of the leg and its two adjacent edges
+meet pentagons at folds below $Y$. A triangle would require a $D$
+apex, and a trapezoid would require two $B$ endpoints. Both contradict
+the fold bounds. This completes the exclusion at $U$.
+
+\smallskip
+\noindent\textbf{The remaining parallelograms.}
+Only a parallelogram $A$ containing $U$ requires further attention.
+Write its cyclic order as $U,b,w,c$. Each obtuse corner $b,c$ has
+type $B$ or $C$. At a $B$ corner its side to $w$ must meet a pentagon,
+since its side to $U$ cannot. At a $C$ corner both neighbors have
+acute sectors.
+If both corners are $B$, neither side to $w$ meets a trapezoid.
+If both are $C$, neither side to $w$ meets a pentagon, so the acute
+corner $w$ is $G$. Both neighbors are acute at the two ends of the
+shared sides. Thus neither side of $A$ can meet a short base or leg.
+
+Suppose $b$ has type $B$ and $c$ has type $C$. At $w$ the edge
+$wb$ borders a pentagon at fold $Y$ and $wc$ has a nonpentagonal
+neighbor. The cases $C,E,G$ at $w$ give fold at most $x$ on $wc$.
+Since the other face on $wc$ is acute at $c$, this edge cannot
+be a short base. It could be a leg, but it cannot be one
+selected for contraction. Indeed when a short base meets a pentagon
+its two legs have fold $X$. When a short base meets a triangle
+or a long base its two legs again have fold $X$, since that neighbor's
+two adjacent edges meet pentagons as above. This accounts for
+every short base except those meeting another short base or leg.
+
+\smallskip
+\noindent\textbf{Conclusion.}
+The trapezoid proof now applies unchanged with the preceding
+qualification. A parallelogram at $U$ is allowed on a leg of
+fold $\le x$ and leaves that leg positive. No apex used in the
+triangle arguments can be $U$ because each is incident to a
+pentagon. All chosen edges are away from $U$, so the same matching
+argument applies.
+\end{proof}
+\end{document}

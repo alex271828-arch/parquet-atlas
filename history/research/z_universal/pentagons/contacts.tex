@@ -1,0 +1,128 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{booktabs}
+\title{How many pentagon arrangements precede the fillings in pass $Z$?}
+\date{}
+\begin{document}
+\maketitle
+Consider the alphabet consisting of triangles, equiangular pentagons, and
+quadrilaterals with two $60^\circ$ and two $120^\circ$ corners. We count
+configurations of the pentagon disks in the sphere up to homeomorphism,
+including simultaneous reversal. These counts precede dissection of the
+complement, dihedral matching, length tests and convex realization.
+They give no lower bound on the number of polyhedra.
+
+\section*{The residual curvature and the boundary circuits}
+At a vertex incident with $j$ pentagons the defect is
+$12j+60k$ degrees for an integer $k\ge0$, positive if $j=0$.
+Indeed $j\le3$, and changing each pentagon corner from $108^\circ$ to
+$120^\circ$ leaves only multiples of $60^\circ$. Hence
+$\sum k=12-P$, with $P$ the number of pentagons. For $P=12$ every
+vertex lies on a pentagon. For $P=11$ mark the one vertex with $k=1$.
+It either lies on a pentagon or occupies one complementary region.
+
+Thicken each connected cluster of pentagons slightly. Traverse a boundary
+circuit and count the exterior sectors on its complementary side in units of
+$60^\circ$. At a singly covered vertex the sector has size four.
+Two pentagons at a point contact leave two sectors of size one each.
+At an end of a common edge the remaining sector has size two, or there is
+a third pentagon and no sector. A marked vertex on a pentagon reduces
+one sector by one, so it can only be a singly covered vertex or a
+doubly covered end of a common edge.
+
+Give each circuit the turn $t=\sum (3-\text{sector size})$, before the
+mark correction. Count repeated occurrences separately. A region with
+$b$ circuits has Euler characteristic $2-b$. Summing face angle sums and
+using Euler's formula gives the necessary condition
+\[
+  \sum_{i=1}^b (6+t_i)+m=12,
+\]
+where $m=1$ if the exceptional vertex lies inside the region or on a
+boundary sector of that region, and $m=0$ otherwise. A singleton pentagon
+contributes just one to its region. Thus after placing the clusters and the
+mark, the number of isolated pentagons in each region is forced.
+
+\section*{Direct enumeration}
+Add pentagons to a connected cluster, identifying any positive number of
+their corners with distinct eligible old vertices. A pair of old faces can
+intersect only in a point or in a full oppositely directed side. At a triple
+corner each of the three pairs must share a side. Keep the genus-zero
+clusters, as determined by capping their boundary circuits. Every connected
+cluster has such a construction by ordering its faces along a spanning tree
+of contacts. A rooted pentagon corner determines a traversal and a canonical
+numbering. Compare all eligible roots in both orientations. For a collection
+of clusters, the bipartite incidence graph of clusters and regions is a tree
+since its edges correspond to disjoint simple closed curves on a sphere.
+Enumerate assignments of boundary circuits to regions, enforce the balance
+above, then remove duplicate assignments under permutations of regions,
+isomorphic clusters, their oriented automorphisms and one global reflection.
+
+\newpage
+\section*{Counts before filling}
+The overlap $q$ counts pentagon corners beyond the first at each covered
+vertex. Thus $V=60-q$ at $P=12$. At $P=11$, $V=55-q$ if the marked vertex
+lies on a pentagon and $V=56-q$ otherwise. The two columns at $P=11$
+include the mark in their symmetry calculation.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$q$ & $P=12$ & $P=12$ forests & $P=11$ on & $P=11$ off \\
+\midrule
+0 & 1 & 1 & 1 & 1\\
+1 & 1 & 1 & 3 & 1\\
+2 & 4 & 4 & 21 & 4\\
+3 & 24 & 14 & 194 & 33\\
+4 & 177 & 66 & 2,071 & 272\\
+5 & 1,558 & 368 & 23,210 & 2,735\\
+6 & 15,086 & 2,355 & --- & 28,442\\
+\bottomrule
+\end{tabular}
+\end{center}
+The dash marks a case below the eleven-pentagon cutoff of 50 vertices.
+The counts precede even the following local test. Each $60^\circ$ sector
+at a point contact forces its two neighboring sides into one exterior
+face. Three consecutive such sectors force three acute corners in a single
+face. Only a triangle can do this, so the circuit must itself close in
+three steps. In particular a longer forest boundary cannot contain such
+a run.
+
+\section*{Independent check by contact forests}
+Retain only forests of point and side contacts without triple corners.
+Their complement is connected and the balance holds automatically for
+twelve pentagons. Use $x$ for overlap and $y$ for pentagons.
+Let $B,C$ count oriented planted branches joined to their parent by a
+point or side, omitting the cost of this first contact. Write $G_i$ for
+$G(x^i,y^i)$. If $F_j$ counts choices in $j$ consecutive available slots
+of a pentagon, put
+\[
+ M=1+xB,\quad D=x^2 C,\quad F_0=1,\quad F_1=M,\quad
+ F_j=MF_{j-1}+DF_{j-2},\quad B=y F_4,\quad C=y F_3 .
+\]
+Here $M$ fills one slot and $D$ fills two adjacent slots. For the series
+of whole oriented trees rooted at a pentagon, the rotation average gives
+$R=y(F_5+D F_3+4M_5)/5$. Tree dissymmetry now gives the unrooted series
+\[
+ U=R-\tfrac12\bigl[x(B^2-B_2)+x^2(C^2-C_2)\bigr].
+\]
+Indeed one adds the trees rooted at an unoriented contact and subtracts
+those rooted at a directed contact.
+
+For mirror-fixed branches $b,c$ and mirror-fixed pentagon roots $r$,
+reflection pairs the slots except for a possible central dimer or a fixed
+monomer. This gives
+\[
+ b=y\bigl[(F_2)_2+x^2 c M_2\bigr],\quad
+ c=y(1+xb)M_2,\qquad r=(1+xb)b .
+\]
+The mirror-fixed unrooted series $u$ is obtained from the formula for $U$
+by replacing $R,B^2,C^2$ with $r,b^2,c^2$ respectively. A pair of branches
+interchanged by reflection still has counts $B_2,C_2$.
+Take multisets of oriented trees. For every monomial $z=x^q y^n$
+with coefficients $a$ in $U$ and $d$ in $u$, multiply the ordinary
+series by $(1-z)^{-a}$ and the mirror-fixed series by
+$(1-z)^{-d}(1-z^2)^{-(a-d)/2}$. Average the products and extract
+$[x^{60-V}y^{12}]$. The forest counts agree with the direct enumeration
+through $q=6$, including all mirror-fixed counts. For $V=53,52,51,50$
+the forests alone number $16{,}417$, $120{,}748$, $919{,}133$ and
+$7{,}078{,}284$. The sum for $40\le V\le60$ is $1{,}766{,}345{,}111$.
+\end{document}

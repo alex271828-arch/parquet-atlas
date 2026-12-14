@@ -1,0 +1,52 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\newtheorem{proposition}{Proposition}
+\title{Resolving quadrilateral markings by curvature, parity and integral flow}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+Fix a polyhedral sphere with triangular, quadrilateral and pentagonal facets, without markings on its quadrilaterals. Let $P$ be its number of pentagons. Triangles have angles $60^\circ$, pentagons $108^\circ$. A quadrilateral is either a rectangle or has two angles $60^\circ$ and two angles $120^\circ$. The obtuse pair is opposite for $A$ and adjacent for $Z$. An angularly admissible marking has positive defect and its largest corner is strictly smaller than the sum of the others at each vertex. These conditions are necessary for each spherical vertex link. A convex realization also requires compatible folds and positive face closure.
+
+Write $d_v,p_v,r_v,o_v$ for the valence and numbers of pentagonal, right and obtuse corners at $v$. With angles measured in degrees, put
+\[
+ h_v=(\delta_v-12p_v)/30
+     =2(6-d_v-p_v)-r_v-2o_v .
+\]
+Then $h_v\ge0$, and $h_v\ge1$ if $p_v=0$. Indeed $p_v\le3$. For $p_v=1,2$, positivity of $\delta_v=12p_v+30h_v$ forces $h_v\ge0$. Three pentagonal corners use $324$ degrees and allow no other corner, giving $h_v=0$. Moreover
+\[
+ \sum_v h_v=24-2P,\qquad h_v\equiv r_v\pmod2 .
+\]
+The first formula uses $\sum_v\delta_v=720$ and $\sum_v p_v=5P$.
+
+\begin{proposition}
+All angularly admissible markings of a given sphere are parametrized by the following finite data.
+\begin{enumerate}
+\item Choose $h_v$ from the possible local star multisets with sum $24-2P$.
+\item Let $M_{vf}$ be incidence between vertices and quadrilateral faces. Choose a binary rectangle indicator $x$ satisfying $Mx=h$ modulo two.
+\item Compute $r_v=(Mx)_v$ over the integers and set
+\[
+ o_v=6-d_v-p_v-(h_v+r_v)/2 .
+\]
+Check that $r_v,o_v$ give a permissible local corner multiset. For each quadrilateral with $x_f=0$, send exactly two units to its four vertices, at most one per incident vertex. Require vertex $v$ to receive exactly $o_v$ units.
+\end{enumerate}
+Every integral flow gives an admissible marking, and every such marking gives exactly one set of these data.
+\end{proposition}
+\begin{proof}
+The formulas prove necessity. Conversely mark each selected face as a rectangle and mark the two flow recipients of each other quadrilateral as its obtuse corners. The recipients determine $A$ or $Z$ and its marking. The demand equations give the prescribed corner multiset at every vertex. Existence of an integral flow is a bipartite maximum-flow problem with integral capacities.
+\end{proof}
+
+Column elimination over $\mathbb F_2$ can be done once per topology. In the quotient of vertex parity words by the column space of $M$, a feasible $h$ has zero image. The implementation maintains the quotient word while assigning $h_v$ and rejects a prefix when the remaining parity choices cannot cancel it. Back substitution gives one rectangle set and a nullspace basis for all the others. Each surviving set needs one flow test to establish angular feasibility. This avoids a search over seven markings for each quadrilateral. The program returns an explicit marking for a positive existence test. An exhausted negative test excludes the entire topology.
+
+The same identity imposes conditions during growth. At a completed vertex even an unknown rectangle placement determines a parity equation. Relative to the mandatory one unit of $h$ at uncovered vertices, each parity exception costs at least one unit of the remaining budget. This gives a necessary test on any set of completed stars. A separate flow relaxation gives each quadrilateral four units of $30^\circ$ to distribute above its four base angles of $60^\circ$. Lower and upper capacities from the surviving markings constrain all incident vertices at once.
+
+For a closed map, let $u_v$ be the largest number of these units allowed at $v$ by any admissible local star. For a set $S$ of quadrilaterals let $m_v(S)$ count the faces of $S$ incident with $v$. Then
+\[
+  4|S|\ \le\ \sum_v\min\{u_v,2m_v(S)\}.
+\]
+Indeed each face distributes four units and each corner accepts at most two. A failed upper-capacity flow supplies a violating set by the minimum-cut theorem. The face indices suffice to verify an exclusion without running a flow or assigning a marking.
+
+\section*{Blind finite test at forty vertices}
+We started with forty vertices arranged in eight pentagonal rings and made combinatorial edge-endpoint slides that preserve a proper sphere with face sizes and valences between three and five. A fixed-seed search selected forty-eight distinct input maps by local necessary conditions before any marking solver was consulted. Exhausting every legal one-slide move from these maps gave $5{,}141$ distinct neighboring spheres up to reflection. Of these, $1{,}393$ passed the elementary coverage, local star and defect checks. The parity-and-flow solver excluded every one angularly (5.02 CPU seconds on one core of the project machine \texttt{-01}). All $1{,}393$ also have independently replayed upper-capacity certificates. For example, in map \texttt{slide-255e3dcbedc1b1831a}, faces 17 and 20 (numbered from zero) require eight units, but their incident vertices admit at most five between them. This excludes all five-face polyhedra on this finite family. It leaves other forty-vertex topologies to search. The symbolic growth engine checks shared face markings and dihedral compatibility during that search.
+\end{document}

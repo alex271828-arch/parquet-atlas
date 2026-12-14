@@ -1,0 +1,189 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Ico}{\mathcal I}
+\title{Contracting the ordinary edges of a Q27 parquet polyhedron}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+Work in the residual pass with constant face words and the nonconstant words
+\(B=(3,6,6,6,6)\), \((3,3,6,6)\), \((3,6,3,6)\). A letter \(k\) gives
+the plane angle \(\pi-2\pi/k\). Write \(T=(5,6,6)\), \(Q=(3,5,3,5)\),
+and \(V=(3,3,3,3,3)\) for cyclic vertex stars. An unmarked type is the
+spherical face map with its corner labels, up to isomorphism including reflection.
+
+\begin{theorem}\label{t:core}
+In a realized residual PP contract every edge whose two incident faces both
+have label \(6\) at both ends and whose endpoints have star \(T\). The result
+is a canonical labelled cellular sphere map \(K\). It has no edge of this kind.
+The original type is determined by \(K\) and a subset of its \(Q\) vertices
+up to automorphisms of \(K\). A Q27 face reduces to a triangle with three
+\(Q\) vertices and a pentagon across each edge. Conversely, opening exactly
+two vertices of such a triangle produces a Q27 face in every realized expansion.
+\end{theorem}
+
+\begin{proof}
+At a \(T\) vertex the unique edge between the two \(6\) sectors is the only
+one eligible for contraction. The contracted edges therefore form a matching.
+Each contraction identifies its endpoints, brings their pentagons to opposite
+sectors and merges two consecutive \(120^\circ\) angles on each of the other
+two facets to a \(60^\circ\) angle. The pentagons are distinct since a facet
+containing both endpoints of an edge contains that edge. An affected
+nonpentagonal face has only \(60^\circ\) and \(120^\circ\) angles, with
+\(2n_3+n_6=6\). Its contracted boundary still has at least three corners,
+and its word remains admissible. Convexity of each original facet implies that
+any contracted chord joining two vertices of that facet is a boundary edge.
+Thus the new face boundaries are individually simple. Collapsing disjoint
+closed embedded arcs in a surface gives the same topological surface. New
+vertices have star \(Q\) and all other stars are preserved.
+
+The reverse operation splits a chosen \(Q\) vertex along its two opposite
+nonpentagonal sectors, inserting the edge between them. The two new vertices
+are \(T\). Their inserted edge is their unique eligible edge. Consequently the
+map and subset recover each other canonically. Only subsets admitting a
+strictly convex realization count. The abstract core itself may require
+zero edge lengths for its geometric interpretation.
+
+On Q27 the unique acute vertex is \(Q\), flanked by two pentagons along the
+marked face. The four \(120^\circ\) vertices are \(T\). Each is incident on
+the marked face to exactly one edge between two nonpentagonal sectors; these
+four incidences pair along exactly two edges, both contracted. The resulting
+triangle has the stated neighborhood. Every other opening affects different
+corners. Reversing the two indicated openings proves the converse.
+\end{proof}
+
+One exact family feasibility test uses the fully opened map of \(K\).
+Assign every original edge positive length and every inserted edge nonnegative
+length. In a coordinate plane for each facet, use the cyclic edge directions
+of its fully opened word. The oriented sum of the length vectors must vanish.
+When an inserted edge has length zero its two adjacent \(120^\circ\) corners
+reduce to the correct \(60^\circ\) corner. To certify spatial realizability,
+introduce a proper rigid motion for each oriented facet and identify the
+coordinates at corresponding edge endpoints. Impose the outward support
+inequalities, strict at every vertex outside the prescribed facet.
+Incidence is read after identifying the ends of each zero inserted edge.
+Require distinct other vertices, distinct facet planes, and dimension three.
+These are finite semialgebraic conditions, including the conditional strict
+inequalities. Zero edges impose endpoint equality and leave their two
+facet frames free to rotate relative to the coincident point. Positive
+solutions form the specified convex boundary: the facet polygons are the
+support faces of the hull of the vertices, and their glued sphere is its entire
+boundary. This formulation establishes equivalence. Its cost on general cores
+has not been measured.
+
+The frozen archive of 3,363 realized cap exchanges gives 203 inequivalent
+unmarked cores. Contraction followed by reopening the recorded corners
+recovers the full original canonical map in all 3,363 cases. The largest
+observed fiber contains 463 types. This test uses the dart permutations for
+the spherical embedding and includes reflection. Its record is
+\nolinkurl{q27-cap-exchange/contracted-cores.json}.
+
+If any vertex has a star outside \(T,Q,V\), write \(d\) for the least
+edge distance from the five vertices of a marked Q27 face to such a
+vertex. The deficits at \(T,Q,V\) are \(12^\circ,24^\circ,60^\circ\),
+respectively. Every exceptional vertex has positive deficit and the
+total is \(720^\circ\), so \(n_T+2n_Q+5n_V\le59\). The marked face
+already contributes six units, and the \(d-1\) intermediate vertices
+of a shortest path are distinct ordinary vertices outside that face.
+Thus \(6+(d-1)\le59\), or \(d\le54\).
+
+\begin{theorem}\label{t:ico}
+All residual Q27 types whose vertex stars are drawn from \(T,Q,V\) are
+described by 57 explicit systems of homogeneous linear constraints modulo finite
+symmetries. With stars restricted to \(T,Q\) the count is exactly
+\(6{,}169{,}903\).
+\end{theorem}
+
+\begin{proof}
+Combinatorially truncate every \(V\) to a pentagon. A replaced corner of a
+nonpentagonal face becomes two \(6\) corners and its new vertices have type
+\(T\). At this stage only \(T,Q\) occur. Contract all edges between two
+nonpentagons, as in Theorem~\ref{t:core}. Each is eligible and every \(T\)
+vertex belongs to exactly one. The resulting spherical map has cyclic
+figure \(3.5.3.5\). Indeed a nonpentagonal face now has
+\(n_3+n_6/2=3\) corners, and every pentagon has retained its five sides.
+
+This is the medial of a sphere triangulation with five triangles at each
+vertex: regard the pentagon interiors as vertices, the four-way contacts as
+edges and the triangular interiors as faces. The conclusion holds initially
+as a cellular triangulation even if repeated incidences are permitted.
+Give every triangle the equilateral spherical metric with corner angles
+\(2\pi/5\). The metric is smooth across edges and at every vertex. Its
+developing map is a local isometry from a compact simply connected sphere to
+the unit sphere and hence an isometry. A first equilateral spherical
+triangle and its reflections in successive sides recover the usual spherical
+icosahedron. Thus the triangulation is the regular icosahedral map \(\Ico\).
+
+Let \(U\) consist of the vertices of \(\Ico\) whose pentagons came from
+truncating \(V\). Begin the geometric construction with a regular
+icosahedron, leaving \(U\) uncut and cutting each vertex outside \(U\) at the
+midpoints of its edges. At a retained vertex write \(a_u\) for the perturbation
+of its pentagon support. At each old triangle \(f\) write \(b_f\) for the
+perturbation of its support with normal \(n_f\). Use vertex normals \(p_u\)
+and triangle normals scaled so \(p_u+p_v=n_f+n_g\) at \(e=uv=f\cap g\).
+For \(u\in U\), write \(x_u\in\mathbb R^3\) for its vertex displacement. Impose
+\[
+ b_f=n_f\cdot x_u\quad (u\in U,\ u\in f),\qquad
+ z_e=a_u+a_v-b_f-b_g\ge0\quad (u,v\notin U).
+\]
+A positive \(z_e\) opens an edge between the triangles, and zero preserves
+the four-way contact. Edges incident to \(U\) already have positive length.
+Scale any solution by a sufficiently small positive number. The five
+triangular supports at each vertex of \(U\) remain concurrent. Old
+trivalent vertices persist. At an old four-way contact the sum of the two
+pentagon slacks on the intersection line of the triangle planes is \(z_e\),
+with the individual slacks having opposite nonzero slopes. This gives the
+specified resolution. Every other support inequality at each old vertex
+is strict, so the listed local changes give the whole boundary. The new
+nonpentagons have only \(60^\circ,120^\circ\) angles and admit a dissection
+by clipping each acute tip with a small equilateral triangle. The remaining
+facets are equiangular pentagons.
+
+For the reverse implication, let an arbitrary realization of the abstract
+type have positive lengths \(L_e\). In the reference cut icosahedron
+described above every old edge has its natural direction. A proposed split
+edge between \(f,g\) has the direction of the original icosahedron edge
+\(uv\), oriented from the endpoint on the \(u\) cap towards the endpoint on
+the \(v\) cap. On each facet the cyclic order of these directions realizes
+its prescribed turns, including the two \(60^\circ\) exterior turns at
+the ends of a split. Thus the vector sum of the \(L_e\) along each facet
+vanishes also in these reference directions, by planar congruence of the
+direction lists. On the expanded sphere this edge assignment integrates
+to displacement vectors at the vertices, since facial boundaries generate
+its cycles. Start at the reference realization (both endpoints of each
+proposed split coincide there) and add a small positive multiple of those
+displacements. All facet normals are preserved. The original positive
+edges stay positive and each proposed split now has positive length in the
+specified direction. At a fivefold vertex the five triangle planes have
+the common integrated vertex. At each opened edge the two endpoint
+pentagons have strictly positive slack at the opposite endpoints because
+the edge points from the \(u\) cap towards the \(v\) cap. Every support
+strict elsewhere remains strict by continuity. This gives the requisite
+nearby realization irrespective of the normals of the given witness.
+
+The original sphere map determines all markings, including \(U\), by the
+two elementary combinatorial operations. The classes are the orbits of
+the support patterns under the icosahedral stabilizer of \(U\). A Q27
+triangle must avoid \(U\) and have exactly two of its edges open.
+The 120 symmetries give 82 orbits of subsets of the twelve vertices;
+57 leave an entire triangle available. Each of the 57 is nonempty:
+put \(b=0\), \(x=0\), and take \(a_u=0\) at the ends of one chosen edge of
+that triangle and \(a_u=1\) at all other retained vertices. Exactly two
+of its three edges open. For \(U=\varnothing\) these are precisely the
+circulation supports counted in \emph{Icosahedral circulations and the
+Q27 parquet belt}.
+\end{proof}
+
+An exact control with one uncut vertex has 37 vertices and 31 faces. Moving
+two triangle planes produces its Q27. It lies outside both the 32-face family
+and the vertex-cut construction with fixed triangle planes: the contact
+equations \(a_u+a_v=0\) on the eleven retained caps have rank eleven,
+which would force every opening to vanish. All supporting inequalities,
+polygon angles and the Q27 marking were checked over the real algebraic
+numbers. The orbit lists and control are recorded in
+\nolinkurl{q27-star-cores.json}, produced by
+\nolinkurl{parquet_sixty_q27_star_cores.py}.
+\end{document}

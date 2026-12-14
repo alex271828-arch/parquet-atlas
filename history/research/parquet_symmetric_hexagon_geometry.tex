@@ -1,0 +1,46 @@
+\section{Closure of the rectangular belt}
+Suppose all six seed vertices have state \((4,4)\).
+Every lateral face must be a rectangle, since the remaining
+nonconstant face words contain no right angle.
+At each vertex the common edge of its two lateral faces is
+perpendicular to both incident seed edges, hence perpendicular to
+the base plane. Opposite edges of each rectangle have the same
+length, so all six perpendicular edges have a common length
+\(h>0\). Their far endpoints give a translated copy of the entire
+boundary of \(S\).
+
+If one facet occupies the whole upper sector at a rim vertex, its
+two incident horizontal edges make its plane horizontal and
+supporting. The six vertical wall planes then confine the polyhedron
+to the right prism over \(S\) of height \(h\). The polyhedron contains
+this prism by convexity.
+
+Suppose instead that the upper facets split at every rim vertex.
+The two rectangular sectors there consume \(180^\circ\), so positive
+defect permits exactly two upper sectors. Write their angles as
+\(\alpha_a,\alpha_b\), ordered from the rim edge under consideration,
+and let \(\alpha_f\) be the angle between the two horizontal rim
+rays. Each of \(a,b\) belongs to \(\{3,4,5\}\), and strict convexity
+requires \(\alpha_f<\alpha_a+\alpha_b<\pi\).
+The inclination of the first upper facet, measured from the inward
+horizontal half-plane along that edge, has cosine
+\[
+ C(f,a,b)=\frac{\cos\alpha_b-\cos\alpha_f\cos\alpha_a}
+                 {\sin\alpha_f\sin\alpha_a}.
+\]
+Indeed this is the spherical cosine law at the horizontal rim ray.
+The same facet must give the same inclination at the two ends of a
+rim edge. At a \(3\)--\(12\) edge the acute end allows ordered
+pairs \((3,3),(3,4),(3,5),(4,3),(5,3)\), whereas the obtuse end
+allows only \((3,5),(5,3)\). The cosines at the latter end lie in
+\((0.286,0.287)\) and \((0.488,0.489)\). At the acute end the positive
+values are \(1/3,1/\sqrt{3}\), and a value in \((0.794,0.795)\);
+the remaining two are negative. The lists are disjoint, as the
+certificate also checks exactly. This forces the horizontal cap.
+
+Conversely every parquet representative of \(S\), extruded by any
+positive height, gives this type. A unit-height witness has a base with
+unit edges pointing in directions \(0,1,2,6,7,8\) in units of
+\(30^\circ\). Its dissection consists of a unit square with
+equilateral triangles attached to opposite sides. The two bases and
+six rectangles have 12 vertices, 18 edges and 8 facets.

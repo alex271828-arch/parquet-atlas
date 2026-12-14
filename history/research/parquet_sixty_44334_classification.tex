@@ -1,0 +1,136 @@
+\documentclass[10pt]{amsart}
+\usepackage[hmargin=0.95in,vmargin=0.82in]{geometry}
+\usepackage{booktabs}
+\title{The degree pattern \(44334\) in residual pass \(B\)}
+\date{}
+\begin{document}
+\maketitle
+
+Exactly \(11{,}350\) unmarked parquet-polyhedron types contain a face
+\(B=(3,6,6,6,6)\) with vertex degrees \(44334\) in the residual
+classification. Of these, \(436\) enter the catalogue for the first
+time. Reflections are identified. The only permitted nonconstant face
+words are \(B,(3,3,6,6),(3,6,3,6)\), and each label \(k\) represents
+the face angle \(\pi-2\pi/k\). The residual equiangular labels are
+\(3,4,5,6,8,10,12,16,20\).
+
+\begin{center}
+\begin{tabular}{crrrrrr}
+\toprule
+&\multicolumn{2}{c}{First layers}&\multicolumn{2}{c}{Unmarked cores}&\multicolumn{2}{c}{PP types}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Belt & Positive disk & On a closed PP & Angular & Realizable opening & Total & New\\
+\midrule
+1 & 0 & 0 & 0 & 0 & 0 & 0\\
+2 & 105 & 3 & 2 & 2 & 3 & 2\\
+3 & 0 & 0 & 0 & 0 & 0 & 0\\
+4 & 30 & 8 & 147 & 147 & 11,279 & 429\\
+5 & 105 & 4 & 43 & 15 & 66 & 3\\
+6 & 28 & 2 & 4 & 2 & 2 & 2\\
+\midrule
+All & 268 & 17 & 196 & 166 & 11,350 & 436\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{The marked disk}
+Number the seed vertices \(0,\ldots,4\) starting at its acute corner.
+For reproducibility, the table gives the sequence of exterior sectors
+at each vertex, read from the incoming edge to the outgoing edge.
+\begin{center}
+\begin{tabular}{clllll}
+\toprule
+Belt & At \(0\) & At \(1\) & At \(2\) & At \(3\) & At \(4\)\\
+\midrule
+1&\(3,3,4\)&\(4,3,3\)&\(3,10\)&\(10,3\)&\(3,4,3\)\\
+2&\(3,3,4\)&\(4,3,3\)&\(6,5\)&\(5,6\)&\(3,4,3\)\\
+3&\(3,4,4\)&\(4,3,3\)&\(3,10\)&\(10,3\)&\(3,5,3\)\\
+4&\(3,4,4\)&\(4,3,3\)&\(6,5\)&\(5,6\)&\(3,5,3\)\\
+5&\(3,4,6\)&\(3,3,4\)&\(4,5\)&\(5,4\)&\(4,3,3\)\\
+6&\(3,5,3\)&\(3,3,4\)&\(4,5\)&\(5,4\)&\(4,3,3\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The two adjacent trivalent corners determine the folds along their
+three incident seed edges. Starting there, propagation through the
+quadrivalent corners and exact matching on the remaining edge give
+eleven oriented belts. Only belt 6 is reflection-invariant.
+Belts 1 and 3 fail the vertex-link test on the outside of the first layer.
+For each of the remaining 268 assignments we have exact side lengths
+and strict support for its nine distinct facets. An independent
+check excludes every additional identification of disk vertices,
+including 56 pairs on belt 6 for which identifying the two vertices
+contradicts positive edge lengths.
+
+\section*{Why the marked belt survives contraction}
+Contract simultaneously every ordinary edge, meaning an edge between
+two \(6\)-sectors at both ends whose endpoint stars are both \((5,6,6)\).
+In the normal fan this deletes a diagonal between two adjacent
+spherical triangles. The merged spherical cell is strictly convex.
+The deletion keeps all facet normals and all retained edge directions;
+the resulting core can be used even when it has no all-positive
+realization before reopening.
+
+On belts 2 and 4, the shared edge of the two trivalent seed corners
+borders a pentagon. At either end, the possible \(6\)--\(6\) edge
+instead leads to a quadrivalent seed vertex. On belts 5 and 6, each
+trivalent seed corner has star \((4,5,6)\). Thus no ordinary edge
+meets the marked \(B\). Conversely a new \(B\) obtained by splitting
+a corner of a quadrilateral would have consecutive trivalent sectors
+\((5,6),(6,5)\) across its new edge. None of the six rows has that
+pair in that order. Nor can the acute corner of any marked \(B\)
+open: its exterior sectors would have to be \((5,3,5)\).
+Membership in any of the six angular belts therefore survives every
+admissible opening of its core. The words on adjoining panels can change.
+
+Seven first layers of belt 2 and four of belt 4 admit an optional
+ordinary edge on their outer rim. Each has exactly one such edge.
+This gives 279 restrictions of contraction on the 268 disks. Reopening
+each restriction recovers the original disk, including its incidences.
+For each resulting root we extended a boundary edge with the smallest
+finite list of admissible folds and face words. Two traversal orders
+gave the same 207 closed marked frames. Neither left an undetermined
+rim. Removing markings gives 196 angular cores. The forward and reverse
+trees used 11,331 and 11,416 nodes respectively.
+
+\section*{Lengths and catalogue reconciliation}
+On each framed core, a subset of admissible alternating
+\((3,5,3,5)\) sites specifies the ordinary edges to reopen. The
+opposite affected faces must prescribe opposite unit tangents for an
+inserted edge. Give each retained edge and each reopened edge one
+positive shared length, and require the oriented edge vectors to sum
+to zero around every face. On the complete convex fan, integration
+of these vectors yields a convex polyhedron. Every mixed face in the
+residual palette has only \(60^\circ\) and \(120^\circ\) angles.
+Cutting sufficiently small disjoint equilateral triangles at its acute
+corners leaves an equiangular hexagon. Thus the positive solutions
+give parquet representatives without prescribing a representative for
+any adjoining face.
+
+Direct expansion and reversal of the local contractions agree on all
+276 marked opening choices. Nineteen first layers occur on angular
+closures. Exactly two fail the global length test: layer 42 of belt 5
+and layer 4 of belt 6. Each has one closed angular map and no opening
+sites. In the respective 19- and 15-facet maps, an exact linear
+combination of the face-closure rows gives \(\ell_{\{3,4\}}=0\)
+on the marked pentagon. Both positive belt-6 types have independently
+checked spatial coordinates.
+
+Removal of all ordinary edges recovers the unique maximal core.
+Within each core we quotient its feasible opening sets by the full
+angle-preserving map automorphism group. Counting with Boolean
+decision diagrams and independently with explicit finite sets of
+opening masks agrees on each core and first layer. The four
+nonempty belts have disjoint sets of cores. A type may carry
+several first layers of the same belt.
+
+Of the \(11{,}350\) closed types, \(10{,}794\) already occur at a
+\(B\) of smaller degree pattern (at most two quadrivalent corners and
+all others trivalent). A further \(120\) occur in pattern \(43443\),
+all on its belt 5. This leaves \(436\) new types from \(148\) cores.
+Direct readings recovered all \(1{,}336\) positive explicit controls
+in the earlier finite archives. A separate reading of the previously
+classified core families checked the intersections with \(Q27\),
+\(43334\) and \(43443\).
+\end{document}

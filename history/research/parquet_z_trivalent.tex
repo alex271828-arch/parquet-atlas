@@ -1,0 +1,129 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,margin=.85in,top=.72in,bottom=.7in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,xcolor,microtype}
+\definecolor{ink}{HTML}{173141}
+\definecolor{teal}{HTML}{006862}
+\color{ink}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\head}[1]{\par\smallskip{\sffamily\large\bfseries\color{teal}#1}\par}
+\newcommand{\sectionlabel}[1]{{\small\sffamily\bfseries\color{teal}PASS Z\quad /\quad #1}\par}
+\newcommand{\bigt}[1]{{\sffamily\bfseries\fontsize{21}{25}\selectfont #1}\par}
+\begin{document}
+\sectionlabel{TRIVALENT BELTS}
+\bigt{The four corners of a marked trapezoid}
+Let $Z$ have angles $120^\circ,120^\circ,60^\circ,60^\circ$ in that order.
+Mark its short base and identify reflections exchanging its endpoints.
+All four marked corners are trivalent. Outer vertices may have higher degree.
+After the earlier passes, the available faces are $Z$, the parallelogram
+$A=(3,6,3,6)$ and the equiangular polygons $C_j=j^j$.
+The ordinary alphabet for a closed PP, outside the four standard infinite families, is
+$S=\{3,4,5,6,8,10,12,16,20\}$ by the project's large-face and odd-face exclusions.
+\head{The finite census}
+\begin{center}\begin{tabular}{@{}lrrr@{}}\toprule
+Angular test & Oriented & Reflection-fixed & Up to reflection\\\midrule
+Four admissible trivalent stars & 1,960,000 & 1,400 & 980,700\\
+A face word along each edge & 1,539 & 231 & 885\\
+Equal folds at both ends of every edge & 32 & 28 & 30\\\bottomrule
+\end{tabular}\end{center}
+A corner entry $(p,q)$ records the angles of the incoming and outgoing panels,
+by their labels, where $\alpha_j=\pi-2\pi/j$. A star survives when its largest angle is
+smaller than the sum of the other two and its perimeter is below $2\pi$.
+Fold comparisons use interval separation and exact cyclotomic arithmetic.
+
+The 30 belts admit 116 assignments of full neighboring face words up to
+reflection. At the far ends of the spokes, 86 assignments have a convex
+completion of each local spherical link with sectors from $S$. Of these,
+66 have positive lengths closing all five faces with shared edge lengths,
+distributed over 28 belts. Each planar closure is a homogeneous linear
+system over the real algebraic numbers. Side lengths vary throughout the test.
+A surviving assignment can still fail when the exposed boundary is completed.
+\head{The unbounded family}
+For unrestricted labels the angular answer consists of 28 isolated belts
+and the family
+\[
+ U(m)=\big((3,m),(m,3),(6,m),(m,6)\big),\qquad m\ge4.
+\]
+The proof on page~3 reduces the finite part to a scan through label~11.
+At the historical cutoff 60 this gives $28+57=85$, agreeing belt for belt
+with the earlier nineteen-word survey after changing the root.
+The global face exclusions leave 22 isolated possibilities, $U(4),U(5)$,
+and $U(m)$ for every even $m\ge6$. Eight members of $U$ occur in the table
+on page~2. Beyond $S$, exactly the doubly clipped $(m/2)$-antiprism can
+contain such a trivalent $Z$. In a singly clipped antiprism both corners on
+the old base are quadrivalent, and in an ordinary prism or antiprism of the
+standard families every face is equiangular.
+
+In $U(m)$ the folds along the short and long bases have cosines of opposite
+sign and equal magnitude, by the trivalent cosine formula. The base edges
+are parallel and the folds are supplementary, so both neighboring base
+faces lie in parallel supporting planes for every representative.
+\newpage
+\sectionlabel{CATALOGUE}
+\bigt{The 30 angular belts}
+The first two corners lie on the short base. The last two lie on the long base.
+The counts $W,L,P$ are full face-word assignments, assignments passing all
+outer-spoke links, and assignments also admitting positive side lengths.
+Each column identifies reflection in the marked trapezoid.
+\begin{center}\small\renewcommand{\arraystretch}{1.07}
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}rccccrrr@{}}\toprule
+Belt & $120^\circ$ & $120^\circ$ & $60^\circ$ & $60^\circ$ & $W$ & $L$ & $P$\\\midrule
+1 & $(3,4)$ & $(4,3)$ & $(3,3)$ & $(3,3)$ & 6 & 3 & 2\\
+2 & $(3,4)$ & $(4,3)$ & $(6,4)$ & $(4,6)$ & 3 & 3 & 2\\
+3 & $(3,5)$ & $(5,3)$ & $(6,5)$ & $(5,6)$ & 3 & 3 & 3\\
+4 & $(3,6)$ & $(3,4)$ & $(4,3)$ & $(6,6)$ & 8 & 8 & 2\\
+5 & $(3,6)$ & $(6,3)$ & $(3,4)$ & $(4,3)$ & 6 & 4 & 3\\
+6 & $(3,6)$ & $(6,3)$ & $(6,6)$ & $(6,6)$ & 12 & 12 & 11\\
+7 & $(3,8)$ & $(8,3)$ & $(6,8)$ & $(8,6)$ & 3 & 1 & 1\\
+8 & $(3,10)$ & $(10,3)$ & $(3,5)$ & $(5,3)$ & 3 & 0 & 0\\
+9 & $(3,10)$ & $(10,3)$ & $(6,10)$ & $(10,6)$ & 3 & 1 & 1\\
+10 & $(3,12)$ & $(12,3)$ & $(6,12)$ & $(12,6)$ & 3 & 1 & 1\\
+11 & $(3,16)$ & $(16,3)$ & $(6,16)$ & $(16,6)$ & 3 & 1 & 1\\
+12 & $(3,20)$ & $(20,3)$ & $(6,20)$ & $(20,6)$ & 3 & 1 & 1\\
+13 & $(4,3)$ & $(3,4)$ & $(4,3)$ & $(3,4)$ & 4 & 2 & 2\\
+14 & $(4,4)$ & $(4,4)$ & $(4,4)$ & $(4,4)$ & 1 & 1 & 1\\
+15 & $(4,5)$ & $(5,4)$ & $(4,5)$ & $(5,4)$ & 1 & 1 & 1\\
+16 & $(4,6)$ & $(3,6)$ & $(3,3)$ & $(6,4)$ & 8 & 8 & 2\\
+17 & $(4,6)$ & $(6,4)$ & $(4,6)$ & $(6,4)$ & 4 & 4 & 4\\
+18 & $(4,8)$ & $(8,4)$ & $(4,8)$ & $(8,4)$ & 1 & 1 & 1\\
+19 & $(4,10)$ & $(10,4)$ & $(4,10)$ & $(10,4)$ & 1 & 1 & 1\\
+20 & $(5,4)$ & $(4,5)$ & $(5,5)$ & $(5,5)$ & 1 & 1 & 1\\
+21 & $(5,6)$ & $(6,5)$ & $(5,10)$ & $(10,5)$ & 2 & 2 & 2\\
+22 & $(6,3)$ & $(3,6)$ & $(3,3)$ & $(3,3)$ & 12 & 7 & 4\\
+23 & $(6,3)$ & $(3,6)$ & $(6,4)$ & $(4,6)$ & 6 & 5 & 5\\
+24 & $(6,4)$ & $(4,6)$ & $(3,4)$ & $(4,3)$ & 3 & 3 & 2\\
+25 & $(6,4)$ & $(4,6)$ & $(6,6)$ & $(6,6)$ & 6 & 6 & 6\\
+26 & $(6,5)$ & $(5,6)$ & $(3,5)$ & $(5,3)$ & 3 & 1 & 1\\
+27 & $(6,5)$ & $(5,6)$ & $(6,10)$ & $(10,6)$ & 3 & 3 & 3\\
+28 & $(8,4)$ & $(4,8)$ & $(8,8)$ & $(8,8)$ & 1 & 1 & 1\\
+29 & $(10,3)$ & $(3,10)$ & $(10,5)$ & $(5,10)$ & 2 & 0 & 0\\
+30 & $(10,4)$ & $(4,10)$ & $(10,10)$ & $(10,10)$ & 1 & 1 & 1\\
+\midrule
+ & & & & Total & 116 & 86 & 66\\\bottomrule
+\end{tabular*}\end{center}
+Belts 8 and 29 already fail at the far ends of the spokes.
+In increasing order of $m$, the eight entries belonging to $U(m)$
+are belts 2, 3, 6, 7, 9, 10, 11 and 12.
+
+As controls, belt 14 with four rectangles occurs on a right prism over $Z$.
+Belt 22 with a triangle on each base and a trapezoid on each leg closes
+as a regular tetrahedron cut at one vertex. Belts 1 and 5 each admit a
+closed triangular-prism map with two trapezoids, one rectangle and two
+equilateral triangles. The rectangle joins the short bases of the
+trapezoids in belt 1 and the long bases in belt 5.
+\newpage
+\sectionlabel{LARGE-LABEL PROOF}
+\bigt{Why a finite scan suffices}
+\input{parquet_z_trivalent_unbounded.tex}
+\head{The two failed outer links}
+Belt 8 has a decagon on the short base and a pentagon on the long base.
+Each leg can carry a triangle or a $Z$. A triangle forces consecutive
+outer sectors $(10,3,5)$ with distinct end rays and only $48^\circ$ remaining.
+With two trapezoids an outer chain $(10,6)$ leaves a gap of $72^\circ$ and
+an angular budget of $96^\circ$. Every sector is at least $60^\circ$ and
+no available sector equals $72^\circ$.
+
+Belt 29 has a decagon on each leg and a pentagon on the long base. A triangle
+on the short base forces $(10,3,10)$ with distinct end rays and only
+$12^\circ$ left. A trapezoid forces the same forbidden $(10,6)$ gap.
+\end{document}

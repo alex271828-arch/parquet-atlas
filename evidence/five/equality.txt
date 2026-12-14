@@ -1,0 +1,168 @@
+Python 3.10.2 python-flint 0.9.0
+
+Checking hh_small_check.py
+All comparisons verified.
+
+Checking hh_apex_check.py
+HH at two apices, terminal rectangles: 66
+
+Checking identities.py
+Independent dot-product test, terminal boxes: 156
+
+Checking ../mixed_fold/verify.py
+Python 3.10.2 python-flint 0.9.0
+
+Checking z_large_leg_check.py
+Checked the short-base inequalities.
+a(q=x) [20.4832288471517831122030690056254422633627128 +/- 5.32e-44] eta(x) [30.9008741726516607330667719070402893928892974 +/- 5.84e-44] ell(20.5) [34.5927057661772641650011083252959602363588175 +/- 1.62e-44] fixed point [24.331958570883294700891748902678358100283353869 +/- 8.80e-46]
+
+Checking middle_all_check.py
+Counter({'next': 2693, 'K': 891, 'mprime': 748, 't': 238, 'A': 32}) 4602
+
+Checking mixed_h.py
+H. Upper bounds at the putative second apex 43
+H. Ordinary tip continuation 35132
+
+Checking ../apex/a_check.py
+C,C. Upper section 86
+C,C. Lower section 10
+B,C. All comparisons passed.
+
+Checking cc_check.py
+k and h at 16 [30.3547025249832305902 +/- 5.34e-20] [21.82531959774006379382 +/- 6.39e-21]
+k and h at 19 [24.2898259229338835052 +/- 2.42e-20] [24.35153642871885793502 +/- 5.06e-21]
+ell at 8.12 [60.6176510642896544559 +/- 5.53e-20] and q_E at 19 [60.8944472409563624801 +/- 4.25e-20]
+
+Checking zt_check.py
+ZT. Both constant comparisons passed.
+
+Checking zz_check.py
+Z,Z. Certified intervals 1624
+
+Checking opposite_check.py
+Q bound Counter({'p': 67}) 67
+E test Counter({'E': 36, 'No': 5, 'next': 5}) 46
+
+Checking ../contraction/further/verify.py
+Python 3.10.2 python-flint 0.9.0
+
+Running angle_check.py
+Verified the pentagon-cycle inequalities and grouped triangle bounds.
+
+Running exceptional_check.py
+All numerical inequalities checked.
+
+Running extension_check.py
+Checked the two inequalities at U.
+
+Running local_check.py
+All local fold identities and numerical inequalities checked.
+
+Running A_check.py
+Verified the numerical comparisons for the parallelogram and U lemmas.
+
+Running E3_check.py
+All three exceptional-link estimates passed.
+
+Running GG_check.py
+24760
+
+Running UZ_check.py
+37 47 22 41 limits [22.4184678013922705942 +/- 4.39e-20] [40.1203761719206059455 +/- 8.16e-20] [-0.5837949612247079428435 +/- 1.02e-23]
+47 53 19 48 limits [19.36548740449638684488 +/- 8.56e-21] [47.7322892232241993184 +/- 5.44e-20] [-0.5362885079208954087345 +/- 5.52e-23]
+53 56 17 52 limits [18.29409822806731613674 +/- 8.59e-21] [51.3532264557937428255 +/- 5.10e-20] [-0.5124783000483056036468 +/- 2.27e-23]
+56 57 16.500000000000000000000 53 limits [17.98299339049352266237 +/- 5.68e-21] [52.5420118713361953230 +/- 6.71e-20] [-0.50650652485031269678085 +/- 7.40e-24]
+57 59 10 55 limits [17.41826222529922116684 +/- 5.84e-21] [54.8972880902769180709 +/- 8.11e-20] [-0.5645343217678860803331 +/- 5.04e-23]
+boxes 187
+59 64 7 61 limits [16.27905231353970166319 +/- 7.84e-21] [60.6827221167341843019 +/- 7.63e-20] [-0.5295148884494839572226 +/- 3.02e-23]
+boxes 297
+
+Running apex_check.py
+35132
+105
+13
+
+Running bases_check.py
+Two lower E ends 62 intervals
+Two lower G ends 12491 boxes
+
+Running cah_check.py
+1464
+1
+14
+1
+3
+
+Running hh_check.py
+HHmore and preliminary comparisons: 861 boxes
+Excluding a triangle across the long base
+925 0
+Testing a second H on the common edge of the triangles
+103 boxes
+Testing the two trapezoids
+4621 0
+Exceptional apex on triangle against long base
+649 0
+All HH tests passed.
+
+Running m_check.py
+48800
+
+Running pn_check.py
+PNPPN 87906 intervals
+
+Running short_check.py
+Checked the short-base inequalities.
+
+Running special_check.py
+Verified both propagation and exceptional-link numerical comparisons.
+
+Checking the rectangular case
+cells 256, rows 914, cycle 346, ordinary 18, exceptional 328, unique R 264, fixed 104
+edge profiles 0 0 4 0, rows 28
+edge profiles 0 0 5 0, rows 28
+edge profiles 1 0 4 0, rows 8
+edge profiles 1 0 5 0, rows 8
+edge profiles 2 0 4 0, rows 8
+edge profiles 2 0 5 0, rows 8
+edge profiles 3 0 4 0, rows 4
+edge profiles 3 0 5 0, rows 4
+edge profiles 5 0 4 0, rows 4
+edge profiles 5 0 5 0, rows 4
+
+
+All checks completed in 28.58 seconds.
+Mixed fold checks complete in 32.93 seconds.
+
+Checking ../apex/verify.py
+Python 3.10.2 python-flint 0.9.0
+
+Checking a_check.py
+C,C. Upper section 86
+C,C. Lower section 10
+B,C. All comparisons passed.
+
+Checking z_check.py
+K 22 22 [-0.7875165286155818164926 +/- 4.29e-23]
+K 42 19 [-0.6083595267699986594790 +/- 4.97e-23]
+K 30 30 [-0.61826905283832898507279 +/- 8.69e-24]
+K 11 57 [-0.5278175962588976670681 +/- 5.21e-23]
+E fold [72.7111890684302587989 +/- 4.76e-20] three-sector dot [0.128388585914639275697 +/- 6.63e-22]
+Z. Lower interval 1
+Z. Upper interval 23
+
+Checking classification.py
+J2: p=1, u=1, sum=2
+J11: p=1, u=6, sum=7
+J34: p=12, u=0, sum=12
+J48: p=12, u=0, sum=12
+J58: p=11, u=1, sum=12
+J59: p=10, u=2, sum=12
+J60: p=10, u=2, sum=12
+J61: p=9, u=3, sum=12
+J62: p=2, u=2, sum=4
+J63: p=3, u=0, sum=3
+J64: p=3, u=0, sum=3
+All 92 Johnson solids checked.
+All local inequalities and the Johnson list check passed.
+All checks passed in 33.52 seconds.

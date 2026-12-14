@@ -1,0 +1,261 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,left=.84in,right=.84in,top=.71in,bottom=.65in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,tikz,microtype,amssymb}
+\usepackage[hidelinks,pdftitle={Beveled icosahedral cuts. Parameters, realizations and counts}]{hyperref}
+\definecolor{ink}{HTML}{172F43}
+\definecolor{sea}{HTML}{006A68}
+\definecolor{line}{HTML}{406479}
+\definecolor{pale}{HTML}{D4EDEE}
+\definecolor{wine}{HTML}{993A52}
+\definecolor{coral}{HTML}{F7B7B4}
+\definecolor{amber}{HTML}{AD4E15}
+\color{ink}\pagestyle{empty}\raggedbottom
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.12}
+\newcommand{\banner}[2]{{\sffamily\bfseries\color{sea}\small PARQUET ATLAS\quad /\quad BEVELED ICOSAHEDRAL CUTS\hfill #1 OF 5}\par
+{\sffamily\bfseries\fontsize{21}{24}\selectfont #2\par}}
+\newcommand{\sub}[1]{\par\medskip{\sffamily\bfseries\large\color{sea}#1}\par\nobreak}
+\newcommand{\ft}[1]{{\sffamily\bfseries\color{sea}#1}}
+\newcommand{\ed}[1]{\texttt{#1}}
+\newcommand{\ph}{\varphi}
+\newcommand{\R}{\mathbb R}
+\newcommand{\I}{\mathcal I}
+\begin{document}
+\thispagestyle{empty}
+\banner{1}{Beveled icosahedral cuts}
+The full construction gives \textbf{1,094,453 types on 1,003 cores}. Of these, the branch indexed by pass \(B\) contains 1,094,436 types on 986 cores. The other 17 have no pentagon contacts. They occur in the census in passes \(C_6\) and \(Z\).
+
+\sub{Three marks on one icosahedron}
+Let \(\I=(V,E,F)\) be the regular icosahedron. Write \(E(X)\) for the edges with both ends in \(X\). The parameters are
+\[
+\boxed{\quad S\subseteq V,\qquad
+ \varnothing\ne M\subseteq E(V\setminus S)\ \text{a matching},\qquad
+ O\subseteq E(S).\quad}
+\]
+The triple must pass the realization test on page 3. A type records the incidence map of maximal facets with their cyclic angles. Edge lengths are auxiliary.
+
+\ft{1. Cut the vertices in \(S\).} Intersect the five edges at each chosen vertex with their midpoint plane and remove the tip. Each cut gives an equiangular pentagon. The twenty original faces leave twenty remnants. Two pentagons meet at a vertex precisely on an old edge in \(E(S)\).
+
+\ft{2. Bevel the edges in \(M\).} Both ends of each selected edge are uncut fivefold tips. No two selected edges share an end. Widen each edge to a rectangle. At each tip three of the five sectors do not border the edge. Split the middle one into two \(120^\circ\) corners. Each new vertex has cyclic angles \(90^\circ,60^\circ,60^\circ,120^\circ\), up to reversal.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.89cm,line width=.85pt,draw=line,line cap=round,line join=round]
+\foreach \s in {-1,1}{
+ \foreach \x/\y in {1.1/.98,1.1/-.98,2.03/.57,2.03/-.57}
+   \draw (\s*.65,0)--(\s*\x,\y);
+ \fill[ink] (\s*.65,0) circle (1.8pt);}
+\draw[wine,line width=2.2pt] (-.65,0)--(.65,0);
+\node[font=\small\sffamily] at (0,-1.39) {One edge between two tips};
+\draw[->,line width=1.1pt] (2.45,0)--(3.8,0);
+\begin{scope}[xshift=6.25cm]
+\filldraw[fill=coral,draw=wine,line width=1.3pt] (-.8,-.33) rectangle (.8,.33);
+\foreach \s in {-1,1}{
+  \foreach \t in {-1,1}{
+    \draw (.8*\s,.33*\t)--(1.1*\s,.98*\t);
+    \draw (.8*\s,.33*\t)--(2.03*\s,.57*\t);
+    \fill[ink] (.8*\s,.33*\t) circle (1.55pt);}
+  \draw[wine,line width=1.7pt] (.8*\s,-.33)--(.8*\s,.33);}
+\node[font=\small\sffamily] at (0,-1.39) {Four vertices and one rectangle};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\ft{3. Open the contacts in \(O\).} Separate the two pentagons at each chosen contact. Join their new vertices by an edge shared by the two incident remnants. In each remnant one \(60^\circ\) corner becomes two \(120^\circ\) corners. A contact outside \(O\) stays closed. The pair \((S,M)\) specifies the core even when a realization requires some openings.
+
+\sub{What the parameters determine}
+Put \(k=|S|\), \(b=|M|\), \(m=|E(S)|\) and \(r=|O|\). The numbers of vertices, edges and faces are
+\[
+ (f_0,f_1,f_2)=(12+4k-m+2b+r,\ 30+5k-m+3b+r,\ 20+k+b).
+\]
+Each bevel adds two vertices, three edges and one face. Each opening adds a vertex and an edge. For any old triangle \(f\), let \(c=|S\cap f|\), let \(d\) count tips whose middle sector splits in \(f\), and let \(s\) count opened edges of \(f\). Its remnant has
+\[
+ a=3-c-d+\binom c2-s
+ \quad\text{acute corners and}\quad 6-a\quad\text{sides}.
+\]
+The other corners are \(120^\circ\). Indeed, \(3-c-d\) old acute corners persist, and each of the \(\binom c2-s\) closed contacts contributes one more.
+
+\sub{The limiting case}
+The bound \(k+2b\le12\) counts the old vertices used for cuts and bevel ends. At equality with \(b=6\) every vertex belongs to a bevel. There are no cuts and no openings. In the labelling of page 2 the two realizable matchings up to symmetry are
+\[
+\begin{array}{ll}
+ Z & \{\ed{07},\ed{18},\ed{26},\ed{3B},\ed{49},\ed{5A}\},\\
+ C_6 & \{\ed{07},\ed{13},\ed{28},\ed{49},\ed{5B},\ed{6A}\}.
+\end{array}
+\]
+
+\newpage
+\banner{2}{A list without repetitions}
+Let \(G=\operatorname{Aut}(\I)\), the full group of order 120, including reflections. It acts simultaneously on all three marks. The parameter space is
+\[
+ \boxed{\ \{(S,M,O)\text{ as on page 1 satisfying the test on page 3}\}/G.\ }
+\]
+For a direct enumeration choose \(S\) modulo \(G\), then \(M\) modulo \(G_S\), then \(O\) modulo \(G_{S,M}\). Subscripts denote setwise stabilizers. In particular an operation moving a bevel cannot identify two openings of a fixed marked core.
+
+\sub{Why the marks are recoverable}
+Every rectangle is recognizable by its four right angles. Each of its two end edges borders a remnant with two \(120^\circ\) corners at that edge. On the other two sides both adjoining corners are \(60^\circ\). Collapse the ends, undo the two split corners and identify the two remaining sides. This recovers the original edge and marks it. The distinction uses angles, so it also works for a square. Disjoint tips allow all rectangles to be undone.
+
+The equiangular pentagons now identify the cut vertices. The remaining fivefold tips identify the uncut vertices. For each edge between remnants, read each endpoint as its incident pentagon or as an uncut tip. This recovers an old edge. Those with two cut ends give \(O\). Add the edges for pairs of pentagons that meet at a point. This recovers \(\I\), with \(S,M,O\), so every isomorphism of outputs comes from an element of \(G\).
+
+\sub{Labelling and the three opening rules}
+Put \(\ph=(1+\sqrt5)/2\). In each row the three labels denote the vector shown and its successive left cyclic shifts, all divided by two. The edges have unit length.
+\begin{center}
+\begin{tabular}{@{}ll@{\qquad\qquad}ll@{}}
+\ed{0 1 2}&\((0,1,\ph)\)&\ed{3 4 5}&\((0,1,-\ph)\)\\
+\ed{6 7 8}&\((0,-1,\ph)\)&\ed{9 A B}&\((0,-1,-\ph)\)
+\end{tabular}
+\end{center}
+Order vertices from \ed{0} to \ed{B} and edges lexicographically. For each set use the sum of \(2^i\) over its indices, starting at zero. Minimize the three masks lexicographically under one common symmetry. The register uses these representatives.
+
+\begin{center}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+Rule&Condition on \(O\) for a retained core&Cores&Types\\\midrule
+Free & Any subset of \(E(S)\) &903&353,632\\
+Balance & Meet both \(P,N\) or meet neither &51&660,597\\
+Required & Meet \(P\) &49&80,224\\\midrule
+Total&&\textbf{1,003}&\textbf{1,094,453}\\\bottomrule
+\end{tabular*}
+\end{center}
+To meet a set means to select at least one of its edges. In the balance rule the two counts may differ. Contacts outside the named sets are free. Every retained core allows all its contacts to open. Exactly 49 cores require a nonempty opening.
+
+\sub{One cut set, three outcomes}
+\begin{minipage}[c]{.26\linewidth}\centering
+\begin{tikzpicture}[line width=1.5pt,line cap=round,x=1.13cm,y=1.13cm]
+\coordinate (a) at (0,-.67);\coordinate(b) at (0,.67);
+\coordinate (c) at (-1.16,0);\coordinate(d) at (1.16,0);
+\draw[line](a)--(b);
+\draw[sea] (a)--(c) (b)--(d);
+\draw[amber,dashed] (a)--(d) (b)--(c);
+\foreach \p/\t/\l in {a/0/below,b/2/above,c/1/left,d/6/right}
+{\fill[ink] (\p) circle (2pt) node[\l] {\t};}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.71\linewidth}
+For \(S=\ed{0126}\), write \(\textcolor{sea}{P=\{\ed{01},\ed{26}\}}\) and
+\(\textcolor{amber}{N=\{\ed{06},\ed{12}\}}\). Contact \ed{02} is free. With just one bevel,
+\begin{itemize}\setlength\itemsep{2pt}
+\item \ed{38} forces zero width and is impossible.
+\item \ed{48} gives balance. The 20 labelled patterns give 14 types.
+\item \ed{39} requires a hit on \(P\). All 24 patterns are distinct.
+\end{itemize}
+\end{minipage}
+
+\newpage
+\banner{3}{An exact realization test}
+The following homogeneous linear system decides a proposed triple. Its coefficients lie in \(\mathbb Q(\sqrt5)\). In particular, no numerical search for a spatial embedding is needed.
+
+\sub{Supporting planes}
+Use the coordinates \(p_u\) on page 2 and give the old triangle \(f=uvw\) the outward normal \(n_f=(p_u+p_v+p_w)/(1+\ph)\). Use \(p_u\) for the cut at \(u\). At \(uv=f\cap g\) one has \(p_u+p_v=n_f+n_g\), by the coordinates and edge transitivity. Use this sum for the normal of a bevel at \(uv\).
+
+Let \(b_f\) and \(a_u\) be changes in the supporting heights of the old triangles and cuts from the midpoint construction. These variables have either sign. Introduce a positive width parameter \(w_e\) for each \(e\in M\). For each ordinary contact impose
+\begin{equation}
+ z_{uv}=a_u+a_v-b_f-b_g,\qquad
+ z_e>0\ (e\in O),\qquad z_e=0\ (e\in E(S)\setminus O).
+\end{equation}
+At an uncut \(u\) list the neighbors \(r_0,\ldots,r_4\) cyclically. For a matched tip take \(ur_0=e\in M\), put \(w=w_e\), and otherwise take any start and put \(w=0\). Write \(f_i=ur_i r_{i+1}\) with indices modulo five. For some \(q_u\in\R^3\) require
+\begin{equation}
+ b_{f_i}=n_{f_i}\cdot q_u + \tfrac12 w\,s_i,\qquad
+ (s_0,\ldots,s_4)=(1,\ph,0,\ph,1).
+\end{equation}
+Both ends of a bevel use the \emph{same} \(w_e\). The bevel plane's height changes by \(b_{f_0}+b_{f_4}-w_e\) from the sum of the two original heights. Equations (1) and (2), with the specified signs, are necessary and sufficient.
+
+\sub{Why a solution gives a realization}
+Scale all changes by a sufficiently small \(\varepsilon>0\). At a contact, the two cut-plane slacks on the intersection line of \(f,g\) sum to \(\varepsilon z_e\), with opposite nonzero slopes. They therefore leave a point or a segment in the prescribed direction.
+
+At a matched tip let \(d=n_{f_0}-n_{f_4}\). The two replacement vertices are
+\[
+ p_u+\varepsilon\bigl(q_u\pm w_e d/\|d\|^2\bigr).
+\]
+The regular pentagon of normals gives \(2n_{f_i}\cdot d/\|d\|^2=(1,\ph,0,-\ph,-1)_i\).
+The plus point lies on \(f_0,f_1,f_2\), the minus point on \(f_2,f_3,f_4\), and both lie on the bevel plane. The other local inequalities are strict. The common width is \(2\varepsilon w_e/\|d\|\). The sides parallel to the old edge are perpendicular to \(d\), and \(d\) is parallel to \(p_{r_2}-p_{r_3}\). Thus the new face is rectangular and both new corners in \(f_2\) are \(120^\circ\).
+
+In a section of the old normal cone, the midpoint between rays \(4\) and \(0\) joins the opposite vertex \(2\), dividing the pentagon into these two quadrilaterals. At an opening the old quadrilateral divides into two triangles. These local subdivisions cover the old cones. Simple vertices persist and all other inequalities stay strict for small \(\varepsilon\). This gives the asserted convex map. Trimming a small equilateral triangle from each acute corner of a remnant leaves an equiangular hexagon, giving a parquet dissection.
+
+\sub{Why every realization gives a solution}
+Transfer any realizing edge lengths to the oriented reference directions just described. On each face the successive turns agree with the prescribed angles, so its edge vectors sum to zero. Facial boundaries generate the cycle space on the sphere. The vectors integrate to vertex positions and give common face heights. At a bevel end take the midpoint displacement for \(q_u\) and half the separation times \(\|d\|\) for \(w_e\). The rectangle makes this value common to its two ends. Reading the cut-plane slacks gives (1), and the dot products above give (2). This argument allows a witness with other face normals.
+
+\newpage
+\banner{4}{From lengths to a finite rule}
+\sub{Eliminate the supports once per cut set}
+At each uncut vertex subtract the width term of (2), writing \(x_i=b_{f_i}-w s_i/2\). The five triangle normals have the form of a regular pentagon in a plane missing the origin. The height vectors \((n_{f_i}\cdot q)_i\) span the constant, cosine and sine modes of this pentagon. Thus (2) is equivalent to
+\[
+ x_{j+3}-\ph x_{j+2}+\ph x_{j+1}-x_j=0,\qquad j=0,1.
+\]
+The three modes solve this recurrence and are independent. For one computation per \(S\), allow a separate width on every edge of \(E(V\setminus S)\) and subtract the sum of the corresponding cyclic shifts of the profile in (2). Later set all widths outside \(M\) to zero.
+
+Eliminate \(b,a\) over \(\mathbb Q(\sqrt5)\), keeping contact columns before widths. The remaining equations are
+\[
+ Cw=0,\qquad\text{and possibly}\qquad L(z)=D(w).
+\]
+There is at most one independent equation involving \(z\). Indeed, setting widths to zero recovers the midpoint system. Of 82 cut patterns, 77 leave an edge available for a bevel. Exact reduction gives rank zero in the contact columns for 63 patterns and rank one for 14. In rank one \(L\) has both positive and negative coefficients.
+
+\sub{Decide the matching}
+Keep \(M\) precisely when \(W=\{w:Cw=0,\ w_e>0\text{ for }e\in M\}\) is nonempty, using only the selected width columns. To test this, enumerate the nonempty subsets of the at most six columns. Keep a subset if its restricted kernel is one-dimensional and has a strictly positive generator. These generators extended by zeros are the extreme rays of the nonnegative kernel cone. Indeed, a higher-dimensional kernel allows perturbations in both directions within the support. The cone is generated by its rays, as is seen by slicing it at \(\sum w_e=1\). Their supports must cover all columns, and if they do, their sum is strictly positive.
+
+\sub{Decide the openings}
+With no \(L\), all openings are free. Otherwise let \(P,N\) be the positive and negative coefficient sets of \(L\). The image \(D(W)\) is relatively open in its span and conical. Inspect \(D\) on the generators just found.
+\begin{center}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Values on the rays & \(D(W)\) & Allowed \(O\)\\\midrule
+All zero & \(\{0\}\) & Meet both \(P,N\) or neither\\
+Both signs & \(\R\) & Any subset\\
+Nonnegative, some positive & \((0,\infty)\) & Meet \(P\)\\
+Nonpositive, some negative & \((-\infty,0)\) & Meet \(N\)\\\bottomrule
+\end{tabular*}
+\end{center}
+For a hit on both sides, vary the positive magnitudes on each side independently. Their difference can have any sign or vanish. A one-sided hit gives exactly that side's strict sign. This proves the rules and shows that every feasible matching admits the full opening. The register calls the required side \(P\) in both one-sided cases.
+
+\ft{Example from page 2.} Put \(L=z_{01}+z_{26}-z_{06}-z_{12}\). For bevel \ed{39} the equation becomes \(L=w_{39}>0\). For \ed{48} it becomes \(L=0\). For \ed{38} a width equation forces \(w_{38}=0\). In the balance case the nonidentity symmetry fixes eight of the twenty labelled patterns, giving \((20+8)/2=14\) orbits.
+
+\newpage
+\banner{5}{Counting types and reconciling the census}
+\sub{One Burnside sum per core}
+For \(g\in H=G_{S,M}\), a fixed opening set is a union of cycles of \(g\) on \(E(S)\). Let
+\[
+ F_g(A)=\prod_{\substack{C\text{ a cycle}\\ C\cap A=\varnothing}}(1+t^{|C|}).
+\]
+This counts the fixed sets missing \(A\) by number of openings. Average the appropriate expression over \(H\). Its coefficient of \(t^r\) counts types with \(r\) openings.
+\[
+ \begin{array}{ll}
+ \text{Free}& F_g(\varnothing)\\
+ \text{Required}& F_g(\varnothing)-F_g(P)\\
+ \text{Balance}& F_g(\varnothing)-F_g(P)-F_g(N)+2F_g(P\cup N).
+ \end{array}
+\]
+\ft{Largest core.} Cut \ed{0123456789}, leaving adjacent tips \ed{A}, \ed{B}. Bevel \ed{AB}.
+There are 21 contacts, of which nine are free. The balance sets are
+\[
+ P=\{\ed{01},\ed{06},\ed{28},\ed{38},\ed{49},\ed{57}\},\qquad
+ N=\{\ed{02},\ed{07},\ed{18},\ed{39},\ed{48},\ed{56}\}.
+\]
+The identity fixes \(2^9(1+63^2)\) admissible subsets. Two symmetries exchange the sides and have twelve cycles each. The remaining one preserves both sides, with eleven cycles of which three lie on each side. Hence the number of types is
+\[
+ \frac{2^9(1+63^2)+2\cdot 2^{12}+2^5(1+7^2)}{4}=\boxed{510{,}608}.
+\]
+
+\sub{The boundary of the pass \(B\) branch}
+A \(B\) face has one \(60^\circ\) corner and four \(120^\circ\) corners. A core has a potential \(B\) face if some triangle on page 1 satisfies
+\(3-c-d\le1\le 3-c-d+\binom c2\).
+This concerns available contacts. A particular final type may first occur in a later pass.
+
+There are 2,356 orbits of pairs \((S,M)\). Of the 2,272 with a potential \(B\) face, 1,286 fail the width test. The other 986 agree with the archived pass \(B\) cores. They give 1,094,111 types in that pass and 325 later. Of the 84 pairs with no potential \(B\) face, 17 pass the width test. These have no contacts, hence give one type each.
+\begin{center}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+& Candidate & \multicolumn{2}{c}{Pass \(B\) branch} & Other & Full family\\
+\cmidrule(lr){3-4}
+Bevels & pairs & Cores & Types & types & types\\\midrule
+1 &312&246&1,004,742&3&1,004,745\\
+2 &770&430&84,311&4&84,315\\
+3 &822&254&5,181&4&5,185\\
+4 &384&51&195&4&199\\
+5 &63&5&7&0&7\\
+6 &5&0&0&2&2\\\midrule
+Total &2,356&986&1,094,436&17&\textbf{1,094,453}\\\bottomrule
+\end{tabular*}
+\end{center}
+The 17 are already among the 983 previously ungrouped types, eight in \(C_6\) and nine in \(Z\). Reassigning them leaves 966 there and preserves the census total. Both six-bevel types have \(S=O=\varnothing\).
+
+{\small\ft{Reproduction.} Run \path{parquet_beveled_icosahedral_cuts.py} with Python 3.10 or later, NetworkX and SymPy. The companion file \path{parquet_icosahedron_midpoint.py} supplies the labelling and group. The optional census crosswalk attaches identifiers after the enumeration.}
+\end{document}

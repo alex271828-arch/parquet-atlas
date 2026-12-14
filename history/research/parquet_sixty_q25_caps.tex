@@ -1,0 +1,233 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amssymb,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Reducing the three exceptional Q25 rings to a rectangular ring}
+\date{6 December 2026}
+\begin{document}
+\begin{abstract}
+In the residual parquet pass, the three Q25 rings with a nonrectangular neighbor
+opposite the marked corner have forced caps. Two admit a plane section producing
+the third. A shallow cut cupola in the opposite phase then changes any of the
+three into the same all-rectangle marked Q25 ring. The construction works for
+arbitrary edge lengths. Independent whole-word closure searches exhaust the
+three rings, giving 246 types apiece and 735 in unmarked union. Forty-eight
+of these lie outside the earlier Q25 construction.
+\end{abstract}
+\maketitle
+Let $P$ be the pentagon opposite the acute corner of the marked $B$. Denote by
+$D,T,Z$ the exceptional rings in which the face across the opposite side of $P$
+is an equiangular decagon, an equilateral triangle, or the face with cyclic angles
+$(60^\circ,60^\circ,120^\circ,120^\circ)$, respectively. Write $R$ for a
+rectangle. The face catalogue consists of the nine constant words
+$j^j$, $j=3,4,5,6,8,10,12,16,20$, and $(3,6,6,6,6),(3,6,3,6),(3,3,6,6)$.
+We use the marking and half-word convention of \emph{The complete pentagon rings
+of belt Q25}. Thus $Z_-=(3,6,6,3)$ and $Z_+=(3,3,6,6)$.
+
+\begin{theorem}\label{th:main}
+Every realization of a $T$ or $Z$ ring has a forced cupola disk of eleven
+facets. Replacing the disk by a planar decagonal face gives a convex PP
+with the $D$ ring at the same marked pentagon. Every realization of a $D$
+ring admits a shallow cut cupola in the other phase. This gives the
+all-rectangle ring with half-words $(Z_-,Z_+)$ and $(Z_-,Z_+)$.
+\end{theorem}
+
+\begin{proof}[Determination of the cap and its exterior collar]
+Choose an actual closed witness for each of the three marked rings.
+The witness supplies the list of target planes and directed sides whose
+necessity is to be tested. In $D$ take the decagon and its ten neighbors.
+In $T$ take the pentagonal crown with its five triangles and five rectangular
+walls, together with the ten facets outside the disk across its boundary.
+In $Z$ use the decagonal crown and replace the five triangles by $Z$ walls.
+
+Start each test from the entire marked first layer and the five complete
+vertex links of $P$. At an unpaired side of a placed target facet, choose
+a side for which the target has an internal seam and the endpoint links
+give a finite list of possibilities. Try \emph{every} permitted whole word
+and hinge on that side, including coincidence with an existing maximal
+facet. Reject a branch only if its known vertex rays and incidences violate
+convexity or if some exposed edge, including edges lying outside the
+target, admits no possible next face. A fold left undetermined by the
+two endpoint links always survives that edge test. If either test leaves
+a face different from the target across the selected side, the verification
+reports a failure. At termination check every internal seam even if it
+was paired through an identification elsewhere. The computation uses the
+full twelve-word catalogue and exact algebraic comparisons for all
+candidate equalities and strict inequalities.
+
+The following are the counts from the first of two tie orders.
+\[
+\begin{array}{lrrrr}
+\toprule
+&\text{Accepted prefixes}&\text{Invalid incidences}
+ &\text{Empty edge menus}&\text{Completed targets}\\
+\midrule
+D&8&0&0&1\\
+T&16&0&4&1\\
+Z&16&3&3&1\\
+\bottomrule
+\end{array}
+\]
+Reversing the tie order gives the same targets. This proves necessity:
+every actual continuation must provide a face at the selected seam and
+must also continue across the remaining exposed edges. The witness was
+used to choose the seam and to describe the answer; it supplied no
+restriction on the branches tried there.
+
+In each result the lower perimeter is a ten-edge circuit whose exterior
+facets are alternately equiangular pentagons and rectangles. In particular
+the marked pentagon is one of the five. The directed edge vectors are
+perpendicular to one common unit normal $n$, and turn through $36^\circ$
+around $n$ at each step. In $T$ and $Z$, $n$ is the outward crown normal.
+All upward cap spokes have positive $n$-coordinate and the collar spokes
+going out of the perimeter have negative $n$-coordinate. These assertions
+are exact frame checks on the forced facets. Positive lengths therefore
+give a simple strictly convex planar decagon for every realization.
+Its section plane passes transversely through the two incident facets
+along every perimeter edge. Each such edge lies on the boundary of the
+convex plane section, so the circuit is its whole boundary. Cutting at
+this plane removes the cupola and leaves the stated $D$ ring.
+\end{proof}
+
+\begin{lemma}\label{l:phase}
+On every metric of the $D$ ring one can adjoin a cut cupola in either
+phase. A whole cupola in a specified phase exists precisely when the
+five base sides designated for triangular walls are equal.
+\end{lemma}
+\begin{proof}
+Use $z=0$ for the base, with $z$ increasing out of the diminished solid.
+In its plane let $u_i$ be the unit inward normal to side $i$ and let
+$\ell_i$ be the signed distance from its line, positive into the decagon.
+Put $\varphi=(1+\sqrt5)/2$, $c=\cos36^\circ=\varphi/2$,
+$s=\sin36^\circ$. Assign alternating slopes
+\[
+          k_R=\varphi,\qquad k_Z=\varphi c .
+\]
+The cap is the intersection $0\le z\le h$, $\ell_i\ge k_i z$.
+Either assignment of the two slopes to the side parities is possible.
+For each base vertex incident with sides $R$ and $Z$, the vertex in the
+section at height $z$ has horizontal displacement $\varphi z u_R$:
+its distances to the two old lines are $\varphi z$ and $\varphi c z$.
+The two endpoints of an $R$ side translate by the same vector perpendicular
+to that side. Its length stays fixed and its wall is rectangular. Each
+$Z$ side of original length $a_i$ has length $a_i-2\varphi s z$ at
+height $z$. Since
+\[
+          \frac{\varphi s}{\sqrt{1+\varphi^2}}=\tfrac12,
+\]
+its wall has angles $60^\circ,60^\circ,120^\circ,120^\circ$. The top
+section is a strictly convex equiangular decagon while all its edges
+are positive: the specified positive directed edges close with
+successive turns of $36^\circ$, so their supporting half-planes cut out
+precisely the specified section.
+
+The exterior collar half-spaces at a base side are
+$\ell_i\ge\rho_i z$, where $\rho_i=1/2$ for the pentagon and
+$\rho_i=(\sqrt5-1)/2$ for the rectangle. The oriented collar frame
+gives these two values. Both are strictly smaller than either $k_i$.
+This proves convexity of the glued pair at \emph{every} admissible height.
+For $x$ in the lower solid and $y$ in the cap, take their segment's
+intersection with $z=0$. Combining the old inequality at $x$ and
+the cap inequality at $y$ gives $\ell_i\ge0$ there for every $i$.
+The intersection belongs to their common base. The segment is thus
+contained in the glued union, and the strict slope inequalities give
+genuine new edges along the seam.
+
+Taking $0<h<\min_i a_i/(2\varphi s)$ over the $Z$ sides proves the
+cut claim. At the upper endpoint all five of these sides disappear
+together exactly when they have the same old length. The surviving
+horizontal sides then have positive lengths and turns of $72^\circ$,
+making a pentagonal crown. This gives the whole cupola. Conversely, in a
+whole cupola all five triangular wall apices lie in its crown plane,
+parallel to the base. Their fixed spoke inclinations give exactly the
+same height formula at all five sides, proving necessity.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{th:main}]
+In the gyrated phase the triangular or $Z$ walls stand on the five
+sides bordering the exterior pentagons. In the other phase the walls
+on those sides are rectangular. Use the latter phase and take a shallow
+cut as in Lemma~\ref{l:phase}. It leaves the original marked $B$ and $P$
+in place. At the opposite side of $P$ the new neighbor is a rectangle.
+At both its endpoints the new corner-only face is a $Z$ adjacent
+through its basal edge to the exterior rectangle there. Its rooted word
+in the half-ring is $Z_+$. The old $Z_-$ shoulder on either side
+persists. Thus the new ring has the two asserted half-words. The angular
+maps of the four possible phase and crown choices can also be read
+directly; the two ordinary-phase ring identifiers begin with
+\texttt{6bcac068} (cut) and \texttt{31e68f45} (whole). Only the cut is
+needed for this reduction and it has no length-equality requirement.
+\end{proof}
+
+\section{Exhaustion of the exceptional exteriors}
+\begin{theorem}
+Each exceptional ring gives 246 unmarked types. The union of the three
+sets has 735 types, of which 48 are outside the previously counted
+5,792,251 Q25 types. Exactly 234 of the 735 admit another Q25 marking
+with five rectangular side neighbors.
+\end{theorem}
+\begin{proof}
+The three fixed-frame disks are small enough for independent global
+enumeration. On any exposed edge with a finite set of possible
+whole-facet attachments, use the two endpoint links to determine the
+possible facet words and their dihedral angles. Match a pre-existing
+facet whenever its outward normal requires it, with all consequent edge
+identifications. Choose a smallest available finite set and explore
+every member. An empty set or failed incidence condition rules out the
+partial map. A free boundary with no remaining determined seam would
+require a separate geometric argument; none occurs. At each closed
+map verify the spherical topology, compute its canonical angle-labelled
+map including reflection, and reread its marked Q25 ring. Searching
+with the opposite tie order gives exactly the same sets of canonical
+codes. For the first order the records are
+\[
+\begin{array}{lrrr}
+\toprule
+ &\text{Visited states}&\text{Closed occurrences}&\text{Unmarked types}\\
+\midrule
+D&7{,}801&817&246\\
+T&7{,}813&817&246\\
+Z&7{,}948&817&246\\
+\bottomrule
+\end{array}
+\]
+Each terminal type has a strictly convex realization. The certificates
+give exact algebraic coordinates, face closures and strict supporting
+planes. Within each branch, 229 maps are recognized members of the old
+single-center construction. Fourteen further maps have an additional
+ordinary cupola, whole or cut, at the antipodal panel of the original
+dodecahedron. Three maps have a second exceptional center. Comparing the
+full unmarked codes gives one shared type for each pair of branches,
+with respective pairs of center phases $D,T$, $D,Z$, $T,Z$. None belongs
+to all three, giving $3\cdot246-3=735$.
+
+The 42 antipodal types have a direct construction. Take one original
+panel $H$ with all five of its neighbors deep and mark the antipodal
+panel as a cupola seat. The five optional bevels are dual to the five
+edges between consecutive distance-two panels in the icosahedral dual.
+A nonempty subset gives the required marking. There are seven orbits
+of nonempty subsets of this cycle. The two choices at the antipodal seat
+and the three exceptional center phases give $7\cdot2\cdot3=42$
+different canonical codes. Coordinates for all 42 pass the strict
+metric tests. Six further canonical maps have two modified centers
+at dual distance two, with the six unordered phase pairs from
+$D,T,Z$. Their explicitly constructed witnesses match the six
+remaining codes. The previous family had a single modified center
+and no antipodal seat; the inverse angle-labelled map recognition
+also excludes all 48 from it. Reading all Q25 marks in the 735 maps
+gives 78 types in each single-center phase that also admit a rectangular
+Q25 ring. The other 501 types have only exceptional Q25 markings.
+\end{proof}
+
+\medskip\noindent\small
+The finite cap argument and slopes are reproducible with
+\nolinkurl{research/parquet_sixty_q25_caps.py}; the full census uses
+\nolinkurl{research/parquet_sixty_q25_cap_census.py}. Under
+\nolinkurl{output/parquet-sixty-single-quad/} the counts and individual
+metric witnesses are in \nolinkurl{q25-exceptional-census/}.
+The constructed new codes are in
+\nolinkurl{q25-exceptional-antipodes.json} and
+\nolinkurl{q25-two-centers.json}.
+\end{document}

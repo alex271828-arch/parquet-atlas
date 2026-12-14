@@ -1,0 +1,70 @@
+\section*{Two large folds at a five-acute vertex}
+
+For three successive acute sectors, the dot product of the outer rays
+with intervening folds $a,t$ is
+\[
+ K(a,t)=\tfrac18\big[1-3(\cos a+\cos t+\cos a\cos t)
+                    +6\sin a\sin t\big].
+\]
+Put $W(c,t)=K(c,t)-Z_3(t)$.
+
+\begin{lemma}
+At a $33333$ vertex every fold is strictly below $\beta$.
+No two consecutive folds can both be at least $\alpha$.
+\end{lemma}
+\begin{proof}
+Let $r_0,r_1,r_2,r_3,r_4$ be the cyclic unit rays, with folds $a,t$
+at $r_1,r_2$. Strict support for the side $r_0r_1$ gives
+$K_a(a,t)>0$. Indeed, holding $r_1,r_2,r_3$ fixed and increasing
+$a$ rotates $r_0$ about $r_1$ with unit angular speed in radians, into the
+open side of the plane $r_0r_1$ containing $r_2$ and $r_3$. Thus
+\[
+ (1+\cos t)\sin a+2\cos a\sin t>0 .
+\]
+The same derivative stays positive as $a$ decreases to zero.
+Also $K(a,t)<1/2+Z_3(t)$ by convexity at $r_0$. The tangent
+direction to $r_3$ lies strictly between those to $r_1,r_4$.
+Equivalently the angles on either side of the diagonal $r_0r_3$
+there sum to less than $180$. The sum of their cosines is
+$(Z_3(t)+1/2-K(a,t))/(\sin60\sqrt{1-K(a,t)^2})$.
+
+If $a\ge\beta$, the derivative inequality yields
+$\tan(t/2)<-\tfrac12\tan a\le\sqrt2$, hence $t<\beta$.
+But then
+\[
+ K(a,t)-1/2-Z_3(t)\ge
+  K(\beta,t)-1/2-Z_3(t)
+   =(-1+\cos t+\sqrt2\sin t)/2>0.
+\]
+This proves the first assertion. For $\alpha\le t\le a<\beta$,
+the same left side is at least
+$K(t,t)-1/2-Z_3(t)=(1-9\cos^2 t)/8\ge0$, again impossible.
+\end{proof}
+
+\noindent
+Write $F$ for the star $6333$. In cyclic order starting with
+the $6|3$ crease, write its folds as
+\[
+                   a,\ \tau(a),\ \tau(a'),\ a'.
+\]
+Both $a,a'$ are in $(\alpha,\beta)$ and both acute--acute folds
+are below $\alpha$. Indeed the diagonal across $a$ has cosine
+$-1/4-3\cos a/4=Z_3(\tau(a'))$. Since its length is less than $120$, we have $a>\alpha$.
+On decreasing $a$ to $\alpha$ the
+opposite fold $\tau(a')$ decreases to zero and the limiting triangle
+has sides $120,60,120$. To verify all limits directly, form the
+diagonal across $a$ and split into the two triangles. For
+$\alpha<a<\beta$ both triangles are nondegenerate. Their angles
+at the remaining endpoints vary so that $a'$ and $\tau(a)$
+decrease strictly as $a$ increases, by the quadrilateral
+transfer. At $a=\alpha,\beta$ the respective limiting fold
+lists are $(\alpha,\alpha,0,\beta)$ and $(\beta,0,\alpha,\alpha)$.
+In particular $a<\beta$ since $\tau(a)>0$ and the interval
+of convex quadrilateral folds is connected.
+At a five-acute apex containing fold $a\in(\alpha,\beta)$, either
+adjacent fold $v$ is strictly below $\tau(a)$. Indeed $v<\alpha$
+and $W(a,v)<1/2$, whereas $W(a,\tau(a))=1/2$ from the split
+link. For $v\in[\tau(a),\alpha]$ the function $W(a,v)$ has no
+interior minimum and $W(a,\alpha)\ge1/2$, the latter by direct
+substitution or monotonicity of $K(a,\alpha)$ for
+$\alpha\le a\le\beta$.

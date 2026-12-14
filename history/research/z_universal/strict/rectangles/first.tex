@@ -1,0 +1,199 @@
+\section*{A minimum cost for each component}
+
+Two rectangles are in contact if they have a common vertex,
+including the case of a common side. Take connected components
+under this relation. For a component $\mathcal C$ put
+\[
+ c(\mathcal C)=\sum_{v\text{ on }\mathcal C}h_v ,
+\]
+counting each vertex once. Recall that at a vertex on $j_v$
+pentagons the defect in degrees is $12j_v+30h_v$, and
+$d=12-p-u$ with $u$ the number of five-acute apices.
+
+\medskip\noindent
+\textbf{Component lemma.}
+If $Z$ occurs and $d>0$, every rectangle component has even
+cost at least four. Thus a body with rectangles cannot have $d=1$.
+For $d=2$ it has exactly one component, of cost four. Every vertex
+outside the component is ordinary ($h_v=0$) or an apex.
+
+\begin{proof}
+The number $h_v$ is integral, since adding $12$ to each $108$
+sector makes all sectors multiples of $30$. It is nonnegative
+by positive defect for $j_v\le2$, and for $j_v=3$ the star is
+$555$ with $h_v=0$. Its parity is the parity of the number of
+rectangles at $v$. These incidences sum to $4|\mathcal C|$,
+so $c(\mathcal C)$ is even. The vertex sets of distinct components
+are disjoint, and no apex is on a rectangle. Thus
+$\sum_{\mathcal C} c(\mathcal C)\le 2d$.
+It remains to exclude costs zero and two.
+
+We use the local calculations of \emph{Removing all rectangles
+with eleven or twelve pentagons}, here called the belt paper.
+We spell out how their hypotheses are met within a single
+component. All folds are exterior, measured in degrees.
+
+\subsection*{Propagation at ordinary vertices}
+The sector multiset at an ordinary rectangle vertex is $3445$.
+The two rectangles either share a side or meet at a point only.
+The section \emph{Ordinary corners} of the belt paper shows that
+one fold determines the other three at either kind of corner.
+Write $\lambda,\eta$ for the folds on a rectangle against an
+acute sector and a pentagon respectively. At a shared side let
+$\beta$ be the interior dihedral and $\theta$ the fold between
+the acute sector and the pentagon. With $b=\cos108$ put
+\[
+ H=b/2+\sin60\sin108\cos\theta=b-\cos\beta .
+\]
+
+A point contact between two rectangles with all corners ordinary
+forces the acute sector there to belong to a triangle. Both
+adjacent sides of that sector end at ordinary rectangle vertices,
+hence end acute. As in \emph{Propagation from a point}, the
+third side lies on a rectangle or a pentagon and forces the two
+$\lambda$ folds to agree. The solution propagates along ordinary
+corners by the uniqueness just recalled. The resulting values are
+\[
+ \cos\lambda=\sqrt{2(1-b)/3},\qquad
+ \cos\eta=1/\sqrt{2+2b},\qquad
+ \cos\beta=-2/\sqrt5,\qquad H=b+2/\sqrt5>1/2.
+\]
+At a shared side with these values the acute sector cannot be
+a long-base end of $Z$. At the far end of its leg the outer
+rays of the $120,108$ sectors would have dot product $-H<-1/2$,
+although all other sectors together span at most $120$.
+A triangle touching one rectangle and two pentagons at these
+folds would give outer pentagon rays with dot product
+$1-2H^2<1/2$ at its tip. The remaining sectors there span at
+most $60$. Both contradictions use only positive defect and
+the allowed angles at the far end.
+
+\subsection*{Zero cost}
+If a point contact occurs, the preceding propagation covers
+$\mathcal C$. Every acute neighbor is then a triangle with at
+least two rectangle neighbors. Each side of a pentagon bordering
+the component continues along that pentagon through another
+rectangle of the component or across a triangle with two
+rectangle neighbors, returning immediately to a rectangle.
+Indeed at both ends of the pentagon--triangle edge the triangle
+has a side on a rectangle and the star is ordinary. Thus these
+pentagons, triangles and rectangles are closed under side
+adjacency. They fill the sphere without a $Z$.
+
+Otherwise every rectangle of $\mathcal C$ meets two others
+along opposite sides, since each corner lies on exactly one
+shared side. This component is a closed belt. Projection along
+its parallel generators traces the boundary of the convex
+projection once, as in \emph{Removing a closed belt}. We need
+no assumption about rectangles in either cap. On each rim
+pentagons alternate with triangles or long bases of $Z$. The
+ordinary shared-side equations propagate one $\beta$ around
+the belt. The rim is equiangular, of even size $n$, with
+\[
+ \beta=180-360/n,\qquad \cos\beta<2b,\qquad H=b+\cos(360/n).
+\]
+Hence $n\ge8$. At a triangle tip $1-2H^2$ must equal $1/2$
+or $1$. At a far leg endpoint of a trapezoid $-H\ge-1/2$.
+Consequently $n=8$ or $10$ and $n=8$ permits only trapezoids
+in the acute positions.
+
+For $n=8$ use \emph{The number of rectangles} with any rim
+pentagon. At each far end of its two neighboring trapezoid legs
+the remaining gap has spherical separation $\arccos(-H)$ strictly
+between $108$ and $120$. Its sectors have total less than $132$,
+forcing precisely two acute sectors. This replaces the choice
+of a pentagon avoiding exceptional vertices in the belt paper.
+The two next folds on this pentagon therefore have the same
+cosine in $(0.9609,0.9611)$ by the calculation there.
+At its last vertex the neighboring sectors $l,r$ are each $60$
+or $120$, since their faces are acute at the preceding ends.
+For $l+r=120,180,240$ the outer-ray dot products are respectively
+less than $-0.59,0.36,0.99$ by the same calculation. The remaining
+sectors have total at most $120,60,0$ respectively, even with
+rectangles allowed. This requires dot products at least
+$-1/2,1/2,1$, a contradiction.
+
+For $n=10$ the cap proof in \emph{What lies above the ten
+rectangles} goes through. To see why, the remaining gap at a
+triangle tip is $60$ with less than $84$ available, and at
+a far leg end it is $120$ with less than $132$ available.
+Each must be a single sector, since equality in the spherical
+triangle inequality excludes a subdivision of the latter.
+At the opposite vertex of a rim pentagon the two forced
+neighboring faces give the same choices as in the belt paper.
+For two acute neighbors the remaining separation is $108$ with
+less than $132$ available, allowing a pentagon or two acute
+sectors. A mixed pair leaves less than $72$, and two obtuse
+neighbors leave less than $12$. No gap admits a rectangle.
+Thus the directional exclusions there and the ensuing closure
+apply to each cap. Each supplies six pentagons, or five
+pentagons and an apex. Hence $p+u=12$, contrary to $d>0$.
+
+\subsection*{Cost two}
+The two finite checks in \emph{Exceptional rectangle corners}
+of the belt paper apply to the component, since the sum of
+$h_v$ on any one rectangle in it is at most two. The program
+\texttt{rectangles.cpp} in the contraction directory uses only this local bound,
+the possible sectors and the necessary fold equations. With
+$256$ closed intervals per fold cosine, $346$ of $914$ oriented
+rows survive. The $18$ ordinary rows have cost zero. Every
+other row has two adjacent exceptional vertices of cost one.
+Thus there are exactly two such vertices $e,e'$ in $\mathcal C$,
+and any rectangle through either must contain their common
+edge. At most two rectangles contain that edge and the
+incidence is odd, so there is just one such rectangle $R_*$,
+leaving $264$ oriented rows.
+
+All other rectangles of $\mathcal C$ are ordinary. Each maximal
+chain of ordinary rectangles joined along shared sides has a
+member touching another ordinary rectangle at a point.
+Indeed a chain
+cannot cycle, since a cycle would form a whole component.
+It ends at least once away from $R_*$, which can share at most
+one side with a rectangle. There are two point contacts at
+that end, at most one with $R_*$ by proper face intersections.
+The same reasoning applies to an isolated ordinary rectangle.
+Consequently propagation fixes all folds at ordinary corners
+of $R_*$ as well. The second interval check with these prescribed
+folds leaves $104$ rows. In cyclic order write $R_*=ee'o'o$.
+The face across $oo'$ is $Q=P$ or $R$, and both flanks
+$eo,e'o'$ face acute sectors at both ends.
+
+These flanks carry distinct triangles $eoa,e'o'a'$. For $Q=R$
+use the $-H$ test at $o,o'$. Here the sides $oa,o'a'$ border
+pentagons. For $Q=P$ each $o,o'$ is a point contact, so
+$oa,o'a'$ run along ordinary rectangles and end acute.
+Now $ea,e'a'$ border pentagons by the ordinary stars at
+$a,a'$ and uniqueness of the rectangle at $e,e'$.
+
+Follow the pentagon on the indicated side of $eoa$, starting
+toward the ordinary endpoint ($o$ if $Q=R$, $a$ if $Q=P$).
+The next side lies on a rectangle of $\mathcal C$ with two
+ordinary ends. Continue around the pentagon. At each such end
+the next side borders another rectangle of the component or
+a triangle. In the latter case, except for the two flank
+triangles, the triangle must have a second rectangle neighbor
+by the $1-2H^2$ test. This neighbor belongs to the same component
+since the two rectangle sides in the triangle meet. Its far
+end on the pentagon is ordinary, since the only triangles on
+a rectangle side joining an ordinary and an exceptional end
+are the two flanks. The walk therefore resumes on a rectangle
+of $\mathcal C$ with two ordinary ends. In particular a rectangle
+side of the pentagon reached by this rule cannot be $ee'$.
+
+The walk must reach the second flank. Indeed it cannot return
+to the initial side at its far endpoint. For $Q=P$ that
+endpoint is exceptional. For $Q=R$ it is $a$, where a return
+would put $a$ on a rectangle of \emph{this same component}.
+Then $a$ would be ordinary, so $ea$ would border a second
+rectangle at $e$, impossible. This reasoning requires no
+hypothesis on the cost at vertices of other components.
+
+Thus both indicated sides are on a single pentagon. For $Q=R$
+it contains $o,o'$ and would have to share $oo'$ with $R_*$,
+already occupied by $Q$. For $Q=P$ it contains $e,e'$ and
+shares $ee'$ with $R_*$. Its sector at $e$, together with
+$R_*$ and the flank triangle, closes that star with just
+$108,90,60$, contradicting $h_e=1$. This rules out cost two
+and proves the lemma.
+\end{proof}

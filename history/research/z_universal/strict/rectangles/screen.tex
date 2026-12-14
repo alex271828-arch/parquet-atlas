@@ -1,0 +1,132 @@
+\section*{The four exceptional vertices}
+
+\noindent\textbf{Lemma.}
+For $d=2$ with rectangles, exactly four vertices on rectangles
+have positive cost. At each there is a single rectangle.
+
+\begin{proof}
+The cost of a component counts each vertex only once. In particular
+it is conceivable that one unit of cost at a vertex could be shared
+by three rectangles. We first rule out a configuration that makes
+a direct test of this possibility expensive.
+
+\subsection*{A flank of three rectangles}
+Suppose three rectangles and an acute sector occur at a vertex.
+Call the rectangle between the other two the middle one.
+Denote the exterior folds between it and its two neighbors by
+$c,f$. From the vertex, the two rays of the middle rectangle are
+perpendicular. The other two rays have perpendicular projections
+onto its plane, with normal components $\sin c,\sin f$. Therefore
+\[
+                            \sin c\sin f=1/2 .
+\]
+Consider the flanking rectangle across fold $c$. Let $\lambda$
+be its fold against the acute sector. Taking the scalar product
+of the other ray of that sector with the edge of fold $c$ gives
+\[
+                        \sin60\cos\lambda=\cos f .
+\]
+Indeed the other ray is perpendicular to the second side of the
+middle rectangle and its component along the first is $-\cos f$.
+
+Suppose the other three vertices of this flank are ordinary.
+The opposite end of the edge of fold $c$ is a shared-side corner.
+At that corner write $x$ for the positive quantity
+$\sin60\cos\lambda_{\rm ord}=\sin108\cos\eta_{\rm ord}$
+of the belt paper. Put $a=1/2$, $b=\cos108$. By projecting the
+ray between the pentagon and the acute face onto the plane
+perpendicular to the common edge, we get
+\[
+                    (1-x^2)\sin^2c=a^2+b^2+2ab\cos c .
+\]
+This follows by inverting the Gram matrix of the two rim rays,
+whose dot product is $-\cos c$. In particular $\cos c>-2b$
+by the ordinary shared-side inequality.
+
+Following the other two ordinary vertices around the flank gives
+$\sin60\cos\lambda=x$. Indeed if they share a rectangle side,
+the same scaled cosine propagates through each. Otherwise they
+are both point contacts. On the intervening edge the common fold
+determines the fold on the other edge of this rectangle uniquely
+at both ends by the point-contact equations. Thus the two outer
+folds of this pair agree. Both border acute sectors since one
+meets the original acute sector along a side and both have the
+same kind at the point contacts.
+
+Consequently $x=\cos f$. Substitution gives
+\[
+           a^2=\sin^2f\sin^2c=a^2+b^2+2ab\cos c ,
+\]
+which would give $\cos c=-b$. This contradiction rules out
+a flanking rectangle with three ordinary corners.
+
+\subsection*{Finite verification}
+We now exclude every star with three rectangles, and every
+star on a rectangle with $h_v\ge2$. The program
+\texttt{screen.py} calls \texttt{screen.cpp} and uses the
+vertex growth routines in the \texttt{comparison} directory.
+It has two additive budgets, total cost four on vertices of
+rectangles and total angular defect $720$ on all vertices.
+There is no prescribed face inventory.
+
+A collar is the cyclic list of full oriented vertex stars of a
+face, with its own sector first at each vertex. Start with all
+cyclic words of length three to five with largest sector less
+than the sum of the others and total less than $360$. Off the
+rectangles keep only ordinary vertices and apices. For any
+collar, count the cost of its distinct vertices on rectangles.
+Allow at most four. Require that neighboring sectors specify
+possible sides of faces across each edge, and that the
+edge folds have intersecting bounds at their two ends.
+
+As in the vertex growth calculation, use $128$ closed equal cells
+in $[-1,1]$ for each interior dihedral cosine. The two consecutive
+folds at each corner of a collar must be supported by a convex
+spherical link. Retain only cells on a closed walk around that
+face and supported in the collar across the same edge with the
+same two stars. Iterate to stability. These are outer bounds,
+using the dyadic interval tests of the collar routines. In
+particular no choice of a representative polygon or an edge
+length enters this calculation.
+\[
+\begin{array}{lr}
+ \text{Oriented words including cyclic shifts}&120\\
+ \text{Face collars up to symmetry before cell propagation}&5386\\
+ \text{After propagation, all faces}&2746\\
+ \text{After propagation, rectangles}&224\\
+ \text{Flanks excluded above}&3\\
+ \text{Roots with a triple rectangle contact}&47\\
+ \text{Further roots with a corner of cost at least two}&15
+\end{array}
+\]
+
+For each of these last $62$ roots, begin with the four complete
+stars joined around the rectangle. Choose one unpaired half-edge.
+Pair it to every possible old half-edge or to a new vertex with
+each possible rooted star. A partial face must be a consecutive
+part of a permitted collar, or close to one. If it can no longer
+extend, pair its ends. Require simple face boundaries, no loops
+or multiple edges and sufficient remaining budgets. At each
+vertex intersect simultaneous enclosures of its folds with the
+current edge domains. A three-sector link is fixed. Four sectors
+use one parameter and five sectors use two consecutive folds
+with the fifth ray on the opposite side of the diagonal. A
+cell is discarded only when a necessary condition fails.
+
+Choose the least numbered forbidden collar present in a
+hypothetical completion as root. Thus smaller forbidden
+collars may be excluded during its search. Either orientation
+of a map is available. The choice of the next half-edge affects
+only the order of testing, since in any completion it must have
+one of the partners just listed. The positive defect is at
+least $12$, so at most $60$ vertices can occur. At a closed
+map the program also checks Euler's equation and proper face
+intersections. A single $Z$ is impossible since the sum of
+oriented unit edge tangents vanishes on every other facet and
+cancels over the whole sphere.
+
+There are $26\,401$ visited states, no unfinished roots and no
+closed maps. Thus every positive-cost vertex on a rectangle
+has cost one and by parity involves one rectangle. The
+component lemma gives exactly four such vertices.
+\end{proof}

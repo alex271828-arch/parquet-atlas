@@ -1,0 +1,443 @@
+\documentclass[11pt]{amsart}
+\usepackage[left=.88in,right=.88in,top=.78in,bottom=.78in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathcal P}
+\title{Classification of residual parquet polyhedra with belt Q27}
+\date{6 December 2026}
+\begin{document}
+\begin{abstract}
+In the residual pass for the pentagonal face word $(3,6,6,6,6)$, exactly
+29,530,880 unmarked polyhedron types admit belt Q27. Canonical edge
+contraction reduces the enumeration to thirty marked patches. Exactly
+2,212 unmarked cores admit a geometrically feasible opening with the
+required belt. The count identifies reflected maps and allows the edge
+lengths to vary.
+\end{abstract}
+\maketitle
+
+A face letter \(k\) denotes the angle \(\pi-2\pi/k\). Work in the residual
+pass with constant words and the three nonconstant words
+\[
+ B=(3,6,6,6,6),\qquad (3,3,6,6),\qquad (3,6,3,6)
+\]
+up to cyclic order and reversal. All faces are maximal facets of
+three-dimensional convex polyhedra. A marked Q27 face has word \(B\).
+Its acute vertex has cyclic sectors \((3,5,3,5)\), with the first
+sector on the marked face. Each of its four other vertices has sectors
+\((6,5,6)\). The face opposite the seed at the acute vertex is denoted
+by \(C\). We use unit outward normals and write the supporting
+inequalities as \(n_F\cdot x\leq h_F\).
+
+\section{An opening that works for every representative}
+
+\begin{theorem}\label{th:opening}
+Let \(P\) contain a marked Q27 face. For all sufficiently small \(t>0\),
+replace \(h_B\) by \(h_B-t\), keeping every other support fixed.
+The resulting polyhedron has an equiangular hexagon \(H\) in the
+translated plane. Three alternating neighbours of \(H\) are
+equiangular pentagons, and all six vertices of \(H\) are trivalent
+with sectors \((5,6,6)\). The new common edge of \(H\) and \(C\) has
+length \(\sqrt3\,t\). The corner on \(C\) formerly labelled \(3\) is
+replaced by two consecutive letters \(6\). Every other face keeps its
+word. The resulting polyhedron is again a residual parquet polyhedron.
+\end{theorem}
+
+\begin{proof}
+The new solid is the original one intersected with
+\(n_B\cdot x\leq h_B-t\). Take \(t\) smaller than the minimum height
+gap from the supporting plane of \(B\) to a vertex outside \(B\).
+The section meets precisely the edges leaving \(B\). Each trivalent
+vertex supplies one point and the quadrivalent vertex \(v\) supplies
+two. These two points lie on the edges of \(C\) issuing from \(v\).
+All intersections lie in relative edge interiors. This cut preserves
+every old edge direction on the neighbours sharing an edge with \(B\),
+including the direction of the new, parallel trace of the seed plane.
+
+Let \(P_-,P_+\) be the two pentagons incident to \(v\). Both edges
+\(B\cap P_\pm\) have the same interior dihedral angle \(\delta_P\).
+It is determined at their other, trivalent endpoints. The cosine
+law for the three edge rays there gives, with \(c=\cos(3\pi/5)\),
+\[
+ \cos\delta_P=
+ \frac{\cos(2\pi/3)-\cos(2\pi/3)c}
+ {\sin(2\pi/3)\sin(3\pi/5)}
+ =\frac{c-1}{\sqrt3\,\sin(3\pi/5)}.
+\]
+Reflection in the plane containing the angle bisector of \(B\) at \(v\)
+and \(n_B\) exchanges the two pentagon half-planes there. In each
+pentagon the ray of its edge with \(C\) makes angle \(3\pi/5\) with
+its seed edge and points strictly into \(n_B\cdot x<h_B\).
+This uniquely specifies the ray on its side of the seed line. Hence
+the reflection exchanges these rays, preserves \(C\)'s plane, and
+exchanges the two new vertices. Only the local supporting cone
+is used here.
+
+For either unit outgoing ray \(u\) in \(C\), put
+\(\kappa=-n_B\cdot u=\sin(3\pi/5)\sin\delta_P>0\). Since
+\(c=(1-\sqrt5)/4\),
+\[
+ \kappa^2=1-c^2-\frac{(c-1)^2}{3}=\frac13 .
+\]
+The two new vertices lie a distance \(t/\kappa=\sqrt3\,t\) down
+their rays. The rays meet at \(60^\circ\), so the removed triangle of
+\(C\) is equilateral and its opposite side has the asserted length.
+The two new angles on \(C\) are therefore \(120^\circ\). In the
+section hexagon the four old obtuse angles stay \(120^\circ\).
+The other two angles are equal by the local reflection and sum to
+\(240^\circ\), so each is \(120^\circ\). The pentagon angles stay
+\(108^\circ\). The five old seed edges bordered three pentagons and
+two faces with obtuse seed-end angles. Inserting the edge on \(C\)
+puts the three pentagons on alternating edges of \(H\).
+
+Replacing the indicated \(3\) by \(6,6\) changes a triangular \(C\)
+to \((3,3,6,6)\), either residual quadrilateral to \(B\), and a
+pentagonal \(C=B\) to \(6^6\). Equiangular faces are admissible tiles.
+In any convex residual mixed face one may clip disjoint small
+equilateral triangles at its \(60^\circ\) corners. Each cut replaces
+one acute angle by two \(120^\circ\) angles, leaving an equiangular
+hexagon. This verifies the parquet condition for the actual
+representatives after the support displacement.
+\end{proof}
+
+The opening removes exactly two acute face corners from the polyhedron.
+Other occurrences of \(B\) can persist in the parent.
+
+\section{The reverse motion and the first event}
+
+\begin{proposition}\label{pr:reverse}
+Let a residual PP have a marked equiangular hexagon \(H\) all of whose
+vertices are trivalent with sectors \((5,6,6)\).
+Write \(p_1,p_2,p_3\) for the lengths of its pentagon-adjacent edges
+and \(s_1,s_2,s_3\) for the intervening lengths. Let
+\(\varphi=(1+\sqrt5)/2\). Increase \(h_H\) by \(u\), leaving all
+other supports fixed. Until the first event the respective lengths are
+\[
+ p_i(u)=p_i-\frac{\sqrt3}{\varphi}\,u,\qquad
+ s_i(u)=s_i-\sqrt3\,u.
+\]
+The first event occurs at
+\[
+ u_* = \frac{1}{\sqrt3}
+ \min\{\varphi p_1,\varphi p_2,\varphi p_3,s_1,s_2,s_3\}.
+\]
+The marked \(H\) gives a Q27 pentagon precisely when the minimum is
+attained uniquely at an \(s_i\). At this event every old facet still has
+positive area in its supporting plane.
+\end{proposition}
+
+\begin{proof}
+A neighbour with an angle \(108^\circ\) at one endpoint must be an
+equiangular pentagon. Thus the three pentagon edges alternate with the
+three remaining edges, whose neighbour has angle \(120^\circ\) at
+both endpoints. In the translating plane use its original coordinates,
+identifying points by translation along \(n_H\). The six bounding
+lines have successive outward normals at \(60^\circ\). If a side has
+interior dihedral angle \(\delta\), its planar support number changes
+at rate \(\cot\delta\). Indeed, writing its neighbour normal as
+\(n=\sin\delta\,m-\cos\delta\,n_H\), where \(m\) is the planar
+outward unit normal, gives the rate directly from the fixed neighbour
+inequality.
+
+At a pentagon edge the trivalent formula and the calculation of
+\(\kappa\) in Theorem~\ref{th:opening} give
+\(\cot\delta_P=c-1\). At an intervening edge the third angle is
+\(108^\circ\), giving
+\[
+ \cos\delta_S=\frac{c-1/4}{3/4}=-\frac{\sqrt5}{3},
+ \qquad \cot\delta_S=-\frac{\sqrt5}{2}.
+\]
+For successive planar support numbers \(a_{j-1},a_j,a_{j+1}\),
+edge \(j\) has length
+\[
+ \ell_j=\frac{a_{j-1}+a_{j+1}-2a_j\cos(\pi/3)}{\sin(\pi/3)} .
+\]
+Substitution gives the two rates stated above.
+
+Remove the \(H\) inequality temporarily and retain every other one.
+A facet disjoint from \(H\) in the original polyhedron cannot meet a
+higher section of this intersection. Otherwise the segment in its
+supporting plane from a point of the higher section to an original
+relative-interior point of that facet would already meet \(H\).
+All vertices on \(H\) are trivalent, so every other facet meeting it
+is one of its six edge neighbours. Until one side length becomes zero,
+the six consecutive pairwise intersections of the moving side lines
+form the same strictly convex hexagon. A first contact with any further
+support would contradict the segment argument. Edges off \(H\) cannot
+shrink, since their two defining planes stay fixed while the half-space
+on \(H\) expands. These facts give the asserted first event.
+
+At an isolated collapse of an intervening edge, the two corner angles
+on each of \(H\) and its neighbour \(C\) merge to
+\(120^\circ+120^\circ-180^\circ=60^\circ\).
+Exactly four facets meet at the merged vertex, cyclically
+\(B,P_-,C,P_+\). The other four seed vertices keep their trivalent
+stars. The residual word possibilities for \(C\) are the reversals
+of the changes in Theorem~\ref{th:opening}. Every other facet stays
+positive. An isolated collapse of a pentagon edge instead gives the
+pentagon a \(36^\circ\) angle. A tie makes at least two sides of the
+marked hexagon disappear and cannot yield the specified five-sided seed.
+Any distinct marked faces surviving a tied event require their own test.
+\end{proof}
+
+In particular a candidate parent \emph{type} must be tested on its
+admissible metric cone. To collapse a specified intervening edge
+\(s_j\), impose \(s_j<s_k\) for \(k\ne j\) and
+\(s_j<\varphi p_i\) for every \(i\), in addition to the parent
+realization conditions. Uniform scaling preserves every comparison.
+For a certified convex parent frame these strict inequalities can be
+tested exactly by adding five positive slack variables to the intrinsic
+face-closure system. Keeping the edge directions fixed, any positive
+solution integrates to a closed spatial map. Strict support for each face
+persists because every vertex outside a supporting face has a path
+of strictly ascending edges towards that face, and the signs along these
+edges depend only on their directions.
+Theorem~\ref{th:opening} supplies a parent for each individual Q27
+representative. Exhaustion by this reduction requires an exhaustive
+source of the indicated marked hexagons or an independent completion
+argument for the remaining rims.
+
+\section{The boundary data and variable lengths}
+
+Opening the 70 lower disks and forgetting which intervening edge will collapse
+gives exactly 30 unpointed hexagon patches up to reflection. Each of the three
+alternating nonpentagonal neighbours has five possible rooted words. On the
+\(5^3=125\) ordered triples the identity fixes all 125, either nontrivial
+rotation fixes five, and each of three reflections fixes 15. Burnside's
+lemma gives \((125+2\cdot5+3\cdot15)/6=30\). Comparing the seven labelled
+facets, their normal directions, and the directions of their edges gives
+the same 30 classes. Contracting each of the three candidate edges in
+each of the 70 opened patches recovers the original pointed list. For
+instance, parent 2 gives layers 2, 15, and 5 according to the collapsed edge.
+The exact templates and expansion/contraction check are in
+\nolinkurl{q27-hexagon-parents.json}.
+
+The first-layer ledger contains 70 lower disks up to reflection.
+The certified partition into 30 classes compares the cyclic boundary
+directions, the incident lower-facet normals, and the ordered vertex
+sectors and folds, allowing an orthogonal change of frame with the
+appropriate orientation. These data leave the rim lengths free.
+
+In one lower disk, fix the frame and the origin at a rim vertex.
+For cyclic unit rim directions \(d_j\), a proposed length vector
+satisfies \(\sum_j\ell_jd_j=0\). Its partial sums give all rim
+vertices. Every nonseed lower facet contains a rim edge, which
+determines its support. The intersection of three independent nonseed
+planes gives the acute vertex and fixes the seed support. Each of the
+four remaining seed vertices is then the intersection of the seed plane
+with two independent neighbour planes. All reconstructed coordinates
+depend linearly on \(\ell\). The recorded basis checks verify the
+remaining plane incidences and edge directions on the entire signed
+closure space. Positive signed edge lengths and strict support still
+have to be imposed.
+
+For distinct layers in the same class, the exact inequalities separate
+their strict metric cones for every admissible rim alignment. For each
+alignment the certificate exhibits a lower-edge signed length in each
+disk such that one is a negative multiple of the other on the common
+rim closure space. A fixed positive rim can therefore realize at most
+one of these aligned lower disks. To transfer an upper disk one can
+preserve its edge directions and folds, change the lower layer, and
+solve the face closure equations again with \emph{all} shared edge
+lengths variable. A positive solution needs a strict convex realization
+certificate. A dual intrinsic obstruction rules out the entire glued
+facet map. Both possibilities occur in the recorded upper-disk controls.
+
+In one exchange pass on the 6,789 previously recorded Q27 types,
+13,125 marked lower disks supplied 25,208 cap exchanges. After unmarked
+isomorphisms and previous witnesses were accounted for, 3,790 candidates
+remained. Exact metric tests realized 3,363 and excluded 427. This gave
+the preliminary lower bound of 10,152. The experiment used upper disks
+from the initial archive. Section~\ref{sec:census} treats all exteriors
+of the reduced cores.
+
+\smallskip
+{\small\raggedright\noindent All certificate paths below are relative to
+\nolinkurl{output/parquet-sixty-single-quad/}.
+The local words are in \nolinkurl{acute/belt-027/first-layer.json}.
+The local frame and rates are checked in
+\nolinkurl{q27-hexagon-resolution.json}. The boundary alignments and lift checks are in
+\nolinkurl{q27-boundary-classes.json}. Strict cone separation is in
+\nolinkurl{q27-rim-lengths.json}. The coordinate witnesses and dual
+obstruction for upper-disk transfer are in
+\nolinkurl{q27-upper-transfer-controls.json}. The exchange totals are recorded in \nolinkurl{q27-cap-exchange/summary.json}.\par}
+
+\section{Parametric families in the Q27 classification}
+
+The following entries count unmarked PP types. A polyhedron may have
+several choices of the distinguished \(B\) face. In each construction
+the parameter records the whole polyhedron, and the full symmetry
+group of the regular icosahedron acts on it, including reflections.
+
+\paragraph{Parallel displacements of the icosidodecahedron.}
+Start with the convex hull of the edge midpoints of a regular icosahedron
+\(I\). At each of the 30 old corners, either keep the four facets
+concurrent or open an edge between the two triangular facets.
+Let \(S\subseteq E(I)\) be the set of openings. Identify the 30 edges
+of \(I\) with the 30 arcs of the complete directed graph on six vertices
+by the fixed table in \nolinkurl{q27-icosahedral-circulations.json}.
+Geometric feasibility is equivalent to every selected arc lying on a
+directed cycle of selected arcs. Q27 occurs precisely when some triangle
+of \(I\) has exactly two of its edges in \(S\). Take one entry for each
+icosahedral orbit of such subsets. The resulting \textbf{6,169,903}
+types exhaust Q27 among all sufficiently small parallel displacements
+of these 32 planes. Two independent orbit counts agree.
+
+\paragraph{Vertex cuts of the regular icosahedron.}
+On the unit icosahedron take a setback \(0\le t_v<1\) at each vertex,
+with \(t_u+t_v\le1\) along every original edge. Write \(U\) for the
+uncut vertices and \(T\) for the edges at equality. Equivalently,
+choose \(T\) as the tight inequalities on a face of the cone
+\(x_u+x_v\le0\), and choose \(U\) from the vertices outside the
+endpoints of \(T\). Require a triangle disjoint from \(U\) with exactly
+one edge in \(T\). The parameter is the icosahedral orbit of \((T,U)\).
+There are \textbf{19,281} such types. The 750 with \(U=\varnothing\)
+already occur in the preceding family. Indeed, the same tight set is
+realized by arbitrarily small changes of the twelve pentagon supports
+with the twenty triangle planes fixed. Each other choice omits at
+least one pentagonal facet, whereas the first family has exactly twelve.
+Thus this entry contributes \textbf{18,531} further types.
+
+\paragraph{Intersection with Q9.}
+Reading the links of the \(B\) faces in the completed Q9 catalogue selects
+\textbf{1,683,614} of its 1,824,306 unmarked types. The selected IDs
+are indexed in \nolinkurl{q27-bulk/q9-q27-ids.gz}. Each Q9 belt
+contains a right angle. The preceding two constructions use only
+\(60^\circ,108^\circ,120^\circ\). The three entries therefore certify
+at least \(6{,}169{,}903+18{,}531+1{,}683{,}614=7{,}872{,}048\)
+distinct Q27 types. The following core census determines the full union.
+
+\section{Core census in the twelve-word catalogue}\label{sec:census}
+The residual catalogue consists of the constant words $k^k$ for
+$k=3,4,5,6,8,10,12,16,20$ and the three nonconstant words listed above.
+Contract every edge whose ends have star $(5,6,6)$ and whose incident
+facets both have label $6$ at both ends. These edges form a matching.
+Contraction and the recording of the opened corners recover the core
+and its opening subset canonically, as proved in
+\emph{Contracting the ordinary edges of a Q27 parquet polyhedron}.
+In the reduced core, mark a triangle $S$ whose three corners have
+link $(3,5,3,5)$. Exactly two corners of $S$ must open. The three
+facets opposite $S$ determine one of the 30 seven-face patches.
+Here $T$ denotes a triangle and $A$ denotes a facet with cyclic word
+$(3,6,3,6)$, rooted at the acute corner opposite $S$.
+
+The 30 patches give 1,814 rim records with fixed folds. The search
+visited 1,363,879 angular states and reached 8,184 closed framed
+occurrences. All other branches were excluded and no undetermined
+boundary remained. The unmarked union has 2,426 angular cores.
+Exactly 2,206 support an admissible opening with the prescribed
+triangle marking. Allowing all opening subsets and quotienting by
+the full reflected map automorphism group gives
+\[
+                 \boxed{29{,}527{,}988\ \text{unmarked PP types}.}
+\]
+This is the union for the fixed rims. The TTT patch accounts for
+24,794,431 of these types. A type may admit more than one rim or
+patch marking, so the per-patch entries must be combined on each
+unmarked core before applying Burnside's lemma.
+
+For the 101 rim records with a free fold, propagate every fold
+determined by the existing vertex links, retaining every admissible
+angle word and both existing and new facet identifications. Whenever
+the fold on either pentagon side or the triangle side of a quintivalent
+flank becomes determined, its five-sector link fixes the other two.
+This traversal took 16,275 states. It closed no core directly.
+Ninety-seven records have no continuation, and each of the other
+four gives exactly one boundary at which this propagation stops.
+\[
+\begin{array}{l|r|r|r}
+\text{Patch}&\text{Variable rim index}&
+\text{Quintivalent flanks}&\text{Core facets already placed}\\ \hline
+TTT&3&1&16\\
+TTT&2&2&10\\
+TTT&1&3&7\\
+TTA&6&1&14
+\end{array}
+\]
+These four boundaries are the output of forced-fold propagation.
+The complete fixed-rim counts are in
+\nolinkurl{q27-core-search/combined-openings/counts.json}.
+The replayable variable-rim leaves are in
+\nolinkurl{q27-core-search/variable-fronts.sqlite}.
+
+\paragraph{Continuing the four boundaries.}
+For a quintivalent flank beside an ordinary one the outer links
+restrict its pentagon-side fold to eleven algebraic candidates. The
+eight-edge TTA boundary fails the cyclic panel and hinge test for
+all eleven. The two-quintivalent TTT boundary fails the corresponding
+test on an open strip for every candidate pair. For the one-quintivalent
+TTT boundary only the fold of the gyroelongated pentagonal rotunda
+$J_{25}$ remains. Its two possible bands have respectively a decagonal
+and an icosagonal upper boundary. Forward and reverse exterior
+traversals give the same six angular cores and the same multiplicity
+on each. Their unmarked opening counts are
+\[
+\begin{array}{l|r|r}
+\text{Core}&\text{Facets}&\text{PP types}\\ \hline
+J_{25}&37&23\\
+J_{47}&47&27\\
+J_{48}&52&2{,}387\\
+\text{Section of }J_{25}\text{ with a }20\text{-gon}&37&112\\
+\text{Mixed core }\mathtt{33538fcc}&47&27\\
+\text{Mixed core }\mathtt{479047b0}&51&316
+\end{array}
+\]
+All six canonical codes are absent from the fixed-rim census, giving
+$2{,}892$ additional PP types.
+
+It remains to test the TTT boundary with three quintivalent flanks.
+At each of the three outer pentagon tips its known sectors permit
+only a quadrivalent or a quintivalent link. If any tip is quadrivalent,
+its two adjacent hinge cosines satisfy a one-variable relation;
+matching the folds at the ends of the incident panels excludes the
+entire admissible interval. When all three tips are quintivalent,
+take the largest of the three pentagon-side hinge cosines.
+Its value restricts the other two via their spherical links. All
+three choices must give consistent folds at both ends of each shared
+panel. This includes the possibility that two outside faces coincide.
+A cover of the full interval for the largest cosine by 703 closed
+dyadic cells excludes every triple. A separate subdivision with
+224-bit interval arithmetic gives the same exclusion on 828 cells.
+An independent implementation using Cartesian spherical rays also
+exhausts the domain. None of these tests fixes edge lengths.
+
+\begin{theorem}
+In the residual pass, exactly \textbf{29,530,880} distinct unmarked
+parquet-polyhedron types admit a face with belt Q27. Their canonical
+reductions comprise exactly $2{,}212$ cores.
+\end{theorem}
+\begin{proof}
+Every Q27 marking reduces to one of the thirty patches. The fixed
+rims account for $29{,}527{,}988$ types on $2{,}206$ cores. Of the
+four remaining boundaries only the TTT boundary with one quintivalent
+flank contributes, giving $2{,}892$ types on six further cores. The
+uniqueness of the canonical reduction separates these contributions.
+\end{proof}
+
+Eighteen patches admit a Q27 type. The three-triangle patch occurs in
+$24{,}797{,}323$ types. Counts for all thirty patches are in
+\nolinkurl{q27-core-search/classification.json}.
+
+The algebraic and exterior proofs for TTT are in
+\emph{The flexible triangle flanks of the seven-face Q27 patch}
+and \emph{The three flexible triangular flanks of the Q27 seven-face patch}
+(\nolinkurl{parquet_sixty_q27_flexible_TTT.tex} and
+\nolinkurl{parquet_sixty_q27_flexible_XXX.tex}).
+The TTA rim checks are in \nolinkurl{q27-core-search/tta6-annulus.json},
+and the six opening certificates are in
+\nolinkurl{q27-core-search/three-triangles/xff-cap-openings}.
+
+\paragraph{Representatives of a chosen type.}
+Once a discrete parameter specifies a type, fix its facet directions
+from one constructed witness. Give each shared edge a positive length
+\(\ell_e\). For every facet \(F\), impose
+\(\sum_{e\in\partial F}\ell_e u_{F,e}=0\), where \(u_{F,e}\) is the unit
+edge direction along the oriented boundary. As proved in
+\emph{All representatives of a realized parquet polyhedron type}, this
+cone gives every representative in the residual pass up to congruence
+after quotienting by the type's angle-preserving map automorphisms.
+If similarities are identified, take the slice \(\sum_e\ell_e=1\).
+\end{document}

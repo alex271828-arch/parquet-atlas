@@ -1,0 +1,352 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amssymb,lmodern,booktabs,tabularx,tikz,microtype}
+\usepackage[left=16.5mm,right=16.5mm,top=15mm,bottom=15mm]{geometry}
+\usepackage[hidelinks,pdftitle={Parquet Atlas | Classification of 53,319,718 types}]{hyperref}
+\definecolor{ink}{HTML}{142E43}
+\definecolor{sea}{HTML}{006960}
+\definecolor{slate}{HTML}{425D70}
+\definecolor{gold}{HTML}{AC4F20}
+\definecolor{faint}{HTML}{CDDFE4}
+\color{ink}\pagestyle{empty}\raggedbottom
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\banner}[3]{\hypertarget{p#1}{}{\small\sffamily\bfseries\color{sea}\hyperlink{p1}{PARQUET ATLAS}\quad / \quad #2\hfill #1 OF 8\par}
+{\sffamily\bfseries\fontsize{22}{25}\selectfont #3\par}{\color{faint}\hrule height .9pt}\smallskip}
+\newcommand{\sub}[1]{\par\medskip{\sffamily\bfseries\large\color{sea}#1\par}\nobreak}
+\newcommand{\ac}[1]{{\bfseries\color{sea}#1}}
+\newcommand{\hd}[1]{{\sffamily\bfseries\color{slate}#1}}
+\newcommand{\note}[1]{\par{\small\color{slate}#1\par}}
+\newcommand{\sketch}[1]{\begin{tikzpicture}[x=.90mm,y=.90mm,baseline=-.9mm]
+\path[use as bounding box](-12,-4.15)rectangle(12,4.15);#1\end{tikzpicture}}
+\begin{document}\thispagestyle{empty}
+\banner{1}{CLASSIFICATION}{The 53,319,718 types in the Parquet Atlas}
+The thirteen construction families account for every type in the recorded census. The early, B and later columns group the original 28 first-face passes. Each row adds across to its Atlas total, and each column can be checked against the census.
+{\small\renewcommand{\arraystretch}{1.42}\setlength{\tabcolsep}{2pt}\par\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rlrrrr@{}}\toprule
+\hd{No.} & \hd{Construction family} & \hd{Early} & \hd{Pass B} & \hd{Later} & \hd{All types}\\\midrule
+1 & \hyperlink{p2}{Decorated dodecahedra} & \textcolor{slate}{--} & 22,916,715 & 48,590 & \ac{22,965,305}\\
+2 & \hyperlink{p2}{Paired pentagonal rotundas} & \textcolor{slate}{--} & 17,451,051 & 12,510 & \ac{17,463,561}\\
+3 & \hyperlink{p3}{Midpoint cuts of the icosahedron} & \textcolor{slate}{--} & 10,376,999 & 1,825 & \ac{10,378,824}\\
+\midrule
+4 & \hyperlink{p3}{Beveled paired rotundas} & \textcolor{slate}{--} & 1,360,017 & 1,416 & \ac{1,361,433}\\
+5 & \hyperlink{p3}{Beveled icosahedral cuts} & \textcolor{slate}{--} & 1,094,111 & 342 & \ac{1,094,453}\\
+\midrule
+6 & \hyperlink{p4}{Pentagonal wheel and its extension} & \textcolor{slate}{--} & 33,364 & 960 & \ac{34,324}\\
+7 & \hyperlink{p5}{Two disjoint diamonds} & \textcolor{slate}{--} & 13,253 & 131 & \ac{13,384}\\
+8 & \hyperlink{p4}{One diamond and its extensions} & \textcolor{slate}{--} & 4,028 & 157 & \ac{4,185}\\
+9 & \hyperlink{p5}{No pentagon contacts} & \textcolor{slate}{--} & 1,606 & 651 & \ac{2,257}\\
+10 & \hyperlink{p4}{Paths and disjoint paths} & \textcolor{slate}{--} & 1,269 & 297 & \ac{1,566}\\
+11 & \hyperlink{p4}{Triangles and their extensions} & \textcolor{slate}{--} & 202 & 16 & \ac{218}\\
+\midrule
+12 & \hyperlink{p6}{Prisms and slabs} & 155 & \textcolor{slate}{--} & \textcolor{slate}{--} & \ac{155}\\
+13 & \hyperlink{p6}{Cycles, prisms and antiprisms} & \textcolor{slate}{--} & \textcolor{slate}{--} & 53 & \ac{53}\\
+\midrule & \ac{Total} & \ac{155} & \ac{53,252,615} & \ac{66,948} & \ac{53,319,718}\\
+\bottomrule\end{tabular*}\par}
+\note{Click a family name to see its subdivisions. A dash in a count column means zero. The page heading returns to this table.}
+\sub{What counts as one type}
+A type records the incidence map of the maximal faces and the angle at each face corner. Vertex names and construction marks are forgotten. A map and its mirror count once. Varying the lengths while preserving the angle-labelled map leaves the type unchanged.
+\note{The finite census excludes four standard infinite families. These are the regular-faced prisms and antiprisms and the end and middle pieces obtained from antiprisms by cuts parallel to the bases.}
+\sub{How the families fit together}
+\ac{50,807,690} types come from the first three families. The two beveled constructions add \ac{2,455,886}. The completed contact graphs account for \ac{55,987}, and the sixteen early passes supply \ac{155} prisms and slabs.
+\ac{232 subdivisions} in the accompanying table add to the same total. The detailed tables below also show alternative groupings of the same types. For example, a join and its seam word describe two levels of one classification.
+\sub{Verification guide}
+\hyperlink{p7}{\ac{Page 7}\quad All 28 original passes and the earlier six construction branches.}\par
+\hyperlink{p8}{\ac{Page 8}\quad Core identities, symmetry counts, individual map checks and limits of the audit.}
+\newpage
+\banner{2}{FAMILIES 1 AND 2}{Seats, modified centers and rotunda joins}
+\sub{1. Decorated dodecahedra\hfill 22,965,305}
+Each cell includes all allowed choices of collapsed panels, cupola states and beveled edges, up to the 120 symmetries of the dodecahedron.
+{\small\renewcommand{\arraystretch}{1.16}\setlength{\tabcolsep}{3pt}\par\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule
+\hd{Centers} & \hd{0 seats} & \hd{1 seat} & \hd{2 seats} & \hd{3 seats} & \hd{Types}\\\midrule
+0 & 13,408,748 & 8,176,048 & 1,334,856 & 44,736 & \ac{22,964,388}\\
+1 & 828 & 48 & \textcolor{slate}{--} & \textcolor{slate}{--} & \ac{876}\\
+2 & 30 & \textcolor{slate}{--} & \textcolor{slate}{--} & \textcolor{slate}{--} & \ac{30}\\
+3 & 10 & \textcolor{slate}{--} & \textcolor{slate}{--} & \textcolor{slate}{--} & \ac{10}\\
+\midrule
+Decorated & 13,409,616 & 8,176,096 & 1,334,856 & 44,736 & 22,965,304\\
+Bare &  &  &  &  & 1\\
+\midrule\ac{Total} &  &  &  &  & \ac{22,965,305}\\
+\bottomrule\end{tabular*}\par}
+\note{The 876 one-center types include 834 in the old one-center branch and 42 antipodal cupola variants. The latter are in the 48-type cell with one seat. The bare dodecahedron is separate.}
+\sub{2. Paired pentagonal rotundas\hfill 17,463,561}
+{\small\renewcommand{\arraystretch}{1.16}\setlength{\tabcolsep}{3pt}\par\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+\hd{Join} & \hd{0 poles} & \hd{1 pole} & \hd{2 poles} & \hd{Types}\\\midrule
+Partial seam & 15,850,779 & 1,482,060 & 28,171 & \ac{17,361,010}\\
+Aligned rectangles & 29,626 & 3,536 & 56 & \ac{33,218}\\
+Staggered rectangles & 29,626 & 3,536 & 78 & \ac{33,240}\\
+Alternating trapezoids & 29,626 & 3,536 & 78 & \ac{33,240}\\
+Decagonal antiprism & 2,455 & 376 & 22 & \ac{2,853}\\
+\midrule\ac{Total} & \ac{15,942,112} & \ac{1,493,044} & \ac{28,405} & \ac{17,463,561}\\
+\bottomrule\end{tabular*}\par}
+\note{The columns count restored polar tips. A separate split takes lateral tips into account. There are 9,695,217 types with both rotundas intact and 7,768,344 with at least one restored tip.}
+\sub{The 22 seam words within the first join\hfill 17,361,010}
+\note{At each of five positions, \texttt{0} retains a shared edge. A \texttt{+} or \texttt{-} inserts a trapezoid with its short base on the upper or lower cap, respectively. Each word includes all tip restorations and openings.}
+{\small\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{3pt}\par\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrlrr@{}}\toprule
+\hd{Word} & \hd{Cores} & \hd{Types} & \hd{Word} & \hd{Cores} & \hd{Types}\\\midrule
+\texttt{00000} & 3 & 33,218 & \texttt{0+0--} & 24 & 633,608\\
+\texttt{0000+} & 8 & 419,130 & \texttt{0++++} & 40 & 870,126\\
+\texttt{000++} & 12 & 544,370 & \texttt{0+++-} & 64 & 1,589,464\\
+\texttt{000+-} & 10 & 533,516 & \texttt{0++-+} & 64 & 1,614,024\\
+\texttt{00+0+} & 12 & 531,816 & \texttt{0++--} & 36 & 767,722\\
+\texttt{00+0-} & 10 & 508,856 & \texttt{0+-+-} & 36 & 798,271\\
+\texttt{00+++} & 24 & 693,528 & \texttt{0+--+} & 40 & 779,714\\
+\texttt{00++-} & 32 & 1,303,168 & \texttt{+++++} & 32 & 223,963\\
+\texttt{00+-+} & 24 & 673,136 & \texttt{++++-} & 80 & 992,804\\
+\texttt{0+0++} & 24 & 680,132 & \texttt{+++--} & 80 & 930,678\\
+\texttt{0+0+-} & 32 & 1,280,592 & \texttt{++-+-} & 80 & 959,174\\
+\bottomrule\end{tabular*}\par}
+\note{The seam words give 767 ordinary cores. The four other joins contribute three cores each, bringing the total to 779.}
+\newpage
+\banner{3}{FAMILIES 3 TO 5}{Icosahedral cuts and the two bevel families}
+\sub{3. Midpoint cuts of the icosahedron\hfill 10,378,824}
+\note{A cut replaces one original vertex by a pentagon through the five edge midpoints. Each of the 82 inequivalent cut sets has one of three rules for opening contacts. The columns count resulting types.}
+{\small\renewcommand{\arraystretch}{1.04}\setlength{\tabcolsep}{3pt}\par\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule
+\hd{Cuts} & \hd{Cut sets} & \hd{Free} & \hd{Balance} & \hd{Cycles} & \hd{Types}\\\midrule
+0 & 1 & 1 & \textcolor{slate}{--} & \textcolor{slate}{--} & \ac{1}\\
+1 & 1 & 1 & \textcolor{slate}{--} & \textcolor{slate}{--} & \ac{1}\\
+2 & 3 & 4 & \textcolor{slate}{--} & \textcolor{slate}{--} & \ac{4}\\
+3 & 5 & 12 & \textcolor{slate}{--} & \textcolor{slate}{--} & \ac{12}\\
+4 & 10 & 44 & 10 & \textcolor{slate}{--} & \ac{54}\\
+5 & 12 & 194 & 42 & \textcolor{slate}{--} & \ac{236}\\
+6 & 18 & 1,197 & 148 & \textcolor{slate}{--} & \ac{1,345}\\
+7 & 12 & 3,880 & 2,808 & \textcolor{slate}{--} & \ac{6,688}\\
+8 & 10 & 23,616 & 12,047 & \textcolor{slate}{--} & \ac{35,663}\\
+9 & 5 & 137,824 & 42,872 & \textcolor{slate}{--} & \ac{180,696}\\
+10 & 3 & \textcolor{slate}{--} & 822,920 & \textcolor{slate}{--} & \ac{822,920}\\
+11 & 1 & \textcolor{slate}{--} & 3,160,480 & \textcolor{slate}{--} & \ac{3,160,480}\\
+12 & 1 & \textcolor{slate}{--} & \textcolor{slate}{--} & 6,170,724 & \ac{6,170,724}\\
+\midrule\ac{Total} & \ac{82} & \ac{166,773} & \ac{4,041,327} & \ac{6,170,724} & \ac{10,378,824}\\
+\bottomrule\end{tabular*}\par}
+\note{In 64 free cut sets every subset is allowed. For 17 sets a valid choice meets both designated groups of contacts or neither. In the fully cut case each selected arc must lie on a directed cycle.}
+\sub{4. Beveled paired rotundas\hfill 1,361,433}
+{\small\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{3pt}\par\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+\hd{Bevels} & \hd{0 restored poles} & \hd{1 restored pole} & \hd{2 restored poles} & \hd{Types}\\\midrule
+1 & 583,249 & 708,780 & 26,276 & \ac{1,318,305}\\
+2 & 5,526 & 31,782 & 5,341 & \ac{42,649}\\
+3 & \textcolor{slate}{--} & 310 & 169 & \ac{479}\\
+\midrule\ac{Total} & \ac{588,775} & \ac{740,872} & \ac{31,786} & \ac{1,361,433}\\
+\bottomrule\end{tabular*}\par}
+\note{A bevel widens an edge between restored tips into a rectangle. No two bevels may share a tip. A restored pole still counts if a bevel uses it.}
+\sub{5. Beveled icosahedral cuts\hfill 1,094,453}
+{\small\renewcommand{\arraystretch}{1.04}\setlength{\tabcolsep}{2pt}\par\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}\toprule
+\hd{Cuts} & \hd{1 bevel} & \hd{2 bevels} & \hd{3 bevels} & \hd{4 bevels} & \hd{5 bevels} & \hd{6 bevels} & \hd{Types}\\\midrule
+0 & \textcolor{slate}{--} & 1 & 1 & 3 & 1 & 2 & \ac{8}\\
+1 & \textcolor{slate}{--} & 2 & 2 & 5 & 2 & \textcolor{slate}{--} & \ac{11}\\
+2 & 4 & 16 & 22 & 18 & 4 & \textcolor{slate}{--} & \ac{64}\\
+3 & 38 & 106 & 158 & 46 & \textcolor{slate}{--} & \textcolor{slate}{--} & \ac{348}\\
+4 & 338 & 888 & 740 & 127 & \textcolor{slate}{--} & \textcolor{slate}{--} & \ac{2,093}\\
+5 & 1,922 & 4,190 & 1,684 & \textcolor{slate}{--} & \textcolor{slate}{--} & \textcolor{slate}{--} & \ac{7,796}\\
+6 & 9,423 & 14,715 & 2,578 & \textcolor{slate}{--} & \textcolor{slate}{--} & \textcolor{slate}{--} & \ac{26,716}\\
+7 & 35,824 & 29,576 & \textcolor{slate}{--} & \textcolor{slate}{--} & \textcolor{slate}{--} & \textcolor{slate}{--} & \ac{65,400}\\
+8 & 121,916 & 34,821 & \textcolor{slate}{--} & \textcolor{slate}{--} & \textcolor{slate}{--} & \textcolor{slate}{--} & \ac{156,737}\\
+9 & 324,672 & \textcolor{slate}{--} & \textcolor{slate}{--} & \textcolor{slate}{--} & \textcolor{slate}{--} & \textcolor{slate}{--} & \ac{324,672}\\
+10 & 510,608 & \textcolor{slate}{--} & \textcolor{slate}{--} & \textcolor{slate}{--} & \textcolor{slate}{--} & \textcolor{slate}{--} & \ac{510,608}\\
+\midrule\ac{Total} & \ac{1,004,745} & \ac{84,315} & \ac{5,185} & \ac{199} & \ac{7} & \ac{2} & \ac{1,094,453}\\
+\bottomrule\end{tabular*}\par}
+\note{Both counts are exact. With \(k\) cuts and \(b\) disjoint bevels we need \(k+2b\leq12\). There are \ac{2,578} types with six cuts and three bevels. The eight types with zero cuts are in the first row.}
+\newpage
+\banner{4}{FAMILIES 6 TO 11 AND 13}{The 23 completed pentagon contact graphs}
+\note{Close ordinary openings, clip each fivefold tip surrounded by five \(60^\circ\) angles, then close newly formed ordinary openings. Draw a dot for each equiangular pentagon in a contact and join each contacting pair. Omit isolated pentagons. A diamond consists of two triangles sharing one edge.}
+{\small\renewcommand{\arraystretch}{1.0}\setlength{\tabcolsep}{1.5pt}\par\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rclrrr@{}}\toprule
+\hd{Family} & \hd{Graph} & \hd{Shape} & \hd{Templates} & \hd{Cores} & \hd{Types}\\\midrule
+6 & \sketch{\coordinate (v0) at (2.791,-2.028);\coordinate (v1) at (2.791,2.028);\coordinate (v2) at (-1.066,3.281);\coordinate (v3) at (-3.450,0.000);\coordinate (v4) at (-1.066,-3.281);\coordinate (v5) at (0.000,0.000);\draw[slate,line width=.75pt] (v0)--(v1);\draw[slate,line width=.75pt] (v1)--(v2);\draw[slate,line width=.75pt] (v2)--(v3);\draw[slate,line width=.75pt] (v3)--(v4);\draw[slate,line width=.75pt] (v4)--(v0);\draw[slate,line width=.75pt] (v0)--(v5);\draw[slate,line width=.75pt] (v1)--(v5);\draw[slate,line width=.75pt] (v2)--(v5);\draw[slate,line width=.75pt] (v3)--(v5);\draw[slate,line width=.75pt] (v4)--(v5);\fill[sea] (v0) circle (.61mm);\fill[sea] (v1) circle (.61mm);\fill[sea] (v2) circle (.61mm);\fill[sea] (v3) circle (.61mm);\fill[sea] (v4) circle (.61mm);\fill[sea] (v5) circle (.61mm);} & Pentagonal wheel & 64 & 510 & \ac{30,827}\\
+6 & \sketch{\coordinate (v0) at (2.791,-2.028);\coordinate (v1) at (2.791,2.028);\coordinate (v2) at (-1.066,3.281);\coordinate (v3) at (-3.450,0.000);\coordinate (v4) at (-1.066,-3.281);\coordinate (v5) at (0.000,0.000);\coordinate (v6) at (5.800,0.000);\draw[slate,line width=.75pt] (v0)--(v1);\draw[slate,line width=.75pt] (v1)--(v2);\draw[slate,line width=.75pt] (v2)--(v3);\draw[slate,line width=.75pt] (v3)--(v4);\draw[slate,line width=.75pt] (v4)--(v0);\draw[slate,line width=.75pt] (v0)--(v5);\draw[slate,line width=.75pt] (v1)--(v5);\draw[slate,line width=.75pt] (v2)--(v5);\draw[slate,line width=.75pt] (v3)--(v5);\draw[slate,line width=.75pt] (v4)--(v5);\draw[slate,line width=.75pt] (v0)--(v6);\draw[slate,line width=.75pt] (v1)--(v6);\fill[sea] (v0) circle (.61mm);\fill[sea] (v1) circle (.61mm);\fill[sea] (v2) circle (.61mm);\fill[sea] (v3) circle (.61mm);\fill[sea] (v4) circle (.61mm);\fill[sea] (v5) circle (.61mm);\fill[sea] (v6) circle (.61mm);} & Wheel with a triangle on a rim edge & 1 & 22 & \ac{3,497}\\
+\midrule
+7 & \sketch{\coordinate (v0) at (-9.700,0.000);\coordinate (v1) at (-1.700,0.000);\coordinate (v2) at (-5.700,2.800);\coordinate (v3) at (-5.700,-2.800);\coordinate (v4) at (1.700,0.000);\coordinate (v5) at (9.700,0.000);\coordinate (v6) at (5.700,2.800);\coordinate (v7) at (5.700,-2.800);\draw[slate,line width=.75pt] (v0)--(v2);\draw[slate,line width=.75pt] (v0)--(v3);\draw[slate,line width=.75pt] (v1)--(v2);\draw[slate,line width=.75pt] (v1)--(v3);\draw[slate,line width=.75pt] (v2)--(v3);\draw[slate,line width=.75pt] (v4)--(v6);\draw[slate,line width=.75pt] (v4)--(v7);\draw[slate,line width=.75pt] (v5)--(v6);\draw[slate,line width=.75pt] (v5)--(v7);\draw[slate,line width=.75pt] (v6)--(v7);\fill[sea] (v0) circle (.61mm);\fill[sea] (v1) circle (.61mm);\fill[sea] (v2) circle (.61mm);\fill[sea] (v3) circle (.61mm);\fill[sea] (v4) circle (.61mm);\fill[sea] (v5) circle (.61mm);\fill[sea] (v6) circle (.61mm);\fill[sea] (v7) circle (.61mm);} & Two disjoint diamonds & 11 & 156 & \ac{13,384}\\
+\midrule
+8 & \sketch{\coordinate (v0) at (-4.000,0.000);\coordinate (v1) at (4.000,0.000);\coordinate (v2) at (0.000,2.800);\coordinate (v3) at (0.000,-2.800);\draw[slate,line width=.75pt] (v0)--(v2);\draw[slate,line width=.75pt] (v0)--(v3);\draw[slate,line width=.75pt] (v1)--(v2);\draw[slate,line width=.75pt] (v1)--(v3);\draw[slate,line width=.75pt] (v2)--(v3);\fill[sea] (v0) circle (.61mm);\fill[sea] (v1) circle (.61mm);\fill[sea] (v2) circle (.61mm);\fill[sea] (v3) circle (.61mm);} & Diamond & 55 & 277 & \ac{2,029}\\
+8 & \sketch{\coordinate (v0) at (-7.500,0.000);\coordinate (v1) at (0.500,0.000);\coordinate (v2) at (-3.500,2.800);\coordinate (v3) at (-3.500,-2.800);\coordinate (v4) at (4.000,0.000);\coordinate (v5) at (8.000,0.000);\draw[slate,line width=.75pt] (v0)--(v2);\draw[slate,line width=.75pt] (v0)--(v3);\draw[slate,line width=.75pt] (v1)--(v2);\draw[slate,line width=.75pt] (v1)--(v3);\draw[slate,line width=.75pt] (v2)--(v3);\draw[slate,line width=.75pt] (v4)--(v5);\fill[sea] (v0) circle (.61mm);\fill[sea] (v1) circle (.61mm);\fill[sea] (v2) circle (.61mm);\fill[sea] (v3) circle (.61mm);\fill[sea] (v4) circle (.61mm);\fill[sea] (v5) circle (.61mm);} & Diamond and a separate edge & 12 & 69 & \ac{1,320}\\
+8 & \sketch{\coordinate (v0) at (-4.000,0.000);\coordinate (v1) at (4.000,0.000);\coordinate (v2) at (0.000,2.800);\coordinate (v3) at (0.000,-2.800);\coordinate (v4) at (-8.000,0.000);\coordinate (v5) at (8.000,0.000);\draw[slate,line width=.75pt] (v0)--(v2);\draw[slate,line width=.75pt] (v0)--(v3);\draw[slate,line width=.75pt] (v1)--(v2);\draw[slate,line width=.75pt] (v1)--(v3);\draw[slate,line width=.75pt] (v2)--(v3);\draw[slate,line width=.75pt] (v0)--(v4);\draw[slate,line width=.75pt] (v1)--(v5);\fill[sea] (v0) circle (.61mm);\fill[sea] (v1) circle (.61mm);\fill[sea] (v2) circle (.61mm);\fill[sea] (v3) circle (.61mm);\fill[sea] (v4) circle (.61mm);\fill[sea] (v5) circle (.61mm);} & Diamond with a leaf on each tip & 6 & 93 & \ac{742}\\
+8 & \sketch{\coordinate (v0) at (-2.000,0.000);\coordinate (v1) at (6.000,0.000);\coordinate (v2) at (2.000,2.800);\coordinate (v3) at (2.000,-2.800);\coordinate (v4) at (-6.000,0.000);\draw[slate,line width=.75pt] (v0)--(v2);\draw[slate,line width=.75pt] (v0)--(v3);\draw[slate,line width=.75pt] (v1)--(v2);\draw[slate,line width=.75pt] (v1)--(v3);\draw[slate,line width=.75pt] (v2)--(v3);\draw[slate,line width=.75pt] (v0)--(v4);\fill[sea] (v0) circle (.61mm);\fill[sea] (v1) circle (.61mm);\fill[sea] (v2) circle (.61mm);\fill[sea] (v3) circle (.61mm);\fill[sea] (v4) circle (.61mm);} & Diamond with a leaf on one tip & 1 & 7 & \ac{94}\\
+\midrule
+9 & \(\varnothing\) & No pentagon contacts & 650 & 2,257 & \ac{2,257}\\
+\midrule
+10 & \sketch{\coordinate (v0) at (-6.000,0.000);\coordinate (v1) at (-2.000,0.000);\coordinate (v2) at (2.000,0.000);\coordinate (v3) at (6.000,0.000);\draw[slate,line width=.75pt] (v0)--(v1);\draw[slate,line width=.75pt] (v1)--(v2);\draw[slate,line width=.75pt] (v2)--(v3);\fill[sea] (v0) circle (.61mm);\fill[sea] (v1) circle (.61mm);\fill[sea] (v2) circle (.61mm);\fill[sea] (v3) circle (.61mm);} & Path on four vertices & 61 & 250 & \ac{819}\\
+10 & \sketch{\coordinate (v0) at (-2.000,0.000);\coordinate (v1) at (2.000,0.000);\draw[slate,line width=.75pt] (v0)--(v1);\fill[sea] (v0) circle (.61mm);\fill[sea] (v1) circle (.61mm);} & Single edge & 89 & 273 & \ac{376}\\
+10 & \sketch{\coordinate (v0) at (-7.500,0.000);\coordinate (v1) at (-3.500,0.000);\coordinate (v2) at (3.500,0.000);\coordinate (v3) at (7.500,0.000);\draw[slate,line width=.75pt] (v0)--(v1);\draw[slate,line width=.75pt] (v2)--(v3);\fill[sea] (v0) circle (.61mm);\fill[sea] (v1) circle (.61mm);\fill[sea] (v2) circle (.61mm);\fill[sea] (v3) circle (.61mm);} & Two disjoint edges & 31 & 113 & \ac{230}\\
+10 & \sketch{\coordinate (v0) at (-4.000,0.000);\coordinate (v1) at (0.000,0.000);\coordinate (v2) at (4.000,0.000);\draw[slate,line width=.75pt] (v0)--(v1);\draw[slate,line width=.75pt] (v1)--(v2);\fill[sea] (v0) circle (.61mm);\fill[sea] (v1) circle (.61mm);\fill[sea] (v2) circle (.61mm);} & Path on three vertices & 14 & 29 & \ac{77}\\
+10 & \sketch{\coordinate (v0) at (-8.000,0.000);\coordinate (v1) at (-4.000,0.000);\coordinate (v2) at (0.000,0.000);\coordinate (v3) at (4.000,0.000);\coordinate (v4) at (8.000,0.000);\draw[slate,line width=.75pt] (v0)--(v1);\draw[slate,line width=.75pt] (v1)--(v2);\draw[slate,line width=.75pt] (v2)--(v3);\draw[slate,line width=.75pt] (v3)--(v4);\fill[sea] (v0) circle (.61mm);\fill[sea] (v1) circle (.61mm);\fill[sea] (v2) circle (.61mm);\fill[sea] (v3) circle (.61mm);\fill[sea] (v4) circle (.61mm);} & Path on five vertices & 1 & 7 & \ac{40}\\
+10 & \sketch{\coordinate (v0) at (-8.750,0.000);\coordinate (v1) at (-4.750,0.000);\coordinate (v2) at (0.750,0.000);\coordinate (v3) at (4.750,0.000);\coordinate (v4) at (8.750,0.000);\draw[slate,line width=.75pt] (v0)--(v1);\draw[slate,line width=.75pt] (v2)--(v3);\draw[slate,line width=.75pt] (v3)--(v4);\fill[sea] (v0) circle (.61mm);\fill[sea] (v1) circle (.61mm);\fill[sea] (v2) circle (.61mm);\fill[sea] (v3) circle (.61mm);\fill[sea] (v4) circle (.61mm);} & Separate edge and three-vertex path & 6 & 12 & \ac{24}\\
+\midrule
+11 & \sketch{\coordinate (v0) at (-0.900,-2.000);\coordinate (v1) at (4.100,-2.000);\coordinate (v2) at (1.600,2.450);\coordinate (v3) at (-5.100,-2.000);\draw[slate,line width=.75pt] (v0)--(v1);\draw[slate,line width=.75pt] (v1)--(v2);\draw[slate,line width=.75pt] (v2)--(v0);\draw[slate,line width=.75pt] (v0)--(v3);\fill[sea] (v0) circle (.61mm);\fill[sea] (v1) circle (.61mm);\fill[sea] (v2) circle (.61mm);\fill[sea] (v3) circle (.61mm);} & Triangle with a leaf & 5 & 22 & \ac{112}\\
+11 & \sketch{\coordinate (v0) at (-2.500,-2.000);\coordinate (v1) at (2.500,-2.000);\coordinate (v2) at (0.000,2.450);\coordinate (v3) at (-6.500,-2.000);\coordinate (v4) at (6.500,-2.000);\draw[slate,line width=.75pt] (v0)--(v1);\draw[slate,line width=.75pt] (v1)--(v2);\draw[slate,line width=.75pt] (v2)--(v0);\draw[slate,line width=.75pt] (v0)--(v3);\draw[slate,line width=.75pt] (v1)--(v4);\fill[sea] (v0) circle (.61mm);\fill[sea] (v1) circle (.61mm);\fill[sea] (v2) circle (.61mm);\fill[sea] (v3) circle (.61mm);\fill[sea] (v4) circle (.61mm);} & Triangle with leaves at two vertices & 1 & 10 & \ac{46}\\
+11 & \sketch{\coordinate (v0) at (1.100,-2.000);\coordinate (v1) at (6.100,-2.000);\coordinate (v2) at (3.600,2.450);\coordinate (v3) at (-2.900,-2.000);\coordinate (v4) at (-6.900,-2.000);\draw[slate,line width=.75pt] (v0)--(v1);\draw[slate,line width=.75pt] (v1)--(v2);\draw[slate,line width=.75pt] (v2)--(v0);\draw[slate,line width=.75pt] (v0)--(v3);\draw[slate,line width=.75pt] (v3)--(v4);\fill[sea] (v0) circle (.61mm);\fill[sea] (v1) circle (.61mm);\fill[sea] (v2) circle (.61mm);\fill[sea] (v3) circle (.61mm);\fill[sea] (v4) circle (.61mm);} & Triangle with a two-edge tail & 1 & 3 & \ac{44}\\
+11 & \sketch{\coordinate (v0) at (-2.500,-2.000);\coordinate (v1) at (2.500,-2.000);\coordinate (v2) at (0.000,2.450);\draw[slate,line width=.75pt] (v0)--(v1);\draw[slate,line width=.75pt] (v1)--(v2);\draw[slate,line width=.75pt] (v2)--(v0);\fill[sea] (v0) circle (.61mm);\fill[sea] (v1) circle (.61mm);\fill[sea] (v2) circle (.61mm);} & Triangle & 3 & 3 & \ac{16}\\
+\midrule
+13 & \sketch{\coordinate (v0) at (2.616,2.616);\coordinate (v1) at (-2.616,2.616);\coordinate (v2) at (-2.616,-2.616);\coordinate (v3) at (2.616,-2.616);\draw[slate,line width=.75pt] (v0)--(v1);\draw[slate,line width=.75pt] (v1)--(v2);\draw[slate,line width=.75pt] (v2)--(v3);\draw[slate,line width=.75pt] (v3)--(v0);\fill[sea] (v0) circle (.61mm);\fill[sea] (v1) circle (.61mm);\fill[sea] (v2) circle (.61mm);\fill[sea] (v3) circle (.61mm);} & Four-cycle & 8 & 37 & \ac{37}\\
+13 & \sketch{\coordinate (v0) at (3.234,1.339);\coordinate (v1) at (1.339,3.234);\coordinate (v2) at (-1.339,3.234);\coordinate (v3) at (-3.234,1.339);\coordinate (v4) at (-3.234,-1.339);\coordinate (v5) at (-1.339,-3.234);\coordinate (v6) at (1.339,-3.234);\coordinate (v7) at (3.234,-1.339);\draw[slate,line width=.75pt] (v0)--(v1);\draw[slate,line width=.75pt] (v1)--(v2);\draw[slate,line width=.75pt] (v2)--(v3);\draw[slate,line width=.75pt] (v3)--(v4);\draw[slate,line width=.75pt] (v4)--(v5);\draw[slate,line width=.75pt] (v5)--(v6);\draw[slate,line width=.75pt] (v6)--(v7);\draw[slate,line width=.75pt] (v7)--(v0);\fill[sea] (v0) circle (.61mm);\fill[sea] (v1) circle (.61mm);\fill[sea] (v2) circle (.61mm);\fill[sea] (v3) circle (.61mm);\fill[sea] (v4) circle (.61mm);\fill[sea] (v5) circle (.61mm);\fill[sea] (v6) circle (.61mm);\fill[sea] (v7) circle (.61mm);} & Eight-cycle & 1 & 1 & \ac{1}\\
+13 & \sketch{\coordinate (v0) at (-5.000,-2.800);\coordinate (v1) at (5.000,-2.800);\coordinate (v2) at (0.000,3.450);\coordinate (v3) at (-1.900,-1.400);\coordinate (v4) at (1.900,-1.400);\coordinate (v5) at (0.000,1.200);\draw[slate,line width=.75pt] (v0)--(v1);\draw[slate,line width=.75pt] (v1)--(v2);\draw[slate,line width=.75pt] (v2)--(v0);\draw[slate,line width=.75pt] (v3)--(v4);\draw[slate,line width=.75pt] (v4)--(v5);\draw[slate,line width=.75pt] (v5)--(v3);\draw[slate,line width=.75pt] (v0)--(v3);\draw[slate,line width=.75pt] (v1)--(v4);\draw[slate,line width=.75pt] (v2)--(v5);\fill[sea] (v0) circle (.61mm);\fill[sea] (v1) circle (.61mm);\fill[sea] (v2) circle (.61mm);\fill[sea] (v3) circle (.61mm);\fill[sea] (v4) circle (.61mm);\fill[sea] (v5) circle (.61mm);} & Triangular prism & 1 & 10 & \ac{10}\\
+13 & \sketch{\coordinate (v0) at (-5.000,-2.800);\coordinate (v1) at (5.000,-2.800);\coordinate (v2) at (0.000,3.450);\coordinate (v3) at (-1.900,-1.400);\coordinate (v4) at (1.900,-1.400);\coordinate (v5) at (0.000,1.200);\draw[slate,line width=.75pt] (v0)--(v1);\draw[slate,line width=.75pt] (v1)--(v2);\draw[slate,line width=.75pt] (v2)--(v0);\draw[slate,line width=.75pt] (v3)--(v4);\draw[slate,line width=.75pt] (v4)--(v5);\draw[slate,line width=.75pt] (v5)--(v3);\draw[slate,line width=.75pt] (v0)--(v3);\draw[slate,line width=.75pt] (v1)--(v4);\fill[sea] (v0) circle (.61mm);\fill[sea] (v1) circle (.61mm);\fill[sea] (v2) circle (.61mm);\fill[sea] (v3) circle (.61mm);\fill[sea] (v4) circle (.61mm);\fill[sea] (v5) circle (.61mm);} & Triangular prism less a lateral edge & 1 & 2 & \ac{2}\\
+13 & \sketch{\coordinate (v0) at (4.865,3.041);\coordinate (v1) at (-4.865,3.041);\coordinate (v2) at (-4.865,-3.041);\coordinate (v3) at (4.865,-3.041);\coordinate (v4) at (3.040,0.000);\coordinate (v5) at (0.000,1.900);\coordinate (v6) at (-3.040,0.000);\coordinate (v7) at (-0.000,-1.900);\draw[slate,line width=.75pt] (v0)--(v1);\draw[slate,line width=.75pt] (v1)--(v2);\draw[slate,line width=.75pt] (v2)--(v3);\draw[slate,line width=.75pt] (v3)--(v0);\draw[slate,line width=.75pt] (v4)--(v5);\draw[slate,line width=.75pt] (v5)--(v6);\draw[slate,line width=.75pt] (v6)--(v7);\draw[slate,line width=.75pt] (v7)--(v4);\draw[slate,line width=.75pt] (v0)--(v4);\draw[slate,line width=.75pt] (v1)--(v5);\draw[slate,line width=.75pt] (v2)--(v6);\draw[slate,line width=.75pt] (v3)--(v7);\draw[slate,line width=.75pt] (v0)--(v5);\draw[slate,line width=.75pt] (v1)--(v6);\draw[slate,line width=.75pt] (v2)--(v7);\draw[slate,line width=.75pt] (v3)--(v4);\fill[sea] (v0) circle (.61mm);\fill[sea] (v1) circle (.61mm);\fill[sea] (v2) circle (.61mm);\fill[sea] (v3) circle (.61mm);\fill[sea] (v4) circle (.61mm);\fill[sea] (v5) circle (.61mm);\fill[sea] (v6) circle (.61mm);\fill[sea] (v7) circle (.61mm);} & Square antiprism & 1 & 3 & \ac{3}\\
+\midrule &  & \ac{Total} & \ac{1,024} & \ac{4,166} & \ac{55,987}\\
+\bottomrule\end{tabular*}\par}
+\note{A core retains the entire angle-labelled map after ordinary contraction. A template groups cores by also clipping tips of degree three and four and making the prescribed contractions until stable. Several templates may share a graph. Only the final column counts bodies.}
+\newpage
+\banner{5}{FAMILIES 7 AND 9}{Diamond joins and bodies without contacts}
+\sub{7. Two disjoint diamonds\hfill 13,384}
+The same contact graph supports eleven templates. Read the three positions from left to right. A zero retains a common edge. The two signs indicate which side takes the short base of a trapezoid. The last template joins the rims with eight rectangles.
+{\small\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{3pt}\par\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}\toprule
+\hd{Template} & \hd{Join} & \hd{Cores} & \hd{Type numbers} & \hd{Types}\\\midrule
+1 & \texttt{000} & 3 & 1--332 & 332\\
+2 & \texttt{00+} & 8 & 333--1,864 & 1,532\\
+3 & \texttt{0+0} & 8 & 1,865--2,598 & 734\\
+4 & \texttt{0++} & 16 & 2,599--4,394 & 1,796\\
+5 & \texttt{0+-} & 16 & 4,395--6,144 & 1,750\\
+6 & \texttt{+0+} & 12 & 6,145--7,204 & 1,060\\
+7 & \texttt{+0-} & 10 & 7,205--8,216 & 1,012\\
+8 & \texttt{+++} & 24 & 8,217--9,510 & 1,294\\
+9 & \texttt{++-} & 32 & 9,511--11,834 & 2,324\\
+10 & \texttt{+-+} & 24 & 11,835--13,052 & 1,218\\
+11 & Rectangle belt & 3 & 13,053--13,384 & 332\\
+\midrule\ac{Total} &  & \ac{156} &  & \ac{13,384}\\
+\bottomrule\end{tabular*}\par}
+\sub{9. No pentagon contacts after completion\hfill 2,257}
+There can still be isolated equiangular pentagons. Each of the 2,257 cores gives one type. The Atlas assigns each to the first applicable construction branch.
+{\small\renewcommand{\arraystretch}{1.18}\setlength{\tabcolsep}{2pt}\par\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}\toprule
+\hd{Branch} & \hd{Construction or feature} & \hd{Types} & \hd{Branch total}\\\midrule
+Diagonal cuts & Box with diagonal cuts & 693 & \ac{693}\\
+Reflected frames & Two reflected cubic frames & 694 & \ac{694}\\
+Equatorial planes & Reflected frames with equatorial planes & 36 & \ac{36}\\
+\midrule
+Octagonal & Decorated cube, optionally with a square cupola & 288 & \ac{391}\\
+ & Cut square cupola & 96 & \\
+ & Other octagonal belts & 7 & \\
+\midrule
+Decagonal & Cut pentagonal cupola & 47 & \ac{63}\\
+ & Flat decagonal base & 10 & \\
+ & Decagonal belts & 6 & \\
+\midrule
+Other large faces & Large collars and roofs & 5 & \ac{6}\\
+ & Cut triangular cupola & 1 & \\
+\midrule
+Other small faces & Other removable caps or collars & 200 & \ac{374}\\
+ & Roofed prisms on a mixed pentagon & 15 & \\
+ & Cut triangular cupola & 4 & \\
+ & Other cases with an equiangular pentagon & 94 & \\
+ & Other cases without an equiangular pentagon & 61 & \\
+\midrule\ac{Total} &  &  & \ac{2,257}\\
+\bottomrule\end{tabular*}\par}
+\note{Read either numerical column separately. The five cut triangular cupolas split into one case in the 12-gon pass and four in the hexagon pass. These seven branches share 650 distinct templates in total.}
+\newpage
+\banner{6}{FAMILIES 12 AND 13}{Prisms, slabs and the last 53 types}
+\sub{12. Prisms and slabs in the sixteen early passes\hfill 155}
+Each face word lists cyclic angle labels, read in either direction. A label \(k\) denotes \(180^\circ-360^\circ/k\). Exponents indicate repetition. The first eligible word in census order determines the pass.
+{\small\renewcommand{\arraystretch}{1.11}\setlength{\tabcolsep}{3pt}\par\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}\toprule
+\hd{Pass} & \hd{First face word} & \hd{Bare} & \hd{On walls} & \hd{Slabs} & \hd{Types}\\\midrule
+F & \((5,30,6^{2},30^{2},6^{2},30)\) & 1 & 14 & \textcolor{slate}{--} & \ac{15}\\
+30-heptagon & \((5,30,3,30^{2},3,30)\) & 1 & \textcolor{slate}{--} & \textcolor{slate}{--} & \ac{1}\\
+O & \((3,30^{2},6^{2},30,5,30)\) & 1 & 4 & \textcolor{slate}{--} & \ac{5}\\
+H & \((3,30,5^{3},30)\) & 1 & 4 & \textcolor{slate}{--} & \ac{5}\\
+\(H_p\) & \((6^{2},30,5^{3},30)\) & 1 & 24 & \textcolor{slate}{--} & \ac{25}\\
+Mixed 11-gon & \((6,12^{10})\) & 1 & \textcolor{slate}{--} & 7 & \ac{8}\\
+Mixed octagon & \((6^{2},12^{2},6^{2},12^{2})\) & 1 & 14 & 8 & \ac{23}\\
+Symmetric decagon & \((6,12^{4},6,12^{4})\) & 1 & \textcolor{slate}{--} & 6 & \ac{7}\\
+Unequal decagon & \((6,12^{2},6,12^{6})\) & 1 & \textcolor{slate}{--} & 6 & \ac{7}\\
+Mixed nonagon & \((6,12^{2},6,12^{2},6,12^{2})\) & 1 & \textcolor{slate}{--} & 6 & \ac{7}\\
+Right octagon & \((4,12^{2},4,12^{4})\) & 1 & \textcolor{slate}{--} & \textcolor{slate}{--} & \ac{1}\\
+P & \((3,12,4^{2},12)\) & 1 & 10 & \textcolor{slate}{--} & \ac{11}\\
+K & \((6^{2},12,4^{2},12)\) & 1 & 32 & \textcolor{slate}{--} & \ac{33}\\
+G & \((4,12^{2},4,12,6,12)\) & 1 & \textcolor{slate}{--} & \textcolor{slate}{--} & \ac{1}\\
+S & \((3,12^{2},3,12^{2})\) & 1 & \textcolor{slate}{--} & \textcolor{slate}{--} & \ac{1}\\
+W & \((3,12^{2},6^{2},12^{2})\) & 1 & 4 & \textcolor{slate}{--} & \ac{5}\\
+\midrule\ac{Total} &  & \ac{16} & \ac{106} & \ac{33} & \ac{155}\\
+\bottomrule\end{tabular*}\par}
+\note{Each pass has a bare right prism. Wall attachments give 106 more types and triangular or trapezoidal slabs give 33.}
+\sub{13. Cycles, prisms and antiprisms\hfill 53}
+These names describe the completed graph. The marked rectangles of a template can survive, contract to points or leave ridges. Symmetries of each template identify equivalent choices.
+{\small\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{2pt}\par\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}\toprule
+\hd{Template} & \hd{Completed graph} & \hd{Labelled words} & \hd{Type numbers} & \hd{Types}\\\midrule
+1 & Four-cycle & 2 & 1--2 & \ac{2}\\
+2 & Four-cycle & 28 & 3--22 & \ac{20}\\
+3 & Four-cycle & 1 & 23 & \ac{1}\\
+4 & Four-cycle & 4 & 24--26 & \ac{3}\\
+5 & Four-cycle & 2 & 27--28 & \ac{2}\\
+6 & Four-cycle & 4 & 29--31 & \ac{3}\\
+7 & Four-cycle & 4 & 32--34 & \ac{3}\\
+8 & Four-cycle & 4 & 35--37 & \ac{3}\\
+9 & Eight-cycle & 1 & 38 & \ac{1}\\
+10 & Triangular prism & 22 & 39--48 & \ac{10}\\
+11 & Triangular prism less a lateral edge & 2 & 49--50 & \ac{2}\\
+12 & Square antiprism & 4 & 51--53 & \ac{3}\\
+\midrule\ac{Total} &  & \ac{78} &  & \ac{53}\\
+\bottomrule\end{tabular*}\par}
+\note{The first eight templates give 37 four-cycle types. The other four add 16. These 53 types have contacts after completion, which separates them from family 9.}
+\newpage
+\banner{7}{CENSUS CROSS-CHECK}{From the 28 face passes to 13 families}
+The first sixteen passes are disjoint and belong entirely to family 12, as detailed on page 6. The remaining twelve columns appear below. The pass \(B\) uses the mixed pentagon \((3,6,6,6,6)\). The label \(C_n\) denotes the equiangular \(n\)-gon, \(Z=(3,3,6,6)\) and \(A=(3,6,3,6)\).
+{\small\renewcommand{\arraystretch}{1.06}\setlength{\tabcolsep}{3pt}\par\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rlrrrrrr@{}}\toprule
+\hd{No.} & \hd{Family} & \hd{B} & \hd{\(C_{20}\)} & \hd{\(C_{16}\)} & \hd{\(C_{12}\)} & \hd{\(C_{10}\)} & \hd{\(C_{8}\)}\\\midrule
+1 & Dodecahedra & 22,916,715 & \textcolor{slate}{--} & \textcolor{slate}{--} & \textcolor{slate}{--} & 48,584 & \textcolor{slate}{--}\\
+2 & Paired rotundas & 17,451,051 & \textcolor{slate}{--} & \textcolor{slate}{--} & \textcolor{slate}{--} & \textcolor{slate}{--} & \textcolor{slate}{--}\\
+3 & Midpoint cuts & 10,376,999 & \textcolor{slate}{--} & \textcolor{slate}{--} & \textcolor{slate}{--} & \textcolor{slate}{--} & \textcolor{slate}{--}\\
+4 & Beveled rotundas & 1,360,017 & \textcolor{slate}{--} & \textcolor{slate}{--} & \textcolor{slate}{--} & \textcolor{slate}{--} & \textcolor{slate}{--}\\
+5 & Beveled cuts & 1,094,111 & \textcolor{slate}{--} & \textcolor{slate}{--} & \textcolor{slate}{--} & \textcolor{slate}{--} & \textcolor{slate}{--}\\
+6 & Wheels & 33,364 & 25 & \textcolor{slate}{--} & \textcolor{slate}{--} & 580 & \textcolor{slate}{--}\\
+7 & Two diamonds & 13,253 & \textcolor{slate}{--} & \textcolor{slate}{--} & \textcolor{slate}{--} & \textcolor{slate}{--} & \textcolor{slate}{--}\\
+8 & One diamond & 4,028 & \textcolor{slate}{--} & \textcolor{slate}{--} & \textcolor{slate}{--} & 12 & \textcolor{slate}{--}\\
+9 & No contacts & 1,606 & 2 & 2 & 3 & 32 & 108\\
+10 & Paths & 1,269 & \textcolor{slate}{--} & \textcolor{slate}{--} & \textcolor{slate}{--} & 27 & \textcolor{slate}{--}\\
+11 & Triangles & 202 & \textcolor{slate}{--} & \textcolor{slate}{--} & \textcolor{slate}{--} & \textcolor{slate}{--} & \textcolor{slate}{--}\\
+12 & Prisms and slabs & \textcolor{slate}{--} & \textcolor{slate}{--} & \textcolor{slate}{--} & \textcolor{slate}{--} & \textcolor{slate}{--} & \textcolor{slate}{--}\\
+13 & Cycles and prisms & \textcolor{slate}{--} & \textcolor{slate}{--} & \textcolor{slate}{--} & \textcolor{slate}{--} & \textcolor{slate}{--} & 9\\
+\midrule & \ac{Total} & \ac{53,252,615} & \ac{27} & \ac{2} & \ac{3} & \ac{49,235} & \ac{117}\\
+\bottomrule\end{tabular*}\par}
+{\small\renewcommand{\arraystretch}{1.06}\setlength{\tabcolsep}{3pt}\par\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rlrrrrrr@{}}\toprule
+\hd{No.} & \hd{Family} & \hd{\(C_{6}\)} & \hd{Z} & \hd{\(C_{5}\)} & \hd{A} & \hd{\(C_{4}\)} & \hd{\(C_{3}\)}\\\midrule
+1 & Dodecahedra & \textcolor{slate}{--} & \textcolor{slate}{--} & 6 & \textcolor{slate}{--} & \textcolor{slate}{--} & \textcolor{slate}{--}\\
+2 & Paired rotundas & 7,851 & 4,638 & 21 & \textcolor{slate}{--} & \textcolor{slate}{--} & \textcolor{slate}{--}\\
+3 & Midpoint cuts & 1,249 & 570 & 5 & \textcolor{slate}{--} & \textcolor{slate}{--} & 1\\
+4 & Beveled rotundas & 1,339 & 77 & \textcolor{slate}{--} & \textcolor{slate}{--} & \textcolor{slate}{--} & \textcolor{slate}{--}\\
+5 & Beveled cuts & 308 & 34 & \textcolor{slate}{--} & \textcolor{slate}{--} & \textcolor{slate}{--} & \textcolor{slate}{--}\\
+6 & Wheels & 219 & 120 & 15 & \textcolor{slate}{--} & 1 & \textcolor{slate}{--}\\
+7 & Two diamonds & \textcolor{slate}{--} & 131 & \textcolor{slate}{--} & \textcolor{slate}{--} & \textcolor{slate}{--} & \textcolor{slate}{--}\\
+8 & One diamond & 24 & 117 & 1 & \textcolor{slate}{--} & 3 & \textcolor{slate}{--}\\
+9 & No contacts & 202 & 250 & 17 & 12 & 20 & 3\\
+10 & Paths & 39 & 224 & 5 & 1 & 1 & \textcolor{slate}{--}\\
+11 & Triangles & 14 & 2 & \textcolor{slate}{--} & \textcolor{slate}{--} & \textcolor{slate}{--} & \textcolor{slate}{--}\\
+12 & Prisms and slabs & \textcolor{slate}{--} & \textcolor{slate}{--} & \textcolor{slate}{--} & \textcolor{slate}{--} & \textcolor{slate}{--} & \textcolor{slate}{--}\\
+13 & Cycles and prisms & \textcolor{slate}{--} & 39 & \textcolor{slate}{--} & \textcolor{slate}{--} & 2 & 3\\
+\midrule & \ac{Total} & \ac{11,245} & \ac{6,202} & \ac{70} & \ac{13} & \ac{27} & \ac{7}\\
+\bottomrule\end{tabular*}\par}
+\note{For example, the 11,245 hexagon-pass maps occupy nine families. The five largest families contribute 10,747 of them. Each column agrees with its original register and each row, including the early passes, agrees with page 1.}
+\sub{Where the old six branches went}
+The first three families and the 155 early cases retain their original counts. The former 5,517 other pass-B cores and the 983 residual cases split as follows.
+{\small\renewcommand{\arraystretch}{1.14}\setlength{\tabcolsep}{3pt}\par\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
+\hd{Destination} & \hd{From 5,517 cores} & \hd{From 983} & \hd{All types}\\\midrule
+4. Beveled paired rotundas & 1,361,433 & \textcolor{slate}{--} & 1,361,433\\
+5. Beveled icosahedral cuts & 1,094,436 & 17 & 1,094,453\\
+6--11 and 13. Completed graphs & 55,021 & 966 & 55,987\\
+\midrule\ac{Total} & \ac{2,510,890} & \ac{983} & \ac{2,511,873}\\
+\bottomrule\end{tabular*}\par}
+\note{A core present in pass B can have descendants first counted later. For example, 1,094,436 beveled cuts come from pass-B cores, including 325 later descendants. Only 1,094,111 beveled cuts belong to pass B itself.}
+\newpage
+\banner{8}{VERIFICATION}{How the coverage was checked}
+The 13 row totals and 28 column totals agree with their respective registers. An omission and a duplicate could cancel in a total, so the audit also checks identities and individual parameter choices.
+\sub{1. One family per ordinary core}
+After assigning the early passes and the dodecahedral constructions, 30,354,258 types remain. Closing all ordinary openings assigns each to one of 7,322 distinct angle-labelled cores. Each core occurs in one family only. The count of descendants was checked for each core.
+{\small\renewcommand{\arraystretch}{1.14}\setlength{\tabcolsep}{3pt}\par\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+\hd{Origin} & \hd{Cores in B} & \hd{Other cores} & \hd{All cores} & \hd{Types}\\\midrule
+Paired rotundas & 779 & \textcolor{slate}{--} & 779 & 17,463,561\\
+Midpoint cuts & 77 & 5 & 82 & 10,378,824\\
+Beveled rotundas & 1,292 & \textcolor{slate}{--} & 1,292 & 1,361,433\\
+Beveled cuts & 986 & 17 & 1,003 & 1,094,453\\
+Completed graphs & 3,239 & 927 & 4,166 & 55,987\\
+\midrule\ac{Total} & \ac{6,373} & \ac{949} & \ac{7,322} & \ac{30,354,258}\\
+\bottomrule\end{tabular*}\par}
+\note{The 6,373 cores in B account for 30,335,900 pass-B types and 17,370 later maps. The other 949 cores carry 988 types. The remaining 22,965,460 types are exactly the dodecahedral and early families.}
+\sub{2. Exhaustive parameter checks for families 1 to 5}
+The index check decoded every choice and recovered its rank. Within each block it also checked the number of selected edges and strict ordering. The bare dodecahedron has its own entry.
+{\small\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{3pt}\par\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+\hd{Family} & \hd{Placements or cores} & \hd{Blocks} & \hd{Rank checks} & \hd{Types}\\\midrule
+Dodecahedra & 218 & 1,705 & 22,965,304 & 22,965,305\\
+Paired rotundas & 779 & 8,854 & 17,463,561 & 17,463,561\\
+Midpoint cuts & 82 & 733 & 10,378,824 & 10,378,824\\
+Beveled rotundas & 1,292 & 10,366 & 1,361,433 & 1,361,433\\
+Beveled cuts & 1,003 & 5,340 & 1,094,453 & 1,094,453\\
+\midrule\ac{Total} &  & \ac{26,998} & \ac{53,263,575} & \ac{53,263,576}\\
+\bottomrule\end{tabular*}\par}
+\note{Independent Burnside counts reproduced all eight populated center/seat cells, all five join totals and all thirteen cut counts. Enumerating opening masks for the two beveled families reproduced both totals after testing admissibility and identifying symmetries.}
+\sub{3. Comparing individual angle-labelled maps}
+All \ac{66,948} maps from the passes after B were rebuilt and matched individually. The final eight families were also regenerated from templates and prism or slab recipes. Their \ac{56,142} canonical identifiers agreed exactly, with zero missing, extra or repeated maps. These checks overlap in 2,265 later maps.
+Together they cover all 155 early maps, all 66,948 later maps and 53,722 pass-B maps, or \ac{120,825} distinct types. In families 1 to 5, the presence of a B face was tested for every parameter choice. Direct map checks in pass B include the first and last choices on each core in families 2 to 5 and 2,547 dodecahedral samples.
+\note{This establishes coverage relative to the recorded census. It relies on the underlying geometric classification and its admissibility criteria. It does not independently enumerate all convex surfaces or validate every 3D realization.}
+\end{document}

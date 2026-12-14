@@ -1,0 +1,62 @@
+\documentclass[11pt]{amsart}
+\usepackage{booktabs,url}
+\setlength{\emergencystretch}{2em}
+\newtheorem{proposition}{Proposition}
+\begin{document}
+\title[Closing the last two pentagonal collars]{Closing the last two pentagonal collars at the common five-face disk}
+\maketitle
+\begin{proposition}
+In the small pass-$Z$ budget, the five-face disk shared by the eleven marked $3355$ belts gives no additional closure with the equiangular pentagon physically carrying $U29$.
+\end{proposition}
+
+\begin{proof}
+The catalogue comparison and the preceding enumeration of whole faces leave eight words on the $U29$ pentagon. Its two consecutive degree-five corners have four $60^\circ$ sectors besides the pentagon. The other three corners each have two $120^\circ$ sectors besides the pentagon, so four hinges are fixed by trivalent links. Write $q=\cos\theta$, $0<\theta<\pi$, for the free hinge cosine. At each degree-five corner let $a,b$ be the two unit rays bracketing the two intermediate sectors, and put $g=a\cdot b$. Reflection of the seed identifies the two values of $g$. Computing the dot product in a frame on the pentagon gives
+\[
+ g=A+B\cos\theta+2B\sin\theta,\qquad
+ A=-\frac{1+\sqrt5}{8},\qquad B=\sqrt{\frac{15-3\sqrt5}{160}}.
+\]
+The ray between the two $60^\circ$ sectors is
+\[
+ m=\frac{a+b}{2(1+g)}
+   +\frac{\sqrt{1+2g}}{(1+g)\sqrt{2(1-g)}}\,a\times b.
+\]
+The sign corresponds to the convex cyclic order. At $g=-1/2$ the two intermediate faces are coplanar. A strict degree-five link therefore requires $u=\sqrt{1+2g}>0$.
+
+For each exposed vertex, cyclically list the known face sectors. A new face on a boundary edge has a whole oriented word; write $\alpha,\beta$ for its end angles and $d$ for the unit direction along the edge. If its other edge at the near vertex has outward direction $r$, its corresponding edge at the far vertex has direction
+\[
+ r'=\frac{\sin\beta}{\sin\alpha}\,r-
+ \left(\cos\beta+\cos\alpha\,\frac{\sin\beta}{\sin\alpha}\right)d .
+\]
+This follows by resolving the two rays parallel and perpendicular to $d$ inside their common plane. It uses the angles only. A gap of two sectors determines its middle ray by two plane--sphere intersections, with the convex order checked. Even at a gap of three sectors, specifying the first ray leaves only two sectors to determine. A single missing sector must carry the same face along the two incident boundary edges. A possible zero-sector seam remains as a wildcard.
+
+The outward-rounded cyclic test leaves the words
+$\mathtt{028870000}$ and $\mathtt{128870000}$. Passing rays across the complete panels confines both to the closed interval
+\[
+ \frac{30617900}{2^{25}}\le \frac{\theta}{\pi}
+ \le \frac{30617910}{2^{25}} .
+\]
+On this interval $B\sin\theta-2B\cos\theta>0$, so $g$ determines the branch of $(\cos\theta,\sin\theta)$ uniquely. Putting $y=(u^2-1)/2-A$ and $D=5B^2$ gives
+\[
+ \cos\theta=\frac{By-2B\sqrt{D-y^2}}D,\qquad
+ \sin\theta=\frac{2By+B\sqrt{D-y^2}}D .
+\]
+In these coordinates the middle ray is regular at $u=0$. Interval propagation leaves only $0\le u\le18/2^{24}$.
+
+Each word has an exposed pair of consecutive triangular sectors flanked by two vertices whose gaps admit at most two sectors. Enumerate the finite pairs of spoke choices at these flanking vertices and transport them to the central vertex. With central rays $L,R$, a gap of two sectors requires $L=R$. A gap of three requires $L\cdot R=\cos\gamma$ for an allowed middle sector $\gamma$. A single missing face requires each transported ray to coincide with the opposite known boundary ray. The table gives the number of alternatives tested, retaining both orientations and all permitted face words.
+\[
+\begin{array}{lrrrr}
+\toprule
+ \text{Collar}&\text{one sector}&\text{two sectors}&\text{three sectors}&\text{survivors}\\
+\midrule
+\mathtt{028870000}&4&37&30&0\\
+\mathtt{128870000}&5&42&32&0\\
+\bottomrule
+\end{array}
+\]
+The calculations use exact real algebraic Taylor coefficients and an outward-rounded remainder on $0<u\le2^{-19}$, which contains the full residual positive interval. Zero constant terms are removed before testing signs on the positive side. The only endpoint left is the coplanar degree-five degeneration already excluded. No edge-length normalization or particular parquet representative enters the obstruction.
+\end{proof}
+
+\paragraph{Reproduction.}
+The program \path{research/parquet_small_z_u29_pentagon_tips_audit.py}
+checks the nested certificate ranges, the exact angular constants, agreement with the original cap frames, and the final empty tables. The sibling \texttt{puncture} program computes both final rows. The sibling \texttt{controls} program independently checks 184 edge transports and 133 open links taken from two exact closed realizations.
+\end{document}

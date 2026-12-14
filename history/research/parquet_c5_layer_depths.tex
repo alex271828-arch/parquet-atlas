@@ -1,0 +1,92 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=0.85in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newcommand{\dg}{^\circ}
+\title{How many layers can surround a pass-5 pentagon?}
+\date{}
+\begin{document}
+\maketitle
+Count the marked pentagon as layer zero. Two faces are adjacent if they
+share a vertex, and a face's layer is its distance from the marked face
+in this adjacency graph. The budget consists of equilateral triangles,
+quadrilaterals of types $A,Z,4^4$, and equiangular pentagons.
+
+\begin{theorem}
+Every face of a convex pass-5 polyhedron lies within twelve layers of
+\emph{any} marked pentagon.
+\end{theorem}
+\begin{proof}
+At a vertex incident with $p$ pentagons, let $K$ be its positive angular
+defect in degrees. The other corners contribute multiples of $30\dg$.
+For $p=1,2,3$, the least positive possibilities for $K$ are respectively
+$12\dg,24\dg,36\dg$, since $K\equiv 12p\pmod {30}$ and for $p=3$ the
+three pentagons already use $324\dg$ and no fourth face fits. Thus charge
+$12\dg$ for each pentagon corner and $30\dg$ for each vertex on no
+pentagon. Their total is at most the available $720\dg$.
+
+Suppose a target face has distance $d\ge2$. Start at the five vertices
+of the marked face and measure vertex distance by steps between any two
+vertices of a common face. Take the sets at distances $0,\ldots,d-2$
+as separate groups and put all remaining vertices in a final group.
+There are $d$ groups in order. The last contains the entire target face:
+a path of $k$ vertex steps ending there would give a face path of length
+at most $k+1$ to the target. A face lies in one group or crosses one
+boundary between consecutive groups.
+
+An intermediate group separates the root from the target even in the
+ordinary edge graph. It has at least three vertices by 3-connectivity,
+and cannot be contained in a face $F$. Indeed, deleting any subset of
+the vertices of $F$ leaves a connected graph. To see this, choose a
+linear height minimized on $F$ and perturb it slightly to separate all
+vertex heights while keeping the vertices of $F$ lowest. From any
+vertex off $F$ an increasing edge path reaches the unique maximum. Every
+remaining vertex of $F$ has an edge to a vertex off $F$.
+
+Split the ordered groups into blocks at every boundary that no pentagon
+crosses. In a block of $m$ groups each of the $m-1$ internal boundaries
+requires a distinct crossing pentagon. If the block has at least $m$
+pentagons, their corners contribute at least $60m$ degrees. Otherwise it
+has exactly $m-1$, one per internal boundary. For $m\ge2$, each end
+group then meets just one pentagon. An intermediate group has a vertex
+outside that pentagon by the separation property. The final group also
+has one, because it contains a whole target face distinct from its
+crossing pentagon. The root group cannot occur in this case, since it
+contains an additional pentagon of its own. The two uncovered vertices
+contribute $60\dg$ between them. For $m=1$ with no pentagon, the group
+has at least three uncovered vertices. Thus each block contributes at
+least $60m$ degrees. Summing gives $60d\le720$.
+\end{proof}
+
+\smallskip
+\noindent\textbf{Catalogue check.}
+The $6{,}021$ stored types give $56{,}720$ choices of marked pentagon.
+Their depths have the following distribution:
+\[
+\begin{array}{c|rrrrrr}
+\text{greatest distance from the mark}&1&2&3&4&5&6\\ \hline
+\text{marked pentagons}&1&255&36{,}137&20{,}250&49&28
+\end{array}
+\]
+Depth six occurs on the snub dodecahedron, the rhombicosidodecahedron,
+and its gyrate and parabigyrate variants (J72 and J73). From every
+pentagon of the snub dodecahedron the sizes of layers zero through six
+are $1,15,15,30,15,15,1$. The sharp universal bound remains open.
+
+\smallskip
+\noindent\textbf{The H82 first-layer disks.}
+For the H82 disks with distinct rim vertices the bound improves to eleven.
+The root touches no other pentagon, so its group is a block of its own.
+The next group has at least ten vertices: the all-triangle disk has ten
+rim vertices, and replacing a triangle slot by a quadrilateral adds one.
+If $d=12$, every block must attain equality in the proof. Consider the
+block starting at this next group. With exactly $m-1$ pentagons its first
+group can have at most four vertices on the crossing pentagon and one
+uncovered vertex (the singleton case is already strict). With $m$
+pentagons all vertices must be covered. For $m=1$ one pentagon cannot
+cover this group. For $m\ge2$, at most two pentagons can meet the first
+group, since the other $m-2$ boundaries each require a distinct one.
+At least one of these two crosses the first boundary and hence covers at
+most four of its vertices; the other covers at most five. This gives
+at most nine vertices, still too few. This refinement uses the prescribed
+disk incidence; the twelve-layer theorem needs no assumption on its rim.
+\end{document}

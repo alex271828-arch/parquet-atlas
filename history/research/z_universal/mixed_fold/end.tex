@@ -1,0 +1,72 @@
+\newpage
+\section*{Conclusion and verification}
+The cases exhaust the possible five sectors at the chosen apex.
+Indeed, after excluding $H$ at the minimum, a $C$ endpoint
+forces a parallelogram with $H$ at its other obtuse corner,
+and a $G$ endpoint forces a triangle ending at an ordinary vertex.
+Two $C$ ends were excluded by reflection. For $C,G$ the opposite
+spoke was excluded separately at an ordinary endpoint and at
+an apex. For $G,G$ an opposite apex allowed the three face pairs
+$T,T$, $Z,T$ and $Z,Z$, since a parallelogram cannot have two
+adjacent acute corners. The last section covered every ordinary
+opposite endpoint. Thus no minimum $m<y$ exists.
+\hfill$\square$
+
+\head{Geometric consequence}
+At every $C$ the two mixed folds belong to $[y,Y]$ and the
+two folds bounding the obtuse sector belong to $[x,X]$.
+Indeed the two mixed folds vary oppositely with endpoint
+values $y,Y$. In $H$ the corresponding $5|3$ fold belongs
+to $[y,Y)$, so the $3|3$ fold is at most $k(y)<31$ and the
+$6|3$ fold lies in $[x,X)$. These bounds leave the separate
+question whether $H$ can occur at all. The proof makes
+no claim about the case $p+u<12$ or about rectangles.
+
+\head{Reproduction}
+From the project root, with Python 3.10, python-flint, SymPy
+and a C++17 compiler, run
+\begin{center}
+\texttt{python3.10 research/z\_universal/mixed\_fold/verify.py}
+\end{center}
+The driver runs the new angle checks and the companion verifiers.
+The latter also check some results beyond those used here.
+No saved maps enter the calculation. Numerical comparisons use
+outward enclosures. Input intervals are subdivided whenever the
+enclosures do not suffice. Failure to decide at the depth limit
+is an error. The programs check numerical implications. The
+case distinctions and incidence arguments are proved in the text.
+
+\head{Numerical audit}
+The following counts describe subdivisions in angle space for
+particular tests. No entry in this table counts polyhedra.
+\[
+\begin{array}{lr}
+\toprule
+\text{Check}&\text{Terminal boxes}\\
+\midrule
+\text{Second apex across the middle crease at }G &4\,602\\
+\text{New upper bounds at the reflected }H\text{ pair}&43\\
+\text{Opposite apex with two triangles, initial comparison}&67\\
+\text{Opposite apex with two triangles, symmetric case}&46\\
+\text{Opposite apex with two trapezoids}&1\,624\\
+\text{Shared }PNPNN,\ PNPAN\text{ check from the companion proof}&24\,760\\
+\text{Final }PNPPN\text{ check from the companion proof}&87\,906\\
+\bottomrule
+\end{array}
+\]
+The count for a particular test depends on the subdivision order.
+The conclusion in each case is that no interval remains undecided.
+
+\begin{thebibliography}{2}
+\bibitem{companion}
+Project notes, \emph{The contraction theorem for pass $Z$,
+eleven and twelve pentagons}, especially pp.~5--23, 26--30 and
+33--35. The correction to the input in \texttt{testC} is included
+in the current verification.
+\newline\texttt{pass-z-contraction-theorem.pdf}.
+\bibitem{apex}
+Project notes, \emph{Apex rigidity in pass $Z$}, pp.~2--5 and 9.
+We use only individual angle bounds and formulas, as indicated,
+independently of the hypothesis excluding $H$ in that theorem.
+\newline\texttt{pass-z-apex-rigidity.pdf}.
+\end{thebibliography}

@@ -1,0 +1,44 @@
+\begin{center}
+\begin{tikzpicture}[line cap=round,line join=round,scale=1.02]
+\foreach \i in {0,1}{
+ \begin{scope}[xshift=\i*7.6cm]
+ \coordinate (U) at (0,0);
+ \coordinate (Up) at (2,0);
+ \coordinate (V) at (-.85,-1.65);
+ \coordinate (Vp) at (2.85,-1.65);
+ \coordinate (S) at (-2.3,.02);
+ \ifnum\i=0
+    \coordinate (R) at (1,1.7);
+    \filldraw[draw=OCEAN,thick,fill=Clay!11] (U)--(R)--(Up)--cycle;
+ \else
+    \coordinate (R) at (.45,1.7);
+    \coordinate (Rp) at (1.55,1.7);
+    \filldraw[draw=OCEAN,thick,fill=Clay!11] (U)--(R)--(Rp)--(Up)--cycle;
+    \node[above] at (Rp) {$R'$};
+ \fi
+ \draw[dashed,OCEAN] (S) to[bend left=17] (R);
+ \filldraw[Sea!11,draw=OCEAN,thick] (S)--(U)--(V)--cycle;
+ \filldraw[OCEAN!7,draw=OCEAN,thick] (U)--(Up)--(Vp)--(V)--cycle;
+ \draw[thick,Clay] (U)--(Up);
+ \node[above] at (R) {$R$};
+ \node[left] at (S) {$S$};
+ \node[below] at (V) {$V$};
+ \node[below] at (Vp) {$V'$};
+ \node[below right] at (U) {$U$};
+ \node[right] at (Up) {$U'$};
+ \node at (-.75,-.65) {$a$};
+ \node at (1,-.27) {$a'$};
+ \node at (-1.13,-.22) {$u$};
+ \node at (-1.89,-1.02) {$q$};
+ \node at (1,-1.38) {$v$};
+ \node at (1,.56) {$L$};
+ \node at (-.87,.66) {$D_0$};
+ \path (U)--node[midway,left] {$r$}(R);
+ \end{scope}
+}
+\end{tikzpicture}
+
+\small The two possible faces $L$ across the short base.
+Dashed arcs stand for the part of the boundary of $D_0$
+still to be determined. The drawings display incidence only.
+\end{center}

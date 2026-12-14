@@ -1,0 +1,110 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,booktabs}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}[lemma]{Theorem}
+\title[The eleven-pentagon branch]{A rectangle obstruction and a core reduction with eleven pentagons}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+Suppose a strictly convex marked polyhedron in the five-face universe has
+57 vertices, eleven equiangular pentagons, and two vertices outside every
+pentagon. Write $R$ for a rectangular face and call the two exceptional vertices
+$u$ and $v$. At every other vertex a pentagon angle of $108^\circ$ leaves
+$240^\circ$ in exterior faces. The angles at $u,v$ sum to $330^\circ$.
+The arguments below use these angles, convex supporting planes, and exhaustive
+generation of unmarked triangulations. They use no inventory of parquet polyhedra.
+
+\begin{lemma}Every rectangle containing either exception contains both, on a common side.
+There is exactly one such rectangle.\end{lemma}
+\begin{proof}
+At an ordinary rectangle corner the other three angles are a permutation of
+$60^\circ,90^\circ,108^\circ$. At an exceptional corner the other angles
+sum to $240^\circ$ and belong to $\{60^\circ,90^\circ,120^\circ\}$.
+The angle pairs that a neighboring face may contribute at the ends of a
+rectangle side are $(60,60)$, $(60,120)$, $(120,60)$, $(120,120)$, $(90,90)$, $(108,108)$,
+in degrees. These include every possible face marking.
+
+At one corner of the rectangle put its unit edge rays on the positive
+$x$- and $y$-axes, with the body on the positive $z$ side. Let $l,r$ be
+the angles of the neighbors attached to the $y$- and $x$-axis. Let $L,R'$
+be their exterior folds, constant over their respective shared sides. The
+next two rays, proceeding from the $y$-axis toward the $x$-axis through the
+other faces, are
+\begin{align*}
+ U&=(-\sin l\cos L,\cos l,\sin l\sin L),\\
+ W&=(\cos r,-\sin r\cos R',\sin r\sin R').
+\end{align*}
+The supporting planes of the two neighbors imply
+$U_z W_x-U_x W_z\ge0$ and $U_y W_z-U_z W_y\ge0$.
+For an ordinary corner $U\cdot W=\cos(258^\circ-l-r)$. For an exceptional
+corner put $g=240^\circ-l-r$. If $g=0$, the rays coincide. If $g=60^\circ$ or
+$90^\circ$ then $U\cdot W=\cos g$. For $g=120^\circ$, one wedge of that size
+or two $60^\circ$ wedges can intervene. Spherical triangle inequality gives
+$-1/2\le U\cdot W\le1$. All other values of $g$ are impossible.
+
+These are constraints on consecutive pairs of four globally shared side-folds.
+Enumerate the Cartesian product of the six side profiles and mark at most two
+of the four corners exceptional. The allowed angle sums retain 294 oriented
+rows. Subdivide $-1\le\cos L\le1$ into 256 equal closed intervals, evaluating
+both sine and cosine with outward integer bounds. Keep a transition between two
+intervals if their rectangle intersects all necessary dot and support bounds.
+Each realization yields a cyclic four-transition walk. Direct enumeration finds
+no walk for any row with one exception or two opposite exceptions. Independently,
+using $t=\tan(L/2)/(1+\tan(L/2))\in[0,1]$, an exact rational 256-cell grid rejects
+all 26 representatives of these forbidden rows up to placement of the marked
+corners. Both grids include the endpoints corresponding to folds zero and $\pi$.
+
+Each exceptional vertex meets an odd number of rectangles since other angles are
+multiples of $60^\circ$. Every one of these rectangles contains the side $uv$.
+At most two facets contain that side, so each tip meets precisely one rectangle.
+\end{proof}
+
+\begin{theorem}In the eleven-pentagon branch, there is no body with zero
+trapezoids or with all trapezoids joined in pairs along their long bases.\end{theorem}
+\begin{proof}
+Subdivide each $60^\circ/120^\circ$ parallelogram along the diagonal joining its two obtuse corners, each paired trapezoid hexagon
+into six triangles about its long-base midpoint, and each pentagon into five
+triangles about a new center. These refinements can be performed abstractly.
+Regard all triangles as equilateral for angle accounting. The pentagon refinement
+then replaces each original $108^\circ$ sector by $120^\circ$. The 55 original
+ordinary points now have angle $360^\circ$, while $u,v$ each have $330^\circ$.
+A paired-trapezoid midpoint contributes $120^\circ$ around each of six distinct
+original rim vertices. Midpoints of different pairs may have common rim vertices.
+
+On this sphere embed the incidence graph between each rectangle center and its
+four corners. Every ordinary vertex incident to this graph has degree two.
+Rectangle centers have degree four. The two tips have degree one. Add an arc
+joining them through their common rectangle, following its common side and
+avoiding the center and the remaining incidence arcs. The resulting plane multigraph
+has all degrees even. Checkerboard its faces and orient edges with a black
+face on their left. Around every vertex the directions alternate. In each
+rectangle choose the diagonal joining its two incoming corners (equivalently
+choose one sign of alternating half-edges at every center). At ordinary corners
+incident to two rectangles, one diagonal arrives. Removing the added arc leaves
+opposite imbalance at the two tips. Replacing the rectangles by these triangle
+pairs gives degree six at every ordinary vertex and degrees five and six at the
+two tips. Original edge intersections guarantee a simple triangulation: the
+distinct vertices of a diagonal inside a convex facet cannot also be joined
+by an edge outside that facet, and two different facets cannot have both
+endpoints in common away from a shared side.
+
+The resulting triangulation has twelve independent degree-five vertices: eleven
+pentagon centers and an exceptional tip. Each of the 55 ordinary vertices has
+exactly one neighbor among the eleven true centers. All paired midpoints and
+the other tip have no such neighbor. If there are $m$ pairs, the order is
+$68+m$. An ordinary rectangle-bearing vertex has no $120^\circ$ available
+after its pentagon, two rectangles, and $60^\circ$ wedge, and all other
+original vertices contain at most two hexagon sectors. There are at least two
+ordinary vertices on a rectangle, hence $6m\le110$ and $m\le18$.
+
+Generate all dual isolated-pentagon fullerene triangulations at the 19 orders
+68 through 86. For each choice of a degree-five tip remove its mark from the
+list of true centers and count adjacent true centers at every other vertex.
+Of 9,773,491 triangulations and 117,281,892 marked trials, 923 markings have
+the required single coverage. In each of them the uncovered degree-six vertices
+must comprise $m$ pairwise nonadjacent midpoints and one further tip. None admits
+this partition. Separately, at order 68, all 598,536 tip markings of 49,878
+triangulations already fail the single-coverage test.
+\end{proof}
+\end{document}

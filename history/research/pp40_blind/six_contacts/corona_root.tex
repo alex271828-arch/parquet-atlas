@@ -1,0 +1,69 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\newtheorem{proposition}{Proposition}
+\title{Canonical pentagon flags for the planted six-pentagon search}
+\author{}\date{}
+\begin{document}\maketitle
+A flag is a pentagon, a starting corner and a choice of traversal direction
+around its five sides. Label the six pentagons in the fixed planted seed,
+each with its original cycle of corners ordered from 0 to 4.
+An automorphism may permute these pentagons and their vertices. It maps
+all positive pentagon cycles to positive cycles, or all to negative
+cycles at once. For the six contact placements the orbit of the chosen
+flag on $P_0$ has size $60,4,4,8,2,2$, respectively. These sizes can
+be calculated before the search. For each proposed image of the flag,
+match the remaining five cycles bijectively using the same orientation
+sign and preserving both coincidences and distinctness of vertices.
+
+For a flag, form a word of 25 integers from the completed unmarked
+map. First list the sizes of the five opposite facets in traversal
+order. Then list the valences of the five starting corners in that order.
+For each opposite facet in the same order, start at the first vertex
+of the pentagon side and follow the boundary of that opposite facet in
+the same global orientation. Record the sizes of the facets across its
+next three sides, stopping before the return to the rooted side and
+padding with zeros as necessary. This is invariant under relabeling
+and reversal of the entire sphere together with the flag.
+
+For the six rows in order, the planted initial side of $P_0$ is,
+respectively, $4,3,4,3,4,1$. Side $k$ is directed from corner $k$ to
+corner $k+1\pmod5$. We minimize the flag word in rows 0, 2, and 4, and
+maximize it in rows 1, 3, and 5. These conventions are fixed throughout
+a partially searched frontier. Ties are permitted.
+
+\begin{proposition}
+A partial map may be discarded as soon as its anchor is strictly
+inferior to another flag in the planted orbit for every completion.
+The remaining planted search represents every complete unrooted marked
+map admitted by the original search.
+\end{proposition}
+\begin{proof}
+Choose any admissible complete marked sphere. In an initial embedding
+of the seed into its pentagons, choose an extremal flag in the given
+orbit. Compose the embedding with the responsible seed automorphism.
+If it reverses orientation, reverse the global orientation of the
+target as well. This places an extremal flag at the anchor without
+changing the unrooted marked map. The first growth step at the
+disjoint-pentagon seed uses $P_0$. In the other five rows $P_0$ already
+belongs to a contact component. Thus the rule that normalizes the
+first touched vertex of an indistinguishable isolated pentagon never
+renames the anchor once growth has started. It acts only on the
+remaining untouched isolated pentagons. Relabel them as prescribed
+whenever an actual target facet first meets one, and label unplanted
+vertices in their order of first appearance. Every proposed next
+edge has an actual target facet, so the represented construction
+continues to closure. The same marked terminal is therefore reached
+and the anchor can never have been proved strictly inferior.
+\end{proof}
+
+The test computes word bounds. For an absent facet touching a known
+edge the eventual size is three or four, since all pentagons are
+already planted. For an unknown continuation slot of an unbuilt
+facet the safe range is zero to five. At an open vertex its valence
+is at least its present number of neighbors, at least the number of
+known corners plus the number of open sectors, and at least three.
+Its valence is at most five. A closed star has a known valence.
+These componentwise lower and upper words are lexicographic bounds.
+For minimization, a competitor's upper word strictly below the
+anchor's lower word certifies exclusion. Maximization reverses the test.
+\end{document}

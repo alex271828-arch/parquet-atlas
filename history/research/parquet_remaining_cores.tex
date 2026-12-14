@@ -1,0 +1,116 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,left=.78in,right=.78in,top=.65in,bottom=.61in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,tikz,microtype,amssymb}
+\usepackage[hidelinks,pdftitle={Rectangular bevels on icosahedral and paired-rotunda cores}]{hyperref}
+\definecolor{ink}{HTML}{132E43}
+\definecolor{sea}{HTML}{006A68}
+\definecolor{line}{HTML}{43677A}
+\definecolor{pale}{HTML}{CFE9EB}
+\definecolor{amber}{HTML}{AD4E15}
+\color{ink}\pagestyle{empty}\raggedbottom
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\newcommand{\banner}[2]{{\sffamily\bfseries\color{sea}\small PARQUET ATLAS\quad /\quad THE REMAINING PASS \(B\) CORES\hfill #1 OF 2}\par
+{\sffamily\bfseries\fontsize{21}{24}\selectfont #2\par}}
+\newcommand{\sub}[1]{\par\medskip{\sffamily\bfseries\large\color{sea}#1}\par\nobreak}
+\newcommand{\ft}[1]{{\sffamily\bfseries\color{sea}#1}}
+\begin{document}
+\thispagestyle{empty}
+\banner{1}{Rectangular bevels on two familiar families}
+Of the 5,517 remaining pass \(B\) cores, \textbf{2,278} arise from the same operation on the two preceding Atlas families. Their realizable openings account for \textbf{2,455,869 types}, or \(97.81\%\) of this branch. The counts include descendants in later passes.
+\sub{The construction}
+Choose a parent \(P\) from the 82 midpoint cuts of the icosahedron or the 779 paired-rotunda cores. Mark the vertices surrounded by five \(60^\circ\) angles. Choose a nonempty \emph{matching} \(M\) among the edges joining marked vertices. This means no two chosen edges share an endpoint.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,line width=.85pt,draw=line,line cap=round,line join=round]
+\begin{scope}
+\foreach \s in {-1,1}{
+ \foreach \x/\y in {1.1/.98,1.1/-.98,2.03/.57,2.03/-.57}
+   \draw (\s*.65,0)--(\s*\x,\y);
+ \fill[ink] (\s*.65,0) circle (1.8pt);}
+\draw[amber,line width=2.2pt] (-.65,0)--(.65,0);
+\node[font=\small\sffamily] at (0,-1.33) {Two fivefold tips};
+\end{scope}
+\draw[->,line width=1.1pt] (2.45,0)--(3.8,0);
+\begin{scope}[xshift=6.25cm]
+\filldraw[fill=pale,draw=sea,line width=1.3pt] (-.8,-.33) rectangle (.8,.33);
+\foreach \s in {-1,1}{
+ \foreach \t in {-1,1}{
+  \draw (.8*\s,.33*\t)--(1.1*\s,.98*\t);
+  \draw (.8*\s,.33*\t)--(2.03*\s,.57*\t);
+  \fill[ink] (.8*\s,.33*\t) circle (1.55pt);}
+ \draw[amber,line width=1.7pt] (.8*\s,-.33)--(.8*\s,.33);}
+\node[font=\small\sffamily] at (0,-1.33) {Four vertices and one rectangle};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+Replace each selected edge by a rectangle. At either endpoint, three sectors do not border the chosen edge. Split the middle one into two \(120^\circ\) corners, joined by an end of the rectangle. Each new vertex has sectors \(90^\circ,60^\circ,60^\circ,120^\circ\), up to reversal. The sketch shows incidence. The operation prescribes a map with angles, and the final opening must admit a convex realization.
+
+On the paired rotundas \textbf{every matching works}. On the icosahedron use the two tests on page 2. The matching is taken up to all symmetries of \(P\), including reflections.
+\begin{center}
+\begin{tabular*}{.91\linewidth}{@{\extracolsep{\fill}}crrrr@{}}
+\toprule
+ &\multicolumn{2}{c}{Icosahedral cuts}&\multicolumn{2}{c}{Paired rotundas}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Bevels & Cores & Types & Cores & Types\\\midrule
+1 &246&1,004,742&950&1,318,305\\
+2 &430&84,311&321&42,649\\
+3 &254&5,181&21&479\\
+4 &51&195&0&0\\
+5 &5&7&0&0\\\midrule
+Total &\textbf{986}&\textbf{1,094,436}&\textbf{1,292}&\textbf{1,361,433}\\\bottomrule
+\end{tabular*}
+\end{center}
+\ft{Largest example.} Leave precisely two adjacent icosahedral vertices uncut and bevel their common edge. The ten pentagons have \(30-2\cdot5+1=21\) contacts. This single core gives 510,608 types, of which 510,528 occur in pass \(B\) and 80 occur later.
+
+\sub{How these families intersect the contact graphs}
+An edge of the contact graph joins two equiangular pentagons where they meet at an ordinary opening site. Omit isolated pentagons. Entries below give \emph{cores / types} across all passes.
+\begin{center}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Contact components & Icosahedral bevels & Rotunda bevels & All other cores\\\midrule
+None & 31 / 31 & 0 / 0 & 1,792 / 1,792\\
+One & 833 / 1,093,350 & 205 / 35,293 & 1,242 / 39,061\\
+Two & 122 / 1,055 & 1,087 / 1,326,140 & 205 / 14,168\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\newpage
+\banner{2}{Which icosahedral matchings work?}
+There are \textbf{2,356} inequivalent nonempty matchings over the 82 cut patterns. Two tests on the resulting maps recover exactly the 986 cores in the census. Neither test needs a list of accepted cores.
+
+\sub{1 \quad Can a face acquire the word \(B\)?}
+The label \(k\) denotes the angle \(180^\circ-360^\circ/k\). An ordinary contact has cyclic labels \((3,5,3,5)\). Opening it separates the pentagons and replaces each \(3\) at the site by two \(6\)'s. A \(B\) face has word \((3,6,6,6,6)\). Look for at least one of the following possibilities.
+\begin{center}
+\begin{tabular}{@{}ll@{}}\toprule
+Core face & Required contact sites on the face\\\midrule
+\((3,3,3)\) & At least two\\
+\((3,3,6,6)\) or \((3,6,3,6)\) & At least one\\
+\((3,6,6,6,6)\) & No requirement\\\bottomrule
+\end{tabular}
+\end{center}
+This removes 84 candidates. The test concerns the availability of sites. It makes no choice of the final opening pattern.
+
+\sub{2 \quad Can all the faces close with shared lengths?}
+Introduce a length \(l_e>0\) for every edge already present and a length \(z_s\geq0\) at every ordinary contact. Draw each face locally with every available opening inserted. A zero value for \(z_s\) closes the contact. Consecutive unit directions turn by \(2\pi/k\) at a corner labelled \(k\). Impose the two scalar equations
+\[
+       \sum_{e\text{ on }F} l_e\,u_{F,e}
+          +\sum_{s\text{ inserted in }F} z_s\,u_{F,s}=0
+       \qquad\text{on every face }F .
+\]
+Use the same variable on the two faces of each edge. Scale to \(l_e\geq1\). This linear test excludes 1,286 more candidates. The computation verifies feasible vectors or separating linear combinations by exact algebraic arithmetic.
+
+\sub{What the computation establishes}
+The \(2,356-84-1,286=986\) survivors and all 1,292 paired-rotunda matchings agree with the census by complete angle-labelled maps. Checking every matching also verifies that equivalent outputs occur precisely within one parent symmetry orbit. Sufficiency here uses the realization certificates in the census. A general sufficiency theorem for face closure would require more.
+
+For a surviving core \(C\), the last parameter is a realizable subset of ordinary contacts modulo \(\operatorname{Aut}(C)\). The census supplies the opening counts. Of the other 3,239 cores, 1,792 have no contacts, 1,242 have one component and 205 have two. The construction register recovers these cores from 234 starting maps, using at most 15 moves per core. The moves are vertex clips, vertex splits, edge bevels, rectangular bands, cap attachments and face diagonals. The register specifies the sites for each move. Its choice of starting maps need not be minimal.
+
+\sub{Reading the index}
+Each row gives a core identifier, its contact graph, a recipe and separate counts for pass \(B\) and later passes. The matching entries name edges by one oriented edge index in the parent map. The register gives a second route to the core using its identifier. All 5,517 reconstructions were checked, including the edge pairings and cyclic corner angles.
+
+{\small\ft{Reproduce the classification}\quad\path{python3.10 research/parquet_remaining_cores.py}\\
+\ft{Index of all 5,517 cores}\quad\path{output/parquet-remaining-cores.csv}}
+\end{document}
+

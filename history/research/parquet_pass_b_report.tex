@@ -1,0 +1,333 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs,array,xcolor,tikz}
+\usepackage[letterpaper,left=.90in,right=.90in,top=.82in,bottom=.85in]{geometry}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal]{hyperref}
+\definecolor{pine}{HTML}{134F49}
+\definecolor{muted}{HTML}{475B5C}
+\newcommand{\head}[1]{\par\medskip\noindent{\normalfont\sffamily\bfseries\color{pine}#1}\par\nobreak\smallskip}
+\newcommand{\parthead}[1]{\noindent{\Large\bfseries\color{pine}#1}\par\medskip}
+\newcommand{\Ico}{\mathcal I}
+\newcommand{\Wheel}{W_6}
+\newcommand{\w}[1]{\textsf{#1}}
+\newcommand{\sectsrc}[1]{\par\medskip\noindent{\footnotesize\sffamily\color{muted}#1}\par}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus .3pt}
+\renewcommand{\arraystretch}{1.1}
+\raggedbottom
+\title[The pass B census]{The parquet polyhedra of pass B}
+\date{7 December 2026}
+\begin{document}
+\maketitle
+\begin{center}\sffamily\color{muted}Unified census of unmarked types and a catalogue by construction\end{center}
+\medskip
+Pass \(B\) contains \textbf{53,252,615} distinct convex parquet polyhedron types for the pentagonal face word \((3,6,6,6,6)\). A member contains at least one \(B\) face and none of the sixteen nonconstant face words retired before this pass. The other permitted nonconstant words are \((3,3,6,6)\) and \((3,6,3,6)\). A type is the unmarked facet map with the cyclic corner labels preserved, up to reflection. The label \(k\) denotes the face angle \(\pi-2\pi/k\). Lengths may vary within a type.
+
+\head{Two chapters describe every member}
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Construction & Ordinary cores & Distinct PP types\\
+\midrule
+Decorated dodecahedra and their variants & 22,916,715 & 22,916,715\\
+Expansions of the remaining ordinary cores & 6,373 & 30,335,900\\
+\midrule
+Entire pass & \textbf{22,923,088} & \textbf{53,252,615}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Ordinary contraction removes certain edges between two \((5,6,6)\) vertices. On the first line it leaves every member intact. The dodecahedral construction groups those millions of singleton cores into a single chapter. On the second line the hundred most prolific cores generate \textbf{26,391,726} types.
+
+\head{How to find a family}
+On each core, draw a vertex for every pentagonal facet involved in a possible ordinary opening, and an edge for each such contact. Across the entire second chapter there are just \textbf{101} resulting graphs. Their shapes admit an exact description in terms of the icosahedron and the pentagonal wheel.
+\[
+\begin{array}{@{}l@{\quad}r@{\quad}r@{\quad}r@{}}
+ &\text{contact graphs}&\text{cores}&\text{PP types}\\
+\text{No contacts}&1&1{,}823&1{,}823\\
+\text{One connected component}&56&2{,}383&11{,}547{,}795\\
+\text{Two connected components}&44&2{,}167&18{,}786{,}282
+\end{array}
+\]
+A belt can occur across branches. For instance, 1,683,614 types carry both Q9 and Q27. Using belt names as cross-references lets each member occupy just one place in the catalogue.
+
+\sectsrc{Page 2 reconciles the thirty degree patterns. Page 3 describes ordinary contraction and its inverse. Page 4 gives the contact-graph classification. Pages 5 and 6 give construction rules and worked examples.}
+
+\newpage
+\parthead{1. Reconciliation of the thirty degree patterns}
+Write the degree word starting at the unique acute corner of \(B\). Strict positive curvature bounds its degree by five, and bounds the degrees at the four \(120^\circ\) corners by four. Their degrees are binary choices up to reversal, giving \((16+4)/2=10\) words for each acute degree. Of the thirty patterns, eighteen occur.
+
+Each pair of columns gives first the number of unmarked types admitting this marking, then the number first counted there. Thus the row \w{3333} and the middle pair of columns refer to \w{43333}. A positive first entry followed by zero means that every member already has an earlier marking.
+\begin{center}
+\small\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ &\multicolumn{2}{c}{Acute degree 3}&\multicolumn{2}{c}{Acute degree 4}&\multicolumn{2}{c}{Acute degree 5}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Outer word& Admits & First & Admits & First & Admits & First\\
+\midrule
+\w{3333} & 22,853,184 & 22,853,184 & 35,465,493 & 29,737,554 & 11,094,124 & 97,413 \\
+\w{3334} & 0 & 0 & 16,262,483 & 470,483 & 0 & 0 \\
+\w{3343} & 0 & 0 & 2,543 & 275 & 0 & 0 \\
+\w{3344} & 107 & 36 & 373,684 & 5,584 & 4,527,317 & 12,562 \\
+\w{3434} & 0 & 0 & 0 & 0 & 0 & 0 \\
+\w{3443} & 186 & 54 & 7,294,154 & 63,887 & 0 & 0 \\
+\w{3444} & 0 & 0 & 622,444 & 10,293 & 0 & 0 \\
+\w{4334} & 0 & 0 & 11,350 & 436 & 194 & 13 \\
+\w{4344} & 0 & 0 & 32 & 16 & 144 & 0 \\
+\w{4444} & 20 & 20 & 21,148 & 171 & 117,383 & 634 \\
+\bottomrule
+\end{tabular}
+\end{center}
+First count all types with a trivalent \(B\). Next count those with a \(B\) having exactly one quadrivalent corner, and proceed through five quadrivalent corners. These six steps use \(B\) faces whose acute degree is at most four. Every \(B\) in a remaining member has acute degree five. Ties within a step follow the belt reconciliation order given in the electronic ledger. The seven disjoint increments are
+\[
+\begin{aligned}
+ &22{,}853{,}184 +29{,}737{,}554+470{,}848+69{,}907\\[-1pt]
+ &\hspace{65pt}{}+10{,}329+171+110{,}622=\mathbf{53{,}252{,}615}.
+\end{aligned}
+\]
+\head{A second reconciliation by construction}
+The union of T22 (trivalent belt 22) and Q25 (acute single-quadrivalent belt 25) has \(22{,}848{,}864+5{,}792{,}299-5{,}724{,}448=22{,}916{,}715\) types. Q27 contributes a disjoint 29,530,880. Reading all 1,824,306 positive Q9 maps and all Q27 family counts gives their intersection as 1,683,614, leaving 140,692 additional Q9 types. The other trivalent belts add 1,368, the smaller single-quadrivalent belts add 1,083, and the higher-degree remainder adds 661,877. This gives the same total.
+
+The \w{43333} row reconciles all 27 acute single-quadrivalent belts. Their union has \textbf{35,465,493} types, of which 5,727,939 also carry a trivalent \(B\). Adding all thirty marginal counts would give 98,645,990 incidences of types with degree patterns.
+
+\newpage
+\parthead{2. Ordinary contraction and its inverse}
+An \emph{ordinary edge} is shared by the two faces contributing \(6\)-sectors at each end, with both endpoints of type \((5,6,6)\). At either endpoint there is just one edge between its two \(6\)-sectors. Distinct ordinary edges therefore have disjoint endpoints. Contract them all. In each of the two incident faces a pair of successive \(6\) corners becomes one \(3\) corner. The two pentagon sectors persist and the new vertex has cyclic link \((3,5,3,5)\). Other vertex stars persist. This gives a unique maximal angle-labelled map \(C\), up to reflection.
+
+At a \((3,5,3,5)\) vertex of \(C\), an \emph{opening} inserts an edge between the two opposite nonpentagonal facets. In each of those facets a \(3\) corner becomes \((6,6)\). Record the set \(S\) of opened sites. Contraction of the result recovers both \(C\) and the selected sites. Two feasible choices on the same core give equivalent unmarked maps precisely when an automorphism of the entire angle-labelled core takes one to the other, allowing orientation reversal. Thus the members over \(C\) are
+\[
+ \{S:\ \text{the expansion is realizable in this pass and contains a }B\}
+    /\operatorname{Aut}(C).
+\]
+The contracted map is a combinatorial object. Realizability belongs to a choice of sites. A family record retains the choices compatible with a normal frame and with positive lengths on the surviving edges. Multiple frames can realize the same choice.
+
+\head{Exactly where a \(B\) face can come from}
+Facet identity survives an ordinary opening. On a facet, let \(j\) count the acute corners split by openings. To obtain the word \(B\), the complete list of parent words and required values is
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Facet of the core & Acute corners on the facet & Required \(j\)\\
+\midrule
+Equilateral triangle \((3,3,3)\) & 3 & 2\\
+\((3,3,6,6)\) or \((3,6,3,6)\) & 2 & 1\\
+\((3,6,6,6,6)\) & 1 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+A corner can split only at an eligible site. In the final word every inverse step must merge a disjoint adjacent pair among the four successive \(6\)'s. Merging zero, one or two pairs gives exactly the words in the table. Conversely the stated number of splits in each parent word produces \(B\). This tests for \(B\) on every face once an expansion is feasible.
+
+\head{Why keep all belt cross-references?}
+One 20-facet core has three distinguishable sites. All eight subsets give distinct pass-B types. Opening the first site alone produces a member with six physical \(B\) faces. One is trivalent, four carry Q7, Q9, Q26 and Q26, and one has word \w{43443}. Its trivalent \(B\) comes from \((3,3,6,6)\), its Q9 face from \((3,6,3,6)\), and its four other \(B\) faces already had word \(B\) on the core. All six entries lead back to the same member.
+
+\newpage
+\parthead{3. The pentagon contact graphs}
+For a core \(C\), let \(G(C)\) have one vertex for each \(5^5\) facet incident to an opening site. Join the two pentagons at each such site by an edge. Isolated pentagons are omitted. Across the 6,373 cores all these graphs are simple. If \(\Ico\) is the edge graph of the icosahedron and \(\Wheel\) is a pentagon with a central hub joined to its five vertices, the following is the complete list up to graph isomorphism.
+\begin{enumerate}
+\item The empty graph.
+\item Every connected induced subgraph of \(\Ico\) on at least two vertices. There are 56.
+\item The disjoint union of two connected induced subgraphs of \(\Wheel\), each with at least two vertices. Repetition is allowed. Of the 45 unordered pairs, 44 occur. The one absent pair is a \textbf{triangle together with a triangle with a pendant edge}.
+\end{enumerate}
+An induced subgraph keeps every edge of its host between the chosen vertices. In the third case each component is induced within its own wheel.
+
+\head{All two-component families}
+The nine possible components are pictured below. The table counts \emph{ordinary cores} per unordered pair. Its 44 positive cells contain 2,167 cores and collectively 18,786,282 PP types.
+\begin{center}
+\begin{tikzpicture}[x=6.7mm,y=6.7mm,draw=pine,fill=pine,line width=.8pt]
+\coordinate (v0x0) at (-0.850,0.000);
+\coordinate (v0x1) at (0.850,0.000);
+\draw (v0x0)--(v0x1);
+\fill (v0x0) circle[radius=2pt];
+\fill (v0x1) circle[radius=2pt];
+\node at (0.0,-1.80) {\scriptsize\sffamily A};
+\coordinate (v1x0) at (1.750,-0.300);
+\coordinate (v1x1) at (2.650,0.400);
+\coordinate (v1x2) at (3.550,-0.300);
+\draw (v1x0)--(v1x1);
+\draw (v1x1)--(v1x2);
+\fill (v1x0) circle[radius=2pt];
+\fill (v1x1) circle[radius=2pt];
+\fill (v1x2) circle[radius=2pt];
+\node at (2.65,-1.80) {\scriptsize\sffamily B};
+\coordinate (v2x0) at (4.400,-0.600);
+\coordinate (v2x1) at (6.150,-0.600);
+\coordinate (v2x2) at (5.300,0.850);
+\draw (v2x0)--(v2x1);
+\draw (v2x1)--(v2x2);
+\draw (v2x2)--(v2x0);
+\fill (v2x0) circle[radius=2pt];
+\fill (v2x1) circle[radius=2pt];
+\fill (v2x2) circle[radius=2pt];
+\node at (5.3,-1.80) {\scriptsize\sffamily C};
+\coordinate (v3x0) at (6.950,-0.450);
+\coordinate (v3x1) at (7.600,0.400);
+\coordinate (v3x2) at (8.300,-0.450);
+\coordinate (v3x3) at (8.950,0.400);
+\draw (v3x0)--(v3x1);
+\draw (v3x1)--(v3x2);
+\draw (v3x2)--(v3x3);
+\fill (v3x0) circle[radius=2pt];
+\fill (v3x1) circle[radius=2pt];
+\fill (v3x2) circle[radius=2pt];
+\fill (v3x3) circle[radius=2pt];
+\node at (7.949999999999999,-1.80) {\scriptsize\sffamily D};
+\coordinate (v4x0) at (9.650,-0.600);
+\coordinate (v4x1) at (10.700,-0.600);
+\coordinate (v4x2) at (10.180,0.650);
+\coordinate (v4x3) at (11.580,0.250);
+\draw (v4x0)--(v4x1);
+\draw (v4x0)--(v4x2);
+\draw (v4x1)--(v4x2);
+\draw (v4x1)--(v4x3);
+\fill (v4x0) circle[radius=2pt];
+\fill (v4x1) circle[radius=2pt];
+\fill (v4x2) circle[radius=2pt];
+\fill (v4x3) circle[radius=2pt];
+\node at (10.6,-1.80) {\scriptsize\sffamily E};
+\coordinate (v5x0) at (12.290,0.000);
+\coordinate (v5x1) at (13.250,-0.800);
+\coordinate (v5x2) at (14.210,0.000);
+\coordinate (v5x3) at (13.250,0.800);
+\draw (v5x0)--(v5x1);
+\draw (v5x1)--(v5x2);
+\draw (v5x2)--(v5x3);
+\draw (v5x3)--(v5x0);
+\draw (v5x1)--(v5x3);
+\fill (v5x0) circle[radius=2pt];
+\fill (v5x1) circle[radius=2pt];
+\fill (v5x2) circle[radius=2pt];
+\fill (v5x3) circle[radius=2pt];
+\node at (13.25,-1.80) {\scriptsize\sffamily F};
+\coordinate (v6x0) at (15.900,1.000);
+\coordinate (v6x1) at (14.949,0.309);
+\coordinate (v6x2) at (15.312,-0.809);
+\coordinate (v6x3) at (16.488,-0.809);
+\coordinate (v6x4) at (16.851,0.309);
+\draw (v6x0)--(v6x1);
+\draw (v6x1)--(v6x2);
+\draw (v6x2)--(v6x3);
+\draw (v6x3)--(v6x4);
+\draw (v6x4)--(v6x0);
+\fill (v6x0) circle[radius=2pt];
+\fill (v6x1) circle[radius=2pt];
+\fill (v6x2) circle[radius=2pt];
+\fill (v6x3) circle[radius=2pt];
+\fill (v6x4) circle[radius=2pt];
+\node at (15.899999999999999,-1.80) {\scriptsize\sffamily G};
+\coordinate (v7x0) at (17.550,-0.350);
+\coordinate (v7x1) at (18.100,0.720);
+\coordinate (v7x2) at (19.000,0.720);
+\coordinate (v7x3) at (19.550,-0.350);
+\coordinate (v7x4) at (18.550,-0.800);
+\draw (v7x0)--(v7x1);
+\draw (v7x1)--(v7x2);
+\draw (v7x2)--(v7x3);
+\draw (v7x0)--(v7x4);
+\draw (v7x1)--(v7x4);
+\draw (v7x2)--(v7x4);
+\draw (v7x3)--(v7x4);
+\fill (v7x0) circle[radius=2pt];
+\fill (v7x1) circle[radius=2pt];
+\fill (v7x2) circle[radius=2pt];
+\fill (v7x3) circle[radius=2pt];
+\fill (v7x4) circle[radius=2pt];
+\node at (18.55,-1.80) {\scriptsize\sffamily H};
+\coordinate (v8x0) at (21.200,1.000);
+\coordinate (v8x1) at (20.249,0.309);
+\coordinate (v8x2) at (20.612,-0.809);
+\coordinate (v8x3) at (21.788,-0.809);
+\coordinate (v8x4) at (22.151,0.309);
+\coordinate (v8x5) at (21.200,0.000);
+\draw (v8x0)--(v8x1);
+\draw (v8x1)--(v8x2);
+\draw (v8x2)--(v8x3);
+\draw (v8x3)--(v8x4);
+\draw (v8x4)--(v8x0);
+\draw (v8x0)--(v8x5);
+\draw (v8x1)--(v8x5);
+\draw (v8x2)--(v8x5);
+\draw (v8x3)--(v8x5);
+\draw (v8x4)--(v8x5);
+\fill (v8x0) circle[radius=2pt];
+\fill (v8x1) circle[radius=2pt];
+\fill (v8x2) circle[radius=2pt];
+\fill (v8x3) circle[radius=2pt];
+\fill (v8x4) circle[radius=2pt];
+\fill (v8x5) circle[radius=2pt];
+\node at (21.2,-1.80) {\scriptsize\sffamily I};
+\end{tikzpicture}
+\par\medskip
+{\small\setlength{\tabcolsep}{6pt}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+& A&B&C&D&E&F&G&H&I\\ \midrule
+A & 134 & 110 & 31 & 140 & 9 & 57 & 96 & 70 & 96 \\
+B &  & 43 & 19 & 126 & 11 & 49 & 75 & 63 & 75 \\
+C &  &  & 7 & 18 & 0 & 13 & 15 & 9 & 15 \\
+D &  &  &  & 114 & 30 & 60 & 90 & 108 & 90 \\
+E &  &  &  &  & 2 & 6 & 18 & 15 & 18 \\
+F &  &  &  &  &  & 18 & 36 & 30 & 36 \\
+G &  &  &  &  &  &  & 26 & 45 & 43 \\
+H &  &  &  &  &  &  &  & 30 & 45 \\
+I &  &  &  &  &  &  &  &  & 26 \\
+\bottomrule
+\end{tabular}}
+\end{center}
+The pair of full wheels (I,I) gives 26 cores and \textbf{9,690,206} types. An opening choice can involve both components. The catalogue therefore retains the whole core and its feasibility rule below the graph.
+
+\sectsrc{Verification. Reconstruct each graph from the canonical darts. Compare isomorphism classes with two canonical labellers. Independently enumerate the \(2^{12}\) icosahedron vertex subsets and \(2^6\) wheel subsets, then compare the resulting sets and all wheel pairs to the census. The atlas supplies the core keys and explicit embeddings. This is a finite proof from the completed census. A geometric explanation of the one missing pair remains open.}
+
+\newpage
+\parthead{4. The dodecahedral chapter}
+Here the ordinary core has no opening site. The compact description starts one step earlier, on the twelve pentagonal faces of a dodecahedron. The standard construction uses three choices.
+\begin{enumerate}
+\item Choose pairwise nonadjacent faces \(U\) for cupola seats. On each seat choose a whole or a cut cupola.
+\item Choose a set \(D\) of panels to collapse to pentagons. Its members can meet each other. They must be disjoint from the seats and must share no edge with a seat.
+\item Choose the set \(S\) of original edges to bevel. It includes every perimeter edge of a panel in \(D\) and excludes every perimeter edge of a seat in \(U\). All remaining edge choices are independent.
+\end{enumerate}
+At an original vertex let \(k\) count incident edges of \(S\) and let \(d\) count incident panels of \(D\). The vertex truncation facet has \(3+k-d\) sides. It bears T22 at \((k,d)=(2,0)\) and Q25 at \((3,1)\). Keep the decorations with at least one such marking. The whole decoration can be recovered from the unmarked face map. Thus two choices give the same type precisely when related by one of the 120 symmetries of the dodecahedron.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Dodecahedral construction & Distinct types\\ \midrule
+Standard choices, no cupola seat & 13,403,695\\
+Standard choices, one seat & 8,158,102\\
+Standard choices, two seats & 1,314,438\\
+Standard choices, three seats & 39,664\\
+\cmidrule{2-2}
+All standard choices & 22,915,899\\
+Single modified centre (three modes, 256 each) & 768\\
+Antipodal cupola variants & 42\\
+Two-centre variants & 6\\
+\midrule
+Whole chapter & \textbf{22,916,715}\\ \bottomrule
+\end{tabular}
+\end{center}
+The three single-centre modes are an uncapped diminution, a whole gyrated cupola and a cut gyrated cupola. Every \(B\) anywhere in this chapter carries T22 or Q25. Across its members, each star containing a \(5\) sector also contains a \(4\) sector. This excludes both ordinary edges and opening sites. Each member therefore constitutes an entire singleton ordinary-core family.
+
+\head{Separation from the other chapter}
+Of the other 6,373 cores, 4,550 have an opening site. None of the 1,823 site-free cores carries T22 or Q25 on its physical \(B\) faces, as checked on their canonical maps. This separates the chapters even at the level of cores. It also explains why listing all ordinary cores individually would obscure a construction that describes over twenty-two million members at once.
+
+\newpage
+\parthead{5. What to record under a contact graph}
+\textbf{Keep the full core, its symmetry action on sites, and its opening rule.} Two control cores with 17 and 18 facets have the same pentagonal wheel of ten sites. All \(2^{10}\) labelled opening choices are feasible on each core. Of those, 901 create a Q27 marking. On the first core the action on sites is dihedral of order ten, giving \textbf{112} Q27 types. On the second the action consists of the identity and a reflection, giving \textbf{472}. In the complete Q27 census this wheel occurs on 143 cores bearing 55,754 Q27 types. The graph is a family heading. The group action and feasibility rule determine the count.
+
+\head{The largest family has a short exact description}
+The icosidodecahedron is the unique core with all thirty icosahedral contacts. There is another useful indexing of its thirty sites as the arcs of the complete directed graph on six vertices. A set of opened sites must be a union of directed cycles. In that indexing a nonnegative circulation gives the positive split lengths, and every union of cycles supports such a circulation. Keep the choices that open exactly two corners of at least one original triangle. Quotient by the full icosahedral symmetry group in its induced action on the arcs. This gives \textbf{6,169,903} types. Every pass-B type on this core carries Q27.
+
+The next largest core has 3,159,987 types. The ten largest together have 14,439,954. An efficient order for writing individual families is by decreasing total size within each contact graph, starting with the two-wheel family and the full icosahedral graph.
+
+\head{A tree for the catalogue}
+Give each member an address by the following choices, in order.
+\[
+\begin{array}{@{}l@{}}
+\text{Dodecahedral chapter}\ \to\ \text{construction variant}\ \to\ \text{decoration orbit}\\[3pt]
+\text{Ordinary-core chapter}\ \to\ \text{contact graph}\ \to\ \text{unmarked core}
+      \ \to\ \text{feasible opening orbit}
+\end{array}
+\]
+Index the addresses by all physical \(B\) markings. A second index is the kind of metric rule the core needs. Among the 2,212 cores that yield Q27, 1,574 have free intrinsic supports, 302 have only coupled splits, 282 only requirements to open at least one site in a specified set, and 53 have both. The icosidodecahedron uses the circulation rule above. Normal-frame compatibility and the Q27 marking impose further conditions. This division suggests where one proof of an opening rule could serve several cores.
+
+\head{Electronic companion}
+\texttt{classification.json} gives both reconciliations, the sources for all degree words, and input digests. \texttt{ordinary-core-union.json} gives the exact number of types for each of the 6,373 cores. \texttt{contact-atlas.json} assigns them to the 101 contact graphs. The browser displays this index. Compressed canonical darts identify each core down to its facets, cyclic angles and edge pairings. The unified count uses the completed belt and metric certificates. It reconciles their outputs and verifies the graph classification without rerunning the original geometric searches.
+\end{document}

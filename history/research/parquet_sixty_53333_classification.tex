@@ -1,0 +1,127 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=.87in]{geometry}
+\usepackage{booktabs}
+\title{The degree word $53333$ in pass $B$}
+\date{}
+\begin{document}
+\maketitle
+Let $B=(3,6,6,6,6)$, with label $k$ denoting $\pi-2\pi/k$. Mark a $B$
+with degree five at its acute vertex and degree three at its four obtuse
+vertices. The residual palette consists of the three mixed words
+$B,(3,3,6,6),(3,6,3,6)$ and the equiangular words $k^k$ for
+$k=3,4,5,6,8,10,12,16,20$. The equivalence relation on closed types
+forgets the marked face and allows reflection.
+An earlier type has some $B$ all of whose corner degrees are at most four.
+
+\medskip
+\noindent\textbf{Result.} Exactly $11{,}094{,}124$ types contain this
+degree word. Of these, $10{,}996{,}711$ are earlier and $97{,}413$ are new
+relative to the sector with no pentavalent corner on the marked $B$.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Angular belt & Closed types & Earlier & New\\
+\midrule
+Mixed decagon--pentagon & 1,142 & 984 & 158\\
+Icosahedral at the marked face & 11,093,795 & 10,996,447 & 97,348\\
+Intersection & 813 & 720 & 93\\
+\midrule
+Union & 11,094,124 & 10,996,711 & 97,413\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{From the degree word to eight angular belts}
+The four trivalent links determine the five seed-edge folds. At the acute
+vertex the two incident folds fix the first and last exterior spokes.
+Intersecting two small circles on the unit sphere gives the missing
+spoke, with strict convexity selecting its side of the diagonal.
+An anchor chain must also admit a whole face along every seed edge.
+Of 107 indexed candidates, 13 have a strictly convex completion of the
+link. Three are reflection-fixed, giving eight angular belts. The table
+counts whole first-layer assignments up to reflection. Each specifies
+the five edge neighbors and two further faces at the tip, with their
+orientations. Every assignment passing the outer links also admits
+positive shared lengths on the first layer.
+
+\begin{center}
+\begin{tabular}{cllrrr}
+\toprule
+Belt & Exterior sectors at tip & Flanks$^{*}$ & Assignments &
+Pass links and lengths & Give closures\\
+\midrule
+1 & $3333$ & $8,8$ &110&0&0\\
+2 & $3333$ & $10,10$ &110&0&0\\
+3 & $3333$ & $10,5$ &450&45&23\\
+4 & $3333$ & $5,5$ &585&585&443\\
+5 & $3343$ & $12,12$ &40&0&0\\
+6 & $3343$ & $16,16$ &40&0&0\\
+7 & $3343$ & $20,20$ &40&0&0\\
+8 & $3353$ & $20,20$ &40&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent $^{*}$The second and fourth edge neighbors in the recorded
+orientation. For belts 3 and 4 the four trivalent exterior pairs are
+respectively $(3,10),(10,3),(6,5),(5,6)$ and $(6,5),(5,6),(6,5),(5,6)$.
+
+\newpage
+\section*{Exhausting the two branches}
+\textbf{Mixed decagon--pentagon belt.}
+The direct search selects an exposed edge with a finite menu and tries
+each compatible adjoining facet, including identifications with
+existing facets. The two orders of gluing end after 13,446 and 13,214
+partial states, with no unresolved boundary. They give the same
+1,142 unmarked terminals and agree on their starting layers. All these
+maps pass exact shared-length and strict supporting-plane tests.
+
+There is also a geometric check. Clipping the fivefold tip and contracting
+the edge from the new cap toward the old $(5,6,6)$ corner gives the
+earlier belt Q26. Reversing this operation on its archive recovers the
+identical unmarked maps for each of the 45 starting disks.
+
+\medskip
+\noindent\textbf{Icosahedral belt.}
+The four anchors and the strictly convex spherical link give the regular
+icosahedral five-ray cone at the marked vertex. A plane perpendicular to
+its axis cuts off a sufficiently small regular pentagon in every
+representative. Each incident $60^\circ$ sector becomes two $120^\circ$
+sectors. In particular, $B$ becomes an equiangular hexagon with three
+alternating pentagonal neighbors. Each intervening edge separates two
+$120^\circ$ sectors at both of its $(5,6,6)$ endpoints. Contracting the
+ordinary edges in the angular map reduces the hexagon to a triangle
+with a $(3,5,3,5)$ star at each corner, the reduced Q27 seed.
+
+Conversely, start with all 2,432 angular Q27 cores. At every eligible
+triangle try each neighboring pentagon as the cut facet. Reopen all
+required sites on that pentagon in a common normal frame and require
+five $(5,6,6)$ links. The adjacent normals have equal inclination to the
+cap normal and successive azimuths differing by $72^\circ$. They
+therefore supply the fivefold cone when the cap is removed. Reopen the
+site opposite the chosen side of the triangle to restore the marked
+$B$, and read its belt on the resulting map. There are 6,937 usable
+cap choices on 2,431 parent cores. They give 4,074 distinct angular
+cores after removing the cap. This angular construction requires no
+equality between the side lengths of an arbitrary pentagonal face in
+a Q27 representative.
+
+For each resulting core, the remaining permitted sites can be opened
+subject to one simultaneous system of shared lengths. Every edge in the
+expanded map must have positive length and the oriented edge vectors
+must sum to zero around each face. In the compatible convex normal fan
+these vectors integrate to a closed convex polyhedron. The test leaves
+the face representatives free. Counting accepted openings under the full
+angle-preserving symmetry group gives 3,369 cores with realizations.
+Maximal ordinary-edge contraction recovers the core from the unmarked
+type, so counts for distinct cores are disjoint.
+
+\medskip
+\noindent\textbf{Checking the union.}
+Each realized mixed-belt map was tested for the icosahedral belt in two
+ways. One reads all actual $B$ faces. The other contracts ordinary
+edges and tests the opening against the catalogued icosahedral families.
+They agree on all 1,142 maps, giving the intersection in the first table.
+The earlier $Z,P,B',P,Z$ layer with two triangular tip neighbors is
+recovered with all 2,075 types, including its 438 new ones.
+\end{document}

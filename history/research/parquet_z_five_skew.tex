@@ -1,0 +1,141 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,left=.87in,right=.87in,top=.72in,bottom=.72in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,xcolor,microtype,tikz}
+\definecolor{ink}{HTML}{183543}\definecolor{teal}{HTML}{00675E}
+\definecolor{paperblue}{HTML}{DCEAF3}\definecolor{papergreen}{HTML}{DAF2E9}
+\color{ink}\setlength{\parindent}{0pt}\setlength{\parskip}{4.5pt}
+\newcommand{\head}[1]{\par\smallskip{\color{teal}\sffamily\bfseries\large #1}\par}
+\newcommand{\banner}[1]{{\small\color{teal}\sffamily\bfseries PASS Z\quad /\quad #1}\par}
+\newcommand{\bigt}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1}\par}
+\newcommand{\ang}{\alpha_m}
+\newcommand{\dd}{^\circ}
+\begin{document}
+\banner{FIVE TRIVALENT SKEW RIMS}
+\bigt{One forced strip between two equiangular caps}
+Let $C_m$ have angle $\ang=\pi-2\pi/m$ at each vertex. Let $Z$ be the
+$60\dd,60\dd,120\dd,120\dd$ trapezoid and $A$ the alternating
+$60\dd,120\dd$ parallelogram. In this pass the available words are the
+equiangular ones, $Z$ and $A$. Facets are maximal, and every vertex has
+strictly positive angular defect.
+
+\textbf{Theorem.} Each row below has exactly one closed angle-labelled
+polyhedron type up to reflection. It has two $C_m$ caps and $m$ lateral
+$Z$ faces alternating in orientation. Cutting both ends off a regular
+$(m/2)$-antiprism gives a representative.
+\begin{center}
+\begin{tabular}{@{}rcrrrr@{}}\toprule
+Belt, layer & $m$ & Antiprism order & Vertices & Edges & Facets\\\midrule
+7.1 & 8 & 4 & 16 & 24 & 10\\
+9.1 & 10 & 5 & 20 & 30 & 12\\
+10.1 & 12 & 6 & 24 & 36 & 14\\
+11.1 & 16 & 8 & 32 & 48 & 18\\
+12.1 & 20 & 10 & 40 & 60 & 22\\\bottomrule
+\end{tabular}\end{center}
+\head{The supporting plane forces the next cap edges to meet one face}
+In each row, the complete neighbors of the marked $Z$, in order from the
+short base, are $C_m,Z,C_m,Z$. At each end of a leg the neighboring $Z$
+has the complementary corner angle. Write $c_j=\cos\alpha_j$ and
+$s_j=\sin\alpha_j$. The interior dihedral between sectors $i,j$ opposite
+sector $k$ has cosine $D(i,j;k)=(c_k-c_ic_j)/(s_is_j)$. On the marked
+short and long bases the cosines are $D(m,6;3)$ and $D(m,3;6)$.
+They are negatives since $c_3=-c_6=1/2$ and $s_3=s_6$. The base edges
+are parallel and the folds supplementary, so the cap planes are parallel.
+
+Follow a spanning $Z$ from its known leg to its exposed leg $uv$, writing
+$u$ for the obtuse corner. At $u$ the remaining angle is less than
+$360\dd-\ang-120\dd\le105\dd$. As each sector is at least $60\dd$,
+there is exactly one further facet $Q$. It contains $uv$ and the next
+edge $e_u$ of the cap at $u$.
+\begin{center}
+\begin{tikzpicture}[scale=.83,line join=round,line cap=round]
+\coordinate (p) at (-2.65,1);\coordinate (u) at (-.4,1);
+\coordinate (v) at (.22,-.75);\coordinate (r) at (-3.25,-.75);
+\coordinate (a) at (2.9,1.92);\coordinate (b) at (1.94,-.27);
+\filldraw[fill=paperblue,draw=ink] (p)--(u)--(v)--(r)--cycle;
+\filldraw[fill=papergreen,draw=teal] (u)--(a)--(b)--(v)--cycle;
+\draw[line width=1pt] (u)--(v);
+\draw[teal,line width=1pt] (u)--(a) (v)--(b);
+\node at (-1.6,.03) {$Z$};
+\node at (1.02,.70) {$Q$};
+\node[above left] at (u) {$u$};
+\node[below] at (v) {$v$};
+\node[above] at (1.26,1.49) {$e_u$};
+\node[below right] at (.86,-.57) {$e_v$};
+\end{tikzpicture}
+\end{center}
+Project the cap edges into one horizontal plane. The known $Z$ supports
+both caps on the same side of their respective parallel edges.
+Walking both cap boundaries in the same sense, the next edges $e_u,e_v$
+turn through the same $2\pi/m$ and hence are parallel. The plane of $Q$
+contains $e_u$ and $v$, so it contains $e_v$. A supporting plane meets the
+polyhedron in its whole facet, hence $e_v$ belongs to $Q$. The cap,
+$Z$ and $Q$ now share edges pairwise at $v$ and close its entire link.
+This forces trivalence at the acute end as well.
+\newpage
+\banner{PROPAGATION AND REALIZATION}
+\bigt{Which facet crosses the leg?}
+The known and exposed ends of each cap edge on the spanning $Z$ have the
+same two sectors, the same fold and trivalent stars. The cosine formula
+therefore gives the same opposite sector at both ends. Consequently $Q$
+contributes $60\dd$ at $u$ and $120\dd$ at $v$, complementary to the
+old $Z$. These unequal adjacent angles leave precisely $A$ and $Z$.
+
+If $Q=A$, follow its cap edge from $u$, where $Q$ contributes $60\dd$,
+to its far end, where it contributes $120\dd$. That far vertex is
+trivalent by the same angle budget. Write $k$ for its third sector.
+The common fold must obey
+\[
+  D(m,3;6)=D(m,6;k),\qquad c_k=-\tfrac12-c_m.
+\]
+For $m>6$ the right side lies strictly between $c_4=0$ and $c_3=1/2$,
+with no face angle available between them. Thus $Q=Z$. Its parallel
+edges lie on the two caps, and its short base is on the cap carrying the
+long base of its predecessor. The far leg now satisfies exactly the same
+induction hypotheses. The marked $Z$, with its known neighboring $Z$ on
+one leg, starts the induction.
+
+Each step consumes the next edge of each simple cap boundary. Before
+$m$ steps an edge cannot repeat. At step $m$ both boundary cycles return
+to their starting vertices, giving back the original joining leg.
+Every edge in the resulting two caps and $m$ panels now has both incident
+faces. Connectivity of the facet adjacency graph exhausts the polyhedron.
+The cycle and the alternation determine its labelled map up to choice of
+start, sense and cap. Different $m$ give different facet counts.
+
+\head{Existence and all choices of side lengths}
+Cut a regular $(m/2)$-antiprism at one-third and two-thirds of its height
+and keep the middle. The two sets of original basal edge directions
+interlace at turns of $2\pi/m$, so the new caps are equiangular
+$m$-gons. Every lateral equilateral triangle leaves a $Z$ tiled by three
+smaller equilateral triangles. This gives a parquet witness in every row.
+The verification script reads the five oriented layers from the census
+and checks their exact convex witnesses, angle words and edge incidences.
+
+There is also a direct construction of \emph{all} representatives.
+Fix the common leg length $t>0$ (the two legs of each $Z$ are equal,
+and adjacent faces share one). Let $a_j$ be the short base of the
+$j$th panel, $0\le j<m$. Its long base has length $a_j+t$. With
+$\zeta=\exp(2\pi i/m)$, the whole range of choices is
+\[
+    a_j>0,\qquad \sum_{j=0}^{m-1} a_j\zeta^j=0.
+\]
+Indeed each cap takes the long base on one parity. Since
+$\sum_{j\text{ even}}\zeta^j=\sum_{j\text{ odd}}\zeta^j=0$, the displayed
+equation closes both caps. To construct the solid, draw the horizontal
+equiangular polygon $H$ with successive edge vectors $a_j\zeta^j$. Add
+$H$ by Minkowski addition to a regular $(m/2)$-antiprism of edge $t$,
+aligning the edges of its two bases with the even and odd directions.
+For a lateral triangle the exposed part of $H$ is a segment of length
+$a_j$ parallel to its base. Their sum is the required $Z$. For either
+basal normal the whole polygon $H$ is exposed, giving the required cap.
+For any other nonvertical normal, $H$ exposes a vertex, or it exposes an
+edge parallel to the exposed basal edge of the antiprism (or opposite
+an exposed vertex). These sums contribute no additional facets.
+The caps and $Z$ faces have the edge data just derived and are uniquely
+determined by them. Cauchy rigidity therefore recovers every representative.
+Fixing $t=1$ leaves $m-2$ shape parameters up to the finite symmetries.
+The equiangular caps are themselves parquet. In an arbitrary $Z$, clipping
+both acute tips by sufficiently small equilateral triangles leaves an
+equiangular hexagon, giving a dissection for all the stated lengths.
+\end{document}

@@ -1,0 +1,199 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,tikz,microtype,amssymb}
+\usepackage[left=.75in,right=.75in,top=.66in,bottom=.63in]{geometry}
+\usepackage[hidelinks,pdftitle={Two disjoint diamonds in the Parquet Atlas}]{hyperref}
+\definecolor{ink}{HTML}{152F46}
+\definecolor{sea}{HTML}{006C6D}
+\definecolor{steel}{HTML}{42627A}
+\definecolor{pale}{HTML}{EAF3F7}
+\definecolor{mint}{HTML}{B9E6DD}
+\definecolor{rule}{HTML}{C3D6DE}
+\definecolor{orange}{HTML}{B44713}
+\definecolor{sand}{HTML}{FFDAAC}
+\color{ink}
+\pagestyle{empty}\raggedbottom
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.8pt}
+\renewcommand{\arraystretch}{1.15}
+\newcommand{\banner}[3]{\noindent{\small\sffamily\bfseries\color{sea}PARQUET ATLAS\quad /\quad #2\hfill #1 OF 3\par}
+\vspace{3pt}{\sffamily\bfseries\fontsize{22}{24}\selectfont #3\par}}
+\newcommand{\sect}[1]{\par\vspace{5pt}{\large\sffamily\bfseries\color{sea}#1\par}\nobreak}
+\newcommand{\key}[1]{{\color{sea}\bfseries #1}}
+\newcommand{\sm}[1]{{\small\color{steel}#1\par}}
+\newcommand{\tagw}[1]{\texttt{#1}}
+\newcommand{\hit}[1]{[\,#1\,]}
+\newcommand{\n}[1]{\textsf{#1}}
+\newcommand{\patchface}[2]{\draw[draw=ink,fill=#1,line join=round,line width=.67pt]#2--cycle;}
+\newcommand{\dia}[6]{
+\draw[line width=1.5pt,#5](-1.6,0)--(0,-.86) (1.6,0)--(0,.86);
+\draw[line width=1.5pt,#6](0,-.86)--(1.6,0) (0,.86)--(-1.6,0);
+\draw[steel,thick](0,-.86)--(0,.86);
+\foreach \x/\y/\l in {-1.6/0/#1,0/-.86/#2,1.6/0/#3,0/.86/#4}{
+\node[draw=sea,fill=mint,circle,minimum size=6.5mm,inner sep=0pt] at (\x,\y) {$\l$};}}
+\begin{document}\thispagestyle{empty}
+\banner{1}{CONSTRUCTION}{Two disjoint diamonds}
+\key{13,384 types}\quad $\cdot$\quad 156 ordinary cores\quad $\cdot$\quad 11 completed templates
+
+A type is an angle-labelled spherical map up to isomorphism, allowing reflection. Its three parameters are a \textbf{join} $w$, a set $S$ of pentagons restored to \textbf{tips}, and a set $O$ of surviving contacts to \textbf{open}. This family is defined in the remainder after the first five Atlas constructions. The name refers to the contact graph after completion.
+\sect{One disk, used twice}
+The disk has 14 faces. Its rim runs from 0 to 7 in order. The four shaded pentagons are $A,B,C,D$. A digit $k$ prescribes the interior angle $180^\circ-360^\circ/k$ at the corresponding vertex in a cycle.
+\par\smallskip
+\begin{minipage}{.49\linewidth}\centering
+\begin{tikzpicture}[x=9.15mm,y=9.15mm]
+\foreach \id/\x/\y in {0/1.65/4,1/-1.65/4,2/-4/1.65,3/-4/-1.65,4/-1.65/-4,5/1.65/-4,6/4/-1.65,7/4/1.65,p/-1.8/-1.7,q/1.8/-1.7,r/0/-.52,s/-1.40/.55,t/1.4/.55,u/-.95/2.65,v/.95/2.65,w/-2.45/1.72,x/2.45/1.72,y/-.95/1.55,z/.95/1.55}
+\coordinate (\id) at (\x,\y);
+\patchface{pale}{(0)--(1)--(u)--(v)}
+\patchface{pale}{(1)--(2)--(w)--(u)}
+\patchface{pale}{(7)--(0)--(v)--(x)}
+\patchface{pale}{(v)--(u)--(y)--(z)}
+\patchface{mint}{(2)--(3)--(p)--(s)--(w)}
+\patchface{mint}{(4)--(5)--(q)--(r)--(p)}
+\patchface{mint}{(6)--(7)--(x)--(t)--(q)}
+\patchface{mint}{(y)--(s)--(r)--(t)--(z)}
+\patchface{white}{(3)--(4)--(p)}
+\patchface{white}{(5)--(6)--(q)}
+\patchface{white}{(s)--(p)--(r)}
+\patchface{white}{(r)--(q)--(t)}
+\patchface{pale}{(w)--(s)--(y)--(u)}
+\patchface{pale}{(z)--(t)--(x)--(v)}
+\foreach \i/\j in {2/3,4/5,6/7}\draw[orange,line width=2.1pt](\i)--(\j);
+\foreach \i in {0,1,...,7,p,q,r,s,t,u,v,w,x,y,z}
+\node[fill=white,draw=steel,thin,inner sep=0pt,minimum size=3.85mm,circle,font=\sffamily\scriptsize] at (\i) {\i};
+\foreach \l/\x/\y in {A/-2.86/0,B/0/-2.45,C/2.86/0,D/0/.65}
+\node[text=sea,font=\large] at (\x,\y) {$\l$};
+\end{tikzpicture}
+\sm{Combinatorial drawing of the $+$ disk.}
+\end{minipage}\hfill
+\begin{minipage}{.49\linewidth}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}
+\toprule Angle word & Face cycles \\ \midrule
+4444 & \texttt{01uv}\\
+3366 & \texttt{12wu}, \texttt{70vx}, \texttt{vuyz}\\
+55555 & $A$ \texttt{23psw}, $B$ \texttt{45qrp}\\
+      & $C$ \texttt{67xtq}, $D$ \texttt{ysrtz}\\
+333 & \texttt{34p}, \texttt{56q}, \texttt{spr}, \texttt{rqt}\\
+6363 & \texttt{wsyu}, \texttt{ztxv}\\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+Call the other copy $-$. Its pentagons are $a,b,c,d$ in the same order. The two sets of interior vertices are distinct. Glue matching numbered rims with opposite orientations.
+\par
+The \textcolor{orange}{three marked edges} are $23,45,67$. They join the pairs $A/a,B/b,C/c$ respectively.
+\end{minipage}
+\sect{The three letters of the join}
+Choose $w\in\{0,+,-\}^3$. A zero leaves that edge shared by the two pentagons. A sign inserts an isosceles trapezoid along the edge. Its \textbf{short base} belongs to the pentagon on the indicated disk.
+\par\smallskip
+\begin{minipage}{.33\linewidth}\centering
+\begin{tikzpicture}[x=9mm,y=9mm]
+\filldraw[fill=sand,draw=ink,thick](0,0)--(4,0)--(3.22,1.35)--(.78,1.35)--cycle;
+\draw[sea,very thick](.78,1.35)--(3.22,1.35);
+\node[above]at (2,1.36){\footnotesize chosen disk};
+\node[below]at (2,0){\footnotesize other disk};
+\foreach \x/\y/\l in {0/0/x,4/0/y,.78/1.35/x',3.22/1.35/y'}{
+\node[fill=white,inner sep=1pt] at (\x,\y){$\l$};}
+\node at (2,.64){$3366$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.64\linewidth}
+\small For a marked edge $xy$ in rim order, replace $xy$ on the chosen pentagon by $x'y'$. Insert the face $xyy'x'$ with labels $3366$. In the chosen disk's other rim faces replace $x$ by $x,x'$ and $y$ by $y',y$, using labels $66$ for each new pair. Thus a triangle modified at both ends becomes a $36666$ pentagon.
+\end{minipage}
+\par\smallskip
+\textbf{The belt option $R$.} Keep the two original rims separate. Join corresponding edges by eight rectangles, one per edge. This option replaces the whole three-letter construction.
+\sect{Example \quad \tagw{++-}}
+\begin{minipage}{.47\linewidth}\centering
+\begin{tikzpicture}[x=9mm,y=9mm]
+\foreach \loc/\top/\bot/\dir in {0/A/a/1,2.6/B/b/1,5.2/C/c/-1}{
+\begin{scope}[shift={(\loc,0)}]
+\filldraw[draw=ink,fill=sand,thick](-1,-.6*\dir)--(1,-.6*\dir)--(.45,.6*\dir)--(-.45,.6*\dir)--cycle;
+\draw[sea,very thick](-.45,.6*\dir)--(.45,.6*\dir);
+\node at (0,.94){$\top$};
+\node at (0,-.94){$\bot$};
+\ifnum\dir=1 \node at (0,0){$+$};\else \node at (0,0){$-$};\fi
+\end{scope}}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.50\linewidth}
+\small The three short bases lie on $A,B,c$. Restore these three pentagons to tips. The surviving contacts are $CD,ab,ad,bd$. The last two must open together or stay closed together. This gives $2^3=8$ types for this tip set. Page 2 gives the general rule.
+\end{minipage}
+\newpage
+\banner{2}{PARAMETERS}{From the template to a type}
+\begin{center}
+\begin{tikzpicture}[x=11mm,y=9mm]
+\dia{A}{B}{C}{D}{sea}{orange,densely dashed}
+\begin{scope}[shift={(5,0)}]\dia{a}{b}{c}{d}{orange,densely dashed}{sea,solid}\end{scope}
+\end{tikzpicture}
+\end{center}
+Each dot is an equiangular pentagon. An edge is a contact with cyclic angles $60^\circ,108^\circ,60^\circ,108^\circ$. In the first disk, $p,q,r,s,t$ give the contacts $AB,BC,BD,AD,CD$. Each diamond is $K_4$ with one edge removed. There are no ordinary contacts between disks.
+\sect{Choose the tips $S$}
+$D$ and $d$ are always eligible. Each nonzero letter adds the pentagon on the short base of its trapezoid. For example, $\tagw{++-}$ allows $A,B,c,D,d$. The belt allows only $D,d$. \textbf{Every subset} of the eligible set gives an ordinary core with at least one admissible opening pattern.
+
+First split every contact incident to a selected pentagon once. A split replaces the common vertex by an edge with one endpoint on each pentagon. In both intervening faces the old $60^\circ$ corner becomes two $120^\circ$ corners. Now shrink each selected pentagon to a tip. Its side on each neighboring face becomes one $60^\circ$ corner in place of two $120^\circ$ corners. Each tip has degree five.
+
+\textbf{Choose $O$} among the edges of the two diamonds with both ends outside $S$. Split precisely these contacts by the same operation. The earlier splits incident to tips are forced and do not count in $O$.
+\sect{Complete opening rules}
+Write $\hit{e,f}$ for the statement that $O$ contains at least one of $e,f$. The notation extends to longer lists. An equivalence means both lists are hit or both are missed. \textbf{All choices are free except as follows.}
+
+\textbf{1. No tips.} Open at least one edge of each color on the two perimeters, or none of either color.
+\[
+\textcolor{sea}{\hit{AB,CD,ad,bc}}\quad\Longleftrightarrow\quad\textcolor{orange}{\hit{AD,BC,ab,cd}}.
+\]
+The middle edges $BD,bd$ are free. Thus there are $2^2(1+15^2)=904$ labelled choices. A lone $AB$ fails, while $AB$ together with $ab$ works.
+\par
+\textbf{2. Exactly $S=\{D,d\}$.} Compare the first and last sign in the order $-<0<+$. Treat $R$ as $000$ here. If both are zero, require $\hit{AB,bc}\Leftrightarrow\hit{BC,ab}$. If the first is larger, require $\hit{AB,bc}$. If the last is larger, require $\hit{BC,ab}$. Equal nonzero signs impose no condition.
+\par
+\textbf{3. Other tip sets.} Read the table also with the two disks exchanged, with both left and right ends reversed, or with both operations. Each string gives the \emph{entire} set $S$. Apply only rows for which the tips are eligible.
+\begin{center}
+\begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}ll@{}}
+\toprule Exact tip set & Required equivalence \\ \midrule
+$BD,\ ABD,\ BCD,\ ACD,\ ABCD$ & $\hit{ab,cd}\Leftrightarrow\hit{ad,bc}$\\
+$ACDd,\ ABCDd$ & $\hit{ab}\Leftrightarrow\hit{bc}$\\
+$ABc,\ ABDc$ & $\hit{ad}\Leftrightarrow\hit{bd}$\\
+$ACb,\ ACDb$ & $\hit{ad}\Leftrightarrow\hit{cd}$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\sm{The first row describes the case when the tips lie in one disk and meet all five contacts in that disk. The balance condition then applies to the untouched disk.}
+\newpage
+\banner{3}{SYMMETRY AND VERIFICATION}{Counting each type once}
+The same two operations act on all three parameters. The reversal $r$ reverses the word and exchanges $A\leftrightarrow C$ and $a\leftrightarrow c$. The exchange $s$ changes every sign and swaps the case of each pentagon name. Both fix the belt option. Carry the tips and both endpoints of every opening along with these permutations.
+\par
+For a nonredundant list, choose one word per orbit, then one tip set under the symmetries fixing that word, then one opening set under the symmetries fixing both earlier choices. The two diamonds cannot in general be flipped independently.
+\sect{The eleven joins}
+\begin{center}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}llcrrr@{}}
+\toprule
+Join & Eligible tips & Symmetries & Cores & No tips & All types\\ \midrule
+\tagw{000} & $D,d$ & $1,r,s,rs$ & 3 & 255 & 332\\
+\tagw{00+} & $C,D,d$ & $1$ & 8 & 904 & 1,532\\
+\tagw{0+0} & $B,D,d$ & $1,r$ & 8 & 484 & 734\\
+\tagw{0++} & $B,C,D,d$ & $1$ & 16 & 904 & 1,796\\
+\tagw{0+-} & $B,D,c,d$ & $1$ & 16 & 904 & 1,750\\
+\tagw{+0+} & $A,C,D,d$ & $1,r$ & 12 & 484 & 1,060\\
+\tagw{+0-} & $A,D,c,d$ & $1,rs$ & 10 & 462 & 1,012\\
+\tagw{+++} & $A,B,C,D,d$ & $1,r$ & 24 & 484 & 1,294\\
+\tagw{++-} & $A,B,D,c,d$ & $1$ & 32 & 904 & 2,324\\
+\tagw{+-+} & $A,C,D,b,d$ & $1,r$ & 24 & 484 & 1,218\\
+$R$ & $D,d$ & $1,r,s,rs$ & 3 & 255 & 332\\ \midrule
+\textbf{Total} & & & \textbf{156} & \textbf{6,524} & \textbf{13,384}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\sm{The no-tip column is included in the last column. For \tagw{000} and $R$, 255 types have no tips, 72 have one, and 5 have both. The belt gives eight extra faces, so these are separate families of 332.}
+\sect{Burnside count on all 27 words and the belt}
+\begin{center}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Fixed objects & $1$ & $r$ & $s$ & $rs$ & Orbits\\ \midrule
+Join $w$ & 28 & 10 & 2 & 4 & 11\\
+Core $(w,S)$ & 504 & 104 & 4 & 12 & 156\\
+Type $(w,S,O)$ & 51,938 & 1,418 & 72 & 108 & \textbf{13,384}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Each orbit count is the average of the four fixed counts. To obtain a column, keep invariant words, choose invariant subsets of eligible tips, then choose unions of contact orbits that satisfy page 2. The fixed counts can be reproduced by running \texttt{parquet\_two\_diamonds.py --burnside}.
+\sect{Why the rules are exhaustive}
+Closing ordinary openings recovers the core. Clipping its fivefold tips and closing the resulting contacts recovers the template. These operations are intrinsic to the labelled map. All 28 joins were compared with the completed templates in row 3 of the remainder register. The symmetries above give their full actions. The reverse construction recovers every one of the 156 recorded cores.
+\par
+For each core, impose planar edge-vector closure on every face, with positive old lengths and nonnegative opening lengths. The exact tests give 116 free cores, 35 with one balance of two sums of opening lengths, and five requiring a hit. A balance permits both sums zero or both positive. These necessary tests give exactly the recorded number of realized types on each core. Comparing the full maps independently gives 13,253 types in pass $B$ and 131 in pass $Z$, with no duplicates.
+\end{document}

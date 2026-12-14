@@ -1,0 +1,153 @@
+\section*{Excluding point contacts at cost four}
+
+\noindent\textbf{Point-contact lemma.}
+Suppose $d=2$ and the four positive-cost vertices on rectangles
+are each of cost one and lie on a single rectangle apiece.
+Then the rectangles form a single strip, possibly of length one.
+In particular no two rectangles meet only at a vertex.
+
+\begin{proof}
+Call the four vertices tips. By the component lemma all rectangles
+are in one component. The cost-two table there excludes a rectangle
+with just one tip, and on a rectangle with two tips they are adjacent.
+If all four lie on one rectangle it is the only rectangle.
+Otherwise two rectangles, called terminals, have two tips each.
+Call all other rectangles ordinary.
+
+Write a terminal in cyclic order as $o,e,e',o'$ with tips $e,e'$.
+A shared side could only be $oo'$. If it is shared, neither ordinary
+vertex is a point contact. Otherwise both are point contacts.
+
+\subsection*{The two possible flanks at a point}
+Here is a consequence of the same cost-two table, before fixing any
+of the folds. With the positions $o,e,e',o'$ fixed, $66$ oriented
+rows survive, of which $17$ have point contacts. The file
+\texttt{contacts.cpp} checks the following description of those
+$17$ rows using the belt paper's $256$-cell test.
+\begin{enumerate}
+\item In one row the neighboring sectors along $oo'$ are both
+acute. Both flanks $oe,o'e'$ border pentagons and the tips
+have star $456$.
+\item In the other rows $oo'$ borders a pentagon. Each flank
+borders a face acute at its ordinary end. An obtuse sector at
+its tip requires star $466$ there.
+\end{enumerate}
+At a point contact the belt paper's formula
+\[
+ b=-\tfrac12\cos\lambda_1\cos\lambda_2+
+      \sin\lambda_1\sin\lambda_2,\qquad
+ \sin108\cos\eta_1=\sin60\cos\lambda_2
+\]
+requires both $\cos\lambda_i>-2b=0.618\ldots$, since the
+cosines are positive. At $456$ the trivalent link gives
+$\sin108\cos\eta_1=1/2$ on the rectangle--pentagon edge,
+so $\cos\lambda_2=1/\sqrt3$. At $466$ the trivalent link
+gives $\cos\lambda_1=1/\sqrt3$ directly on the flank
+(the sector on this edge changes from $3$ to $6$).
+Both are impossible. Consequently whenever a terminal has point
+contacts, its side $oo'$ is on a pentagon and its two flanks
+have acute sectors at both ends.
+
+\subsection*{There must be a point between two ordinary rectangles}
+Assume there is some point contact but none between two ordinary
+rectangles. Then at least one terminal has point contacts.
+At any contact between a terminal and an ordinary rectangle $S$,
+the other point contacts of $S$ can only be with the other
+terminal, at most once. On an ordinary rectangle the shared
+sides are disjoint and use every corner except the point
+contacts. Thus $S$ has exactly two point contacts, adjacent,
+one with each terminal.
+
+The side of $S$ joining them must be on a pentagon. Otherwise
+it borders two acute sectors. The adjacent sides of that face
+are the flanks leading to the two distinct tips of the terminals.
+These are acute at their far ends, so the face would have to be
+a triangle and the tips would coincide.
+
+Now follow the pentagon side $oo'$ of the first terminal.
+At either end it continues to the side of the other terminal,
+directly or across one such side of an ordinary rectangle.
+This closes a cycle on the pentagon in at most four sides,
+a contradiction.
+
+\subsection*{Propagation to the terminals}
+We therefore have a point between two ordinary rectangles.
+The constants of \emph{Propagation at ordinary vertices}
+propagate to every ordinary corner, including the ones on both
+terminals. Indeed the ordinary corners on each terminal are
+joined by $oo'$, and all contacts are at ordinary vertices.
+In particular
+\[
+       20<\lambda<21,\qquad 26<\theta<27.
+\]
+The second interval check in the component lemma uses only
+these folds on sides with ordinary endpoints. Thus also on
+a terminal with $oo'$ shared, each flank borders acute sectors
+at both ends. The $-H$ test forces triangles on those flanks.
+
+Suppose one terminal has point contacts. Choose one, say at $o$,
+with an ordinary rectangle, which is possible since the terminals
+cannot meet twice. The face across $oe$ is a triangle $oea$,
+since $oa$ runs along the ordinary rectangle and ends acute.
+At $a$ the side $ea$ is on a pentagon, since $e$ is on no
+second rectangle. Its fold is $\theta$. At $e$ the sectors,
+starting at the rectangle and passing through this triangle, are
+$4,3,5,3$ by the cost. The fold on $oe$ is $\lambda$.
+The four-sector transfer gives a fold above $78$ on $ea$,
+contrary to $\theta<27$. For a direct check, the diagonal across
+$\lambda$ has length $D=\arccos(-\sin60\cos\lambda)=144$.
+The fold on $ea$ is
+\[
+ 180-
+ \arccos\frac{-\cos60\cos D}{\sin60\sin D}
+ -\arccos\frac{\cos60-\cos108\cos D}{\sin108\sin D}
+ =79.187\ldots .
+\]
+Hence neither terminal has point contacts.
+
+\subsection*{Parallel sides of a pentagon}
+Each terminal now shares $oo'$ with a rectangle $S$. The two
+such neighbors are distinct ordinary rectangles. Otherwise the
+terminals touch each other along a side, or they are attached to
+two opposite sides of the same ordinary rectangle. In either case
+the component ends there and has no point contacts.
+
+The flank triangle $oea$ has a pentagon along $oa$, continued
+at $o$ along a side of $S$. Its other endpoint $a$ is off the
+rectangles. Indeed an ordinary rectangle vertex there would
+force a second rectangle at $e$ along $ea$. A tip there would
+have to accommodate the pentagon, the triangle and a rectangle,
+leaving just one additional acute sector. Yet the first two
+sectors meet at fold $\theta$ and have outer-ray dot product
+\[
+           b/2-\sin60\sin108\cos\theta=-2/\sqrt5
+                        <\cos150 .
+\]
+The remaining $90+60$ degrees cannot bridge this separation.
+
+Start from $ao$ and continue around that pentagon as in the
+cost-two argument. At each ordinary rectangle vertex the walk
+continues through a rectangle side or a triangle. Except for
+the four flank triangles every encountered triangle has at
+least two rectangle neighbors by the $1-2H^2$ test, so it
+leads back to a rectangle side with ordinary endpoints. The
+walk must therefore end at a different flank triangle since $a$
+lies off the rectangles. It cannot be the other flank of the
+same terminal. That would give two opposite sides of $S$ on
+one pentagon. Thus it reaches the other terminal.
+
+It follows that both ordinary neighbors $S,S'$ have the very
+same pair of pentagons along their remaining opposite sides.
+The normals of these pentagons cannot be parallel. In the plane
+perpendicular to their sides on $S$, each pentagon normal turns
+from the normal of $S$ by $\eta$, in opposite senses, and
+$0<2\eta<180$. The common direction of their sides on $S$
+is therefore determined by these two normals up to sign.
+The same direction occurs on $S'$, giving two distinct parallel
+sides of one equiangular pentagon. This final contradiction
+excludes point contacts.
+
+With only side contacts, every ordinary rectangle has two opposite
+shared sides and each terminal one. Connectivity gives the
+asserted strip.
+\end{proof}

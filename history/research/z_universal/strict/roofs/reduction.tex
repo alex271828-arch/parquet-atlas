@@ -1,0 +1,44 @@
+\section*{Passing to ordinary pentagons}
+
+Assume henceforth that the polyhedron contains a pentagon and
+a free nonapex, and neither of the preceding two configurations.
+A free vertex lies on no pentagon. An apex has star $33333$.
+A pentagon corner is ordinary if its cost $k_v$ in the defect
+identity is zero. The trivalent tests have already removed
+$536,556$ and the single frustum at $533$, which has no free
+nonapex. We now show that all pentagon corners must be ordinary.
+
+\subsection*{Selecting the caps}
+The only remaining pentagon corners of positive cost are
+$T=5333$ and $U=553$. The proof of \emph{High folds force
+entire pentagons} in \emph{The strict rectangle-free branch of
+pass $Z$} applies verbatim from the two switch tests onward.
+Here are the hypotheses that allow this use with arbitrary
+free vertices.
+\begin{enumerate}
+\item Every mixed fold exceeds $m_0$, by the roof argument.
+Consequently the high mixed edges (fold at least
+$\nu=65.198\ldots$) have both ends in $T,U,D=5353$ by
+\emph{Which corners can receive a high mixed fold?} in the
+eight-pentagon paper.
+\item A shared side at $U$ ends at $U$. Its fold $\rho$ excludes
+$555$, and the other candidate $E=5533$ was dealt with in
+the triangular frustum argument.
+\end{enumerate}
+The two switch tests inspect the high cycles, triangles with
+a side on a pentagon and the neighboring sides of those
+pentagons. Their bound on the number of switches uses only
+$p+\sum k_v=12$ and nonnegativity. In particular the same
+frame check in \texttt{check\_high.py} excludes the last cycle.
+We conclude that every pentagon containing $T$ or $U$ consists
+entirely of these corners. Its mixed folds are $M$ and its
+shared folds are $\rho$.
+
+Restore fans on all such pentagons simultaneously as in the
+roof argument. This makes every remaining pentagon corner
+ordinary and preserves the free nonapex. Two adjacent selected
+pentagons give ten regular apices. In that case the last two
+pentagons of the spherical dodecahedron have exactly the
+fillings already proved above. Each uses only apices and
+ordinary corners, a contradiction. It remains to exclude a
+selected pentagon having only $T$ corners.

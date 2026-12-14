@@ -1,0 +1,51 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}[proposition]{Corollary}
+\title{A boundary identity for parquet polyhedra}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+Orient the boundary of a convex parquet polyhedron coherently. Write
+$u(e)$ for the unit tangent to an oriented edge. In each trapezoid $Z$
+let $b_Z$ be the tangent to its long base in the induced orientation.
+\begin{proposition}
+For any union $D$ of facets, with its oriented boundary counted as a chain,
+\[
+  \sum_{e\in\partial D}u(e)=-\sum_{Z\subseteq D} b_Z .
+\]
+\end{proposition}
+\begin{proof}
+In an equiangular triangle or pentagon, the unit tangents form a rotated
+set of third or fifth roots of unity in the face plane. Their sum is zero
+for arbitrary positive side lengths. In a rectangle or a parallelogram the
+two opposite pairs cancel. Orient a trapezoid with its long base pointing
+in direction $(1,0)$. Its four successive tangents are
+$(1,0)$, $(-1/2,\sqrt3/2)$, $(-1,0)$ and $(-1/2,-\sqrt3/2)$, up to
+reflection in the base. Their sum is $(-1,0)$. Each interior edge
+occurs twice in the sum over facets with opposite orientations.
+\end{proof}
+\begin{corollary}
+A closed parquet polyhedron with facets of the five allowed types cannot have exactly
+one trapezoid. With two trapezoids the two long-base tangents are
+opposite. With three the long-base tangents lie in one plane through the
+origin and have pairwise angular separation $120^\circ$.
+\end{corollary}
+\begin{proof}
+Take $D$ to be the entire surface. For three unit vectors $a+b+c=0$
+gives $a\cdot b=(\lVert c\rVert^2-2)/2=-1/2$, and cyclically.
+\end{proof}
+\begin{corollary}
+Two trapezoids on a polyhedron having exactly two are vertex-disjoint,
+share their long bases, or share their short bases.
+\end{corollary}
+\begin{proof}
+All four bases are parallel. At any shared vertex, the two base rays
+therefore lie on the same line. They cannot be opposite, since a vertex
+of a convex polytope is extreme. Coincident rays at that vertex give
+the same edge. Its induced orientations on the two facets are opposite.
+If that edge were one long and one short base, the induced long-base
+directions would consequently agree, contrary to the preceding corollary.
+\end{proof}
+\end{document}

@@ -1,0 +1,90 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\newtheorem{lemma}{Lemma}
+\title{A bound on strips between two pentagons}
+\begin{document}
+\maketitle
+Assume eight disjoint equiangular pentagons cover all forty vertices and
+every remaining facet is a quadrilateral of the five-face alphabet.
+A strip is a run of quadrilaterals that join consecutive sides of the
+same two pentagons. Each quadrilateral in a strip spans one side of each
+pentagon. At an internal seam both endpoints are trivalent. There are no
+additional sectors between consecutive panels there, since the seam is
+the common edge of their two facial digons after contracting each pentagon.
+
+\begin{lemma}
+Every strip has at most three panels. A length-three strip between
+nonparallel pentagons consists of a rectangle and two trapezoids, whose
+short bases abut the rectangle. The two pentagons are congruent. At most
+two length-three strips occur in the entire map.
+\end{lemma}
+\begin{proof}
+Read the two pentagon side directions along the strip in the same sense
+from seam to seam. Matched unit tangents have dot product $1$ when the
+two sides of the quadrangle are parallel and $1/2$ otherwise. In the
+second case they are the two legs of the trapezoid. Put
+$\theta=2\pi/5$. In nonparallel planes the sequences of tangents
+turn by $\theta$ in their respective frames, orienting each frame to
+agree with its strip traversal. With the line of intersection as the
+common first axis the tangents in the two planes have coordinates
+$(\cos(a+j\theta),\sin(a+j\theta))$ and
+$(\cos(b+j\theta),\sin(b+j\theta))$. If $c$ is the dot product of the
+two perpendicular axes, $-1<c<1$. The dot products of the tangents are
+\[
+  \tfrac12(1+c)\cos(a-b)+
+  \tfrac12(1-c)\cos(a+b+2j\theta).
+\]
+Among five positions this assumes the value $1/2$ at most twice.
+The value $1$ can occur only along the line of plane intersection,
+hence at most once. In three consecutive positions the two $1/2$
+values must flank the $1$: measured from the parallel pair $t$, the
+product at offset $j$ is $1-(1-c')\sin^2(j\theta)$ for perpendicular
+frame axes with dot product $c'$. Offsets one and two have different
+squared sines.
+
+Let $w_1,w_2$ be the inward transverse frame axes at the central pair
+$t$. The flanking tangents on pentagon $i$ are
+$\cos\theta\,t\pm\sin\theta\,w_i$. At either outer panel the two
+legs have equal lengths, so their difference is parallel to its bases.
+Hence the two transverse edges of the middle panel are both parallel to
+$w_2-w_1$ and perpendicular to $t$. The middle panel is a rectangle.
+Write $d$ for its transverse vector oriented from the first pentagon
+to the second. In both neighboring panels the far-base vector, read in
+the same direction, is $d+\ell\sin\theta(w_2-w_1)$ with $\ell>0$:
+the sign change at the preceding side is compensated by following that
+side backwards. Convexity makes both base vectors point in the same
+direction on each panel. Both inner bases are therefore short or both
+long. The three corresponding pentagon sides agree in length because
+of the rectangle and the two equal-leg pairs. The two remaining side
+lengths are determined by planar vector closure in distinct directions,
+giving congruence of the entire pentagons.
+
+For curvature write each vertex defect as $12^\circ+30^\circ h$ with
+$h\ge0$. Their total is $720^\circ$, so $\sum h=8$. At the two
+ends of a seam the sum of $h$ is $16-u-v$, where $u,v$ are the
+two panels' respective corner angle sums along that seam in units of
+$30^\circ$. A panel with matched parallel sides gives $u=6$.
+A short or long base gives $u=8$ or $4$. At the two seams of the
+nonparallel triple the cost is therefore $4$ or $12$; only $4$ fits.
+When the pentagon planes are parallel every panel's matched sides are
+parallel, costing $4$ per seam and allowing at most three panels.
+Distinct strips use disjoint internal seam endpoints, since at
+each such trivalent vertex there are precisely two quadrangles
+and a unique edge common to them. This bounds the number of triples.
+\end{proof}
+
+The program \texttt{strip\_bound.cpp} counts indexed side allocations
+subject only to the strip length constraints of the lemma. Its
+polynomial per unremoved host edge is $1+x+x^2+yx^3$, where $x=x_ix_j$
+uses one pentagon side at each of its sites, $y$ marks a triple strip,
+and terms of degree exceeding two in $y$ are discarded. The target
+exponent is five in every $x_i$. Choosing one of the three vertices
+of an unmerged triangular host face supplies the one pentagon side
+on its quadrilateral panel. Merging two triangles into a quadrangular
+host face contributes no such sides and removes their shared edge factor.
+Summing over disjoint merges deliberately retains distinct diagonal
+completions and indexed incidences. The counts at $y$-degrees $0,1,2$
+are $5{,}316{,}694{,}488$, $11{,}319{,}756{,}417$, and
+$8{,}535{,}532{,}273$. They precede any assignment of whole quadrilateral
+words or tests of shared side lengths.
+\end{document}

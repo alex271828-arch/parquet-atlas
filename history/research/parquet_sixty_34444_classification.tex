@@ -1,0 +1,78 @@
+\documentclass[10pt]{amsart}
+\usepackage[hmargin=.92in,vmargin=.72in]{geometry}
+\usepackage{booktabs}
+\title{The twenty closures of \(34444\) in pass \(B\)}
+\date{}
+\begin{document}
+\maketitle
+
+Let \(B=(3,6,6,6,6)\), where \(k\) denotes the angle \(\pi-2\pi/k\).
+Read vertex degrees from the acute corner and identify reflections.
+We work in residual pass \(B\), whose mixed words are \(B\),
+\(Z=(3,3,6,6)\), and \((3,6,3,6)\), with equiangular labels
+\(3,4,5,6,8,10,12,16,20\).
+Exactly twenty unmarked polyhedron types have a \(34444\) face.
+They belong to two families of ten and all are new to the pass.
+
+\section*{Two bases and four rectangular roofs}
+Number the corners of \(B\) cyclically from \(0\) at its acute corner.
+In each base the two visible sites for a roof are rectangular faces
+on the edges \(12\) and \(34\) of \(B\).
+For belt~1 the base is a right prism over \(B\).
+For belt~5 the base has one \(B\), three equiangular pentagons,
+the two rectangles, two equilateral triangles, and two \(Z\) trapezoids.
+Every member of the first family has two \(B\) faces; every member of the
+second has one.
+
+Over a rectangle \([0,w]\times[0,d]\), choose \(x\) parallel to the edge
+of \(B\), and let \(z\) be the outward normal coordinate. Four sloping
+planes bound the roof by
+\[
+ 0\le z\le\sqrt{2}\min\{x,w-x,y,d-y\}.
+\]
+For \(w=d\) this gives a square pyramid (\(P\)). For \(w>d\) the summit is
+a ridge parallel to the edge of \(B\) (\(\parallel\)); for \(w<d\) it is
+perpendicular (\(\perp\)). Clipping by \(z\le h\), with
+\(0<h<\min(w,d)/\sqrt{2}\), gives a rectangular top (\(F\)).
+Reflection exchanges the sites. Allowing the base dimensions to vary,
+every unordered pair of roof types occurs over each base.
+Each table entry gives the first-layer indices for belts \(1\) and \(5\),
+respectively.
+\begin{center}
+\begin{tabular}{c@{\qquad}cccc}
+\toprule
+ & \(P\) & \(\perp\) & \(\parallel\) & \(F\)\\
+\midrule
+\(P\)         & \(1,1\) & \(2,2\) & \(4,4\)   & \(5,7\)\\
+\(\perp\)     &         & \(3,3\) & \(6,8\)   & \(9,11\)\\
+\(\parallel\) &         &         & \(10,12\) & \(11,15\)\\
+\(F\)         &         &         &           & \(16,21\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Exhaustion}
+The trivalent corner fixes its two dihedrals. Propagating folds in both
+directions and comparing them on the opposite edge gives 14 matching
+oriented rings. Twelve are reflection-fixed, leaving 13 angular belts.
+An independent walk with spatial edge directions recovers the same rings.
+The \(5{,}748\) assignments of whole face words up to symmetry give 46
+first layers with compatible outer links, 41 with positive shared lengths,
+and 39 satisfying strict facet support on the entire disk.
+
+Starting from all 41 layers, we exhausted the admissible gluings in two
+orders, using 290 and 310 search nodes. Both orders closed the same
+twenty marked layers and left no open boundary. Each such layer produced
+one unmarked type with exact vertex coordinates and strictly positive
+edges. Enumeration via ordinary-edge contraction gave the same maps,
+with no further opening sites. Every mixed face admits a parquet
+dissection by cutting small equilateral triangles from its acute corners;
+the remainder is an equiangular hexagon.
+
+Removing both roofs from each certified map restores the indicated base
+and recovers its two rectangular sites. The normals of the four slopes
+have scalar product \(1/\sqrt{3}\) with the unit outward site normal,
+giving the displayed pitch. Reading all thirty \(B\) markings on the
+twenty maps gives degree word \(34444\) throughout. Thus no earlier
+degree word in pass \(B\) accounts for one of these types.
+\end{document}

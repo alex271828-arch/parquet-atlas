@@ -1,0 +1,125 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Finite bounds for the exceptional Q27 core search}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+An angle letter \(k\) represents \(\alpha_k=\pi-2\pi/k\). We use
+the residual pass whose mixed words are \((3,6,6,6,6)\),
+\((3,3,6,6)\), and \((3,6,3,6)\). Faces are maximal convex facets.
+
+\begin{proposition}
+Every angle letter in a Q27 polyhedron and its contracted core is at most
+60. A core carrying a marked Q27 triangle has at most 3,102 vertices,
+4,654 edges, and 1,554 faces.
+\end{proposition}
+
+\begin{proof}
+In the original polyhedron any letter \(n>60\) comes from an equiangular
+\(n\)-gon. At one of its vertices the sum of the other angles is strictly
+less than \(\pi+2\pi/n<186^\circ\). Each is at least \(60^\circ\).
+For two other angles the possibilities are
+\[
+ (3,3),\ (3,4),\ (3,5),\ (3,6),\ (4,4).
+\]
+Indeed \(\alpha_3+\alpha_7>186^\circ\) and
+\(\alpha_4+\alpha_5>186^\circ\). For three other angles only
+\((3,3,3)\) is possible.
+
+Pryakhin's Lemmas 2 and 4 exclude \((3,6,n)\) and \((3,3,3,n)\) for
+\(n>60\) outside his antiprism, \(B\)-antiprism and \(C\)-antiprism
+exceptions. Lemma 3 excludes \((4,4,n)\) for \(n>30\) outside prisms
+\cite[p.~112]{Pryakhin}. A prism has only trivalent vertices. The
+antiprism and its indicated parallel slices have equiangular bases and
+triangular or quadrilateral lateral panels, whereas Q27 requires a
+mixed pentagon. Each of the remaining possibilities has a deficit of
+at least \(12^\circ+360^\circ/n\). Summing over the \(n\) distinct
+corners of this face would exceed the full curvature of \(720^\circ\).
+Thus \(n\le60\). Core contractions replace consecutive \(6,6\) by
+\(3\), so the cap applies to the entire core alphabet.
+
+Measure the deficit of a vertex of degree \(d\) in full turns,
+\[
+   D(k_1,\ldots,k_d)=1-d/2+\sum_{j=1}^{d}1/k_j.
+\]
+Each retained original vertex has \(D>0\). Contracting an eligible
+edge replaces two vertices of deficit \(1/30\) with one of deficit
+\(1/15\). Hence total core deficit is two. Every corner is at least
+\(60^\circ\), so \(3\le d\le5\). Enumerating the sorted multisets
+with entries from 3 through 60 and \(D>0\) gives
+\[
+\begin{array}{c|r|c|c}
+ d&\#&\min D&\text{a minimizing multiset}\\\hline
+ 3&382&1/1722&(3,7,41)\\
+ 4&71&1/132&(3,3,4,11)\\
+ 5&3&1/30&(3,3,3,3,5).
+\end{array}
+\]
+The enumeration uses integer fractions. At a sorted prefix, filling all
+remaining entries with the next trial letter maximizes their reciprocal
+sum, so a nonpositive upper bound on \(D\) ends that loop.
+
+The three marked triangle vertices have degree four and consume
+\(3/15=1/5\) of the curvature. The table gives
+\(V\le3+\lfloor(9/5)1722\rfloor=3102\). For every vertex the ratio
+\((d/2-1)/D\) is at most 861. By Euler's formula,
+\[
+ F=2+\sum_v (d_v/2-1)\le
+ 2+3+\lfloor(9/5)861\rfloor=1554.
+\]
+It follows that \(E=V+F-2\le4654\). This argument applies to a
+cellular sphere core even when its edges include parallel pairs.
+\end{proof}
+
+The finite arithmetic is reproduced by
+\nolinkurl{parquet_sixty_q27_core_bounds.py}. The bounds cover every
+realized Q27 core and allow additional abstract candidates.
+
+\section*{After the constant-face exclusions}
+For the surviving labels $3,4,5,6,8,10,12,16,20$, put
+\[
+ s(v)=60D(v)-(d_v/2-1),\qquad F=122-\sum_v s(v).
+\]
+The identity follows from Euler's formula and $\sum_v D(v)=2$.
+Enumeration of the positive multisets gives the following minima.
+In the last column $m_5$ is the number of pentagon sectors at the vertex,
+and the minimum runs over $m_5>0$.
+\[
+\begin{array}{c|r|c|c}
+d&\#&\min s&\min s/m_5\\ \hline
+3&58&0&1/4\\
+4&18&0&1\\
+5&3&1/2&1/2
+\end{array}
+\]
+Each marked triangle corner costs $3$. The three adjacent pentagons
+use six corners there and have nine corner incidences elsewhere.
+Consequently $F\le\lfloor122-9-9/4\rfloor=110$.
+
+For a specified rim all six stars at the ends of its three flanks
+are known. The remaining three pentagon tips each include the pentagon
+and the two panels across its sides. For each panel the letters at its
+near and far ends must be consecutive in a surviving face word.
+Minimize $s$ over all positive stars satisfying these restrictions at
+each tip. The nine vertices counted this way are distinct. Each pair
+of seed pentagons is opposite at one marked triangle vertex. In the
+core's spherical normal fan their two rays are opposite corners of its
+strictly convex quadrilateral cell, so no second maximal cell can
+contain both rays. Each pentagon has five distinct corners.
+Subtracting these nine contributions and the three seed costs from
+122 gives a bound for every rim. For the TTT rims with one, two, and
+three quintivalent flanks the bounds are respectively 98, 103, and
+108 facets. Across all 101 variable rims the bounds range from 88 to
+108. The finite calculation is in \nolinkurl{parquet_sixty_q27_rim_budget.py}.
+
+\begin{thebibliography}{1}
+\bibitem{Pryakhin} Yu.~A. Pryakhin,
+\emph{Convex polyhedra with faces having equal angles or constructed
+of these ones}, Zap. Nauchn. Sem. LOMI \textbf{45} (1974), 111--112.
+\href{https://www.mathnet.ru/eng/znsl2750}{Math-Net.Ru}.
+\end{thebibliography}
+\end{document}

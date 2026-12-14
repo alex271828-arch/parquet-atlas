@@ -1,0 +1,151 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,booktabs,graphicx}
+\title{Nine parquet polyhedra from three triangular crowns}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+Write $Z$ for an isosceles trapezoid with base angles $60^\circ$ and
+$120^\circ$. Two matching crowns of equilateral triangles form the ends. Each row
+gives a direct closure, one extension of it, and a bevel of the extension.
+All nine types occur on the face budget consisting of triangles,
+rectangles, equiangular pentagons, $Z$ and the $60^\circ$ parallelogram.
+Here only triangles, rectangles and $Z$ are needed.
+\[
+\begin{array}{lccc}
+\toprule
+\text{Crown configuration}&\text{Direct}&\text{Extended}&\text{Bevelled}\\
+\midrule
+4\text{ corners, 2 high}&\mathtt{2213b6d320}&\mathtt{70b986bb28}&\mathtt{b663c7a99c}\\
+5\text{ corners, 2 high}&\mathtt{932e1fe5a3}&\mathtt{14e7351fc3}&\mathtt{820289961a}\\
+5\text{ corners, 3 high}&\mathtt{6badf290cb}&\mathtt{a42834e498}&\mathtt{3e6b81e261}\\
+\bottomrule
+\end{array}
+\]
+The identifiers are prefixes of the unmarked catalogue hashes. The direct closures have 12, 15 and 15 faces. Extension adds three faces
+and its subsequent bevel adds one. In the direct column both $Z$ markings
+have degree pattern $4444$. Each other column has a $4455$ marking.
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.82\linewidth]{../output/parquet-small-z-three-crowns.png}
+\caption{Exact representatives. The three columns show $a=0$, $a=1$
+and $a=1/2$, respectively. Every $0<a<1$ gives the type in the right column.}
+\end{figure}
+
+
+\clearpage
+\section*{The parallel edges}
+Reflect the upper crown and its rim in $z=0$, and join corresponding rim
+vertices by vertical edges. Normalize the equilateral triangles at the
+apex to side one. Use heights $1$ and $1/2$ on the upper rim, called high
+and low. An edge between vertices of the same height projects to length
+one and supports a rectangular side. An edge joining different heights
+projects to length $\sqrt{3}/2$ and gives a $Z$ side.
+Choose the high horizontal edge $AB$ indicated by the marked construction.
+Put $u=B-A$, let $n$ be its outward horizontal unit normal in the
+projected rim, and let $e$ be the vertical unit vector. Insert the two
+upper corners
+\[
+ A'=A+\tfrac{a}{2}u+\tfrac{a}{\sqrt2}n-\tfrac a2 e,
+ \qquad
+ B'=B-\tfrac{a}{2}u+\tfrac{a}{\sqrt2}n-\tfrac a2 e .
+\]
+Repeat by reflection on the lower rim. For $a=0$, the new points coincide
+with $A,B$ and the original vertical rectangle remains. For $a=1$, $A'=B'$ and the new
+end face is an equilateral triangle. For $a=1/2$ the end face is $Z$
+with bases $1$ and $1/2$. The new vertical face across $A'B'$ is a
+rectangle. This second construction cuts the vertical ridge of the first.
+
+\section*{The crowns}
+The four-corner rim is a unit square with vertices
+\[
+ (\pm 1/2,0,1),\qquad (\pm 1/2,\sqrt{3}/2,1/2).
+\]
+The apex lies a distance $1/\sqrt2$
+from the center along the upward unit normal. The extended edge is the
+one joining the two high corners.
+
+For five corners choose a pair and a complementary triple of consecutive
+rim vertices, constant in height on each group. Put the apex at the
+origin temporarily. Let the pair have height $-t$ and the triple height
+$-t-d$. Write
+\[
+ b=\sqrt{3/4-t^2},\quad r=\sqrt{1-(t+d)^2},\quad
+ y=\frac{1}{2r}-r,\quad x=\sqrt{1-\frac{1}{4r^2}}.
+\]
+The five horizontal coordinates in order are
+\[
+ (-1/2,b),\quad(1/2,b),\quad(x,y),\quad(0,-r),\quad(-x,y).
+\]
+Every corner is a unit distance from the apex. The horizontal edge of the
+pair and the two edges within the triple have unit length by construction.
+Both edges joining the groups have unit length precisely when
+$(x-1/2)^2+(y-b)^2=3/4$. This equation determines our two choices
+of $t$. When the pair is high, set $d=1/2$ and
+$t=(\sqrt2-1)/2$. When the triple is high, set $d=-1/2$ and take
+the root $t=0.789427626660665\ldots$ of
+\[
+ 240t^4-288t^3-328t^2+200t+95=0 .
+\]
+Substitution into the unsquared side-length equation verifies each
+choice. Translate vertically until the upper high vertices have height
+one, then use one high--high edge for $AB$.
+\clearpage
+\section*{Every intermediate width}
+Fix a row and keep the vertex labels of its bevelled member even when
+vertices coincide at either endpoint. Each labelled position is affine
+in $a$, as is immediate from the expressions for $A',B'$ and their
+reflections. For a directed edge take its unit vector $u$ at $a=1/2$.
+The certificate verifies that the two endpoint edge vectors are
+$L_0u,L_1u$ with $L_0,L_1\in\{0,1,2\}$ and $L_0+L_1>0$.
+Its length $(1-a)L_0+aL_1$ is positive on the open interval.
+All directed edges and hence all face angles and facet normal directions
+stay fixed there.
+
+Take the outward normal $N_F$ at $a=1/2$ and a vertex $w$ of $F$.
+For every vertex $v$ the signed height
+\[
+ H_{F,v}(a)=N_F\mathbin{\cdot}\bigl(v(a)-w(a)\bigr)
+\]
+is affine. For $v$ in $F$ both endpoint heights vanish. For $v$ outside
+$F$ the certificate verifies $H_{F,v}(0),H_{F,v}(1)\leq0$ and
+$H_{F,v}(1/2)<0$. Consequently $H_{F,v}(a)<0$ for every $0<a<1$.
+There are 168 such strict incidences in the four-corner case and 238
+in each five-corner case. The fixed facial turns, positive lengths
+and strict supporting planes realize exactly the bevelled face map
+throughout this interval.
+
+Pryakhin's parquet condition allows convex equiangular tiles.\footnote{Yu. A. Pryakhin,
+\emph{Convex polyhedra with faces having equal angles or constructed of these ones},
+Zap. Nauchn. Sem. LOMI \textbf{45} (1974), 111--112.}
+At each of the two $60^\circ$ corners of a $Z$ take a sufficiently
+small equilateral triangle against the two incident sides. Removing
+both leaves a convex hexagon with six $120^\circ$ angles.
+Every rectangular or triangular face here is already equiangular.
+This gives parquet representatives for every real $0<a<1$.
+For $a=p/q$ in lowest terms, all side lengths are multiples of $1/q$.
+The 60- and 120-degree faces therefore also tile on the regular triangular
+mesh of side $1/q$, and the rectangles tile on the square mesh of that side.
+
+\section*{The other fifteen-face candidate}
+The angular map \texttt{143022619a} requires a Z-face $0,3,15,21$ and
+a triangle $19,0,21$ to be distinct facets. The surrounding $Z$ and
+rectangle faces make $21\,0$, $15\,3$, $29\,11$, $38\,8$ parallel.
+Their unit-leg trapezoids and intervening rectangle put the vertices
+$0,3,11,8$ in two horizontal levels separated by $1/2$, after scaling
+the crown triangles at $1$ to have unit edges.
+In horizontal projection the four corners are in convex order because
+the sides $0\,3$, $3\,11$ and $11\,8$ belong to three consecutive
+vertical supporting planes. The projected side lengths alternate
+$\sqrt3/2,1,\sqrt3/2,1$. Thus the projection is a parallelogram, and
+the two-height lift is a unit rhombus. This rhombus is inscribed in the
+intersection of its plane with the unit sphere centered at $1$.
+Consequently it is a square.
+The horizontal direction $0\,8$ is therefore perpendicular both to the
+vertical and to $0\,3$. The rectangle $8,0,19,25$ forces $0\,19$
+to be perpendicular to $0\,8$ as well. Both claimed facets consequently
+lie in the plane through $0$ perpendicular to $0\,8$.
+This rules out every positive metric representative of the map.
+
+\end{document}

@@ -1,0 +1,174 @@
+\section*{An apex incident to a parallelogram}
+
+\begin{lemma}\label{A}
+Every parallelogram has exactly one apex. At that apex the five
+folds are all $X$.
+\end{lemma}
+\begin{proof}
+Use the exclusion of a parallelogram with four ordinary corners
+(pages 12--13 of the contraction proof) and the fact that a trapezoid
+reaching an apex has two apices on its long base and leg folds $X$.
+Write the parallelogram in cyclic order as $U,J,W,L$, with $U$
+an apex. The obtuse corners $J,L$ have stars $B$ or $C$.
+
+\smallskip
+\noindent\textbf{Bounds on a triangle.}
+Consider a triangle at an apex whose opposite side borders a
+pentagon at fold $m$. Each base endpoint has type $C,E$ or $G$,
+since neither spoke can border a pentagon. In fact $m<Y$.
+Otherwise each spoke has fold at most $x$ by the decreasing
+transfers at $C,E$ and the strict comparison at $G$.
+For the latter write $b=\cos108$, $s=\sin60$, $d=\sin108$ and
+\[
+ z(m)=b/2-ds\cos m,\qquad
+ h(m,q)=b(1-3\cos q)/4-ds\cos m(1+\cos q)/2+ds\sin m\sin q.
+\]
+This $h$ is the outer dot product across $5,3,3$ with folds $m,q$.
+For the adjacent spoke fold $q$ at $G$ we have
+$-1/2<h(m,q)<1/2+z(m)$, with $h$ increasing up to $q$ by
+convexity (page 8). On $[Y,80]$ the difference
+$h(m,x)-1/2-z(m)$ is nonnegative. It is zero at $Y$ by $C$,
+positive at $80$, and has no interior minimum since its sine
+coefficient is positive. The pentagon bound $m<80$ only uses
+ordinary pentagon corners (page 14). Hence $q<x$ at $G$.
+Two consecutive folds at most $x$ are impossible at an apex by the
+three-sector bound $K(x,x)<-1/2$.
+
+For $m<y$ use the reference transfers of page 22. In $C$
+the fold list starting on the triangle's base is
+$(m,\ell,h_0,t)$, where $\ell$ is on the spoke, $h_0$ the other
+fold on the obtuse sector and $t$ the other mixed fold.
+Here $\ell>X$, $h_0<x$, $t>Y$. The other spoke of the triangle
+has fold $q$ in $[k(m),\ell]$, where $k(m)$ solves
+$h(m,k(m))=-1/2$ on the increasing branch.
+Indeed $E$ is excluded by the pentagon bound on page 14,
+$C$ gives $\ell$, and $G$ gives both inequalities strictly.
+Both $\ell$ and $k$ decrease with $m$, by quadrilateral transfer
+(the latter is the adjacent fold for the comparison link $5633$).
+All pentagon corners are ordinary, so the lower bound $m>8.12$
+of page 19 applies as well.
+
+\smallskip
+\noindent\textbf{Two obtuse corners of type $C$.}
+At $J$ the neighbor across $UJ$ is acute at both ends, so
+it is a triangle. A trapezoid there would have just one apex on
+its long base. Its opposite side borders a pentagon by $C$.
+The fold $r$ at $UJ$ is therefore greater than $x$ by $m<Y$
+and the decreasing transfer. The same holds for $r'$ at $UL$.
+
+Suppose first that $W$ is an apex. The folds at $WJ,WL$ are
+$\phi(r),\phi(r')$, where $\phi$ exchanges the two obtuse-sector
+folds at $C$. These too are greater than $x$. As $\phi$ is a
+decreasing involution with $\phi(x)=X$, all four folds are below
+$X$. Interchanging $U,W$ if necessary gives $r'\le\phi(r)$.
+Write
+\[
+ D_0(r,t)=-\tfrac18-\tfrac38(\cos r+\cos t-\cos r\cos t)
+                            +\tfrac34\sin r\sin t .
+\]
+By the obtuse-sector equation at $C$ (page 12),
+$D_0(r,r')\le D_0(r,\phi(r))=b$ since $D_0$ increases up to $90$
+in either variable. As $D_0(30,30)>b$, one of $r,r'$ is below $30$.
+Consequently
+\[
+ K(r,r')=D_0(r,r')+(1-3\cos r\cos r')/4
+       < b+(1-3\cos30\cos X)/4<-1/2,
+\]
+contrary to the apex bound.
+
+Otherwise $W$ is $G$, since neither side there borders a
+pentagon. After exchanging $J,L$ the list at $W$ starts with the
+pentagon, the neighbor $N$ across $WJ$, and the parallelogram.
+Thus $N$ has acute ends along $WJ$, with its two flanks on
+pentagons. Use $(m,\ell,h_0,t)$ for the $C$ list at $J$
+as above, now allowing all $m<Y$.
+A long base of $N$ along $WJ$ would give both flank folds $Y$
+by $B$, hence $h_0=x$ by $C$ at $J$ but $h_0<x$ by $G$ at $W$.
+So $N$ is triangular. Its two flanks meet at $D$ and have folds
+$t$ and $a=D(t)$, writing $D$ also for the decreasing transfer
+at that star. If $m\ge y$, then $t\le Y$, $a\ge Y$, $h_0\ge x$,
+again contradicting $G$ at $W$. Hence $m<y$.
+
+At $W$ the first two folds $a,h_0$ determine the next fold on
+$WL$. This fold is above $13$ by $C$ at $L$. The interval test
+below gives $m<9.95$. At $U$ we now know the two folds
+$\ell,q$ on the triangle over $m$. They force $r'<21.5$ by the
+second interval test, contradicting $r'>x$.
+
+\smallskip
+\noindent\textbf{At least one obtuse corner of type $B$.}
+Take $L$ to be $B$. The fold on $UL$ is $X$, and $LW$ borders
+a pentagon at $Y$. If $J$ is also $B$, the two folds $X$ give
+regularity. Otherwise at $W$ the cases $C,E,G$ give the fold
+on $WJ$ at most $x$, so $\ell$ on $UJ$ is at least $X$.
+Suppose $\ell>X$. Again the neighbor across $UJ$ is a triangle
+$UJI$ with base fold $m<y$ on $JI$.
+
+The face across $UL$ is obtuse at $L$, acute at $U$.
+If it is another parallelogram, it has the same $B$ corner
+and therefore its other fold at $U$ is at least $X$ by the
+preceding argument. This is impossible. Cutting off the two
+acute sectors flanking fold $X$ from the apex link gives
+a spherical quadrilateral of sides $108,60,60,60$.
+Both adjacent folds increase by the same amount $Y$.
+By comparison with the regular link, the neighbors of $X$ must
+straddle $X$ or both equal $X$.
+
+Thus the face across $UL$ is a trapezoid, with long base $UV$.
+Write the five folds at $U$ in order as
+\[
+ \ell,\ X,\ a,\ \beta,\ q,
+\]
+on $UJ,UL,UV$, the next spoke, and $UI$, respectively.
+In the cut quadrilateral the folds are
+$\ell+Y,a+Y,\beta,q$. Thus $a<X,\ \beta>X,\ q<X$.
+The opposite face on $UV$ must be a triangle $UVS$, since another
+trapezoid would give $\beta=X$. At $V$ the same pair $X,a$
+forces the same fold $\beta$ on $VS$ as on $US$.
+So $S$ is an apex. An ordinary $S$ would be $G$ with one of
+these two folds on its middle crease, which has fold below $X$.
+
+At $I$ the spoke $UI$ has fold $q<X<\ell$. Hence the star is
+$G$ and $q>k(m)$. Its sector across $UI$ is acute, so the
+face there is a triangle $UIS$ (it cannot be a trapezoid
+with just one apex on its long base). The fold $r$ on $IS$
+is the middle crease at $I$ since the order starts with the
+pentagon, $UJI$, $UIS$. Thus $r<X$.
+
+For comparison, at $m=13.6$ the transfers give
+\[
+ k(m)>36,\qquad 35<q<36,\qquad \beta<49.
+\]
+With increasing $\ell$ the cut quadrilateral makes $q$ decrease
+and $\beta$ increase. Since $k$ and $\ell$ both decrease with $m$,
+we must have $m>13.6$, whence $q>35$ and $\beta<49$.
+At $S$ the two consecutive folds $\beta,\beta$ force reflection
+symmetry (the last ray is fixed by convexity), so the list is $r,\beta,\beta,r,e$. Equating the
+outer dot products of the three sectors across $\beta,r$
+and the complementary two gives
+\[
+ 0=3\cos r(1-\cos\beta)-1-3\cos\beta+6\sin\beta\sin r .
+\]
+If $r\le26$ the right side is negative, since it increases
+in both variables for $X\le\beta\le49$, $0\le r\le26$
+and is negative at $(49,26)$. Therefore $26<r<X$.
+But the continuation inequality at $G$ on page 14, applied to
+the two creases $q,r$ at $I$, requires
+\[
+ b>-\tfrac18+\tfrac38\cos q
+ -\tfrac38(1+\cos q)\cos r+\tfrac34\sin q\sin r .
+\]
+On $[35,42]\times[26,42]$ the right side exceeds $b$ at all
+four corners and has no interior minimum in either variable. This proves $\ell=X$ and hence regularity.
+
+\smallskip
+\noindent\textbf{Verification of the bounds.}
+The file \texttt{a\_check.py} checks the numerical comparisons
+using outward interval enclosures. The two interval tests use
+the cosine-law transfers and five-ray construction recalled below.
+For $9.95\le m\le15.753$ the first two folds $D(t),h_0$ at $G$
+force a third fold below $13$. For $8\le m\le9.95$ one has
+$46<k(m)\le q\le\ell<62$. Bisecting in $m$ and $\cos q$ and
+imposing $k(m)\le q\le\ell$ gives the stated $21.5$ bound from
+the two consecutive folds $\ell,q$ at the apex.
+\end{proof}

@@ -1,0 +1,145 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=.82in]{geometry}
+\usepackage{booktabs,graphicx,microtype}
+\graphicspath{{../output/}{output/}}
+\title{The all-quadrivalent trapezoid in the reduced parquet census}
+\date{}
+\begin{document}
+\maketitle
+We examine the 58 residual angular belts around a trapezoid \(Z=(6,6,3,3)\)
+with four quadrivalent corners. The face alphabet is
+\(T=3^3, R=4^4, P=5^5, A=(3,6,3,6), Z\).
+A type records the spherical map and its corner angles. We forget the
+marked face and identify mirror images when counting types.
+
+\section*{Closure census}
+Of the 58 belts, 51 are exhausted. Seven first-layer words on seven belts
+remain open for further types. The search gives eight new types.
+A fresh reading of the preceding catalogue finds 418 types on the 58 belts,
+including five known types previously omitted from the belt-55 tally.
+Consequently the 58 belts carry at least \textbf{426 distinct types}.
+The lower bound across all belts of pattern \(4444\) is \textbf{456}.
+The 51 exhausted belts carry exactly 310 types, of which 34 also occur
+on an open belt.
+
+\begin{center}
+\begin{tabular}{@{}rlrrrrr@{}}
+\toprule
+Discovery belt & First-layer word & Vertices & Faces & \(T\) & \(R\) & \(Z\)\\
+\midrule
+1 & \texttt{00100000} & 10 & 14 & 12 & 0 & 2\\
+1 & \texttt{10100000} & 12 & 15 & 10 & 1 & 4\\
+5 & \texttt{00400044} & 14 & 17 & 10 & 3 & 4\\
+5 & \texttt{10400044} & 16 & 18 & 8 & 4 & 6\\
+54 & \texttt{40100000} & 12 & 15 & 10 & 3 & 2\\
+55 & \texttt{40400031} & 16 & 18 & 8 & 6 & 4\\
+55 & \texttt{40403100} & 16 & 18 & 8 & 6 & 4\\
+63 & \texttt{40400044} & 16 & 18 & 8 & 6 & 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last three maps have identical face counts and distinct
+reflection-invariant codes. Belt 57 recovers the second and fourth
+types in the table. Belt 78 recovers the fourth and seventh.
+For belt 63, reflect a six-face cap in a plane perpendicular to the
+lateral rectangles and join corresponding boundary edges. The leg-fold
+cosine is the root near \(-0.52611236\) of
+\(27x^3+27x^2-75x-43=0\).
+Its edges have lengths 1 and 2.
+
+\section*{What is certified}
+The initial frontier comprised 133 first-layer words and 7,280
+word--fold cells. For a given angular belt the leg-fold cosine
+determines the directions of the seed collar. The exterior fan at either
+end of a rim edge must give the same incident panel and fold. We impose
+these constraints on complete rim arcs, register neighboring \(Z\) and
+pentagon collars on their common faces, and retain possible vertex
+identifications. Interval exclusions cover whole parameter ranges.
+At isolated folds the complete face search includes attachments to
+existing panels. A branch that reaches a search limit remains open.
+
+Each positive certificate supplies exact algebraic vertex coordinates.
+The checks include face planarity and corner angles, closed incidence,
+positive shared side lengths, and strict support by every face plane.
+The eight representatives have integer-sided rectangles and triangular-lattice
+trapezoids, so their faces admit regular-polygon tilings. The exclusions
+allow the seed and all neighboring faces to vary within their types.
+
+For example, on belt 83 two adjacent rim stations force \(x=-\sqrt5/3\).
+An exact walk at that value, with every attachment considered directly, gives
+one previously catalogued 18-face map. This settles the last word of belt 83.
+For belt 84 the remaining 437 intervals subdivide into 3,470 closed intervals.
+Every interval fails a rim test, leaving 107 previously known types on that belt.
+
+\newpage
+\section*{The eight new types}
+\begin{center}
+\includegraphics[width=.76\linewidth]{parquet-small-z-4444-new-models.pdf}
+\end{center}
+Triangles are blue, rectangles green and \(Z\)-trapezoids gold. The label
+above each body gives a belt and one first-layer word witnessing it.
+\section*{The unresolved continuations}
+\begin{center}
+\begin{tabular}{@{}rlr@{\qquad\qquad}rlr@{}}
+\toprule
+Belt & Open word(s) & Known & Belt & Open word(s) & Known\\
+\midrule
+63 & \texttt{40400044} & 5 & 103 & \texttt{50800044} & 0\\
+72 & \texttt{40400055} & 0 & 116 & \texttt{50400068} & 0\\
+78 & \texttt{40400068} & 49 & 335 & \texttt{05450000} & 108\\
+99 & \texttt{50400044} & 0 &  & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+The known count includes all certified types carrying that belt.
+A body can occur in several rows.
+Any additional closure of belt 103 must also carry belt \(4455.137\).
+There are sixteen possible words on this neighboring \(4455.137\) belt.
+Each of the sixteen in turn requires a \(4444.103\) neighbor.
+Belt 78's other word, \texttt{40400077}, is exhausted. Its two forced
+pentagons have distinct supporting planes throughout the remaining
+fold intervals. All compatible vertex identifications fail to produce a
+new type. Belt 116 and the last word on belt 78 likewise require a
+neighboring \(4455\) marking. On belt 99, the bounded cap walk on its narrow
+middle band still admits an undetermined fold and fourteen possible
+vertex contacts after seventeen panels. Whether that cap closes is open.
+
+Belt 78 illustrates the limit of the rim tests. At \(x=-1/\sqrt3\),
+word \texttt{40400068} admits a 17-face disk with 19 vertices and 11 boundary
+edges. Exact coordinates give positive integer side lengths and strict
+support at all 264 nonincident vertex--face pairs. Both ensuing cap
+branches fail near this fold, while other fold intervals remain open.
+\newpage
+\section*{Incidences of the exhausted belts}
+The count at each belt includes all known and newly verified types. Each type
+is counted once within a belt, irrespective of how many faces carry the marking.
+\begin{center}
+\begin{tabular}{@{}rr@{\qquad}rr@{\qquad}rr@{\qquad}rr@{}}
+\toprule
+Belt & Types & Belt & Types & Belt & Types & Belt & Types\\
+\midrule
+1 & 2 & 64 & 0 & 108 & 0 & 326 & 19\\
+5 & 2 & 67 & 4 & 110 & 0 & 328 & 1\\
+6 & 0 & 70 & 6 & 113 & 0 & 329 & 0\\
+9 & 0 & 73 & 4 & 117 & 0 & 330 & 18\\
+12 & 0 & 77 & 0 & 127 & 0 & 331 & 8\\
+13 & 0 & 79 & 0 & 180 & 0 & 332 & 0\\
+15 & 0 & 83 & 5 & 181 & 4 & 333 & 0\\
+16 & 0 & 84 & 107 & 182 & 5 & 334 & 18\\
+54 & 2 & 88 & 0 & 275 & 0 & 336 & 8\\
+55 & 13 & 89 & 0 & 276 & 30 & 338 & 0\\
+56 & 5 & 90 & 0 & 321 & 0 & 339 & 0\\
+57 & 2 & 101 & 0 & 322 & 5 & 341 & 0\\
+60 & 8 & 106 & 0 & 323 & 60 &  & \\
+\bottomrule
+\end{tabular}
+\end{center}
+\section*{The surviving disk of belt 78}
+\begin{center}
+\includegraphics[width=.78\linewidth]{parquet-small-z-4444-disk.pdf}
+\end{center}
+Two views of the same 17-face disk at \(x=-1/\sqrt3\). The dark red line follows the
+eleven exposed edges. Each of its two possible cap continuations fails throughout
+\(\lvert t-\frac12\rvert\le 2^{-16}\), where \(t\) runs linearly from 0 to 1
+over the leg-fold cosine interval of this belt.
+\end{document}

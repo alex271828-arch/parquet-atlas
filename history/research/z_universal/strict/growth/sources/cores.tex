@@ -1,0 +1,414 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,margin=.91in]{geometry}
+\usepackage{amssymb,booktabs,xcolor,hyperref}
+\definecolor{ink}{HTML}{163B55}
+\colorlet{INK}{ink}
+\definecolor{teal}{HTML}{006E69}
+\hypersetup{colorlinks=true,allcolors=ink,pdftitle={Irreducible cores in pass Z}}
+\title[Irreducible cores in pass $Z$]{\color{ink}Irreducible cores in pass $Z$}
+\newcommand{\head}[1]{\par\medskip\noindent{\bfseries\color{teal}#1.}\enspace}
+\newcommand{\pg}[1]{\newpage\section*{\color{ink}#1}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cone}{\operatorname{cone}}
+\date{}
+\begin{document}
+\maketitle
+\raggedbottom
+\setlength{\parskip}{2pt}
+\noindent
+Work with maximal faces $T=333$, $R=4444$, $A=3636$, $Z=3366$,
+$P=55555$, where $3,4,5,6$ mean $60,90,108,120$ degrees.
+A type is a spherical map with these corner labels, up to reflection.
+At least one $Z$ is required. A \emph{core} has no three-dimensional
+contraction losing an edge while retaining all five sides of every
+pentagon. The parent may lose its last $Z$ or its last rectangle.
+The pentagons may change shape throughout the contraction.
+
+\head{The length space}
+Fix one convex realization. Write $V$ for the signed solution space
+of the vector closure equations on all faces, using shared lengths,
+$x_e\in V^*$ for the coordinate of an edge, and $M$ for the pentagon
+edges. Let $C$ be the nonnegative cone in $V$. For instance, a $Z$
+has equal legs and satisfies $L=s+a$ for long base, short base and leg.
+These equations are independent of the representative.
+
+Every point of $C$ gives a convex limit with the same edge directions
+where the lengths stay positive. Indeed, integrate the directed edges
+on the sphere, which is possible by face closure. On each old vertex
+cone take the scalar product with its new vertex. The linear functions
+agree on the walls and all bends are nonnegative. The resulting convex
+support function has these vertices as gradients. This also proves
+additivity under Minkowski sums and uniqueness up to translation.
+
+\head{Theorem}
+Suppose $M\ne\varnothing$ and no flat limit retains all the pentagons.
+Then the type is a core precisely when
+\[
+  \boxed{\displaystyle x_e\in\cone\{x_m:m\in M\}
+                  \quad\hbox{for every edge }e.}
+\]
+Thus each edge is a nonnegative linear combination of pentagon sides
+\emph{identically} on $V$. The coefficients can depend on the type.
+\begin{proof}
+No coordinate is identically zero, by the original positive length
+vector $\ell$. The displayed condition therefore makes every edge
+positive whenever all the pentagon sides are positive. If it fails,
+separate the missing coordinate from the finitely generated cone.
+There is a signed solution $v$ with $v_m\ge0$ for $m\in M$ but
+$v_e<0$. Move from $\ell$ towards $v$. At the first zero every
+pentagon side is still positive. The limit is a solid by hypothesis.
+\end{proof}
+
+\head{The exceptional limit}
+A surviving pentagon in a planar limit is the whole planar polygon.
+Each of its two plane normals must have exposed an area face already
+in the original body. Only a pentagon can supply five sides, and
+no third normal exposes positive area. Hence exactly two disjoint
+pentagons survive.
+
+\pg{Flat limits and the search for cores}
+\noindent
+In the two-pentagon case a flat limit can be detected by marking
+all pentagon sides. Propagate a mark to the opposite side of an
+$R$ or $A$, and between the bases of a $Z$. If a triangle side,
+a trapezoid leg, or two adjacent sides of an $A$ or $R$ are marked,
+a flat limit is impossible. Otherwise the indicator of the marked
+set satisfies face closure and leaves precisely the two pentagons
+with area. This is a planar limit.
+
+\head{One extra coordinate}
+When such a limit $f$ exists, take $g$ to be a leg of any $Z$.
+The theorem holds with $M\cup\{g\}$ in the formula. In fact $g$
+vanishes in every flat limit retaining the pentagons. Separation
+therefore gives a genuine solid if the enlarged test fails.
+Conversely assume it holds. Evaluating at $f$ shows that every
+coordinate vanishing at $f$ is a positive multiple of $x_g$. Any
+limit with $g$ zero has support contained in that of $f$ and so is
+flat. Indeed a small positive multiple of this limit can be subtracted
+from $f$ in $C$, making it a summand of a planar polygon.
+
+\head{No pentagon}
+Intersect $C$ with the hyperplane of total length one. A core
+requires every boundary point of this slice to be flat. At least one
+vertex of the slice must give a polygon, since a sum of segments has
+centrally symmetric facets and cannot have a $Z$. In dimension two
+or more, the midpoint of every incident edge is on the boundary.
+By additivity each neighboring body must then be parallel to the
+plane of that polygon. The incident directions span the slice, which
+would make the original solid flat. Thus a core has $\dim V=1$, or
+$\dim V=2$ with both boundary rays flat. Both conditions suffice.
+
+\head{Pruning a partial map}
+Freeze all pentagon sides and all edges on unfinished faces. A signed
+variation on the remaining classes extends by zero to any completion.
+Use one column per free length after identifying triangle sides,
+opposite sides of $A,R$, and the legs of $Z$. For each completed
+$Z$ use the row $\delta L-\delta s-\delta a=0$.
+The theorem requires full column rank for a core with pentagons,
+except possibly for two disjoint pentagons. We include the latter
+by a second run with no rank restriction, and take the union.
+
+For a pentagon-free core the two-ray case with $R,Z$ is the sum
+of two equilateral triangles with parallel bases. Indeed an extreme
+planar summand must be a triangle or a segment, since a quadrangle
+splits into two allowed summands. A triangle and a segment cannot
+produce a solid with a $Z$. The two triangles must supply a side
+in their common direction. Each then contributes one triangle
+and one trapezoid, with two intervening parallelograms. The map has
+seven vertices and $d=12$. Otherwise only scaling survives. A fixed
+positive boundary edge rules out scaling on a proper patch.
+
+\pg{A finite enumeration using the criterion}
+\noindent
+Write the defect at a vertex as $12j+30h$ degrees, with $j$ the
+number of pentagon sectors there. The integer $h$ is nonnegative.
+Indeed $j\le3$, and three pentagons leave room for no further sector.
+Let $p$ count pentagons, $a$ indicate a $33333$ vertex, $u=\sum a$
+and $d=12-p-u$. The total defect is $720^\circ$, so
+\[
+  \sum j=5p,\qquad \sum(h-2a)=2d,\qquad
+  \sum(2j+5h)=120,\qquad \sum(j+5a)=5(12-d).
+\]
+Each summand is nonnegative. Also $j+h\ge1$, whence
+$V_{\rm count}\le24+3p\le60$. At least two $Z$'s are necessary.
+Sum unit edge vectors over all oriented face boundaries. All edges
+cancel, while each face contributes zero except a $Z$, which contributes
+a unit vector.
+
+\head{Grow a map}
+List the cyclic vertex words of degrees three to five with sum below
+$360^\circ$ and largest sector smaller than the sum of the others.
+Use the least collar of a required face as root, in an order specified
+before the search. Every unfinished face must be part of a permitted
+cyclic word of stars. Choose a free half-edge with few possible
+partners. Try every old partner and every incident new star.
+The alternatives are exhaustive since a completion supplies its own
+partner. Keep the possible totals above simultaneously. Require a
+polyhedral sphere at closure and identify both orientations.
+
+\head{Test the folds early}
+Each old edge has one exterior fold, common to its two ends. At a
+vertex the successive edge rays form a convex spherical polygon
+whose sides are the prescribed face angles. One fold at a quadrivalent
+vertex fixes a diagonal by the spherical cosine law. Two adjacent
+folds at a five-valent vertex determine four successive rays, leaving
+a spherical triangle. Project these relations onto fold intervals,
+intersect the two ends of each edge, and repeat. Rounding is outwards.
+Every actual assignment survives each pass. Stopping propagation
+early merely leaves wider intervals. On a complete map test strict
+positivity in the linear length system and apply the core criterion
+conditionally on realizability.
+
+\head{Decide geometry}
+Empty interval systems certify rejection. Otherwise verify exact
+algebraic Gram matrices of the links, with consistent shared folds
+and cyclic orientations. A weak solution with a straight corner
+excludes a strict one by Cauchy's spherical sign lemma and Euler's
+formula. For strict links glue the polar polygons along the common
+folds. The angles at each face normal sum to $2\pi$, so the sphere
+develops onto the unit sphere. The resulting normal fan integrates
+the positive lengths. A failed search for an exact witness always
+leaves the map open.
+
+\pg{Generating all descendants}
+\noindent
+For a positive realization choose a nonempty inclusion-minimal
+set of edges that can vanish while preserving the pentagons and
+leaving a solid. A surviving facet is unchanged in type except
+that a trapezoid can become a triangle. The remaining faces shrink
+to points or segments. The new sphere map is on the same alphabet
+and has fewer vertices. A contraction can leave the pass by losing
+the last $Z$. Thus maps without $Z$ provide the external starting
+list.
+
+\head{The size of one opening}
+If a parent vertex splits into $m$ vertices, their defects add to
+the old defect, since their normal cones subdivide the old cone.
+The pentagon incidences are preserved, so both $j$ and $h$ add.
+Consequently
+\[
+  m\le h+j\le6.
+\]
+The last inequality follows from at least three sectors, each
+costing at least two in $12-h-j$. A vertex over the old vertex
+can belong to a completely disappearing face. Include such
+interior vertices in the count.
+
+\head{Enumerate disks}
+The disappearing edges over one vertex form a connected plane graph.
+Its outer walk records the ends of strips along old edges and the
+cuts of incident triangles. Each bounded region is a triangle or
+quadrilateral. If the walk has length $b$ and there are $f_i$ bounded
+regions of size $i$, Euler's formula gives
+\[
+       b+f_3+2f_4=2(m-1)\le10.
+\]
+Pair a selected side with another side of the walk or attach a
+whole permitted face to it. These alternatives allow bridges and
+repeated vertices. Match the ordered strips along each parent edge
+and the resulting sectors around each face.
+
+\head{A one-dimensional test}
+Let $D$ be the new edges. Setting their lengths to zero identifies
+the kernel of restriction to $D$ with the signed length space of
+the parent. Every strip then has equal banks, and a cut triangle
+recovers its three equal sides. A signed solution positive on $D$
+suffices for length feasibility by adding a small multiple to the
+lift of a positive parent. The image of restriction must have
+dimension one. Otherwise, from the positive vector on $D$ move
+in an independent direction until only some entries vanish. A
+small lift keeps all old edges positive, contradicting minimality.
+Conversely dimension one forces the whole set to vanish together.
+Finally test the folds and repeat until no new types occur.
+Induction uses vertex count, so no monotonicity of $d$ is needed.
+
+\pg{The inverse search, checked in both directions}
+\noindent
+This page establishes the closure of a specified starting set.
+Exhaustion of the sources is a separate obligation. The initial
+set consists of $242$ cores containing $Z$ and $123$ types on the
+same alphabet without $Z$. The latter come from the regular-faced
+and corrected conditional-edge classifications. The conventional
+counts are $75$ and $48$ respectively. A parallelogram is split on
+its short diagonal in the unit-edge metric.
+
+\begin{center}
+\small
+\begin{tabular}{rrrr}
+\toprule
+Round & Parents expanded & New proposals & New strict types\\
+\midrule
+1&365&1\,056&839\\
+2&839&1\,525&1\,315\\
+3&1\,315&1\,713&1\,574\\
+4&1\,574&1\,413&1\,364\\
+5&1\,364&697&683\\
+6&683&172&171\\
+7&171&14&14\\
+8&14&0&0\\
+\midrule
+Total &6\,325&6\,590&5\,960\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here each new proposal is counted only on its first appearance.
+Of the $630$ rejections, $368$ have inconsistent fold intervals and
+$262$ have exact weak solutions with a flat edge. The resulting
+$242+5\,960=6\,202$ types agree up to reflection with the earlier
+catalogue. Comparison plays no role in deciding the proposals.
+
+\head{The reverse computation}
+For each edge in a child impose zero in $C$ and find all zeros this
+forces. Every other coordinate can be positive simultaneously, by
+adding witnesses. Discard the result if any pentagon side disappears
+or fewer than four area faces survive. Keep the inclusion-minimal
+sets. Starting with any edge of a minimal set recovers it.
+After quotienting, these $19\,110$ zero sets give exactly the
+$17\,976$ distinct parent--child pairs of the forward computation.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Largest split $m$ & 2 & 3 & 4 & Total\\
+\midrule
+All minimal zero sets &18\,923&153&34&19\,110\\
+Best available parent per child &5\,933&24&3&5\,960\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+Thus a four-copy rule suffices on the generated set. The three
+children requiring four have inventories $R^5T^{12}Z^4$,
+$PR^5T^{15}Z^5$, and $A^2R^2T^2Z^4$. The enumeration used the
+proved bound six. The smaller bound follows from the computation.
+
+\pg{Which starting set suffices?}
+\noindent
+There are two natural meanings of irreducibility. They give
+different, fully specified generation theorems. In both, all
+pentagons survive and an edge is lost at each contraction.
+
+\head{Descent theorem}
+Allowing the last trapezoid to disappear, every pass $Z$ type
+is obtainable by elementary openings from either a core containing
+$Z$ or a type without $Z$. Requiring the last trapezoid to survive,
+every type is obtainable from a core in this more restrictive sense
+by openings entirely within pass $Z$.
+
+\begin{proof}
+Select a proper contraction if one exists under the chosen convention.
+Among its possible vanishing sets take an inclusion-minimal one.
+Contraction never creates a trapezoid. In particular, if a given
+contraction retains a trapezoid then any smaller feasible vanishing
+set retains it too. The minimal steps used in the second convention
+are therefore exactly the arrows of the first whose two ends
+contain $Z$. Each contraction strictly decreases vertex count.
+Stop at a core or, under the first convention, on leaving pass $Z$.
+Reverse the steps using the disk enumeration on p.~4.
+\end{proof}
+
+\head{A six-vertex obstruction}
+Over a rectangle of width $a$ and length $a+b$ put a centered ridge
+of length $b$ parallel to the long sides, at height $a/\sqrt2$.
+The ends are equilateral triangles. The sides are two trapezoids
+with common short base $b$. Face closure forces this entire length
+description, since both ends have side $a$ and each long base has
+length $a+b$. For $a,b>0$ this gives the type $RT^2Z^2$.
+Setting $a=0$ leaves a segment. Setting $b=0$ gives a square
+pyramid. Thus its only solid parent has no trapezoid.
+
+\head{Reachability on the generated maps}
+Trace \emph{all} elementary parents, in increasing order of vertex
+count. For each type, take the union of the origins of its parents.
+\begin{center}
+\small
+\begin{tabular}{lr}
+\toprule
+Possible origins & Types\\
+\midrule
+Only from the 242 cores containing $Z$ &2\,524\\
+From either class of starting body &62\\
+Only from bodies without $Z$ &3\,616\\
+\midrule
+Total &6\,202\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+The $242$ alone reach $2\,586$ types, including themselves.
+A further $234$ types have solid parents but lose their last $Z$
+under every such contraction. Hence \textbf{476} starting types
+are necessary and sufficient for generation entirely inside pass $Z$
+by these operations. Each has no incoming arrow in the restricted
+graph. The larger starting list is derived from the calculation,
+so it cannot be assumed as input to a proof of exhaustion.
+
+\pg{Exhausting the sources}
+\noindent
+The search starts with the five face words and no maps from pass $Z$.
+It uses one vertex growth procedure. The choice of root and the
+grouping of deficits change the size of the search. The first row
+starts at a trapezoid. In the remaining rows a rectangle is required.
+For $d=8,9$ the root instead meets the positive budget $5(12-d)$
+on p.~3. Rank pruning is used only for the main searches at
+$d=3,\ldots,9$. The last row covers the flat-pair exception without
+rank pruning. Its one core already occurs in the main search.
+\begin{center}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Source search & States visited & Seconds & Cores found\\
+\midrule
+No rectangle, all $d$&370\,781\,904&3\,344.39&148\\
+With rectangle, $d=0$&631\,237&6.93&0\\
+$d=1,2$&28\,963\,556&346.73&0\\
+$d=3,\ldots,7$&500\,725\,466&4\,261.06&70\\
+$d=8$&13\,050\,594&75.69&8\\
+$d=9$&2\,075\,806&25.42&7\\
+$d=10,11,12$&1\,026\,209&16.46&9\\
+Two disjoint pentagons, $d=3,\ldots,9$&2\,821\,393&33.64&1 repeated\\
+\midrule
+Total, identifying repeated maps&920\,076\,165&8\,110.32&242\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+All growth jobs finished. The first row alone gave $704\,866$
+distinct angular maps. Of these $136\,039$ admit positive lengths.
+The contraction test removes $100\,337$. Of the remaining $35\,702$,
+exact weak links exclude $35\,251$ and interval separation excludes
+$303$. Thus $148$ strict cores survive in this row.
+Over all rows the independent cone test finds $236$ ordinary
+pentagon cases, two flat pairs, two single rays and two cones with
+both boundary rays flat.
+
+\head{Count by deficit}
+The last row below includes the cores. Each labelled map is counted
+once up to reflection, independently of the number of its parents.
+\begin{center}
+\small
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{lrrrrrrrrrrrrrr}
+\toprule
+$d$ &0&1&2&3&4&5&6&7&8&9&10&11&12&Total\\
+\midrule
+Cores &129&0&0&0&35&31&10&7&11&8&8&1&2&242\\
+Types &5\,216&0&103&1&141&119&98&47&152&58&96&5&166&6\,202\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Reproduction}
+The command \texttt{universal.py run} performs both stages.
+It uses the independent classification without $Z$ only at the
+opening stage. Completeness is relative to that classification.
+The table sums growth times across batches on two 32-worker
+machines and a Mac. Filtering and verification are separate.
+Opening all parents took another $653$ seconds on the Mac with
+eight workers. These figures describe the staged computation.
+A fresh run regenerates the search trees. The \texttt{verify}
+command replays the saved certificates and checks both directions
+of the parent relation on the generated set.
+\end{document}

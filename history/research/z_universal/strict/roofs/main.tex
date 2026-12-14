@@ -1,0 +1,103 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,margin=.88in]{geometry}
+\usepackage{amssymb,booktabs,tikz,hyperref}
+\definecolor{OCEAN}{HTML}{194C65}
+\definecolor{Sea}{HTML}{107565}
+\definecolor{Clay}{HTML}{B14E28}
+\hypersetup{colorlinks=true,allcolors=OCEAN,pdftitle={The thirteen exceptions in rectangle-free pass Z}}
+\newtheorem*{theorem}{Theorem}
+\newtheorem*{proposition}{Proposition}
+\title[The thirteen exceptions in rectangle-free pass $Z$]{\color{OCEAN}The thirteen exceptions in rectangle-free pass $Z$}
+\date{}
+\begin{document}
+\maketitle
+\emergencystretch=1.5em
+\raggedbottom
+\noindent
+Consider convex polyhedra with maximal face words
+$333$, $3636$, $3366$, $55555$, including at least one $Z=3366$.
+The digits $3,5,6$ mean $60,108,120$ degrees. Lengths are free
+subject to realization. We identify maps preserving all the
+corner angles, allowing reflection. A fold is the angle between
+outward normals. A mixed edge belongs to exactly one pentagon.
+A free vertex belongs to no pentagon. An apex has star $33333$.
+
+\begin{theorem}
+With a pentagon and at least one free vertex other than an apex
+there are exactly thirteen types up to reflection.
+Every mixed fold is at least $m_0=3.546915\ldots$ degrees,
+defined below. Exactly ten types attain equality.
+A shared pentagon edge joining $553$ to $5533$ forces exactly
+one further type, a triangular frustum on $J_{63}$.
+The last two types are pentagonal joins.
+\end{theorem}
+
+\noindent
+The key step at equality is to undo a rectangular roof on the
+sphere of normals. Two restored pentagonal caps determine ten
+of the twelve regular cells of a spherical dodecahedron.
+The other two cells allow just three fillings. Restoring a third
+cap gives the fourth base immediately. The proof uses no
+positive-length assumption on the intermediate bodies.
+In the absence of the two special configurations the same
+spherical method forces all pentagon corners to have minimum
+cost. Local link comparisons then force a pentagonal frustum
+with five four-valent vertices on its large rim.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Base before roofing & Types\\
+\midrule
+Metabidiminished icosahedron $J_{62}$ &1\\
+Tridiminished icosahedron $J_{63}$ &3\\
+$J_{62}$ with one partial cut &3\\
+$J_{62}$ with two meeting cuts &3\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Proof guide}
+Pages 3--10 treat a roof, and page 11 begins the shared-edge
+case. Pages 12--15 remove the remaining positive-cost pentagon
+corners and free trivalent vertices. Pages 16--20 exclude
+$3336$. Pages 21--24 force the pentagonal joins and finish
+the proof.
+
+\subsection*{The alternatives at a small fold}
+Use the trivalent tests from \emph{The strict rectangle-free branch
+of pass $Z$} and the local inequalities in \emph{Eight pentagons
+force equality in pass $Z$}. The pentagonal frustum forced by
+$533$ has no small fold. For any mixed side at fold at most $m_0$,
+apply the opening of \emph{The last possibility at a small fold}
+in the eight-pentagon paper. The neighboring face is a triangle
+or a trapezoid presenting its long base. In the latter case the
+two other vertices are both $366$, both $3336$ or both $5363$.
+The last case is excluded in the paragraph \emph{Two upper $C$
+corners} there, before the cost bound is used. We address the
+triangle and $366$ pair first, then the $3336$ pair.
+
+\newpage
+\input{notation}
+\newpage
+\input{local}
+\newpage
+\input{upper}
+\newpage
+\input{outer}
+\newpage
+\input{fill}
+\newpage
+\input{metrics}
+\newpage
+\input{ue}
+\input{reduction}
+\input{six}
+\newpage
+\input{pair}
+\newpage
+\input{free6}
+\newpage
+\input{four}
+\input{end}
+\end{document}

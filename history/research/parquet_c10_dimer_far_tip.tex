@@ -1,0 +1,35 @@
+Consider the surviving trapezoidal station with upper pentagon on its
+horizontal edge. Write \(x,y\) for the basal fold cosines at the
+\(3\)-panel and the rectangle, and normalize the common ascending length
+to one. Put \(S=\sin36^\circ\), \(C=\cos36^\circ\), and take the lower
+corner as origin. The trapezoid tip and its neighboring rectangle tip
+have coordinates
+\[
+ H=(1/2,s_3x,s_3\sqrt{1-x^2}),\qquad
+ L=(Sy,Cy,\sqrt{1-y^2}).
+\]
+Write \(e=(1,0,0)\), \(u=L-H\), and \(v=(-C,S,0)\). The pentagon's
+outgoing unit ray \(w\) at \(H\) satisfies
+\(w\cdot e=c_5\) and \(w\cdot u=1/2\). Its next ray is
+\(t=e-2c_5w\). The panel with two acute corners on \(HL\) has
+outgoing ray \(p=w-u\) at \(L\).
+
+If this panel is a trapezoid, the rays at the far end of the
+pentagon--trapezoid edge are \(t,u\). Their gap exceeds \(120^\circ\)
+whenever \(t\cdot u<-1/2\); the known \(108^\circ,120^\circ\)
+sectors leave less than \(132^\circ\), so the largest available
+complement is \(120^\circ\).
+If the panel is triangular its apex is \(W=H+w=L+p\).
+At \(L\) the known angles sum to \(210^\circ\). When the horizontal
+rectangle edge requires a \(3\)-sector, the remaining fan is a single
+\(3\) or a pair \((3,3)\), unless the known rays already coincide.
+For the pair, determine the unit ray \(z\) by
+\(z\cdot p=z\cdot v=1/2\). The facet on \(LW\) has angle \(3\) at
+\(L\) and angle \(3\) or \(6\) at \(W\). Correspondingly its ray at
+\(W\) is \(z-p\) or \(z\). In the first case the available complement
+to \((5,3,3)\) has size at most \(120^\circ\). In the second the
+complement to \((5,3,6)\) is empty or a single \(60^\circ\) sector.
+Testing these bounds against the gap to \(t\) excludes this station.
+The interval check solves both circle intersections with both square
+root signs and retains every choice consistent with strict support;
+it also admits a possible zero gap at \(L\) or \(W\).

@@ -1,0 +1,15 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+*.pem
+*.key
+/build/
+/tmp/
+*.aux
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+/parquet-records-portable.zip

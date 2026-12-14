@@ -1,0 +1,74 @@
+\section*{Link calculations used in the proof}
+First suppose there are no rectangles. The pentagon-cycle argument
+on pp.~5--6 of \cite{companion} excludes $556$ since it uses only
+ordinary pentagon corners. The remaining ordinary stars are
+\[
+ 555,\quad B=566,\quad C=6353,\quad D=5353,\quad
+ E=5533,\quad G=53333,\quad H=6533.
+\]
+A fold is the angle between the outward normals in degrees. The
+spherical link has the indicated sectors as sides and the supplements
+of the folds as angles. In a quadrilateral one fold determines the
+rest by splitting along a diagonal. Opposite folds increase together
+and adjacent folds vary oppositely. At five rays two consecutive
+folds determine four rays and convexity selects the fifth of the two
+possible completions. See \cite{companion}, pp.~12 and 16.
+
+\head{Two equal legs}
+We use the mixed fold lemma \cite{mixed}, including its preliminary
+result that a trapezoid through an apex has two apices at its long
+base and its leg folds agree. In particular, two consecutive acute
+corners of a face, one an apex and the other ordinary, force a triangle.
+Every triangle at an apex with its opposite side on a pentagon has
+base fold below $Y$ by the spoke test in \cite{mixed}.
+
+\head{Reference data}
+Put $b=\cos108$, $d=\sin108$, $s=\sin60$, and set
+\[
+ X=\arccos(\sqrt5/3),\qquad Y=\arccos((1-b)/(2ds)).
+\]
+Define $y,x$ by the list $(y,X,x,Y)$ at $C$ in the order below.
+Their approximate values are
+\[
+ (y,x,Y,X)\simeq(15.753,21.625,37.377,41.810).
+\]
+At $B$ the folds are $Y,X,Y$ with $X$ on $6|6$.
+At $D$ consecutive folds are $a,D(a)$ with $D$ decreasing and
+$D(Y)=Y$. At $E$ the mixed folds agree, and the $3|3$ fold
+$q_E(a)$ decreases with the mixed fold $a$, with $q_E(Y)=x$.
+Every $5|6$ fold is at least $Y$. Every $5|3$ fold is at least $y$
+by \cite{mixed}. Starting with the fold before the first sector,
+\[
+\begin{array}{c|c|c}
+ &\text{sectors}&\text{folds}\\\hline
+ C &3,6,3,5 &a,\ell(a),h_0(a),t(a)\\
+ H &3,3,6,5 &a,k(a),h_0(a),i(a)
+\end{array}
+\]
+Here $\ell,k,t,i$ decrease and $h_0$ increases. At $C$ both
+mixed folds lie in $[y,Y]$ and the others in $[x,X]$. At $H$,
+\[
+ y\le a<Y,\quad 0<k(a)<31,\quad x\le h_0(a)<X,\quad Y<i(a)<48.3 .
+\]
+Write $\eta(h_0(a))=k(a)$ and let $r$ be the common fold at $k=h_0$, so $24.33195<r<24.332$.
+
+\head{Three sectors}
+For successive folds $a,v$ across $3,3,3$ the outer ray dot product is
+\[
+ K(a,v)=\tfrac18[1-3(\cos a+\cos v+\cos a\cos v)+6\sin a\sin v].
+\]
+Put $Z_3(v)=(1-3\cos v)/4$ and $z(a)=b/2-ds\cos a$.
+At an apex $K(a,v)=Z_3(w)>-1/2$ for the nonadjacent fold $w$.
+Three consecutive apex folds cannot all be at most $X$ with one
+strict, by the four-sector calculation in \cite{companion}, p.~26.
+
+\head{Notation for five rays}
+For sides $\alpha,60,60,\beta,\gamma$ in order, define
+\[
+ \mathcal L_{\alpha,\beta,\gamma}(f_1,f_2)=(f_0,f_3,f_4)
+\]
+when the five folds are $f_0,f_1,f_2,f_3,f_4$, beginning between
+$\gamma$ and $\alpha$. The original vector formula appears in
+\cite{apex}, p.~9. The equivalent diagonal construction splits the
+five rays along the arc spanning the first three sectors. In the
+comparisons below $K$ increases in each argument on $[0,90]^2$.

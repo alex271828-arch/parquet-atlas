@@ -1,0 +1,70 @@
+\subsection{All closures of the rim \((3,6,5)\)}
+On each of its three octagonal arcs just one edge facet varies
+after the strip tests. Write \(T=(3,3,3)\) and \(Z=(3,3,6,6)\).
+The three bridges and all corner-only facets have unique words.
+The eight choices in \(\{T,Z\}^3\) reduce to six under reflection,
+which interchanges the outside letters. All six admit positive shared
+lengths. In the table a fold cycle requires equal dihedrals along
+each edge. The next column also requires that the two exterior corner
+labels belong to one face word across that edge.
+\[
+\begin{array}{l|r|c|r|l}
+\text{assignment}&\text{rim edges}&\text{fold cycle exists}&
+ \text{face-compatible cycles}& (V,E,F)\\ \hline
+ TTT & 9 &\text{yes}&1&(32,54,24)\\
+ TZT &12 &\text{yes}&1&(34,57,25)\\
+ TTZ &10 &\text{yes}&0&\\
+ TZZ &13 &\text{yes}&0&\\
+ ZTZ &11 &\text{yes}&1&(36,58,24)\\
+ ZZZ &14 &\text{yes}&1&(38,61,25)
+\end{array}
+\]
+
+The obstruction in both mixed-end cases is on an edge of a rectangle.
+At one end the known fan has labels \((4,3,4)\) and its end rays
+make a right angle. Positive defect leaves less than \(120^\circ\)
+for the missing sectors, so the single exterior angle is \(90^\circ\).
+At the other end the known fan has labels \((4,6)\) in one orientation.
+Its end rays make \(135^\circ\) and less than \(150^\circ\) remains.
+Two sectors would both have to be \(60^\circ\), too short to span the gap.
+The exterior angle is therefore \(135^\circ\). Both ends prescribe the
+same edge dihedral, with cosine \(-1/\sqrt2\). No residual word contains
+adjacent labels \(4,8\).
+
+For the four surviving assignments the whole boundary has only one
+face-compatible fold cycle. To enumerate cycles, take all spherical
+link completions at each vertex whose known sectors total at least
+\(180^\circ\). Between successive such vertices, enter from either
+end using the neighboring fold and the possible corner labels.
+If both ends are needed at a single vertex, fix the two end sectors
+and folds and enumerate the remaining spherical link. All four cycles
+give a unique list of complementary sectors at each vertex. The
+calculation uses exact algebraic cosines and allows all residual words.
+
+These data force each remaining facet. The two end folds give the
+outward normals of the first and last exterior sectors. At most one
+sector lies between them, and its two bounding rays determine its
+normal. Equal outward normals belong to the same maximal facet of
+a convex polyhedron. For every such facet, root each candidate face
+word at one prescribed corner and turn successively through its exterior
+angles. Keep the word only if all required corners occur with the two
+prescribed ray directions. Each oriented side direction occurs just
+once in a strictly convex polygon. The respective numbers of exterior
+facets in \(TTT,TZT,ZTZ,ZZZ\) are \(5,6,5,6\); each has a single
+possible word. Identify matching corners and then the far ends of
+coincident edge rays from a common vertex. Every side is now paired,
+and each closed map agrees with the canonical map of its coordinate
+witness. Connectedness of the facet adjacency graph excludes any
+additional facet. This argument uses no prescribed side lengths.
+
+To realize \(ZTZ\) and \(ZZZ\), start with the corresponding \(TTT\)
+and \(TZT\) cupola models. Cut horizontally halfway between the
+cupola base and its top square and keep the lower solid. Its four
+lateral triangles become \(Z\) trapezoids, its four lateral squares
+become rectangles, and the section is an equiangular octagon with
+successive exterior turns of \(45^\circ\). The two visible lateral
+triangles supply the outside letters of the assignment. The middle
+letter records an independent cube-edge bevel. The cut preserves the
+entire marked pentagon and is available for the full seed metric
+range verified above. Each new map has eight quadrivalent vertices.
+The previous cube and cupola families have zero and twelve, respectively.

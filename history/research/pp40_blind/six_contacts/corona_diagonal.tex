@@ -1,0 +1,224 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}[proposition]{Corollary}
+\title{Pentagon caps and quadrilateral diagonals at forty vertices}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+Consider a strictly convex five-face parquet polyhedron on forty vertices
+with six equiangular pentagons. Let $C$ count repeated pentagon incidences,
+with a vertex on $p_v$ pentagons contributing $(p_v-1)_+$. Then $0\le C\le2$,
+and $10+C$ vertices lie off the pentagons. For the defect $\delta_v$ in
+degrees and the number $r_v$ of rectangular corners write
+\[
+ h_v=(\delta_v-12p_v)/30,\quad
+ \sum_v h_v=12,\quad h_v\ge{\bf1}_{p_v=0},\quad h_v\equiv r_v \pmod2 .
+\]
+These identities follow by replacing each pentagonal angle by
+$120^\circ$. The total excess over the displayed minima is $2-C$.
+
+Coning each pentagon from its center increases the valence at $v$ from
+$d_v$ to $b_v=d_v+p_v$. Choosing a diagonal in every quadrilateral produces
+a simple triangulation on 46 vertices. An existing edge outside a face
+cannot join nonconsecutive vertices of that face in a convex polyhedron.
+If all degrees are five or six, the dual is a fullerene on 88 vertices.
+
+\begin{proposition}
+Suppose one pentagon has isolated contacts with two other pentagons at
+adjacent corners $u,v$. Every choice of quadrilateral diagonals gives degree
+at least seven at one of $u,v$.
+\end{proposition}
+\begin{proof}
+The stellar angles at an isolated contact are
+$(108,60,108,60)$ in cyclic order. Both vertices have $b_u=b_v=6$.
+The nonpentagonal face on $uv$ cannot be a triangle. Its other corner
+would belong to both outer pentagons, as both incident sides from $u,v$
+lie on those pentagons. That would give a third repeated pentagon incidence.
+The face must be a $Z$ with both acute angles on $uv$, its long base.
+Each diagonal uses one endpoint of $uv$.
+\end{proof}
+More generally any quadrilateral with consecutive vertices of baseline
+degree six creates this obstruction. At baseline six all nonpentagonal
+corners are acute, since $0=h_v+r_v+2o_v$ where $o_v$ counts obtuse
+nonrectangular corners. Such a quadrilateral is necessarily $Z$.
+
+\section*{Repairing trapezoids}
+If a trapezoid's long base is a pentagon side, subdivide that edge at a new
+point, join it to both obtuse trapezoid corners, and join it to the pentagon
+center. The new vertex has degree five, the cap center gains one, and the
+only old vertices gaining an additional edge are the two obtuse corners.
+If two trapezoids share a long base, subdivide the common edge and join
+the new vertex to all four obtuse corners. Its degree is six. In either
+case the old base endpoints replace their old adjacency by one adjacency
+to the subdivision vertex. The other four vertices in the paired case
+are distinct by the proper intersection of two facets.
+
+Call a trapezoid contribution ideal when the two obtuse corners each gain
+one incidence and the two acute corners gain none. The preceding repairs
+make every contribution ideal if every long base is paired with another
+long base or belongs to a pentagon, with at most one subdivided side per
+pentagon. If $m$ long edges are subdivided the host has $46+m$ vertices.
+All alternating quadrilaterals can contribute ideally by choosing their
+obtuse diagonal.
+
+\section*{Resolving rectangles}
+With ideal trapezoid contributions, the degree of an old vertex is
+\[
+                 D_v=6-h_v/2+K_v-r_v/2 ,
+\]
+where $K_v$ counts rectangular diagonals through $v$.
+\begin{proposition}
+In a saturated contact case $C=2$, let $R$ denote the number of rectangular
+faces. There is a choice giving only degrees four through seven and at most
+$\lfloor(R-3)/2\rfloor$ exceptional old vertices of degree four or seven.
+When $R\le5$ there is a choice giving only degrees five and six.
+\end{proposition}
+\begin{proof}
+The twelve ordinary vertices have $h=1$, and the pentagon vertices have
+$h=0$. At a pentagon vertex $r=0$ or 2. If $r=2$, choosing both rectangles
+there produces degree seven. At an ordinary vertex $r=1$ or 3. For three
+rectangles the unwanted choices are none or all. In every other case the
+degree is five or six. With independent fair choices each of these events
+has probability $1/4$. Their number is $(4R-12)/2$, by charging the first
+rectangle corner at each ordinary vertex for free and two corners per event.
+The mean bound gives the claimed result for $R\le4$.
+
+For $R=5$ there are four events. To cover all choices they must be pairwise
+disjoint, since their probabilities sum to one. A three-rectangle event
+intersects every other event. With at most one rectangle in common its
+all-or-none choice can accommodate that rectangle. If two rectangles are
+common, the two vertices are the ends of the common edge of the rectangles.
+The two literals change together on going from one endpoint to the other.
+Three rectangles cannot share both vertices. This proves the intersection
+claim also for two three-rectangle events. If all four events are
+two-rectangle events, pairwise disjointness would require their sets of
+two rectangles to be pairwise intersecting. Such pairs have a common
+rectangle or lie on three labels with one of the pairs repeated. In the
+first case two of the four vertices are opposite corners of the common
+rectangle. No second facet can contain both, so both events can occur.
+In the second case the repeated pair is seen at adjacent corners of its
+two rectangles. An event on a different pair shares just one rectangle
+with these two events. Its corner on that rectangle cannot be adjacent
+to both corners of the shared side. It can therefore occur together with
+at least one of them. The four events cannot cover all choices.
+\end{proof}
+
+\begin{proposition}
+Embed the bipartite graph joining each rectangular center to its four
+original corners. Suppose its odd-degree old vertices admit a matching
+in pairs with both members on a common complementary face. Then in
+every contact pattern the rectangular diagonals can be chosen so that
+all old degrees are five or six.
+\end{proposition}
+\begin{proof}
+There are at most twelve odd vertices by the parity and curvature identities.
+Assign each matched pair to an incident common face. In each face join its
+assigned points in pairs by disjoint arcs. This can be done by selecting
+any simple embedded tree in the face with the designated boundary accesses
+as leaves, then pairing consecutive leaves on the boundary of a narrow
+regular neighborhood. Thus faces with multiple boundary walks cause
+no difficulty. All vertex degrees are now even. Checkerboard the faces
+of this plane graph and orient edges with black on the left. They alternate
+in direction at each vertex. At every rectangle center choose the diagonal
+through the two incoming spokes. Each even old vertex receives half its
+rectangle incidences, and each odd old vertex receives the floor or the
+ceiling of half after its added arc is discarded. For $h=0,1,2$ the formula
+for $D_v$ gives five or six. Only one vertex can have $h=3$, because it uses
+both excess units. A global reversal of the checkerboard orientations makes
+its $K_v$ the ceiling, giving degree five there also.
+\end{proof}
+
+For the other contact patterns, random independent rectangle diagonals give
+a related bound. At each old vertex the probability $b_v$ of a degree
+outside $\{5,6\}$ satisfies
+\[
+ b_v\le(r_v-{\bf1}_{p_v=0})/8+(h_v-{\bf1}_{p_v=0})/4 .
+\]
+Indeed $0\le r_v\le3$, $h_v\equiv r_v\pmod 2$, and the only case with $h_v=3$
+is an ordinary vertex. Substitution of $K_v\sim\mathrm{Bin}(r_v,1/2)$ in the
+degree formula gives the inequality in each case. Summing yields
+$\mathbb E\sum b'_v\le R/2-(6+3C)/8$ for the bad-degree indicators $b'_v$.
+Thus $C=0,R\le3$ and $C=1,R\le4$ also suffice for degrees five and six.
+
+\begin{proposition}
+In every contact pattern, at most four rectangular faces suffice for
+a choice giving only degrees five and six when the trapezoid contributions
+are ideal. In particular, when $Z=0$ and $R=4$, every such body has a
+triangulated parent on 46 vertices whose dual is a fullerene.
+\end{proposition}
+\begin{proof}
+The mean bound suffices unless $C=0$ and $R=4$. Now ten vertices lie off
+the pentagons and the excess is two. Choose the four diagonals independently.
+At any vertex with $h\le2$ an unwanted degree is possible only for $r=2$
+or $3$. When $r=2$ the event requires the two diagonals both to visit the
+vertex, or both to miss it. When $r=3$ it requires all three diagonal
+choices to agree on visiting or missing the vertex. Either event has
+probability $1/4$. A pair of rectangles common to two vertices shares
+their common side, so that its two visiting bits both flip when moving
+between those vertices. Three rectangles cannot have two common vertices.
+
+First suppose all $h\le2$. The number of events is
+$(16-\#\{v:h_v\text{ is odd}\})/2\le4$. In case of equality, four events
+could cover all choices only by being pairwise disjoint. A three-rectangle
+event intersects every other one, since at most two bits are shared and
+their visiting requirements are jointly consistent under the preceding
+flip rule. Four disjoint two-rectangle events require four pairwise
+intersecting two-element sets of labels from four rectangles. Some pair
+must be repeated: the maximum number of distinct such sets is three.
+If the two events on the repeated pair are disjoint, they assign opposite
+values to each of its bits. Any event on a different pair either has no
+bit in common, or has just one common bit and can avoid at most one
+of the two assignments. All four events on the repeated pair would
+require four vertices on the shared side of two facets, which is impossible.
+
+It remains to consider one special ordinary vertex with $h=3$. Its
+rectangular valence is one or three, and all other ordinary vertices have
+$h=1$ while the pentagon vertices have $h=0$. If its rectangular valence
+is three, its bad event requires at most one visit among its three corners.
+There are two other events of probability $1/4$, since the special vertex
+uses two of the six rectangular incidences beyond the first corner at
+each ordinary vertex. The special event has probability $1/2$ and
+intersects each of the other events. A three-rectangle event is invariant
+under reversing all diagonals, so it can choose the half with at most one
+visit. A two-rectangle event requires both visits at its vertex. If one
+or fewer coordinates are shared with the special vertex, its remaining
+coordinates can supply enough misses. If two are shared, both turn into
+misses at the special vertex. The three events cannot cover.
+
+Finally, for rectangular valence one at the special vertex, fix the
+diagonal of its rectangle to visit it. There are three other bad events.
+After conditioning, each has probability at most $1/4$, except for a
+two-rectangle event at the opposite corner of the fixed face, which
+can reach $1/2$. The two adjacent corners miss the diagonal.
+If their total probability is one, the inflated event excludes one
+value of a single remaining variable $X$. To partition the other half
+by two quarter events, both must force the other value of $X$ and
+opposite values of the same second coordinate $Y$. Both events specify
+that their visits to rectangles $X,Y$ agree, whether the event originally
+used two rectangles or used three including the fixed rectangle. Their
+vertices share both $X,Y$, so the two visiting bits flip together between
+them. The required assignments therefore agree in both coordinates or
+differ in both, a contradiction.
+\end{proof}
+
+For an unrestricted trapezoid system, the project's integral triangular
+lattice replacement gives a further use for the rectangle argument.
+Change each rectangle to an alternating $60^\circ,120^\circ$ parallelogram
+with its selected diagonal endpoints obtuse. Its opposite-side length
+equations are preserved. Keep every $A,Z,T$ equation and replace true
+pentagon closure by the strict cyclic cap inequalities
+$\ell_{i+2}+\ell_{i+3}>\ell_i$. All equations and inequalities are rational,
+and the given physical length system supplies a positive real solution.
+After choosing a rational solution, rescale to integral lengths.
+The polygons and the five-sector pentagon disks admit compatible triangular
+lattice tilings. The valence of an old vertex in the grid is exactly $D_v$,
+each pentagon center has degree five, and new flat points have degree six.
+Consequently the cofacial matching criterion and the $C=2, R\le5$ criterion
+give fullerene parents also for arbitrary $Z$ arrangements. These larger
+parents need a separate size bound for a practical enumeration. The criteria
+do not assume any existing list of polyhedra.
+\end{document}

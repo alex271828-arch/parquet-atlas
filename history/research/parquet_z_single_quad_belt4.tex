@@ -1,0 +1,122 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,left=.88in,right=.88in,top=.74in,bottom=.75in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,xcolor,microtype,tikz}
+\definecolor{ink}{HTML}{193746}\definecolor{teal}{HTML}{00675F}
+\definecolor{warm}{HTML}{F9DEB4}\definecolor{cool}{HTML}{C9E8E3}
+\color{ink}\setlength{\parindent}{0pt}\setlength{\parskip}{4.6pt}
+\newcommand{\banner}[1]{{\small\color{teal}\sffamily\bfseries PASS Z\quad /\quad #1}\par}
+\newcommand{\titleline}[1]{{\sffamily\bfseries\fontsize{21}{24}\selectfont #1}\par}
+\newcommand{\head}[1]{\par\smallskip{\color{teal}\sffamily\bfseries\large #1}\par}
+\begin{document}
+\banner{ONE ACUTE QUADRIVALENT CORNER}
+\titleline{All closures of belt 4 on 3334}
+Let $Z$ be the trapezoid with face angles $120^\circ,120^\circ,60^\circ,60^\circ$,
+starting on its short base. Mark this $Z$ with its quadrivalent corner last.
+On belt 4 the exterior sectors in this order are
+$(5,6),(3,10),(10,5),(5,3,5)$, where label $m$ means $\pi-2\pi/m$.
+\medskip
+
+\textbf{Theorem.} The four first layers give exactly 88 unmarked convex
+parquet polyhedron types up to reflection. Their union equals the union
+of the earlier trivalent layers $27.1$ and $27.2$. Belt 4 adds no type
+to the trivalent catalogue.
+
+\begin{center}
+\begin{tabular}{@{}llrrr@{}}\toprule
+& Face at the quadrivalent & \multicolumn{3}{c}{Distinct unmarked types}\\
+\cmidrule(l){3-5}
+Layer & corner only, in rooted order & Closed & Previously counted & New\\\midrule
+$4.1$ & $(3,3,3)$ & 48&48&0\\
+$4.2$ & $(3,3,6,6)$ & 28&28&0\\
+$4.3$ & $(3,6,3,6)$ & 6&6&0\\
+$4.4$ & $(3,6,6,3)$ & 31&31&0\\\midrule
+Union &&88&88&0\\\bottomrule
+\end{tabular}\end{center}
+
+\head{The face across the short base}
+On every layer the face $W$ across the short base $ab$ of the marked $Z$
+is another $Z$. On $W$, $ab$ is a leg. In the order $a,b,u,v$ its angles
+are $120^\circ,60^\circ,60^\circ,120^\circ$. A pentagon borders its
+short base $av$ and a decagon borders its long base $bu$. The marked
+face contributes $120^\circ$ at both $a$ and $b$, and these vertices are
+trivalent. It remains to determine the links at $v$ and $u$.
+\begin{center}
+\begin{tikzpicture}[x=1.16cm,y=1.16cm,line join=round,font=\small]
+\coordinate(a)at(0,0);\coordinate(b)at(1.8,0);
+\coordinate(p)at(2.40,-1.03923);\coordinate(h)at(-.60,-1.03923);
+\coordinate(v)at(-.60,1.03923);\coordinate(u)at(.30,2.59808);
+\filldraw[fill=warm,draw=ink] (a)--(b)--(p)--(h)--cycle;
+\filldraw[fill=cool,draw=ink] (a)--(b)--(u)--(v)--cycle;
+\draw[teal,line width=1.1pt] (a)--(b);
+\node at (.85,-.65) {marked $Z$};\node at (.52,1.02) {$W$};
+\node[left] at (a) {$a$};\node[right] at (b) {$b$};\node[above] at (u) {$u$};
+\node[above left] at (v) {$v$};\node[below] at (h) {degree 4};
+\node[left,align=right] at (-.42,.44) {pentagon};\node[right] at (1.18,1.24) {decagon};
+\end{tikzpicture}
+\end{center}
+\begin{center}\small The two trapezoids unfolded along $ab$. The argument allows arbitrary positive side lengths.\end{center}
+Along $av$ the sectors of $W$ and the pentagon are the same at the two
+ends, and the dihedral is common. The spherical cosine law gives the same
+angular separation between the two outer rays at $v$ as at $a$, namely
+$120^\circ$. Along $bu$ the same reasoning with the decagon gives a
+$120^\circ$ separation at $u$.
+
+\newpage\banner{PROOF AND ENUMERATION}
+\titleline{Why the second trapezoid is trivalent}
+At $v$ the known sectors use $120^\circ+108^\circ$. Strict positive
+curvature leaves less than $132^\circ$. The only possible pair of
+additional sectors is $60^\circ+60^\circ$. Its length equals the
+$120^\circ$ gap, so the intermediate ray lies on the great-circle arc
+and the fold is flat. Thus there is a single additional sector of
+$120^\circ$.
+
+At $u$ the known sectors use $60^\circ+144^\circ$ and leave less than
+$156^\circ$. A pair of $60^\circ$ sectors again forces a flat fold.
+The only remaining pairs are $60^\circ,90^\circ$ and its reverse.
+A quick exclusion uses the angular census. If $u$ were quadrivalent,
+it would be the only quadrivalent corner of $W$, and it would be acute
+and incident to the decagon. None of the five $3334$ angular belts has
+a decagonal sector at its quadrivalent corner.
+
+There is also a local check independent of that census. In the spherical
+link, let the gap endpoints be $U,V$, with $UV=120^\circ$. The known
+arc path goes through $X$ with $UX=60^\circ$ and $VX=144^\circ$.
+The angle $\alpha=\angle XUV$ has cosine
+\[
+ \frac{\cos144^\circ-\cos60^\circ\cos120^\circ}
+      {\sin60^\circ\sin120^\circ}=-\frac{\sqrt5}{3}.
+\]
+A putative intermediate ray $Y$ on the other side of $UV$ gives
+$\cos\angle VUY=1/3$ or $1/\sqrt3$, according to the order of $60^\circ$
+and $90^\circ$. Both are less than $\sqrt5/3$. The interior angle at $U$
+would exceed $\pi$, contradicting convexity. Thus $u$ also has a single
+additional sector of $120^\circ$.
+
+It follows that $W$ is trivalent at all four corners. Its other leg $vu$
+has a neighboring face with two adjacent $120^\circ$ angles. In the
+residual alphabet this gives $Z$ or an equiangular hexagon. With $C_5$
+and $C_{10}$ on the bases, and the original $Z$ on the first leg, these
+are precisely trivalent layers $27.1$ and $27.2$.
+
+\head{The converse and the independent checks}
+The complete $27.1$ and $27.2$ catalogues contain 60 and 34 types,
+respectively, with six in both. Reading the marked faces of each closed
+map gives the four rows on page 1 and verifies that all $60+34-6=88$
+occur. The 216 physical belt-4 marks see $27.1$ across the short base
+148 times and $27.2$ there 68 times.
+
+Independently, the shallow bevel between the pentagon and decagon at
+the trivalent acute corner of the original marked $Z$ sends each
+completion to pass-B belt Q26. Its four child layers map, in order,
+to Q26 layers $1,2,3,2$. Among 4,378 choices of an inverse at marked
+parents in these layers, 4,202 leave a forbidden $B$. The 176 remaining
+choices give the same 88 unmarked maps. Each was beveled back to its
+marked parent and given fresh exact coordinates with shared positive
+lengths and strict convex support.
+
+A direct continuation search from the six faces in each starting layer
+also returned the same sets for all four layers with both orders of
+breaking ties (1,500 and 1,388 partial surfaces). The earlier
+pentagon-clipping catalogue groups the 88 types under 17 parent maps.
+\end{document}

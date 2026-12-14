@@ -1,0 +1,86 @@
+\paragraph{Excision on belt \(79\).}
+The whole-face layer \(79.1\) consists of an equiangular hexagonal
+crown with three rectangular walls alternating with three \(Z\)-walls.
+Each \(Z\) meets the crown at its shorter base. The two lateral edges
+of each wall have equal length, hence all six lateral edges have the
+same length. Each lateral edge belongs to a rectangle and is perpendicular
+to the crown edge of that rectangle. The trivalent spherical links at
+the crown give the same rectangular wall inclination everywhere.
+Consequently the six other endpoints lie in a plane parallel to the crown.
+Their cyclic edges are positive and parallel, with the same orientations,
+to the corresponding crown edges. They turn successively through
+\(60^\circ\) and bound a strictly convex equiangular hexagon. As the wall
+planes are supporting planes, that hexagon is the section of the solid.
+
+If the section is a facet, the isolated cap gives one type. Otherwise the
+part of the solid on the far side of the section is a convex parent.
+The crown and walls have been replaced by the equiangular hexagonal
+section, which is parquet. At every seam vertex its angle \(120^\circ\)
+replaces angles of \(60^\circ+90^\circ\); all defects stay positive.
+Coplanarity of the section with a surviving facet would make the section
+support the original solid, which has points on both sides.
+
+\paragraph{Inverse construction for an arbitrary parent representative.}
+Write \(\lambda_Z,\lambda_R\) for the interior dihedrals at the base of
+the cap between the seat and the corresponding wall. The spherical cosine
+law at the crown, followed by parallelism of the two planes, gives
+\[
+ \cos\lambda_Z=1/3,\qquad \cos\lambda_R=1/\sqrt3.
+\]
+Choose a parity for the three trapezoids and a height \(t>0\).
+In the plane parallel to the seat at height \(t\), shift its supporting
+lines inward by \(t/(2\sqrt2)\) on the trapezoids and by \(t/\sqrt2\)
+on the rectangles. The second distance projects to the first on the
+neighboring inward normal, since successive normals meet at
+\(60^\circ\). The endpoints of each rectangular wall thus have
+identical displacements. On the trapezoid the unit lateral edge has
+tangential projection \(\cos\lambda_R\sin(60^\circ)=1/2\) along the long
+base. The two lateral edges therefore make the required acute angles.
+For sufficiently small \(t\) all sides remain positive. Clipping a
+small equilateral triangle from each acute corner leaves an equiangular
+hexagon, giving a parquet dissection of each \(Z\).
+
+If \(\delta_i\) is the parent interior dihedral at side \(i\), attachment
+gives strict seam edges exactly when
+\[
+        \delta_i+\lambda_i<\pi,
+ \qquad\text{equivalently}\qquad
+        \cos\delta_i+\cos\lambda_i>0
+ \quad(0\le i<6).
+\]
+The converse follows because the two convex pieces meet only on the common
+facet. Their boundary is embedded and locally convex when all six seams
+are convex. For example the union on any plane through relative interior
+points in the two pieces is convex when the plane crosses the common
+facet in a nontrivial segment and misses its vertices: its section then
+has convex turns at both ends of that segment. Taking limits also covers
+sections through vertices. Equivalently one can apply global convexity
+of a locally convex embedded polyhedral sphere.
+
+\paragraph{Eligible seats.}
+Testing these inequalities in the physical edge order, both choices fit
+anchored belts \(1,3,41,64,77\) and one fits \(42,45,74,78\).
+All other anchored belts fail. At an entirely quadrivalent seat, any
+external triple other than \((3,3,3)\) spends at least \(210^\circ\);
+the cap would add \(150^\circ\), leaving zero or negative defect.
+In the uniform \((3,3,3)\) case every strictly admissible hinge cosine
+lies in \((-1/3,1/3)\); both phases fit for every fold. This includes the
+strict endpoint check with \(\cos\lambda_Z=1/3\).
+
+The hexagonal seat in the parent differs from the removed crown in its
+marked belt, as belt \(79\) itself admits neither phase. All parents and
+phases may therefore be enumerated using the eligible belts above and
+the isolated cap. Iterating attachments terminates: each attachment
+replaces an old hexagon by a crown of ineligible belt \(79\). Its new
+vertices are incident only with that crown and the six new walls; later
+hexagonal attachments cannot alter its belt. No additional hexagon
+is created by the walls.
+
+In the pass-six census 28 unmarked parents admit a cap. Their 48
+physical choices of seat and phase consist of 6 on belt \(41\), 4 on
+\(42\), 5 on \(45\), 14 on \(74\), 10 on \(77\), 1 on \(78\), and 8 on
+the uniform \((3,3,3)\) belt. Reducing the entire resulting face maps
+under unmarked isomorphism, including reflection, gives 34 attached
+types. The isolated cap gives the 35th. This enumeration includes all
+four standard types among potential parents. Every one of the eligible
+marked parent belts has been exhausted independently.

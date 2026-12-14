@@ -1,0 +1,197 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amssymb,amsmath}
+\newtheorem{lemma}{Lemma}
+\title{Short bases facing two acute sectors}
+\date{}
+\begin{document}
+\ifdefined\startpage\setcounter{page}{\startpage}\fi
+\maketitle
+We work with eleven or twelve pentagons and no rectangles. Use the local
+criterion's letters, set $H=5336$, and measure exterior folds in degrees.
+Assume the lower bound $y$ on $5|3$, the exclusion of $556$ and
+the preceding parallelogram results. In the eleven-pentagon case
+$O=33333$ is exceptional. It lies on no trapezoid. A parallelogram
+can meet a leg only when the short base touches another leg and
+can never meet a short base. Its pentagon folds are $Y$.
+We call the short-base endpoints upper.
+The companion program \texttt{short\_check.py} checks numerical bounds.
+
+\section*{Link notation}
+At $H$ write $(t,a,q,g)$ for the successive folds on
+$6|5,5|3,3|3,3|6$. The interval bounds and opposite-diagonal relation
+give
+\[
+ Y<t<48.3,\quad y\le a<Y,\quad 0<q<31,\quad x\le g<X.
+\]
+As $t$ increases, $a,g$ strictly decrease and $q$ increases.
+Write $q=\eta(g)$. A $C$ link entered on the $6|3$ fold $g$
+has folds, in cyclic order starting there,
+\[
+                   g,\ f,\ a,\ h,\qquad h=\phi(g).
+\]
+Indeed the $5|3$ opposite $g$ is fixed by the same diagonal as in
+$H$. The fold $f$ borders the $3$ on the $g$ side, and $a$ borders
+the $3$ on the $h$ side. Exchanging the two acute sectors reverses
+the list. The variables $a,g$ increase together, $f,h$ decrease
+with $g$. The involution $\phi$ has fixed point $29.733<R<29.734$,
+where $a=f\in(24,25)$. In general $y\le a,f\le Y$ in $C$ and
+$x\le g,h\le X$, by the assumed lower bound and the reference folds
+in the local criterion.
+
+We record three comparisons.
+\begin{enumerate}
+\item For a $3$ touching a pentagon at $a<Y$, the fold on its
+other side is at least $q$ if the other neighbor is nonpentagonal.
+It equals $q$ at $H$. Indeed, for the chain $5,3,3$ the outer
+dot product
+\[
+ B(a,v)=b(1-3\cos v)/4-ds\cos a(1+\cos v)/2+ds\sin a\sin v
+\]
+is at least $-1/2$, with equality at $H$. Here
+$b=\cos108,d=\sin108,s=\sin60$.
+Split a $6$ into two straight $3$ sectors for this test if necessary.
+The function increases in $v$ up to the actual value by the link
+argument in the local criterion. At $H,G,C$ the same fold is at
+most $h$ by $B(a,v)\le1/2+z(a)$, where $z(a)=b/2-ds\cos a$,
+with equality at $C$. The latter upper bound decreases as $a$ increases,
+by the $C$ transfer.
+\item If $G$ has middle $3|3$ fold $h\in[x,X)$ then either
+flanking $3|3$ fold is strictly less than $\eta(h)$. Indeed
+the strict endpoint inequality in the parallelogram proof gives
+\[
+ W(h,v)=-1/8+3(\cos v-\cos h-\cos h\cos v)/8+
+                 3\sin h\sin v/4 < b.
+\]
+At $v=\eta(h)$ equality holds by $H$. The expression has
+no interior minimum in $v$ and $W(h,94)>b$ throughout the range.
+The middle fold cannot equal $X$.
+\item A $3$ with pentagon fold $t>Y$ and nonpentagonal neighbor
+has its other fold less than $x$. In $E$ use the mixed-fold formula.
+In $G,C$ the preceding upper bound from the $C$ transfer applies.
+The case $H$ is impossible.
+\end{enumerate}
+
+\begin{lemma}
+If the short base of $F$ meets a triangle or a long base, its ends
+cannot be one $H$ and one $C$.
+\end{lemma}
+\begin{proof}
+Write the vertices of $F$ in order $U,V,W,D_0$ with $U=H,V=C$
+on the short base. Its neighbor across $UV$ is $N$. Around $U$ the
+order of faces is $F,P,M,N$, with creases $t,a,q,g$. At $V$
+the order is $F,N,P',Q$ with creases $g,f,a,h$.
+Each of $M,Q$ is a triangle or presents its long base on the
+indicated pentagon, since $a<Y$ excludes an obtuse far end.
+
+If $N$ presents its long base, $f\ge Y$ at its other end,
+so $f=Y$, $g=x$, $a=y$, $30<q<31$. The opposite end of its $f$
+leg is $B$, hence the short-base fold of $N$ is $X$. At the far
+end of its $q$ leg the star cannot be $B$ or $H$ by the folds
+$q,X$ (a pentagon side is impossible on this leg). A $C$ would
+require $q=x$. This rules out a long base.
+
+Thus $N$ is triangular. Its apex has mixed fold $f$ and other fold
+$q$. It cannot be $E$, since then $M$ would be a triangle touching
+two pentagons at $a,f$, impossible at its remaining $D$ corner
+because $a<Y$ and $f\le Y$. By (1), now with $f$ instead of $a$,
+\[
+                        \eta(h)\le q\le g .
+\]
+Consequently $h\ge g$, $g\le R$, $a\le f$, and $40<t<44.6$.
+For the numerical bounds use $g(40)>R$ and $q(44.6)>g(44.6)$.
+
+Write $l$ for the long-base fold of $F$. Suppose first that the
+long base touches a pentagon. At $D_0$ we have $D$, so $l$ is
+the companion of $t$ there, and $a<25<28<l<Y$.
+At $W$ an $E$ is impossible as before, now using $a,l$ for $Q$.
+The other possibilities violate the upper bound in (1), since
+$h$ is the upper bound at $a$ and $l>a$.
+Thus the long base has a nonpentagonal neighbor.
+
+Suppose $Q$ is triangular. Write $v$ for the fold on its third side,
+incident to $W$. If it borders a pentagon then $v>Y$ by $D$ at the
+far end, contradicting (3) at $W$ since $h\ge R$.
+Otherwise $v\ge q$ by (1) at the far end. At $W$ the two sectors
+$F,Q$ have nonpentagonal neighbors on both sides. Hence this is $G$
+with middle crease $h$, contradicting $v<\eta(h)\le q$ by (2).
+
+Finally $Q$ presents a long base. Then $W$ has an obtuse corner of
+$Q$, an acute corner of $F$, and a nonpentagonal neighbor on the
+long base of $F$. This forces $H$, with $l=\eta(h)$.
+At $D_0$ we have a pentagon fold $t$ and a nonpentagonal fold $l$.
+Type $H$ is impossible since $t>Y$, and $C$ would force a mixed fold
+below $y$. In $E$ the $3|3$ fold at mixed fold $t$ exceeds $l$.
+In $G$ the other pentagon fold is below $y$. The last two strict
+comparisons use just the interval $40\le t\le44.6$. For $E$ use
+the formula of the local criterion. For $G$ put $B=B(t,l)$ and
+split along the diagonal with cosine $B$. The other pentagon fold is
+\[
+ 180-\arccos\frac{1-B}{2s\sqrt{1-B^2}}
+     -\arccos\frac{(1-3\cos l)/4-bB}{d\sqrt{1-B^2}}.
+\]
+This excludes the last possibility.
+\end{proof}
+
+\begin{lemma}
+The two ends cannot both be $H$ when the short base meets a triangle.
+\end{lemma}
+\begin{proof}
+Use the same letters at $U$ and their reflections at $V$. The common
+$g$ forces identical link data. At the apex of $N$ the two angles
+adjacent to $N$ have equal folds $q$. The apex cannot be $O$
+since the three-acute-sector dot product at $(31,31)$ is below $-1/2$.
+They cannot both be obtuse,
+nor can exactly one be obtuse. In the latter case the apex would be
+$H$, with the other adjacent triangle $M$ touching two pentagons
+at mixed folds below $Y$, impossible at its last vertex.
+Thus both neighboring faces are triangles. The apex is $G$, with
+one of these triangles next to the pentagon. Call that triangle $M$.
+Its remaining corner is $D$, so the new pentagon fold $A$ is the
+$D$ companion of $a$.
+
+At the apex, starting from this pentagon, the folds are $A,q,q,v,e$.
+The last mixed fold $e$ is at least $y$. Put $K=(1-3\cos q)/4$.
+This is the diagonal cosine across the middle fold $q$. Splitting
+along it gives
+\[
+ z(e)=K/2-\cos q(1-K)/2+3\sin^2 q/4 .
+\]
+Indeed the angle at the first end of that diagonal in the cut-off
+triangle has cosine $(1-K)/(2s\sqrt{1-K^2})$. Subtract this angle
+from $180-q$ and use the cosine law in the remaining triangle.
+For $0\le q\le10$ the result is less than $z(y)$, impossible.
+For $10\le q\le31$ we use the expression
+\[
+ J(A,e)=b/4-ds(\cos A+\cos e)/2-3b\cos A\cos e/4+
+                3\sin A\sin e/4=K .
+\]
+But $J(A,y)>K$ and $J(A,94)>K$ over this interval, using the
+$H$ and $D$ transfers from $q$ to $a$ to $A$. There is no interior
+minimum in $e$. This is the other contradiction.
+\end{proof}
+
+\begin{lemma}
+Once the bound on $HH$ short bases on pentagons in the accompanying
+note is established, a short base facing a long base cannot have two
+$H$ ends either.
+\end{lemma}
+\begin{proof}
+Again let $N$ be the opposite face, now presenting its long base,
+with both legs at fold $q<31$. At their far ends the $6$ sector
+of $N$ cannot meet another $6$, since that would require $X$.
+Both faces $M$ are therefore triangles. Neither leg meets a pentagon.
+If the short base of $N$ is on a pentagon it has two $H$ ends,
+and their $3|3$ fold is $\eta(q)<q$ by the accompanying lemma
+on $HH$ ends. This fold is on the third edge of each triangle $M$.
+At the far end of its side on the original pentagon this triangle
+has the two folds $a,\eta(q)$. The side with fold $\eta(q)$ borders
+a nonpentagonal face since it borders an acute sector at the $H$
+corner of $N$. This contradicts (1).
+Otherwise both ends of the short base of $N$ are $C$. Its neighbor
+meets two pentagons, at equal folds. A triangle forces those folds
+to be $Y$ by $D$ at its apex. A long base forces them to be at least
+$Y$ by its remote obtuse vertices and at most $Y$ by $C$. A shared
+leg or short base would require a $B$. Hence $q=X$, impossible.
+\end{proof}
+\end{document}

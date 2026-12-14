@@ -1,0 +1,192 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amssymb,booktabs,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\dd}{^\circ}
+\title{Enumerating five-face parquet polyhedra by convex hulls of sites}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+
+The permitted maximal facets are equilateral triangles, rectangles,
+equiangular pentagons, and the two quadrilaterals with two $60\dd$ and
+two $120\dd$ angles. A type records the facet map and its corner angles,
+up to isomorphism including reflection.
+
+\begin{theorem}
+Assume that every such polyhedron has its vertices covered by all its
+pentagonal facets, some rectangular facets, and some single vertices,
+using at most twelve sites. There is a terminating exact enumeration of
+the types using thirteen families of real feasibility problems. No
+triangulation or site adjacencies are input.
+\end{theorem}
+\begin{proof}
+Fix $0\le p\le12$. Place $p$ equiangular pentagons and $12-p$ objects
+each of which is a rectangle or a point. Let $K$ be the convex hull of
+all their corners. Impose the following conditions. The hull is
+three-dimensional. Every point site is extreme. Each polygon site is a
+whole maximal facet, the polygon sites are distinct, the marked pentagons
+are all the pentagonal facets, and every other maximal facet has one of
+the permitted words. Allow corners on different sites to coincide.
+One can pad a short cover by repeating any extreme vertex as a point.
+Every target occurs since its cover contains all its vertices. Conversely
+each accepted hull is itself a target.
+
+These tests are semialgebraic over the real algebraic numbers. For instance,
+three noncollinear distinct corner positions determine a supporting plane
+precisely when all corners lie on one closed side. Collect all distinct
+positions on that plane and take their planar convex hull; its extremes
+in boundary order give the maximal facet. All of these tests, including
+extremality of a point site, use finitely many determinant signs, equalities
+and comparisons. Dot products and positive edge lengths test the corner
+cosines. Coincidences and zeros of determinants must be included.
+
+Given a finite catalogue $L$, add the condition that this hull has no
+angle-preserving facet-map isomorphism to an entry of $L$. This too is a
+finite Boolean condition on the hull data, independent of the choice of
+cover for any catalogue entry. An exact real feasibility algorithm either
+produces an algebraic witness or proves this system empty. Append the
+witness type and repeat until empty for every $p$. There are at most
+sixty vertices, finitely many incidence maps on them, and finitely many
+corner words. Thus only finitely many successful iterations are possible.
+\end{proof}
+
+An equiangular pentagon has three free side lengths after its two planar
+closure equations, and six rigid placement parameters. A rectangle has
+eight parameters including placement, and a point has three. With
+$p+r+s\le12$ active sites this gives at most $9p+8r+3s-7\le101$
+degrees of freedom up to similarity. Auxiliary variables in a polynomial
+implementation can increase its size. No practical bound for the full
+search follows from this dimension count.
+
+For geometric case analysis one can use the support function instead.
+If $S_i$ are the sites and $h_i(u)=\max_{x\in S_i}u\cdot x$, the face
+exposed by $u$ is the convex hull of the exposed parts of the sites
+attaining $\max_i h_i(u)$. This gives the following classification
+without constructing candidate graphs or enumerating their decorations.
+
+\newpage
+\section*{Two parallel polygon sites}
+Suppose all vertices lie on two pentagonal or rectangular facets in
+distinct parallel planes. Write their projections into a common horizontal
+plane as $B$ and $T$. For a horizontal direction $u$, the lateral
+supporting plane through both levels joins the exposed parts of $B$ and
+$T$ in direction $u$. Indeed the vertical coefficient of its normal can
+be chosen uniquely to give both supports the same height. Each outward
+side normal occurring in one cap gives a lateral triangle, or a
+quadrilateral if the normal occurs in both. This determines all lateral
+facets. The side normals advance by $90\dd$ for a rectangle and $72\dd$
+for an equiangular pentagon.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Cap pair & No common side normal & Common side normal & Total types\\
+\midrule
+Rectangle and rectangle &1&7&8\\
+Rectangle and pentagon &0&0&0\\
+Pentagon and pentagon &1&2&3\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For two caps of the same size with distinct normal sets, the normals
+alternate. The lateral faces are a connected belt of equilateral
+triangles. The cap sides therefore all have one length, and the angular
+map is the square or pentagonal antiprism. In each case the regular
+antiprism realizes it.
+
+\subsection*{Aligned rectangles}
+Take the lower rectangle with half-sides $a,b$, and the upper with
+half-sides $a+A,b+B$ and center shift $(u,v,h)$, $h>0$.
+On a lateral face with bases parallel to the $x$-axis, $A\ne0$ forces
+an isosceles trapezoid. This gives $u=0$ and
+$(v\pm B)^2+h^2=3A^2$ for the two such faces. The corresponding rule
+with the axes exchanged holds for $B\ne0$.
+
+If $A=B=0$, put $D=\sqrt{u^2+v^2+h^2}$. The ratios $|u|/D,|v|/D$
+are each zero or $1/2$. Up to symmetry this gives three types.
+If $A\ne0$ and $B=0$, the other two lateral faces are parallelograms;
+their angles give $v=0$ or $|v|=|A|$. This gives two types, also covering
+an exchange of axes. If $AB\ne0$, then $u=v=0$, $|A|=|B|$ and
+$h^2=2A^2$. The widths may change in the same sense or in opposite
+senses. In the first case some vertex meets two acute trapezoid corners;
+in the second no vertex does. All seven choices have $h>0$ and positive
+cap widths by taking $a,b$ sufficiently large. The first five have
+distinct facet inventories and the last two each have four trapezoids.
+
+\subsection*{Mixed caps with no common normal}
+All nine lateral faces are equilateral triangles sharing a common side
+length, taken as one. Hence the caps are a square and a regular pentagon.
+Some square vertex is the apex over two pentagon edges. The edges are
+consecutive since the square corner's normal cone has width $90\dd$.
+The projection of that apex lies on both perpendicular bisectors, hence
+at the pentagon center $O$. Another square vertex acting as apex over a
+pentagon edge has the same projected distance to both endpoints as $O$.
+It must therefore be the reflection of $O$ in that edge line. Its distance
+from $O$ is $\cot36\dd$, strictly between $1$ and $\sqrt2$, whereas two
+square vertices have distance $1$ or $\sqrt2$.
+
+\newpage
+\section*{The remaining parallel caps}
+\subsection*{Mixed caps with a common normal}
+There can be only one common normal. The seven triangular lateral faces
+form a chain and give length one to each cap side except the common-normal
+side. For each cap the outward normals are equally spaced. Closure,
+compared with a regular cap of side one, forces its last side to have
+length one as well. Put the pentagon center at the origin and take the
+common normal along $+x$. The pentagon edge normals at
+$72,144,216,288$ degrees select the upper right, upper left, lower left,
+and lower right square corners. Each corner lies on the perpendicular
+bisector of its pentagon edge, the line through the origin in that
+normal direction. The right pair have common $x$ and their $y$-coordinates
+differ by one, so these coordinates are $1/2$ and $-1/2$. The required
+square width is consequently
+\[
+  \tfrac12(\cot72\dd+\cot36\dd)=\frac{1}{2\sin36\dd}<1 .
+\]
+This contradicts its unit side.
+
+\subsection*{Pentagons with common side normals}
+All five side normals coincide in pairs. Orient the caps in the same
+sense. Write $t_{i-1},t_i$ for the incoming and outgoing horizontal
+unit side directions at corner $i$, and $w_i$ for the upward unit vector
+joining the two corresponding corners. Set
+\[
+ c=\cos72\dd=(\sqrt5-1)/4,\qquad
+ (p_i,q_i)=2(w_i\cdot t_{i-1},w_i\cdot t_i)\in\{-1,0,1\}^2 .
+\]
+This alphabet follows from the permitted lateral face angles. Along the
+side directed by $t_i$ the two joining segments have the same horizontal
+displacement perpendicular to $t_i$, and the same vertical displacement.
+Taking their perpendicular-to-vertical component ratios gives
+\[
+ g(p_i,q_i)=-g(q_{i+1},p_{i+1}),\qquad
+ g(p,q)=\frac{p-cq}{\sqrt{4(1-c^2)-p^2-q^2+2cpq}} .
+\]
+The nine values are distinct. The zero comes from $(0,0)$, and the four
+positive values, found by substitution and squaring, lie respectively in
+$(0,1/5),(2/5,1/2),(3/5,7/10),(13/10,7/5)$. The other values are their
+negatives. Since $g$ is odd under simultaneous negation, the next state
+is $(-q_i,-p_i)$. Five applications around the cap force a fixed state
+with $p_i=-q_i$. The zero state gives five rectangles. The two nonzero
+states exchange on reversing the caps and give five trapezoids with
+their long bases on the same cap.
+
+A right pentagonal prism realizes the rectangle case. For the trapezoid
+case take concentric aligned regular pentagons of circumradii $R>r>0$.
+A height of $(R-r)\sqrt{4\sin^2 36\dd-1}$ makes each leg length equal
+to the difference of the corresponding base lengths, as required.
+Together with the antiprisms and the rectangle cases, this proves the
+table and gives eleven types up to reflection.
+
+\smallskip
+\raggedright
+The exact checks are in \texttt{parquet\_parallel\_rectangle\_hulls.py}
+and \texttt{parquet\_parallel\_pentagon\_hulls.py}.
+For real feasibility and sample-point algorithms see
+\href{https://link.springer.com/book/10.1007/978-3-662-05355-3}{Basu, Pollack and Roy,
+\emph{Algorithms in Real Algebraic Geometry}}.
+\end{document}

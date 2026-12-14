@@ -1,0 +1,232 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs,longtable}
+\usepackage[letterpaper,margin=.9in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\title{Generating the 807 remaining empty-contact cores of pass \(B\)}
+\date{7 December 2026}
+\newcommand{\entry}[1]{\par\medskip\noindent{\bfseries #1}\quad}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}\raggedbottom
+\begin{document}\maketitle
+\section*{Starting maps and free choices}
+The objects are unmarked angle-labelled face maps up to reflection. The label
+\(k\) denotes an angle \(\pi-2\pi/k\). These 807 empty-contact cores contain
+\(B=(3,6,6,6,6)\), have at most six sides per face, and lie outside the
+previous fourteen-normal box family. Each gives one pass-\(B\) type.
+
+The 49 starting maps and 454 programs were extracted from the earlier census.
+A program records a sequence of operations, including the size of a cap,
+the length of a band, or the number of tips and contacts in a clipping.
+At each step try \emph{every} eligible placement. The published program
+book contains no dart numbers for moves, cap alignments or target identifiers.
+The full forward computation reads only this book and geometric rules.
+
+\begin{center}\begin{tabular}{@{}lrrr@{}}\toprule
+Starting family & Maps & Programs & Distinct additions\\ \midrule
+Tetrahedron, triangular prism, triangular cupola &3&184&310\\
+Mixed face words using \(3,4,6\)&18&168&375\\
+A \(5^5\) face, no decagon &24&98&118\\
+A temporary \(10^{10}\) face &4&4&4\\ \midrule
+Total&49&454&807\\ \bottomrule\end{tabular}\end{center}
+Additions count each core on first appearance in the displayed order.
+The appendix gives the inventory of each starting map and its individual
+contribution.
+
+\entry{A forced geometric choice.}
+One thirteen-face starting map has four triangles, three rectangles,
+a hexagon and five faces of word \((3,6,3,6)\). At opposite corners
+of the hexagon the stars are \((3,3,6)\). The equality
+\(60^\circ+60^\circ=120^\circ\) rules out a strict trihedral vertex.
+A repair with a \emph{single diagonal} must split the \(120^\circ\) sector
+at each of these two vertices, forcing the hexagon diameter between them.
+This starting map gives 190 descendants. In its first program insert a
+diagonal, then clip one four-valent all-acute tip without a contact.
+The free placements and terminal tests give two distinct cores.
+
+The 49 starting objects are allowed to be angular diagrams. Twenty-six
+already have a contradictory trivalent edge, and seven more fail angular
+transport around a cycle of fixed hinges. A later move can remove the
+obstruction. Testing every intermediate as a convex solid would lose
+valid constructions.
+
+\newpage\section*{The allowed moves and terminal tests}
+\begin{enumerate}
+\item \emph{Clip \((k,r,h)\).} Choose \(r\) vertices of degree \(k\)
+with only \(60^\circ\) sectors. Give each a \(k^k\) face. Each affected
+old corner changes from \(60^\circ\) to two \(120^\circ\) corners.
+Choose \(h\) contacts among cuts at opposite ends of an edge, or between
+a cut and an old trivalent endpoint reached along the edge between its
+two \(120^\circ\) sectors. Merge successive coincident \(120^\circ\)
+corners into one \(60^\circ\) corner.
+\item \emph{Bevel.} Choose an edge with two trivalent ends. Require the
+third face at each end to contribute \(60^\circ\). Insert a rectangle along
+the edge and split each transverse corner into two \(120^\circ\) corners.
+\item \emph{Split.} At a four-valent vertex choose two opposite
+\(60^\circ\) sectors. Insert an edge and split those two corners.
+\item \emph{Insert a diagonal.} Join two nonadjacent \(120^\circ\) corners.
+Each becomes two \(60^\circ\) corners. Both new polygons must have their
+correct angle sums.
+\item \emph{Insert a band.} Separate the two sides of a simple cycle of
+the prescribed length (five or six) and join corresponding edges by rectangles.
+\item \emph{Attach a cap.} Replace a \(k^k\) face by a pyramidal cap
+(\(k=4,5\)), or a \((2k)^{2k}\) face by a \(k\)-gonal cupola (\(k=3,5\)).
+Try both alternating rim alignments of a cupola.
+\end{enumerate}
+At each step retain simple spherical maps with positive defects and valid
+face angle sums. At a terminal require \(B\), at most six sides per face,
+no ordinary edge, and no ordinary opening site. Check the dihedrals fixed
+at trivalent vertices and the cycles of these fixed hinges. There remain
+2,177 distinct angle-labelled maps.
+
+\entry{Spherical links.}
+The outgoing edge rays at a vertex give a convex spherical polygon.
+Adjacent scalar products are fixed by the face angles. A known dihedral at one
+end of an edge fixes the same dihedral at the other end. Among four rays
+with five known scalar products, project two of the rays onto the span of
+the other two. The cyclic order fixes the relative sign of the two heights,
+hence the sixth scalar product. Iterate. Three extreme rays cannot be
+coplanar since a transverse plane cuts the rays in the vertices of a strictly
+convex polygon. Reject contradictory products, zero heights and non-strict
+dihedrals. Interval bounds prove strict inequalities, and exact algebraic
+comparisons resolve zero signs. This removes 1,168 maps.
+
+\entry{Shared side lengths.}
+Use one variable \(\ell_e\ge1\) per edge, rescaling any positive solution.
+Impose \(\sum_{e\in\partial F}\ell_e u_{F,e}=0\) in each face, using its own
+unit boundary directions. Rectangles and triangular-lattice faces have
+rational equations in suitable bases. Equiangular pentagons use
+\(\mathbb Q(\sqrt5)\) with a separate length for each edge. Infeasibility
+can be proved by a linear combination of the rows nonnegative on every edge
+and positive on some edge. This exact test removes 196 maps. Of the 813
+survivors, six are reconstructed as previous boxes. The other 807 agree
+with the realized census in every incidence and cyclic angle. This establishes
+sufficiency for the stated finite collection of programs.
+
+\newpage\section*{Shorter geometric descriptions}
+\entry{The reflected cube.}
+Use coordinate and body-diagonal normals of a cube and their reflections
+in \(x+y+z=0\). Place supporting planes with these normals independently,
+allowing redundant inequalities. Require bounded three-dimensional solids,
+rectangles on axial planes, only \(60^\circ\) and \(120^\circ\) corners on
+diagonal planes, and at least one \(B\). This accounts for 589 of the 807.
+Allow also rectangles perpendicular to the six permutations and overall
+negatives of \((1,1,-2)\). Ten more cores arise. All 599 full maps were
+reconstructed from integer supports.
+
+\entry{Caps.}
+Use a whole pyramid or its frustum on a square or pentagonal base. On
+a hexagon use a whole or cut triangular cupola or a right hexagonal collar.
+A whole regular pyramid requires equal base edges, and a whole triangular
+cupola requires alternating base lengths \(a,b,a,b,a,b\). Require compatible
+positive face lengths. At a rim edge with a trivalent parent endpoint the old
+interior dihedral plus the cap dihedral must be strictly below \(\pi\).
+Trying every placement on the 120 diminished parents produces 202 target
+cores and one old box. Of the 202, 78 are in the reflected-cube family and
+124 are additional. The seven cap and collar models can also be undone
+repeatedly: at most three removals lead to 45 boxes or 34 other base maps.
+
+\entry{Roofs.}
+Start with a right prism on a \(B\) polygon. On a chosen rectangular panel
+of dimensions \(m<L\) place a ridge parallel to its long sides. Inset its
+endpoints by \(m/2\) and raise it by \(m/\sqrt2\). The ends are equilateral
+triangles and the slopes have word \((3,3,6,6)\). Two selected panels may
+be adjacent only at the acute base corner. Require a common prism height
+and positive closing \(B\)-side lengths consistent with the longer direction
+on every chosen panel. Up to reflection these choices give 6 one-roof,
+12 two-roof and 4 three-roof cores. The additional 22 are disjoint from
+the two families above.
+
+\entry{The remaining pentagonal maps.}
+These descriptions account for \(599+124+22=745\) distinct maps. All other
+62 contain \(5^5\). Restoring their eligible pentagons gives 56 parents.
+Clip an independent subset of their five-valent all-acute tips. A cut
+at such a tip must meet an adjacent old trivalent \((k,6,6)\) endpoint when
+the incident edge separates its two \(6\)-sectors. There are 290 subset
+choices; testing for \(B\), empty contacts, convex spherical links, and
+positive shared lengths gives 83 distinct maps. These are the 62 and
+21 already covered. Fourteen targets already equal their parent, and 48
+are reconstructed by a nonempty clipping. This is a short choice rule
+over a comparatively long list of parents.
+
+\entry{Reproduction.}
+In the project directory run
+\begin{verbatim}
+python3.10 research/parquet_pass_b_small_programs.py verify
+\end{verbatim}
+The action \texttt{list --founder 7226876c2} gives the 51 programs of the
+thirteen-face example. Use \texttt{generate --founder 7226876c2 --program 1}
+to run its first program. The option \texttt{--output} writes canonical
+maps as gzip-compressed JSON. The 454 words form a sufficient cover;
+minimality or exhaustion of alternative words was not assumed.
+
+\newpage\section*{The 49 starting maps}
+Write \(T=3^3,\ R=4^4,\ P=5^5,\ H=6^6,\ D=10^{10}\),
+\(Z=(3,3,6,6),\ A=(3,6,3,6)\), and \(B=(3,6,6,6,6)\).
+Exponents in this table count faces. The full labelled map is identified
+by the prefix in the first column. The column headed All counts distinct
+members of the 807 produced from that starting map. New counts those first
+encountered in this order.
+\renewcommand{\arraystretch}{1.17}
+\begin{longtable}{@{}llrrr@{}}\toprule
+Starting map & Face inventory & Programs & All & New\\\midrule\endfirsthead
+\toprule Starting map & Face inventory & Programs & All & New\\\midrule\endhead
+\multicolumn{5}{l}{\itshape Equiangular}\\
+\texttt{b96e5b071} & $T^{4}$ & 150 & 223 & 223 \\
+\texttt{00f2102cd} & $T^{2}\,R^{3}$ & 30 & 83 & 83 \\
+\texttt{98084cf28} & $T^{4}\,R^{3}\,H$ & 4 & 6 & 4 \\
+\multicolumn{5}{l}{\itshape Mixed $3,4,6$}\\
+\texttt{7226876c2} & $T^{4}\,R^{3}\,H\,A^{5}$ & 51 & 190 & 190 \\
+\texttt{d60f6bc62} & $T^{4}\,R^{4}\,A^{6}$ & 30 & 73 & 73 \\
+\texttt{3d150a8f7} & $T\,R^{2}\,Z^{2}\,A\,B$ & 17 & 43 & 24 \\
+\texttt{b8780f3d1} & $T^{3}\,R^{2}\,Z^{4}\,A\,B$ & 21 & 24 & 24 \\
+\texttt{6e0edda49} & $T^{2}\,R^{2}\,Z^{4}\,A^{4}$ & 9 & 14 & 14 \\
+\texttt{30962cef8} & $T^{2}\,R^{3}\,H\,Z^{2}\,A^{3}$ & 6 & 9 & 9 \\
+\texttt{941935ae6} & $T^{2}\,R^{3}\,Z^{4}\,A^{3}$ & 6 & 9 & 9 \\
+\texttt{39dbfb717} & $T^{4}\,R^{3}\,H\,Z^{2}\,A^{3}$ & 6 & 8 & 8 \\
+\texttt{eb82f0412} & $T^{3}\,R^{2}\,Z^{3}\,A^{2}\,B$ & 4 & 5 & 5 \\
+\texttt{5840648d2} & $R^{4}\,H\,Z^{2}\,A^{3}$ & 4 & 4 & 4 \\
+\texttt{7c70e9d9d} & $T^{4}\,R^{4}\,H^{2}\,Z^{4}\,A^{4}$ & 2 & 3 & 3 \\
+\texttt{046ba4c51} & $T^{2}\,R^{3}\,Z^{2}\,A\,B^{2}$ & 2 & 2 & 2 \\
+\texttt{0546456de} & $T^{3}\,R^{3}\,Z^{3}\,A\,B$ & 2 & 2 & 2 \\
+\texttt{0f32c4051} & $T\,R\,Z^{5}\,B$ & 2 & 2 & 2 \\
+\texttt{7567d0b6c} & $T^{2}\,R^{4}\,Z^{4}\,A^{2}$ & 2 & 2 & 2 \\
+\texttt{ae44dac0b} & $T^{3}\,R\,Z^{2}\,B$ & 2 & 2 & 2 \\
+\texttt{910efe78f} & $T^{4}\,R^{2}\,Z^{2}\,B^{2}$ & 1 & 1 & 1 \\
+\texttt{e04452a13} & $T^{4}\,R^{3}\,H^{2}\,Z^{2}\,A^{5}$ & 1 & 1 & 1 \\
+\bottomrule\end{longtable}
+\newpage\section*{Starting maps containing a pentagon or a decagon}
+\begin{longtable}{@{}llrrr@{}}\toprule
+Starting map & Face inventory & Programs & All & New\\\midrule\endfirsthead
+\toprule Starting map & Face inventory & Programs & All & New\\\midrule\endhead
+\multicolumn{5}{l}{\itshape Pentagonal}\\
+\texttt{ac9d26f72} & $T\,P^{3}\,A^{3}$ & 33 & 41 & 41 \\
+\texttt{f17dd7987} & $T\,R^{4}\,P\,Z^{4}\,A^{4}\,B^{2}$ & 8 & 13 & 13 \\
+\texttt{28cb1e63b} & $T^{3}\,R^{2}\,P\,H^{2}\,A^{4}$ & 8 & 11 & 11 \\
+\texttt{6befcf001} & $R^{3}\,P^{2}\,Z^{3}\,A^{2}\,B^{2}$ & 6 & 6 & 6 \\
+\texttt{6402b367f} & $T^{3}\,R^{3}\,P\,H^{2}\,Z^{2}\,A^{3}$ & 3 & 4 & 4 \\
+\texttt{78505e038} & $T^{2}\,R^{3}\,P^{2}\,Z^{3}\,B^{2}$ & 3 & 4 & 4 \\
+\texttt{e600f8f48} & $R^{5}\,P\,H\,Z^{5}\,A^{4}\,B$ & 3 & 4 & 4 \\
+\texttt{1d082b6d3} & $T^{2}\,R^{3}\,P^{2}\,H\,Z^{2}\,A^{4}$ & 3 & 3 & 3 \\
+\texttt{2654f2aea} & $R^{4}\,P^{2}\,Z^{2}\,A\,B^{4}$ & 3 & 3 & 3 \\
+\texttt{2e16315ad} & $T\,R^{2}\,P^{2}\,Z^{2}\,A^{3}\,B$ & 3 & 3 & 3 \\
+\texttt{312477ff7} & $T\,R^{6}\,P\,Z^{3}\,A^{7}\,B^{2}$ & 3 & 3 & 3 \\
+\texttt{348f1585f} & $T\,R^{7}\,P\,Z^{5}\,A^{5}\,B^{2}$ & 3 & 3 & 3 \\
+\texttt{5cf366503} & $T\,R^{4}\,P\,H^{2}\,Z^{3}\,A^{4}$ & 3 & 3 & 3 \\
+\texttt{6dbaf7c19} & $R^{5}\,P\,Z^{2}\,A^{6}\,B^{3}$ & 3 & 3 & 3 \\
+\texttt{18c633ae6} & $T\,R^{6}\,P\,H\,Z^{2}\,A^{4}\,B^{2}$ & 2 & 2 & 2 \\
+\texttt{3aec2575c} & $T^{3}\,R^{4}\,P\,H\,Z^{4}\,A^{5}$ & 1 & 2 & 2 \\
+\texttt{3fc2a289a} & $T\,R^{7}\,P\,H\,Z^{2}\,A^{7}\,B^{2}$ & 2 & 2 & 2 \\
+\texttt{956ae8316} & $T^{10}\,R^{5}\,P\,Z^{2}\,A\,B^{3}$ & 2 & 2 & 2 \\
+\texttt{0027e018c} & $T^{4}\,R^{4}\,P^{2}\,H\,A^{3}$ & 1 & 1 & 1 \\
+\texttt{08e04d2da} & $T^{5}\,R^{4}\,P\,H\,A^{5}$ & 1 & 1 & 1 \\
+\texttt{444a07ca5} & $T\,R^{4}\,P^{3}\,Z^{2}\,A^{2}\,B^{2}$ & 1 & 1 & 1 \\
+\texttt{5238f1ab0} & $R^{4}\,P^{2}\,Z^{4}\,A^{2}\,B^{2}$ & 1 & 1 & 1 \\
+\texttt{6e2f7f7fa} & $T^{9}\,R^{6}\,P\,H\,Z^{3}\,A\,B^{2}$ & 1 & 1 & 1 \\
+\texttt{854c4a171} & $T\,R^{3}\,P\,H\,A^{4}$ & 1 & 1 & 1 \\
+\multicolumn{5}{l}{\itshape Decagonal}\\
+\texttt{37b820127} & $T^{4}\,P\,D\,Z^{2}\,A^{2}\,B^{3}$ & 1 & 2 & 1 \\
+\texttt{5e76223e6} & $T^{3}\,R\,P\,H\,D\,Z^{3}\,A^{2}\,B^{2}$ & 1 & 2 & 1 \\
+\texttt{1912dcad7} & $T^{5}\,R\,D\,Z^{2}\,A^{2}\,B^{3}$ & 1 & 1 & 1 \\
+\texttt{828f976e6} & $T^{4}\,R\,P\,D\,Z^{2}\,A^{2}\,B^{3}$ & 1 & 1 & 1 \\
+\bottomrule\end{longtable}
+\end{document}

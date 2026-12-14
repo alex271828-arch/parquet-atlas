@@ -1,0 +1,147 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=.88in]{geometry}
+\usepackage{amssymb,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Exhaustion of the Q27 three-triangle patch with a decagon bridge}
+\date{December 6, 2026}
+\begin{document}
+\maketitle
+
+Work with the residual parquet face catalogue. Its mixed cyclic words are
+$(3,3,6,6)$, $(3,6,3,6)$ and $B=(3,6,6,6,6)$, and the angle at a
+letter $k$ is $\pi-2\pi/k$. Contract every edge whose endpoints both
+have star $(5,6,6)$ and at which both incident faces have label $6$ at
+both ends. The resulting sphere map is the core. Opening a site
+$Q=(3,5,3,5)$ reverses a contraction.
+
+Mark a core triangle $S$ having three $Q$ corners, bordered by three
+pentagons and opposite a triangle at each corner. Require a decagon $D$
+to meet the exposed edge of one opposite triangle and the two pentagons
+at its ends. At both ends of the two other exposed triangle edges
+require the ordinary $Q$ link. We count an unmarked PP type if some
+marking of this pattern has exactly two corners of $S$ open.
+Reflection is included.
+
+\begin{theorem}
+Exactly eight reduced cores of any size contain this patch, up
+to unmarked isomorphism. Two have seventeen facets. The six larger
+cores all have mixed words and give $1{,}182$ distinct unmarked PP types.
+\end{theorem}
+
+Number the sides of $D$ cyclically from $0$ to $9$, with side $0$ on
+the marked opposite triangle. Sides $1$ and $9$ border the two
+protected pentagons. Write $R$ for the pentagonal rotunda and $M$ for
+the seventeen-facet core with four parallelograms of word $(3,6,3,6)$.
+Each table entry describes one unmarked class. The empty bevel choice
+gives the base itself.
+
+\begin{center}
+\begin{tabular}{llrrrr}
+\toprule
+Base&Beveled decagon sides&Facets&$Q$ sites&Eligible triangles&PP types\\
+\midrule
+$R$&one of $3,5,7$&18&10&3&392\\
+$R$&$3,5$ or $5,7$&19&10&2&316\\
+$R$&$3,7$&19&10&1&200\\
+$R$&$3,5,7$&20&10&1&200\\
+$M$&one of $3,7$&18&7&1&48\\
+$M$&$3,7$&19&7&1&26\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Searching the exterior}
+The initial seven frames are forced by the Q27 seed folds. An opened
+$3$-corner retains its original exterior turn between its old sides,
+since its two new exterior turns add up to $120^\circ$. The two
+$(10,5,3)$ stars fix the decagon frame. Across the exposed edges of the
+other two triangles the first missing sector is $5$, hence each entire
+neighbor is a $5^5$ pentagon. Equality of opposite folds in the
+alternating four-link fixes these two frames. This supplies ten
+oriented facets. All other faces and the size of the exterior are free.
+
+The frames describe cells in the spherical normal fan independently of
+the core side lengths. At an opened $Q$ the two triangular normal cells
+merge to a strictly convex quadrilateral in an open hemisphere. Its
+angles at the nonpentagons are $120^\circ$ and those at the pentagons
+are $72^\circ$. The tangent cone dual to each such normal cell is
+pointed and has a strict convex polygonal section. This gives a
+virtual vertex link even if the whole core has no all-closed
+realization. At a vertex an outgoing extreme ray identifies a single
+edge. Each ray other than the two rays of a given incident facet points
+strictly inside its supporting halfspace. Facets with the same
+oriented normal must be identified.
+
+At an exposed side use the known chain of edge rays in the spherical
+link at either endpoint. If the remaining angle budget is at most
+$\pi$, there are at most two missing sectors. For one sector the angle
+between the two bounding rays determines its label. For two sectors
+both labels belong to $\{3,4,5\}$. The two prescribed scalar products
+and the unit sphere give at most two intersection points, with convexity
+selecting the exterior-side solution. Closing an already complete link
+can identify an existing edge. When one end gives a finite menu, try
+every compatible whole cyclic face word and fold and check the other
+end. Each choice places a facet or attaches a known facet in its
+required orientation.
+
+Every realized continuation is retained by induction on these steps.
+At each pivot its face and fold occur in the menu, its identifications
+agree with the angular data, and it passes the curvature and convex
+support tests. The script records a free boundary if no edge has a
+finite menu. No such boundary occurred. Two choices of edge priority
+visited $570$ and $535$ states, each giving $68$ closed leaves and
+the same $41$ unmarked angle-labelled sphere maps. A decagon-first
+traversal obtained six angular belts up to the marked reflection and
+$26$ assignments of side faces. Completing them in $203$ states
+reproduced all $41$ map codes. Of those maps, $33$ still contained an
+edge eligible for core contraction. The eight reduced maps have
+$17,17,18,18,19,19,19,20$ facets. The search imposed no size limit.
+
+\subsection*{Construction and opening certificates}
+For an eligible decagon--pentagon edge $D\cap P$, the certificate
+gives a unit normal $n=\alpha n_D+\beta n_P$ with $\alpha,\beta>0$.
+Its support plane initially touches precisely that edge. Move it
+slightly inward. The traces on $D$ and $P$ are parallel to their
+original edge. In each endpoint face the new trace clips a $60^\circ$
+corner, leaving two $120^\circ$ corners. The new trapezoid has angles
+$60^\circ,60^\circ$ at its two vertices on $D$, and
+$120^\circ,120^\circ$ on $P$. These statements follow by exact
+scalar products of the projected facet normals. Distinct eligible
+edges have disjoint endpoints, so sufficiently small cuts can be
+made independently. Their complete cyclic dart maps reproduce every
+surviving search code.
+
+There is also a single supporting-plane construction for both bases.
+Use an icosahedron, take the ten northern triangle planes, truncate
+the pole and its five neighboring vertices at their edge midpoints,
+and cut the body slightly south of its equator to produce the decagon.
+At each of the three eligible ring vertices independently choose its
+lower icosahedron triangle plane as a bevel. If the middle bevel is
+selected, the pentagonal truncation plane at that middle vertex may
+also be omitted, restoring a fivefold vertex. Exact halfspace
+intersections give eight choices with the middle truncation retained
+and four with it omitted, before removing the mark and symmetries.
+They recover the same eight core codes. The small offset specifies one
+metric witness for this construction. The search tests arbitrary
+representatives.
+
+An exact all-closed witness for each resulting core has positive old
+edge lengths and strictly supports every facet. On the support
+displacements preserving compulsory concurrences, the opening forms
+have full row rank: ten for the rotunda descendants, seven for the
+descendants of $M$. Thus any subset of sites can be opened by a
+sufficiently small displacement. Keep the subsets opening two
+corners of at least one eligible marked triangle, then quotient by
+the full core automorphism group. Before this quotient the rows of
+the table give $752,608,384,384,48,48$ subsets respectively.
+Different cores give disjoint PP types because contraction recovers
+the core. The two empty-bevel bases contribute $112+26$ more types,
+giving $1{,}320$ across all sizes for this decagon pattern.
+
+\medskip
+\noindent Run \nolinkurl{research/parquet_sixty_q27_decagon_exhaust.py}
+with Python 3.10. In the project output, the file
+\nolinkurl{q27-core-search/decagon-bridge/exhaustion.json}
+records the complete map codes, bevel choices, opening counts and
+digests of the search certificates.
+\end{document}

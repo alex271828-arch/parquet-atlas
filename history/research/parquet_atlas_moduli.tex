@@ -1,0 +1,598 @@
+\documentclass[11pt,letterpaper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs,geometry,tikz,microtype}
+\usetikzlibrary{arrows.meta}
+\geometry{left=.88in,right=.88in,top=.80in,bottom=.82in,headheight=14pt,headsep=.20in}
+\definecolor{ink}{HTML}{153D56}
+\definecolor{sea}{HTML}{006F69}
+\definecolor{amber}{HTML}{A44A25}
+\definecolor{rulecolor}{HTML}{B6D1D0}
+\usepackage[colorlinks=true,urlcolor=ink,citecolor=ink,linkcolor=ink]{hyperref}
+\hypersetup{pdftitle={The Parquet Atlas in the moduli of curves}}
+\newcommand{\hd}[1]{\par\medskip\noindent{\bfseries\color{ink}#1}\quad}
+\newcommand{\ac}[1]{{\bfseries\color{sea}#1}}
+\newcommand{\chap}[3]{\par\noindent\hypertarget{p#1}{}{\small\sffamily\bfseries\color{sea}\hyperlink{p1}{PARQUET ATLAS}\quad / \quad #2\hfill #1\enspace OF\enspace 9}\par
+\smallskip\noindent{\LARGE\bfseries\color{ink}#3}\par\medskip{\color{rulecolor}\hrule height .8pt}\medskip}
+\newcommand{\link}[2]{\hyperlink{p#1}{\textcolor{sea}{#2}}}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\arx}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}}
+\newcommand{\smallnote}[1]{\par\smallskip\noindent{\small\color{ink}#1\par}}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{1.15em}
+\renewcommand{\arraystretch}{1.21}
+\linespread{1.08}
+\pagestyle{empty}\raggedbottom
+\begin{document}\thispagestyle{empty}
+\chap{1}{A RESEARCH NOTE}{The Parquet Atlas in the moduli of curves}
+\noindent
+Of the 53,319,718 finite types, \ac{2,220,028} lead to a single family of
+cyclic covers of the sphere of genus 646. They come from two different
+constructions. How do their realization spaces sit inside that family?
+This question makes sense for the whole Atlas, including its four
+infinite series.
+
+\hd{From a solid to a binary form}
+Give a convex realization an orientation. At vertex \(i\) let \(\mu_i\)
+be the angular defect in turns. A corner labelled \(k\) has the angle of a
+regular \(k\)-gon, so
+\[
+ \mu_i=1-\sum_{\text{corners at }i}\left(\tfrac12-\tfrac1k\right),
+ \qquad 0<\mu_i<1,\qquad \sum_i\mu_i=2.
+\]
+The last equality is Euler's formula. The intrinsic flat metric with
+cone points determines a conformal sphere. Identify it with \(\PP^1\)
+and denote the vertex images by \(p_i\), choosing infinity away from them.
+These are conformal coordinates. Radial projection generally gives
+different points.
+
+\hd{Proposition}
+For the finite Atlas the projective binary form
+\[
+ \boxed{\displaystyle F(X,Y)=\prod_i (X-p_iY)^{240\mu_i}}
+ \qquad \deg F=480
+\]
+is stable. Its orbit under \(\mathrm{PGL}_2(\CC)\), taken up to complex
+conjugation, determines the unmarked convex realization up to similarity
+and reflection.
+
+\hd{Proof}
+The corner labels in the finite register give integral exponents.
+All multiplicities are strictly below 240, the stability threshold for
+degree 480 [1]. Changes of sphere coordinate give the indicated
+projective action. Conversely the flat cone metric is
+\[
+                  ds^2=C\,\frac{|dz|^2}{|F(z,1)|^{2/240}},\qquad C>0 .
+\]
+This expression has the required cone angles and is regular at infinity.
+The logarithm of the ratio to the original metric is harmonic off the
+vertices and bounded near each one. It extends to a harmonic function
+on the sphere and is constant. Alexandrov uniqueness [2] now recovers
+the convex body. \(\square\)
+
+\hd{What varies}
+An Atlas type remembers the angle-labelled incidence map.
+It contributes a locus of possible forms, sometimes a point. The
+multiplicities alone give its \emph{curvature profile}. The algebraicity
+of the ambient quotient does not imply algebraicity of the loci or of the
+individual \(p_i\).
+
+\hd{Where the arithmetic begins}
+There are \ac{2,014 profiles} in the finite register. For all 56 types
+of holonomy order six, the length equations determine the dimension of the complex
+algebraic closure exactly. They also supply a dense set of realizations
+whose covering curves can be defined over the algebraic numbers
+(\link{4}{page 4}). A separate symmetry coming from the two embeddings
+of \(\QQ(\sqrt5)\) exchanges millions of pairs (\link{7}{page 7}).
+\smallnote{\link{2}{Census}\quad \link{3}{Period groups}\quad \link{4}{Algebraic closures}\quad \link{5}{Examples}\quad \link{6}{Toric varieties}\quad \link{7}{Involution}\quad \link{8}{A pair}\quad \link{9}{Sources}}
+\newpage
+\chap{2}{THE FINITE CENSUS}{2,014 curvature profiles and 419 genera}
+\noindent
+Write \(\mu_i=a_i/d\) with \(d\) the least common denominator. Parallel
+transport around the vertices generates the group of \(d\)th roots of
+unity. Killing these rotations gives the canonical cyclic cover [3].
+In the coordinate of page 1 take the smooth projective normalization of
+\[
+  y^d=\prod_{i=1}^r(z-p_i)^{a_i},\qquad \omega=\frac{dz}{y},\qquad
+  g=1-d+\frac12\sum_{i=1}^r\bigl(d-\gcd(d,a_i)\bigr).
+\]
+The cover is connected since \(\gcd(d,a_1,\ldots,a_r)=1\). There is
+no branching at infinity. Over \(p_i\) there are \(b_i=\gcd(d,a_i)\)
+points of ramification index \(d/b_i\), giving the genus by
+Riemann--Hurwitz. At each, \(\omega\) has order
+\((d-a_i)/b_i-1\geq 0\). Its flat metric is the lifted metric up to
+scale. Thus each realization gives a curve \emph{with a distinguished
+line of holomorphic differentials} and a cyclic action.
+
+\begin{center}
+\small\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rlrrl@{}}
+\toprule
+&Construction&Types&Profiles&Orders \(d\)\\\midrule
+1&Decorated dodecahedra&22,965,305&86&10, 30, 60\\
+2&Paired pentagonal rotundas&17,463,561&140&15, 30\\
+3&Icosahedral cuts&10,378,824&159&6, 15, 30\\
+4&Beveled paired rotundas&1,361,433&139&60\\
+5&Beveled icosahedral cuts&1,094,453&214&12, 60\\
+6&Pentagonal wheels&34,324&636&12, 15, 30, 60\\
+7&Two disjoint diamonds&13,384&82&60\\
+8&One diamond&4,185&426&6, 12, 60\\
+9&No pentagon contacts&2,257&296&2, 4, 6, 12, 24, 30, 48, 60\\
+10&Paths&1,566&494&12, 30, 60\\
+11&Triangles&218&74&60\\
+12&Prisms and slabs&155&56&12, 30, 60\\
+13&Cycles, prisms and antiprisms&53&21&6, 12, 24\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\noindent
+There are \ac{632 profiles shared by multiple families}, accounting for
+30,317,964 types. Five profiles occur in five families each. The genus
+ranges from 1 to 3,481. The pentagonal wheels alone give more profiles
+than the first three families combined.
+
+\hd{The largest profile}
+Here \(34\) vertices have weight \(1/30\) and \(13\) have weight
+\(2/30\). The associated genus is \(1-30+(34\cdot29+13\cdot28)/2=646\).
+There are 1,330,778 paired rotundas and 889,250 icosahedral cuts. The
+ambient space of 47 marked points has complex dimension 44.
+
+\hd{Icosahedral cut 81,572}
+The 33 vertices of weight \(1/30\), six of
+\(2/30\) and three of \(5/30\) give genus 571. This profile includes
+18,311 icosahedral cuts and 46,284 paired rotundas. Sharing the
+ramification data leaves the positions of the 42 branch points open.
+\newpage
+\chap{3}{COMPLEX HYPERBOLIC GEOMETRY}{Only 60 types have discrete ambient monodromy}
+\noindent
+Fix the weights and let the \(r\) ordered points vary freely on the
+sphere modulo projective transformations. This is \(M_{0,r}\). Integrals
+of \(dz/y\) along lifted paths give period coordinates. Their projective
+monodromy group \(\Gamma_\mu\) lies in \(\mathrm{PU}(1,r-3)\), the
+isometry group of a complex ball [2,4,5]. Loops here can move every
+branch point. They need not stay in any particular Atlas type.
+
+\hd{The test}
+For \(r\geq5\) the Deligne--Mostow classification, including the ten
+exceptions listed by Yu and Zheng [5], gives a finite calculation.
+For each \(i<j\) with \(a_i+a_j<d\), test
+\[
+  \frac{d}{d-a_i-a_j}\ \in\
+  \begin{cases}
+    \ZZ& a_i\ne a_j,\\
+    \tfrac12\ZZ& a_i=a_j .
+  \end{cases}
+\]
+No profile matches one of the ten exceptional tuples. The only
+four-point profile is \((1,1,1,1)/2\), the elliptic Legendre family,
+with projective group \(\mathrm{P}\Gamma(2)\). The following counts
+include this case.
+\begin{center}
+\small
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Order \(d\)&2&4&6&10&12\\\midrule
+All types&1&2&56&1&1,805\\
+Discrete ambient group&1&2&56&0&1\\[3pt]\midrule
+Order \(d\)&15&24&30&48&60\\\midrule
+All types&3&398&27,848,257&2&25,469,193\\
+Discrete ambient group&0&0&0&0&0\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\hd{Consequence}
+Precisely \ac{18 profiles} give lattices. They contain one type each
+from families 3 and 8, 53 from family 9, and five from family 13.
+The remaining \ac{1,996 profiles} have dense projective monodromy.
+Indeed, these groups are Zariski dense [5, \S6.3]. For a nondiscrete
+group the Lie algebra of its ordinary closure is nonzero and invariant
+under the adjoint action. By Zariski density it is an ideal of the full
+simple Lie algebra, hence equal to it. The ambient group is connected.
+
+\hd{Where the Atlas lies}
+Cauchy's angle rigidity [6] fixes the normal fan for a marked convex
+angle-labelled map. With this fan, edge lengths vary linearly in the
+support parameters. After quotienting translations and fixing area,
+the convex realization space is a real hyperbolic polyhedron in the
+unfolding chart [2]. One must also impose any extra parquet dissection
+conditions and account for finite symmetries. A small real locus can
+therefore sit in a space with dense ambient monodromy.
+
+\smallnote{The orders have least common multiple 240. Thus 480 is the
+least common degree for the integral multiplicity rule of page 1.
+A common degree of 120 works for 53,319,318 types.
+The 398 types of order 24 and the two of order 48 are the only exceptions.}
+\newpage
+\chap{4}{AN ALGEBRAIC CLOSURE THEOREM}{The 56 types of holonomy order six}
+\noindent
+\ac{Proposition.} For each of these finite types, mark the vertices,
+choose an orientation and vary the lengths up to scale. If the real
+dimension is \(m\), the complex Zariski closure of the resulting locus
+in \(M_{0,r}\) has dimension \(\boldsymbol m\). It is proper. Realizations
+whose canonical covers admit a Belyi map are dense in every such locus.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Dimension \(m\)&0&1&2&3&4\\\midrule
+Types&8&16&17&11&4\\
+Among them with twelve equal defects&1&5&1&2&4\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+\textcolor{ink}{\textbf{1. Two classes of edges}}\quad
+The 56 maps use only rectangles and faces with angles \(60^\circ\)
+or \(120^\circ\). Sixteen include rectangles. In a development with one
+edge horizontal, directions are multiples of \(30^\circ\). Colour each
+edge by parity of this multiple. Holonomy makes this well defined.
+The nonrectangular faces are monochromatic, with integral closure
+equations in a triangular lattice basis. Rectangles alternate colours
+and equate opposite lengths. The length equations thus split into two
+rational systems.
+
+Their joint nullity is \(m+1\). Indeed the fixed spatial edge
+directions integrate whenever all faces close, since face boundaries
+generate the cycle space. Strict convexity at nonincident vertices
+is open. Cutting off small equilateral triangles at acute tips
+preserves parquet admissibility for these faces. Exact elimination gives
+the table and \(m<r-3\) in every case.
+
+\hd{2. Arithmetic periods}
+Put \(K=\QQ(\sqrt{-3})\). Choose rational
+lengths in the even class and \(\sqrt3\) times rational lengths in the
+odd class. Such solutions are dense. Since
+\(\sqrt3 e^{i\pi/6}\in K\), every developed edge lies in \(K\).
+After rescaling, all lie in \(\ZZ[e^{i\pi/3}]\). Integration of \(\omega\)
+then maps the cover to the corresponding elliptic curve. All lifted
+vertices map to zero, so all branching lies over zero. Quotienting the
+target by its order-six rotations gives a sphere with three branch
+values, of orders \(2,3,6\). The composite is a Belyi map [4,8].
+
+\hd{3. Dimension}
+In the primitive eigenspace, edge integrals are
+period coordinates with linear relations over \(K\). Relative and
+absolute cohomology agree there, since every lifted vertex has nontrivial
+stabilizer and the character is faithful. The complexified length
+space injects into this space of periods, as one recovers each length
+from its directed edge integral. By step 2 one can choose a basis
+with entries in \(K\). It contains a positive vector, hence has signature \((1,m)\).
+
+Monodromy preserves the lattice from integral cohomology extended to
+the Eisenstein integers. Its finite covolume implies finite index in
+the projective integral unitary group.
+The \(K\)-subspace gives a complex \(m\)-ball with arithmetic stabilizer.
+Its quotient maps algebraically into the ambient ball quotient by
+Baily--Borel and Borel [9], passing to torsion-free finite covers.
+The period map is algebraic and locally finite-to-one [5,9]. The preimage of the algebraic
+closure of the subball image therefore has dimension at most \(m\). Locally the length locus is
+open in a real form of the subball in projective coordinates, hence is
+Zariski dense there by holomorphic uniqueness. This gives equality.
+\(\square\)
+\newpage
+\chap{5}{ARITHMETIC EXAMPLES}{A Fermat quotient and four infinite series}
+\hd{A square pyramid inside the census}
+The only finite type with \(d>6\) and discrete ambient monodromy is
+\emph{No pentagon contacts 663}. Its four equilateral triangles force
+the rectangular base to be square. The apex has weight \(4/12\) and
+the four base vertices have weight \(5/12\). The axial quarter-turn
+acts conformally. Put its two fixed points at \(0,\infty\), with the
+apex at zero, and one base vertex at \(1\). The others must be
+\(i,-1,-i\). Therefore its canonical cover is
+\[
+             C\colon\quad y^{12}=z^4(z^4-1)^5,\qquad g(C)=15 .
+\]
+The map \(t=z^4\) has degree 48 on \(C\) and branches only over
+\(0,1,\infty\). This is a Belyi map. There is even an explicit
+degree-three quotient from the Fermat curve
+\[
+   u^{12}+v^{12}=1,\qquad
+   z=u^3,\quad y=\epsilon\,u v^5,\qquad \epsilon^{12}=-1.
+\]
+Substitution proves the equation. The function \(t=u^{12}\) has
+degree 144 upstairs. The quotient group acts by simultaneous
+multiplication of \(u,v\) by a cube root of unity.
+
+\hd{Complex multiplication}
+On the Fermat curve the holomorphic differentials
+\(u^{a-1}v^{b-12}\,du\) for \(a,b>0\), \(a+b<12\), have distinct
+characters of the two coordinate scalings by twelfth roots of unity.
+Their conjugates give the disjoint set with \(a+b>12\) and
+\(1\leq a,b\leq11\). Passing to the invariants of the order-three
+subgroup preserves multiplicity one. Thus the image of the rational
+group algebra of the scalings on \(H^1(C,\QQ)\) is a commutative
+semisimple algebra of dimension \(30=2g\) acting by rational
+endomorphisms of the Jacobian. This proves that \(\mathrm{Jac}(C)\)
+has complex multiplication.
+
+\hd{The four series}
+For \(n\geq3\), cutting across an antiprism gives
+\(2n\) new vertices of weight \(1/(2n)\) per cut. All retained old
+vertices have weight \(1/n\). Substitution into pages 2 and 3 gives
+the table. Brackets record repetition.
+\begin{center}
+\small\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llclc@{}}
+\toprule
+Series&Weights&\(d\)&Genus&Discrete for \(n\)\\\midrule
+Prism&\((1/n)^{[2n]}\)&\(n\)&\((n-1)^2\)&3, 4, 6\\
+Antiprism&\((1/n)^{[2n]}\)&\(n\)&\((n-1)^2\)&3, 4, 6\\
+End piece&\((1/n)^{[n]},(1/(2n))^{[2n]}\)&\(2n\)&\(3n^2-4n+1\)&3\\
+Middle piece&\((1/(2n))^{[4n]}\)&\(2n\)&\((2n-1)^2\)&3\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\noindent
+The uniform test reduces to \(2d/(d-2)\in\ZZ\). In the end piece
+the mixed pair requires \(2n/(2n-3)\in\ZZ\). Orders are unbounded.
+For axially symmetric prisms and antiprisms the two vertex orbits give
+the common model \(y^n=(z^n-1)(z^n-\lambda)\), \(\lambda\ne0,1\).
+\newpage
+\chap{6}{ALGEBRAIC COMBINATORICS}{Torus orbits behind the opening rules}
+\noindent
+The earlier dodecahedral construction encodes operations by order ideals
+with incompatibilities, leading to a union of Hibi varieties. Does this
+extend to the rest of the Atlas? The natural order on the other families
+suggests a different construction.
+
+\hd{A computation on 7,322 ordinary cores}
+Take families 2--11 and 13,
+covering 30,354,258 types. Fix a core and keep all sites labelled.
+A support is the subset of contacts that open. The supplied tests say
+that a support must meet certain sets, and that for each prescribed
+pair \(P,N\) it meets both or neither. After propagating mandatory
+intersections, the following models reproduce the tests.
+\begin{center}
+\small
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Model for labelled supports&Cores&Atlas types after symmetries\\\midrule
+Graph flows, free sites and required intersections&7,306&30,352,908\\
+Also requiring a pentagonal block&16&1,350\\\bottomrule
+\end{tabular*}
+\end{center}
+\noindent
+For a graph block, columns of a matrix \(B\) are \(e_i-e_j\) on at most
+six nodes, allowing repetitions. A free site is a zero column. The two
+sides of each cut must be met together. Thus each selected arc is on
+a selected directed cycle. Otherwise the nodes reachable from its head
+give a one-way cut. Adding cycle flows gives a positive flow on exactly
+the selected arcs.
+
+\hd{The obstruction}
+Six rotunda and ten wheel cores have a block on
+the five lines of the decagon, the root system \(H_2\). Among five sites
+in star order \(a,b,c,d,e\), the minimal nonempty supports are
+\(abc,bcd,cde,dea,eab\). A graph with one arc per site would make
+\(abc\) and \(eab\) directed triangles with a shared two-arc path.
+Then \(c,e\) would be parallel with the same orientation, impossible
+in \(cde\). The test uses only the cyclic order of the signed rays.
+Replacing the five consecutive representatives by \((1,j)\),
+\(0\le j\le4\), and their negatives preserves the supports.
+
+\hd{A toric model}
+Take the direct sum of the blocks and put
+\[
+       K=\{x\in\R^m_{\geq0}:Bx=0\},\qquad
+       X_K=\operatorname{Spec}\CC[K\cap\ZZ^m].
+\]
+Distinct supports are precisely the relative interiors of distinct
+faces of \(K\), hence index torus orbits of \(X_K\). A required
+intersection removes the orbits in a coordinate face, a closed subset.
+The finite symmetry group acts on the index set. Rationalizing the
+pentagonal rays preserves this order and need not preserve lengths.
+
+\hd{Why order ideals stop here}
+Of the 7,322 labelled posets, 6,623
+are Boolean, 383 have no least element and 316 have an atom below a
+join of other atoms. Unions are joins and a greatest element always
+exists. An ideal model with incompatible pairs and a greatest ideal
+would have no incompatible pairs, hence would be distributive.
+The last two classes rule this out.
+\newpage
+\chap{7}{FINITE GROUPS AND ARITHMETIC}{A golden-ratio involution across three families}
+\noindent
+The icosahedron has six axes through opposite vertices. Its 30 edges
+can be labelled by the 30 ordered pairs of distinct axes, with rotations
+acting by relabelling and central inversion reversing arrows. These
+labels also work for the edges of the dual dodecahedron. Here is the
+labelling used for the calculations. A cell in row \(i\), column \(j\)
+gives the original icosahedral edge corresponding to \(i\to j\).
+\begin{center}
+\small
+\begin{tabular}{c@{\quad}cccccc}
+\toprule
+&0&1&2&3&4&5\\\midrule
+0&--&7B&13&28&5A&46\\
+1&24&--&89&57&06&3B\\
+2&6A&05&--&49&38&17\\
+3&5B&48&07&--&12&9A\\
+4&18&39&56&AB&--&02\\
+5&37&26&4A&01&9B&--\\
+\bottomrule
+\end{tabular}
+\qquad
+\begin{minipage}{.47\linewidth}
+Write \(\varphi=(1+\sqrt5)/2\). Take the cyclic left shifts of
+\((0,1,\varphi)\), then those of \((0,1,-\varphi)\). They label
+axes \(0,\ldots,5\). The opposite vertices are respectively
+\(9,\mathrm A,\mathrm B,6,7,8\).
+\end{minipage}
+\end{center}
+
+\hd{The arithmetic operation}
+Conjugate \(\sqrt5\) to \(-\sqrt5\), then
+swap the last two coordinates. Up to scale the six lines return with
+permutation \(\tau=(0\,3)(1\,5)(2\,4)\). Identify
+\((\infty,0,1,2,3,4)\) on \(\PP^1(\FF_5)\) with axes
+\((0,1,2,3,5,4)\). The geometric action on axes is
+\(\mathrm{PSL}_2(\FF_5)\). The permutation \(\tau\) lies in the
+other coset of \(\mathrm{PGL}_2(\FF_5)\). It normalizes the geometric
+group and commutes with arrow reversal. Hence it acts on pattern orbits.
+
+\hd{Three applications}
+Free bevel sets are arbitrary arrow sets. When all
+twelve vertices of the icosahedron are cut the possible openings are exactly the
+supports of nonnegative circulations [7]. They index faces of the
+Birkhoff polytope \(B_6\) containing the identity. Indeed the off-diagonal
+entries of a tangent vector there are flows, and the diagonal entries
+are minus the row outflows. Marking and deleting one isolated axis
+gives \(B_5\) for intact unshifted rotundas. Use a nonsquare coset
+representative fixing that axis, for example \(x\mapsto 2x\) at infinity.
+\begin{center}
+\small
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Subset&Types&Fixed&Exchanged pairs\\\midrule
+Free bevels on the truncated dodecahedron&8,972,888&24,784&4,474,052\\
+All twelve icosahedral cuts&6,170,724&19,250&3,075,737\\
+Intact unshifted rotundas, per join&29,626&18&14,804\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\noindent
+For geometric symmetry group \(G\) including reversal, the fixed-orbit
+count is \(|G|^{-1}\sum_{g\in G}|\mathrm{Fix}(\tau g)|\), by averaging
+the permutation action. The conjugation acts on the marked axes.
+It gives no automatic Galois correspondence between the resulting
+solids or their algebraic curves.
+\newpage
+\chap{8}{A WORKED PAIR}{Equal deformation cones, different area forms}
+\noindent
+Icosahedral cuts \ac{4,208,103} and \ac{4,208,104} open three contacts
+each. Page 7 sends the directed triangle on \(3,4,5\) to that on
+\(0,1,2\). In the original icosahedron the first set bounds a face
+and the second consists of three disjoint edges.
+\begin{center}
+\begin{tikzpicture}[scale=.88,>=Stealth,line width=.9pt,
+ every node/.style={font=\small}]
+\foreach \x/\a/\b/\c/\p/\q/\r in {0/3/4/5/12/02/01,7.5/0/2/1/13/05/24}{
+\begin{scope}[xshift=\x cm]
+\node (a) at (0,1.28) {\bfseries\a};
+\node (b) at (-1.35,0) {\bfseries\b};
+\node (c) at (1.35,0) {\bfseries\c};
+\draw[->,sea] (a)-- node[above left,ink]{\p} (b);
+\draw[->,sea] (b)-- node[below,ink]{\q} (c);
+\draw[->,sea] (c)-- node[above right,ink]{\r} (a);
+\end{scope}}
+\draw[->,amber] (2.4,.55)--node[above]{\(\tau\)} (5.1,.55);
+\node[ink] at (0,-.78){16 triangles, 3 trapezoids, 1 hexagon};
+\node[ink] at (7.5,-.78){14 triangles, 6 trapezoids};
+\end{tikzpicture}
+\end{center}
+\noindent
+Both have twelve pentagons, 27 defects of \(1/15\) and six of \(1/30\).
+Both covers have genus 436. The different face degrees already exclude
+Galois conjugacy of the usual dessins of the two maps.
+
+\hd{An exact linear equivalence}
+A flow around a directed triangle
+has a common opening length \(z\). For each original triangular face
+\(f\), let \(t_f\) be the shortest of its three remaining old sides.
+With just one opening the opposite side has length \(t_f+z\), the
+others \(t_f\). With three openings all old sides have length \(t_f\).
+These are the closure equations of the truncated triangle.
+
+In the first body only pentagons \(7,6,8\) receive an extra length
+\(z\), on sides labelled \(017,026,128\) respectively. In the second
+body each of these additions moves to the two adjacent sides. In
+cyclic order the triples of labels are
+\[
+       (057,017,137),\qquad(056,026,246),\qquad(138,128,248).
+\]
+Consecutive unit directions of an equiangular pentagon satisfy
+\(u_{j-1}+u_{j+1}=\varphi^{-1}u_j\). Thus keeping every \(t_f\)
+and setting \(\boxed{z_{104}=\varphi z_{103}}\) identifies the
+pentagon equations and the positivity inequalities exactly. The
+equations have rank 16 in 21 variables. Both cones have dimension
+five and the map fixes their common four-dimensional face \(z=0\).
+
+\hd{What changes}
+Write \(X=t_{012}\), \(Y=t_{017}+t_{026}+t_{128}\)
+and \(z=z_{103}\). Put
+\(W=\sum t_f\) over the six outer labels of the triples above.
+Projecting the closure equations of pentagons \(0,1,2\) on the
+directions of their \(012\) sides gives
+\(\varphi W=6X+2(\varphi-1)Y\). The area of a remnant is
+\(\sqrt3/4\) times \(t^2,(t+z)^2-z^2\) or
+\((t+2z)^2-3z^2\) for zero, one or three openings of length \(z\).
+Eliminating \(W\) and summing polygon areas gives
+\[
+ A_{104}-A_{103}=
+ \varphi\sin(72^\circ)\,z\left(Y+\tfrac32 z\right)
+ +\frac{\sqrt3}{4}z\bigl(8X+(4\varphi-6)Y-z\bigr).
+\]
+The first term comes from the pentagons and the second from the
+triangular remnants. The coefficients of \(Xz,Yz,z^2\) in the sum
+are all positive. The map preserves the face lattice but fails to
+preserve area even up to a constant factor.
+\newpage
+\chap{9}{RESEARCH PROGRAMME}{Which loci are algebraically special?}
+\hd{First project}
+Work with the \ac{thirteen finite types} having
+twelve equal defects of \(1/6\). They are the uncut icosahedron,
+eleven types without pentagon contacts and two in family 13.
+They give genus-25 covers over one complex 9-ball quotient with
+period coordinates defined using the Eisenstein field \(\QQ(\sqrt{-3})\).
+Four of these have closures of dimension four by page 4. They are
+numbers 664, 666, 673 and 684 in family 9. Do their four complex
+balls become equivalent under the integral unitary group? Compute
+the integral Hermitian forms on the intersections of the period
+subspaces with the Eisenstein lattice. The discriminants and the
+orthogonal complements can distinguish their orbits.
+
+\hd{A second project}
+For the fully cut icosahedron, build the graph of
+degenerations by shrinking openings. At an ordinary contact two
+defects of \(1/30\) merge to one of \(1/15\). For a fixed directed
+cycle all the opening lengths are tied when only that cycle is open.
+Thus whole sets of collisions can be forced to occur together.
+Which of the 3,075,737 pairs on page 7 admit a linear equivalence
+of closed length cones fixing the unopened face, as on page 8?
+When do the corresponding area forms agree up to scale?
+
+\hd{Scope and verification}
+The counts use the completed Atlas and
+its admissibility and symmetry tables [7]. They are relative to that
+classification. No independent geometric completeness claim is made.
+The companion files reproduce the calculations.
+\par\smallskip
+{\small
+\noindent\texttt{parquet\_holonomy.js} uses integral defects in units of
+\(1/240\) of a turn. In family 1, corner labels are recovered from
+the displayed meshes with a \(10^{-6}\) tolerance in the label. Each
+free bevel replaces two defects \(1/30\) by four of \(1/60\). The
+script checks a representative of every nonempty bevel count block.
+For families 2--5 it uses the fully opened mesh, the local merger above
+and the orbit counts by number opened, checking the least opening
+count as well. It reads the last 56,142 maps individually.
+All thirteen totals and the differential orders are checked.
+
+\noindent\texttt{parquet\_atlas\_opening\_blocks.py} compares signed
+cuts and supports.\par
+\noindent\texttt{parquet\_icosahedral\_involution.py}
+checks the group, rank and orbit counts.\par
+\noindent\texttt{parquet\_pair\_cones.py} verifies the two systems and the area
+formula exactly.}
+
+\hd{Sources and further reading}\par
+{\small\setlength{\parskip}{2pt}
+\newcommand{\refitem}[2]{\par\noindent\hangindent=1.65em\hangafter=1\makebox[1.65em][l]{[#1]}#2}
+\refitem{1}{V. Hoskins, \href{https://www.math.ru.nl/~vhoskins/SurveyModuliGIT.pdf\#page=18}{\emph{Moduli spaces and geometric invariant theory}}, binary forms.}
+\refitem{2}{F. Fillastre and I. Izmestiev, \arx{1702.02114}{A remark on spaces of flat metrics with cone singularities of constant sign curvatures}, Theorem 1.2 and \S1.1.}
+\refitem{3}{M. Bainbridge, D. Chen, Q. Gendron, S. Grushevsky and M. M\"oller,
+\arx{1610.09238}{Strata of \(k\)-differentials}, \S2.}
+\refitem{4}{W. P. Thurston, \arx{math/9801088}{Shapes of polyhedra and triangulations of the sphere}.}
+\refitem{5}{C. Yu and Z. Zheng, \arx{2411.09682}{Commensurability among Deligne--Mostow monodromy groups}, \S\S2.3 and 6.3, Table 2 and Remark 9.1.}
+\refitem{6}{T. Biedl, A. Lubiw and M. Spriggs, \href{https://cs.uwaterloo.ca/~alubiw/papers/cauchy.pdf}{\emph{Cauchy's theorem and edge lengths of convex polyhedra}}.}
+\refitem{7}{Parquet Atlas, \emph{Classification of 53,319,718 types}, the distributed maps and tables, and the project notes on dodecahedra, rotundas and midpoint cuts.}
+\refitem{8}{I. Seidel, \href{https://people.math.harvard.edu/~ctm/home/text/class/harvard/213b/26/html/home/notes/belyi.pdf}{\emph{A proof of Belyi's theorem}}.}
+\refitem{9}{J. S. Milne, \href{https://www.jmilne.org/math/articles/2005aX.pdf\#page=39}{\emph{Introduction to Shimura varieties}}, Theorems 3.12 and 3.14.}
+}
+\end{document}
+

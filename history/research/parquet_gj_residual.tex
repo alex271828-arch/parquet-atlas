@@ -1,0 +1,914 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[hmargin=.95in,vmargin=.89in]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title[Large equiangular facets]{Divisibility by four for large equiangular facets\\in the residual parquet classification}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+\raggedbottom
+\begin{abstract}
+For the residual face menu of pass \(B\), the only equiangular facet
+sizes above 12 outside the four infinite families are 16 and 20.
+Both occur. The evenness of a half-length cycle supplies one
+obstruction. A separate dihedral argument handles quadrivalent
+belts with a skew upper rim.
+\end{abstract}
+
+A letter \(j\) denotes the interior angle \(\alpha_j=\pi-2\pi/j\).
+A word records angles cyclically, up to reversal. Throughout, the faces
+are the maximal facets of a three-dimensional convex polyhedron.
+The allowed words are all equiangular words \(j^j\) and
+\[
+ B=(3,6,6,6,6),\qquad Z=(3,3,6,6),\qquad A=(3,6,3,6).
+\]
+The four exceptional families are prisms, antiprisms and the types
+obtained by cutting one or both ends off an antiprism parallel to its bases
+\cite{pr}. Family membership concerns the incidences and face words.
+In particular no length normalization on a proposed parquet representative
+is assumed.
+
+\begin{theorem}\label{th:main}
+Outside the four exceptional families, a facet of word \(n^n\)
+with \(n>12\) has \(n=16\) or \(n=20\). Both possibilities occur
+in the residual menu.
+\end{theorem}
+
+The proof follows the large-face method of Gr\"unbaum and Johnson
+\cite[Lemma~1]{gj}. In their regular-faced setting a \(60^\circ\)
+corner identifies a triangle. In this menu four different face
+words have such a corner. Equality of the dihedral along an edge
+carries information to its far end before any conclusion about
+the shapes of the adjacent faces is needed.
+
+Sections~1--4 bound the largest label and exclude odd \(n\ge13\).
+Section~5 excludes \(14\) and \(18\), even in the presence of a
+larger face. The half-length cycle appears in the trivalent case
+of that section. With four faces at each base vertex the two
+alternating folds alone give only \(2\mid n\).
+
+\section{Propagation at the original rim}
+Write \(c_j=\cos\alpha_j\) and
+\(s_j=\sin\alpha_j\). Let \(N\) have word \(n^n\), \(n\ge13\).
+At a trivalent vertex write \(D(i,j;k)\) for the interior fold on
+the edge between sectors \(i,j\) when the third sector is \(k\).
+The spherical cosine rule gives
+\[
+ \cos D(i,j;k)=\frac{c_k-c_i c_j}{s_i s_j}.
+\]
+An arbitrary spherical vertex link is a strictly convex polygon in an
+open hemisphere. In particular each side is shorter than the sum of the
+others and its perimeter is less than \(2\pi\). Applied to the rim these
+inequalities bound the sum of the other sectors strictly between
+\(\alpha_n\) and \(2\pi-\alpha_n\). The only possible other sectors are
+\((3,k)\) with \(k\ge5\), \((4,4)\), \((4,5)\), and \((3,3,3)\), with
+the restrictions from those strict bounds understood. For \(n\ge22\)
+only \((3,5),(3,6),(3,7),(3,8),(4,4),(3,3,3)\) remain, since
+\(2\pi-\alpha_n\le180^\circ+360^\circ/22<198^\circ
+=\alpha_4+\alpha_5<\alpha_3+\alpha_9\). For \(n\ge24\) the pair
+\((3,8)\) drops out as well:
+\(2\pi-\alpha_n\le180^\circ+360^\circ/24=195^\circ
+=\alpha_3+\alpha_8<\alpha_4+\alpha_5\). For \(n\ge30\) one also has
+\(\alpha_3+\alpha_5=168^\circ\le\alpha_n\), ruling out \((3,5)\).
+
+Here is a precise version of the convexity check at a quadrivalent
+corner. In cyclic order take a spherical link \(X,U,V,Y\) with
+\(XU=UV=VY=b=\pi/3\), \(YX=\alpha_n\), and let
+\(\theta=\angle YXU\). Since \(YU<2b\), the spherical cosine rule
+gives \(c_6<c_n c_3+s_n s_3\cos\theta\). Prolong \(XU\) to \(W\)
+with \(UW=b\). Convexity along diagonal \(YU\) gives
+\(\angle YUV<\pi-\angle XUY=\angle YUW\). Thus \(YW>YV=b\)
+by the cosine rule at \(U\). Applying it instead at \(X\) gives
+\(c_n c_6+s_n s_6\cos\theta<c_3\). Together these say
+\[
+ c_6<c_n c_3+s_n s_3\cos\theta<c_n+\tfrac12.                 \tag{*}
+\]
+If a pair of the three \(b\)-sectors is obtained by splitting one
+coplanar \(2b\)-sector, exactly one inequality is an equality.
+The links for which the two endpoints are actual convex corners of
+a \(3,3,3\) fan satisfy both inequalities strictly.
+
+Suppose a trivalent rim corner has other sectors \((3,k)\), \(k\ne6\).
+The \(k\)-face is equiangular. The corner at the other end of its rim
+edge must again have third sector 3, by equality of the fold there.
+Across the other rim edge, which begins with sector 3, the fold is
+\(D(n,3;k)\). If this face ends with sector 3 then a quadrivalent
+corner would give \(c_k\) strictly between \(c_6\) and
+\(c_n+1/2<c_5\) by (*), which is impossible. Hence the corner
+is trivalent with third sector \(k\). If this face ends with sector
+6 then the corner must be trivalent with third sector 3. Matching
+\(D(n,3;k)=D(n,6;3)\) would give \(c_k=c_n+1/2\), strictly between
+\(c_6\) and \(c_5\). Thus the rim edge sectors alternate strictly
+between \(3\) and \(k\). This precludes odd \(n\). Likewise a
+\((4,5)\) pair propagates all around since both faces are equiangular,
+all corners containing 4 or 5 are trivalent, and a known fold
+determines the third sector. This too requires even \(n\).
+
+For every even \(n\ge22\) the alternating case \((3,7)\) is impossible.
+Take a panel between the two heptagons. Its basal labels are
+\(3,3\), so it is an equilateral triangle or an isosceles trapezoid
+of word \((3,3,6,6)\). In the triangle case both heptagons meet at
+the apex. The known three sectors \(3,7,7\) have sum greater than
+\(300^\circ\), so that apex must be trivalent. The same heptagon--triangle
+edge would have third sector 7 at the apex and \(n\) below, impossible.
+In the trapezoid case the far end of a triangle-direction slant has
+known sectors \(7,6\) and the same fold \(D(7,3;n)\). The remaining
+angle budget is less than \(112^\circ\), hence there can be only one
+additional sector, at most \(108^\circ\). Its cosine would have to be
+\(c_n-c_7<c_5\), since \(c_{22}<c_5+c_7\). For the last strict
+comparison the elementary enclosures \(c_{22}<-0.95\),
+\(c_7>-0.63\), \(c_5>-0.32\) suffice (for example from the
+alternating cosine series). This excludes the trapezoid.
+
+The same two panels exclude \((3,8)\). The triangle apex has sectors
+\(3,8,8\), totaling \(330^\circ\), forcing a trivalent apex; its
+ascending-edge fold would require \(n=8\). At a trapezoid end the
+sectors \(6,8\) leave less than \(105^\circ\), so only one sector,
+at most \(90^\circ\), can fill the gap. But the gap has cosine
+\(c_n-c_8<0\).
+
+A \((4,4)\) corner propagates by the equal-fold test to give a ring
+of rectangles. Their nonbasal edges are normal to \(N\), since each
+is perpendicular to two consecutive sides of \(N\), and have equal
+heights by going around the rectangles. The opposite sides form a
+translated copy of \(N\). If there is a further cap, every rim vertex
+has at least two upper sectors. Indeed one upper sector would place the
+two noncollinear horizontal rim edges in one supporting plane and close
+the entire rim. The upper angle sum exceeds \(\alpha_n\) by the strict
+spherical polygon inequality applied in the cap (the section has rim
+angle \(\alpha_n\)), and is below \(180^\circ\) because the two
+rectangles already contribute \(180^\circ\). For \(n\ge13\) only
+\((3,5)\) can qualify, and for \(n\ge30\) even this sum is too small.
+The labels 3 and 5 cannot belong to the same face in the given
+alphabet, so this cap would require an even rim. Thus for odd
+\(n\ge13\) or any \(n\ge30\) the rectangle case is a prism.
+
+In all remaining cases the other sectors are \((3,6)\) or \((3,3,3)\).
+In the former case split the \(120^\circ\) angle into two coplanar
+\(60^\circ\) sectors in the link. All links now have sides
+\((\alpha_n,b,b,b)\). A fold \(\theta\) at \(X\) determines the fold at
+\(Y\) uniquely: SAS fixes triangle \(XYU\), and the remaining vertex
+\(V\) is at distance \(b\) from \(Y,U\) on the opposite side of diagonal
+\(YU\) from \(X\) (or on the diagonal when \(YU=2b\)).
+Reflection interchanging the ends of the base shows that the map on
+folds is an involution. Successive rim folds therefore have period
+dividing two. A genuine quadrivalent corner has both values in the open
+fold interval (*); at a trivalent corner the two are its distinct
+endpoints \(D(n,3;6)\) and \(D(n,6;3)\). Hence a rim cannot mix
+trivalent and quadrivalent corners. A pure trivalent rim alternates
+between panels with two basal 3's and panels with two basal 6's, so its
+length is even.
+
+On an odd quadrivalent rim the folds at \(X,Y\) are equal, so the
+whole spherical link is invariant under the reflection that exchanges
+\(X,Y\) and \(U,V\). This symmetric convex link is unique. For an
+explicit check, put
+\(X=(\cos a,\sin a,0),Y=(\cos a,-\sin a,0)\) on the unit sphere with
+\(a=\alpha_n/2\). Then \(U=(u,1/2,w),V=(u,-1/2,w)\) in the symmetric
+convex order, \(w>0\) after orienting the hemisphere. The equation
+\(X\cdot U=\tfrac12\) fixes \(u\), and unit length fixes \(w\).
+(The opposite choice of signs on the second coordinates interlaces the
+two symmetric pairs and violates convexity.) The regular \(n\)-antiprism
+provides such a link. Thus all its directions and folds at the rim
+occur in the actual collar, regardless of the side lengths of \(N\).
+\section{Trivalent belts and planar caps}
+
+Here and below \(d(a,b;j)=\cos D(a,b;j)\), where \(D\) is the
+interior dihedral of Section~1. All fold comparisons can therefore
+be made from the face angles alone at a trivalent endpoint.
+\paragraph{Pentagons on a planar section.}
+Suppose a convex upper disk has an equiangular \(k\)-gonal section as
+base, with \(k\ge12\), and exactly one \(3\) and one \(5\) at each base
+vertex above the section. The sector \(5\) belongs to an equiangular
+pentagon. Every other basal edge has a face with \(3\) at both ends.
+Consequently \(k\) is even, and the latter faces are triangles or
+\((3,3,6,6)\) trapezoids.
+
+Consider first a trapezoid. At one end of its slant side the two
+incident angles are \(\alpha_3,\alpha_5\) with dihedral cosine
+\(d(3,5;k)\). At the far end they are \(\alpha_6,\alpha_5\).
+The two rays there bounding this pair of sectors make an angle \(\beta\)
+satisfying
+\[
+ \cos\beta=c_6c_5+s_6s_5d(3,5;k)=c_k-c_5.
+\]
+As \(k>10\), this is less than \(-1/2\), so \(\beta>120^\circ\).
+The sum of all the remaining sectors is less than \(132^\circ\).
+If there were two, their only possible sum below \(132^\circ\) would
+be \(120^\circ\), too small to span \(\beta\). Thus the remaining
+sector is single. Its only possible label is \(7\), implying
+\(c_k=c_7+c_5\). Strictly \(c_{18}<c_7+c_5<c_{16}\), which excludes
+even \(k\). For instance the three quantities lie respectively in
+\((-941,-938)/1000,(-934,-931)/1000,(-925,-922)/1000\);
+these rational bounds follow by the alternating cosine series through
+degree eight with remainder bounded by \(x^{10}/10!\) at
+\(x=2\pi/j\), using \(333/106<\pi<355/113\).
+
+If the face is a triangle, its two neighbors at the apex are distinct
+pentagons. Use triangle-plane unit rays
+\(a_\pm=(\cos30^\circ,\pm\sin30^\circ,0)\) toward the basal vertices.
+The next outgoing rays on the pentagons are mirror images. Their
+components perpendicular to the angle bisector in the triangle plane
+are \(\pm(c_5/2-s_5s_3d(3,5;k))=\pm(c_5-c_k)\). This follows
+by resolving each unit ray into components along \(a_\pm\) and
+perpendicular to it in the pentagon plane. Their angle \(\gamma\)
+therefore has \(\sin(\gamma/2)=c_5-c_k>1/2\).
+The three known sectors at the apex sum to \(276^\circ\).
+They could close directly only if these rays coincided, and the only
+sector small enough to add is \(60^\circ\), which cannot span
+\(\gamma\). This excludes the disk.
+
+\paragraph{The \(3,6\) belt.}
+Suppose now that all the vertices of an equiangular \(n\)-gonal
+facet \(N\), \(n\ge24\), have star \((n,3,6)\).
+The dihedral cosines along its adjacent edges are
+\(d(n,3;6)=-\tan(\pi/n)/\sqrt3\) and
+\(d(n,6;3)=\tan(\pi/n)/\sqrt3\).
+They are distinct, so an edge has the same sector at both ends.
+The sides alternate. Denote the \(m=n/2\) faces having a \(3,3\)
+base by \(P_i\) and the intervening faces having a \(6,6\) base
+by \(R_i\). Each \(P_i\) is a triangle or a trapezoid.
+At every spoke between a \(P\) and an \(R\) the common dihedral
+cosine is \(d=d(3,6;n)=(c_n+1/4)/(3/4)\).
+
+We show that at the far end of every spoke the corner of \(R\) is
+\(3\). If \(P\) is a trapezoid and the corner of \(R\) there were
+\(6\), the two \(120^\circ\) sectors would span an angle
+\(\arccos(c_n+1/2)>108^\circ\); the remaining sum is less than
+\(120^\circ\). Only one sector fits, of at most \(108^\circ\).
+If \(P\) is a triangle and both neighboring \(R\) corners at its apex
+are \(6\), their \(300^\circ\) total with the triangle leaves no
+room for a fourth face. The trihedral spoke dihedral would then give
+\(d(3,6;6)=d(3,6;n)\), impossible.
+If one \(R\) corner is \(3\) and the other \(6\), let \(\gamma\) be
+the angle between their outgoing rays. In the same coordinates
+\(a_\pm\) as above, the two rays have equal normal components
+because \(s_3=s_6\) and both dihedrals are the same. Their differences
+in the two in-plane components, up to sign, are
+\[
+ (c_3-c_6)\cos30^\circ=\sqrt3/2,
+ \qquad (c_3+c_6)/2-2s_3^2 d=-1/2-2c_n.
+\]
+It follows that
+\[
+  4\sin^2(\gamma/2)=3/4+(1/2+2c_n)^2>4\sin^2(54^\circ).
+\]
+For the strict inequality it suffices to use
+\(c_n\le c_{24}<-0.96\) and \(4\sin^2(54^\circ)=(3+\sqrt5)/2\).
+The remaining sum is less than \(120^\circ\), so no remaining sector
+can fill this gap. This proves the claim about the spokes. Each \(R_i\)
+now has four consecutive corners \(3,6,6,3\). The residual menu
+forces it to be a \((3,3,6,6)\) trapezoid.
+
+Take \(N\) as the horizontal base. The upper edge of each \(R_i\)
+is parallel to its lower edge. The intervening \(P_i\) joins two
+successive such upper edges at its apex, or by its own horizontal
+upper edge. All these edges therefore form a single horizontal rim.
+Its directions are the cyclic directions of the original \(n\)-gon
+with the direction of each triangular \(P_i\) omitted. Its exterior
+turns are positive and sum to one turn. It bounds the convex planar
+section, as each carrying lateral plane imposes the supporting
+half-plane on its side. At a triangle apex the section angle is
+\(\alpha_m\), and at each endpoint of the upper edge of a trapezoidal
+\(P_i\) it is \(\alpha_n\). In both cases the sectors below the rim
+sum to \(180^\circ\).
+
+If an upper disk continues beyond the rim, there must be at least two
+upper sectors at every rim vertex. A single face containing both rim
+edges there would be the horizontal supporting facet. Closing this
+upper disk by its planar base shows that its upper sector sum is
+strictly larger than the section angle and strictly smaller than
+\(180^\circ\). Since \(m\ge12\), every section angle is at least
+\(150^\circ\). Only \((3,5)\) can meet these inequalities.
+In particular the label on each upper edge is constant at its two
+ends, since the pentagon is equiangular and only a pentagon has a
+\(5\) in this menu. Let \(x\) be the section angle at one end, and
+\(a,b\) the two upper labels. The cosine of the dihedral along the
+edge with sector \(a\) equals
+\[
+  \frac{c_b-c_a\cos x}{s_a\sin x}.
+\]
+It is strictly increasing for \(150^\circ\le x<180^\circ\) for either
+ordering of \(3,5\), since its derivative has the sign of
+\(c_a-c_b\cos x>0\). Equality of the dihedral at both ends thus
+forces all section angles equal. The pentagon argument above now
+excludes this upper disk.
+
+If the section is itself the closing facet, it too has equal angles:
+a mixed word of the residual menu cannot contain \(m\ge12\) or
+\(n\ge24\). Hence all \(P_i\) are triangles or all are trapezoids.
+In the first case the two end facets have \(2m\) and \(m\) sides,
+and the alternating lateral faces are triangles and trapezoids.
+In the second case both ends have \(2m\) sides and all lateral
+faces are trapezoids, in alternating orientations. Their incidences
+and angle words are precisely the one-cut and two-cut parallel
+sections of an \(m\)-antiprism, respectively. This identifies
+the types independently of any equality of original side lengths.
+
+\paragraph{The additional case \(n=22\).}
+The spoke tests, the forced trapezoids \(R_i\) and the formation of
+the horizontal section apply without a change of geometry. In the
+one bound that used \(c_{24}\), substitute \(c_{22}<-0.95\) to obtain
+\(3/4+(1/2+2c_{22})^2>2.71>(3+\sqrt5)/2\). The section angles
+are now \(\alpha_{11}\) and \(\alpha_{22}\). At a vertex of angle
+\(\alpha_{11}\) the two possible upper pairs are \((3,4)\) and
+\((3,5)\). At one of angle \(\alpha_{22}\) only \((3,5)\) fits.
+Every upper rim edge carries the same label at its ends since this
+list contains no \(6\) and the faces with a \(4\) or \(5\) are
+equiangular. Suppose that an edge joins two distinct section angles.
+A shared \(4\) is impossible. For a shared \(5\), or a shared \(3\)
+with opposite label \(5\) at both ends, strict monotonicity of the
+fold cosine in the section angle again gives a contradiction. Its
+derivative has positive numerator \(c_a-c_b\cos x\) for either order
+of \(3,5\) throughout \([\alpha_{11},\alpha_{22}]\).
+The only remaining comparison is along a shared \(3\) with the
+opposite labels \(4\) at \(\alpha_{11}\) and \(5\) at \(\alpha_{22}\).
+The respective fold cosines lie in disjoint intervals,
+\[
+ .89<d(11,3;4)<.91,\qquad .69<d(22,3;5)<.71,
+\]
+by the same rational trigonometric enclosures as above.
+Consequently such a cap requires a uniform section angle. If all
+angles are \(\alpha_{11}\), the boundary has odd length 11, while at
+each vertex exactly one edge carries a \(3\): the edges carrying a
+\(3\) would be a perfect matching of an odd cycle. If all angles are
+\(\alpha_{22}\), the pentagon argument for \(k=22\) rules out the
+cap. Closing by the section itself again gives precisely a clipped
+antiprism type. The other trivalent belts at \(n=22\) are settled by
+the \((3,7),(3,8)\) spoke tests, the pentagon argument for \((3,5)\)
+and the rectangle ring. Its only possible further cap has \((3,5)\)
+above every vertex, already excluded for \(k=22\).
+\section{Quadrivalent belts around a largest face}
+Take a face \(N\) of size \(n\ge13\) with link \((n,3,3,3)\) at
+every corner. Put \(t=\pi/n\). We establish formulas for the directions
+around this belt, even when its side panels have unequal lengths.
+At a vertex of \(N\), label the spherical link in order \(p,a,b,q\), so that
+\(pa=ab=bq=\pi/3\) and \(qp=\alpha_n\). Write \(x=\angle qpa\).
+Strict convexity gives \(qa<2\pi/3\). Extend the great-circle arc
+\(pa\) through \(a\) to \(z\) with \(az=\pi/3\). The diagonal
+\(aq\) is inside the angle \(pab\), and \(az\) is opposite to \(ap\).
+Consequently \(\angle qaz>\angle qab\), whence \(qz>qb=\pi/3\).
+Applying the spherical cosine law at \(p\) first to \(qa\) and then to
+\(qz\) gives
+\[
+            -\frac{\tan t}{\sqrt3}<\cos x<
+             \frac{\tan t}{\sqrt3}.
+\]
+The other endpoint fold \(y=\angle pqb\) is determined by \(x\).
+Indeed \(p,a,q\) are determined up to isometry, and \(b\) is the
+intersection of the two spherical circles of radius \(\pi/3\) about
+\(a,q\) on the side of their diagonal opposite to \(p\).
+Reversing the link interchanges \(x,y\). In particular the folds of
+successive side panels of \(N\) alternate \(x,y,x,y,\ldots\), with
+equality forced when \(n\) is odd.
+
+For the following angle calculation make an auxiliary regular unit-edge
+\(n\)-gon in the plane. Its side directions agree with those of \(N\)
+after a rotation. Erect a unit equilateral triangle at each edge, on
+the side of the solid, using the fold of the actual panel. Call its
+apex \(V_i\) and its fold \(x_i\). At a base vertex the two unit rays
+to the neighboring apices make angle \(\pi/3\), as in the actual
+middle panel. Thus \(|V_i-V_{i+1}|=1\), and the virtual middle
+triangle has precisely that panel's directions. This calculation
+uses no assumption on the lengths of the given face or panels.
+
+The apices lie on the vertical planes bisecting their respective
+base edges. Their horizontal radii are
+\[
+ r_i=\tfrac12\cot t-\tfrac{\sqrt3}{2}\cos x_i,
+ \qquad \cot(2t)<r_i<1/\sin(2t).
+\]
+The two neighbors of \(V_i\) have equal radii and equal heights, so
+the chord between them has length \(2r_{i-1}\sin(2t)\). Therefore
+\(\beta_i=\angle V_{i-1}V_iV_{i+1}\) satisfies
+\[
+ \sin(\beta_i/2)=r_{i-1}\sin(2t),\qquad
+                    \pi-4t<\beta_i<\pi.
+\]
+Let \(\omega_i\) be the fold between the triangle on base edge \(i\)
+and either flanking middle triangle. The two folds are equal by
+reflection in the median plane. Here is a direct computation of
+\(\omega_i\). In an orthonormal frame in the base-edge triangle
+centered at \(V_i\), take the first coordinate parallel to the base edge
+and the right base vertex at \(u=(1/2,-\sqrt3/2,0)\). Developed flat
+across the ray \(u\), the unit ray to \(V_{i+1}\) is \((1,0,0)\).
+Folding through \(\pi-\omega_i\) about \(u\) gives it first coordinate
+\(1/4-(3/4)\cos\omega_i\). By the mirror symmetry of the two rays
+to the neighboring apices this is \(\sin(\beta_i/2)\).
+
+Now take the actual far endpoint of a rising edge shared by the
+side panel on edge \(i\) and its flanking middle panel. Their sectors
+there have labels \(h,k\in\{3,6\}\), since both faces have a
+\(3\) at the near endpoint. Let \(\delta_{hk}\) be the angle between
+the two other edge rays of these sectors. The hinge has the same
+fold \(\omega_i\) along its whole length. Consequently
+\[
+ \cos\delta_{hk}=c_h c_k+
+       \sin(\alpha_h)\sin(\alpha_k)\cos\omega_i,
+ \qquad
+ \delta_{36}=\tfrac\pi2+\tfrac{\beta_i}2>\alpha_n,
+ \qquad
+ \cos\delta_{66}=\tfrac12-\sin(\beta_i/2).
+\]
+
+It remains to compare the two possible apex angles with
+\(\alpha_n\). A fixed fold \(x=y\) gives one circle of apices with
+successive chord length one. Its radius is \(R=1/(2\sin t)\),
+which determines the fixed fold uniquely. In the unequal case the
+two folds straddle that fixed value. Indeed the
+admissible folds form precisely the open interval already displayed.
+For a fold in that interval, writing \(\ell=qa\), the inequality
+\(0<\ell<2\pi/3\) gives a unique circle intersection \(b\) opposite
+\(p\). Then \(qz>qb\) gives strict convexity at \(a\).
+At \(q\), both angles on either side of the diagonal are acute:
+the numerators of their cosine-law expressions are
+\(1/2-\cos(\alpha_n)\cos\ell>0\) and \((1-\cos\ell)/2>0\).
+The angles at \(p,b\) are strict by construction. The resulting
+continuous involution on an interval is injective and thus monotone;
+an increasing involution is the identity. Since there is a unique
+fixed fold, the involution is decreasing.
+Since \(r_i\) increases with the fold, the larger radius now
+exceeds \(R\), whence the larger \(\beta_i\) exceeds \(\alpha_n\).
+
+
+\subsection*{Closing a skew rim at a largest face of size at least 22}
+Suppose that \(N\) is a largest face, has size \(n\ge22\), and has
+three true \(60^\circ\) sectors outside it at every corner. We show
+that the complete polyhedron is an antiprism. Denote the actual panel
+on base edge \(i\) by \(P_i\) and the actual middle panel at the vertex
+between edges \(i-1,i\) by \(R_i\). All these faces are distinct:
+another facet meets \(N\) in at most an edge or a vertex, and every
+\(R_i\) meets it just at that one vertex. The two basal corners of
+\(P_i\) are \(3,3\), so \(P_i\) is an equilateral triangle or the
+trapezoid \(Z=(3,3,6,6)\). A corner of \(R_i\) is labeled \(3\)
+at the base vertex and \(3\) or \(6\) at either end of its two
+ascending edges.
+
+Use the unit virtual antiprism strip and the alternating folds of the
+preceding calculation. Denote its angles at virtual triangle apices by
+\(\beta_i\), and its interior fold along either ascending side of
+\(P_i\) by \(\omega_i\). All the local link, reflection and virtual
+triangle calculations used to obtain
+\[
+  \alpha_{n/2}<\beta_i<\pi,\qquad
+  \sin(\beta_i/2)=\tfrac14-\tfrac34\cos\omega_i,
+  \qquad \max_i\beta_i\ge\alpha_n
+\]
+hold for \(n\ge22\). Indeed, with \(t=\pi/n\),
+the virtual radii satisfy \(\cot(2t)<r_i<1/\sin(2t)\),
+and \(\sin(\beta_i/2)=r_{i-1}\sin(2t)\). For equal base folds
+the common radius is \(1/(2\sin t)\); unequal folds straddle the
+equal-fold value by the decreasing link involution, so the larger
+radius exceeds \(1/(2\sin t)\). In particular, putting
+\(d_i=\cos\omega_i\) yields
+\[
+              -1<d_i<(1/4+c_n)/(3/4).
+\]
+These quantities describe actual edge directions and folds even on
+a trapezoidal \(P_i\). Its two ascending rays are parallel to the
+sides of the virtual basal triangle.
+
+\paragraph{The middle panels.}
+At the far end of an ascending edge, two sectors labeled \(6,6\)
+would make an angle between their other rays with cosine
+\(1/4+3d_i/4<1/2+c_n<c_5\). Such a gap exceeds \(108^\circ\),
+while the remaining sum is below \(120^\circ\), which allows just
+one sector of at most \(108^\circ\). Thus if \(P_i=Z\), both
+neighboring middle sectors at its upper corners must be \(3\).
+
+For a triangular \(P_i\), its two neighboring middle corners occur at
+the same apex. If both are \(6\), the three known sectors sum to
+\(300^\circ\) and strict curvature excludes any fourth sector. The
+trihedral cosine along an ascending edge would be \(d(3,6;6)=-1/3\),
+in contradiction with the bound on \(d_i\). If one is \(3\)
+and one \(6\), use triangle-plane unit rays
+\(a_\pm=(\sqrt3/2,\pm1/2,0)\) toward the basal vertices.
+The two adjacent hinges have equal fold \(\omega_i\), by reflection
+in the virtual median plane. The two outgoing middle-face rays have
+identical normal components, since \(s_3=s_6\). Their two in-plane
+coordinate differences have magnitudes \(\sqrt3/2\) and
+\(3|d_i|/2\). Their squared distance therefore satisfies
+\[
+  \tfrac34+\tfrac94d_i^2
+    > \tfrac34+(1/2+2c_n)^2
+    > 4\sin^2(54^\circ).
+\]
+The last inequality follows from \(c_n\le c_{22}<-0.95\) and
+\(4\sin^2(54^\circ)=(3+\sqrt5)/2\). Less than \(120^\circ\)
+remains, so the gap again exceeds every allowable sector. We have
+proved that the upper corners of the two middle panels at every
+triangular \(P_i\) are both \(3\). Each \(R_i\) now has three
+consecutive angles \(3\) and hence is an equilateral triangle.
+
+\paragraph{Incidences and angles on the rim.}
+The edge of each \(R_i\) opposite its bottom vertex joins the ends
+of two successive ascending edges. On \(P_i\) those ends coincide
+at its apex if it is a triangle and are joined by its upper edge if
+it is a trapezoid. This gives a closed circuit. Two distinct named
+corners on the same trapezoid, or endpoints of the same middle
+edge, are distinct vertices of that facet. Any other two named
+corners have disjoint sets of incident collar facets: their panels
+\(P_i\) differ, and if they shared an \(R_j\), they would be the
+two endpoints of its middle edge. At every named corner the collar
+sectors sum to \(180^\circ\): either three \(3\)'s at a triangle
+apex or a \(3,6\) pair at a trapezoid end. Identification of two
+corners with disjoint collar sectors would therefore consume at least
+\(360^\circ\). It follows that the circuit is a simple edge cycle.
+Its complementary sectors at each vertex form one consecutive fan,
+since its collar sectors are consecutive there.
+
+Let \(x\) be the actual smaller angle between the rim edge rays at a
+corner. At a triangle apex the two rim rays bound the two actual
+middle triangles and have the virtual directions, so \(x=\beta_i\).
+At an end of a trapezoid \(P_i\) they bound sectors \(6,3\) with
+common hinge cosine \(d_i\), so
+\[
+          \cos x=-\tfrac14+\tfrac34d_i
+                  =-\sin(\beta_i/2),
+   \qquad x=\tfrac\pi2+\tfrac{\beta_i}2>\alpha_n .
+\]
+In particular every \(x>\alpha_{n/2}\ge\alpha_{11}>144^\circ\), and at least
+one \(x\ge\alpha_n\). For the latter assertion, use any trapezoid
+end if one exists, and otherwise use \(\max_i\beta_i\ge\alpha_n\).
+
+\paragraph{The complementary fans.}
+A complementary fan has angle sum below \(180^\circ\) and at least
+\(x>\alpha_{11}\). Its alternatives are a single sector or the pairs
+\((3,4),(3,5)\). For two sectors the sum strictly exceeds \(x\): their
+spherical link arcs have total length below \(\pi\), and they meet with
+a strict fold between the two maximal facets. A single sector must
+belong to a constant word of label greater than 11. This face continues across either incident rim edge
+to the next corner, where the only possible fan containing that
+label is again single. Propagation round the simple cycle gives one
+closing face. It has exactly the rim as its boundary because the rim
+edges are consecutive in that face at every rim vertex. No \(P_i\)
+can then be a trapezoid, since its corner would require a single angle
+strictly larger than \(\alpha_n\). Thus the collar consists entirely
+of triangles and its top is an \(n^n\) facet. The two end facets and
+the triangular collar form the entire boundary, of antiprism type.
+
+Suppose all the fans split. A rim vertex with a \(4\) must have
+\(x<150^\circ\) by the strict inequality for the sum of two sectors.
+It must be a triangular \(P_i\) apex, since every trapezoid end has
+\(x>\alpha_n>150^\circ\). Such small triangular apices are isolated:
+the two alternating virtual apex angles have maximum at least
+\(\alpha_n\), so the virtual angle on the other parity is at least
+\(\alpha_n\); in the equal-fold case neither is small. Its two
+adjacent rim stations belong to \(P_{i-1},P_{i+1}\), and are
+therefore high triangular apices or trapezoid ends. An upper face
+with a \(4\) sector is an equiangular quadrilateral, and must meet a
+rim edge because each split fan has only two sectors. Its two
+endpoints would be adjacent small stations. This eliminates
+\((3,4)\) everywhere.
+
+It remains to exclude \((3,5)\) at every rim vertex. Exactly one
+upper facet then abuts each rim edge. A sector \(5\) belongs to an
+equiangular pentagon, so the upper facets along the edges alternate
+between pentagons and panels with two basal \(3\)'s. Each of the
+latter is a triangle or \(Z\); its two slants are shared with its
+adjacent pentagons. These pentagons are distinct, since a distinct
+facet cannot intersect the triangle or trapezoid along both slants.
+This incidence argument also applies if a cap facet meets other
+parts of the earlier collar.
+
+The cosine of the fold between a pentagon and a \(3,3\) panel along
+their slant is
+\[
+                    d(x)=\frac{\cos x-c_3c_5}{s_3s_5}
+\]
+at their common rim vertex. Here the two upper sectors already
+span the two rim rays, whether those rays lie on a planar section
+or on a skew rim. For a triangular panel take the same apex frame
+\(a_\pm\) as above. At its two ends use the actual rim angles
+\(x_+,x_-\), respectively. The next outgoing pentagon rays at the
+apex have second coordinates
+\[
+            \pm\big(c_5/2-s_5s_3 d(x_\pm)\big)
+                  =\pm(c_5-\cos x_\pm).
+\]
+Both magnitudes exceed \(1/2\), since \(x_\pm>\alpha_{11}>\alpha_{10}\).
+Their chord therefore has length greater than one, even if the folds
+on the two slants differ. The remaining fan must span a gap greater
+than \(60^\circ\), while the three sectors \(5,3,5\) already consume
+\(276^\circ\). Only an extra \(60^\circ\) sector could fit. This
+excludes every triangular upper panel.
+
+Thus every upper panel with two \(3\)'s is \(Z\). At the far end of
+its slant, the sectors \(6,5\) bound a gap \(y\) with
+\[
+      \cos y=c_6c_5+s_6s_5d(x)=\cos x-c_5<-1/2.
+\]
+Here \(x>\alpha_{10}\) and \(c_{10}-c_5=-1/2\). The available sum is below \(132^\circ\)
+but \(y>120^\circ\), so the opposite sector is single and has label
+7. Consequently \(\cos x=c_5+c_7\) at every rim vertex, as each
+is incident with one of these panels. Yet some
+\(x\ge\alpha_n\ge\alpha_{22}\), while
+\(c_{22}<-0.95<c_5+c_7\) (indeed \(c_5+c_7>-0.934\), by the
+rational bounds given above). This is a contradiction.
+
+\section{Odd rims and the global size bound}
+For a largest \(n\ge22\), Section~1 leaves the pairs \((4,4)\),
+\((3,5),(3,6),(3,7),(3,8)\), and the triple \((3,3,3)\), subject
+to the strict vertex inequalities. The \((3,7)\) and \((3,8)\)
+pairs are impossible. The rectangle ring closes as a prism since
+its only possible additional cap has pair \((3,5)\) throughout,
+excluded in Section~2. That section also excludes the initial
+\((3,5)\) ring and closes the \((3,6)\) ring in a clipped family.
+Section~3 closes the quadrivalent ring as an antiprism. Thus every
+label outside the four families is at most 21.
+
+Now take \emph{any} odd \(n\ge13\). Section~1 leaves a prism or a
+quadrivalent belt in which all the links equal the symmetric link
+of an \(n\)-antiprism. Cut the polyhedron parallel to \(N\) at a
+positive height smaller than the height of every vertex off \(N\),
+retaining the part above the cut. Each old basal edge contributes
+one parallel trace, and each middle panel contributes a trace between
+the two rays at its lower \(60^\circ\) corner. Reflection in the
+vertical bisector of the base corner exchanges these two rays, so the
+cut removes an equilateral triangle there. The new trace is perpendicular
+to that bisector, with direction halfway between the two consecutive
+oriented basal directions. Thus the \(2n\) traces make equal turns
+of \(\pi/n\), and all edges have positive length for a sufficiently
+small cut. Each new vertex has the two lateral sectors \(3,6\).
+
+The panels on the old base edges, triangles or \(Z\)'s, retain
+their words under this parallel cut. In each middle face one \(3\)
+is replaced by \(6,6\), taking a triangle to \(Z\), either mixed
+quadrilateral to \(B\), or \(B\) to an equiangular hexagon. The new
+solid therefore obeys the same angle menu. Its \(2n\)-gonal base
+has an all-\((3,6)\) belt with \(2n\ge26\), so Section~2 identifies
+the new solid as a singly or doubly clipped antiprism. In these
+closures the section constructed in that proof is a parallel closing
+facet. Every old vertex off \(N\) consequently lies on the opposite
+parallel plane. Each original middle face has just one vertex on \(N\)
+and all its other vertices on that plane, hence is a triangle. After
+the cut these \(n\) middle faces are trapezoids. A singly clipped
+closure has exactly \(n\) lateral trapezoids and \(n\) triangles, so
+all original edge panels were triangles. A doubly clipped closure
+has only lateral trapezoids, so all original edge panels were \(Z\)'s.
+The original type was therefore an antiprism or a singly clipped
+antiprism, respectively. This excludes every odd \(n\ge13\) outside
+the families, including 21. The global size bound is now 20.
+
+\section{The remaining even sizes with odd half-length}
+\paragraph{Trivalent rims at \(n=14\) and \(18\).}
+The local inequalities and propagation on the equiangular rim give a
+rectangle ring or an alternating ring with pair \((4,5)\) or \((3,k)\).
+For \(n=14\), the latter labels range from \(5\) to \(10\), and for
+\(n=18\), from \(5\) to \(8\); the strict perimeter bound excludes
+\(k=9\) at \(n=18\). The rectangle ring closes as a prism, since its
+only possible upper pairs are \((3,5)\) and the planar pentagon-cap
+argument above rules out this cap. The same argument rules out an
+initial \((3,5)\) ring.
+
+For \((4,5)\), continue along the edge shared by the rectangle and
+pentagon at a base corner. Both faces keep their sector labels at
+the opposite end, so the angle between the two other rays there is
+\(\alpha_n>150^\circ\), by the fold at the first end. The remaining
+sector sum is below \(162^\circ\); the greatest allowed sum of two or
+more sectors strictly below \(162^\circ\) is \(150^\circ\). Hence the
+remaining sector is single, of label \(n\). Across an \(n\)--\(5\)
+edge the same propagation used at the original base forces a single
+\(4\) again. Thus the neighbors along the five sides of the pentagon
+would alternate between rectangles and \(n\)-gons, which is impossible.
+
+For \(k\ge7\), a face between successive \(k\)-gons has two basal
+\(3\)'s. A triangle would have a \(3,k,k\) apex leaving less than
+\(60^\circ\), with no extra sector possible. The ascending-edge fold
+would then require \(n=k\). For a trapezoid the far end of a slant
+has sectors \(6,k\). Their gap has cosine \(c_n-c_k\), and less than
+\(60^\circ+360^\circ/k\) remains, so just one sector could fit. For
+\(k\ge8\) it would be at most \(90^\circ\), while \(c_n-c_k<0\).
+For \(k=7\) the only possible labels are \(3,4,5\); the gap is in
+\((106^\circ,107^\circ)\) for \(n=14\) and
+\((108.2^\circ,108.7^\circ)\) for \(n=18\). Neither contains an
+allowed sector. These bounds follow by comparing \(c_n-c_7\) with
+the cosines of the two endpoints using the Taylor enclosures above.
+
+It remains to examine \((3,6)\). In the ascending-edge test the
+forbidden \(6,6\) gap is again strictly between \(108^\circ\) and
+\(120^\circ\). At a triangle apex a mixed pair of outer sectors
+\(3,6\) would leave less than \(120^\circ\); the squared chord of
+the two outgoing rays is \(L_n=3/4+(1/2+2c_n)^2\). For \(n=14\)
+one has \(2<L_{14}<(3+\sqrt5)/2\), giving a gap strictly between
+\(90^\circ\) and \(108^\circ\). For \(n=18\) one has
+\(L_{18}>(3+\sqrt5)/2\), giving a gap greater than \(108^\circ\).
+Neither can be filled by a single allowed sector below \(120^\circ\).
+The two-\(6\) triangle-apex case is excluded by its spoke fold just
+as before. This proves that the middle panels are forced trapezoids
+and that the next rim is a planar section with angles
+\(\alpha_m,\alpha_n\), where \(m=n/2\).
+
+At a section vertex of angle \(\alpha_n\) a continuing cap must have
+upper pair \((3,5)\). At \(\alpha_m\) it may have \((3,4)\) or
+\((3,5)\). Each upper edge has the same label at both ends. As in
+the 22-gon, a change of section angle cannot occur across a \(4\)-edge
+or across an edge where both opposite labels agree: for either ordering
+of \(a,b=3,5\), the fold cosine has positive derivative numerator
+\(c_a-c_b\cos x\) for \(\alpha_7\le x<\pi\), since
+\(c_5-c_3c_7>0\) and \(c_3-c_5\cos x>0\).
+For a \(3\)-edge with distinct opposite labels, the fold cosines to
+compare are \(d(m,3;4)\) and \(d(n,3;5)\). They lie, respectively,
+in \((.45,.47)\) and \((.37,.39)\) at \(n=14\), and in
+\((.68,.70)\) and \((.53,.55)\) at \(n=18\). The same rational
+trigonometric bounds suffice. Thus the section angles must be uniform.
+If all are \(\alpha_m\), the rim has odd length \(7\) or \(9\), yet
+exactly one of the two incident edges at each vertex must carry the
+label \(3\). These edges would form a perfect matching of an odd
+cycle. If all are \(\alpha_n\), the planar pentagon-cap argument
+excludes the cap. Closing by the section itself gives exactly the
+two clipped-antiprism types already described. This completes the
+trivalent analysis at \(n=14,18\).
+
+\subsection*{A quadrivalent rim at size 14 or 18}
+Suppose that every vertex of a face \(N\) of size \(n=14\) or \(18\)
+has star \((n,3,3,3)\). Work under the previously proved bound of 20
+on the largest face size outside the four exceptional families.
+In particular \(N\) need not itself be a largest face. We use the
+preceding virtual equilateral strip, with side panels \(F_i\), middle
+panels \(G_i\), and virtual apex angles \(\beta_i\). Write
+\(t=\pi/n\); the larger and smaller alternating values are denoted
+by \(\beta_H,\beta_L\), allowing equality. The radius comparison gives
+\(\beta_H\ge\alpha_n\) and \(\beta_L>\pi-4t\).
+
+We first have \(\beta_H\le168^\circ\), even before the true shapes of
+the middle panels are determined. Indeed, if \(\beta_i>168^\circ\),
+a rising edge beside \(F_i\) could not end with a \((3,6)\) pair:
+its gap \(90^\circ+\beta_i/2>174^\circ\) exceeds both the largest
+single sector and every allowed two-sector sum below \(180^\circ\).
+A \((6,6)\) end is impossible anywhere on the strip: its gap has
+cosine \(1/2-\sin(\beta_i/2)\), strictly between \(c_6\) and \(c_5\)
+for \(n\ge14\), while the remaining angle sum is below \(120^\circ\).
+Thus the two rising edges at the indicated high panel have \((3,3)\)
+ends. That panel is triangular, and its two flanking middle panels
+each have a \(3\) at its apex. The three lower sectors use
+\(180^\circ\); their terminal rays span \(\beta_i>168^\circ\), again
+impossible.
+
+Here is a bound on the smaller angle when \(n=14\). Put
+\[
+ S=\sin(2t),\quad C=\cos(2t),\quad
+ h=\sin(\beta_H/2),\quad l=\sin(\beta_L/2),\quad
+ e=\sqrt{3/4}-\sqrt{3/4-\tfrac14\tan^2t}.
+\]
+The adjacent virtual apices have radii \(h/S,l/S\) and horizontal
+azimuthal separation \(2t\). Their heights are of the form
+\(\sqrt{3/4-(r-\tfrac12\cot t)^2}\) with
+\(\lvert r-\tfrac12\cot t\rvert<\tfrac12\tan t\).
+Their unit distance gives
+\[
+ 1\le U(h,l):=\frac{h^2+l^2-2Chl}{S^2}+e^2 .
+\]
+The right side increases in \(h\ge l\) and is convex in \(l\).
+Since \(C<l\le h\le\sin84^\circ\), the comparisons
+\[
+ U(\sin84^\circ,C)<0.990,\qquad
+ U(\sin84^\circ,\sin70^\circ)<0.9993
+\]
+give \(\beta_L>140^\circ\). At \(n=18\) the elementary strip bound
+already gives \(\beta_L>140^\circ\).
+
+Every \(G_i\) is an actual triangle. At a trapezoidal \(F_i\), both
+far sectors of \(F_i\) are \(6\), so both adjoining \(G\)-sectors
+are \(3\) by the \((6,6)\) exclusion. At a triangular \(F_i\), two
+adjoining \(G\)-sectors \(6,6\) would leave no room for a fourth
+sector. Trivalence would require the slant fold cosine
+\(d(3,6;6)=-1/3\), whereas its actual value is
+\((1-4\sin(\beta_i/2))/3<-1/3\).
+For unequal \(G\)-sectors \(3,6\), the squared chord between their
+outgoing unit rays, from the triangle-apex calculation, is
+\[
+ \tfrac34+\bigl(2\sin(\beta_i/2)-\tfrac12\bigr)^2
+ >\tfrac34+\bigl(2\sin70^\circ-\tfrac12\bigr)^2>2-2c_5 .
+\]
+This requires a gap above \(108^\circ\) with remaining sum below
+\(120^\circ\), impossible. Every middle panel therefore has three
+\(3\)'s. Every side panel is a triangle or an isosceles trapezoid.
+
+The actual upper rim now has one station per triangular \(F_i\)
+and two per trapezoidal \(F_i\). Its lower sectors sum to \(180^\circ\)
+at every station. Call the angle between its two rim rays \(x\).
+Then \(x=\beta_i\) at a triangle apex and
+\(x=90^\circ+\beta_i/2\) at each trapezoid end. As before, these
+stations are distinct: stations incident with the same band facet
+are different corners of that facet, and identification of stations
+with disjoint lower fans would use \(360^\circ\) at one vertex.
+
+If any station has just one upper sector, that face is equiangular,
+since \(x>140^\circ\). At the neighboring station it is too large to
+participate in a split upper fan of sum below \(180^\circ\). Thus the
+whole rim is one facet. All rising edges have equal length, since
+both slants of each true middle triangle have equal length and the
+same is true for each side triangle or trapezoid. Consequently the
+upper vertices contributed by one parity of side panels lie at a
+common height above \(N\), proportional to the sine of that parity's
+fold. The closing facet has at least three such vertices. Its plane
+must be horizontal: otherwise these three vertices would be collinear,
+which is impossible for vertices of a convex polygon with strict angles.
+Hence the two folds have the same sine. If unequal, they are
+supplementary, so the two virtual radii \(R,r\) have sum \(\cot t\).
+The unit distance between adjacent virtual apices, now at the same
+height, gives
+\[
+ 1=(R+r)^2\sin^2t+(R-r)^2\cos^2t,
+ \qquad |R-r|=\tan t .
+\]
+This contradicts the strict radius bound
+\(\lvert r_i-\tfrac12\cot t\rvert<\tfrac12\tan t\).
+Thus the folds coincide and all \(\beta_i=\alpha_n\).
+Constancy of the closing facet angle makes the side panels either
+all triangles or all trapezoids, giving the antiprism or its
+singly clipped type.
+
+It remains to exclude a split fan at every station. The only
+possibilities are \((3,4)\) and \((3,5)\). A \(4\) can occur only at
+a low triangular side panel, since high panels have \(x\ge\alpha_n>150^\circ\)
+and trapezoid ends have \(x>160^\circ\). Such stations are never
+adjacent. A rectangle carrying the \(4\) would have a \(4\) at the
+other end of its incident rim edge, so no rectangle occurs.
+
+Therefore the cap alternates equiangular pentagons and panels with
+two basal \(3\)'s. Such a panel cannot be triangular. Its two flanking
+pentagons give unit apex rays with opposite transverse components
+\(c_5-\cos x_1\) and \(-(c_5-\cos x_2)\), by resolving the two rays
+in the triangle plane as above. Here \(x_1,x_2\) are the possibly
+unequal gap angles at its basal endpoints. At least one exceeds or
+equals \(\alpha_n\): each edge either connects a high and a low side
+panel or is the top edge of a trapezoid, whose ends both exceed
+\(160^\circ\). Both endpoints exceed \(140^\circ\). Hence their chord
+is at least
+\[
+ 2c_5-\cos x_1-\cos x_2>
+ 2c_5-\cos140^\circ-c_{14}>1 .
+\]
+Only a \(60^\circ\) sector could complete the three known apex sectors
+\((5,3,5)\), and it cannot span that chord.
+
+Every upper panel with basal \(3,3\) must now be a trapezoid.
+At any station with \(x>144^\circ\), its slant ends in \((6,5)\) with
+remaining gap cosine \(\cos x-c_5<c_6\). The remaining sum is below
+\(132^\circ\); a gap exceeding \(120^\circ\) requires a single sector
+\(7\). Consequently
+\[
+ x=q:=\arccos(c_7+c_5),\qquad 158^\circ<q<159^\circ .
+\]
+For \(n=18\) a high station has \(x\ge160^\circ>q\), impossible.
+For \(n=14\) a side trapezoid at either parity likewise gives
+\(x>160^\circ>q\). Thus every side panel is triangular and
+\(\beta_H=q\). The bounds
+\[
+ U(\sin(q/2),C)<0.968,\qquad
+ U(\sin(q/2),\sin72^\circ)<0.990
+\]
+give \(\beta_L>144^\circ\). Now every station forces
+\(\beta_i=q\). Equality of the radii gives the symmetric fold and
+\(\beta_i=\alpha_{14}\), contrary to \(q>158^\circ\). This excludes
+the split case at both sizes.
+
+\section{Sharpness and the remaining alphabet}
+The size bound and odd exclusion from Section~4, together with
+the exclusions of \(14\) and \(18\) in Section~5, prove the necessity
+in Theorem~\ref{th:main}. To realize the two surviving sizes, take
+the gyroelongated square cupola \(J_{23}\) or gyroelongated pentagonal
+cupola \(J_{24}\) \cite{johnson}. Cut its octagonal or decagonal
+antiprism at mid-height, keeping the cupola. The midpoints of the
+ascending edges form a regular \(16\)- or \(20\)-gon, since they lie on
+one circle at successive azimuthal increments of \(\pi/8\) or
+\(\pi/10\). The cut triangles become smaller equilateral triangles
+or \(Z\)-trapezoids, the latter dissectible into three equilateral
+triangles. The cupola faces retain their regular shapes and form a
+further cap. In every exceptional type a facet of this size is a base,
+and its opposite base contains all vertices off it that do not already
+belong to the intervening panels. Here the panels end at the lower rim
+of the cupola, which has additional vertices above it. The examples
+therefore lie outside the four families.
+This proves sufficiency.
+
+For the residual search, including Q27, the constant labels left by
+this result are
+\[
+ 3,4,5,6,7,8,9,10,11,12,16,20 .
+\]
+Together with \(A,Z,B\) these give 15 candidate words. The test imposes
+no exclusion for odd sizes \(7,9,11\). Q27 has a separate certified
+\(20^{20}\) example in the project. Its core contraction replaces a
+pair \(6,6\) by \(3\) and hence introduces no additional large label.
+
+The finite numerical comparisons in the proof can be reproduced with
+\nolinkurl{parquet_gj_angle_checks.py}, using algebraic numbers and
+outward-rounded real intervals.
+\begin{thebibliography}{9}
+\bibitem{gj} B.~Gr\"unbaum and N.~W.~Johnson,
+\emph{The faces of a regular-faced polyhedron},
+J. London Math. Soc. \textbf{40} (1965), 577--586.
+\href{https://doi.org/10.1112/jlms/s1-40.1.577}{doi:10.1112/jlms/s1-40.1.577}.
+\bibitem{johnson} N.~W.~Johnson, \emph{Convex polyhedra with regular faces},
+Canad. J. Math. \textbf{18} (1966), 169--200.
+\href{https://doi.org/10.4153/CJM-1966-021-8}{doi:10.4153/CJM-1966-021-8}.
+\bibitem{pr} Yu.~A.~Pryakhin, \emph{Convex polyhedra with faces having
+equal angles or constructed of these ones}, Zap. Nauchn. Sem. LOMI
+\textbf{45} (1974), 111--112.
+\href{https://www.mathnet.ru/eng/znsl2750}{Math-Net.Ru}.
+\end{thebibliography}
+\end{document}

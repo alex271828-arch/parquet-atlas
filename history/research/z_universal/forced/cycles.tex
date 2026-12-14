@@ -1,0 +1,71 @@
+\section*{Closure of the high mixed edges}
+\begin{lemma}
+The only possible high cycles, read up to reversal and starting point,
+are $UUU$ and $TDUDTT$. At most one can occur.
+\end{lemma}
+\begin{proof}
+At $U$ both mixed folds are $M$, and at $T$ both are
+strictly between $\nu$ and $\mu$.
+At $D$ the opposite fold is equal and the other two folds are
+$D(a)\le D(65)<21$ by decreasing transfer. Thus the high edges
+form disjoint simple cycles. No high edge joins two $D$ vertices by the two-$D$ exclusion.
+Each cycle therefore has at most four letters $T,U$ in total
+by the defect budget, with at most one $D$ inserted in each gap.
+At $D$ the side occupied by the incident pentagon switches as one
+follows the cycle. At $T,U$ it stays the same. Consequently the number
+of $D$ vertices is even. The turn at $T$ is $72$, at $U$ it is
+$120$, and at $D$ it is
+$180-\arccos z(D(a))<23$ by substitution at $65$.
+Total turning is at least $360$ on every closed polygon, hence
+there must be at least three exceptional vertices and at most one cycle.
+
+\newpage\noindent
+\emph{The frame calculation.}
+Use a right-handed frame with first axis along the directed incoming
+edge and third axis the outward normal of its incident pentagon.
+Use the inward normal instead when the pentagon lies to the right,
+and in that case also reverse the first axis. This last convention
+amounts to multiplying the original frame on the right by
+$Y_0=\operatorname{diag}(-1,1,-1)$.
+Let $R_x,R_z$ denote right-handed rotations in degrees.
+The matrices taking the incoming frame to the outgoing one by
+right multiplication are
+\[
+ \begin{aligned}
+ A_T&=R_z(72),\\
+ A_U&=R_x(M)R_z(-120)R_x(-M),\\
+ A_D(a)&=R_z(72)R_x(D(a))R_z(-60)R_x(a)Y_0 .
+ \end{aligned}
+\]
+Indeed with the pentagon on the left one follows its boundary
+at $T$, and at $U$ one goes around the acute sector on the right.
+At $D$ first follow the pentagon's next edge, turning $72$.
+Pass to the adjacent acute face across that edge at fold $D(a)$.
+Its other ray at the vertex is obtained by a turn of $-60$.
+It is now on the left, so the new pentagon normal is obtained
+by a rotation of $a$ about the new ray. Finally apply the sign
+convention. With the original pentagon on the right all angle signs
+are reversed before changing the frame. Conjugating by $Y_0$
+has exactly this effect on both rotation axes, giving the same formulas.
+A closed cycle requires the ordered product to be the identity.
+
+If there is no $U$, the turning inequality and even number of switches
+require $(TD)^4$. The high folds then alternate between two values
+$a,a'$ because the transfer at $T$ is an involution. Thus
+\[
+ \big(A_T A_D(a) A_T A_D(a')\big)^2=I.
+\]
+The matrix in parentheses is a rotation, so its trace must be
+$3$ or $-1$. But the trace lies strictly between these values on the
+whole square $[65,115]^2$. The file \texttt{cycles.py} verifies this
+in $20$ terminal rectangles by outward enclosures and bisection.
+The partner $D(a)$ is enclosed by its two endpoint values.
+
+If there is a $U$ then every high edge of the cycle has fold $M$.
+The same file forms the cyclic strings of three or four letters in
+$\{T,U\}$ with at least one $U$, inserting zero or one $D$ in
+each gap. Keeping an even number of insertions and a total turn
+bound of at least $360$ leaves $28$ words up to cyclic shifts
+and reversal. Testing the trace of the ordered product excludes
+all but the two listed words.
+\end{proof}

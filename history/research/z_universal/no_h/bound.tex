@@ -1,0 +1,62 @@
+\section*{Returning to all short bases}
+
+The preceding two lemmas were proved for a short base on a pentagon
+with $H$ at both ends, without any assumption on the other short
+bases of the polytope. We now use the older local exclusions.
+The order matters since one of them requires a prior bound on $k$.
+
+\begin{lemma}
+Every $H$ would lie at a short base on a pentagon with both ends
+$H$. In the notation $F,P,N,M$ of the preceding lemmas,
+$k<r<l$, $N$ is triangular, and $M$ is a triangle or a trapezoid
+on a leg with the opposite obtuse end, also of type $H$.
+\end{lemma}
+\begin{proof}
+A short base on a short base has two $B$ ends. One on a leg has
+fold $X$ at its $B$ end, excluding $H$ at the other end. For a
+short base facing a triangle or a long base use the first two lemmas
+on pp.~33--35 of \cite{companion}. They exclude a $C,H$ pair and
+a pair $H,H$ facing a triangle. In the $C,H$ argument the leg from
+$H$ is on a pentagon, hence both long-base ends are ordinary by
+the two-apex property. The other vertices tested have an obtuse
+sector or lie on pentagons. In the triangular $H,H$ case the
+possible tip apex is excluded by $K(31,31)<-1/2$. The neighbors
+across the remaining mixed edges are ordinary at both ends.
+Thus these computations apply with arbitrarily many apices.
+
+Take now a short base against a pentagon with both ends $H$.
+Its long-base ends are ordinary by the two preceding lemmas.
+Apply the first lemma of \emph{A short base on a pentagon with two
+$H$ endpoints} in \cite{companion}. In its notation the far end
+$K$ of $M|N$ is our $S$, already proved ordinary. All other
+tested corners in that lemma are pentagon corners or obtuse.
+For clarity, if $k\ge r$, then $i>44.45$, $j<19$, $l<24.34$.
+The comparison $W(c,t)\ge b$ for $c,t\ge r$ in its stated range
+and the $C,H$ exclusion above force the next corner of $P$ to be
+$H$. The five folds then read $i,j,i,w,j$. The $i,w$ corner
+forces $w<31.4$ and the outer ray dot at the $w,j$ corner is
+below $-1/2$, impossible. The remainder of that lemma gives the
+claimed neighbors. Here $M$ cannot be $A$ since its acute corner
+at the ordinary vertex $U$ has both flanks off pentagons.
+The comparisons are those checked by \texttt{hh\_check.py}.
+
+Finally, if a short base facing a long base has two $H$ ends,
+the two opposite legs have equal folds below $31$. Their other
+ends are ordinary. The third short-base lemma on p.~35 now applies.
+For $C,C$ the opposite legs would have fold $X$. For $H,H$ the
+just-proved $k<l$ violates the lower comparison on the neighboring
+triangle. These tests involve only obtuse or pentagon corners.
+This excludes the last possibility. Since the $6$ sector of $H$
+cannot belong to $A$, its face must be a trapezoid whose short
+base is on a pentagon. The common fold $i>Y$ forces $H$ at both ends.
+\end{proof}
+
+\head{Data for the remaining calculation}
+In particular every $C$ on a trapezoid now has reference folds.
+Indeed its short base can face a leg, giving $X$ on that base
+by the $B$ end. If it faces a triangle or long base, there are
+two $C$ ends and the same equal-flank argument as on p.~3
+gives $X$ on the legs. A leg on a pentagon has fold $Y$, as
+its obtuse end must be $B$. Any other leg has fold $x,X$ or
+$l>r$. These are precisely the leg restrictions used on
+pp.~38--45 of \cite{companion}.

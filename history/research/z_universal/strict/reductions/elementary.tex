@@ -1,0 +1,235 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,margin=.92in]{geometry}
+\usepackage{amssymb,booktabs,xcolor,hyperref}
+\definecolor{ink}{HTML}{163B55}
+\colorlet{INK}{ink}
+\definecolor{teal}{HTML}{006E69}
+\hypersetup{colorlinks=true,allcolors=ink,pdftitle={From terminal maps to elementary openings}}
+\title[Elementary openings in pass $Z$]{\color{ink}From terminal maps to elementary openings}
+\date{}
+\newcommand{\head}[1]{\par\medskip\noindent{\bfseries\color{teal}#1.}\enspace}
+\newcommand{\pg}[1]{\newpage\section*{\color{ink}#1}}
+\newcommand{\LL}{\mathcal L}
+\begin{document}
+\maketitle
+\raggedbottom
+\noindent
+A terminal map admits no proper three-dimensional contraction keeping
+all surviving facets on the alphabet
+$T=333$, $R=4444$, $A=3636$, $Z=3366$, $P=55555$.
+The symbols $3,4,5,6$ stand for $60,90,108,120$ degrees.
+Only the angles and incidence map are prescribed. An \emph{elementary}
+contraction has a minimal nonempty set of vanishing edges, ordered by
+inclusion on a fixed child. An opening is the reverse operation.
+
+\head{Theorem}
+Let $X$ contract elementarily to $Y$. Write $\LL(X)$ for the real
+space of signed edge lengths satisfying the two planar equations on
+each face, using one variable per shared edge. If $k$ pentagons disappear,
+then
+\[
+ \boxed{1\leq \dim\LL(X)-\dim\LL(Y)\leq 1+2k.}
+\]
+In particular, if no pentagon disappears, the lengths of all the new
+edges in the opening have fixed ratios to one another.
+
+\begin{proof}
+Let $D$ be the vanishing set and let $W$ be the restriction of
+$\LL(X)$ to the coordinates in $D$. The kernel identifies with
+$\LL(Y)$. Indeed, with $D$ set to zero, a strip collapsing onto an
+edge identifies its two surviving lengths. A trapezoid losing just
+its short base gives exactly the triangle equation. Entirely collapsed
+faces contribute nothing. This also describes the unique pullback.
+
+Choose a positive realization of $X$. Its restriction $w$ is strictly
+positive on $D$. For each disappearing pentagon require the five
+increments to be proportional to its lengths in $w$. Its planar
+equations already leave only three dimensions, so the additional
+cost is at most two dimensions per pentagon.
+
+If the restricted subspace had dimension two or more, take a line
+through $w$ in a direction independent of $w$. At a first boundary of
+the nonnegative orthant it gives a nonzero vector with some zero
+coordinates. Lift this vector to $\LL(X)$ and add a sufficiently small
+positive multiple to the pullback of a positive realization of $Y$.
+Every old length stays positive. Each disappearing pentagon is now
+either positive or a point. The other face equations preserve the
+alphabet automatically.
+
+The nonnegative lengths integrate on the original normal fan, as in
+\emph{Terminal maps and the last three deficits in pass $Z$}, p.~2.
+The parent area faces persist, hence the result is three-dimensional.
+Its vanishing set is a nonempty proper subset of $D$, a contradiction.
+Thus the restricted subspace has dimension one.
+\end{proof}
+
+\noindent
+Conversely, if $k=0$ and the dimension difference is one, any contraction
+with this zero set is elementary. No smaller nonempty set can vanish
+on a line containing a strictly positive vector.
+
+\head{How to compute the opening}
+Choose a surviving representative of each parent edge. Use $y$ for
+the signed increments of those representatives and $z$ for the
+lengths of the edges in $D$. Across a strip the two surviving lengths
+have the same increment for $R,A$. For $Z$ their increments differ by
+the common leg length, with the long base receiving the positive
+difference. A triangle becoming a trapezoid loses the new short-base
+length on each side incident to the cut corner. This gives
+\[
+                   M_Y y+Bz=0,\qquad Cz=0,
+\]
+where $C$ accounts for the collapsed faces and the equalities across
+strips. The matrix $M_Y$ is the ordinary parent closure matrix. For a
+basis $N$ of its left nullspace, the space $W$ above is precisely
+$\ker\left(\begin{smallmatrix}NB\\C\end{smallmatrix}\right)$. Thus one can factor the same parent system once
+and test many openings. For $k=0$ seek a line spanned by a strictly
+positive vector. Several separated groups of new edges can be
+coupled by the parent equations, so connectedness cannot be imposed.
+
+\pg{Growing a vertex and recognizing the inverse operation}
+
+\head{A universal size bound}
+Let $m$ child vertices merge to one parent vertex with $j$ pentagonal
+corners and angular defect $12j+30h$ degrees. Suppose $k$ whole
+pentagons merge there. The child normal cones subdivide the parent
+cone, so their defects add. Each surviving pentagon contributes the
+same corner, and each disappearing one contributes five. Thus
+\[
+   \sum j_i=j+5k,\qquad \sum h_i=h-2k.
+\]
+The angle list gives $h_i\ge0$ and $h_i+j_i\ge1$. In particular
+\[
+ k\le\lfloor h/2\rfloor,\qquad m\le h+j+3k\le15.
+\]
+For the last inequality, $h+j=12-2n_3-3n_4-3n_5-4n_6\le6$,
+where $n_i$ counts sectors labelled $i$ at the parent vertex.
+
+\head{Boundary accounting}
+Let $f_3,f_4,k$ count the entire faces disappearing at this vertex.
+Let $b$ count strip ends there and $t$ the surviving trapezoids
+losing a short base there. In the connected graph of disappearing
+edges at the vertex there are $m-1+f_3+f_4+k$ edges, by Euler.
+Indeed its bounded cells are precisely the entirely collapsed facets,
+as seen in the subdivision of the spherical normal cone.
+Counting the two incident faces on every such edge gives
+\[
+             b+t+f_3+2f_4+3k=2(m-1).
+\]
+
+\head{First implemented class}
+Allow a vertex to stay intact, split into two copies joined by one
+edge, or open into one entire polygon with no other disappearing
+edges at that vertex. Allow at most one inserted strip on each old
+edge. These conditions specify a restricted class of openings.
+
+\begin{enumerate}
+\item Around each vertex alternate the incident rays and face sectors.
+Choose two positions for an edge or $m$ positions for an $m$-gon.
+A sector can be chosen only in a triangle. It changes a $3$ into
+two $6$'s. An old ray chosen for a strip contributes a complementary
+pair $44$, $36$ or $63$. Read the intervening sectors in cyclic
+order and insert the angle of the new polygon at each copy.
+\item Match strip choices across each old edge. Two right-angle
+ends give $R$. For the other pairs compare the two angles along
+one bank. Equal angles give $Z$, opposite choices give $A$.
+At most one corner of each old triangle can be cut.
+\item Assemble the sphere. Check the angular collars, positive shared
+lengths and minimality of the disappearing set. Use the sink and
+linear-separation procedure of the preceding note, p.~4. Finally
+decide the folds on each remaining distinct map.
+\end{enumerate}
+
+\noindent
+These steps exhaust the stated class. Each external incidence lies in
+one of the cyclic arcs, and every new boundary edge belongs on its other
+side to a strip or a surviving cut triangle. In the two-copy case
+the single new edge has two such incidences.
+
+\head{Two quick consequences}
+If the disappearing graph at a vertex is just one edge, the boundary
+equation gives $b+t=2$. For a single $m$-sided polygon it gives
+$b+t=m$. The cyclic placement in step 1 uses exactly these numbers.
+In contrast, a chain of two edges joining three copies has four
+external incidences. Such a chain cannot be represented by one
+triangle. Likewise two strips on one old edge would require using the
+same ray twice. Both phenomena occur in the recorded reductions.
+
+\head{Minimality check}
+For a candidate with set $D$, every proper subset that can vanish
+retains at least the old area faces. Test each sink class contained
+in $D$ and compute its forced zero set. A strict subset of $D$
+disproves minimality. Conversely every smaller admissible vanishing
+set contains a sink and must contain that sink's forced zeros.
+This uses only linear feasibility and incidence. The exact geometric
+test then decides the remaining maps.
+
+\pg{Independent controls and the remaining work}
+
+\head{Finding the terminals}
+Write $d=12-p-u$ for $p$ pentagons and $u$ vertices of type $33333$.
+For $d<12$ start at the least pentagon collar if a pentagon is
+present. Otherwise start at the least collar incident to a $33333$
+vertex. Both alternatives are in a single ordered menu, pentagons
+first. Every target has a root because $p+u>0$. Require a rectangle
+and a trapezoid at closure. Search complete vertex stars as in the
+earlier census.
+
+Freeze the open face paths and all pentagon sides. Apply the signed
+rank obstruction of the preceding note to the remaining classes.
+The exceptional two-triangle sum is retained. At closure apply the
+exact test for terminality, then decide the folds. The table gives
+wall seconds for growth alone on 32 workers. The two starting rules
+are alternative runs.
+\begin{center}
+\begin{tabular}{rlrrrrr}
+\toprule
+$d$ & Start & States & Seconds & Positive & Fold tests & Terminal\\
+\midrule
+12 & Rectangle & 282\,160 &0.25&42&42&1\\
+11 & Rectangle & 7\,318\,485 &5.27&12&12&1\\
+11 & Pentagon or apex &3\,695\,658 &2.27&12&12&1\\
+10 & Rectangle &254\,499\,037&173.34&212&150&5\\
+10 & Pentagon or apex &94\,166\,274&52.54&196&133&5\\
+\bottomrule
+\end{tabular}
+\end{center}
+The sets of realized terminals agree with the independent full censuses.
+The two positive lists at $d=10$ have a symmetric difference of 32
+maps. All 32 fail the interval fold test.
+
+\head{Opening the seven terminals}
+The first class of openings on p.~2 gives $125\,593$ assignments.
+The angular collar test leaves 168. Positive shared lengths leave
+146 and minimality leaves 51. Up to reflection there are 38
+parent--child pairs to test. One is excluded by intervals and four
+have a flat crease. The other 33 pairs give \textbf{32 distinct
+children}. One child has two parents. The two-copy rule alone gives
+23 pairs.
+
+\head{What the comparison establishes}
+Only after generation did we compare these 33 pairs with the old
+list. The sets agree. On all 833 recorded targets with rectangles
+and $d\ge3$, there are 761 reducible types. In 714 cases some
+elementary parent needs only two-copy splits. Another 35 admit the
+single-polygon extension. The remaining 12 need a wider operation.
+
+Including intermediate parents gives 961 recorded maps and 2\,101
+minimal vanishing sets. Of these, 1\,833 lose no pentagon and thus
+have exactly one opening parameter on their new edges. These counts
+measure the scope of the procedure on known inputs. Completeness
+for all parents and all openings remains open.
+
+\head{Two timed runs at $d=9$}
+With 32 workers each, rectangle growth finished 430 of 437 roots in
+$1\,800.01$ seconds and terminal growth finished $1\,589$ of $2\,079$
+in $1\,080.01$ seconds. The first recovered all 54 recorded types,
+the second all three recorded terminals. Neither run proves exhaustion.
+
+The seven open rectangle roots $80,136,201,202,203,204,218$ (zero
+based) used $58.5\%$ of the states. All 23 positive maps so far
+assigned to them fail the interval test. Each root has adjacent
+$43333$ corners, as do 25 of the 54 strict types. In the latter,
+every such rectangle has collar $208=(43333,43333,4336,4633)$.
+The open collar $218$ interchanges the last two words.
+\end{document}

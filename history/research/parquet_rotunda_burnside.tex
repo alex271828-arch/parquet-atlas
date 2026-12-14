@@ -1,0 +1,340 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=.93in,headheight=14pt]{geometry}
+\usepackage{amssymb,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem*{theorem}{Theorem}
+\newcommand{\Z}{\mathbb Z}
+\renewcommand{\arraystretch}{1.14}
+\title[Counting paired rotundas]{A Burnside count for paired pentagonal rotundas}
+\date{}
+\pagestyle{headings}
+\raggedbottom
+\begin{document}
+\maketitle
+
+\begin{theorem}
+The paired-rotunda construction gives exactly \(17{,}463{,}561\) isomorphism
+classes of realizable angle-labelled maps, with reflections allowed.
+The count uses 95 lists of pairs of finite sets. No census counts enter it.
+\end{theorem}
+
+\section{What Burnside's lemma counts}
+Each cap has a polar pentagon and five lateral pentagons indexed by
+\(i\in\Z/5\). Their ten contacts form a wheel. Write \(T_i\) for the spoke
+to \(i\) and \(M_i\) for the rim edge from \(i\) to \(i+1\). Superscripts
+\(+,-\) distinguish the two caps. A corner labelled \(k\) has angle
+\(\pi-2\pi/k\).
+
+\smallskip
+\noindent\textbf{Partial seams.}
+Identify like edges on the decagonal rims. At each of the five
+pentagon pairs choose one of
+\[
+                   0,\quad +,\quad -,\quad +^*,\quad -^* .
+\]
+Here \(0\) retains the common edge. A sign inserts a trapezoid with
+its short base on the indicated cap, clipping its two adjacent triangular
+corners. A star restores that lateral pentagon to a five-valent tip.
+Two further bits independently restore the poles. The group
+\(D_5\times C_2\) acts simultaneously on the two wheels, with cap
+exchange interchanging signs and pole bits. We use \(|D_5|=10\).
+
+\smallskip
+\noindent\textbf{Whole belts.}
+Insert ten rectangles in either rim alignment, ten alternating
+trapezoids in the opposite alignment, or a decagonal antiprism.
+Only the two poles may be restored. The first three groups have order
+20. On the decagon, use all simultaneous rotations and reflections,
+with or without cap exchange, preserving the pentagon-edge positions.
+The antiprism admits the five common rotations and five reflections
+with cap exchange.
+
+\smallskip
+\noindent\textbf{Openings.}
+Delete the restored nodes \(R\) of the wheels and their incident edges.
+Choose a subset \(O\) of the surviving edges. Each chosen contact
+\((3,5,3,5)\) opens into two vertices of type \((5,6,6)\) joined by an edge
+between the two nonpentagonal sectors. Section 2 gives the test on \(O\).
+
+For each group element, retain invariant restorations and seam choices,
+then take unions of its cycles on the surviving contacts. Let \(I\)
+count admissible labelled choices and \(J\) sum the fixed counts of
+all nonidentity elements. The last column is \((I+J)/|G|\).
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Join & Cores & \(|G|\) & \(I\) & \(J\) & Types\\
+\midrule
+Partial seams & 767 & 20 & 346,246,482 & 973,718 & 17,361,010\\
+Rectangles, like & 3 & 20 & 639,746 & 24,614 & 33,218\\
+Rectangles, opposite & 3 & 20 & 640,056 & 24,744 & 33,240\\
+Alternating trapezoids & 3 & 20 & 640,056 & 24,744 & 33,240\\
+Antiprism & 3 & 10 & 27,556 & 974 & 2,853\\
+\midrule
+Total & 779 &&&& \textbf{17,463,561}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For example, take five upper shifts and no restorations. The five
+compulsory arcs of Section 2 already form a directed cycle through all
+five vertices, so every opening set is admissible. The remaining group
+is \(D_5\). Its identity, four nonidentity rotations and five reflections
+have \(20,4,12\) cycles on the contacts, respectively. This one core gives
+\[
+             \frac{2^{20}+4\cdot 2^4+5\cdot 2^{12}}{10}=106{,}912.
+\]
+Over all 779 cores, ignoring admissibility would give \(21{,}157{,}131\)
+orbits. The test removes \(3{,}693{,}570\) of them.
+
+\newpage
+\section{The finite test}
+
+Erase the unstarred signs for the moment. A \emph{base} retains \(R\)
+and the choice between a partial seam and each of the four whole belts.
+At each partial-seam position a base allows the three letters
+\(0,+^*,-^*\). For the analogous count with \(q\) letters, where
+only \(0\) is fixed by cap exchange, the orbit count including the poles is
+\[
+       b(q)=\frac{4q^5+16q+20q^3+10+10q^2}{20}.
+\]
+Without exchange, the identity, four nontrivial rotations and five
+reflections have respectively five, one and three position cycles.
+With exchange, an odd cycle forces \(0\), an even cycle allows \(q\)
+choices, and the pole bits must agree. Thus \(b(3)=83\) bases give
+\(b(5)=767\) partial-seam cores. Each whole belt adds three bases, also
+three cores. This gives the 95 bases and 779 cores of the calculation.
+
+Let \(S\) record the unstarred shifts, with at most one of \(s_i^+,s_i^-\)
+at each unstarred position. Whole belts have \(S=\varnothing\).
+To each base attach a list \(\mathcal L_R\) of pairs \((P,N)\) of disjoint
+sets of symbols. Each symbol is an available contact or a possible shift.
+Put \(X=O\cup S\). The complete admissibility test is
+\[
+ \boxed{\qquad X\cap P\ne\varnothing\quad\Longleftrightarrow\quad
+             X\cap N\ne\varnothing\qquad ((P,N)\in\mathcal L_R).\qquad}
+\]
+The distribution of list sizes is small enough to give in full.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Pairs per list & 0 & 1 & 3 & 5 & 7 & 10 & 15 & 20 & 30\\
+Bases & 60 & 21 & 1 & 4 & 1 & 1 & 5 & 1 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent\textbf{Example 1. Two intact wheels on a partial seam.}
+Use the following arcs on \(\Z/5\) for the upper cap,
+and reverse each arc for the lower cap.
+\[
+  T_i^+\ \mapsto\ (i-1)\to(i-2),\qquad
+  M_i^+\ \mapsto\ (i-2)\to i,\qquad
+  s_i^+\ \mapsto\ i\to(i+2).
+\]
+The twenty contacts give the complete directed graph. A shift contributes
+an additional compulsory arc, possibly parallel to a contact. The fifteen
+pairs are exactly the two directions across each nontrivial cut, counted
+up to complementation. The test says that every selected arc lies on a
+directed cycle. Indeed, if an arc cannot return, the set reachable from
+its head has an incoming arc and no outgoing arc. With no shifts there are
+\(573{,}496\) labelled choices and \(29{,}626\) orbits.
+
+\smallskip
+\noindent\textbf{Example 2. Restore just the upper lateral pentagon at \(4\).}
+There are seventeen surviving contacts and a single pair,
+\[
+\begin{aligned}
+ P&=\{T_1^+,M_2^+,T_2^-,M_0^-,s_0^+,s_3^-\},\\
+ N&=\{T_2^+,M_0^+,T_1^-,M_2^-,s_3^+,s_0^-\}.
+\end{aligned}
+\]
+With no further shifts, nine contacts are free. On the two four-element
+sets we choose either nothing on both sides or a nonempty subset on each.
+This gives \(2^9(1+15^2)=115{,}712\) labelled choices. Adding just
+\(s_0^+\) forces a hit on \(N\), giving \(2^{13}\cdot15=122{,}880\).
+
+\smallskip
+\noindent\textbf{Reading the lists.}
+In \texttt{parquet\_rotunda\_cuts.json} a letter or digit denotes one
+symbol. Read the following rows from index \(0\) to index \(4\).
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Cap & Spokes \(T_i\) & Rim edges \(M_i\) & Shifts \(s_i\)\\
+\midrule
+Upper & \texttt{ABCDE} & \texttt{abcde} & \texttt{01234}\\
+Lower & \texttt{FGHIJ} & \texttt{fghij} & \texttt{56789}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent In the base key,
+signs denote restored positions only. The two digits after the slash
+are the pole bits in upper, lower order. Thus the second example has key
+\texttt{0000+/00} and pair \(\{\mathtt{BcHf08},\mathtt{CaGh35}\}\).
+
+In the computation, a base with stabilizer \(H\leq G\) is processed once.
+Its fixed counts summed over \(H\) are multiplied by \(|G|/|H|\)
+before division by \(|G|\). This accounts for all its labelled copies,
+since their stabilizers are conjugate.
+
+\newpage
+\section{Derivation and verification}
+
+\noindent\textbf{One linear system per base.}
+Start with every contact opened. To restore a pentagon, set its five
+perimeter lengths to zero. Each pair of \(120^\circ\) corners separated by
+a vanished side becomes a single \(60^\circ\) corner. Any opening incident
+to a restored pentagon becomes a permanent edge. At every unstarred
+partial-seam position put a potential trapezoid on each cap, sharing
+their long base. The two legs of each trapezoid have equal length.
+A zero leg length collapses the trapezoid to its base. Choosing at most one
+positive leg variable at each position gives precisely the permitted shifts.
+
+Use one length per shared edge. The two closure equations on every face
+give a system
+\[
+                    A x+B y=0,
+\]
+where \(x\) comprises the permanent lengths and \(y\) the opening and
+shift variables. For a face use the basis \(1,z\) with
+\(z=\exp(2\pi\mathrm{i}/m)\), where \(m=5\) for a pentagon, \(4\) for a
+rectangle, and \(6\) for triangular remnants and trapezoids. At a corner
+\(k\) advance the direction by \(z^{m/k}\). The identity
+\(z^2=2\cos(2\pi/m)z-1\) puts all entries in \(\mathbb Q(\sqrt5)\).
+
+For every base the computation exhibits \(x_0>0\) with \(Ax_0=0\).
+In the indicated column order there are at most seven free coordinates.
+Trying only \(1\) and \(2\) for each, followed by exact back substitution,
+suffices in all 95 cases. Eliminate \(x\) to obtain \(Dy=0\).
+Every solution lifts to positive permanent lengths by adding a sufficiently
+large multiple of \(x_0\) to an arbitrary lift.
+
+\smallskip
+\noindent\textbf{From linear equations to pairs.}
+For each support-minimal nonzero row in the row space of \(D\), use
+its positive and negative supports as one pair. Opposite rows give the
+same test. In a block of rank \(r\) these pairs are found by taking normals
+to \(r-1\) independent columns in a full-row-rank representation and
+testing the signs of their scalar products with all columns.
+Indeed, a normal giving a minimal support must vanish on a hyperplane
+spanned by columns, since otherwise its zero set can be enlarged.
+
+A nonnegative \(y\) with support exactly \(X\) exists precisely when
+no row is nonnegative on \(X\) and strictly positive somewhere on \(X\),
+by the theorem of alternatives for strict positivity. Any such separating
+row is a conformal sum of support-minimal rows. To see this, intersect the
+row space with its closed sign orthant, fixing its zeros. The extreme rays
+of this pointed cone have minimal support, since a row of smaller support
+would allow perturbation in both directions. At least one ray retains a
+strictly positive entry on \(X\). This proves the stated pair test.
+
+\smallskip
+\noindent\textbf{Realization and uniqueness.}
+The fan verifier checks the 22 seam joins and four belts, including all
+1,180 restoration choices on these representatives. Exact facet normals
+give strictly convex spherical cells of coherent orientation. Each ray
+link turns once, so the spherical map is a covering of the sphere and
+hence a homeomorphism. Each selected diagonal has the prescribed turns.
+The face equations now integrate the shared edge vectors on the sphere.
+The resulting vertex vectors are gradients of a continuous piecewise
+linear support function. Its bends are positive on the actual edges,
+giving the required convex realization.
+
+Contracting the edges with two \(6\)-sectors on both sides and endpoint
+types \((5,6,6)\) recovers the core and the opened sites. The verifier
+checks that no core has such an edge, that the 779 core maps are distinct,
+and that their full actions on contacts equal the stated stabilizer
+actions. This proves the orbit count.
+
+\smallskip
+\noindent\textbf{Reproduction.}
+Run these commands in the project's \texttt{research} directory.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\texttt{python3.10 parquet\_rotunda\_burnside.py} & Count the orbits.\\
+\texttt{python3.10 parquet\_rotunda\_cuts.py} & Derive and check the pairs.\\
+\texttt{python3.10 parquet\_rotunda\_fans.py} & Check the fans and symmetries.
+\end{tabular}
+\end{center}
+\noindent The first command uses only the standard library and the lists
+described on page 2. The two verifiers use the project's exact arithmetic
+routines.
+
+\newpage
+\section{Finite formulas for the fixed counts}
+
+Fix a join family and \(g\in G\). Sum over all \emph{labelled} restorations
+\(R\) with \(gR=R\), transporting each representative's pairs with it.
+Write \(z_U(X)=1\) if \(X\cap U=\varnothing\) and \(0\) otherwise.
+Using \(z_Az_B=z_{A\cup B}\), define the integers \(a_R(U)\) by
+\[
+ \prod_{(P,N)\in\mathcal L_R}
+ (1-z_P-z_N+2z_{P\cup N})=\sum_U a_R(U)z_U .
+\]
+Each factor is one when both sets are hit or both are missed, and zero
+otherwise. Thus the product is the indicator of admissibility.
+
+To count invariant choices avoiding \(U\), let \(c_g(R,U)\) count the cycles
+on surviving contacts disjoint from \(U\). Each contributes two choices.
+On each cycle \(C\) of unstarred seam positions, either take no shift or
+choose a sign at one position and propagate it by \(g\), reversing the
+sign on exchanging caps. Let \(d_C(U)\) count the starting signs that
+return consistently and avoid \(U\). This gives \(0,1\) or \(2\).
+Whole belts have no shift factors. Consequently
+\[
+ \boxed{\displaystyle F(g)=\sum_{R:\,gR=R}\ \sum_U a_R(U)\,
+          2^{c_g(R,U)}\prod_C(1+d_C(U)).}
+ \qquad I=F(1),\qquad J=\sum_{g\ne1}F(g).
+\]
+
+\noindent\textbf{One base by hand.}
+For \texttt{0000+/00} on page 2, allow all four remaining shifts.
+There are \(2^{17}3^4\) unrestricted choices. Missing \(P\) forbids four
+contacts and one sign at each of two positions. Missing \(N\) has the
+same count. Missing both forbids eight contacts and both signs at those
+two positions. The contribution to \(F(1)\) for this labelled base is
+\[
+ 2^{17}3^4-2\bigl(2^{13}\cdot 2^2 3^2\bigr)+2\bigl(2^9 3^2\bigr)
+ =10{,}036{,}224.
+\]
+The only nonidentity stabilizer element is a reflection interchanging
+\(P,N\), so every invariant choice passes. Ten contact cycles and two
+position cycles give \(2^{10}3^2=9{,}216\). There are ten labelled copies,
+contributing \(100{,}362{,}240\) to \(I\) and \(92{,}160\) to \(J\).
+
+\smallskip
+\noindent\textbf{All contributions.}
+Entries are fixed counts \emph{per element}. Here \(r\) counts restored
+lateral pentagons, \(\rho\) denotes any nontrivial common rotation,
+\(\sigma\) a common reflection and \(\tau\) the central cap exchange
+(including a half-turn for opposite alignment). Only the indicated
+columns apply to the antiprism. The last column uses its five
+cap-exchanging reflections.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \(1\) & \(\rho\) & \(\sigma\) & \(\tau\) & \(\tau\rho\) & \(\tau\sigma\)\\
+Multiplicity & 1 & 4 & 5 & 1 & 4 & 5\\
+\midrule
+Seams, \(r=0\) &207,715,818&108&126,674&1,056&6&5,660\\
+\(\phantom{\text{Seams, }}r=1\)&110,359,680&0&25,920&0&0&0\\
+\(\phantom{\text{Seams, }}r=2\)&24,666,240&0&25,920&0&0&1,632\\
+\(\phantom{\text{Seams, }}r=3\)&3,242,400&0&6,288&0&0&0\\
+\(\phantom{\text{Seams, }}r=4\)&255,600&0&1,752&0&0&108\\
+\(\phantom{\text{Seams, }}r=5\)&6,744&24&468&0&0&0\\
+\midrule
+All seams &346,246,482&132&187,022&1,056&6&7,400\\
+Rectangles, like &639,746&36&4,186&1,056&6&492\\
+Rectangles, opposite &640,056&36&4,200&1,056&6&504\\
+Alternating trapezoids &640,056&36&4,200&1,056&6&504\\
+Antiprism &27,556&36&---&---&---&166\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent Run \texttt{python3.10 parquet\_rotunda\_fixed\_sums.py --polynomials}
+to print the expanded sums of powers of two and three.
+\end{document}

@@ -1,0 +1,148 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newcommand{\PP}{\mathcal P}
+\begin{document}
+\title{Few rectangular facets on a 57-vertex parquet polyhedron}
+\author{}
+\maketitle
+Let $R$ denote a rectangular facet, $P$ an equiangular pentagonal facet,
+and let all remaining corner angles be $60^\circ$ or $120^\circ$.  We assume
+that the listed facets are maximal facets of a convex three-polytope.
+At $57$ vertices the curvature budget gives two alternatives: eleven
+pentagons with two uncovered vertices, or twelve pentagons with three
+double vertices.  The other vertices are ordinary, with one pentagon and
+defect $12^\circ$.  Each ordinary vertex on a rectangle has sectors
+$90^\circ,90^\circ,108^\circ,60^\circ$ in some cyclic order.  A double
+vertex has no right angle.  An uncovered vertex has angle sum $330^\circ$
+so its number of right angles is odd.
+
+\begin{lemma}\label{belt}
+In the twelve-pentagon case, a component consisting of rectangles meeting
+along successive opposite sides in a closed belt contains at least seven
+rectangles.
+\end{lemma}
+\begin{proof}
+The shared sides are parallel.  They have the same length because opposite
+sides in each rectangle have the same length.  Orient the shared sides in
+the same direction and project onto a plane perpendicular to them.  The
+rectangles project to segments between the consecutive shared sides.
+Each segment lies on a supporting line of the projected convex polytope.
+The closed cycle of segments bounds the convex projection.  Consecutive
+lines are distinct because their facets are distinct and maximal.  The
+two ends of the belt therefore lie in parallel planes, and each rim projects
+isometrically onto the same convex polygon.
+
+At a rim vertex let $u,v$ be unit vectors along its two rim edges pointing
+into the rim polygon.  Exactly one other facet edge, with unit direction
+$c$, separates the two cap sectors.  Choose the names so that
+$c\cdot u=\cos108^\circ$ and $c\cdot v=\cos60^\circ$.  The projection
+$c'$ lies in the interior of the wedge from $u$ to $v$: the two supporting
+planes of the rectangles bound the wedge, and equality would place the cap
+edge in a rectangle it does not border.  Let $\beta$ be the polygon's
+interior angle and let $\gamma$ be the angle from $c'$ to $v$.  Then
+$0<\gamma<90^\circ$, and division of the two dot products gives
+\[
+ 2\cos108^\circ=\frac{\cos(\beta-\gamma)}{\cos\gamma}
+ =\cos\beta+\sin\beta\tan\gamma>\cos\beta.
+\]
+Since $2\cos108^\circ=(1-\sqrt5)/2<-1/2$, every interior angle exceeds
+$120^\circ$.  A convex polygon of at most six sides cannot satisfy this.
+\end{proof}
+
+\begin{proposition}
+In the twelve-pentagon case there are either no rectangles or at least five.
+\end{proposition}
+\begin{proof}
+Every rectangular corner belongs to exactly two rectangles. Two distinct
+rectangles may have one common vertex or two common vertices, in which case
+they meet along the entire joining edge. One rectangle cannot account for
+its own four partners. If there are two, they would share all four vertices.
+If there are three, each rectangle has to share two vertices with each of
+the others. These two shared sides are opposite, since three rectangles
+cannot meet at one vertex. This gives the three-belt excluded by
+Lemma~\ref{belt}.
+
+Suppose there are four rectangles. In the graph joining two rectangles
+when they share a side the degree of each vertex is one or two. A vertex
+of degree two uses opposite sides and has no point-only contacts. A vertex
+of degree one needs two further point-only contacts with two distinct
+rectangles of degree one. There cannot be exactly two degree-one vertices.
+If there are none, the graph is a four-cycle and Lemma~\ref{belt} applies.
+The remaining graph is two disjoint edges. Every rectangle in one hinged
+pair then meets both rectangles of the other pair at a single point each.
+
+The four point contacts form a parallelogram. In either hinged pair the
+sides opposite the hinge, called the free sides, are parallel and have
+as endpoints precisely these four distinct points. The free sides of the
+other pair join corresponding endpoints and are also parallel. The four
+points cannot be collinear since they are extreme points. Let $H$ be
+the plane of the parallelogram. It cannot support the body. Otherwise the
+four free sides, being actual edges, would form the boundary of a single
+four-sided facet. This facet is distinct from all four rectangles, as it
+contains all four contact points and each rectangle contains only two.
+It would occupy the remaining nonpentagonal sector at each corner, making
+all four of its angles $60^\circ$.
+
+The two hinge lines lie on opposite sides of $H$. A hinge in $H$ would put
+its rectangular facet plane in $H$ and make $H$ supporting. If both hinges
+lay on the same side, the four incident edge rays at a contact vertex would
+lie in one closed halfspace bounded by $H$. These rays generate the vertex
+tangent cone, so $H$ would again support the entire body.
+
+At a contact vertex denote the inward free-side rays by $u,v$, and the
+corresponding transverse rays toward the hinges by $x,y$. The two rectangle
+planes cut $H$ along its two free sides; they support the section in $H$.
+Thus its corner sector lies between $u,v$. As $x,y$ lie on opposite sides
+of $H$, the cyclic link is $u,x,v,y$. The angles between $x,v$ and between
+$y,u$ are $108^\circ$ and $60^\circ$ in some order. At the two ends of each
+$u$-side both $x$ and the inward direction $v$ are unchanged. Similarly
+the angle between $y,u$ is constant on each $v$-side. Hence one fixed
+hinged pair supplies the obtuse angle at all four contacts.
+
+Take that pair to be the $u$-pair. Project onto $u^\perp$, and let $w$ be
+the displacement between its two free lines and $h$ the displacement from
+the first to the common hinge line. At the first free line the obtuse
+angle requires $h\cdot w<0$. At the other it requires
+$(h-w)\cdot(-w)<0$, or $h\cdot w>|w|^2$. This is impossible.
+\end{proof}
+
+\begin{proposition}
+In the eleven-pentagon case one, two and three rectangles are impossible.
+Four are also impossible if the two uncovered vertices lie on one rectangle
+and each belongs to no other rectangle.
+\end{proposition}
+\begin{proof}
+With one or two rectangles each uncovered vertex contains exactly one
+right angle, and all other right angles occur in pairs. With one rectangle
+there would be a pair of right angles at an ordinary vertex of that same
+facet. With two rectangles the other six right angles force three common
+vertices of the same two facets.
+
+Suppose there are three rectangles, and $h$ uncovered vertices carry three
+right angles. There are $5-h$ ordinary vertices carrying two right angles.
+Counting each pair of incident rectangles at every vertex gives
+$5-h+3h=5+2h\le6$, since each of the three pairs can share at most two
+vertices. Thus $h=0$ and pairwise intersection sizes are $2,2,1$. A middle
+rectangle shares opposite sides with the two others. The latter meet in
+one other vertex on each of their opposite free sides. These sides are
+parallel. Two distinct parallel edges cannot meet at an extreme point:
+if they emanate in the same direction they overlap, and opposite directions
+put their common point in the interior of a segment.
+
+Finally suppose there are four rectangles and the extra hypothesis holds.
+Write $R_*$ for the rectangle containing the two uncovered vertices; it
+meets other rectangles at precisely its two ordinary vertices. If one
+rectangle shares both these vertices with $R_*$, the other two cannot
+meet $R_*$ at all. Each of those two must share whole sides with both
+remaining partners. This forces a rectangle with three side neighbors,
+although at each ordinary vertex there are only two rectangles.
+Otherwise $R_*$ meets $R_1,R_2$ at one vertex each and misses $R_3$.
+To supply all four of its corners, $R_3$ must share opposite sides with
+$R_1,R_2$. On their opposite free sides, $R_1,R_2$ have one corner each
+accounted for by $R_*$. They must meet one another at their remaining
+corner, contradicting parallelism as before. The designated-rectangle
+hypothesis is supplied by the independent eleven-pentagon reduction.
+\end{proof}
+\end{document}

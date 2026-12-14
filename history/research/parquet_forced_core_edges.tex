@@ -1,0 +1,300 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}[lemma]{Theorem}
+\newtheorem{corollary}[lemma]{Corollary}
+\newcommand{\dg}{^\circ}
+\title{Unavoidable edges in triangulated twelve-site cores}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+Choose all pentagon sites and some rectangle sites of a five-face parquet
+polyhedron. Add a singleton site for every uncovered vertex. Let $S(v)$
+denote the set of sites incident to $v$. The owner of $v$ may be any
+member of $S(v)$. Insert spokes from the polygonal sites to their corners
+and delete their perimeter edges. Contract the spoke from each corner to
+its owner, then suppress parallel edges to obtain the bare graph.
+A surviving original edge is an original edge on no selected perimeter.
+
+\begin{lemma}
+For fixed sites, the edges common to all bare graphs are precisely the
+pairs $A,B$ for which either $S(v)=\{A,B\}$ at some vertex, or a
+surviving original edge $vw$ has $S(v)=\{A\}$ and $S(w)=\{B\}$.
+\end{lemma}
+\begin{proof}
+Both conditions force the edge. If neither holds, assign every corner
+belonging to multiple sites an owner outside $\{A,B\}$ whenever its
+set of sites meets $\{A,B\}$. This is possible by the first condition.
+A surviving spoke cannot now yield $AB$. A surviving original edge could
+yield $AB$ only under the second condition.
+\end{proof}
+
+\begin{lemma}\label{tripod}
+Suppose an initial bare graph is a triangulation $T$ on twelve sites.
+If its thirty edges are not all common to every ownership, some other
+ownership gives a proper subgraph of $T$.
+\end{lemma}
+\begin{proof}
+At a corner incident to two selected faces, three further sectors of at
+least $60\dg$ would exhaust the allowed angle, so the original degree is
+at most four. Two consecutive selected faces cover three incident edges.
+Two separated ones cover all four. Thus at most one surviving original
+edge meets this corner. Three selected faces cover every incident edge.
+Before contracting the ownership spoke, a shared corner consequently has
+at most three branches. When replacing the owner, expand this corner to
+a small planar triangle on its branches, or a single edge when there are
+two branches, and contract each triangle corner toward its attached
+branch endpoint. Suppressing loops and parallel edges gives a simple
+planar graph containing both ownership graphs on the original sites.
+When the old graph is $T$, maximality forces the union to be $T$.
+Take a sequence of single-corner changes leading to an ownership that
+omits a noncommon edge. Its first change that alters $T$ gives a proper
+subgraph.
+\end{proof}
+
+Write $p$ for the number of pentagons. At each vertex replace each
+pentagonal angle $108\dg$ by $120\dg$, and let $30\dg s(v)$ be the residual
+defect. Then $s(v)\ge0$, $\sum s(v)=24-2p$ and $s(v)$ is congruent
+modulo two to the number of incident rectangles. A vertex on no pentagon
+is called ordinary.
+\begin{theorem}\label{ring}
+Suppose the polyhedron has no corner with angle multiset
+$\{108\dg,90\dg,90\dg,60\dg\}$. It admits at least one of these alternatives.
+\begin{enumerate}
+\item A cover uses at most eleven sites.
+\item A twelve-site cover has a bare graph with at most twenty-nine edges.
+\item The polyhedron has no rectangle. Its pentagonal corners all have
+$s(v)=0$, and its ordinary vertices all have $s(v)=2$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Choose an inclusion-minimal collection of $t$ rectangles covering all
+ordinary vertices incident with at least one rectangle, and write $n$ for
+the number of distinct vertices on the chosen rectangles. Each chosen
+rectangle has a private ordinary corner lying on no other chosen
+rectangle. Choose one such corner per rectangle. Every other corner lies
+on at most three rectangles by strict angular defect. Consequently
+$4t\le t+3(n-t)$, or $n\ge2t$.
+
+Each of the $n$ vertices has $s(v)\ge1$. Indeed an ordinary vertex has
+strict positive defect, and at a pentagonal vertex, an even positive
+number of right angles can give zero residual defect only in the excluded
+angle multiset. Each of the $u$ uncovered ordinary vertices lies on no
+rectangle, whence $s(v)\ge2$ by parity. Therefore
+$2(t+u)\le n+2u\le24-2p$. Select the $p+t$ polygons and the $u$
+singletons. If $p+t+u=12$, all inequalities are equalities. Among the
+$n=2t$ vertices, precisely $t$ are private ordinary witnesses and $t$
+belong to three chosen rectangles. All have $s(v)=1$. A triple therefore
+has one further sector of $60\dg$, and no pentagonal sector. Each chosen
+rectangle has one private corner and three triples.
+
+At a triple the three chosen rectangles occur consecutively. The middle
+one shares a side with each of the other two. Within a chosen rectangle
+the two sides at its private corner cannot be shared with a chosen
+rectangle. The two neighboring triple corners each require at least
+one shared side, so the other two sides are both shared. The opposite
+corner is the unique triple at which this rectangle is the middle one.
+Thus the edge-adjacency graph of chosen rectangles is two-regular. Its
+cycles have length at least four. Two distinct convex facets share at
+most one edge. A three-cycle would give three distinct middle corners
+common to the same three facets.
+
+Suppose $t>0$ and some ownership graph is a twelve-site triangulation.
+By Lemma~\ref{tripod} we may assume all its edges are common to every
+ownership. At a triple corner every pair of its three rectangles can
+be linked by an ownership choice, so all three pairs must be in the
+triangulation. Along any rectangle cycle every rectangle is therefore
+adjacent in the triangulation to its first and second neighbors in both
+directions. On the other hand the first lemma permits at most three
+common edges incident to a chosen rectangle. Its triple corners give
+none, and at the private corner at most three original edges survive
+deletion of the two sides. A cycle of length at least five gives at
+least four neighbors. A four-cycle would give a complete graph on four
+vertices each of degree exactly three, contradicting connectedness to
+the remaining sites. This proves the second alternative for $t>0$ in
+the equality case.
+
+If $t=0$ and equality holds, all ordinary vertices have $s(v)=2$, and
+the remaining vertices have $s(v)=0$. Any rectangle could then touch
+only pentagonal vertices and would have a zero-residual rectangular
+corner, which was excluded. This proves the last alternative.
+\end{proof}
+
+\begin{corollary}
+A triangulation required by a polyhedron all of whose legal bare graphs
+have twelve sites and thirty edges can arise only from a rectangle-free
+map satisfying the last alternative in Theorem~\ref{ring}, or from a map
+having a corner with exterior angular word $344,443$, or $434$ at a
+pentagon, where $3$ denotes $60\dg$ and $4$ denotes $90\dg$.
+\end{corollary}
+
+\begin{theorem}\label{degree}
+For a selected $k$-gon $F$, let $L$ be the number of its sides which are
+the long bases of $60\dg$--$120\dg$ trapezoids and whose two endpoints
+belong to $F$ alone among the sites. Its degree in the graph of common
+edges is at most $2k+L$.
+\end{theorem}
+\begin{proof}
+Start with three tokens at each corner. A shared corner supplies at most
+one common neighbor by the first lemma, leaving two tokens available to
+pay for its two incident sides. At a private corner the outside angles
+are $60\dg,90\dg,120\dg$, since every pentagon is selected. Their total
+is at most $240\dg$, by strict convexity and divisibility by $30\dg$.
+If there are $a$ right angles and $b$ obtuse angles, at most
+$3-a/2-b$ original edges leave the corner off the perimeter. Thus its
+two side ends can be charged a half token apiece for right angles and a
+whole token apiece for obtuse angles.
+
+Every side with a shared endpoint has been paid for at that endpoint.
+Consider a side with two private endpoints. A neighboring rectangle uses
+two half tokens, a parallelogram at least one whole token, and a
+short-base trapezoid at least one whole token. An adjacent triangle
+identifies two outward darts to a single opposite vertex, which saves
+one token per such side. To see that these savings add, regard each
+outward dart as a vertex and each triangle identification as an edge.
+This identification graph is made from the boundary cycle of $F$ by
+deleting edges and splitting vertices, apart from isolated dart vertices.
+Its rank is the number of identifications unless a complete cycle
+remains. In that exception every corner has only one outward dart:
+the first and last darts coincide. All darts then lead to the same
+vertex, and the degree bound holds directly. Consequently at least
+$k-L$ of the $3k$ tokens can be saved.
+\end{proof}
+
+Suppose the exceptional $434$ star is absent and use the parity-mark
+cover. This selects every rectangle marked at an ordinary vertex of
+residual one. A corner is marked when its two incident sides have
+the same status of adjacency to another rectangle. The mark argument
+for the twelve-site bound gives two inequalities: the sum of the
+marks on the selected rectangles, plus two per singleton, is at most
+$\sum_v s(v)$, and each selected rectangle has at least two marks.
+At equality each selected rectangle has exactly two marks. Both are
+required for the angular budget. A private corner of a selected
+rectangle is ordinary, so its positive $s(v)$ would go unused if the
+corner were unmarked. Hence at most two corners of a selected rectangle
+are private. Its degree among common edges is at most $3+3+1+1=8$.
+A singleton has degree at most five.
+
+\begin{corollary}
+Off the exhausted $434$ cases, a degree-eleven vertex in a required
+twelve-site triangulation is a pentagon $P$ incident to the long base
+of a trapezoid at two private corners. All polygonal sites have
+face distance at most two from $P$, where a step means sharing a
+vertex. All vertices occur by layer two, and all faces occur by layer
+three.
+\end{corollary}
+\begin{proof}
+Use the parity-mark cover and the common-edge criterion. Every site
+other than $P$ is adjacent to $P$ because its degree is eleven.
+It either touches a corner of $P$, or contains the far endpoint of an
+original edge issuing from $P$. Such an edge belongs to a face meeting
+$P$. Every original vertex is on a site, and each face contains an
+original vertex.
+\end{proof}
+
+
+
+\section*{Covering all ownerships once the maximum common degree is ten}
+Call a vertex universal when it is adjacent to all other sites. Let
+$D$ be two adjacent vertices joined to every vertex of a ten-vertex
+path. Every planar graph on twelve vertices with two universal vertices
+embeds in $D$. After removing both universal vertices the remaining
+graph has maximum degree two: three neighbors of another vertex would
+produce a $K_{3,3}$. It contains no cycle of length $k$, since the cycle
+together with the two universal vertices would induce at least $3k+1$
+edges on $k+2$ vertices. The remaining linear forest embeds in the path.
+
+\begin{theorem}
+There is an explicit library of $7,372$ triangulations covering every
+twelve-site system for which the common edges have maximum degree at
+most ten. These triangulations also cover every planar graph with at
+most eleven vertices and include the project's twelve archived hosts.
+\end{theorem}
+\begin{proof}
+Take the $7,367$ twelve-vertex triangulations of maximum degree ten or
+less. Include $D$. Form all the one-edge deletions of the $7,595$
+triangulations, up to graph isomorphism. Of $108,597$ deletion types,
+$2,095$ have only degree-eleven extensions. Just five among the latter
+have maximum degree at most ten themselves. Each has a unique extending
+triangulation and these give four different hosts. Add all four. The
+finite check is in \texttt{parquet\_universal\_switching.py}.
+
+If an ownership graph $G$ has no universal vertex, extend it to a
+triangulation. A double-universal extension is $D$. If the extension
+has a single universal vertex $u$, it has an edge at $u$ absent from
+$G$. Delete that edge. The resulting graph has maximum degree at most
+ten and hence has an extension in our list by the deletion test.
+Extensions of maximum degree at most ten already belong to the list.
+This argument also handles at most eleven sites by padding with isolates.
+
+Suppose every ownership has a universal vertex, and choose an initial
+one $u$. Its degree among the common edges is at most ten, so there is
+an ownership in which $u$ is not universal. Change one owner at a time
+toward that choice. Across the first loss of universality of $u$, the
+next graph has another universal vertex $v$. The tripod construction
+in Lemma~\ref{tripod} gives a planar union of the two consecutive graphs.
+Both $u$ and $v$ are universal in this union, so $D$ contains both.
+\end{proof}
+
+\section*{A fullerene enumeration for one branch}
+In the rectangle-free equality case of Theorem~\ref{ring}, suppose that all
+nontriangular nonpentagonal faces are parallelograms. Split each of them
+across its two opposite obtuse corners, and triangulate each pentagon
+by a new central vertex and five spokes. Assign formal $60\dg$ angles
+to every resulting triangle. At a parallelogram corner this recovers
+its original angle sum. At a pentagon corner it contributes the corrected
+$120\dg$. Consequently the twelve sites have degree five, every other
+vertex has degree six, and every degree-six vertex is adjacent to a
+selected pentagon center. Convex facet intersections ensure that the new
+diagonals preserve simplicity. There are at most sixty degree-six
+vertices, as each is an original corner of a pentagonal face.
+
+This gives an archive-independent inverse enumeration. Generate the
+duals of fullerenes with at most $140$ vertices. In each triangulation
+try each subset of the twelve degree-five vertices as pentagon centers.
+Retain independent choices reaching every degree-six vertex by an edge.
+Delete the centers and their incident open stars, replacing each star
+by its pentagonal face. Among adjacent triangles of the remaining
+complex choose every matching, and merge each pair to a parallelogram
+whose obtuse corners are the ends of its removed diagonal. Check convex
+facet-map incidence and the site and angular conditions on the output.
+Every polyhedron in this branch occurs by reversing its own refinement.
+The angular reconstruction supplies candidate maps; exact convex
+realizability can be tested separately.
+
+
+For a library, merging the adjacent triangles only deletes original
+edges. Thus a host for the unmerged graph also encodes all of these
+mergers with the same ownership. Moreover every chosen center is an
+isolated pentagon of the fullerene: all its neighbors have degree six.
+Running Buckygen 1.1 on all dual orders through $72$, retaining the graphs
+in which every degree-six vertex touches an isolated pentagon, gives
+$722$ triangulations. They admit $5,428$ labeled choices of centers
+covering all degree-six vertices, counted on the one stored representative
+of each triangulation. Choosing the first incident center as owner gives
+$1,176$ simple graph types, all checked to embed in a library of $316$
+hosts. This is an independent upper bound on this branch; it uses no
+exclusions from metric realizability. The isolated-pentagon filter and
+the generator of bare graphs are \texttt{parquet\_five\_dominated\_fullerenes.h}
+and \texttt{parquet\_five\_fullerene\_hosts.py}.
+\smallskip
+For a degree-eleven search in the general case one can start with the
+open pentagon belts. A corner with $j$ other selected polygons supplies
+at most $\max(2-j,0)$ forced edges when $j>0$, and otherwise at most
+the number of exterior fans' sectors less one. Two private corners
+separated by a triangular side identify their outgoing end rays, and an
+adjacent pentagon counted at both of its two private contact corners
+is counted only once. Intersect the two pentagonal fans at a potential
+long-base side with the admissible trapezoid rings, allowing reversal.
+Overestimating by permitting each rectangle occurrence to be selected
+independently gives at most $71$ of the $244$ unresolved belt labels as
+possible degree-eleven pentagons. The corresponding long bases have $66$
+candidate trapezoid ring words. For twelve pentagons the counts are
+$25$ of $132$ labels and $12$ trapezoid rings.
+These computations use the project belt inventory and trapezoid-ring
+perimeter screen; the degree and radius inequalities above require
+neither inventory.
+
+\end{document}
+

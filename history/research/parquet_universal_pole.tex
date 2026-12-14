@@ -1,0 +1,147 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage[hyphens]{url}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}[lemma]{Theorem}
+\newcommand{\dg}{^\circ}
+\title{A degree bound for pentagon sites of required triangulations}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+Select every pentagon and each rectangle marked at an ordinary corner of
+residual defect one. Give an uncovered vertex a singleton site. A mark
+means that both rectangle sides at a corner have rectangle neighbors or
+that neither does. Delete the perimeters of the selected polygons,
+draw their spokes, and contract at each original corner the spoke to
+one of its incident sites (its owner). A \emph{common edge} is an
+edge in every resulting bare graph for this cover.
+
+\begin{theorem}
+For every pentagon-bearing five-face parquet polyhedron outside the
+project's closed lists, the marked-rectangle cover either uses at most
+eleven sites or has at most ten common edges incident to every pentagon.
+\end{theorem}
+
+We use the individual-rectangle theorem, the pentagon-belt census, the
+small-trapezoid closure census, and one necessary interval filter on a
+whole pentagon collar. The precise finite inputs are given below.
+Write $r(v)$ for the number of incident rectangles. Replacing pentagon
+angles by $120\dg$ leaves an angle defect of $30\dg s(v)$. Outside the
+already classified exceptional cyclic vertex $(108,90,60,90)$, the
+number of rectangular marks is at most $s(v)$ at each vertex. Every
+selected rectangle has at least two marks and every singleton has
+$s(v)\ge2$. By the cover theorem a twelve-site cover attains equality
+in these inequalities. In particular the residual at a pentagonal
+vertex is the number of marks on selected rectangles there.
+
+\begin{lemma}\label{tight}
+A vertex incident to a unique rectangle forces its selection in the
+equality case. At a pentagonal vertex $s(v)$ is the residue of $r(v)$
+modulo two in $\{0,1\}$.
+\end{lemma}
+\begin{proof}
+A unique rectangle supplies one mark. At a pentagonal vertex odd
+parity and equality force its selection and $s(v)=1$. At an ordinary
+vertex with its unique rectangle unselected, the vertex would be a
+singleton with residual exactly two, contradicting odd parity.
+At a pentagonal vertex with no rectangle, equality gives zero. With
+two rectangles, the separated cyclic order is the classified exception.
+Consecutive rectangles have no mark at that vertex, giving zero.
+Three rectangles cannot occur at a pentagonal vertex.
+\end{proof}
+
+\begin{lemma}\label{forced}
+For fixed sites, a pair $B,C$ is a common edge precisely when some
+vertex belongs to exactly $B$ and $C$, or a surviving original edge has
+endpoints belonging exclusively to $B$ and $C$, respectively.
+\end{lemma}
+\begin{proof}
+Both conditions force adjacency. If neither holds, choose an owner
+outside $\{B,C\}$ at every multiply covered vertex meeting $B$ or
+$C$. A remaining adjacency would satisfy one of the two conditions.
+\end{proof}
+
+\section*{Counting distinct neighbors}
+Use $3,4,5,6$ for $60\dg,90\dg,108\dg,120\dg$. At a corner of a
+pentagon $B$, let $w$ consist of the exterior sectors in order from
+the previous to the next side. At a corner shared with another site
+reserve one position for a common edge in Lemma~\ref{forced}. At an
+exclusive corner reserve the $|w|-1$ positions for original rays
+strictly between the two pentagon sides. These circular positions
+include a representative of every common neighbor. A further $5$ or
+a unique $4$ in $w$ forces sharing. For two rectangles we permit both
+states unless another pentagon already forces sharing.
+
+We mark certain pairs of consecutive positions incompatible as
+representatives of distinct common neighbors. If two original rays
+from exclusive corners have coinciding far endpoints, or their far
+endpoints both belong to some other selected site $D$, they cannot
+represent distinct common neighbors. Indeed if both far endpoints are
+exclusive, as required for such representatives by Lemma~\ref{forced},
+they have the same owner.
+
+Consider a side of $B$ with exclusive endpoints and exterior sectors
+$3,3$. Its neighboring facet is an equilateral triangle or the long
+base of a trapezoid $Z$.
+\begin{enumerate}
+\item For a triangle, the two neighboring positions on opposite ends of
+this side lead to the third vertex, and hence form an incompatible pair.
+\item For a trapezoid, those two positions lead to the ends of its
+short base. If both ends belong to one other selected site, mark
+the pair incompatible.
+\item At either end of the long base inspect the facet across the leg.
+If it is a triangle with its opposite side on a selected site, and
+occurs as an interior sector in the pentagon corner fan, its two rays
+form another incompatible pair.
+\end{enumerate}
+All visible pentagons are selected. A rectangle is certified selected
+if it is the unique rectangle at any of the four $Z$ corners. On
+sides of other kinds the count imposes no pair restrictions.
+
+Try every combination of corner-sharing states allowed by Lemma~\ref{tight}.
+At each eligible side try the triangle and every trapezoid first layer
+matching both end stars in either reading. A known interval incompatibility
+removes a pentagon type from the options for that layer. Missing
+comparisons allow every type. For each choice compute the independence
+number of the graph of incompatible pairs on the cyclic positions.
+Distinct common neighbors have independent representatives. Its maximum
+over the choices bounds their number even if some independently chosen
+layers cannot coexist. The incompatibility graph is a union of paths
+unless it is the full cycle. For a path of $l$ edges the loss from its
+order is $\lceil l/2\rceil$. The independence number of an $n$-cycle
+is $\lfloor n/2\rfloor$.
+
+\section*{Input tables and computation}
+The replay \texttt{parquet\_universal\_pole.py} takes the open pentagon
+belts in \path{parquet-pass-5.json}, removing $H381$ by the
+individual-rectangle theorem. The residual test in Lemma~\ref{tight}
+retains 204. The rings are in \path{parquet-small-z-census.json.gz}.
+For additional maps the small-trapezoid closure census retains 61
+possible belts at any $Z$ (seven of degree word $4444$ and 54 of
+$4455$). The file \path{parquet-small-z-4455-batch-frontier.json.gz}
+gives their 510 surviving first layers with 6,034 retained fold cells.
+The replay checks that the 6,191 closed map identifiers in the six
+successive $Z$ model registers all occur in the 6,325 witnessed maps.
+The paired $AA$ hypothesis used in an earlier projection of the frontier
+is discharged by the exhaustive paired-closure computation for belt
+$3355.22$ in \path{parquet-small-z-3355-aa-closures.pdf}.
+
+The necessary fold comparison is
+\path{parquet-small-z-4455-batch-pent-intervals-d4.json.gz}.
+In its \texttt{charts} entries face~3 is the long-base pentagon, with
+the central $Z$ numbered zero. The type list is a union over fold cells
+and readings. The replay checks hashes of the interval table's inputs
+and inclusion of every used final fold mask in the mother domain, the
+retained interval mask, and all applicable regional masks. The per-belt
+upper bounds and hashes of the four direct inputs are saved in
+\path{pentagon-degree-bounds.json}. The frequencies are
+\[
+\begin{array}{c|rrrrr}
+\text{upper bound}&6&7&8&9&10\\ \hline
+\text{belts}&1&43&75&70&15.
+\end{array}
+\]
+This proves the theorem using the cited necessary census bounds, including
+every realization of a still-open fold cell.
+\end{document}

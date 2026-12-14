@@ -1,0 +1,57 @@
+\section{Independent bevels on the 173 paired bases}\label{sec:decorated-count}
+Call a reduced base \emph{paired} if it has a side between two
+decagons. Here the largest label is ten.
+
+\begin{theorem}
+The $173$ paired bases contribute $22\,916\,715$ types.
+Each of their decagon pairs along an edge can be beveled
+independently. The only further condition is that some face
+must become $B$.
+\end{theorem}
+\begin{proof}
+The checker \code{ten/orbits.py} starts with the paired terminals
+of Section~\ref{sec:b-ten}. It verifies four facts on each full map.
+\begin{enumerate}
+\item There are strict matching links and a positive solution of
+the uncut face equations, including all decagon equations.
+\item There is no $3333$, alternating $3434$ or $3535$, or
+$33333$ cell. There is no $B$ yet.
+\item The eligible sites of III are exactly the edges between
+decagons. Both ends have star $3,10,10$. The sites are pairwise
+disjoint at vertices.
+\item On any face that could become $B$, a remaining acute corner
+has exterior word $(10,10)$ or $(4,5,4)$. The pre-existing $6$
+corners of such a face have neighbours $4$ and $10$.
+\end{enumerate}
+Thus every inverse choice is a set of bevels. In particular these
+maps require no ordinary opening step. Each bevel creates two
+$6$ corners against a rectangle and a decagon at each clipped end.
+Consequently every resulting $B$ has marking T22 or Q25.
+
+To see sufficiency, realize the uncut map by Lemma~\ref{metric}'s
+support-function construction. Let $u,v$ be the two unit bank
+normals at a site. Cut very shallowly with normal $u+v$.
+At either end the local trihedron is symmetric in the two banks,
+by its three plane angles. The new line on the end face therefore
+cuts off an equilateral tip. It is parallel to $u-v$, perpendicular
+to the old edge. Both bank sides are parallel to the old edge, so
+the new face is rectangular. The two bank words stay unchanged.
+Distinct sites are disjoint compact edges. The cuts may therefore
+be chosen simultaneously in disjoint neighbourhoods. Suppressing
+these rectangles recovers the starting base with its selected sites.
+Hence exactly the automorphisms of the base identify the choices.
+
+For a symmetry, select a bit on each cycle of sites. On a $3,6$
+face with $a>0$ acute corners, exactly $a-1$ must be selected to
+produce $B$. Count the complement by branching on the bits,
+testing each face as soon as its last bit is assigned. Keep
+multiplicities when a cycle meets the face twice. Averaging gives
+\[
+\begin{array}{rrrr}
+\text{T22 only} & \text{Q25 only} & \text{both} & \text{union}\\
+17\,124\,416 & 67\,851 & 5\,724\,448 & 22\,916\,715 .
+\end{array}
+\]
+This proves both bounds without invoking either earlier belt census.
+\end{proof}
+

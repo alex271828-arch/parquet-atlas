@@ -1,0 +1,836 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,top=.84in,bottom=.78in,left=.97in,right=.97in]{geometry}
+\usepackage{booktabs,graphicx,xcolor,microtype}
+\definecolor{ink}{HTML}{263C43}
+\definecolor{accent}{HTML}{006B65}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\pagestyle{empty}
+\newcommand{\pagehead}[1]{{\small\sffamily\bfseries\color{accent} PASS \(Z\)\quad DEGREE PATTERN \(4444\)}\par
+ {\LARGE\sffamily\bfseries\color{ink}#1}\par}
+\begin{document}
+\pagehead{The angular census}
+Exactly \textbf{341 angular rings} around the trapezoid \(Z=(6,6,3,3)\)
+admit a strictly convex fold, up to reflection in the residual pass.
+We use the ordinary labels \(3,4,5,6,8,10,12,16,20\) and allow both
+remaining mixed face words \(Z\) and \((3,6,3,6)\).
+An angular ring records the ordered triple of exterior face angles at each
+corner. Whole face words and side lengths enter at the next stage.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Outcome on the 2,593 edge-compatible reflection classes & Rings\\
+\midrule
+Two ends of an edge have disjoint strict fold intervals &1,229\\
+Physical folds on opposite routes never agree &1,023\\
+Exactly one isolated strict fold &191\\
+Exactly two isolated strict folds &1\\
+An open interval of strict folds &149\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus there are 193 isolated folds across 192 rings. All 149 continuous
+rings are reflection-symmetric. Starting on a leg, the two links at the
+obtuse corners undo each other, as do the two at the acute corners. The
+admissible leg cosines form their common open interval.
+
+\textbf{A ring with two folds.}
+Belt 237 has exterior triples
+\[
+ (3,4,3),\quad (3,5,3),\quad (6,5,3),\quad (3,4,3).
+\]
+On the leg entering the first obtuse corner, the dihedral cosines are
+approximately \(-0.793013894637\) and \(-0.103882256862\).
+The two-path test and an independent algebraic elimination both give
+exactly these two solutions. The belt catalogue specifies each isolated
+root by its defining paths and an exact rational point or isolating
+interval. Belts are numbered in lexicographic order among the surviving
+reflection classes.
+
+\textbf{Why the test sees the full fold domain.}
+Write \(T_{f,s}\) for the strictly decreasing cosine transfer across the
+strict spherical link with seed angle \(f\) and exterior triple \(s\).
+Its inverse is \(T_{f,\operatorname{rev}s}\). From the first leg to the
+opposite leg, compare the path through the two obtuse corners with the
+path through the two acute corners in reverse. Each is strictly increasing
+on its open interval of definition. A strict fold of the ring is equivalent
+to agreement anywhere in their common interval. This singles out the
+physical branch at all four corners and excludes collapsed endpoints.
+
+\newpage
+\pagehead{Counting every intersection}
+For seed angle \(f\), external angles \(a,b,c\) in cyclic order, and consecutive
+interior dihedrals \(L,R\), set \(x=\cos L\) and \(y=\cos R\).
+The dot product of the two outer rays gives
+\[
+ A+Bx+Cy+Dxy+\sin L\sin R=0,
+\]
+where
+\[
+ A=\frac{\cos a\cos c\cos f-\cos b}{\sin a\sin c},\quad
+ B=\sin f\cot c,\qquad C=\sin f\cot a,\qquad D=-\cos f .
+\]
+Inside the physical domain implicit differentiation gives
+\[
+ \frac{dR}{dL}=-\frac{(B+Dy)\sin L-x\sin R}
+                         {(C+Dx)\sin R-y\sin L}.
+\]
+Both displayed factors are positive by strict convexity of the link.
+
+On each subinterval we enclose the range of each path by its endpoint values.
+Disjoint ranges exclude a fold. Otherwise we use the product of the
+two angular derivatives along each path. A strict derivative comparison
+makes the difference of the outgoing angles strictly monotone. Its signs
+at the two ends then give the exact number of interior zeros. An equality
+at a subdivision point is counted once. The algorithm subdivides any
+box on which neither decision succeeds. All inequalities use outward-rounded
+enclosures or exact real-algebraic comparisons.
+
+For the exceptional endpoint contacts, set \(u=\tan(L/2)\) and
+\(v=\tan(R/2)\). Clearing the positive denominators in the displayed
+corner equation gives a biquadratic over a real cyclotomic field.
+Eliminating the intermediate fold on each path and then the opposite-leg
+fold gives candidate roots on the starting leg. Test every positive real
+candidate against the four original strict links. This excludes endpoint
+contacts even when the graphs are tangent. In eight cases the obtuse
+links are inverse; subtracting the two acute-link equations cancels the
+square-root term and gives a quadratic exclusion checked by Sturm counts.
+Every surviving isolated ring was also traversed in the reflected reading.
+
+\textbf{The control sample.} Exactly 15 of the 38 new closed types from
+pattern \(3444\) exhibit \(4444\) on another \(Z\). They supply 35 marked
+faces, on 13 angular belts and 20 whole first layers. All 13 belts belong
+to the continuous group. Three whole layers occur in more than one
+unmarked control type. Layer numbers below refer only to the 20 controls.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Control layer&Angular belt&Physical markings&Distinct control types\\
+\midrule
+5&67&2&2\\
+15&330&5&3\\
+17&331&3&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\pagehead{A reversible cap forced by the first layer}
+On control layer 5, a rectangle borders the short base of the marked
+\(Z\). Each end of that base meets two equilateral triangles as well as
+the rectangle and \(Z\). These six faces form the entire patch incident
+to the two short-base endpoints \(p,q\). The patch is present in every
+closure of the layer. The same six-face operation applies on control
+layers \(2,3,4,5,7,8,9\).
+
+\begin{center}
+\includegraphics[width=.9\linewidth]{../output/parquet-z-4444-cap-views.pdf}\\
+{\footnotesize Left: the six-face cap around \(p,q\), with the marked \(Z\) in gold.
+Right: the smaller convex hull, seen from the same direction.}
+\end{center}
+
+Delete \(p,q\) and take the convex hull of the remaining vertices.
+Its exterior facets persist. Every vertex off the six-vertex rim
+retains all its incident edges, hence its tangent cone and all its
+incident supporting facets. Any replacement facets therefore use only
+the marked rim. The reduced convex hull is an auxiliary parent. Its
+interface faces may lie outside the pass-\(Z\) face budget.
+
+Conversely, the two equilateral triangles incident to \(p\) prescribe
+its distances to three marked rim vertices. This gives at most two
+sphere-intersection candidates. The rectangle then fixes \(q\) by
+translation through the short-base vector. Test perpendicularity, the
+given angle words, convexity and all supporting planes. This reconstructs
+the cap from the marked metric parent. The construction allows all
+positive side lengths of the marked trapezoid.
+
+The replacement is either a planar hexagon, two trapezoids, or a
+trapezoid and two triangles. In the pictured witness it is a hexagon.
+An exact, strictly
+supported nine-face first layer with the same whole face words has a
+skew rim. Deleting the two vertices works in either case. For layer 5,
+the all-fold argument below proves the planar interface is the only one
+that occurs on a closed polyhedron.
+
+\newpage
+\pagehead{Three fixed-fold closure censuses}
+We took the fold witnessed in each recurring control layer and exhausted
+the completions starting at precisely that fold. The parameter \(x\)
+is always the interior leg-dihedral cosine. Write
+\(u=(1-\sqrt5)/(2\sqrt3)\).
+\begin{center}
+\begin{tabular}{@{}rrcrrr@{}}
+\toprule
+Control layer&Belt&\(x\)&Length exclusions&Closed types&New types\\
+\midrule
+5&67&\(-\sqrt5/3\)&7&18&4\\
+15&330&\(u\)&3&14&3\\
+17&331&\(u\)&1&6&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+The three sets of closed types are disjoint after forgetting the mark
+and identifying reflections. The 38 exact realizations therefore contribute
+9 distinct additions to the earlier degree patterns. Opposite search
+orders agree on all terminal maps in each case. The all-fold result on
+layer 5 makes its row exhaustive. Other fold values on layers 15 and 17
+remain open.
+
+\textbf{A separate six-rectangle collar.} At the stated fold, each
+of the six closures on layer 17 carries a band of six rectangles. Opposite
+edges in one rectangle are translates; going around the band identifies
+a single translation between the two rim cycles. Deleting the band and
+bringing the two caps together produces a smaller, strictly convex PP
+in all six cases. The inverse translates the two caps apart and inserts
+the six rectangles. The common rim has angle word \((10,10,5,5,5,5)\).
+The rim is an interface between the two caps and need not enter the list
+of permitted parquet faces.
+
+Up to their marked rims, four cap types occur. They have 6, 9, 11 and
+12 faces. The six pairings that close at this fold have cap sizes
+\[
+ (6,9),\quad(6,11),\quad(9,9),\quad(9,12),\quad(11,11),\quad(11,12).
+\]
+The nine additions from these three fixed-fold searches give a lower
+bound for the complete degree pattern. The angular census on the first
+page is exhaustive over its stated face budget.
+
+\newpage
+\pagehead{First layers at every isolated fold}
+Over the 193 isolated folds, placing whole face words on the four seed
+edges and at the four corners gives 22,952 assignments up to reflection.
+The outer-vertex link test leaves 382. Positive shared lengths satisfying
+all nine face closures leave 331 assignments on 20 angular belts. The
+exposed-rim test leaves \textbf{60 on eight belts}. Both isolated folds
+of belt 237 fail already at the outer-vertex link test.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Belt&Outer links&Positive lengths&Rim survivors&Witnessed layers&Known PP types\\
+\midrule
+65&96&80&6&0&0\\
+66&72&60&6&0&0\\
+69&96&80&12&0&0\\
+111&3&3&2&0&0\\
+132&16&16&8&1&1\\
+248&32&32&16&4&21\\
+249&16&16&8&2&18\\
+296&4&4&2&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The census includes separate rows in the electronic ledger for the two
+folds of belt 237 and for every fold with zero surviving layers.
+Of the 60 survivors, 53 had no earlier witness. On the other seven,
+40 previously classified PP types gave 80 physical markings.
+The closure census on page 8 includes all 60 survivors.
+
+We read every marked \(Z\) in the 66,424-type inventory and in the nine
+additions from the three control folds. Each witness was matched by its
+entire ordered ring, edge-panel words and corner-face words. All seven
+witnessed first layers passed the forward and reflected screens.
+
+\textbf{How the arithmetic is checked.} The admissible root bracket
+and monotonicity of each corner transfer enclose the four seed folds.
+At an undecided spherical-link equality we use an explicitly verified
+real-algebraic fold. Every outer-link survivor was checked in the
+reflected orientation; the shared-length test was cross-checked using
+a second basis for the face closure equations. On the exposed rim,
+disjoint outward-rounded enclosures can certify an empty menu on a
+required edge. Each surviving assignment was checked against supporting
+whole-face candidates on all edges with a finite menu. Agreement of
+the two orientations was checked layer by layer. These local tests
+provide the starting disks for the closure census.
+
+\newpage
+\pagehead{Layer 5 forces one fold in every closed PP}
+\textbf{Theorem.} On control layer 5 of belt 67, every closed PP has
+leg-dihedral cosine \(x=-\sqrt5/3\), and its six-face cap has a planar rim.
+There are exactly \textbf{18} unmarked closed types up to reflection,
+four of them new on pattern \(4444\).
+
+Let \(P=0\) be one endpoint of the short base and \(e\) its unit direction
+towards the other endpoint. Normalize the leg length to one.
+At \(P\), let \(U\) be the opposite endpoint of the transverse rectangle
+edge, \(V\) the acute vertex along the leg, and \(M\) the third ray endpoint
+shared by the two equilateral triangles. All three are unit vectors.
+Write \(d\) for the unit direction of the hexagon edge leaving \(V\) along
+the acute-corner rectangle. The parallel edge at \(M\) also has direction
+\(d\). Put
+\[
+ k=e\cdot M=(3x-1)/4,\qquad a=U-M,\qquad g=a\cdot d .
+\]
+The physical angular range is \(-\sqrt3/2<k<-1/2\). The equality for \(k\)
+is the spherical cosine formula at the leg, bordered by angles
+\(120^\circ,60^\circ\). We have \(a\cdot e=-k\), \(d\cdot e=-1/2\).
+The already present angles at \(M\) are \(60^\circ,60^\circ,90^\circ\).
+The missing link between \(a\) and \(d\) is nonempty since their axial
+components differ. Its total angle is strictly less than \(150^\circ\).
+There can be one sector of label \(3,4,5,6,8,10\), or two sectors both
+of label 3.
+
+\textbf{One missing sector.} For label \(n\) set
+\(g=c_n=\cos(\pi-2\pi/n)\). The two Gram determinants on the following
+page isolate exactly one candidate each for \(n=5,6,8,10\) and none for
+3 or 4. When \(n=5,8,10\), the adjoining face is equiangular, so its
+ray at \(U\) is \(d-2c_n a\). The remaining gap at \(U\) has cosine
+\(-1/2+2kc_n\), and at most one more sector fits. For the three labels
+the gap angles are about \(88.62^\circ,58.62^\circ,58.94^\circ\),
+respectively. Exact interval comparisons exclude all allowed sectors
+and a zero gap. Label 6 leaves only \(x=-\sqrt5/3\).
+
+\textbf{Two missing sectors.} We must have \(g>-1/2\), since two
+\(60^\circ\) arcs must span the gap strictly. The middle unit ray is
+\[
+ W=\frac{a+d}{2(1+g)}-
+       \frac{\sqrt{(g+1/2)/(1-g)}}{1+g}(a\times d).
+\]
+Use axes with \(U=(0,1,0)\), \(M=(k,1/2,m)\), \(m>0\), and positive
+third component of \(V\). In these axes \((a\times d)\cdot e>0\)
+and \((a\times d)\cdot(-M)>0\) on the full interval, as checked on
+nine covering boxes. Convexity puts \(W\) opposite \(-M\) across the
+plane of \(a,d\), giving the displayed sign. Thus
+\[
+ e\cdot W < \frac{-k-1/2}{2(1+g)} < \tfrac12,\qquad
+ e\cdot(W-a)+\tfrac12 <
+ \frac{(k+1/2)(g+1/2)}{1+g}<0 .
+\]
+The face across \(UM\) starts at \(M\) with angle \(60^\circ\). At \(U\)
+its angle is either \(120^\circ\) or \(60^\circ\). In the former case
+the new ray at \(U\) is \(W\); only a zero gap or one \(60^\circ\)
+sector would fit, contradicting the first bound. In the latter case
+its ray is \(R=W-a\). The gap exceeds \(120^\circ\) by the second bound,
+and the budget is strictly below \(150^\circ\). Only a single sector
+of label 8 or 10 can finish this link.
+
+\newpage
+\pagehead{Exact candidate isolation and the last vertex}
+Let \(p=U\cdot V\). The Gram matrices for the unit vectors
+\((e,M,U,V)\) and \((e,M-V,a,d)\) are
+\[
+ \begin{pmatrix}
+ 1&k&0&-1/2\\k&1&1/2&1/2\\0&1/2&1&p\\-1/2&1/2&p&1
+ \end{pmatrix},\qquad
+ \begin{pmatrix}
+ 1&k+1/2&-k&-1/2\\k+1/2&1&-p&0\\-k&-p&1&g\\-1/2&0&g&1
+ \end{pmatrix}.
+\]
+Both determinants vanish. Eliminate \(p\). For the one-sector branch
+impose \(g=c_n\); for the two-sector branch impose the vanishing Gram
+determinant on \((e,a,d,W)\) with
+\(e\cdot W=c_n-k\) and \(a\cdot W=d\cdot W=1/2\). Isolate all real roots
+in the physical range and check the strictly convex orientation.
+This gives the following candidates before the final neighboring-vertex tests.
+\begin{center}
+\begin{tabular}{@{}llrl@{}}
+\toprule
+At \(M\)&Label imposed&Leg cosine \(x\), approximate&Result\\
+\midrule
+One sector&5 at \(M\)&$-0.7972961120$&Excluded at \(U\)\\
+&6 at \(M\)&$-0.7453559925$&Planar fold\\
+&8 at \(M\)&$-0.6290246876$&Excluded at \(U\)\\
+&10 at \(M\)&$-0.5037962310$&Excluded at \(U\)\\
+Two sectors&8 at \(U\)&$-0.7642929168$&Excluded at next vertex\\
+&10 at \(U\)&$-0.7868119627$&Excluded at next vertex\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the last two cases the consecutive edge directions of the
+equiangular \(n\)-gon arriving at and leaving \(U\) are \(-e,R\).
+Its next edge direction is \(S=e-2c_nR\); no side length has been set.
+The face on \(UM\) has adjacent \(60^\circ\) corners, so it is either a
+triangle or a \(Z\) attached along its long base.
+
+If it is \(Z\), the next corner has known angles \(120^\circ\)
+and \(\pi-2\pi/n\). At most one more sector fits, but the cosine
+\((-a)\cdot S\) lies in \((-0.117,-0.115)\) for \(n=8\) or
+\((-0.032,-0.030)\) for \(n=10\). Neither range contains an allowed
+cosine or 1. If it is a triangle, the known gap there is approximately
+\(145.41^\circ\) or \(147.15^\circ\), respectively. The budget and gap
+bounds leave exactly two missing sectors, with labels 3 and 4.
+The new face adjacent along the edge in direction \(W\) at \(M\) has
+label 3 there, so it must have label 3 at the other end as well.
+Its outgoing ray there is \(d-W\), and the last angle must be a right
+angle. Yet \((d-W)\cdot S\) lies in \((0.011,0.012)\) or
+\((0.049,0.050)\), respectively. Both are rigorous enclosures.
+
+Consequently the only possible fold is the planar one. The fixed-fold
+census on page 4 then provides all 18 types, including the four already
+credited to this layer. Their 25 physical layer-5 markings give 19
+distinct auxiliary parent types by cap deletion. One closed type gives
+two different parents when different marked trapezoids are used. Exact
+reopening recovers each original marked representative.
+
+\newpage
+\pagehead{Closures at the isolated folds}
+Exactly \textbf{42 unmarked PP types} have a \(4444\) marking at an
+isolated fold. They include all 40 earlier witnesses and two new types.
+The layers in the table use the index within the unique surviving fold
+of their belt. Belts 65, 66, 69, 111 and 296 have no closures.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Belt&Layer&Closed types&Earlier&New\\
+\midrule
+132&13&1&1&0\\
+248&10&8&8&0\\
+248&25&8&7&1\\
+248&26&1&1&0\\
+248&27&5&5&0\\
+249&5&11&10&1\\
+249&13&13&13&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Five types occur on both layers of belt 249. The distinct counts for
+belts 132, 248 and 249 are therefore 1, 22 and 19. These three sets
+are disjoint. Reading the closed maps back at every marked trapezoid
+recovers 84 physical marks at isolated folds.
+
+\textbf{Exhaustion.} Start each of the 60 disks with the exact directions
+of its edges and normals. At each open disk choose a required boundary
+edge with finitely many continuations. Try every permitted oriented
+face word and fold, including a match to an existing facet.
+An empty menu excludes the disk. At each closed sphere solve the
+face closure equations with one strictly positive length per shared edge.
+For every accepted map, exact vertex coordinates certify the prescribed
+face angles and strict supporting planes. For every rejected map with
+closure matrix \(A\), the certificate gives \(y\) with \(A^Ty\geq0\)
+and at least one strictly positive entry. Thus \(A\ell=0\) is
+incompatible with \(\ell>0\).
+
+The direct search visited 24,770 disks. Reflecting the marked seed and
+reversing the pivot tie order visited 64,319. The two runs agree on
+every layer and on all 132 distinct angular maps. Exactly 90 maps
+fail the length test. Every open disk encountered in either traversal
+admitted a finite pivot.
+
+\textbf{The two additions.} The new type on belt 248 has 31 faces;
+the one on belt 249 has 30. Both have 30 vertices, four \(Z\) faces
+and six equiangular pentagons. In each type at least one pentagon must
+be nonregular. Requiring the five sides of each pentagon to be equal
+gives an exact obstruction to positive shared lengths.
+Each type has two copies of its isolated layer and two of the same
+whole first layer on continuous belt 311. The edge panels on that layer
+are triangle, triangle, rectangle, triangle. The two additions raise the pass-\(Z\) inventory to
+66,435 types. The continuous-fold part of \(4444\) remains open.
+ 
+\newpage
+\pagehead{Belt 311 has exactly 495 closures}
+The exterior corner triples of this belt, starting at the short base of
+the marked trapezoid, are
+\[
+ (3,5,3),\quad(3,5,3),\quad(3,6,4),\quad(4,6,3).
+\]
+The angular ring admits an open interval of strictly convex folds.
+Every closed PP carrying it has the same interior leg-dihedral cosine
+\(x=-\sqrt5/3\). Five whole first layers give 495 distinct types up to
+reflection, all previously catalogued. The running pass-\(Z\) total is 66,435.
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+First layer&Unmarked types&Physical markings&New types\\
+\midrule
+8&6&6&0\\
+9&28&44&0\\
+10&282&327&0\\
+44&0&0&0\\
+45&19&26&0\\
+46&215&235&0\\
+\midrule
+All layers, after identifying repeats&495&638&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Twelve types occur on layers 9 and 45, and 43 on layers 10 and 46.
+There are no other overlaps. The two additions on isolated belts 248
+and 249 both occur on layer 9, along with 26 other types.
+
+\textbf{Why a single fold suffices.}
+The short-base and leg edge panels can each be a triangle or a trapezoid.
+The long-base edge panel is a rectangle. At the obtuse corners the
+corner-only faces are equiangular pentagons; at each acute corner
+there are four oriented words. Reflection fixes 16 of the 128 oriented
+assignments, leaving 72 layers. All 72 admit positive lengths for the
+nine-face patch.
+
+On the 36 layers with a short-base triangle, its apex meets pentagons
+on both sides. The known sectors use \(276^\circ\). The two outer unit
+rays either coincide or enclose a single \(60^\circ\) sector. Reflection
+negates their components along the short base. If one such component
+is \(g=(3x-1)/4-\cos108^\circ\), their scalar product is \(1-2g^2\).
+Hence \(g\in\{0,\pm1/2\}\). Only the stated fold is physical.
+The outer fans \((6,6)\) and \((5,3,6)\) independently pin 52 layers
+to that same fold. The second fan has \(288^\circ\) occupied; its
+one-sector equation and the strict convexity test leave one physical
+root. In total these tests pin 62 of the 72 layers.
+
+If a leg panel is a trapezoid, mark that panel instead. Its acute
+vertices have degree four and its obtuse vertices have degree at most
+four. A trivalent corner gives an earlier pattern. If all four corners
+are quadrivalent, the neighbouring seed has angles \(60^\circ\) and
+\(120^\circ\) at the ends of the new long base. All 149 continuous rings
+have equal neighbour labels there, so this new marking is isolated.
+The complete earlier and isolated inventories have no such 311 marking.
+This settles seven further layers.
+
+\newpage
+\pagehead{The last three layers of belt 311}
+The residual layers are 38, 39 and 42. All have a short-base trapezoid
+\(S\), triangles on the legs and the long-base rectangle. On layers
+38 and 42 an acute-corner rhombus meets that rectangle. Propagating
+the possible folds across its exposed edges excludes every fold on both
+layers. On layer 38 the two links cannot match at the rectangle.
+On layer 42 the last option forces a triangle across the rectangle.
+At its apex two distinct pentagons and the three triangular sectors
+would use \(396^\circ\); identifying the pentagons would require a
+\(108^\circ\) gap that the bounding rays cannot make.
+
+\textbf{Layer 39.}
+The two acute-corner faces are trapezoids. At the exposed short edge
+of \(S\) each pentagon supplies a \((5,6)\) fan. Its gap cosine is the
+same \(g=(3x-1)/4-\cos108^\circ\) as on the preceding page. No allowed
+completion spans more than \(120^\circ\), so \(x\ge-\sqrt5/3\).
+An independent \((5,3,3)\) fan at a leg-triangle apex bounds
+\(x\le-0.6567781318\ldots\). Its exact endpoint and defining octic
+are recorded in the layer census. At the lower endpoint the fixed-fold
+test already excludes layer 39. For all remaining folds the two missing
+sectors at each end of the exposed short edge are both \(60^\circ\).
+Thus its next face is a triangle or another trapezoid \(F\) on its
+long base. The test uses unit directions and leaves all side lengths free.
+
+For a triangle, match the complete link at its apex to the links on
+both neighbouring pentagons. These tests exclude every pair of flanks
+at every allowed fold. For \(F\), each flank is forced to be a triangle
+in any new type. A \(120^\circ\) flank sector at a far corner forces an
+earlier degree pattern on \(F\). A trapezoidal flank with a \(60^\circ\)
+sector there has \(F\) against its long base with different endpoint
+labels, so the preceding rerooting test applies.
+At the two far corners of \(F\), a new type needs one \(60^\circ\) and
+one \(108^\circ\) sector. The same label must border the short edge at both
+ends. If it were \(60^\circ\), a short-base triangle or trapezoid there
+would require the leg cosine of \(F\) to be at least \(-\sqrt5/3\).
+The two consecutive \(60^\circ\) sectors give that cosine as
+\((4g-1)/3<-\sqrt5/3\). The far short edge must therefore face a pentagon.
+The four possible oriented corner-face words between the old pentagon
+and the new one all fail the adjacent vertex or shared-hinge tests.
+The certificates cover closed intervals by outward-rounded enclosures,
+including every interior parameter in the strict range.
+
+\textbf{At the forced fold.}
+The six rows on page 9 are the only survivors of the exposed-rim test.
+Marked searches from both orientations checked the remaining closures
+against the complete earlier catalogue. Layer 8 leaves a skew octagonal
+rim. Its finite choices give 221 anchored starts. When all eight rim
+vertices require three more sectors, just one cyclic word survives the
+first test. Propagating its common hinge interval around the next ring
+excludes it, also when starting at a second edge. This exhausts all
+72 layers of belt 311.
+\newpage
+\pagehead{Changing the marked trapezoid}
+The 148 open continuous belts have 35,908 whole first layers up to reflection.
+If the layer contains another \(Z\), read its visible sectors and face words
+with that trapezoid marked. In 29,529 layers at least one such reading forces
+a class already exhausted. The remaining 6,379 break into 3,901 requiring a
+degree-five corner on a neighboring \(Z\) in any new type, and 2,478 for which
+a completion with every \(Z\) quadrivalent is still possible.
+
+\textbf{Five-valent corners.} Among 9,492 edge-compatible reflection classes,
+898 rings admit a strict spherical fold. Only an acute corner of \(Z\) can
+have degree five. At an obtuse corner four exterior sectors consume at least
+\(4\cdot60^\circ\), leaving zero curvature.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Pattern&3335&3345&3355&3435&3445&3453\\
+Strict rings&0&124&110&0&28&1\\
+\midrule
+Pattern&3454&3455&4435&4445&4455&\\
+Strict rings&73&31&3&389&139&\\\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Mutual support.}
+For every other \(Z\) visible in an assignment require a compatible
+reading of every overlapping whole face and every shared fold. Allow
+a degree-five ring wherever the observed angles and hinges permit it.
+When the last possible reading at one of these faces disappears, remove
+the assignment and propagate that deletion. Marking an actual closed
+polyhedron at each of its trapezoids supplies mutually consistent readings,
+so induction on the rounds of deletion proves the exclusion.
+A degree-five corner on a more distant \(Z\) is allowed throughout the
+unrestricted calculation.
+
+\textbf{The closure count.}
+Triangle apices and forced trivalent rim vertices produced 3,130
+assignment--fold pairs. Local links, positive common lengths and exposed
+edges left 288 starts for continuation. These gave 23 new types. Folds
+transferred between markings gave 22 further starts and six types, five
+already in the group of 23. Thus the 310 starts gave \textbf{24 distinct new
+types} up to reflection. Twenty-one have only \(4444\) markings on their
+\(Z\)-faces; the other three also have a \(Z\) with a degree-five corner.
+The 24 types have 164 physical \(4444\) markings. The running finite
+pass-\(Z\) total is \textbf{66,459}.
+
+\newpage
+\pagehead{Ten trapezoids and two pentagonal ends}
+At the leg-dihedral cosine \(x=-\sqrt5/3\), each of the two neighboring
+trapezoids on layer \(323.27\) repeats the same marked layer in any
+previously unaccounted closure. Following the forced markings around the
+surface returns to the initial marking after ten trapezoids. Their union
+with the intervening faces is a collar with 30 faces.
+
+\begin{center}\includegraphics[width=.97\linewidth]{../output/parquet-z-4444-ten-trapezoids.pdf}\end{center}
+
+Each pentagonal end accepts five rhombi, or five triangles and a pentagon.
+The two ends can be exchanged. The three unordered pairs therefore have
+40, 41, and 42 faces. Amber denotes the ten trapezoids; the rhombi are
+violet.
+
+\textbf{Remaining obligations.}
+Enclosures of the leg cosine impose compatibility across exposed edges
+and around their vertices. At a rim vertex gaining two faces, those faces
+share a new spoke, so their sectors at its opposite end must also fit.
+A separate local calculation on nine belts excludes 90 layers by following
+a triangular flank onto the next corner of an equiangular panel.
+After intersecting these conditions and propagating every change of
+marking, 335 first layers remain on 82 rings. The other 66 of the original
+148 rings can supply no additional type. Within the subclass in which all
+\(Z\)-faces are quadrivalent, 234 layers remain. These upper bounds count
+marked layers and include layers which may still fail to close.
+
+\newpage
+\pagehead{A fold can stay free through two layers}
+On \(327.1\) a triangle borders the short base of \(Z\), rectangles border
+its other three edges, and each corner has a further triangle. Around the
+resulting seven-vertex rim, fit six triangular panels and a second
+trapezoid. Six triangles complete the gaps between those panels. All seven
+vertices on the first rim now have degree five. The patch contains 17
+equilateral triangles, three rectangles and two trapezoids.
+\begin{center}\includegraphics[width=.88\linewidth]{../output/parquet-z-4444-open-two-layers.pdf}\end{center}
+For every leg-dihedral cosine \(-2/5\le x\le-37/100\), this same patch
+has a convex realization with the same edge lengths (one or two).
+Give the seed unit short base and unit legs. At each successive triangular
+corner an outgoing unit ray has scalar product \(1/2\) with both adjacent
+unit rays. Construct the convex intersection on one side and reflect to
+the other. The two ends of the second trapezoid's short base then differ
+by one unit along the base direction. Interval evaluation on 4,290 closed
+subintervals verifies strict support of all 22 face planes at every
+nonincident vertex.
+
+At the symmetry vertex of the new rim, four triangles are already present.
+A single additional face can have angle \(60^\circ,90^\circ\), or
+\(108^\circ\), or the two exposed rays can coincide. The right-angle and
+pentagonal conditions each occur at an interior fold of the displayed
+interval. At the adjoining vertex, three triangles and the proposed
+rectangle or pentagon leave room for at most a single \(60^\circ\) sector.
+The two vertex tests together exclude the displayed interval. Over the entire open seed-fold domain, a second cover of 280 boxes excludes this crown. In each box two prescribed triangles cannot fit, a vertex violates support, or two adjacent vertices on the new rim cannot both close. The triangle at the first side corner equates the short seed base and the seed leg, so scaling to unit lengths here covers every representative of this crown.
+
+This example proves that positive shared lengths, strict support, and
+simultaneous hinge matching around an entire rim can all hold over a
+genuine interval. Treating the next boundary requires carrying the fold
+parameter into the new patch. Other face choices on \(327.1\) and the full
+continuous census remain open.
+\newpage
+\pagehead{The size of one remaining rim problem}
+On \(327.1\), keep the angular continuation of the preceding page. At
+the symmetry tip the two new sectors are \(60^\circ,60^\circ\).
+Each of the six other rim vertices gains three \(60^\circ\) sectors.
+The edge panel on each of the seven rim edges can be a triangle or the
+long-base side of a trapezoid. At each of six gaps there are four rooted
+corner words given by a triangle, a \(60^\circ\) parallelogram, or a trapezoid
+with either orientation. Reflection fixes one rim edge and pairs the other
+six. It pairs the six corner words, reversing a trapezoid's orientation.
+Thus there are
+\[
+  \frac{2^7\,4^6+2^4\,4^3}{2}=262{,}656
+\]
+whole-face assignments before testing side lengths.
+
+\textbf{Count positive lengths simultaneously.}
+Write \(s\) for the short seed base and \(t\) for either leg.
+The successive outer edges have lengths
+\[
+   s,\quad t,\quad s,\quad s+t,\quad s,\quad t,\quad s.
+\]
+A triangle on an edge of length \(r_i\) fixes its two spokes at
+\(a_i=r_i\). A trapezoid allows \(0<a_i<r_i\). At the symmetry tip
+\(a_6=a_0\). Each further corner word either equates its two incident
+spokes, leaves them independently positive, or imposes a strict
+inequality in one of the two orders. These comparisons are sufficient
+for intrinsic closure of every face in the patch. Contract equalities
+and test for a directed cycle of strict inequalities, with \(s,t<s+t\).
+Every acyclic system has a positive realization. Order the spokes and
+the three anchors, set the largest anchor to the sum of the other two,
+and interpolate the remaining spoke lengths in that order.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+New trapezoid on a degree-five corner&Oriented positive&Fixed&Orbits\\
+\midrule
+Absent & 16 & 4 & 10\\
+Present & 62,538 & 596 & 31,567\\
+\midrule
+Total & 62,554 & 600 & \textbf{31,577}\\
+\bottomrule\end{tabular}
+\end{center}
+This counts positive shared-length assignments for one angular continuation.
+Convex support and closure at the following rim still impose conditions.
+The assignment on the preceding page is one member of this table. The
+calculation allows the seed ratio \(t/s\) and all trapezoid widths to vary.
+On another layer, \(55.1\), a 19-face patch with six shallow trapezoids
+and four rhombi stays strictly supported for
+\(-71/100\le x\le-33/50\). The new \(120^\circ,120^\circ\) vertices
+force trivalence and exclude that collar from every closure.
+\newpage
+\pagehead{All 31,577 assignments fail on the next rim}
+Write \(x\) for the leg-dihedral cosine of the marked \(Z\). The seven
+vertices on the first rim of layer \(327.1\) consist of an apex with three
+triangle corners and six flanks with one triangle and one rectangle corner.
+If all seven have degree five, every flank acquires three \(60^\circ\)
+sectors. Indeed, \(150^\circ+60^\circ+60^\circ+90^\circ=360^\circ\).
+Each panel beside the apex consequently has a \(60^\circ\) corner at its far
+end; the possible near angles are \(60^\circ,120^\circ\).
+Since \(180^\circ\) is already occupied at the apex, its two added sectors
+must both be \(60^\circ\). This is precisely the branch of the preceding page.
+
+Let \(e\) be the unit direction of an oriented rim edge, and let \(u\)
+be the spoke at its near end in an attached panel. If the two panel
+angles are \(\alpha,\beta\), the spoke at the far end has direction
+\[
+ -\cos\beta\,e+\frac{\sin\beta}{\sin\alpha}(u-\cos\alpha\,e).
+\]
+For two \(60^\circ\) angles this is \(u-e\). At the next flank the
+new spoke has scalar product \(1/2\) with the incoming spoke and the
+next rim edge. Strict support selects one of the two spherical
+intersections. Starting at the apex gives a common set of directions
+for every face-word assignment at the same \(x\). All seed and panel
+length parameters remain free. Reflection of these directions imposes
+no symmetry on a choice of words or lengths.
+
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}\toprule
+Successive necessary conditions, up to reflection&Remaining\\\midrule
+Positive shared side lengths&31,577\\
+Separate vertex equations on the next rim&2\\
+The same added face fits at the adjacent vertex&0\\\bottomrule
+\end{tabular}
+\end{center}
+The 31,577 assignments use 67 distinct ordered vertex fans.
+The two survivors of the individual tests have panel sequences
+\(TTTZTTT\) and \(TZTZTZT\), with triangles at all six flanks.
+Here \(T\) denotes a triangle and the first edge leaves the apex.
+At a tip with at least \(240^\circ\) already occupied, at most one
+new sector fits. Its plane determines the next edge direction at the
+neighbor. Comparing that ray with the neighbor's remaining gap excludes
+both sequences. A cover of 180 closed intervals proves the combined
+exclusion on the full fold range; possible boundary-ray coincidences
+are retained. Independent normal comparisons separate the 13 new facets
+throughout the feasible range, validating the developed fans even when
+distant boundary vertices are identified in a completion.
+\newpage
+\pagehead{The unique closure of layer \(327.1\)}
+If the apex gains two sectors and some flank gains fewer than three,
+reflect the reading so a nearest such flank lies one, two, or three
+steps away. The possible apex pairs are
+\((3,3)\), \((3,4)\), \((4,3)\), \((3,5)\), and \((5,3)\). Across each intervening panel use the
+spoke formula of the preceding page. At a flank gaining two sectors the
+incoming spoke and the next rim edge make the angle of the second sector.
+With one sector they coincide. Testing these equations gives 22 candidate
+prefixes. Continue from both ends to the middle rim edge. Its two
+endpoint labels must belong to a common face word, and the two spokes
+must have the same normalized component perpendicular to that edge.
+Only two fold windows survive, at \(x\simeq-0.404763856703\) and
+\(x\simeq-0.364427774188\). The special flanks lie respectively one and
+two steps from the apex. Each gains \((6,3)\) when read away from the apex.
+At the reflected flank a putative third sector is coplanar with the
+preceding panel. Strictness therefore forces the reflected pair of
+two-sector flanks. At each fold the next-rim vertex tests reject all
+32,768 oriented face-word assignments, before imposing side lengths.
+
+For a single sector at the apex, its two bounding unit rays are
+reflections, with axial component of magnitude \((1-\sqrt3\,x)/2\).
+Their scalar product is \(1-(1-\sqrt3\,x)^2/2\). Coincident rays are
+impossible on the strict seed interval. A corner of label \(n\) fixes
+\[
+ x=(1-2\cos(\pi/n))/\sqrt3 .
+\]
+The nine ordinary labels give 15 rooted whole-face placements.
+The adjoining vertices exclude thirteen. Exact continuation of a pentagon
+gives two empty edge menus. An equilateral triangle at \(x=0\)
+gives \textbf{one closed type up to reflection}.
+
+\begin{center}\includegraphics[width=.80\linewidth]{../output/parquet-z-4444-327-prism-closure.pdf}\end{center}
+One representative starts with a unit-height right prism over a trapezoid
+with bases 1 and 2 and legs 1. Attach a square pyramid with equilateral
+sides at the short base's lateral face and an equilateral triangular prism
+at the opposite lateral face, with its ridge parallel to the long base.
+Both trapezoids give the same marking. The polyhedron has 11 vertices,
+21 edges and 12 facets. The finite pass-\(Z\) lower bound is
+\textbf{66,460}. There remain 334 first layers on 82 angular belts in the
+continuous \(4444\) queue, including eight other first layers on belt 327.
+\newpage
+\pagehead{Closing the remaining eight layers on belt 327}
+The eight layers give seven distinct closed types. All seven were already
+in the pass-\(Z\) catalogue. At each of these markings the leg-dihedral
+cosine is \(x=0\).
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrr@{}}\toprule
+Layer on 327&3&6&7&8&9&10&137&143\\\midrule
+Closed types up to reflection&0&0&3&0&0&0&1&3\\
+New types&0&0&0&0&0&0&0&0\\\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{One obstruction for five layers.}
+Consider the apex of the triangular panel on the short base and the
+exposed edge of a lateral rectangle. At one end of that edge, two known
+sectors occupy \(90^\circ+120^\circ\). This leaves room for one sector
+or for two \(60^\circ\) sectors. Across the rectangle's exposed edge,
+the same added face must fit a vertex with known angles
+\(90^\circ+60^\circ\). The apex test and these two endpoint tests
+exclude layers 3, 6, 8, 9, and 10 on a common cover of 71 closed
+fold intervals. They depend only on directions.
+
+\textbf{Joining half-rims on layers 7 and 143.}
+A single new sector at the long rectangle's constrained end fixes its
+angle by \(\cos\alpha=\sqrt3\,x/2\). With two new sectors, the pair
+\((3,3)\) fixes a spoke. Follow the prescribed angular choices from both
+ends and require the same transverse direction in the common panel.
+The few remaining fold windows are settled by the next rim or by exact
+root identification. Only \(x=0\) and \(x=(1-\sqrt5)/(2\sqrt3)\)
+require exact completion searches on these layers. At the latter fold
+both searches close no polyhedron. At zero each gives three.
+
+\textbf{The continuous branches on layer 137.}
+Testing the two half-rims allows arbitrary exterior face words and
+unequal lengths on their two sides. Apart from isolated or restricted
+fold windows, two angular families survive. Each has six flanks gaining
+three \(60^\circ\) sectors; the common end panel has four or five sides.
+Follow the shared spokes once per family. The next vertex fans,
+compatibility across a common edge, and the necessary equalities and
+strict inequalities among shared lengths exclude the quadrilateral
+family on 222 closed intervals and the pentagonal family on 344.
+The exceptional angular choices either fail the outer-rim tests or
+force a right angle at the long rectangle and hence \(x=0\).
+The exact walk there gives one previously known type.
+
+\textbf{The whole belt.}
+Among the 272 rooted whole-face assignments up to reflection, exactly
+eight layer numbers occur in the finite catalogue. In the order
+\(1,7,91,97,137,143,227,233\), their respective counts of types are
+\(1,3,1,5,1,3,1,5\). A polyhedron can have several different
+\(327\) markings. Identifying the unmarked types gives \textbf{15},
+with 44 physical marked faces in all. The finite pass-\(Z\) lower bound
+is \textbf{66,460}; the continuous \(4444\) queue now contains
+326 first layers on 81 angular belts.
+
+\textbf{A common construction.}
+For the four explicit representative pairs, adding a segment parallel to
+the short base of \(Z\) by Minkowski addition opens the marked apex into
+an edge. Two opposite triangles become trapezoids. This pairs layer 1
+with 137 and the three closures of layer 7 with those of layer 143.
+\begin{center}
+\includegraphics[height=1.18in]{../output/parquet-z-4444-327-ridge-pair.pdf}
+\end{center}
+\end{document}

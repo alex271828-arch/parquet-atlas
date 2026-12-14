@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" data-chapter="5">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f9fb">
+  <script src="theme.js"></script>
+  <title>Beveled icosahedral cuts · Parquet Atlas</title>
+  <link rel="stylesheet" href="explorer.css?v=infinite1">
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="rotundas.css">
+  <link rel="stylesheet" href="icosahedron.css">
+  <link rel="stylesheet" href="beveled-cuts.css">
+  <script defer src="ico-data.js"></script>
+  <script defer src="ico-runs.js"></script>
+  <script defer src="ico-rank.js"></script>
+  <script defer src="rot-geometry.js"></script>
+  <script defer src="ico-geometry.js"></script>
+  <link rel="stylesheet" href="face-inspector.css?v=tiles1">
+  <script defer src="face-inspector.js?v=infinite1"></script>
+  <script defer src="views.js?v=infinite1"></script>
+  <script defer src="face-index.js"></script>
+  <script defer src="face-filters.js?v=infinite1"></script>
+  <script defer src="atlas-ui.js?v=infinite1"></script>
+  <script defer src="ico-map.js?v=faces1"></script>
+  <script defer src="ico-patterns.js?v=faces1"></script>
+  <script defer src="br-geometry.js"></script>
+  <script defer src="bi-data.js"></script>
+  <script defer src="bi-index.js"></script>
+  <script defer src="bi-geometry.js"></script>
+  <script defer src="bi-map.js?v=faces1"></script>
+  <script defer src="face-start.js" data-src="beveled-cuts.js?v=faces1"></script>
+  <link rel="stylesheet" href="face-filters.css?v=infinite1">
+  <link rel="stylesheet" href="theme.css">
+</head>
+<body class="icosahedron beveled-cuts">
+<header>
+  <a class="brand atlas-index" href="classification.html" title="Open the classification and infinite families">
+    <img width="36" height="38" src="mark.svg" alt="">
+    <span>Parquet Atlas<span class="index-label"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><rect x="1.5" y="2" width="13" height="12" rx="1.6"/><path d="M2 6h12M2 10h12M6 6v8"/></svg>Classification</span></span>
+  </a>
+  <nav aria-label="Construction family">
+    <a href="./">Dodecahedra</a>
+    <a href="rotundas.html">Paired rotundas</a>
+    <a href="icosahedron.html">Icosahedral cuts</a>
+    <a href="beveled.html">Beveled rotundas</a>
+    <a href="beveled-cuts.html" aria-current="page">Beveled cuts</a>
+    <a href="wheels.html">Pentagonal wheels</a>
+    <a href="diamonds.html" aria-label="Two disjoint diamonds">Two<span class="disjoint"> disjoint</span> diamonds</a>
+    <a href="one-diamond.html" aria-label="One diamond and its extensions">One diamond</a>
+    <a href="no-contacts.html" aria-label="No pentagon contacts">No<span class="pentagon"> pentagon</span> contacts</a>
+    <a href="paths.html" aria-label="Paths and disjoint paths">Paths</a>
+    <a href="triangles.html" aria-label="Triangles and their extensions">Triangles</a>
+    <a href="prisms.html" aria-label="Prisms and slabs">Prisms and slabs</a>
+    <a href="cycles.html" aria-label="Cycles, prisms and antiprisms" title="Cycles, prisms and antiprisms">Cycles, prisms &amp; antiprisms</a>
+    <a href="infinite.html">Infinite</a>
+  </nav>
+  <div class="actions">
+    <button id="guide" class="plain"><i data-icon="book"></i>Guide</button>
+    <button id="copy" class="bordered" aria-label="Copy link to this type"><i data-icon="link"></i><span>Copy link</span></button>
+  </div>
+</header>
+<main aria-label="Beveled icosahedral cuts">
+  <div id="chooser">
+    <section id="families">
+      <div class="heading"><h2>Beveled icosahedral cuts</h2><span class="muted">1,094,453 types</span></div>
+      <table aria-label="Types by number of cut vertices and rectangular bevels">
+        <colgroup><col><col><col><col><col><col><col></colgroup>
+        <thead>
+          <tr><th scope="col" rowspan="2">Cuts</th><th scope="colgroup" colspan="6"><span class="bevel-symbol"></span>Bevels</th></tr>
+          <tr id="bevelHeaders"><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th></tr>
+        </thead>
+        <tbody id="matrix"></tbody>
+      </table>
+    </section>
+    <section id="construction">
+      <div class="heading"><h2>Construction</h2><button class="plain" id="corePick" aria-haspopup="dialog"></button><button id="reset" class="plain" title="Return to Type 1 of 1,094,453"><i data-icon="reset"></i>Reset</button></div>
+      <div id="selectors"></div>
+      <div id="selection"></div>
+    </section>
+  </div>
+  <section id="workspace" aria-label="Selected type">
+    <div class="toolbar">
+      <div class="segment" role="group" aria-label="Visualization">
+        <button id="model" aria-pressed="true"><i data-icon="cube"></i>3D model</button>
+        <button id="tiles" aria-pressed="false" title="Show one tiling of each face">Tiles</button>
+        <button id="map" aria-pressed="false"><i data-icon="map"></i>Contact map</button>
+      </div>
+      <div class="actions">
+        <button id="focusBevel" class="bordered" aria-label="Find bevel" title="Face the next bevel">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path stroke="currentColor" stroke-width="1.6" d="M2 8V3H7M17 3H22V8M22 16V21H17M7 21H2V16"/><rect x="5" y="8" width="14" height="8" rx="1" fill="#e77d81" stroke="#953956"/></svg><span>Find bevel</span>
+        </button>
+        <button id="labels" aria-pressed="false" class="bordered" aria-label="Vertex labels" title="Label cuts, uncut tips and bevels"><i data-icon="label"></i><span>Labels</span></button>
+        <button id="expand" class="square bordered" title="Expand viewer" aria-label="Expand viewer"><i data-icon="expand"></i></button>
+      </div>
+    </div>
+    <div id="stage">
+      <div id="viewport" aria-label="Click an orange edge to close it. Drag to rotate. Use the arrow keys to turn, plus and minus to zoom, or Home to reset. Use the contact map for keyboard editing." tabindex="0">
+        <canvas id="solid" role="img" aria-label="Rotatable polyhedron"></canvas>
+      </div>
+      <div id="mapbox" hidden>
+        <svg id="graph" viewBox="0 0 600 470" aria-label="Icosahedron with cut vertices, bevels and contacts"></svg>
+        <p id="mapHint" role="status"></p>
+        <div id="draft" hidden><button class="bordered" id="revert">Revert</button><button id="complete"></button></div>
+      </div>
+      <div id="inspectHint" role="status" hidden>Select a face to inspect</div>
+      <div class="toolstack">
+        <button class="square" id="inspect" aria-pressed="false" aria-label="Inspect a face" title="Inspect a face · Control-click or right-click a face">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M1.8 8.4 9.5 3l7.8 5.4-3 9.1H4.8Z" fill="#d6ecfa"/><circle cx="15.3" cy="13.7" r="5.1" fill="white"/><path d="m19 17.4 3.3 3.3"/></svg>
+        </button>
+        <button id="plus" class="square" title="Zoom in" aria-label="Zoom in"><i data-icon="plus"></i></button>
+        <button id="minus" class="square" title="Zoom out" aria-label="Zoom out"><i data-icon="minus"></i></button>
+        <button id="turn" class="square" title="Rotate 30°" aria-label="Rotate 30 degrees"><i data-icon="turn"></i></button>
+        <button id="home" class="square" title="Reset view" aria-label="Reset view"><i data-icon="home"></i></button>
+      </div>
+      <div id="tip" hidden></div>
+    </div>
+    <div id="legend" aria-label="Construction colors"></div>
+    <div id="inspection">
+      <div id="status" role="status" hidden></div>
+      <div id="stats"></div>
+      <span id="gesture"><i data-icon="drag"></i>Drag to rotate · Scroll to zoom</span>
+      <button class="plain" id="details"><i data-icon="data"></i>Type data</button>
+    </div>
+    <div id="pager">
+      <button class="square bordered" id="prev" title="Previous type" aria-label="Previous type"><i data-icon="left"></i></button>
+      <div id="type-input"></div>
+      <button class="square bordered" id="next" title="Next type" aria-label="Next type"><i data-icon="right"></i></button>
+      <button id="random" class="plain" title="Random type across all beveled icosahedral cuts"><i data-icon="shuffle"></i><span>Random</span></button>
+    </div>
+  </section>
+</main>
+<dialog id="dialog" aria-labelledby="dialog-title">
+  <div class="modal-title"><h2 id="dialog-title"></h2><button class="square" id="close" aria-label="Close"><i data-icon="close"></i></button></div>
+  <div id="content"></div>
+</dialog>
+<template id="help">
+  <h3>See the tiles</h3>
+  <p>Select Tiles to see one dissection of each face into equiangular polygons. Colors show tile shapes and the legend counts them across the whole body. A face with equal angles is already one tile. Dashed lines separate pieces of a face and leave the edge and face counts unchanged.</p>
+  <h3>Inspect a face in 3D</h3>
+  <p>Control-click or right-click a face, or select the magnifying glass and then a face. Press I in the viewer to inspect the most front-facing face. Use the face menu to inspect any other face. A plain click still turns a face toward you.</p>
+  <p>The angle label <i>k</i> means 180° − 360°/<i>k</i>. The numbers beside the drawing are vertex IDs. Each row gives the length of an edge and the angle at its first vertex. Select an edge or row to use that side as the unit. Ratios belong to the displayed realization and can vary in other realizations of the same type.</p>
+  <p>The face diagram starts with the same dissection as Tiles. Where a triangle size slider appears, it changes the cuts in the diagram only.</p>
+  <h3>Construction</h3>
+  <p>Begin with an icosahedron. Cut selected vertices, widen a set of edges between uncut tips into rectangles, then open contacts between the new pentagons. One diagram records all three choices.</p>
+  <h3>Read the table</h3>
+  <p>Rows give the number of cut vertices. Columns give the number of bevels. Each number counts distinct types, including all allowed openings. A dash means that no construction exists. For example, six bevels require twelve uncut tips.</p>
+  <h3>Choose the cuts and bevels</h3>
+  <p>Each blue vertex becomes a pentagon cut through the midpoints of its five incident edges. The twelve original vertices are labelled 0 to 9, A and B. An edge such as 06 joins vertices 0 and 6.</p>
+  <p>Each coral bar widens the edge between two uncut tips into a rectangle. No two bars can touch. The placement gallery includes exactly the choices that can be realized with positive edge lengths.</p>
+  <p>On the contact map, select a vertex to cut or restore it. Select an edge between uncut tips to add a bevel, or a coral bar to remove one. Some placements need several changes together. Review the suggested changes before applying them. Removing the last bevel leads to the ordinary icosahedral cuts.</p>
+  <h3>Choose the openings</h3>
+  <p>Two adjacent cut vertices give a contact between pentagons. Select a gray contact to open it. Select the orange edge on the map or in 3D to close it. The rule below the selectors shows whether contacts are free, two groups must open together, or one group needs at least one opening.</p>
+  <p>If an edit leaves an incomplete pattern, keep editing, accept a completion or revert. The type number and model retain the last valid selection until the pattern is complete.</p>
+  <h3>Inspect a type</h3>
+  <p>Drag to rotate, scroll or pinch to zoom, or click a face to look straight at it. Use <strong>Find bevel</strong> to face each rectangle in turn. Labels show the original vertex names. Type data gives the parameters, a link to the unbeveled parent, and a JSON download of the displayed realization.</p>
+  <h3>Browse the complete family</h3>
+  <p>The cuts and bevels determine one of 1,003 cores. Use the core number to browse them, including the 17 contact-free cores from passes C₆ and Z. The other 986 cores first occurred in pass B.</p>
+  <p>Type numbers run across the table from left to right and then down. Each cell is ordered by cut pattern, bevel placement, number of openings and opening pattern. Rotations and reflections count once. Map edits keep your labels even when an equivalent selection has the same number. Reset returns to Type 1.</p>
+  <p><a href="beveled-cuts.pdf" target="_blank" rel="noopener">Read the mathematical description and counts (PDF)</a></p>
+</template>
+<noscript>This interactive catalogue requires JavaScript.</noscript>
+</body>
+</html>

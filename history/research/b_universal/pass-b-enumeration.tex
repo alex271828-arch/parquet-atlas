@@ -1,0 +1,504 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,top=.93in,bottom=.87in,left=1in,right=1in,headheight=14pt,headsep=17pt]{geometry}
+\usepackage{amssymb,booktabs,array,xcolor}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{173950}
+\colorlet{INK}{ink}\pdfstringdefDisableCommands{\def\color#1{}}
+\definecolor{sea}{HTML}{006958}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Ordinary cores and openings in pass B}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\head}[1]{\par\medskip\noindent{\bfseries\color{sea}#1.}\enspace}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\counts}[1]{\textbf{\color{ink}#1}}
+\newcommand{\partpage}[1]{\newpage\section{\color{ink}#1}}
+\title[Ordinary cores and openings]{\color{ink}Ordinary cores and openings in pass $B$}
+\date{}
+\begin{document}
+\begin{abstract}
+We count convex parquet polyhedra with a face of word $36666$ in
+the residual alphabet. The computation generates its own angular
+bases and counts openings by exact linear algebra and symmetry.
+Neither the pass $B$ catalogue nor the pass $Z$ catalogue is an
+input. Both serve as checks after the construction.
+\end{abstract}
+\maketitle
+\raggedbottom
+\setlength{\emergencystretch}{1.8em}
+\setlength{\parskip}{1.7pt}
+\section{\color{ink}The census}
+Write $k$ for $\alpha_k=\pi-2\pi/k$ and $C_k$ for the constant
+word of length $k$. A type is a labelled map of the sphere up to
+either orientation. We take maximal faces, positive defect at every
+vertex and arbitrary positive edge lengths. Use the residual alphabet
+\[
+ T=C_3,\ R=C_4,\ P=C_5,\ H=C_6,\quad
+ C_8,C_{10},C_{12},C_{16},C_{20},\;
+ A=3636,\quad Z=3366,\quad B=36666 .
+\]
+We call the union of the T22 and Q25 markings the decorated family.
+The exterior words at successive corners of $B$, starting at its
+acute corner, are respectively
+\[
+ (10\,10),(10\,4),(4\,10),(10\,4),(4\,10)
+ \quad\text{and}\quad
+ (4\,5\,4),(4\,10),(10\,4),(4\,10),(10\,4).
+\]
+
+\begin{theorem}\label{main}
+In this alphabet \counts{53,252,615} types contain $B$.
+Outside the \counts{22,916,715} decorated types, there are exactly
+\counts{6,373} ordinary cores over \counts{725} angular bases.
+Their openings give \counts{30,335,900} types. A further $173$ bases
+with adjacent decagons generate the decorated branch, for
+\counts{898} angular bases altogether.
+\end{theorem}
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Angular base outside the decorated family & Bases & Cores & Types\\
+\midrule
+Five words, positive lengths &154&2,155&27,885,317\\
+Five words, no positive lengths &69&902&1,137,852\\
+$B$ or $H$, largest label $6$, positive lengths &253&1,532&955,638\\
+$B$ or $H$, largest label $6$, no positive lengths &117&955&339,841\\
+Largest label $8$ &11&282&282\\
+Largest label $10$ &119&544&16,850\\
+Largest label $12$ &1&1&1\\
+Largest label $16$ &0&0&0\\
+Largest label $20$ &1&2&119\\
+\midrule
+Total &725&6,373&30,335,900\\
+\bottomrule
+\end{tabular}
+\end{center}
+The five words are $T,R,P,A,Z$. Positivity in this table refers
+to the uncut base. A base may have no positive lengths even when
+many openings are realizable. The proof uses earlier lemmas on
+spherical links and large faces.
+The last section lists the dependencies and reproducible checks.
+
+\partpage{Two levels of contraction}\label{reduct}
+Work in the spherical normal fan. A cell is a vertex star and its
+angles are $2\pi/k$ at the successive face normals. Use the
+reduction and inverse propositions of \emph{Angular reduction of the
+ordinary cores of pass $B$}. We recall the argument to specify the
+objects being enumerated.
+
+\head{I. An edge between two pairs of $6$ sectors}
+At either end the star is $k66$, for $k=3,4,5$. The spherical side
+between the two $6$ normals has cosine
+$(\cos(2\pi/k)+1/4)/(3/4)$. Thus $k$ agrees at the ends. Erasing
+the side joins two reflected triangles to a strict cell $3k3k$.
+No triangle is used twice. Erasing exactly the pairs with $k=5$
+defines the \emph{ordinary core}. On this map perform the remaining
+erasures, for $k=3,4$.
+
+\head{II. A pentagonal wheel}
+Remove each $P$ surrounded entirely by $566$ and alternating $3535$.
+Temporarily split its $3535$ contacts along the model diagonal.
+Indeed, in the polar of an alternating cell the two triangles on a
+diagonal are congruent. Passage between the two adjacent spherical
+side lengths is an involution. A $566$ fixes the value, and an odd
+cycle of transfers also forces its fixed point. The result is five
+congruent triangles around the centre. Deleting the centre leaves
+a regular cell $33333$. Two removed wheels can share a boundary
+edge after the temporary splits.
+
+\head{III. A rectangular bevel}
+Suppress a rectangle with opposite banks on equal $C_k$ faces,
+$k=5,8,10$, and $66$ ends, all four corners trivalent. The two
+right angles give a straight arc of length
+$2\arccos(1/(2\sin(2\pi/k)))<\pi$. At each transverse normal
+two $60^\circ$ sectors join. The result is an edge with ends $3kk$.
+
+\begin{prop}
+The resulting angular base is canonical. Every core above it
+is obtained by restoring some bevels at $3kk$--$3kk$ edges,
+splitting some $3434$ and $3333$ cells across opposite $3$ sectors,
+and inserting wheels at some $33333$ cells. Allow both diagonals of
+$3333$. Finish by ordinary contraction.
+\end{prop}
+\begin{proof}
+The pairs in I are disjoint. At a neighbouring pentagon II can
+replace $3535$ by $566$, preserving its eligibility. The new
+triangle faces the removed wheel and cannot form a new pair.
+III creates only $3kk$ ends and cannot create a new wheel or pair.
+Distinct bevels use disjoint triangles. Hence each stage is intrinsic.
+Reverse the steps. II did not change the $3333$ or $3434$ sites,
+so these may be split first. Ordinary contraction recovers every
+closed contact at a restored wheel. Trying extra sites is harmless
+provided all resulting codes are tested.
+\end{proof}
+
+\partpage{The exact opening test}\label{openings}
+A strict angular solution specifies the convex spherical links and
+a common fold on each shared edge. The polars of the links fit
+together by their equal side lengths. At each normal the sum of
+their angles is $2\pi$, by the face word. Hence the resulting
+sphere is locally isometric to the unit sphere. The developing map
+is a covering and therefore an isometry.
+
+\begin{lemma}\label{metric}
+At each alternating $3535$ contact of the core use a variable
+$z_v\ge0$. Set it to zero unless the contact admits the model
+diagonal. Take $x_e>0$ for every permanent edge. A specified set
+of positive $z_v$ gives a type in pass $B$ precisely when there
+is a strict angular solution, the equations
+\begin{equation}\label{corr}
+ \sum_{e=vw\subset\partial F}
+   (x_e+c_{Fv}+c_{Fw})\,u_{Fe}=0
+       \qquad(F\text{ a face})
+\end{equation}
+hold for some such lengths, and some face on $3,6$ retains
+exactly one uncut $3$. Here $u_{Fe}$ are successive planar unit
+directions turning by $2\pi/k$, and $c_{Fv}=z_v$ at an optional
+$3$ corner of $F$, zero elsewhere.
+\end{lemma}
+\begin{proof}
+Inserting the diagonal replaces a $3$ by $66$ on each of the two
+banks. The removed equilateral tip restores $z_v$ on each adjacent
+side. Thus \eqref{corr} is exactly closure in the opened map.
+Its positive sides and convex turns give the required polygons.
+The unit edge vectors in space are fixed by the fan. Integrate
+them with the solved lengths, since facial boundaries generate all
+cycles. Use the resulting positions as gradients on the respective
+normal cones. Across each common wall the linear pieces agree and
+the jump has the strict convex sign by positivity. Restricting to
+lines proves convexity. This support function realizes precisely
+the prescribed fan. The identity $2n_3+n_6=6$ proves the test for
+$B$. Every mixed face is parquet, since small disjoint equilateral
+cuts at its acute corners leave an equiangular hexagon.
+\end{proof}
+
+\head{Checking folds}
+For exterior angle $g$ between two normals use the scaled cosine
+$\sin\alpha_i\sin\alpha_j\cos g$ for the two adjacent sectors.
+The model $3535$ requires $(3+\sqrt5)/8$ on all four rays.
+This follows by the cosine law at $566$, and the four sides fix
+the model cell with its prescribed angles. A strict link system
+is unique by Cauchy comparison. At every vertex of a component of
+changed edges there must be at least four changes of sign. Euler's
+formula bounds their total by $4V-8$. We also use the weak-link
+lemma of the pass $Z$ proof with isolated straight corners and
+joined sides shorter than $\pi$. A verified weak system with a
+straight corner rules out a strict one. The exact Gram check uses
+the given adjacent dot products and the folds to obtain every
+other entry for up to five rays. It checks rank, convexity and
+shared folds by algebraic signs at isolated roots.
+
+\partpage{Generating the bases with labels at most six}
+\head{One enumeration}
+We use all seven words $T,R,P,A,Z,B,H$ together. A reduced
+base can lose every occurrence of $B$, or even every occurrence
+of both $B$ and $H$. It can also lose all positive solutions
+of its uncorrected edge equations. We impose none of these three
+conditions on a base. Instead we track the possibility of a
+future $B$ and allow the edge corrections from the inverse
+operations. Thus the search starts with no polyhedron list.
+
+\head{Bounds}
+Let $n_k$ count the sectors labelled $k$ in a star. Put
+$j=n_5$, $h=12-2n_3-3n_4-4n_5-4n_6$ and $a=1$ at $33333$,
+zero elsewhere. The defect is $12j+30h$ degrees. At most three
+$5$ sectors fit and three force $555$. If $h<0$, positive defect
+would require $j=3$, but then $h=0$. Thus $h\ge2a$
+and the least positive defect is $12^\circ$. There are at most
+$60$ vertices. For $p$ faces $P$ and $u$ stars $33333$, put
+$d=12-p-u$. The nonnegative counters
+\[
+ \sum(h-2a)=2d,\qquad \sum(2j+5h)=120,\qquad
+ \sum(j+5a)=5(12-d)
+\]
+cover $0\le d\le12$ simultaneously.
+
+\begin{prop}\label{seven}
+On these seven words there are exactly $593$ contributing
+angular bases. They give $5\,544$ ordinary cores.
+\end{prop}
+\begin{proof}
+List the $148$ marked stars of degrees three to five with
+angle sum below $360^\circ$ and largest angle smaller than
+the sum of the others. At each of the seven words, form all cyclic
+lists of stars, checking admissible consecutive sectors across each
+edge and overlapping hinge ranges. Discard cyclic equivalents and
+reflections. Omit pairs of I, wheels of II and rectangles with
+four $456$ corners. In the latter case the two banks necessarily
+alternate with the two ends. This gives the first row.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+& $T$&$R$&$P$&$A$&$Z$&$B$&$H$&Total\\
+\midrule
+Preliminary &1,399&1,082&5,000&1,626&3,005&2,263&393&14,768\\
+After propagation &1,010&436&1,674&495&1,247&594&104&5,560\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use $128$ closed intervals for the cosine. Require every surviving
+interval to belong to a cycle on its face and to be supported across
+its edge by another possible collar. Iterate to stability.
+Every actual fan supplies all these certificates simultaneously.
+
+\newpage
+\head{A single growth procedure}
+Use two disjoint cases. Take the first $101$ collars of $H$
+in the supplied order, then all $594$ of $B$. At each start forbid
+only earlier starting collars. Every base meeting this list has a
+least such collar. An existing $B$ may survive without a cut.
+
+In the complement, $B$ is absent. If $H$ occurs it must have one
+of its three remaining collars. Mark a face that becomes $B$.
+It must be $T,A$ or $Z$. Only $P,R$ are created, and no inverse
+changes a face of all $6$ sectors. At most one old $3$ can remain
+uncut. Exempt that corner, or any one if all are cut. A closed
+contact between restored wheels can itself supply the final $3$.
+Require all other acute corners to lie at $355,3333,3434,3535$ or
+$33333$, up to cyclic order. At the last four kinds impose the
+model folds. At $355$ postpone checking the partner. On a $T$
+with three alternating $3535$ stars the exemptions differ by
+rotation. These rules give $501$ starts and include every possible
+completion. The split serves only to speed up the calculation.
+
+At a step choose a free half-edge with fewest possible mates.
+Try each other compatible free half-edge and each eligible position
+in a new cyclic vertex star. Append the whole star in the latter
+case. Every partially traversed face must extend to a retained
+collar, with matching folds at both ends. If no longer face path
+is possible, the closing pair is forced. The two alternatives
+for a mate include every identification on the rim, even
+between paths initially far apart.
+
+Use the following disk and fold tests.
+For a complementary disk with $k$ free ends the defect still to
+be inserted, in degrees, is $360+180k-\sum(180-\alpha)$ over
+its known corners with multiplicity. This is Euler's formula for
+the disk. Zero budget requires even parity. A filling with new
+vertices needs at least three distinct attachment vertices by
+three-connectivity. The fan gives a polyhedral map since its
+strict convex spherical cells meet along common faces.
+At a trivalent star the cosine law fixes the folds. At a
+quadrivalent star a specified hinge determines the other three.
+Propagate exact implications and enclosing dyadic intervals,
+retaining undecided cases. At five rays two consecutive hinges
+allow the last ray to be reconstructed by two scalar products
+and the convex choice of sign.
+
+\head{Length pruning}
+Use \eqref{corr} on the base, allowing future cuts at all three
+inverse operations, even when their simultaneous use is uncertain.
+For a wheel use the five sides of a closing pentagon. The opposite
+banks of a bevel are equal. A temporary split when removing a
+wheel may have length zero. Subtract a small common $\epsilon$
+from the five side corrections at that wheel and add it to its
+five radial edge variables. Both corrected lengths along every
+radius are unchanged. The regular pentagon closes, so the five
+corrections still close. Add the changes at a common radius if
+two wheels meet. Consequently a solution with all permanent
+variables positive is necessary.
+
+On a face with labels in $\{3,6\}$ express the directions in a basis at
+$60^\circ$. Each $60^\circ$ turn sends $(a,b)$ to $(-b,a+b)$.
+Use one turn at $6$ and two at $3$. In particular a missing
+$60^\circ$ of total turn forces one last $6$, with no correction.
+On $P$, four consecutive sides satisfy
+$-L_0-tL_1+tL_2+L_3=0$, where $t=(\sqrt5-1)/2$,
+by projection perpendicular to the fifth side. In an open chain
+the incoming side precedes the outgoing sides. One must take
+windows in this linear order. For instance $2,1,1,2,1-t$
+closes but the incorrectly cycled window $1,1,2,2$ fails. Row elimination
+uses exact signs in $\Q(\sqrt5)$. Reaching a size bound retains
+the branch. Thus every actual completion survives at its chosen
+root. The defect bound makes the enumeration finite.
+
+\newpage
+\head{Closure and inversion}
+The two ranges of starts were processed separately. A scheduled
+subtree is transferred to another worker only instead of a local
+visit. A root is complete when its outstanding task count vanishes.
+The driver checks every root index, the whole range of $d$, no
+interruption, and agreement of the per-root and total counts.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Search&Roots&Nodes&Marked maps\\
+\midrule
+Existing $H$ or $B$ &695&178,168,524&6,895\\
+Marked precursor&501&96,297,202&20,251\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Minimize the full dart code over starting darts and both
+orientations. In the union of the two rows there are 7,476 distinct maps.
+The initial tests remove 62 without a possible $B$, 2,559 by interval exclusion and 4,211 by a verified weak link system, leaving 644.
+We retain undecided base candidates for inversion, regardless
+of whether their uncorrected metric is possible. The inverse of
+Section~\ref{reduct} gives 22,203 choices. After the necessary tests
+there are 5,544 distinct candidates.
+All 5,544 have strict link certificates and admit a positive opening with $B$.
+Reducing back gives $593$ distinct parents. Of these $223$
+use the five words alone, and $370$ contain $B$ or $H$.
+Testing lengths with all cuts zero gives respectively $154$
+and $253$ positive parents.
+\end{proof}
+
+\head{The role of the 101 cases}
+The earlier mirror construction is dispensable in this proof.
+Of the $370$ bases containing $B$ or $H$, separate the
+$269$ bases on the icosahedral mirror arrangement. Group the
+complement by the occurrences of $B$ and $H$ in the base.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Off the mirror arrangement & Bases & Ordinary cores & Types\\
+\midrule
+$B$ without $H$ &88&549&709\\
+$H$ without $B$ &12&62&66\\
+Both &1&6&6\\
+\midrule
+Total &101&617&781\\
+\bottomrule
+\end{tabular}
+\end{center}
+The complementary $269$ on the arrangement give $1\,870$ cores
+and $1\,294\,698$ types. The opening counts use the method below.
+There is a simpler description off the arrangement. The numbers of
+cores with $0,1,2,5$ eligible $3535$ contacts are respectively
+$589,16,8,4$. Four of the sixteen have three apparent contacts,
+two disallowed by the fold test. Every subset of eligible sites
+works and gives a distinct type. Thus
+\[
+             589+16\cdot2+8\cdot4+4\cdot32=781 .
+\]
+For this last assertion \code{seven/explicit.py} splits the actual
+maps, tests the ordinary positive edge equations on each, contracts
+back and compares the full unrooted codes in both orientations.
+It uses the independently generated mirror set only to specify
+which maps to print.
+
+\partpage{Counting types above a core}
+Let $S$ be the set of contacts specified to be open. Once the fan
+is checked, Lemma~\ref{metric} is a strict homogeneous linear problem
+on the permanent columns and the columns in $S$. For largest label
+at most six and also for the surviving ordinary decagon cases, the
+coefficients lie in $\Q(t)$ with $t=(\sqrt5-1)/2$. There are no
+octagons among the latter cases. Use the two consecutive direction
+vectors as a basis on a regular direction cycle of length five
+or ten. The second-order recurrence has coefficient $t$ or $1+t$.
+
+\begin{lemma}
+Replace each field column $v$ by the two rational columns of
+$v,tv$ in the basis $1,t$. Require both coefficients of a positive
+unknown to be positive. This preserves strict feasibility.
+\end{lemma}
+\begin{proof}
+Approximate a real solution by a field solution in a kernel basis,
+preserving all strict signs. Multiply by a common large power of
+$1+t$. Positive entries grow while their conjugates tend to zero,
+making both rational coefficients positive. Conversely $t>0$.
+\end{proof}
+
+\head{Counting entire sets of choices}
+For a partial assignment let $L$ consist of all permanent columns
+and those already required open. Test $L$ for a strictly positive
+balance. If it fails, an exact certificate gives $yL\ge0$ with
+some strict inequality. A completion must include a site with
+a column negative on $y$. Branch on the first such selected site,
+forbidding earlier ones. If the test succeeds and the remaining
+columns lie in the span of $L$, every subset of them is feasible.
+Indeed assign positive coefficients to its columns and balance
+the residual by signed coefficients on $L$. Add a sufficiently
+large multiple of the strict balance. Otherwise choose a site
+outside that span and try both decisions. These cases are disjoint
+and exhaustive. One may project out any self-balancing subset of
+permanent columns by the same argument.
+
+A labelled automorphism must preserve the chosen set of positive
+contacts to extend to the opening. Conversely ordinary contraction
+recovers the core and all such contacts, so this is precisely the
+isomorphism test. Generate the group by choosing the image of one
+dart and the orientation, and propagating the other images. To count
+fixed choices, identify bits in each permutation cycle. Require the
+union of all single-face conditions in Lemma~\ref{metric}, recursively
+setting a free bit to zero or one. Average by Burnside's lemma.
+
+\head{The largest example}
+For the unique $30$-contact case, the program verifies the
+icosahedron graph on the twelve pentagons and matches its triangles
+and full group. The permanent columns balance at unit lengths.
+After projection the matrix has the same row space as two copies
+of directed incidence on $K_6$, by an exact rank check on the two
+spaces and their sum. Thus a support is feasible precisely when
+each selected arc lies on a directed cycle. Summing cycle indicators
+proves sufficiency. The circulation count of the project, applied to
+these data, gives $6\,169\,903$ orbits with $B$.
+
+\newpage
+\input{eight/eight}
+\newpage
+\input{ten/ten}
+\newpage
+\begingroup\renewcommand{\code}[1]{{\footnotesize\texttt{\detokenize{#1}}}}\input{c20}\endgroup
+\newpage
+\input{ten/bevels}
+\partpage{Completion and reproduction}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Every decorated marking contains a decagon. None of the $120$
+types with largest label above ten contains a decagon.
+Section~\ref{sec:b-ten} excludes decorated markings in the
+unpaired branch. Section~\ref{sec:decorated-count} generates
+the entire paired branch. Each of its types is its own ordinary
+core. All remaining types have a unique ordinary core and hence
+a canonical angular base. A label larger
+than six survives all three reductions. Conversely no inverse can
+introduce such a label. This separates the large-face calculations,
+even for types with several largest faces.
+
+Sections~\ref{sec:b-eight}--\ref{sec:b-large-caps} give $829$
+ordinary cores and $17\,252$ types outside the decorations for
+labels above six. At smaller labels Proposition~\ref{seven} gives $5\,544$ cores and
+$30\,318\,648$ types. The sum, with the decorated count added
+once, gives
+\[
+       17\,252+30\,318\,648+22\,916\,715
+           =\boxed{53\,252\,615}.
+\]
+\end{proof}
+
+\head{Dependencies}
+The statement begins on the displayed residual alphabet.
+It uses the project's reduction of the admissible labels only
+to interpret that alphabet as pass $B$. The earlier inputs are
+\emph{Angular reduction of the ordinary cores of pass $B$},
+the weak-link lemma and interval arithmetic of \emph{Enumeration
+by contraction of convex parquet polyhedra in pass $Z$}, and the
+large-face and continuous-fold lemmas cited in the respective
+sections. The census of pass $Z$ and its four-word boundary
+are unnecessary for the upper or lower bound.
+The calculation on the $173$ paired bases is independent of
+the previous classification by T22 and Q25. As a separate check,
+\code{decorated/count.py} counts markings on the icosahedral graph
+by the original dodecahedral construction. Its three counts and
+their union agree with those obtained directly from the bases.
+
+\head{Checking the calculation}
+The scripts are in \code{research/b_universal}. The reproducibility
+instructions in \code{README.md} give the commands and software.
+The driver \code{run.py} uses no comparison file by default.
+Run \code{seven/all.py} for
+the new vertex census, \code{openings.py} for the small cores,
+and the branch programs listed in the text for the large faces
+and decorations. The driver \code{complete.py} checks disjointness,
+recomputes each parent and aggregates the opening counts.
+The lists in \code{output/b-universal/complete} are
+sorted full dart codes. Row $i$ of \code{fibres.tsv} gives the
+parent index in the $725$-base list and number of unmarked openings
+of core $i$, starting at zero. The table \code{bases.tsv} also gives
+the indices in the combined list of $898$ bases. The optional comparison reads the historical catalogue
+only after the enumeration and tests every multiplicity separately.
+\end{document}
+

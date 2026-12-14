@@ -1,0 +1,218 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.88in]{geometry}
+\usepackage{amssymb}
+\newtheorem{lemma}{Lemma}
+\title{A lower bound for folds on pentagon edges}
+\date{}
+\begin{document}
+\ifdefined\startpage\setcounter{page}{\startpage}\fi
+\maketitle
+Use the letters and exterior folds of the local criterion, and put $H=5633$.
+Allow all ordinary stars except $556$ and optionally one $U=33333$.
+No other exceptional stars are considered here.
+Angles are in degrees. Write $b=\cos108,\ d=\sin108,\ s=\sin60$.
+The following argument uses the two propagation lemmas about $C$ and the
+$B,B$ pair, and the exclusion of parallelograms having four ordinary corners.
+
+\begin{lemma}
+Every $5|3$ fold is at least $y$ unless it is on the base of a triangle
+with apex $U$.
+\end{lemma}
+
+\section*{Bounds on a pentagon}
+Call a pentagon edge mixed if the other face is nonpentagonal.
+At $G$, with incident pentagon folds $a,e$, use the function
+$H(a,e)$ from the $556$ proof, writing $z(a)=b/2-ds\cos a$.
+Suppose $a\ge e$. Then $e<Y$.
+Indeed $H_a(a,e)>0$ by strict convexity. Varying $a$ moves the
+outer ray with velocity normal to the side joining it to the pentagon ray,
+toward the hemisphere containing the second pentagon ray, hence also the
+other outer ray. From the formula
+\[
+ H_a(a,e)=(ds/2+3b\cos e/4)\sin a+3\cos a\sin e/4
+\]
+this positivity persists as $a$ decreases to $0$. Thus
+\[
+ 0>H(e,e)-1/2-z(e)=(1-b)/4-3(1+b)\cos^2 e/4.
+\]
+The alternative $e>180-Y$ is excluded by
+$H_a(a,e)\le\sin e\,(ds/2+3(1+b)\cos e/4)<0$ there.
+If $a\ge M$, where $M$ is the $D$ neighbor of $y$ ($79<M<80$),
+then $e<y$. Indeed $H(M,e)-1/2-z(e)$ is positive at both ends
+of $[y,Y]$ and has no interior minimum. Conversely $e<y$ forces
+$a>Y$ since $H(Y,y)=-1/2$ and both derivatives are positive
+on the relevant rectangle with $a\le Y$.
+
+No two mixed folds above $Y$ can meet on a pentagon.
+Moreover a mixed fold above $M$ forces both neighbors to be mixed
+folds below $y$, and a mixed fold below $y$ forces each neighbor either
+above $Y$ or onto a $5|5$ edge of fold above $85$.
+These follow from the preceding calculation, the decreasing transfers
+in $C,D,H$ and the $E$ formulas. For example, at $H$ the
+$5|6$ fold exceeds $Y$ and a value $79$ on it gives $5|3<4$.
+At $E$ the mixed fold is below $56$ and the $5|5$ fold
+at mixed value $y$ exceeds $85$. At the far end of any such
+$5|5$ edge the star must again be $E$ with the same mixed fold
+since $555$ has fold below $64$.
+
+Therefore no mixed fold exceeds $M$. Otherwise the two neighbors
+below $y$ force two edges meeting at the fifth corner, each either
+mixed above $Y$ or $5|5$ above $85$, an impossible pair.
+A mixed fold below $y$ cannot occur at $D$ since the other fold
+would exceed $M$. Nor can it occur at $E$, since the $5|5$ edge
+would repeat the same small mixed fold on both sides, with the
+same fifth-corner contradiction.
+
+\section*{An edge of fold below $y$}
+At $G$ write the folds in order as $a,\ell,c_0,k,e$, beginning at $5|3$.
+Let $h(a,\ell)$ be the three-sector dot product of the local criterion.
+Then $\ell<100$. Indeed
+$h(a,100)-1/2-z(a)>0$ at both $a=0,80$, and has no interior minimum.
+Use the strict increase in the second argument up to any admissible value.
+For $a\le y$ we have $\ell>30.9$, since
+$h(15.753,30.9)<-1/2$ and $h$ increases on the relevant rectangle.
+Also $\ell,c_0$ cannot both be at least $30$.
+Number rays $r_0,\ldots,r_4$ with sides $60,60,60,60,108$,
+so the folds $\ell,c_0$ are at $r_1,r_2$.
+Continuing from $r_2$ through $r_3$ to $r_3-r_2$ gives by convexity
+\[
+ b>r_0\cdot(r_3-r_2)
+ =-1/8+3\cos\ell/8-3(1+\cos\ell)\cos c_0/8
+    +3\sin\ell\sin c_0/4.
+\]
+On $[30,100]\times[30,180]$ this last expression exceeds $b$
+at every corner and has no interior minimum in either variable.
+At $H$ the same inequality $\ell>30.9$ for $a\le y$ follows
+with $h(a,\ell)=-1/2$, where $\ell$ is $3|3$.
+Its adjacent $3|6$ fold is at most $x$ by opposite-fold transfer.
+In particular the two folds of a $3$ sector between nonpentagons
+cannot both exceed $30.9$ at $H$ either. Indeed at $3|6=30.9$
+the $3|3$ fold is below $13$, and they vary oppositely.
+
+Consider any $5|3$ edge of fold $m<y$.
+Both endpoints are $C,H$ or $G$. A $6$ across the same edge is
+impossible since $5|6\ge Y$. If the neighbor is a triangle, its
+other two sides have nonpentagonal neighbors and folds above $30.9$
+by the foregoing bounds or the $C$ link. Their common endpoint
+would require $H,G$ or $U$, of which only $U$ is possible. This is
+the stated exception. Otherwise the edge must be the
+long base of a trapezoid $F$.
+By the first propagation lemma neither end is $C$.
+
+Neither leg of $F$ meets a pentagon. Suppose first its short base
+has a nonpentagonal neighbor. Both upper vertices are $C$ and the
+two legs therefore have a common fold $\ell$. The short-base
+neighbor presents a triangle or a long base with both outgoing
+sides on pentagons at equal folds, necessarily $\ge Y$ by $D$ or
+the obtuse corners. Thus $\ell\ge X$ by $C$, and the face opposite
+a leg has two acute ends, with its next edges on a pentagon at fold
+$\le y$ and on a nonpentagon at fold $<30$. It cannot be a trapezoid
+since its pentagon leg would need fold $\ge Y$. Nor can it be a
+triangle. At its apex the mixed fold $\le y$ forces the nonpentagonal
+crease above $30.9$ by $C,H,G$ or $E$.
+
+Hence the short base meets a pentagon $P'$. Its upper vertices
+are both $B$ or both $H$ by the common $5|6$ fold. The second
+propagation lemma excludes $B,B$.
+
+\section*{Two upper links of type $H$}
+At one end write the upper link cyclically as $P',F,N,K$.
+The leg $F|N$ has fold $\ell$ in $(30.9,X)$.
+Write $j$ for $K|P'$ and $q$ for $N|K$.
+Then $26.1<j<Y$ and $q<13$ by the cosine law and monotonicity.
+The face $N$ has two acute ends on the leg. Since no edge of
+fold below $13$ can meet a $6$ sector, $N$ is a triangle.
+Indeed it could otherwise only present its long base and have an
+obtuse corner on $q$. Likewise $K$ has acute ends on $q$, and
+its pentagon edge $j<Y$ rules out a trapezoid. It too is a triangle.
+
+At the lower endpoint of the leg let $J$ be the next neighbor of $N$,
+and $c_0<30$ the fold of $N|J$. At the third vertex $Q$ of $N$ the
+adjacent folds $q,c_0$ exclude $H$ since $q<13$ forces $3|6>30$
+there. They also exclude $U$ since the outer-ray dot product for three
+acute sectors,
+\[
+ (1-3\cos q-3\cos c_0-3\cos q\cos c_0)/8
+       +3\sin q\sin c_0/4,
+\]
+is below $-1/2$ even at $(13,30)$. Thus $Q$ has type $G$.
+The lower endpoint consequently cannot be $H$. In that case $J$
+would have an obtuse corner there. It cannot be a parallelogram since
+the obtuse sector borders a pentagon and the edge on $N$ ends at $Q$
+of type $G$, so all its vertices are ordinary. If $J$ has its short
+base on $P$, both ends are $H$ with the same mixed neighbor $m$.
+The two remaining edges of $P$ would be mixed above $Y$ and meet
+each other. Thus the short base would have to be on $N$, giving
+an obtuse corner at $Q$. The lower endpoint is therefore $G$ with face order
+$P,F,N,J,L$ and folds $(m,\ell,c_0,k,e)$ beginning at $P|F$.
+
+Both ends now give identical data. Indeed the two upper links are fixed
+by their shared $5|6$ fold. In the lower $G$ the adjacent folds $m,\ell$
+fix four rays, and the other ray is determined uniquely by its two
+distances and the side of the diagonal required by convexity.
+At $Q$ two choices remain, with the pentagon adjacent to $K$ or to $J$.
+Let $R$ be the third vertex of $K$, on $P'$. Write $f_1,f_2$ for the
+fold on $QR$ in those two cases respectively.
+\begin{enumerate}
+\item When $K$ borders the pentagon at $Q$, the vertex $R$ is $D$.
+Hence $f_1=D(j)>Y$, where $D(j)$ is the adjacent fold at $D$.
+This cannot hold on both sides. The two outgoing folds on $P'$ would
+both exceed $Y$ at its fifth corner.
+\item When $J$ borders the pentagon at $Q$, call that fold $g$.
+If $g<Y$, $J$ must be a triangle. Indeed it has acute corners along
+$N$ and its pentagon edge cannot be a leg. At its third corner the
+successive sectors of angles $108,60$ and at least $60$ have intervening
+folds $g,k$. If that third sector is obtuse, the available angle
+leaves only a single $60$ and the star is $C$ with $J$ between
+the pentagon and the obtuse sector. In that case split $120$ into
+two $60$ sectors. In either case
+\[
+                        h(g,k)\ge-1/2
+\]
+since the complementary path has length at most $120$.
+At $R$ the edge $QR$ meets a nonpentagon. Thus $R$ is $C,G,H$ or $E$.
+In the first three cases
+$-1/2\le h(j,f_2)\le 1/2+z(j)$, with equality on the left for
+$H$ and on the right for $C$. For $C$ the outgoing fold on $P'$
+is below $24.5$ since $j>26.1$. At $G$ it is determined by $j,f_2$.
+At $E$ the requirement is $f_2=q_E(j)$ in the notation of the
+local criterion. Two $E$ choices are impossible, since
+$p_E(j)<p_E(26.1)<63.4$ whereas two $5|5$ edges on $P'$ require
+$555$ at their common end with fold above $63.4$.
+\end{enumerate}
+
+\section*{A two-variable check}
+The remaining comparisons use the attached interval check
+\texttt{m\_check.py}. Its variables are $\ell,c_0$ in the box
+$[30.8984375,41.8125]\times[0,30]$.
+The upper $H$ gives $j,q$. The lower $G$ gives $m,k$.
+The two $G$ choices at $Q$ give $f_1,f_2,g$.
+Every surviving pair must include the second choice at least once.
+The test therefore rejects when $g<37.377$ and $h(g,k)<-1/2$.
+It then retains a box only if at least one of the following
+possibilities remains.
+\begin{enumerate}
+\item The first choice is possible together with any second choice.
+\item $E$ is possible together with $C,G$ or $H$.
+\item $C,G$ or $H$ is possible and a mixed outgoing fold above
+$24.5$ is not excluded.
+\end{enumerate}
+These exhaust the possibilities by the fifth-corner test.
+Bisection until rejection gives $48\,800$ terminal boxes and none open.
+
+For clarity, the sole five-ray computation in the check takes
+consecutive side angles $p,60,60,q',r$ and folds $x,y'$ on
+the first two internal rays. Use unit vectors
+\[
+ v_0=(\cos p,-\sin p\cos x,\sin p\sin x),\quad v_1=(1,0,0),
+ \quad v_2=(1/2,s,0),
+\]
+\[
+ v_3=(1/4-s^2\cos y',s(1+\cos y')/2,s\sin y').
+\]
+For $h=v_0\cdot v_3$, solve $v_4\cdot v_0=\cos r$,
+$v_4\cdot v_3=\cos q'$ and $|v_4|=1$ with positive coefficient on
+$v_0\times v_3$. The spherical cosine law recovers the three remaining
+folds. All arithmetic uses enclosures. The range of $q$ is bounded
+by endpoint evaluation on account of its monotonicity in $\ell$.
+\end{document}

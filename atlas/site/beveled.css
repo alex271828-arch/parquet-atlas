@@ -1,0 +1,80 @@
+#families th:first-child{width:22%;text-align:center;padding:0}
+#families th:nth-child(2),#families th:nth-child(3){width:26%}
+#families tbody th span{justify-content:center;gap:10px}
+#families tbody th svg{display:block;width:33px}
+#families tbody th{font-size:.95rem}
+.bar-list{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+.bar-list b{background:#ffedeb;color:#883846;border:1px solid #f5b9b8;font-size:.82rem;letter-spacing:-.02em;font-weight:600;line-height:1.55;padding:0 5px;border-radius:5px}
+#tipPick span{white-space:normal;font-size:.87rem}
+#selection{margin-top:11px;padding-top:14px}
+.rule-row{display:flex;align-items:center;justify-content:space-between;gap:6px;color:var(--muted);font-size:.84rem}
+#rules{padding:4px 0;color:var(--accent);font-size:inherit;gap:6px}
+#graph [data-bevel]:is(:hover,:focus-visible) :first-child{stroke:#982855;stroke-width:7}
+#legend .swatch.line{min-width:19px}
+#workspace.map-mode #focusBevel{display:none}
+#content .pick-grid svg{width:min(100%,148px);min-width:0}
+#content .pick-grid:has(>:only-child) button:has(svg){display:grid;grid-template-columns:minmax(100px,160px) 1fr auto}
+.parent-link{margin:20px 0 0;padding:15px 0 0;border-top:1px solid var(--rule)}
+.parent-link a{display:inline-flex;align-items:center;gap:5px;color:var(--accent);font-weight:600;text-decoration:none}
+.parent-link a:hover{text-decoration:underline}
+.parent-link p{font-size:.9rem;margin-top:3px}
+.rule-figure{margin:0 auto;max-width:280px}
+.rule-list{margin:16px 0;display:grid;gap:8px}
+.rule-list>div{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;background:var(--faint);border-radius:9px;padding:11px}
+.rule-list>div>div{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;font-size:.87rem}
+.contact{background:#e3edf5;padding:2px 6px;border-radius:5px;line-height:1.4;font-size:.86rem;font-weight:550;white-space:nowrap}
+.contact.open{color:#954208;background:#ffe2bc}
+#status{position:static;transform:none;max-width:calc(100% - 105px);font-size:.82rem;padding:4px 9px}
+#status:not([hidden])~:is(#gesture,#stats){display:none}
+#status button{margin-left:6px;padding:3px 5px}
+@media(min-width:901px) and (max-width:1100px),(max-width:560px){
+ #labels span,#focusBevel span{display:none}
+ .toolbar .actions button{padding:5px;width:36px}
+ .toolbar .actions{gap:6px}
+}
+@media(max-width:560px){
+ #families tbody th span{gap:6px}
+ #families tbody th svg{width:26px}
+ #content .pick-grid:has(>:only-child) button:has(svg){display:flex;flex-direction:column}
+ #tipPick span,.rule-row{font-size:.81rem}
+ #bevelPick{gap:3px;padding:5px 7px}
+ .bar-list b{font-size:.77rem;padding:0 3px}
+ #selectors{gap:10px}
+ #status{font-size:.76rem;max-width:calc(100% - 80px)}
+}
+@media(max-width:385px){
+ .toolbar .segment button{padding-inline:6px}
+ .toolbar .segment .icon{display:none}
+ .toolbar .actions button{width:32px}
+ .rule-row{font-size:.78rem}
+}
+.rule-list.required>div{grid-template-columns:1fr}
+#families .muted{white-space:nowrap}
+@media(max-width:445px){
+ .toolbar .segment .icon{display:none}
+ .toolbar .segment button{padding-inline:7px;white-space:nowrap}
+ #families h2{font-size:clamp(1.12rem,5vw,1.34rem)}
+}
+@media(max-width:375px){
+ #pager{gap:4px}
+ #pager .square{width:30px;height:34px}
+ #pager .count-input{gap:4px;white-space:nowrap;font-size:.8rem}
+ #pager .count-input input{width:79px;font-size:.84rem}
+ #pager #random{padding:2px}
+ .toolbar .segment button{font-size:.78rem;padding-inline:5px}
+ .toolbar .actions{gap:4px}
+ #legend{gap:5px 8px}
+ #families th:first-child svg{display:block}
+ #families .muted{font-size:.72rem}
+ #families tbody th span{gap:4px}
+}
+@media(max-width:345px){
+ #inspection{padding-inline:5px;font-size:.74rem;gap:4px}
+ #inspection .plain{font-size:.76rem}
+ .toolbar{margin-inline:6px;gap:4px}
+ .toolbar .actions button{width:29px}
+ header .brand{font-size:1.12rem}
+ header .actions{gap:1px}
+ header #copy{padding-inline:8px}
+ header nav a{font-size:.78rem}
+}

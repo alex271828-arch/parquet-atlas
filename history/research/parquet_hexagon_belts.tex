@@ -1,0 +1,222 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=.95in]{geometry}
+\usepackage{booktabs,tikz,hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue!55!black}
+\newcommand{\dg}{^{\circ}}
+\newcommand{\R}{\mathbb R}
+\newtheorem*{theorem}{Theorem}
+\title[Belts around a parquet hexagon]{Belts around the parquet hexagon \(\boldsymbol{(3,30,5,5,5,30)}\)}
+\date{}
+\begin{document}
+\maketitle
+\begin{theorem}
+Around \(H=(3,30,5,5,5,30)\) there are three locally compatible belts up
+to reflection. Exactly two occur in closed convex parquet polyhedra.
+They are the upright belt and the belt tilted on one \(5\)--\(5\) edge.
+\end{theorem}
+
+A label \(n\) denotes the angle \(\alpha_n=\pi-2\pi/n\). A belt records
+the cyclic corner stars on \(H\) and requires the interior dihedral and
+the incident face word to be compatible across each shared edge. Number the
+vertices \(v_0,\ldots,v_5\) in the displayed order and put \(e_i=v_iv_{i+1}\)
+cyclically. All tilted edges below have the same interior dihedral
+\(D=\arccos(-\sqrt{2/3})\); every other marked edge has dihedral \(90\dg\).
+
+\begin{center}
+\begin{tabular}{@{}lccc@{}}\toprule
+Tilted edges & Degrees at \(v_2,v_3,v_4\)&Local belt&Occurs in a closed polyhedron\\
+\midrule
+None & \(3,3,3\)& Yes & Yes\\
+\(e_3\) (or \(e_2\)) & \(3,4,4\) (or \(4,4,3\)) & Yes & Yes\\
+\(e_2,e_3\) & \(4,5,4\)& Yes & No\\ \bottomrule
+\end{tabular}
+\end{center}
+
+\section{The local census}
+The face-word dictionary is Pryakhin's Lemma~1, together with all
+constant words \(n^n\) (\href{https://www.mathnet.ru/eng/znsl2750}{original paper}).
+At \(v_5,v_0,v_1\) the \(30,3,30\) sequence forces three trivalent stars
+with remaining sectors \((4,4)\). The accompanying window certificate
+tests the possible endpoint folds of a spherical triangle or quadrilateral.
+A degree-five star at the central \(3\) has defect at most \(\pi/3\).
+Its two adjacent \(30\)-corners force exterior folds greater than \(86\dg\)
+after matching their outer edges to the neighboring \(5\)'s. The normal
+triangle with those two sides and included angle \(120\dg\) already has
+area greater than \(\pi/3\). The comparisons also cover labels above 60.
+
+Starting at either fixed \(30\), exact propagation through the first \(5\)
+gives only \((4,4)\) and \((4,3,3)\), read inward. Their outgoing folds
+are \(90\dg\) and \(D\). A degree-five corner here would put a \(3\)
+next to a \(4\) on a common face, which the dictionary excludes.
+At the middle \(5\), the first two rows of the table give respectively
+\((4,4)\) and \((4,3,3)\) in the forward orientation for the representative
+listed first. Two tilted edges admit no trivalent or quadrivalent middle
+link. The only remaining word is \((5,3,3,3,3)\). Degree six is impossible
+because every sector is at least \(60\dg\).
+
+The right prism over any parquet representative of \(H\) realizes the first
+row. For the second choose prism height \(|e_3|\) and attach a square
+pyramid with equilateral sides to that square wall. The seam angles are
+\(90\dg+\arctan\sqrt2\) horizontally and \(108\dg+\arctan\sqrt2\)
+vertically. Both are strictly convex.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[x=1.0cm,y=1.0cm]
+\foreach \offset/\tilts/\captiontext in {0/0/Upright,3.5/1/One tilt,7/2/Two tilts}{
+ \begin{scope}[xshift=\offset cm]
+ \coordinate (A) at (0,1.554); \coordinate (B) at (.5,.688);
+ \coordinate (C) at (.809,-.263); \coordinate (D) at (0,-.851);
+ \coordinate (E) at (-.809,-.263); \coordinate (F) at (-.5,.688);
+ \draw (A)--(B)--(C)--(D)--(E)--(F)--cycle;
+ \node[above,font=\scriptsize] at (A) {\(3\)};
+ \node[right,font=\scriptsize] at (B) {\(30\)};
+ \node[left,font=\scriptsize] at (F) {\(30\)};
+ \ifnum\tilts>0
+   \draw[blue!65!black,very thick] (D)--(E);
+   \fill (D) circle (1.5pt) (E) circle (1.5pt);
+ \fi
+ \ifnum\tilts>1
+   \draw[blue!65!black,very thick] (C)--(D);
+   \fill (C) circle (1.5pt);
+   \draw (D) circle (3pt);
+ \fi
+ \node[below=4pt,font=\small] at (D) {\captiontext};
+ \end{scope}}
+\end{tikzpicture}
+\caption{The three local belts. Bold segments are tilted \(5\)--\(5\)
+edges. A dot marks degree four and a circled dot marks degree five.}
+\end{figure}
+
+\newpage
+\section{A convex five-sided link and the forced upper face}
+Place \(v_3\) at the origin with \(H\) horizontal. Write \(c=\cos54\dg\),
+\(s=\sin54\dg\), and let the two rays of \(H\) be \(u_\pm=(c,\pm s,0)\).
+The unit rays leaving the tilted faces across these two rays are then
+\[
+ w_\pm=(a,\pm b,\tfrac12),\qquad
+ a=\tfrac12c-s/\sqrt2,\quad b=\tfrac12s+c/\sqrt2.
+\]
+The last unit ray \(k\) must be \(60\dg\) from each \(w_\pm\).
+Thus \(k_y=0\), \(2ak_x+k_z=1\). Intersecting this line with the unit
+circle gives \((0,0,1)\) and
+\[
+ k=\left(\frac{4a}{1+4a^2},0,\frac{1-4a^2}{1+4a^2}\right)
+ \simeq(-0.84968718,0,0.52728711).
+\]
+For the first solution \(\det(w_+,(0,0,1),w_-)<0\).
+For the second, the five rays \(u_-,u_+,w_+,k,w_-\) are contained in
+the open hemisphere \(x+2z>0\). For each consecutive pair \(r_i,r_{i+1}\)
+and every other ray \(r_j\), the exact determinant
+\(\det(r_i,r_{i+1},r_j)\) is positive. This certifies a strictly convex
+link and proves the local assertion in the third row.
+
+Suppose now that this belt occurs in a closed polyhedron. The four upright
+walls on \(e_4,e_5,e_0,e_1\) must be rectangles of a common height \(h\).
+Indeed their two basal angles are \(90\dg\). In the dictionary a wall
+beginning with \(4,4\) has angles \(90\dg\) at both upper ends for a
+rectangle and \(150\dg\) there for either other word. At the vertical
+between two upright walls the pair \(150\dg,150\dg\) leaves less than
+\(60\dg\). For \(90\dg,150\dg\) the single missing sector must have cosine
+\(\tfrac12\cos\alpha\), where \(\alpha\) is the base angle. For base
+labels \(3,30\) this gives none of the admissible \(60\dg,90\dg,108\dg\).
+Each of the four walls belongs to at least one such pair.
+
+At the upper end of a shared vertical over a \(30\), the rectangular walls
+leave horizontal rays \(168\dg\) apart. Further sectors must total less
+than \(180\dg\). If there are two, their largest possible sum is
+\(60\dg+108\dg=168\dg\), forcing the shortest spherical arc and coplanarity.
+Hence a horizontal maximal face contains the translated chain
+\(q_4,q_5,q_0,q_1,q_2\), where \(q_i=v_i+h\mathbf e_z\).
+
+Its three internal angles have labels \(30,3,30\). Inspecting the
+dictionary, the two flanking angles at \(q_4,q_2\) are either \(5,5\)
+(only \(H\)) or include a \(30\). A \(30\) at either endpoint would
+already have a rectangular \(90\dg\) sector and require the trivalent
+star \((30,4,4)\). The horizontal top angle would then be the angle of the
+two vertical walls on the endpoint's vertical edge. At its lower end one
+wall follows the upright edge of \(H\), while the other follows the
+horizontal projection of the tilted spoke. This projection makes
+\(\arctan\sqrt2\) outward from the \(5\)--\(5\) edge (tangential component
+\(1/2\), outward component \(1/\sqrt2\)). The angle is therefore
+\(108\dg+\arctan\sqrt2<168\dg\). This excludes a \(30\).
+The two \(108\dg\) angles fix the missing top rays parallel to the original
+edges and their intersection at \(q_3\). The top is precisely the translated
+\(H\). Its two \(5\)--\(5\) edges must also be tilted, since an upright
+supporting wall there would be crossed by the corresponding lower tilted face.
+
+\newpage
+\section{The incompatible edge at the outer tip}
+Consider the lower tilted face \(E\) on \(v_2v_3\). Its two angles on
+this edge are \(60\dg\). The dictionary gives either an equilateral triangle
+or the trapezoid \((3,3,6,6)\). Let \(P\) be the next vertex reached
+along the spoke \(w\) of \(E\) from \(v_3\). The spoke dihedral there
+is \(\delta\simeq177.77310784\dg\), with
+\(\cos\delta=(4ck_x-1)/3\). At the spoke leaving \(v_2\) it is
+\(\gamma=\arccos(-1/3)\simeq109.47122063\dg\).
+
+Here is the outer-vertex test used in the certificate. At the far end of
+a corner-only face starting with a \(3\), the angle adjacent to that \(3\)
+has label in \(\{3,6,12,30\}\). For a trapezoidal \(E\), a chain of two
+known sectors at \(P\) has labels \((a,6)\). The cosine of the angular
+distance of its end rays is
+\(\cos\alpha_a\cos120\dg+\sin\alpha_a\sin120\dg\cos\delta\).
+For triangular \(E\), three known sectors \((a,3,b)\) have folds
+\(\delta,\gamma\). Their end-ray distance is obtained by placing the
+middle sector in a coordinate plane and taking the dot product of the two
+outer unit rays. For each case the missing chain must span this distance
+and have total angle strictly less than the remaining defect budget.
+
+Every known chain here consumes at least \(180\dg\). A two-sector missing
+chain therefore has labels from \(\{3,4,5\}\); a one-sector chain of
+length \(d\) requires \(2\pi/(\pi-d)\) to be an integer. This latter
+test also covers arbitrarily large labels. Outward-rounded comparisons
+exclude all four trapezoid cases and fifteen of the sixteen triangle
+cases. Only \((a,3,b)=(3,3,3)\) survives. In particular \(E\) is a triangle
+and both adjoining corner-only faces supply \(60\dg\) at \(P\).
+
+The face on the vertical edge \(v_2q_2\) has two \(60\dg\) angles there
+by the lower and upper belts. A trapezoid would have \(120\dg\) at \(P\).
+It is therefore an equilateral triangle, and its third vertex is the
+common tip \(P\) of the upper and lower tilted triangles. Its symmetry
+puts \(P\) in the midplane. Five distinct faces meet at \(P\): the triangle
+on \(v_2q_2\), the lower and upper tilted triangles, and the corner-only
+faces coming from \(v_3,q_3\). The last two planes are horizontal reflections
+of one another. They are distinct because \(\operatorname{span}(w,k)\) is
+neither horizontal nor vertical. They also differ from either tilted plane:
+strict convexity at \(v_3\) excludes the marked-edge direction from
+\(\operatorname{span}(w,k)\). All five sectors at \(P\) are \(60\dg\).
+A sixth would make the defect zero, so the two corner-only faces must share
+the remaining edge.
+
+In the lower corner-only plane, the unit ray of that edge from \(P\) is
+\(k-w\). Indeed \(w\cdot k=1/2\) and the angles at \(v_3\) and at \(P\)
+are both \(60\dg\). In the upper plane the ray is its reflection in the
+midplane. Their vertical components are \(k_z-1/2\) and \(-(k_z-1/2)\),
+respectively, and \(k_z-1/2\simeq0.02728711>0\). The required common edge
+cannot exist.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[x=2.7cm,y=1.9cm]
+\coordinate (a) at (0,0); \coordinate (b) at (1,0);
+\coordinate (c) at (1,1); \coordinate (d) at (0,1);
+\coordinate (p) at (.67,.41);
+\filldraw[fill=blue!10] (a)--(b)--(p)--cycle;
+\filldraw[fill=black!10] (d)--(a)--(p)--cycle;
+\filldraw[fill=blue!6] (c)--(d)--(p)--cycle;
+\node[below left] at (a) {\(v_2\)}; \node[below right] at (b) {\(v_3\)};
+\node[above right] at (c) {\(q_3\)}; \node[above left] at (d) {\(q_2\)};
+\fill (p) circle (1.4pt); \node[right=2pt] at (p) {\(P\)};
+\end{tikzpicture}
+\caption{The three forced triangles at \(P\). The two remaining faces
+at this vertex follow \(P v_3\) and \(P q_3\). Their boundary rays from
+\(P\) would have to coincide.}
+\end{figure}
+
+\smallskip
+\noindent\emph{Reproduction.} Run \texttt{python3.10 research/parquet\_hexagon\_belts.py}
+with \texttt{python-flint}. This also runs the window and outer-tip checks.
+The companion JSON records the cyclic words, marked-edge indices, and
+closure status of each belt.
+\end{document}

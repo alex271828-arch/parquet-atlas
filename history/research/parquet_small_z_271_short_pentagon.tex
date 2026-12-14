@@ -1,0 +1,97 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.9in]{geometry}
+\usepackage{booktabs,microtype,tikz}
+\usepackage[T1]{fontenc}
+\definecolor{ink}{HTML}{15394F}
+\definecolor{accent}{HTML}{9A401B}
+\definecolor{pale}{HTML}{E3F1F2}
+\definecolor{warm}{HTML}{F9E9D9}
+\newcommand{\dg}{^{\circ}}
+\begin{document}
+\title{Four pentagonal caps on belt \(4455.53\)}
+\maketitle
+\noindent
+In fold cell 271, the four first-layer words below admit no continuation to a convex parquet polyhedron. They are the words for which cell 271 was the last open cell. The obstruction uses the face angles at three vertices of two adjacent triangles.
+
+\medskip
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Before the flat-edge test} & \multicolumn{2}{c}{After the test}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+First-layer word & Pentagon collars & Enlarged patches & Collars & Patches\\
+\midrule
+\texttt{5040000002}&8&54&0&0\\
+\texttt{5040000202}&8&70&0&0\\
+\texttt{5040002000}&8&54&0&0\\
+\texttt{5040002020}&8&70&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+The first two columns count the contact-aware growth after imposing the forced pentagon at \(V\) below. A collar is counted up to symmetry of its central pentagon. An enlarged patch retains the original \(Z\) and its adjoining pentagon as marks. Both counts identify reflections. Rows 1 and 3 are mirror readings, as are rows 2 and 4. Seven collars occur on chart H130 and one on H407.
+
+\subsection*{The forced configuration}
+Let \(T\) be the original triangle adjacent to the short-base pentagon \(P\), and \(T_0\) the triangle across its edge \(UV\). At \(U\), the cyclic face sequence is \((Z,T_0,T,P)\). At \(V\) we see \((A,T_0,T)\), with face angles \((120\dg,60\dg,60\dg)\). Here \(U\) is the endpoint of the short base incident to \(T\).
+
+\begin{center}
+\begin{tikzpicture}[scale=.92, every node/.style={font=\small},line join=round]
+\coordinate(U) at (-1.5,0); \coordinate(V) at (1.5,0);
+\coordinate(W) at (0,1.12); \coordinate(S) at (0,-1.12);
+\fill[warm] (U)--(V)--(W)--cycle;
+\fill[pale] (U)--(V)--(S)--cycle;
+\draw[ink,thick] (U)--(W)--(V)--(S)--cycle;
+\draw[accent,very thick] (U)--(V);
+\foreach \x in {U,V,W,S}{\fill[ink] (\x) circle (1.6pt);}
+\node[left] at (U){\(U\)}; \node[right] at (V){\(V\)}; \node[above] at (W){\(W\)};
+\node at (0,.39){\(T\)}; \node at (0,-.42){\(T_0\)};
+\node at (-1,.76){\(P\)}; \node at (1,.76){\(P'\)};
+\node at (-1,-.76){\(Z\)}; \node at (1,-.76){\(A\)};
+\end{tikzpicture}
+\end{center}
+\noindent
+The four exterior labels identify the neighboring facets. The diagram records incidences.
+
+The angle sum at \(V\) allows at most one additional sector. The certified interval for the dot product of its two bounding unit rays lies in \((-0.54,-0.10)\) throughout the surviving subboxes. Of the admissible angles \(60\dg,90\dg,108\dg\), only \(108\dg\) has its cosine in this interval. Hence the additional facet is a pentagon \(P'\). It is distinct from \(P\), since the two share different edges of \(T\).
+
+At \(W\), the three sectors \((P,T,P')\) already use \(276\dg\). A trivalent link would require the cosine of the interior dihedral along \(UW\) to be
+\[
+  \frac{\cos108\dg\,(1-\cos60\dg)}{\sin108\dg\,\sin60\dg}
+  \in(-0.19,-0.18).
+\]
+The root fold puts this cosine in \((-0.89,-0.79)\). Thus there is a fourth sector, whose angle must be \(60\dg\).
+
+\newpage
+\subsection*{Why the common edge is flat}
+The vertex link is the convex spherical polygon cut out by the incident edge rays on the unit sphere. Its side lengths are the face angles and its interior angles are the interior dihedral angles. The rays at a vertex of a convex polyhedron lie in an open hemisphere.
+
+\medskip\noindent
+\textbf{The endpoint links give equal folds.}
+The links at \(U\) and \(V\) both have cyclic side lengths
+\((120\dg,60\dg,60\dg,108\dg)\). In the corresponding position between the \(60\dg\) sides, both have the interior angle given by the same edge \(UV\). In a strictly convex spherical quadrilateral these data determine the link up to reflection. The included angle determines the diagonal joining its neighboring vertices. Spherical side--side--side then determines the other triangle, which convexity places on the other side of the diagonal. In particular, the folds along \(UW\) and \(VW\) are equal. Call their common value \(\theta\).
+
+\medskip\noindent
+\textbf{The alternating link determines their value.}
+The link at \(W\) has sides alternating between \(a=108\dg\) and \(b=60\dg\). Opposite angles agree by spherical side--side--side. The equal folds along \(UW\) and \(VW\) give two equal adjacent angles, hence all four angles equal \(\theta\).
+
+By the spherical cosine law the diagonals have equal spherical length \(d\). Write the four unit rays as \(v_i\). The scalar product of each \(v_i\) with \(s=\sum_j v_j\) equals \(1+\cos a+\cos b+\cos d\). Since the rays lie in an open hemisphere, \(s\ne0\). Thus the \(v_i\) lie on a Euclidean circle. Their convex cyclic quadrilateral has equal opposite chord lengths, so it is a rectangle. Pythagoras on its chords gives \(\cos d=\cos a+\cos b-1\). Applying the spherical cosine law once more gives
+\[
+ \cos\theta
+   =\frac{\cos d-\cos a\cos b}{\sin a\sin b}
+   =-\tan(a/2)\tan(b/2)
+   =-\frac{\tan54\dg}{\sqrt3}.
+\]
+
+\noindent
+\textbf{This value forces the two triangles into one plane.}
+Take the spherical triangle with side lengths \(108\dg,120\dg,120\dg\). Bisect the \(120\dg\) side adjacent to the \(108\dg\) side at the chosen corner, inserting a vertex on its great-circle arc. At the junction of the \(108\dg\) side and the resulting \(60\dg\) side the angle has cosine
+\[
+ \frac{\cos120\dg-\cos108\dg\cos120\dg}{\sin108\dg\sin120\dg}
+   =-\frac{\tan54\dg}{\sqrt3}.
+\]
+This gives exactly the side lengths of the link at \(U\) and its specified angle \(\theta\). The same diagonal construction fixes the fourth vertex, including this limiting position. At the inserted vertex the two \(60\dg\) arcs meet at angle \(\pi\). Thus \(T\) and \(T_0\) would be coplanar across \(UV\), contradicting their status as distinct facets. The argument uses no side lengths of the parquet faces.
+
+\medskip\noindent
+\textbf{Computational certificate.}
+The two original fold parameters lie in box \(((6,64),(2,64))\), where \((k,n)\) denotes \([-1+2k/n,-1+2(k+1)/n]\). Subdivision into \(4\times4\) closed boxes rules out eleven by the root links. On the remaining five, outward-rounded intervals give the two bounds on page~1, in both orientations. The growth audit separately checks the incidences in every candidate counted in the table, including additional vertex and edge contacts with the original rim.
+\end{document}

@@ -1,0 +1,145 @@
+\documentclass[10pt]{amsart}
+\usepackage[hmargin=.9in,vmargin=.82in]{geometry}
+\usepackage{booktabs}
+\newcommand{\B}{(3,6,6,6,6)}
+\title{Five quadrivalent corners around the parquet pentagon}
+\date{}
+\begin{document}
+\maketitle
+
+In residual pass \(B\), exactly \(21{,}148\) unmarked parquet-polyhedron
+types have a face \(B=\B\) with five quadrivalent corners. Reflections are
+identified. Of these types, \(20{,}977\) already occur on an earlier
+degree pattern and \(\mathbf{171}\) are new. The residual face words
+are \(B,(3,3,6,6),(3,6,3,6)\) and the equiangular words \(n^n\) for
+\(n=3,4,5,6,8,10,12,16,20\). Each label \(n\) denotes the angle
+\(\pi-2\pi/n\). The side lengths of all faces are variables.
+
+\section*{Which belts close}
+Number the angular belts by increasing lexicographic order of the
+canonical ring of exterior sector triples, starting at the acute corner
+of \(B\) and identifying its two readings. Only the five belts in this
+table occur on closed polyhedra. The column of new types counts every
+new type carried by the indicated belt.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Belt & Realized first layers & Realized cores & Closed types & New types\\
+\midrule
+61&3&33&504&27\\
+71&5&45&573&10\\
+82&2&14&22&3\\
+92&2&66&20,061&130\\
+97&5&10&14&5\\
+\midrule
+Union&17&166&21,148&171\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Belts 61 and 92 share 26 types, including four new ones. Every other pair
+is disjoint. A small new example on belt 97 has 20 vertices, 37 edges
+and 19 faces, with exactly one \(B\). Its coordinates satisfy all
+the face closures and strict facet-support inequalities.
+
+\section*{How the pentagon fixes the initial fold}
+Fix the four successive sector angles at a corner. Its spherical link
+is a strictly convex quadrilateral. Write \(u,v,z,w\) for its cyclic
+unit vertices, with \(uv\) the side belonging to \(B\).
+Fix \(u,v\), and let \(L,R\) be the interior angles of the link at
+\(u,v\). Increasing \(L\) and \(R\) rotates \(w\) about \(u\)
+and \(z\) about \(v\) in opposite senses. With a compatible choice of
+orientation the derivatives of \(w\cdot z\) are
+\(\det(u,w,z)\) and \(\det(v,w,z)\). Their signs agree, since
+\(u,v\) lie strictly on the same side of the plane of \(w,z\).
+The constraint that \(w\cdot z\) is constant therefore gives
+\(dR/dL<0\). Both cosine coordinates reverse order, so the
+incoming-to-outgoing cosine transfer is strictly decreasing as well.
+Cutting the link along a diagonal gives its open domain of strict
+convexity, an interval. Reversal of the link gives the inverse transfer.
+
+Following the five links gives a decreasing return map wherever all
+successive folds are proper. It has at most one fixed point. To decide
+existence, extend each transfer constantly beyond its two domain ends
+to a continuous map on \([-1,1]\). The composite is nonincreasing,
+so its difference with the identity is strictly decreasing and has a
+unique zero. From each of the five starting corners, check that the
+return lies above the identity at the lower domain end and below it at
+the upper end. The five cyclic return maps describe the same orbit.
+These ten strict tests place every component of that orbit inside
+its physical domain and exclude all collapsed links.
+
+\newpage
+\section*{Enumeration and checks}
+Of 2,831 edge-compatible directed rings, 1,485 remain up to reflection.
+For 681, two adjacent fold domains have empty intersection. Another 640
+fail a cyclic endpoint test. Each of the remaining 164 admits exactly
+one strict fold. Its initial cosine was bracketed by dyadic rationals
+and independently verified by walking the unit rays in Cartesian
+coordinates. All belts passing the outer-link screen then received
+exact real-algebraic folds. For example, on belt 92 the successive
+seed-edge cosines, starting along the outgoing edge of the acute
+corner in its canonical reading, are
+\[
+ \left(-\frac{\sqrt5}{3},-\frac{5+4\sqrt5}{15},
+       -\frac{\sqrt5}{3},-\sqrt{\frac{3-\sqrt5}{6}},
+       -\frac{\sqrt5}{3}\right).
+\]
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Stage around the marked \(B\) & Remaining\\
+\midrule
+Whole-word assignments on the 164 angular belts & 285,326\\
+Outer-link screen & 6,669\\
+Positive shared lengths satisfying all marked face closures & 5,877\\
+Compatible choices around the exposed rim & 1,304\\
+Every tested rim edge admits a supporting whole neighbor & 52\\
+Distinct marked disks after ordinary-edge contraction & 49\\
+Closed marked core presentations & 253\\
+Distinct unmarked angular cores & 249\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each complete first layer contains the seed, five edge neighbors, and
+five further facets at its corners. A facet trace which initially
+appears at two different outer tips can yield an identification only
+if the tips fit the same physical vertex. Among the 52 remaining disks
+all 8,034 pairs of named vertices were proved distinct. Each pair
+either shared a strict facet, exceeded or exhausted the curvature
+budget when united, or had a ray above an incident facet plane.
+
+An ordinary edge has a trivalent \((5,6,6)\) link at both ends and
+separates the two \(6\)-sectors there. Such an edge cannot lie on the
+marked pentagon, whose vertices are all quadrivalent. It cannot end
+transversely at the pentagon, since that would require a \(5\)-sector
+on it. Three of the 52 disks contain one forced ordinary edge each.
+Undoing the recorded contraction by reopening the core recovers each
+disk. Two orders of extending the 49 resulting disks visited 10,300
+and 10,747 nodes. Both exhausted every branch and returned the same
+closed frames, with zero unresolved rims.
+
+On each closed frame the admissible subsets of ordinary-edge openings
+give the possible expansions. A type with the marked \(44444\) word
+keeps its acute corner unsplit. The search reads all eleven marked
+facets after expansion. Positive shared lengths close every face in
+the prescribed directions. Quotienting by the angle-preserving
+automorphisms of the core, including reflections, gives the unmarked
+counts. An independent computation expanded each of the 30,481
+angular opening orbits and solved its positive-length equations.
+Exactly 9,333 orbits failed. Reading every \(B\) in the remaining
+21,148 types gives the earlier and new counts. A type is earlier
+precisely when some \(B\) has degrees at most four and at least one
+trivalent corner. A degree-five corner on a different \(B\) is allowed.
+
+A direct search on the original disks independently gives zero types
+on belts 8, 100 and 112, 22 types on belt 82, and 14 on belt 97.
+A separate comparison with the earlier catalogues accounts for all
+20,977 prior types. It found 20,947 in the symbolic families and explicit
+controls combined. Of the remaining 30, nine occur in the main Q9 census
+and 21 in its octagonal-cap supplement. This completes all degree words
+around \(B\) using only three and four.
+\end{document}

@@ -1,0 +1,39 @@
+/* Infinite is separate from both ways of tabulating the finite census. */
+.infinite-heading{display:flex;align-items:baseline;gap:16px;margin:20px 0 12px}
+.infinite-heading h2,.controls h2{margin:0;font-size:27px}
+.infinite-heading p{color:var(--muted);font-size:.94rem}
+.infinite-links{
+ display:flex;gap:1px;overflow:hidden;border:1px solid var(--line);
+ border-radius:12px;background:var(--line)
+}
+.infinite-links a{
+ display:flex;align-items:center;justify-content:center;gap:12px;flex:1 1 0;
+ padding:12px;min-width:0;background:var(--panel,#fff);color:var(--teal);
+ line-height:1.35;font-weight:600;text-decoration:none
+}
+.infinite-links a:hover,.infinite-links a:focus-visible{background:var(--soft)}
+.infinite-links svg{width:66px;flex:none}
+.infinite-links small{display:block;margin-top:3px;color:var(--muted);font-weight:400;font-size:.85rem;text-wrap:balance}
+.night .infinite-links svg{filter:brightness(.88)}
+.controls{margin-top:25px}
+.controls h2{margin-right:10px}
+.controls .switch{margin-right:auto}
+@media(max-width:860px){
+ .infinite-links{flex-wrap:wrap}
+ .infinite-links a{flex-basis:45%;justify-content:flex-start;padding:10px 16px}
+ .infinite-links svg{width:55px}
+}
+@media(max-width:620px){
+ .infinite-heading{margin:16px 0 10px;gap:12px}
+ .infinite-heading h2,.controls h2{font-size:24px}
+ .infinite-heading p{font-size:.875rem}
+ .infinite-links a{gap:8px;padding:10px}
+ .infinite-links svg{width:44px}
+ .infinite-links small{font-size:.79rem}
+ .controls{flex-wrap:wrap;margin-top:20px}
+ .controls h2{width:100%;margin:0 0 2px}
+}
+@media(max-width:390px){
+ .infinite-links a{gap:5px;padding:9px 6px}
+ .infinite-links svg{width:36px}
+}

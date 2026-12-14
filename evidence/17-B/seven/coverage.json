@@ -1,0 +1,47 @@
+{
+  "runs": [
+    {
+      "first": 0,
+      "last": 694,
+      "mode": "ordered",
+      "nodes": 178168524,
+      "closed": 6895,
+      "sha256": "989d7bb66f493f7af31edcbbce2f6fc5b68d593a0a0a1b8854937f893983744c"
+    },
+    {
+      "first": 0,
+      "last": 500,
+      "mode": "marked",
+      "nodes": 96297202,
+      "closed": 20251,
+      "sha256": "d8b4e3a8022d12d1250fb017a99928767a535aa0df26580b0fa9c73825b3b048"
+    }
+  ],
+  "nodes": 274465726,
+  "closed": 27146,
+  "files": {
+    "table": "42a86c8a1710ebb245919a86cae2838190ea3303878182bcad90beef858ddd51",
+    "pins": "0926efdc68c2398e1a13307290f836408cd2fa865c9e1d3ab6f10f820a8f24bb",
+    "parallel.cpp": "af7dfec8cb6596a7bb9fe6b148af78f4035fa74053e7b58d6debdf8f99f07ca1",
+    "dyadic.hpp": "f16f11ebe2b6cd59a6bff56e34304e534d0ec304268a0d3bda23fc61ed2c9086",
+    "flex.hpp": "8f8a31d7563618a9cda02c162b44d4e99e5fb7680ef5c949246a142c31ab0038",
+    "metric.hpp": "5297aa61cc60d86c63b96c4862c2b2ae0b7e99997660b340d6e4d5b91522d412",
+    "narrow.hpp": "2f2657b9951807d750080f42635fab2b9cb0bdef3ff602c96e3f16f3d3705032",
+    "rim.hpp": "fda787160266d48b9ef8f21e9cc44c610f0b2556079f3b42c892b5133952112b",
+    "vertex_domains.hpp": "40d4fe6274b488c8cbdee0b3d635946fe1cccf7c27f094863bd1c9f173629744",
+    "worker.hpp": "42625933bca2da22ef922202b5c87fc6dda8174af91a43f2c61c71112f038198",
+    "marked/table": "51e16c80190ec80a30b3d8d8a8ef598d5310a92907850ff161ceba5f028657a1",
+    "marked/pins": "0926efdc68c2398e1a13307290f836408cd2fa865c9e1d3ab6f10f820a8f24bb",
+    "marked/parallel.cpp": "df15031e298d3dd5cf11298655cdb48343c548bebaea01b3e29df4dd5613fb4c",
+    "marked/dyadic.hpp": "f16f11ebe2b6cd59a6bff56e34304e534d0ec304268a0d3bda23fc61ed2c9086",
+    "marked/flex.hpp": "493a49f67b04a74f701a9274b6c2a9a0848dea4fb20f5d8716198442f104302e",
+    "marked/metric.hpp": "5297aa61cc60d86c63b96c4862c2b2ae0b7e99997660b340d6e4d5b91522d412",
+    "marked/narrow.hpp": "628fc7c5f2f4f2db6f656b4765e4adacfca9f7898b4af07b49c60c7282e3f056",
+    "marked/rim.hpp": "ced41b9e7433e1c02243f5f839b6f228d7fcec1517075f888b786cafd6960b16",
+    "marked/vertex_domains.hpp": "40d4fe6274b488c8cbdee0b3d635946fe1cccf7c27f094863bd1c9f173629744",
+    "marked/worker.hpp": "4545dfce74e6bd685f08803511de6df669c6704a48f35c4e6fc627f8eeae85ee",
+    "ordered/table": "c9aa0f693f8c3d4c1e8c08d6a8a24177761c080deb761a9425121ebc7cd92d67",
+    "ordered/menu.json": "f1f448d84841b850746655ff1521ac3c95fe306ae4afdb392565b57bc50a74d1",
+    "marked/marks": "18fa51557f1ef4fea6913228e1c1dfd814e9d4edd197230427dd2610717616ba"
+  }
+}

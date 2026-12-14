@@ -1,0 +1,120 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[margin=.85in]{geometry}
+\usepackage{booktabs,microtype}
+\newcommand{\C}{\mathrm C}
+\begin{document}
+\title{The four-face disk on belts \(3355.31\) through \(3355.41\)}
+\maketitle
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+
+On the reduced face budget \(\C_3,\C_4,\C_5,A,Z\), with
+\(\C_n=n^n\), \(A=(3,6,3,6)\), and \(Z=(6,6,3,3)\), consider the disk
+formed by the marked \(Z\), a pentagon \(P\) on its short base, and an
+\(A\) on either leg. The two ends of the common base are trivalent.
+After the five-face disk was exhausted, this four-face disk supported
+all 211 remaining rooted words on the eleven belts.
+\emph{None of the 211 closes with \(U8,U22\), or \(U41\) at the marked
+pentagon.} Dihedral angles below are internal. All three exclusions
+hold with the lengths of the edges free.
+
+\section*{The pentagon with three consecutive degree-five corners}
+For \(U8\), the three other corners of \(P\) each receive four
+\(60^\circ\) sectors. Write \(x,y\) for the cosines of the dihedrals on
+the two pentagon edges joining consecutive degree-five corners.
+The flank on each side separately implies \(x,y<-23/25\).
+Here is how to check the bound.
+
+At the outer \(120^\circ\) corner of either \(A\), one incident panel
+has a \(60^\circ\) corner at the pentagon end of its shared edge with \(A\).
+Its angle at the other end is therefore either \(60^\circ\) or
+\(120^\circ\). In the first case, the remaining sectors at the
+outer corner have total strictly less than \(180^\circ\), hence at most
+\(168^\circ\) on this budget. The spherical cosine rule gives the
+necessary bound
+\[
+    h\ \ge\ \frac{4\cos168^\circ+1}{3}
+\]
+for the dihedral cosine between that panel and \(A\).
+In the second case the remaining total is at most \(108^\circ\) and
+the bound is stronger.
+
+At the pentagon end the fixed fold between \(P\) and \(A\) determines
+the two bounding rays of the missing pair of \(60^\circ\) sectors once
+the adjoining pentagon fold is specified. The two circle intersections
+are distinguished by the cyclic order of a convex link. In a direct
+outward-rounded check of 1,024 closed intervals of width \(\pi/1{,}024\),
+131 already give a pentagon-edge cosine below \(-23/25\), 809 have a
+nonconvex end link, and the remaining 84 violate the displayed
+lower bound on \(h\). Applying this to both ends gives the claim.
+
+Put \(c=\cos60^\circ, s=\sin60^\circ, C=\cos108^\circ\), and
+\(S=\sin108^\circ\). At the middle pentagon corner the dot product of
+the two rays still to be joined is
+\[
+ G(x,y)=Cc^2+csS(x+y)
+  +s^2\bigl(\sqrt{1-x^2}\sqrt{1-y^2}-Cxy\bigr).
+\]
+This is increasing in each argument on \([-1,-23/25]^2\);
+in its interior each partial derivative is at least \(csS+s^2C>0\).
+Consequently
+\[
+ G(x,y)\leq G(-23/25,-23/25)<-0.523<-\tfrac12.
+\]
+The rays are more than \(120^\circ\) apart. The two remaining
+\(60^\circ\) sectors cannot join them. This test allows the two
+pentagon dihedrals to vary independently.
+
+\newpage
+\section*{The other two pentagon markings}
+\textbf{\(U22\).} An exact replay from the pentagon visits 569 partial
+maps. Of the 89 terminal branches needing comparison with the catalogue,
+88 contain a \(Z\) with no eligible residual whole-face word in either
+orientation. The last contains another pentagon whose visible sectors
+fit no angular pentagon belt on this budget. An independent check of the
+13-face stopped disk tries all ten registrations on the marked pentagon.
+Eight fail a supporting-plane test and two give incompatible angle
+words on one face plane.
+
+\smallskip
+\noindent\textbf{\(U41\).} The corner between the two degree-five
+corners has a quadrivalent link with exterior sectors
+\((60^\circ,120^\circ,60^\circ)\).
+Matching whole \(Z\)-faces leaves 88 of 3,072 indexed pentagon collars.
+Read the two edges at the quadrivalent corner in the order given by
+one marking of \(P\). Matching the angles on the exposed rim confines
+the first dihedral to \([1854,1869]\pi/2048\) and the second to
+\((0.789,0.809)\pi\). Reading the same physical collar from the
+other direction exchanges the two edges. Both readings are included
+in the census. Disjoint intervals preclude the collar. This argument
+identifies the two readings of a marked pentagon in one body and requires
+no spatial reflection symmetry of that body.
+
+\section*{Which words occur in the closed catalogue?}
+Reading the marked \(Z\), its actual whole-face word, and the physical
+pentagon on the same embedding gives four words on \(3355.31\).
+The counts identify reflections and forget the choice of marking.
+\begin{center}
+\begin{tabular}{@{}llr@{}}\toprule
+Rooted word & Pentagon markings witnessed & Distinct types\\\midrule
+\texttt{57022310}&\(T35,T53,T69,T100\)&164\\
+\texttt{57023010}&\(T35,T53,T69,T100\)&53\\
+\texttt{57023020}&\(T53,T100\)&18\\
+\texttt{57122220}&\(T35,T53,T69,T100\)&375\\\midrule
+Union&&603\\\bottomrule
+\end{tabular}
+\end{center}
+The first and second words share one type, the first and fourth share
+five, and the second and fourth share one. No type appears in three
+rows. Every other word among the 211 has zero closures.
+
+\section*{Census after reconciliation}
+The four-face disk contributes zero new types. This exhausts all eleven
+belts. Across all their earlier words, \(3355.31\) occurs in 2,155
+catalogued types and \(3355.32\) through \(3355.41\) occur in none.
+Deleting the 211 words and propagating the lost neighbouring \(Z\)
+markings removes 72 more words of pattern \(3355\). Its frontier goes
+from 785 words on 30 belts to 502 on 19. The entire reduced pass now
+has 3,814 remaining words on 228 belts and 6,169 catalogued types.
+\end{document}

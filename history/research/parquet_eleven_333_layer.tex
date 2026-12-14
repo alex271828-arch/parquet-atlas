@@ -1,0 +1,311 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=.95in]{geometry}
+\usepackage{booktabs,tikz}
+\newcommand{\word}[1]{\texttt{#1}}
+\title[The quadrivalent \((3,3,3)\) belt]{The quadrivalent \((3,3,3)\) belt on the parquet face \((6,12^{10})\)}
+\date{}
+\begin{document}
+\maketitle
+Exactly \textbf{three one-layer types survive up to reflection}. The outer-link and rim-word tests leave thirteen candidates. A dissection condition on the marked eleven-gon excludes ten, and explicit closed convex parquet polyhedra realize the other three. The marked eleven-gon may vary within its angle type.
+
+\section{The side faces}
+A label \(n\) denotes the angle \(\pi-2\pi/n\). Start at the sole \(120^\circ\) corner \(v_0\) of the marked face and write \(e_i=v_iv_{i+1}\) cyclically. The three other sectors at \(v_0\) are \((3,3,3)\). The remaining ten corners have sector pairs \((3,6),(6,3)\) alternating. A layer specifies the full cyclic angle word of each facet meeting the marked face.
+
+Across the six even-indexed edges the two basal angles are \(60^\circ\). The face-word catalogue allows a triangle \(T\) or an isosceles trapezoid \(Z\) with acute angles at the base. The five odd edges have two basal angles of \(120^\circ\). There is one more facet meeting the marked face only at \(v_0\).
+
+The dihedral along each spoke (an edge from the base to the outer boundary) is known. At an ordinary corner its cosine is
+\[
+  \frac{\cos 150^\circ-\cos 60^\circ\cos 120^\circ}
+       {\sin 60^\circ\sin 120^\circ}.
+\]
+The symmetric four-sector link at \(v_0\) gives the same spoke dihedral. For each \(T\) or \(Z\), insert the neighbouring faces' possible angles at the outer ends of its two spokes. Their known sectors in the spherical link must leave a gap that additional sectors can span while keeping the total below \(360^\circ\). On both sides only a neighbouring angle of \(60^\circ\) survives. The five odd-edge faces then have word \((6,6,3,3)\), and the face meeting only \(v_0\) is an equilateral triangle. The script \texttt{parquet\_eleven\_333\_outer.py} checks the sector menus, including the two panels adjacent to \(v_0\).
+
+The six \(T/Z\) choices give \(2^6=64\) indexed patterns. Reflection reverses the string and fixes \(2^3=8\) of them, giving \((64+8)/2=36\) patterns.
+
+\section{The outer rim}
+Each side face has equal-length lateral edges. Following the cycle gives all spokes equal length. The basal stars give these spokes the same inclination to the marked face, so their endpoints lie in a common parallel plane. At the ordinary corners this follows directly from the congruence of the trivalent links up to reflection. Each spoke at \(v_0\) belongs to a panel also incident with an ordinary base corner. The parallel bases of the trapezoid (or the common triangular apex) give the same outer height there.
+
+In a section strictly between the base and the rim there are twelve positive side lengths, with directions spaced by \(30^\circ\). Eleven directions come from the marked face, and the equilateral triangle at \(v_0\) supplies the intervening direction in its \(60^\circ\) exterior turn by symmetry. At the upper rim a \(T\) collapses one side, giving a single corner labelled \(6\). A \(Z\) retains its side, giving two consecutive labels \(12,12\).
+\newpage
+\section{Testing the rim word}
+At each rim vertex the known sectors below its plane sum to \(180^\circ\), either \(60^\circ+120^\circ\) or three times \(60^\circ\). If the polyhedron continues above this plane, it must add precisely two sectors at each rim vertex. A single sector would belong to a supporting horizontal face, and three would exhaust the defect. The two sectors have total angle strictly between the planar rim angle and \(180^\circ\). The lower inequality follows from the strict spherical triangle inequality in the upper link. At a \(12\) this permits \((3,5)\) in either order. At a \(6\) it permits \((3,4)\) and \((3,5)\) in either order. Along a \(12\)--\(6\) edge, none of these pairs at the two ends gives both a common dihedral with the horizontal section and adjacent labels on a permitted upper face. The same script checks these finite comparisons using the trivalent cosine law for the portion above the section.
+
+Thus a mixed rim has to be a single opposite facet. The two constant rims, \(6^6\) and \(12^{12}\), already have permitted words. Apply the substitution \(T\mapsto(6)\), \(Z\mapsto(12,12)\) and compare the cyclic rim word with Pryakhin's list, allowing cyclic shifts and reversal. The result is 22 indexed choices, four fixed by reflection, hence \((22+4)/2=13\) types. The marked base fixes the start of the six-letter string throughout.
+
+\begin{center}
+\begin{tabular}{@{}cl@{}}\toprule
+Number of \(T\)'s & Surviving patterns up to reflection\\\midrule
+0 & \word{ZZZZZZ}\\
+1 & \word{TZZZZZ}, \word{ZTZZZZ}, \word{ZZTZZZ}\\
+2 & \word{TZTZZZ}, \word{TZZTZZ}, \word{TZZZTZ}, \word{ZTZTZZ}, \word{ZTZZTZ}\\
+3 & \word{TZTZTZ}\\
+4 & \word{TTZTTZ}, \word{TZTTZT}\\
+5 & none\\
+6 & \word{TTTTTT}\\\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Metrics for the thirteen candidates}
+Normalize the spoke length to one. In the twelve successive directions
+\(u_j=(\cos(j\pi/6),\sin(j\pi/6))\), choose the lengths in pairs
+\[
+    (a_i+1,b_i)\quad\text{on the base},\qquad
+    (a_i,b_i+1)\quad\text{on the rim},\qquad 0\le i<6.
+\]
+Take \(b=(2,1,1,1,2,0)\). Put \(a_i=0\) for \(T\) and choose \(a_i\in\{1,2\}\) for \(Z\) so that
+\(a_0-a_3=a_2-a_5=a_4-a_1\).
+Such a choice exists for each entry above. The two boundary walks close. Set the base origin at zero and start the rim at
+\[
+ (1/2,\sqrt{3}/2-1,\sqrt{\sqrt{3}-1}).
+\]
+The script \texttt{parquet\_eleven\_333\_layer.py} verifies the supporting planes, spoke lengths and panel angles exactly. This gives convex polyhedra with the prescribed angle words for all thirteen entries. The next lemma tests whether any representative of a given type can have a parquet base.
+
+\newpage
+\section{A necessary metric condition on the eleven-gon}
+\textit{Shortening lemma.}
+Let \(P\) be a parquet eleven-gon of type \((6,12^{10})\), with edges numbered as above. Shorten each even edge by the same length \(t\), keeping the five odd lengths and all edge directions. The resulting convex polygon is parquet for \(0\le t\le\min_i|e_{2i}|\), including the endpoint after zero-length sides are omitted.
+
+\smallskip
+\textit{Proof.}
+Obtain the nested polygons \(P_t\) by translating each even supporting line inward by \(t\sin60^\circ\), each odd line by \(t\). At a \(150^\circ\) corner the vertex moves distance \(t\) perpendicular to its odd edge, at \(60^\circ\) to its even edge. At the \(120^\circ\) corner it moves distance \(t\) along the bisector. Thus each even edge loses \(t/2\) at each end, while odd lengths stay fixed. The corners persist until the first even side vanishes.
+
+Fix a finite equiangular dissection of \(P\). Intersect each original tile with \(P_t\), discarding cells of zero area. We claim that each cell is an unchanged original tile, a rectangle, or a convex polygon whose sides are parallel to three lines at angles of \(60^\circ\) (a triangular grid). Every such grid polygon is parquet. Cut off a sufficiently small equilateral triangle at each \(60^\circ\) corner. Every remaining angle is \(120^\circ\), so the remainder is an equiangular hexagon.
+
+The claim holds at zero. Suppose it holds at some \(t\) before the first side vanishes. A \(150^\circ\) corner splits as \(60^\circ+90^\circ\). An unsplit corner would belong to an unchanged equiangular dodecagon. Its two incident tile edges would lie on the boundary. At either endpoint a straight boundary would leave only \(30^\circ\), too small for another cell. The tile would have to continue through successive \(150^\circ\) corners, which is impossible at the \(120^\circ\) corner. At that corner the only possibilities are one \(120^\circ\) sector or two \(60^\circ\) sectors, all from grid cells.
+
+Along a straight boundary side, every change of incident cell partitions \(180^\circ\) as \(90+90\), \(60+120\), or \(60+60+60\) degrees. In the first case the cells are rectangles. In the other cases all incident cells use the triangular grid of that side, including a cell touching only at the point between two neighbours. Thus the class propagates along each side, and the \(60+90\) split switches classes at every \(150^\circ\) corner. Starting at the \(120^\circ\) corner, the even edges carry grid cells and the odd edges rectangles.
+
+For a small further displacement, a cut along a side respects its incident cells' edge directions. At a \(120^\circ\) corner both cuts use the same grid. At a \(150^\circ\) corner the moving vertex follows the dividing ray between the grid cell and the rectangle. The odd-edge cut is redundant on the grid side of that ray, and the even-edge cut is redundant on the rectangle side. Finiteness keeps the cuts away from all other cells for sufficiently small displacement. This proves local continuation using the same original tiles. The intersections are nested and the tile and cut directions form a finite set. Consequently a positive-area limit of cells from the stated classes remains in one of those classes. Hence the claim holds up to and including the first side loss. \hfill\(\square\)
+
+\newpage
+\section{Applying the lemma}
+Scale the common spoke length to one. A \(T\) requires base length exactly one and a \(Z\) requires base length strictly greater than one. Apply the lemma at \(t=1\), including when all six even edges exceed one. The inner polygon always has positive area. Its five positive odd-direction edges already span the plane. Its other positive directions are precisely those indexed by \(Z\).
+
+With directions numbered in units of \(30^\circ\), form the set
+\[
+ S=\{1,3,5,7,9\}\ \cup\ \{2i:\text{the letter in position }i\text{ is }Z\},
+ \qquad i=0,\ldots,5.
+\]
+Each cyclic gap \(d\) between consecutive members of \(S\) gives an exterior turn of \(30d\) degrees, hence the interior-angle label \(12/d\). This determines the inner word for every possible choice of the side lengths. Since the inner polygon is parquet, its word must be equiangular or occur in Pryakhin's list. Testing the 36 reflection classes gives exactly three.
+\begin{center}
+\begin{tabular}{@{}lll@{}}\toprule
+Even panels & Opposite face in the witness & Inner word of the base\\\midrule
+\word{ZZZZZZ} & \(12^{12}\) & \((6,12^{10})\)\\
+\word{TZTTZT} & \((6^2,12^2,6^2,12^2)\) & \((3,12^2,6^2,12^2)\)\\
+\word{TTTTTT} & \(6^6\) & \((3,6^4)\)\\\bottomrule
+\end{tabular}
+\end{center}
+This metric exclusion can be run independently of the rim-word test. Each of the three patterns is fixed by reflection, and the following constructions certify all three.
+
+\section{Three certified parquet realizations}
+Each column shows the base above its opposite face at the same scale. The dot marks \(v_0\). All the triangles and squares have unit edge length. Every lateral trapezoid has unit legs, integer base lengths differing by one, and a dissection into unit equilateral triangles. The planar certificates are in \texttt{parquet\_eleven\_333\_witnesses.py}.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,line join=round]
+\node[font=\small\ttfamily] at (0.0,1.95) {ZZZZZZ};
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (-0.9731,-1.5551)--(-0.4516,-1.5551)--(-0.7124,-1.1035)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (-0.9731,-1.5551)--(-0.7124,-1.1035)--(-1.2339,-1.1035)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (-1.2339,-1.1035)--(-0.7124,-1.1035)--(-0.9731,-0.6519)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (-1.2339,-1.1035)--(-0.9731,-0.6519)--(-1.4946,-0.6519)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=orange!27] (-1.4946,-0.6519)--(-0.9731,-0.6519)--(-0.9731,-0.1304)--(-1.4946,-0.1304)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=orange!27] (-1.4946,-0.1304)--(-0.9731,-0.1304)--(-0.9731,0.3911)--(-1.4946,0.3911)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (-1.4946,0.3911)--(-0.9731,0.3911)--(-1.2339,0.8428)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (-1.2339,0.8428)--(-0.9731,0.3911)--(-0.7124,0.8428)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (-1.2339,0.8428)--(-0.7124,0.8428)--(-0.9731,1.2944)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=orange!27] (-0.9731,1.2944)--(-0.7124,0.8428)--(-0.2607,1.1035)--(-0.5215,1.5551)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (-0.5215,1.5551)--(-0.2607,1.1035)--(0.0000,1.5551)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (0.0000,1.5551)--(-0.2607,1.1035)--(0.2607,1.1035)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (0.0000,1.5551)--(0.2607,1.1035)--(0.5215,1.5551)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=orange!27] (0.5215,1.5551)--(0.2607,1.1035)--(0.7124,0.8428)--(0.9731,1.2944)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (0.9731,1.2944)--(0.7124,0.8428)--(1.2339,0.8428)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (-0.4516,-1.5551)--(0.0699,-1.5551)--(-0.1909,-1.1035)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (-0.4516,-1.5551)--(-0.1909,-1.1035)--(-0.7124,-1.1035)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=orange!27] (0.0699,-1.5551)--(0.5215,-1.2944)--(0.2607,-0.8428)--(-0.1909,-1.1035)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=orange!27] (0.5215,-1.2944)--(0.9731,-1.0336)--(0.7124,-0.5820)--(0.2607,-0.8428)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (0.9731,-1.0336)--(1.2339,-0.5820)--(0.7124,-0.5820)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (-0.7124,-1.1035)--(-0.1909,-1.1035)--(-0.4516,-0.6519)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (-0.7124,-1.1035)--(-0.4516,-0.6519)--(-0.9731,-0.6519)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=orange!27] (-0.9731,-0.6519)--(-0.4516,-0.6519)--(-0.4516,-0.1304)--(-0.9731,-0.1304)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=orange!27] (-0.9731,-0.1304)--(-0.4516,-0.1304)--(-0.4516,0.3911)--(-0.9731,0.3911)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (-0.9731,0.3911)--(-0.4516,0.3911)--(-0.7124,0.8428)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=orange!27] (-0.7124,0.8428)--(-0.4516,0.3911)--(0.0000,0.6519)--(-0.2607,1.1035)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (-0.2607,1.1035)--(0.0000,0.6519)--(0.2607,1.1035)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=orange!27] (0.2607,1.1035)--(0.0000,0.6519)--(0.4516,0.3911)--(0.7124,0.8428)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=orange!27] (-0.1909,-1.1035)--(0.2607,-0.8428)--(0.0000,-0.3911)--(-0.4516,-0.6519)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (-0.4516,-0.6519)--(0.0000,-0.3911)--(-0.4516,-0.1304)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=orange!27] (0.2607,-0.8428)--(0.7124,-0.5820)--(0.4516,-0.1304)--(0.0000,-0.3911)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (-0.4516,-0.1304)--(0.0000,-0.3911)--(0.0000,0.1304)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (-0.4516,-0.1304)--(0.0000,0.1304)--(-0.4516,0.3911)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (-0.4516,0.3911)--(0.0000,0.1304)--(0.0000,0.6519)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (0.0000,-0.3911)--(0.4516,-0.1304)--(0.0000,0.1304)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (0.0000,0.6519)--(0.0000,0.1304)--(0.4516,0.3911)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (0.0000,0.1304)--(0.4516,-0.1304)--(0.4516,0.3911)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (0.7124,0.8428)--(0.4516,0.3911)--(0.9731,0.3911)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (0.7124,0.8428)--(0.9731,0.3911)--(1.2339,0.8428)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (1.2339,0.8428)--(0.9731,0.3911)--(1.4946,0.3911)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=orange!27] (0.4516,0.3911)--(0.4516,-0.1304)--(0.9731,-0.1304)--(0.9731,0.3911)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (0.4516,-0.1304)--(0.7124,-0.5820)--(0.9731,-0.1304)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (0.7124,-0.5820)--(1.2339,-0.5820)--(0.9731,-0.1304)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (1.2339,-0.5820)--(1.4946,-0.1304)--(0.9731,-0.1304)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=orange!27] (0.9731,-0.1304)--(1.4946,-0.1304)--(1.4946,0.3911)--(0.9731,0.3911)--cycle;
+\fill (-0.9731,-1.5551) circle (1.45pt);
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (-1.4248,-4.5126)--(-1.1640,-4.9643)--(-0.9033,-4.5126)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=orange!27] (-1.4248,-4.5126)--(-0.9033,-4.5126)--(-0.9033,-3.9911)--(-1.4248,-3.9911)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=orange!27] (-1.4248,-3.9911)--(-0.9033,-3.9911)--(-0.9033,-3.4696)--(-1.4248,-3.4696)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=orange!27] (-1.4248,-3.4696)--(-0.9033,-3.4696)--(-0.9033,-2.9481)--(-1.4248,-2.9481)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (-1.4248,-2.9481)--(-0.9033,-2.9481)--(-1.1640,-2.4965)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=orange!27] (-1.1640,-2.4965)--(-0.9033,-2.9481)--(-0.4516,-2.6874)--(-0.7124,-2.2357)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=orange!27] (-0.7124,-2.2357)--(-0.4516,-2.6874)--(0.0000,-2.4266)--(-0.2607,-1.9750)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (-0.2607,-1.9750)--(0.0000,-2.4266)--(0.2607,-1.9750)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=orange!27] (-1.1640,-4.9643)--(-0.7124,-5.2250)--(-0.4516,-4.7734)--(-0.9033,-4.5126)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (-0.7124,-5.2250)--(-0.1909,-5.2250)--(-0.4516,-4.7734)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=orange!27] (0.2607,-1.9750)--(0.0000,-2.4266)--(0.4516,-2.6874)--(0.7124,-2.2357)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=orange!27] (0.7124,-2.2357)--(0.4516,-2.6874)--(0.9033,-2.9481)--(1.1640,-2.4965)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (1.1640,-2.4965)--(0.9033,-2.9481)--(1.4248,-2.9481)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=orange!27] (-0.1909,-5.2250)--(0.2607,-4.9643)--(0.0000,-4.5126)--(-0.4516,-4.7734)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=orange!27] (0.2607,-4.9643)--(0.7124,-4.7035)--(0.4516,-4.2519)--(0.0000,-4.5126)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=orange!27] (0.7124,-4.7035)--(1.1640,-4.4428)--(0.9033,-3.9911)--(0.4516,-4.2519)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (1.1640,-4.4428)--(1.4248,-3.9911)--(0.9033,-3.9911)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=orange!27] (1.4248,-3.9911)--(1.4248,-3.4696)--(0.9033,-3.4696)--(0.9033,-3.9911)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=orange!27] (1.4248,-3.4696)--(1.4248,-2.9481)--(0.9033,-2.9481)--(0.9033,-3.4696)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (-0.9033,-4.5126)--(-0.4516,-4.7734)--(-0.4516,-4.2519)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (-0.9033,-4.5126)--(-0.4516,-4.2519)--(-0.9033,-3.9911)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (-0.4516,-4.7734)--(0.0000,-4.5126)--(-0.4516,-4.2519)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (-0.9033,-3.9911)--(-0.4516,-4.2519)--(-0.4516,-3.7304)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (-0.9033,-3.9911)--(-0.4516,-3.7304)--(-0.9033,-3.4696)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (-0.9033,-3.4696)--(-0.4516,-3.7304)--(-0.4516,-3.2089)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (-0.9033,-3.4696)--(-0.4516,-3.2089)--(-0.9033,-2.9481)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (-0.9033,-2.9481)--(-0.4516,-3.2089)--(-0.4516,-2.6874)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (-0.4516,-4.2519)--(0.0000,-4.5126)--(0.0000,-3.9911)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (-0.4516,-4.2519)--(0.0000,-3.9911)--(-0.4516,-3.7304)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (0.0000,-4.5126)--(0.4516,-4.2519)--(0.0000,-3.9911)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (-0.4516,-3.7304)--(0.0000,-3.9911)--(0.0000,-3.4696)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (-0.4516,-3.7304)--(0.0000,-3.4696)--(-0.4516,-3.2089)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (-0.4516,-3.2089)--(0.0000,-3.4696)--(0.0000,-2.9481)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (-0.4516,-3.2089)--(0.0000,-2.9481)--(-0.4516,-2.6874)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (-0.4516,-2.6874)--(0.0000,-2.9481)--(0.0000,-2.4266)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (0.0000,-2.4266)--(0.0000,-2.9481)--(0.4516,-2.6874)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (0.0000,-3.9911)--(0.4516,-4.2519)--(0.4516,-3.7304)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (0.0000,-3.9911)--(0.4516,-3.7304)--(0.0000,-3.4696)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (0.4516,-4.2519)--(0.9033,-3.9911)--(0.4516,-3.7304)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (0.9033,-3.9911)--(0.9033,-3.4696)--(0.4516,-3.7304)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (0.0000,-3.4696)--(0.4516,-3.7304)--(0.4516,-3.2089)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (0.0000,-3.4696)--(0.4516,-3.2089)--(0.0000,-2.9481)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (0.0000,-2.9481)--(0.4516,-3.2089)--(0.4516,-2.6874)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (0.4516,-3.7304)--(0.9033,-3.4696)--(0.4516,-3.2089)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (0.4516,-2.6874)--(0.4516,-3.2089)--(0.9033,-2.9481)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (0.4516,-3.2089)--(0.9033,-3.4696)--(0.9033,-2.9481)--cycle;
+\node[font=\small\ttfamily] at (5.1,1.95) {TZTTZT};
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (4.1212,-1.5439)--(4.7269,-1.5439)--(4.4241,-1.0193)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (4.1212,-1.5439)--(4.4241,-1.0193)--(3.8184,-1.0193)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=orange!27] (3.8184,-1.0193)--(4.4241,-1.0193)--(4.4241,-0.4137)--(3.8184,-0.4137)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=orange!27] (3.8184,-0.4137)--(4.4241,-0.4137)--(4.4241,0.1920)--(3.8184,0.1920)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (3.8184,0.1920)--(4.4241,0.1920)--(4.1212,0.7165)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=orange!27] (4.7269,-1.5439)--(5.2514,-1.2410)--(4.9486,-0.7165)--(4.4241,-1.0193)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (4.4241,-1.0193)--(4.9486,-0.7165)--(4.4241,-0.4137)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=orange!27] (5.2514,-1.2410)--(5.7759,-0.9382)--(5.4731,-0.4137)--(4.9486,-0.7165)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (5.7759,-0.9382)--(6.0788,-0.4137)--(5.4731,-0.4137)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (4.1212,0.7165)--(4.4241,0.1920)--(4.7269,0.7165)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (4.1212,0.7165)--(4.7269,0.7165)--(4.4241,1.2410)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=orange!27] (4.4241,1.2410)--(4.7269,0.7165)--(5.2514,1.0193)--(4.9486,1.5439)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (4.9486,1.5439)--(5.2514,1.0193)--(5.5542,1.5439)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=orange!27] (5.5542,1.5439)--(5.2514,1.0193)--(5.7759,0.7165)--(6.0788,1.2410)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (6.0788,1.2410)--(5.7759,0.7165)--(6.3816,0.7165)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=orange!27] (6.3816,0.7165)--(5.7759,0.7165)--(5.7759,0.1108)--(6.3816,0.1108)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (6.3816,0.1108)--(5.7759,0.1108)--(6.0788,-0.4137)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (6.0788,-0.4137)--(5.7759,0.1108)--(5.4731,-0.4137)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (4.4241,-0.4137)--(4.9486,-0.7165)--(4.9486,-0.1108)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (4.4241,-0.4137)--(4.9486,-0.1108)--(4.4241,0.1920)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (4.9486,-0.7165)--(5.4731,-0.4137)--(4.9486,-0.1108)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=orange!27] (4.4241,0.1920)--(4.9486,-0.1108)--(5.2514,0.4137)--(4.7269,0.7165)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (4.7269,0.7165)--(5.2514,0.4137)--(5.2514,1.0193)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (5.2514,1.0193)--(5.2514,0.4137)--(5.7759,0.7165)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (5.7759,0.7165)--(5.2514,0.4137)--(5.7759,0.1108)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=orange!27] (4.9486,-0.1108)--(5.4731,-0.4137)--(5.7759,0.1108)--(5.2514,0.4137)--cycle;
+\fill (4.1212,-1.5439) circle (1.45pt);
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (3.8995,-4.9222)--(4.4241,-5.2250)--(4.4241,-4.6193)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (3.8995,-4.9222)--(4.4241,-4.6193)--(3.8995,-4.3165)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (4.4241,-5.2250)--(4.9486,-4.9222)--(4.4241,-4.6193)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (3.8995,-4.3165)--(4.4241,-4.6193)--(4.4241,-4.0137)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (3.8995,-4.3165)--(4.4241,-4.0137)--(3.8995,-3.7108)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (3.8995,-3.7108)--(4.4241,-4.0137)--(4.4241,-3.4080)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (3.8995,-3.7108)--(4.4241,-3.4080)--(3.8995,-3.1052)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=orange!27] (3.8995,-3.1052)--(4.4241,-3.4080)--(4.7269,-2.8835)--(4.2024,-2.5807)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (4.2024,-2.5807)--(4.7269,-2.8835)--(4.7269,-2.2778)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (4.4241,-4.6193)--(4.9486,-4.9222)--(4.9486,-4.3165)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (4.4241,-4.6193)--(4.9486,-4.3165)--(4.4241,-4.0137)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (4.9486,-4.9222)--(5.4731,-4.6193)--(4.9486,-4.3165)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (4.4241,-4.0137)--(4.9486,-4.3165)--(4.9486,-3.7108)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (4.4241,-4.0137)--(4.9486,-3.7108)--(4.4241,-3.4080)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=orange!27] (4.4241,-3.4080)--(4.9486,-3.7108)--(5.2514,-3.1863)--(4.7269,-2.8835)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (4.7269,-2.8835)--(5.2514,-3.1863)--(5.2514,-2.5807)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (4.7269,-2.8835)--(5.2514,-2.5807)--(4.7269,-2.2778)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (4.7269,-2.2778)--(5.2514,-2.5807)--(5.2514,-1.9750)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (5.2514,-1.9750)--(5.2514,-2.5807)--(5.7759,-2.2778)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (4.9486,-4.3165)--(5.4731,-4.6193)--(5.4731,-4.0137)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (4.9486,-4.3165)--(5.4731,-4.0137)--(4.9486,-3.7108)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (5.4731,-4.6193)--(5.9976,-4.3165)--(5.4731,-4.0137)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=orange!27] (4.9486,-3.7108)--(5.4731,-4.0137)--(5.7759,-3.4892)--(5.2514,-3.1863)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=orange!27] (5.4731,-4.0137)--(5.9976,-4.3165)--(6.3005,-3.7920)--(5.7759,-3.4892)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (6.3005,-3.7920)--(6.3005,-3.1863)--(5.7759,-3.4892)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (5.2514,-3.1863)--(5.7759,-3.4892)--(5.7759,-2.8835)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (5.2514,-3.1863)--(5.7759,-2.8835)--(5.2514,-2.5807)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (5.2514,-2.5807)--(5.7759,-2.8835)--(5.7759,-2.2778)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (5.7759,-3.4892)--(6.3005,-3.1863)--(5.7759,-2.8835)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (5.7759,-2.2778)--(5.7759,-2.8835)--(6.3005,-2.5807)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (5.7759,-2.8835)--(6.3005,-3.1863)--(6.3005,-2.5807)--cycle;
+\node[font=\small\ttfamily] at (10.2,1.95) {TTTTTT};
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (9.2134,-1.5282)--(9.9356,-1.5282)--(9.5745,-0.9028)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (9.2134,-1.5282)--(9.5745,-0.9028)--(8.8523,-0.9028)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=orange!27] (8.8523,-0.9028)--(9.5745,-0.9028)--(9.5745,-0.1806)--(8.8523,-0.1806)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=orange!27] (8.8523,-0.1806)--(9.5745,-0.1806)--(9.5745,0.5417)--(8.8523,0.5417)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (8.8523,0.5417)--(9.5745,0.5417)--(9.2134,1.1671)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=orange!27] (9.2134,1.1671)--(9.5745,0.5417)--(10.2000,0.9028)--(9.8389,1.5282)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (9.8389,1.5282)--(10.2000,0.9028)--(10.5611,1.5282)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=orange!27] (10.5611,1.5282)--(10.2000,0.9028)--(10.8255,0.5417)--(11.1866,1.1671)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (11.1866,1.1671)--(10.8255,0.5417)--(11.5477,0.5417)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=orange!27] (9.9356,-1.5282)--(10.5611,-1.1671)--(10.2000,-0.5417)--(9.5745,-0.9028)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (9.5745,-0.9028)--(10.2000,-0.5417)--(9.5745,-0.1806)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=orange!27] (10.5611,-1.1671)--(11.1866,-0.8060)--(10.8255,-0.1806)--(10.2000,-0.5417)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (11.1866,-0.8060)--(11.5477,-0.1806)--(10.8255,-0.1806)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=orange!27] (11.5477,-0.1806)--(11.5477,0.5417)--(10.8255,0.5417)--(10.8255,-0.1806)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (9.5745,-0.1806)--(10.2000,-0.5417)--(10.2000,0.1806)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (9.5745,-0.1806)--(10.2000,0.1806)--(9.5745,0.5417)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (9.5745,0.5417)--(10.2000,0.1806)--(10.2000,0.9028)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (10.2000,-0.5417)--(10.8255,-0.1806)--(10.2000,0.1806)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (10.2000,0.9028)--(10.2000,0.1806)--(10.8255,0.5417)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (10.2000,0.1806)--(10.8255,-0.1806)--(10.8255,0.5417)--cycle;
+\fill (9.2134,-1.5282) circle (1.45pt);
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (8.9491,-4.8639)--(9.5745,-5.2250)--(9.5745,-4.5028)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (8.9491,-4.8639)--(9.5745,-4.5028)--(8.9491,-4.1417)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (9.5745,-5.2250)--(10.2000,-4.8639)--(9.5745,-4.5028)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (8.9491,-4.1417)--(9.5745,-4.5028)--(9.5745,-3.7806)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (8.9491,-4.1417)--(9.5745,-3.7806)--(8.9491,-3.4194)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (8.9491,-3.4194)--(9.5745,-3.7806)--(9.5745,-3.0583)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (8.9491,-3.4194)--(9.5745,-3.0583)--(8.9491,-2.6972)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (8.9491,-2.6972)--(9.5745,-3.0583)--(9.5745,-2.3361)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (9.5745,-4.5028)--(10.2000,-4.8639)--(10.2000,-4.1417)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (9.5745,-4.5028)--(10.2000,-4.1417)--(9.5745,-3.7806)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (10.2000,-4.8639)--(10.8255,-4.5028)--(10.2000,-4.1417)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (9.5745,-3.7806)--(10.2000,-4.1417)--(10.2000,-3.4194)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (9.5745,-3.7806)--(10.2000,-3.4194)--(9.5745,-3.0583)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (9.5745,-3.0583)--(10.2000,-3.4194)--(10.2000,-2.6972)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (9.5745,-3.0583)--(10.2000,-2.6972)--(9.5745,-2.3361)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (9.5745,-2.3361)--(10.2000,-2.6972)--(10.2000,-1.9750)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (10.2000,-1.9750)--(10.2000,-2.6972)--(10.8255,-2.3361)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (10.2000,-4.1417)--(10.8255,-4.5028)--(10.8255,-3.7806)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (10.2000,-4.1417)--(10.8255,-3.7806)--(10.2000,-3.4194)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (10.8255,-4.5028)--(11.4509,-4.1417)--(10.8255,-3.7806)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (11.4509,-4.1417)--(11.4509,-3.4194)--(10.8255,-3.7806)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (10.2000,-3.4194)--(10.8255,-3.7806)--(10.8255,-3.0583)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (10.2000,-3.4194)--(10.8255,-3.0583)--(10.2000,-2.6972)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (10.2000,-2.6972)--(10.8255,-3.0583)--(10.8255,-2.3361)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (10.8255,-3.7806)--(11.4509,-3.4194)--(10.8255,-3.0583)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (10.8255,-2.3361)--(10.8255,-3.0583)--(11.4509,-2.6972)--cycle;
+\draw[draw=black!68,line width=.28pt,fill=teal!13] (10.8255,-3.0583)--(11.4509,-3.4194)--(11.4509,-2.6972)--cycle;
+\end{tikzpicture}
+\end{center}
+\medskip
+\noindent\textit{Source of the face-word list.}
+Yu.~A. Pryakhin, \emph{Convex polyhedra with faces having equal angles or constructed of these ones}, Zap. Nauchn. Sem. LOMI \textbf{45} (1974), 111--112, Lemma~1.
+
+\end{document}

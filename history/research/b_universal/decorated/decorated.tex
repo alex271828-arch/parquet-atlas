@@ -1,0 +1,62 @@
+\section{Counting the decorated dodecahedra}\label{sec:decorated-count}
+\begin{prop}
+The decorated family contributes $22\,916\,715$ unmarked types to pass
+$B$, including reflections in the equivalence.
+\end{prop}
+\begin{proof}
+Use the construction and recovery of the decorations. In the dual
+icosahedral graph $I$, write $D$ for the collapsed panels, $U$ for the
+ordinary cupola seats and $M$ for the modified centers. Each of $U,M$
+is independent, with $N[U]\cap D=\varnothing$ and $N[M]\subseteq D$,
+where $N$ denotes closed neighborhoods. An edge incident to $D$ must
+be beveled, and one incident to $U$ cannot be. The other edges are free.
+
+Each triangular face of $I$ records an original vertex. With $d$ of
+its three panels in $D$ and $k$ of its three edges beveled, its
+truncation has $3+k-d$ sides. Thus a $B$ occurs for $(k,d)=(2,0)$
+or $(3,1)$, giving T22 or Q25 respectively. A triangle meeting $U$
+has $k\le1$. At a modified center the affected triangles have $d=3$
+before modification. No cupola or modification itself supplies a $B$.
+
+Fix a symmetry $g$ of $I$. Take all invariant $D,U,M$ satisfying the
+rules above and let $F$ be the free edges. Delete from $F$ every edge
+opposite a unique collapsed panel in a triangle to obtain $F_0$.
+In such a triangle two bevels are forced, so Q25 is absent exactly
+when the selected free edges lie in $F_0$. For any invariant set $L$
+write $o(L)$ for the number of $g$-cycles. For $L\subseteq F$ let
+$a(L)$ count the unions of its cycles meeting no triangle in exactly
+two edges. This tests absence of T22 since only triangles disjoint
+from $D\cup U$ can have two free edges.
+The number of fixed choices with at least one $B$ is therefore
+\[
+  2^{o(U)}3^{o(M)}\bigl(2^{o(F)}-a(F_0)\bigr).
+\]
+The powers for $U,M$ count respectively two and three local states.
+For T22 alone replace the parenthesis by $2^{o(F_0)}-a(F_0)$,
+and for Q25 alone by $a(F)-a(F_0)$.
+
+The program \texttt{decorated/count.py} generates all adjacency-preserving
+permutations of $I$. It computes $a$ by including or omitting one edge
+cycle at a time, testing a triangle when its last edge is decided.
+Only choices on triangles still under consideration affect subsequent
+tests. Averaging over the $120$ permutations gives the following counts.
+\begin{center}
+\begin{tabular}{crrrr}
+\toprule
+$(|M|,|U|)$ & T22 alone & Q25 alone & Both & Union\\
+\midrule
+$(0,0)$ & $9\,084\,710$ & $27\,703$ & $4\,291\,282$ & $13\,403\,695$\\
+$(0,1)$ & $6\,751\,682$ & $32\,152$ & $1\,374\,268$ & $8\,158\,102$\\
+$(0,2)$ & $1\,248\,342$ & $7\,720$ & $58\,376$ & $1\,314\,438$\\
+$(0,3)$ & $39\,664$ & 0 & 0 & $39\,664$\\
+$(1,0)$ & 18 & 228 & 522 & 768\\
+$(1,1)$ & 0 & 42 & 0 & 42\\
+$(2,0)$ & 0 & 6 & 0 & 6\\
+\midrule
+Total & $17\,124\,416$ & $67\,851$ & $5\,724\,448$ & $22\,916\,715$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Only nonzero rows are shown. Each orbit contributes once regardless
+of the number of its $B$ faces.
+\end{proof}

@@ -1,0 +1,151 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=.88in]{geometry}
+\usepackage{booktabs}
+\title{Four pentavalent degree patterns around the pentagon $B$}
+\date{}
+\begin{document}
+\maketitle
+
+In the residual pass for the pentagon $B=(3,6,6,6,6)$, exactly
+$4{,}527{,}505$ closed parquet polyhedron types contain a $B$ with one
+of the four corner-degree words in Table~1. They contribute $12{,}575$
+types to the catalogue as it stood immediately before $53344$.
+Read the degree word from the $60^\circ$ corner in either direction.
+A label $k$ denotes the face angle $\pi-2\pi/k$.
+The allowed mixed face words are $B$, $(3,3,6,6)$ and $(3,6,3,6)$.
+The equiangular words are $k^k$ for $k=3,4,5,6,8,10,12,16,20$.
+
+\begin{table}[h]
+\caption{Marked belts and layers, followed by unmarked types.
+The rim column counts first layers passing the exposed-edge test.
+New types are counted in the displayed order.}
+\centering\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Degrees & Angular belts & Layer assignments & Positive layers & Rim & Closed types & New\\
+\midrule
+$53344$ &45&42,890&9,798&3,412&4,527,317&12,562\\
+$53434$ &1&3,750&45&0&0&0\\
+$53443$ &0&0&0&0&0&0\\
+$54334$ &49&22,260&1,012&87&194&13\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We identify marked belts and first layers under seed reflection. Closed
+types are unmarked spherical maps up to incidence- and angle-preserving
+isomorphism, including reflection. A type can have several eligible
+markings. All length tests allow a separate positive variable for each
+shared edge. Thus they cover the whole face class, including
+noncongruent representatives.
+
+\section*{The large family and the two empty patterns}
+For $53344$, the 1,619 candidate rings reduce to 757 by matching the
+two adjacent trivalent corners. Transfer of the known fold across both
+successive quadrivalent corners and the test of strict convexity at the
+degree-five corner leave 320, 182, and finally 45.
+Of 3,412 layers surviving the rim test, 462 occur in closed types.
+For belts 13--15 the acute vertex cone is icosahedral. A small
+perpendicular cut gives a pentagon and an equiangular hexagonal seed.
+Contraction of the unique ordinary edge on that seed produces a
+$43443$ parent of belt 3, 4 or 5, respectively. Inverting these
+reductions and testing positive shared lengths yields $4{,}527{,}255$
+types from 2,013 cores. Direct search on the other surviving rims adds
+62 types from 26 disjoint cores, all on belt 8.
+The full parent and overlap calculation is in the companion $53344$
+classification. The $12{,}562$ new types occur on 1,105 cores.
+
+For $53434$, test the quadrivalent corner flanked by trivalent
+corners first. Two of 940 rings pass. Fold transfer at the other
+quadrivalent corner and the strict pentavalent link test leave one.
+Exactly 45 of its 3,750 assignments pass both outer links and positive
+shared lengths. Every one contains the same obstruction. An exposed edge
+has known sector lists $(5,3)$ and $(3,3,3)$ at its two ends. At the
+second end the next sector can be $3$, $4$ or $5$, each with a
+determined fold. The residual face words then allow the opposite
+sector to be in $\{3,6\}$, $\{4\}$ or $\{5\}$, respectively. In
+each case the first endpoint rejects every listed sector at that
+fold. The certificate gives the algebraic fold cosines and the edge
+in each layer.
+
+For $53443$, 33 of 453 candidate rings admit both strict
+quadrivalent links, and eight match across their common edge. In six,
+the two exterior spokes adjoining the seed at the degree-five corner
+coincide. In the other two, three unit rays satisfy
+$u\cdot w=w\cdot z=1/2$ and $u\cdot z=-1/2$. Thus
+$\|w-u-z\|^2=0$ and $w=u+z$ cannot be an extreme ray.
+This excludes all eight independently of edge lengths.
+
+\newpage
+\section*{The direct search for $54334$}
+The adjacent trivalent corners determine the dihedrals on their incident
+seed edges. Equality on their common edge reduces 877 rings up to
+reflection to 394. From the trivalent corners, carry the folds in
+opposite directions through the two quadrivalent links. Both transfers
+are strictly convex in 109 rings. Their two end folds determine the
+exterior spokes at the acute $B$ corner. Imposing the two intervening
+sector angles and strict convexity there leaves 49 belts. The same
+census in both directed orientations gives 89 rings, nine fixed by
+reflection.
+
+Choose whole oriented face words for the five edge neighbors and the
+four faces meeting the seed only at a vertex. Of 22,260 assignments,
+1,017 pass the outer-link test and 1,012 admit positive shared lengths.
+Checking exposed edges at both ends leaves 87 rooted layer classes
+to continue. Table~2 gives every belt that reaches this last stage.
+
+\begin{table}[h]
+\caption{Direct continuations of the 87 rims for $54334$. The 237
+different angular terminal maps include 43 with infeasible lengths.}
+\centering
+\begin{tabular}{lrrrrrr}
+\toprule
+Belt & Rims & Layers closing & Angular maps & Closed types & Earlier & New\\
+\midrule
+3 & 10 & 10 & 10  & 10  & 0   & 10\\
+4 & 71 & 19 & 227 & 184 & 181 & 3\\
+16& 6  & 0  & 0   & 0   & 0   & 0\\
+\midrule
+Union & 87 & 29 & 237 & 194 & 181 & 13\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For each exposed edge with a finite set of possible extensions, enumerate
+all compatible neighboring face words and folds at its endpoints. Grow
+on an edge having the fewest choices and incorporate contacts with
+existing faces. An empty choice set excludes the state. A state with
+open boundary and no finite choice would remain unresolved.
+The forward and reverse tie orders visit 5,473 and 8,796 states
+respectively. Each exhausts its queue with no unresolved state, and
+the two runs return the same terminal maps on each starting layer.
+
+For a closed angular map, orient the boundary of every face $F$
+and let $u_{F,e}$ be its directed unit edge vectors in its face frame.
+Solve
+\[
+       \sum_{e\in\partial F}\ell_e u_{F,e}=0
+       \quad\text{for every }F,\qquad \ell_e>0.
+\]
+Identical variables on the two sides of an edge impose the required
+metric agreement. A positive solution supplies spatial vertices by
+integration along the edges, with all facial support inequalities
+checked. For an infeasible map with matrix $A$ the certificate
+exhibits a multiplier $y$ with $A^{\mathsf T}y\ge0$ and at least
+one strictly positive coordinate. Thus $A\ell=0$ is impossible for
+$\ell>0$. This leaves 194 types on 37 maximal ordinary-edge cores.
+Each of the 13 new types is its own core and has degree pattern
+$54334$ on every $B$ face.
+
+\section*{Catalogue reconciliation}
+Among the 194 types, 179 have a $B$ whose corner degrees are at most
+four, and 122 have a $53333$ mark. Exactly 120 have both, giving
+$179+122-120=181$ earlier types. Six have a $53344$ mark and all six
+already belong to the first group. These are also the entire
+intersection of the two nonempty rows of Table~1, so their union is
+$4{,}527{,}317+194-6=4{,}527{,}505$. The net additions are
+$12{,}562+13=12{,}575$. The two rows share three cores, so the four
+patterns occupy $2{,}039+37-3=2{,}073$ distinct cores in all. Exactly
+$1{,}118$ cores produce the new types.
+
+\end{document}

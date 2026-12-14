@@ -1,0 +1,79 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\newtheorem*{theorem}{Classification}
+\title{Parquet polyhedra containing the hexagon
+\texorpdfstring{\(\ (3,12,12,3,12,12)\)}{} after the
+\texorpdfstring{\(G\)}{G} pass}
+\date{}
+\begin{document}
+\maketitle
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+Let \(S=(3,12,12,3,12,12)\), with \(j\) denoting the facet angle
+\(\alpha_j=\pi-2\pi/j\). We classify convex polyhedra up to isomorphism
+of their incidences and cyclic maximal-facet angles, allowing reflection.
+The choice of a marked \(S\) facet is forgotten in the final count.
+All constant words \((j^j)\), \(j\ge3\), remain available. Through the
+pass for \(G=(4,12,12,4,12,6,12)\), the residual nonconstant words from
+Pryakhin's catalogue\footnote{Yu.~A. Pryakhin, \emph{Convex polyhedra
+with faces having equal angles or constructed of these ones}, Zap.
+Nauchn. Sem. LOMI \textbf{45} (1974), 111--112, Lemma~1.
+\href{https://www.mathnet.ru/eng/znsl2750}{Math-Net.Ru, znsl2750}.} are
+\[
+(3,6,3,6),\quad (3,3,6,6),\quad (3,6,6,6,6),\quad S,\quad
+(3,12,12,6,6,12,12).
+\]
+
+\begin{theorem}
+Exactly one closed unmarked type in this dictionary contains an
+\(S\) facet. Its realizations are precisely the right prisms over
+arbitrary parquet representatives of \(S\), of arbitrary height \(h>0\).
+The two bases and six rectangular lateral facets have twelve vertices
+and eighteen edges.
+\end{theorem}
+
+\begin{center}
+\begin{tikzpicture}[x={(1.4cm,-.20cm)},y={(.38cm,.85cm)},z={(0cm,1.0cm)},
+  line join=round,line cap=round]
+\pgfmathsetmacro{\c}{sqrt(3)/2}
+\foreach \i/\x/\y in {0/0/0,1/1/0,2/{1+\c}/.5,3/{1.5+\c}/{.5+\c},
+    4/{.5+\c}/{.5+\c},5/.5/\c}{
+  \coordinate (b\i) at (\x,\y,0);
+  \coordinate (t\i) at (\x,\y,1);
+}
+\foreach \i/\j/\a in {0/1/14,1/2/23,2/3/32}{
+  \filldraw[fill=black!\a,draw=black!80] (b\i)--(b\j)--(t\j)--(t\i)--cycle;
+}
+\filldraw[fill=black!3] (t0)--(t1)--(t2)--(t3)--(t4)--(t5)--cycle;
+\draw[black!50,thin] (t1)--(t5) (t2)--(t4);
+\end{tikzpicture}
+
+\small A unit-height realization. Two equilateral triangles and a square dissect its upper base.
+\end{center}
+
+The belt census first records the other sector labels at every marked
+vertex and requires the dihedral at each seed edge to agree at its
+endpoints. Seven belts of degree at most four pass this test. Only
+the trivalent belt extends across the first layer of faces. A separate
+test at an acute vertex excludes all first layers containing a
+degree-five vertex on the marked face. Both tests allow independent
+choices at the two acute vertices when checking compatibility.
+
+\input{parquet_symmetric_hexagon_ordinary}
+\input{parquet_symmetric_hexagon_fives}
+\input{parquet_symmetric_hexagon_geometry}
+
+\section*{Verification}
+Run the following command from the project with Python 3.10 and
+python-flint to reproduce the counts and the exact prism witness.
+\begin{center}
+\texttt{python3.10 research/parquet\_symmetric\_hexagon\_closures.py}
+\end{center}
+The witness lists each maximal facet by its cyclically ordered vertices
+and its corner labels. Its coordinates satisfy the facet equations,
+strict supporting-plane inequalities, and prescribed angles. The
+separate base-tiling check certifies the parquet condition.
+\end{document}

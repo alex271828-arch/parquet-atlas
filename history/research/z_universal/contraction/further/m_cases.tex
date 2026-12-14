@@ -1,0 +1,121 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.9in]{geometry}
+\newtheorem{lemma}{Lemma}
+\title{Two propagation arguments at a small pentagon fold}
+\date{}
+\begin{document}
+\ifdefined\startpage\setcounter{page}{\startpage}\fi
+\raggedbottom
+\maketitle
+Use the local criterion's notation, writing $H=5633$.
+Allow ordinary stars except $556$, and optionally one vertex $U=33333$.
+Take any $m<y$ on a trapezoid long base incident to a pentagon.
+The preliminary pentagon bounds give $C,H,G$ as the only stars
+possible at either end. We do not need a bound on other triangles.
+All angles below are in degrees.
+
+\begin{lemma}
+Neither endpoint of the long base at $m$ has star $C$.
+\end{lemma}
+\begin{proof}
+Suppose $F$ has long base on $P$ at fold $m$, with a $C$ endpoint.
+By the reference link and decreasing transfer, the leg fold there
+is $\ell>X$ with an obtuse neighboring sector. At the upper end the
+star must again be $C$, since neither $B$ nor $H$ allows that
+nonpentagonal fold. By the common fold $\ell$, the two links
+agree. Thus the neighboring face on the leg has acute angle at the
+upper end, where its next side meets a pentagon at $m$. It is a
+trapezoid with its long base on this pentagon, reversed across
+the leg. The short-base fold of $F$ is $h<x$.
+
+At the opposite end of this short base the star must also be $C$.
+Indeed the other leg cannot be on a pentagon because the lower star
+is one of $C,H,G$, and the nonpentagonal fold $h$ excludes $B$.
+Thus the other leg has fold $\ell$. At its lower end neither $G$
+nor $H$ is possible. Indeed $h(m,\ell)=1/2+z(m)$ by the $C$ link, whereas
+$H,G$ require strict inequality for the same two folds. The lower star is therefore $C$ as well.
+
+The face $N$ opposite the short base has acute ends, hence is a
+triangle or presents a long base. Its two adjacent sides meet
+pentagons at the same fold $t>Y$ by the $C$ links.
+A triangle is impossible by $D$ at the apex. Thus $N$ presents
+its long base, with $H$ at both obtuse ends because $t>Y$.
+
+Propagation across each leg now gives a cycle of trapezoids, each
+with the same data, reversed across each shared leg.
+On every pentagon bearing their long bases the two edges flanking
+$m$ equal $t$, coming from the foregoing faces $N$ for the
+neighboring trapezoids. Both remaining edges have the same fold $j$,
+the $5|3$ fold in $H$ for $5|6=t$. Two mixed folds at most $24.5$
+cannot meet by the small-edge bound of the $556$ proof. Thus
+$j>24.5$ and this pentagon carries only one $m$. The cycle has
+length at most twelve. By decreasing transfer in $H$ and the
+opposite-fold monotonicity in $C$, we have
+\[
+ t<40.4,\qquad X<\ell<46.
+\]
+Indeed $t=40.4$ gives $j<24.4$, and $\ell=46$ gives $t>41.5$.
+
+To check the spatial rotation, put a right-handed orthonormal
+frame on each trapezoid with $z$ its outward normal, $x$ along
+the long base and $y$ pointing to the short base. The two upward
+leg directions are $v=(-1/2,\sqrt3/2,0)$ and
+$w=(1/2,\sqrt3/2,0)$. In a common plane crossing a reversed leg
+reverses both frame axes. Crossing successive legs therefore
+changes the frame by rotations
+$R_v(\varepsilon\ell)R_z(180)$ and
+$R_{-w}(\varepsilon\ell)R_z(180)$ in local coordinates,
+with a common sign $\varepsilon$ by convexity. Here the incoming
+leg on the new trapezoid has the same local label as the outgoing
+leg of the preceding one, so the two labels alternate.
+The cycle length is even and the two-step rotation is
+$R_v(\varepsilon\ell)R_w(\varepsilon\ell)$.
+Its angle $2\alpha$ satisfies
+\[
+ \cos\alpha=\cos^2(\ell/2)-(v\cdot w)\sin^2(\ell/2)
+           =1/4+3\cos\ell/4.
+\]
+Hence $72<2\alpha<85$. No rotation in that interval has order
+at most six, contrary to closure.
+\end{proof}
+
+\begin{lemma}
+The trapezoid with long base on a pentagon at $m$ cannot have its
+short base on a pentagon with both ends $B$.
+\end{lemma}
+\begin{proof}
+Write $P'$ for the pentagon on the short base. Both legs have
+fold $X$. At either lower endpoint the star is $H$ or $G$.
+The neighbor across this leg is acute at the lower end and
+obtuse at the upper end, with its next upper side on $P'$.
+It cannot be a parallelogram. Indeed if it were one, its acute
+upper endpoint on the adjacent side of $P'$ would also have to
+belong to it and it would have no corner at $U$ unless its
+remaining, obtuse corner were $U$. This is impossible by the
+ordinary parallelogram exclusion. Thus the neighbor presents a
+leg and its short base is also on $P'$ at $Y$, with both ends $B$.
+
+Let $c$ be the fold of this second trapezoid's long base. At $G$
+the folds in order are $(m,X,c,d,e)$. Cutting off the pair at $X$
+gives $E$ with folds $p=m+Y$, $\theta=c+Y$, $q=d$ as in the
+local criterion. At $H$ split the obtuse sector to obtain the same
+configuration with $d=0$. The $E$ formulas extend to this endpoint
+and show $c<56-Y<19$, with $c$ uniquely determining $m$ in either
+case by strict monotonicity of $p$ in $\theta$. At $d=0$ this is
+the endpoint $\theta=\arccos(-3\cos108/(2\sin60\sin108))$.
+
+At the far end of this second long base its adjacent leg again has
+fold $X$. Neither side meets a pentagon. The endpoint cannot be $U$
+since the outer rays about two folds $X,c$ span more than $120$
+by the three-sector dot product at $(42,19)$. Thus it is $G$ or $H$.
+At $G$ the $X$ crease cannot be middle and its pentagon must border
+the next face. At $H$ the $6|3$ fold is strictly below $X$, so
+the $X$ crease is $3|3$, also with the pentagon bordering the next
+face. Therefore the same $E$ calculation forces the next pentagon
+fold to be $m$. The third trapezoid presents its long base to that
+pentagon, and its short base to $P'$ at fold $Y$ as before.
+Thus around $P'$ the trapezoids alternate between having and
+not having their long bases on pentagons. This is impossible on
+the five-cycle.
+\end{proof}
+\end{document}

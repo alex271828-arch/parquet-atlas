@@ -1,0 +1,202 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,left=.85in,right=.85in,top=.72in,bottom=.72in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,xcolor,microtype,tikz}
+\definecolor{ink}{HTML}{193746}\definecolor{teal}{HTML}{00675F}
+\color{ink}\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\newcommand{\banner}[1]{{\small\color{teal}\sffamily\bfseries PASS Z\quad /\quad #1}\par}
+\newcommand{\titleline}[1]{{\sffamily\bfseries\fontsize{21}{24}\selectfont #1}\par}
+\newcommand{\head}[1]{\par\smallskip{\color{teal}\sffamily\bfseries\large #1}\par}
+\begin{document}
+\banner{ONE ACUTE QUADRIVALENT CORNER}
+\titleline{All closures of belt 3 on 3334}
+Eight of the twelve first layers close. They give nine distinct unmarked polyhedra
+up to type and reflection. Four already occur in pass $Z$ and five are new.
+
+Read the marked trapezoid $Z$ in corner order $(6,6,3,3)$ with exterior sectors
+$(4,6),(3,6),(6,4),(4,3,4)$. Label $m$ denotes the angle $\pi-2\pi/m$.
+Write $T$ for a triangle, $R$ for a rectangle, $H$ for an equiangular hexagon,
+and $A$ for the $60^\circ,120^\circ$ parallelogram. The third and fourth edge
+neighbors are always $R$. The corner word in the table specifies the fifth
+neighbor, the face touching $Z$ only at its quadrivalent corner.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}lcccc l@{}}\toprule
+Layer & First two neighbors & Corner word & Types & Facets & Catalogue match\\\midrule
+$3.1$  & $Z,Z$ & $3366$ & 1 & 8 & $3334/1.2$\\
+$3.2$  & $Z,Z$ & $3636$ & 0 & & \\
+$3.3$  & $Z,H$ & $333$  & 1 & 9 & Trivalent $25.3$\\
+$3.4$  & $Z,H$ & $3366$ & 1 & 10 & Trivalent $25.4$\\
+$3.5$  & $Z,H$ & $3636$ & 0 & & \\
+$3.6$  & $Z,H$ & $3663$ & 1 & 9 & Trivalent $17.2$ and $25.3$\\
+$3.7$  & $A,Z$ & $333$  & 2 & 12 each & Both new\\
+$3.8$  & $A,Z$ & $3636$ & 0 & & \\
+$3.9$  & $A,H$ & $333$  & 1 & 11 & New\\
+$3.10$ & $A,H$ & $3366$ & 1 & 11 & New\\
+$3.11$ & $A,H$ & $3636$ & 1 & 10 & New, also marked on $5.19$\\
+$3.12$ & $A,H$ & $3663$ & 0 & & \\\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Two caps on the same pentagonal section}
+On $3.7$ the five rim edge directions are parallel to the plane of the marked
+$Z$. The rim makes four $60^\circ$ turns and one $120^\circ$ turn, always in the
+same sense. Hence for every representative it bounds a convex section of
+type $B=(3,6,6,6,6)$. Cutting along this section and adding $B$ as a base to
+each half identifies both caps in the earlier pass-$B$ catalogue.
+\begin{center}\begin{tabular}{@{}cc@{}}
+\begin{tikzpicture}[x=1cm,y=1cm,line join=round,line cap=round]
+\path[use as bounding box] (-2.760000,-1.960000) rectangle (2.760000,1.960000);
+\definecolor{tile}{RGB}{139,158,168}
+\filldraw[fill=tile,draw=ink,line width=.58pt] (-1.8799,-1.4837) -- (-1.0108,-1.8773) -- (-1.0675,-0.6143) -- (-1.9365,-0.2207) -- cycle;
+\definecolor{tile}{RGB}{124,141,150}
+\filldraw[fill=tile,draw=ink,line width=.58pt] (-1.0108,-1.8773) -- (0.8974,-1.9000) -- (0.8407,-0.6370) -- (-1.0675,-0.6143) -- cycle;
+\definecolor{tile}{RGB}{118,135,144}
+\filldraw[fill=tile,draw=ink,line width=.58pt] (0.8974,-1.9000) -- (1.8799,-0.2661) -- (0.8407,-0.6370) -- cycle;
+\definecolor{tile}{RGB}{76,169,156}
+\filldraw[fill=tile,draw=ink,line width=.58pt] (-1.9365,-0.2207) -- (-1.0675,-0.6143) -- (-1.0108,1.1583) -- cycle;
+\definecolor{tile}{RGB}{225,150,70}
+\filldraw[fill=tile,draw=ink,line width=.58pt] (-1.0675,-0.6143) -- (0.8407,-0.6370) -- (0.8974,1.1356) -- (-1.0108,1.1583) -- cycle;
+\definecolor{tile}{RGB}{60,132,122}
+\filldraw[fill=tile,draw=ink,line width=.58pt] (0.8407,-0.6370) -- (1.8799,-0.2661) -- (1.9365,1.5065) -- (0.8974,1.1356) -- cycle;
+\definecolor{tile}{RGB}{71,158,146}
+\filldraw[fill=tile,draw=ink,line width=.58pt] (-1.0108,1.1583) -- (0.8974,1.1356) -- (1.9365,1.5065) -- (1.0675,1.9000) -- cycle;
+\draw[draw=ink,line width=1.2pt] (-1.9365,-0.2207)--(-1.0675,-0.6143);
+\draw[draw=ink,line width=1.2pt] (-1.0675,-0.6143)--(0.8407,-0.6370);
+\draw[draw=ink,line width=1.2pt] (0.8407,-0.6370)--(1.8799,-0.2661);
+\end{tikzpicture}
+&
+\begin{tikzpicture}[x=1cm,y=1cm,line join=round,line cap=round]
+\path[use as bounding box] (-2.760000,-1.960000) rectangle (2.760000,1.960000);
+\definecolor{tile}{RGB}{139,158,168}
+\filldraw[fill=tile,draw=ink,line width=.58pt] (-1.8799,-1.4837) -- (-1.0108,-1.8773) -- (-1.0675,-0.6143) -- (-1.9365,-0.2207) -- cycle;
+\definecolor{tile}{RGB}{124,141,150}
+\filldraw[fill=tile,draw=ink,line width=.58pt] (-1.0108,-1.8773) -- (0.8974,-1.9000) -- (0.8407,-0.6370) -- (-1.0675,-0.6143) -- cycle;
+\definecolor{tile}{RGB}{118,135,144}
+\filldraw[fill=tile,draw=ink,line width=.58pt] (0.8974,-1.9000) -- (1.8799,-0.2661) -- (0.8407,-0.6370) -- cycle;
+\definecolor{tile}{RGB}{76,169,156}
+\filldraw[fill=tile,draw=ink,line width=.58pt] (-1.9365,-0.2207) -- (-1.0675,-0.6143) -- (-0.1417,0.7648) -- (-1.0108,1.1583) -- cycle;
+\definecolor{tile}{RGB}{192,128,60}
+\filldraw[fill=tile,draw=ink,line width=.58pt] (-1.0675,-0.6143) -- (0.8407,-0.6370) -- (-0.1417,0.7648) -- cycle;
+\definecolor{tile}{RGB}{60,132,122}
+\filldraw[fill=tile,draw=ink,line width=.58pt] (0.8407,-0.6370) -- (1.8799,-0.2661) -- (1.9365,1.5065) -- (-0.1417,0.7648) -- cycle;
+\definecolor{tile}{RGB}{71,158,146}
+\filldraw[fill=tile,draw=ink,line width=.58pt] (-1.0108,1.1583) -- (-0.1417,0.7648) -- (1.9365,1.5065) -- (1.0675,1.9000) -- cycle;
+\draw[draw=ink,line width=1.2pt] (-1.9365,-0.2207)--(-1.0675,-0.6143);
+\draw[draw=ink,line width=1.2pt] (-1.0675,-0.6143)--(0.8407,-0.6370);
+\draw[draw=ink,line width=1.2pt] (0.8407,-0.6370)--(1.8799,-0.2661);
+\end{tikzpicture}
+\\[-1pt]
+$T5/1$ below and $T5/1$ above & $T5/1$ below and $T6/1$ above
+\end{tabular}\end{center}
+Here $T5/1$ and $T6/1$ denote layer 1 of pass-$B$ trivalent belts 5 and 6.
+The bold edges trace the visible part of the section. The gold facet is a
+rectangle on the left and a triangle on the right. The complete inventories
+are $2T+4R+4Z+2A$ and $2T+3R+4Z+3A$, respectively. Both have twelve
+exterior facets. The shared pentagon lies inside each solid.
+
+\newpage\banner{CONSTRUCTIONS AND EXHAUSTION}
+\titleline{The three closures with a hexagon}
+The representatives below share a coordinate frame and scale. Intersecting
+the first with $x\le2$ produces the second, with the new facet in gold.
+Adding the segment $[0,(1,1,0)]$ to the second gives the third. The teal
+hexagon provides a reference across all three views.
+\begin{center}\begin{tabular}{@{}ccc@{}}
+\begin{tikzpicture}[x=1cm,y=1cm,line join=round,line cap=round]
+\path[use as bounding box] (-2.235000,-1.685000) rectangle (2.235000,1.685000);
+\definecolor{tile}{RGB}{59,130,121}
+\filldraw[fill=tile,draw=ink,line width=.58pt] (0.6251,1.1143) -- (0.1250,1.1607) -- (0.3750,0.2321) -- (1.1251,-0.7429) -- (1.6252,-0.7893) -- (1.3751,0.1393) -- cycle;
+\definecolor{tile}{RGB}{181,190,188}
+\filldraw[fill=tile,draw=ink,line width=.58pt] (0.1250,1.1607) -- (-1.1251,0.9750) -- (-0.8751,0.0464) -- (0.3750,0.2321) -- cycle;
+\definecolor{tile}{RGB}{137,144,142}
+\filldraw[fill=tile,draw=ink,line width=.58pt] (1.6252,-0.7893) -- (1.1251,-0.7429) -- (-1.3751,-1.1143) -- (-0.8751,-1.1607) -- cycle;
+\definecolor{tile}{RGB}{163,171,169}
+\filldraw[fill=tile,draw=ink,line width=.58pt] (0.3750,0.2321) -- (-0.8751,0.0464) -- (-1.3751,-1.1143) -- (1.1251,-0.7429) -- cycle;
+\definecolor{tile}{RGB}{184,193,191}
+\filldraw[fill=tile,draw=ink,line width=.58pt] (-1.1251,0.9750) -- (-1.6252,-0.1857) -- (-1.3751,-1.1143) -- (-0.8751,0.0464) -- cycle;
+\end{tikzpicture}
+&
+\begin{tikzpicture}[x=1cm,y=1cm,line join=round,line cap=round]
+\path[use as bounding box] (-2.235000,-1.685000) rectangle (2.235000,1.685000);
+\definecolor{tile}{RGB}{59,130,121}
+\filldraw[fill=tile,draw=ink,line width=.58pt] (0.6251,1.1143) -- (0.1250,1.1607) -- (0.3750,0.2321) -- (1.1251,-0.7429) -- (1.6252,-0.7893) -- (1.3751,0.1393) -- cycle;
+\definecolor{tile}{RGB}{181,190,188}
+\filldraw[fill=tile,draw=ink,line width=.58pt] (0.1250,1.1607) -- (-1.1251,0.9750) -- (-0.8751,0.0464) -- (0.3750,0.2321) -- cycle;
+\definecolor{tile}{RGB}{137,144,142}
+\filldraw[fill=tile,draw=ink,line width=.58pt] (1.6252,-0.7893) -- (1.1251,-0.7429) -- (-0.1250,-0.9286) -- (-0.8751,-1.1607) -- cycle;
+\definecolor{tile}{RGB}{193,129,60}
+\filldraw[fill=tile,draw=ink,line width=.58pt] (-1.6252,-0.1857) -- (-0.8751,-1.1607) -- (-0.1250,-0.9286) -- (-0.8751,0.0464) -- cycle;
+\definecolor{tile}{RGB}{163,171,169}
+\filldraw[fill=tile,draw=ink,line width=.58pt] (0.3750,0.2321) -- (-0.8751,0.0464) -- (-0.1250,-0.9286) -- (1.1251,-0.7429) -- cycle;
+\definecolor{tile}{RGB}{184,193,191}
+\filldraw[fill=tile,draw=ink,line width=.58pt] (-1.1251,0.9750) -- (-1.6252,-0.1857) -- (-0.8751,0.0464) -- cycle;
+\end{tikzpicture}
+&
+\begin{tikzpicture}[x=1cm,y=1cm,line join=round,line cap=round]
+\path[use as bounding box] (-2.235000,-1.685000) rectangle (2.235000,1.685000);
+\definecolor{tile}{RGB}{59,130,121}
+\filldraw[fill=tile,draw=ink,line width=.58pt] (0.5001,1.5786) -- (0.0000,1.6250) -- (0.5001,-0.2321) -- (1.2501,-1.2071) -- (1.7502,-1.2536) -- (1.2501,0.6036) -- cycle;
+\definecolor{tile}{RGB}{181,190,188}
+\filldraw[fill=tile,draw=ink,line width=.58pt] (0.0000,1.6250) -- (-1.2501,1.4393) -- (-0.7501,-0.4179) -- (0.5001,-0.2321) -- cycle;
+\definecolor{tile}{RGB}{137,144,142}
+\filldraw[fill=tile,draw=ink,line width=.58pt] (1.7502,-1.2536) -- (1.2501,-1.2071) -- (0.0000,-1.3929) -- (-0.7501,-1.6250) -- cycle;
+\definecolor{tile}{RGB}{193,129,60}
+\filldraw[fill=tile,draw=ink,line width=.58pt] (-1.5002,-0.6500) -- (-0.7501,-1.6250) -- (0.0000,-1.3929) -- (-0.7501,-0.4179) -- cycle;
+\definecolor{tile}{RGB}{163,171,169}
+\filldraw[fill=tile,draw=ink,line width=.58pt] (0.5001,-0.2321) -- (-0.7501,-0.4179) -- (0.0000,-1.3929) -- (1.2501,-1.2071) -- cycle;
+\definecolor{tile}{RGB}{184,193,191}
+\filldraw[fill=tile,draw=ink,line width=.58pt] (-1.2501,1.4393) -- (-1.7502,0.2786) -- (-1.5002,-0.6500) -- (-0.7501,-0.4179) -- cycle;
+\end{tikzpicture}
+\\[-1pt]
+$3.11$\quad Ten facets & $3.9$\quad Eleven facets & $3.10$\quad Eleven facets
+\end{tabular}\end{center}
+The displayed cut relates particular representatives. The segment operation
+applies to the entire type. In the chosen frame let $K_9(a,b,c)$ denote a
+$3.9$ representative, with $a,b,c>0$. Every $3.10$ representative has the form
+\[
+ K_{10}(a,b,c,d)=K_9(a,b,c)+[0,d(1,1,0)],\qquad a,b,c,d>0.
+\]
+Conversely, every positive choice in this formula gives a $3.10$. The two
+triangles of $3.9$ become trapezoids. The other nine facets retain their types.
+
+\head{Why the segment formula exhausts the type}
+Write each facet plane as $n_i\cdot x=h_i$. Fix translation by setting the
+offsets of three independent planes to zero. Take the normals in order
+\[
+\begin{gathered}
+(-1,-1,-1),\ (-1,-1,1),\ (-1,1,1),\ (0,0,-1),\ (0,-1,0),\ (1,-1,-1),\\
+(0,0,1),\ (1,1,-1),\ (1,0,0),\ (1,1,1),\ (1,-1,1).
+\end{gathered}
+\]
+The complete offsets of $3.9$ are
+\[
+ (0,0,2a,b,0,2b,c,2(b+c),b+c,2(b+c),2c).
+\]
+On $3.10$ the normals are the same and the offsets increase by
+$d(0,0,0,0,0,0,0,2,1,2,0)$. This is precisely the support function of
+$[0,d(1,1,0)]$ at these normals. The exact sample gives the displayed
+Minkowski sum. All positive parameter choices have the same face incidences
+and normals within each layer. The normal fan of a Minkowski sum is the
+common refinement of those of its summands, so the identity persists
+throughout the parameter ranges.
+
+\head{Checks on completeness}
+The three trivalent corners fix the folds along all four seed edges.
+The search keeps all shared lengths free. At an exposed edge with finitely
+many admissible folds it tries each compatible oriented face word and
+identifies coincident edges or supporting faces when forced. The two orders
+for breaking ties examined 103 and 102 partial surfaces. They closed on
+identical unmarked angular maps in every row, and every terminal map admitted
+positive shared edge lengths and strictly supporting facet planes.
+
+The four empty rows also have local obstructions. On $3.2$ and $3.8$ the
+$(4,6)$ end of a single exposed edge forces a $120^\circ$ sector and a fold
+of cosine $-1/\sqrt3$. At the $(3,4)$ end the two allowed incident sectors
+give oriented determinants $0$ and $-1/\sqrt2$, while convexity requires a
+positive value. On $3.5$ and $3.12$ the finite choices at two and three
+successive exposed edges, respectively, exhaust every continuation.
+
+After scaling, the two $3.7$ types and $3.9$ each have two continuous
+parameters. Layers $3.10$ and $3.11$ each have three. The accompanying
+Cartesian models give the support inequalities for every representative.
+\end{document}

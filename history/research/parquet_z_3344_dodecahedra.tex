@@ -1,0 +1,238 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[letterpaper,margin=.86in]{geometry}
+\usepackage{booktabs,amssymb,microtype}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\title{Cupolas and pentagon openings on belts 194, 199 and 265}
+\begin{document}
+\maketitle
+Write $T,R,D$ for an equilateral triangle, a rectangle and an equiangular
+decagon. A $Z$ has word $(6,6,3,3)$ starting on its short base, with letter
+$j$ denoting angle $\pi-2\pi/j$. Work in the residual pass allowing $Z$,
+$A=(3,6,3,6)$ and the nine constant words. Identify reflected maps.
+Belts 194 and 265 have edge neighbors $(D,R,D,R)$ and $(R,D,R,D)$,
+respectively. At the two long-base endpoints there is one further face
+of angle $60^\circ$. The three first layers on each belt have these two
+faces $T,T$, $T,Z$ and $Z,Z$, in that order and with their prescribed orientations.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Layer&Earlier types&New types&All types\\\midrule
+194.1&23,910&77&23,987\\
+194.2&26,320&64&26,384\\
+194.3&15,520&51&15,571\\
+199.1&923&169&1,092\\
+265.1&26,577&73&26,650\\
+265.2&0&0&0\\
+265.3&26,577&73&26,650\\\bottomrule
+\end{tabular}
+\end{center}
+Belt 194 has 28,557 distinct types, 104 new. Belt 265 has 41,340 distinct
+types, 96 new. The union of these two new sets has size 126. Belt 199 contributes 169 types new to the previous pass, of which 20 also occur on 194 or 265. The union of the three new sets has size 275.
+
+\section{The forced disks}
+In what follows an earlier marking means one on which the completed map
+is already in the pass-$Z$ catalogue preceding $3344$. The previous
+catalogue is checked separately by reading its physical $3344$ markings.
+\begin{lemma}
+Every closure without an earlier marking of $194.1,194.2,194.3$ contains
+a cut pentagonal cupola with the marked $Z$ among its walls and its short-base
+neighbor as crown. On $265.1$ and $265.3$ the long-base rectangle belongs to
+a whole and a cut pentagonal cupola, respectively. Layer $265.2$ is impossible.
+In the five cases the cap can be excised and replaced by its basal decagon.
+\end{lemma}
+\begin{proof}
+Here are the details of the exact finite check, reproducible in
+\texttt{parquet\_z\_3344\_cupola.py}. The initial seven facets have their
+frames fixed by the seed folds. On 194 use the short-base decagon as the
+target crown, a rectangular neighbor of $Z$ as a wall and $Z$ as a flank.
+On $265.3$ the side of the long-base rectangle opposite the seed has a
+unique decagonal continuation. On $265.1$ first take the unique rectangle
+on the exposed sloping side of a flanking triangle, then the unique
+pentagon across the far side of the initial rectangle. Use these crowns,
+long-base rectangles and flanks to propose the other four wall--flank
+pairs by rotations through $72^\circ$ about the crown normal.
+
+The check advances along exposed internal cap seams with a finite
+hinge menu. It tries every admissible whole face word and fold at the seam.
+Each branch is tested for consistent incidences and for nonempty finite
+menus at every exposed edge. An earlier mark can be recognized as soon
+as all its vertex links close. If a branch departs from the proposed cap,
+run the unrestricted continuation search on that branch. With either
+of two seam orders, every departing branch terminates without a new
+closure or a free-fold frontier. The forward order visits respectively
+$173,35,15,8,0,186$ such states on the six rows of the table, of which
+$7,2,0,0,0,6$ stop at an earlier mark. The mixed $265.2$ root already
+has an empty edge menu. Each of the other five inputs yields one complete
+target disk.
+
+The program verifies every internal seam, connectedness, Euler
+characteristic one, and a simple ten-edge boundary. Its oriented rays lie
+in the plane perpendicular to the crown normal and turn consistently
+through $36^\circ$, so positive lengths give a strictly convex planar
+decagon. All rising spokes lie on the cap side, and an exterior spoke
+enters the other side. Each perimeter edge belongs to the boundary of the
+plane section by convex support. The complete closed perimeter must
+therefore be the section boundary on every realization. Cutting there
+retains all the faces on the other side with their original words.
+\end{proof}
+
+\section{Parents for the uncapped types}
+The trivalent layer $30.1$ has neighbors $(R,D,D,D)$ around $Z$. Its
+48,274 unmarked types are the 48,262 ordinary dodecahedral decorations
+and twelve decorations with one modified center.
+\begin{lemma}
+Removing the forced cupola on 265, $194.2$ or $194.3$ leaves a $30.1$
+marking. On $194.1$ one additional shallow rectangular bevel produces
+a $30.1$ or a 265 marking.
+\end{lemma}
+\begin{proof}
+On 265 the cupola occupied the long base. Replacing it by its seat $D_0$
+makes both long-base vertices trivalent. The seed now has layer $30.1$.
+
+On $194.2$ or $194.3$, consider a corner-only $Z$ in the original mark.
+After excision its long base belongs to $D_0$ and one leg to the original
+decagon $D$ on the marked long base. Their common endpoint has star
+$(3,10,10)$. Along the leg let $a=60^\circ$, $b=144^\circ$ and
+let $d$ be its interior dihedral cosine. At this endpoint
+$\cos b=\cos a\cos b+\sin a\sin b\,d$. At the other endpoint $a$
+changes to $120^\circ$. The new gap cosine is zero, hence the gap is
+$90^\circ$. The known sectors leave less than $96^\circ$, forcing one
+rectangle. Across the short base both adjoining face angles stay fixed,
+so the opposite endpoint has gap $144^\circ$ again. Its budget is strictly
+less than $150^\circ$, which precludes two sectors spanning that gap.
+The other leg thus meets a decagon and both short-base vertices are
+trivalent. The remaining acute corner, with $60^\circ$ and $144^\circ$
+already present, can have degree at most four. The $3334$ census has
+no belt with a decagonal sector at its sole quadrivalent vertex. This
+last corner is trivalent too, giving $30.1$.
+
+On $194.1$ the two ends of $D_0\cap D$ have trivalent triangular tips.
+A sufficiently shallow cut bevels this edge. The cutting plane is parallel
+to the edge and perpendicular to the interior bisector in a perpendicular
+section. The setbacks in the two decagons are equal. The incident angles
+are $144^\circ$ in both decagons, so the cut removes an equilateral
+triangle at each tip and the new facet is rectangular. It replaces the two
+triangular tips by $Z$'s without changing any other word. Either new $Z$
+has two trivalent vertices on the short rectangular side and two decagonal
+legs. At each remaining endpoint the gap between the other rays is
+$144^\circ$, as at the former $(3,10,10)$ vertex. There is room for
+one $144^\circ$ sector or a pair of $60^\circ,90^\circ$ sectors in
+either order. If both are single we have $30.1$. A single quadrivalent
+endpoint is excluded by $3334$. With two, direct lookup of the $3344$
+angular census gives exactly belt 265. This only uses necessary angular
+tests, so it covers all choices of lengths.
+\end{proof}
+
+\section{Inverting the moves}
+In the $30.1$ parametrization the three decagons bordering the marked $Z$
+are original panels, the $Z$ is an old vertex facet with one incident
+bevel, and the short rectangle is that bevel. A cupola wing has rectangular
+leg neighbors and cannot give this marking. A diminished-center decagon
+has alternating pentagonal and rectangular contacts, and cannot supply
+one of the three decagons at the mark.
+
+The new seat for 265 is the panel along the long base. Its walls stand
+on a fixed parity of its perimeter: the end of the original vertex facet
+is a vertex chord, and the wall on that chord must be rectangular.
+Thus the triangular (or $Z$) walls stand on old host edges. Any beveled
+edge of this panel prevents attachment. At an endpoint on the panel an
+old decagon, bevel rectangle and $120^\circ$ tip sector already contribute
+$354^\circ$. Replacing the $144^\circ$ base sector by $60^\circ+90^\circ$
+would make the vertex flat. A neighboring occupied seat on a common
+unbeveled edge gives the same obstruction: its walls contribute $150^\circ$
+at the old endpoint, the new seat currently contributes $144^\circ$, and
+the old vertex facet at least $60^\circ$. An adjacent collapsed panel has
+its boundary edges beveled. This recovers precisely the ordinary rule for
+an additional seat. The same argument attaches the cut cupola on $194.2$
+or $194.3$, with its $Z$ flank on the old host edge of the two decagons.
+
+For $194.1$ first erase the auxiliary bevel. On a $30.1$ parent it is the
+identified old host edge. On a 265 parent its short edge still meets the
+original bevel and its two legs meet original host panels: attaching the
+cupola for 265 changes only the long-side contact of the $30.1$ marking.
+For earlier 265 parents the inverse catalogue also verifies their ordinary
+dodecahedral membership. Applying the forced-cap lemma to a 265 face
+with an earlier marking is unnecessary here. On every ordinary shell a
+$265$ face with two decagonal legs has to be an old vertex facet with one
+bevel: an old vertex incident to one collapsed panel and two bevels gives
+the alternating parallelogram, and with two collapsed panels it has at
+most one remaining decagonal neighbor. For an ordinary cupola $Z$ both
+legs are rectangular. These incidences also identify the bevel on the
+earlier maps. Removing it changes only one selected old host edge. The
+two decagons along it determine which phase to attach at $D_0$. Consequently
+all new cases in these two belts occur on ordinary dodecahedral shells or on
+shells with one of the original modified centers.
+
+A reproducible inverse lists the selected edges and collapsed panels,
+the seats and their whole/cut choices modulo all 120 host symmetries.
+At an old vertex with $k$ incident selected edges and $d$ incident
+collapsed panels the face has $3+k-d$ sides, so exclude $k-d=2$.
+Also exclude $k=1$ at any vertex off all seats and collapsed panels:
+it already gives a trivalent $30.1$ face. A replacement at a deep center
+does not affect this vertex. The script also admits every eligible
+single modified center, an upper bound containing the twelve required
+parent cases and their inverses. This leaves 227 ordinary recipes,
+or 281 distinct maps when the single modified centers are included.
+Reading all faces, excluding prior hashes, and keeping belts 194 or 265
+gives exactly 126. Of these 123 are ordinary and three have a modified
+center. Each of the 126 complete angular maps was independently rebuilt
+as an exact support-plane polyhedron and checked for all its face angles
+and strict convex support. The certificates contain the recipe and every
+$3344$ marking on each unmarked type.
+
+\section{The two pentagons on layer 199.1}
+On $199.1$ the edge neighbors of $Z$ are $(D,R,R,R)$. Each of its
+acute corners meets a corner-only equiangular pentagon $P$, with local
+sectors $(3,4,5,4)$. Complete all vertex links on both pentagons by taking
+every permitted option on an exposed edge incident to either ring. Discard
+earlier markings once certified and check for empty menus even on exposed
+edges elsewhere. In the two tie orders the search visits 837 and 809 states,
+respectively, and gives 77 oriented rings in each. Exactly 32 have two
+pentagons surrounded by rectangles, 24 have one, and 21 have neither.
+
+If $P$ has five rectangular side neighbors, all five opposite sectors are
+$60^\circ$. Translate its support a sufficiently small distance inward,
+below the height gap to the next vertex. At every corner of $P$, both
+outgoing unit rays of the opposite facet have the same strictly negative
+component along the outward normal of $P$. The translation therefore
+removes an equilateral triangle at that corner of the opposite facet.
+The intersection direction of the opposite and translated planes makes
+a $36^\circ$ turn with each of the two neighboring sides of the new
+section. All five of these checks use the actual exact frames of every
+completed rectangular ring, so they hold on every representative.
+
+The translated $P$ is a decagon. The opposite facets, which are
+distinct by convexity, each replace one $3$ by $6,6$. This operation
+takes $T$ to $Z$ and $Z$ or $A$ to $B$. Other faces keep their words,
+and the other corner-only pentagon is disjoint from $P$. The marked $Z$
+becomes a $B$ with a single quadrivalent acute vertex, with neighbors
+$R,D,R,D,R$ and a pentagon opposite at that vertex. This is precisely
+pass-B belt Q25.
+
+The Q25 parent theorem identifies every such parent as a decorated
+dodecahedral map with at most two modified centers. Here the marked
+$B$ is an original vertex face and both its decagonal neighbors are
+original host panels. Indeed a cupola crown meets only its walls and
+a diminished-center decagon has external contacts only with pentagons
+and rectangles. On the decagon corresponding to the translated $P$,
+the side abutting $B$ is an old vertex chord. Thus the five rectangular
+neighbors specified by the ring occupy old host edges. They are host
+bevels: an ordinary adjacent cupola would put a $T$ or $Z$ along that
+edge, and an adjacent modified center requires this panel to be deep.
+Collapsing the five intervening chords recovers the marked child and
+amounts to designating that panel as collapsed in the dodecahedral recipe.
+
+For the remaining 21 rings, unrestricted exterior gluing up to earlier
+marks terminates on every branch in both orders. The 4,606 and 5,010
+visited states produce the same 60 distinct unmarked maps, all contained
+in the family just constructed. Thus every new closure is covered.
+
+Allowing up to two nonadjacent eligible modified centers in the Boolean
+census gives 305 distinct candidate shell maps before reading marks. Of
+these, 169 new types carry $199.1$, with 106 ordinary shells, 51 with
+one modified center and twelve with two. Across all three belts, exact
+coordinates verify every one of the 275 distinct types. The certificates
+\texttt{parquet-z-3344-dodecahedra-all.json} and
+\texttt{parquet-z-3344-pentagons.json} record the family and the direct
+double-exceptional searches.
+\end{document}

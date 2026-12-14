@@ -1,0 +1,173 @@
+\section*{One marked end and one unmarked end}
+
+\noindent\textbf{Mixed-end lemma.}
+A three-rectangle strip cannot have a short base at one end
+and two five-valent tips at the other.
+
+\begin{proof}
+Assume the contrary. The pentagon lemma excludes $E$ at all
+four remote triangle tips, so $26<\lambda<36.4$. Use the notation of the terminal-face lemma,
+with $M$ the marked trapezoid. On one rim $e$ is the marked
+terminal tip, $n$ the remote vertex of its flank triangle,
+$n'$ its counterpart at the unmarked end, and $z$ the vertex
+between $n,n'$ on the middle pentagon. Let $g,g'$ be the folds
+on $nz,n'z$. At $e$ the sectors in order are the rectangle,
+the flank triangle, an acute sector of a face $F$, and the
+obtuse sector of $M$. Let $v$ be the endpoint on the long base
+of the leg from $e$. Write $a$ for the fold on $ev$. Thus
+\[
+  \theta=Q_{4354}(\lambda),\qquad q=Q_{4336}(\lambda),
+  \qquad a>45 ,
+\]
+where $q$ is on $en$ and $a$ is opposite $\lambda$ in the
+same four-sector link. All calculations below involve just
+the one parameter $\lambda$. We give the details of the
+interval verification at the end.
+
+\subsection*{From the middle pentagon to the long base}
+The links at $n,n'$ are among $C,H,G$. At the unmarked end
+the fold corresponding to $q$ is strictly greater than $q$,
+by $h_R(\lambda,q)=-1/2$ and the strict lower bound in the
+strip lemma. Thus $n$ cannot be $C$, which gives the largest
+possible value $Q_{5363}(\theta)$. Also
+$q\ge Q_{5336}(\theta)$ forces $\lambda<32$, by the comparison
+at $32$ and monotonicity.
+
+If $\lambda\ge31.715$, then $g'>33.23$ by the two transfers
+or by $J(\theta,33.23)<-1/2$. Hence $g$ cannot exceed $42$.
+Indeed at $z$ the transfers $Q^-_{5363},Q^-_{5353},Q^-_{5633}$
+at $42$ are below $33.2$. For $G$ use
+$J(g,g')>1/2+z(g')$ for $g\ge42$, $33.23\le g'\le Y$,
+by the same four-corner test as in the terminal-face lemma.
+Here $z(t)=b/2-s d_5\cos t$. This excludes $H$ at $n$,
+since the equality $q=Q_{5336}(\theta)$ requires
+$\lambda>31.715$, then $Q^-_{5336}(\theta)>42$.
+
+Thus $n$ has link $G$. Write its folds as
+$\theta,q,m,h,g$ around the sectors $53333$, the first fold
+being between $5,3$. The edge of fold $m$ is the next side
+of $F$ at $n$. Let $N$ be its other incident face.
+Here $m<27$ by the bound $m<h_0(\theta)$ in \emph{Local tools}.
+
+The two acute corners $e,n$ of $F$ force a triangle or a
+trapezoid with long base $en$. In the latter case $v$ has
+an obtuse sector of $F$ adjoining the acute sector of $M$
+at fold $a>45$, forcing $6353$. The fold on the short base
+of $F$ is $Q^-_{6353}(a)<22$. At its other end both incident
+edges of $F$ are off pentagons, so the link is again $6353$.
+This requires $m>Q^-_{6353}(22)>27$, impossible.
+Both short-base vertices here lie off rectangles. Indeed $v$
+is beyond the rim plane by half the leg length measured along
+the generator, and the short base goes farther in the direction
+of $en$.
+
+Consequently $F$ is the triangle $env$. At $v$ the two sides
+of $F$ are off pentagons, with folds $a,m$. The interval
+verification gives
+\[
+      K(a,m)<-1/2
+\]
+whenever the preceding restrictions hold. Thus $v$ is not an
+apex. The edge of fold $a$ separates two acute sectors, and
+$F$ is acute between two edges off pentagons. This leaves $H$
+or $G$. In $G$ the fold $a$ cannot be the middle off-pentagon
+fold since that is below $X$. Thus in either case the long base
+of $M$ is on a pentagon $S$.
+
+\subsection*{A forced corner on the next pentagon}
+Starting at $v$ away from the long base, write $s_1$ for the
+next vertex of $S$. Let $W$ be the other face along $vs_1$.
+At $v$ the sectors are $M,F,N,W,S$ in that order if the
+link is $G$. If it is $H$, then $N=W$ with angle $120$ there.
+Split this sector into two equal parts with fold zero.
+The resulting list of folds in both cases is $a,m,j,p,r$
+on $33335$, starting between $M,F$. Thus $p$ is on $vs_1$.
+The interval calculation gives
+\[
+                 41<p<62,\qquad 0\le j<21 .
+\]
+These conclusions apply at both ends of the long base.
+The other vertices of $S$ are off rectangles, since any
+rectangle vertex in its supporting plane would place a
+whole generator in $S$, giving parallel sides of a pentagon.
+
+At least one of the two vertices like $s_1$ has link $D$.
+Indeed at any other such vertex the next pentagon fold is
+either mixed and below $23.5$, or shared with another pentagon
+and below $52$. For mixed folds use $Q^-_{5363}(41)$,
+$Q^-_{5633}(41)$ and the four-corner inequality
+$J(t,r)>1/2+z(r)$ on $[41,94]\times[23.5,Y]$.
+For shared folds use $Q^-_{5335}(41)$ and the trivalent $556$.
+At the opposite vertex of $S$ two such mixed folds violate
+$J(23.5,23.5)<-1/2$, and two shared ones require $555$ with
+fold above $52$. With one of each, the shared side either
+joins two $E$ links or two $556$ links. Indeed the two
+remaining acute sectors at $E$ span strictly less than the
+$120$ of $556$. In either case the other mixed fold repeats
+the incoming value above $41$, a contradiction.
+
+\subsection*{Returning to the middle pentagon}
+Choose the rim on which $s_1$ has link $D$. Along the next
+side $s_1k$ of $W$ the fold is $f_1=D(p)<34.1$ and that
+side borders a pentagon. Thus $W$ is acute at $k$, since
+$f_1<Y$. A vertex with both $5,6$ would be off rectangles
+by the strip and terminal-face lemmas. If $N=W$, the face
+would have three acute corners $n,s_1,k$ as well as an
+obtuse one at $v$, impossible. Even if $n=k$ it would be
+a triangle with an obtuse corner. Hence $v$ has link $G$
+and $W$ is the triangle $vs_1k$, with three acute corners.
+In particular $k$ lies beyond the rim, since the component
+of the unit ray $vk$ along the outward generator is $-z(p)>0$.
+
+At $k$ the mixed edge of fold $f_1$ is followed in $W$ by
+the edge $kv$ of fold $j$. The links $C,E$ require $j>21$
+and $D$ would put a pentagon on $kv$. Thus $H,G$ are the
+only possibilities and $N$ is acute at $k$. Having three
+acute corners $n,v,k$, it is a triangle. At $k$ the fold on
+$kn$ must agree with $h$ from $n$. At $H$ the fold there
+would exceed $h$ by the interval check. At $G$ agreement
+requires
+\[
+ 28.69<\lambda<28.70,\qquad 31<g<32,\qquad 13<i<14 ,
+\]
+where $i$ follows the fold $h$ at $k$.
+
+The face along $kn,nz$ now has acute corners at $k,n,z$,
+the last since $g<Y$. Hence it is the triangle $knz$,
+and at $z$ the fold on $zk$ is $i$. At $z$ the transfers
+$Q_{5363}(g),Q_{5335}(g)$ exceed $14$ and
+$Q_{5336}(g)<13$, while $zk$ is off pentagons. This forces
+$G$ there. Its first two folds $g,i$ give $g'<23$ by the
+last interval check, contrary to $g'>27$.
+
+\subsection*{One-parameter verification}
+The program \texttt{marked.py} bisects $[26,32]$ using Arb
+arithmetic. Each five-ray calculation is the same. Given the
+folds between sectors one and two, then two and three,
+form the four unit rays $w,x,y,z_0$ bounding the three sectors.
+The last ray has dot products $c_5,c_4$ with $w,z_0$,
+where $c_i$ is the cosine of sector $i$. With $t=w\cdot z_0$
+it equals
+\[
+ \frac{(c_5-c_4t)w+(c_4-c_5t)z_0+
+ \sqrt{(1-c_5^2)(1-c_4^2)-(t-c_4c_5)^2}\,(w\times z_0)}
+ {1-t^2}.
+\]
+The sign puts it on the other side of the diagonal from
+$x,y$. We keep the zero-fold possibility at $v$.
+The calls in order use the following sectors and folds.
+\[
+\begin{array}{c|c|cc|ccc}
+  & &\multicolumn{2}{c|}{\text{given}}&
+      \multicolumn{3}{c}{\text{obtained}}\\
+ n&53333&\theta&q&m&h&g\\
+ v&33335&a&m&j&p&r\\
+ k&53333&f_1&j&h_k&i&*\\
+ z&53333&g&i&*&*&g'
+\end{array}
+\]
+Before using $i$ we require overlapping enclosures for $h_k,h$.
+For each interval the program either rules out a link,
+finds a failed necessary condition or splits the interval.
+It finishes with no unresolved intervals.
+\end{proof}

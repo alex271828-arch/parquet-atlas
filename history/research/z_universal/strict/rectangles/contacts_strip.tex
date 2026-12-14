@@ -1,0 +1,234 @@
+\section*{The four terminal triangles}
+
+\noindent\textbf{Strip lemma.}
+Under the hypotheses of the point-contact lemma suppose the strip
+has $m\ge2$ rectangles. Then $m$ is odd, $m\ge3$,
+and $\lambda< L=\arccos(1/\sqrt3)$. At either terminal
+$o,e,e',o'$ the faces across $oe$ and $o'e'$ are triangles.
+
+\begin{proof}
+Set $s=\sin60$, $d_5=\sin108$, $b=\cos108$.
+The shared sides and the terminal sides $ee'$ are equal and parallel.
+Let $w$ be a unit vector parallel to them. The two rims lie in
+planes perpendicular to $w$. At each ordinary vertex of a rim the
+two neighboring sectors outside the rectangles are $3$ and $5$.
+The ordinary equations propagate
+\[
+ x=s\cos\lambda=d_5\cos\eta,\qquad
+ \theta=Q_{4354}(\lambda),\qquad H=b/2+s d_5\cos\theta .
+\]
+Here $Q_{ijkl}(a)$ is the next fold, between $j,k$, in the
+quadrilateral link with sectors $i,j,k,l$ and fold $a$ between $i,j$.
+Write $Q^-_{ijkl}(a)$ for the preceding fold between $l,i$.
+We use the decreasing adjacent transfers and the bounds of
+\emph{Local tools} from the rectangle-free argument.
+The file \texttt{contacts\_strip.py} checks the numerical inequalities.
+
+Let $F$ border a rim edge with an ordinary endpoint $o$. The other
+edge of $F$ from $o$ points beyond that rim plane with normal
+component $x>0$ by the ordinary equations. Thus all vertices of $F$
+off the rim edge lie strictly beyond the rim plane. Indeed the
+intersection of these two planes is the line of the rim edge
+and $F$ lies on one side of it. In particular none of these vertices
+is on any rectangle.
+
+Here are two bounds at a tip $e$ where the flank face $F$
+is acute both at $o$ and at $e$. Let $r$ be the fold along
+the next side of $F$ at $e$. Then
+\[
+ \lambda\ge L\ \Longrightarrow\ r<45,\qquad
+ \lambda\le10.813\ \Longrightarrow\ r>59.
+ \tag{1}
+\]
+Indeed for a four-sector link, the possible transfers are
+$Q_{4363},Q_{4336},Q_{4335},Q_{4353}$. Their values at $L$
+are respectively below $39,1,15,45$ and all exceed $59$ at
+$10.813$. In the last case $Q_{4353}(10.813)>97$.
+
+For the remaining link $43333$, call the unit edge rays
+$v_0,\ldots,v_4$, with the rectangle between $v_0,v_1$ and
+$F$ between $v_1,v_2$. Directly,
+\[
+ -\tfrac12<v_0\cdot v_3
+  =h_R(\lambda,r)=-x(1+\cos r)/2+s\sin\lambda\sin r
+  <\tfrac12-x .
+\]
+The lower bound uses the two remaining sectors. For the upper
+bound $v_2+v_4-v_3$ is the inward angle bisector in the tangent
+plane at $v_3$, with positive scalar product against $v_0$.
+Strict support implies $\partial_r h_R>0$ at the realized fold
+(the derivative, up to a positive factor, is
+$v_0\cdot(v_2\times v_3)$ in positive orientation).
+Since the derivative has only one zero in $(0,180)$, $h_R$
+is increasing up to that fold. For $\lambda\ge L$,
+\[
+ h_R(\lambda,45)+x
+   =x(1-\cos45)/2+s\sin\lambda\sin45>1/2.
+\]
+For $\lambda\le10.813$ and $r\le59$ we have
+$h_R(\lambda,r)\le h_R(10.813,59)<-1/2$. This proves (1).
+
+\subsection*{Excluding $\lambda\ge L$}
+Here $\theta<8.66$ and $H>1/2$. On either rim, pentagons
+alternate with acute neighbors at the ordinary junctions.
+An acute neighbor between two ordinary vertices is impossible.
+A triangle would require $1-2H^2$ equal to $1/2$ or $1$ at
+its opposite vertex, and a long base of $Z$ would require
+$-H\ge-1/2$ at its far leg ends. Thus some terminal flank
+$oe$ borders a face $F$ acute at $o$.
+
+Let $on$ be its side on the neighboring pentagon. The sector
+of $F$ at $n$ is acute since $\theta<Y=37.377\ldots$.
+Hence $F$ is a triangle or a trapezoid with long base $on$.
+Write $q$ for the next fold in $F$ at $n$. At this ordinary
+vertex off rectangles, the possible transfers are
+$Q_{5363},Q_{5336},Q_{5335},Q_{5353}$, or the five-ray
+link $53333$. The four transfers all exceed $50$ at $8.66$,
+and the last of the four exceeds $113$. The five-ray case
+has $q>Q_{5336}(\theta)$ by \emph{Local tools}. Hence $q>50$.
+
+For a triangle $r=q$, contradicting (1). For a trapezoid
+$one^*e$ the short side $e^*e$ has fold $r$. At $e$ the
+possible stars are $466,465,4633$, giving respectively
+$r=\arccos(1/3)$, $r=\arccos(-b/(2s d_5))$, or
+$r=Q_{4633}(\lambda)>Q_{4633}(90)>35$.
+At $e^*$, the edge $ne^*$ cannot be on a pentagon. That
+would give $q=Q_{5353}(\theta)>113$ at $n$, whereas a
+$5|6$ fold at an ordinary vertex off rectangles is below $94$
+by the trivalent formulas and \emph{Local tools}. Among the
+ordinary links containing $6$, a $6|6$ fold is $X=41.810\ldots$
+and the $6|3$ fold of $5633$ is less than $X$. This leaves
+only $6353$ at $e^*$, giving $r=Q^-_{6353}(q)<Q^-_{6353}(50)<19$,
+a contradiction.
+
+\subsection*{Excluding trapezoids on the terminal flanks}
+We now have $x>1/2$. Across the rectangle and the flank face
+at $e$ the outer rays have scalar product $-x$, since
+$\sin60=\sin120$. Their separation exceeds $120$. If the
+flank sector there were $5$ or $6$, the remaining sectors
+would span at most $120$. Thus the flank is acute at both ends.
+Alternation along each rim now gives odd $m\ge3$.
+
+Suppose $F$ is a trapezoid $one^*e$, this time with long
+base $oe$. At $n$ we have a $5|6$ fold $\theta\ge Y$,
+so $\lambda<10.813$. Also
+\[
+ \theta<Q_{4354}(0)=\arccos(-3b/(2s d_5))<55.76 ,
+\]
+where the first transfer at zero is its limiting value.
+The middle quantity is the $5|6$ fold at $556$, excluding
+that star at $n$. Thus $n$ has star $566$ or $5633$,
+and the fold $q$ on $ne^*$ equals $X$ or
+$Q_{5633}(\theta)>Q_{5633}(55.76)>18$.
+At $e^*$ neither incident trapezoid edge is on a pentagon.
+For $ne^*$ this follows from the star at $n$, and for $ee^*$
+it follows because $4353$ at $e$ would give $r>97$, impossible
+for $5|6$ at $e^*$. Thus $e^*$ has link $6353$ and
+$r=Q^-_{6353}(q)<Q^-_{6353}(18)<53$, contradicting (1).
+\end{proof}
+
+\section*{The middle pentagon and the sharp lower bound}
+
+\noindent\textbf{Pentagon lemma.}
+Suppose $m\ge2$. Then $m=3$ and $\lambda\ge X/2$.
+If at least one remote vertex $n$ of a terminal triangle $oen$
+has link $E=5335$, then $\lambda=X/2$, all four vertices $n$
+have link $E$, and both terminal sides are short bases of $Z$.
+At every terminal tip the sectors are $4,3,3,6$, starting at
+the rectangle and proceeding through its flank triangle.
+
+\begin{proof}
+Write $q$ for the fold on $en$. The ordinary link at $n$ has
+two consecutive sectors $5,3$ meeting at fold $\theta$.
+Its possibilities are $C=5363,H=5336,D=5353,E=5335,G=53333$.
+We use $H$ here as a link name only.
+
+\subsection*{The transfer at $E$}
+At $E$ we claim that $q=2\lambda$ exactly.
+Let $t,w$ be the unit rays between the two acute sectors and
+the two pentagon sectors respectively. Let $u,v$ be the other
+two rays. Then
+\[
+  t\cdot w=\cos\beta,\quad
+  t\cdot u=t\cdot v=1/2,\quad
+  w\cdot u=w\cdot v=b,\quad
+  u\cdot v=(1-3\cos q)/4 .
+\]
+The first identity uses the two sectors $5,3$ and fold $\theta$,
+as at the ordinary shared side. Since $u-v$ is perpendicular to
+$t,w$ and $u+v$, the midpoint $(u+v)/2$ lies in the plane of
+$t,w$. Its component perpendicular to $t$ has length $s\sin(q/2)$.
+Consequently
+\[
+   |b-\tfrac12\cos\beta|=s\sin(q/2)\sin\beta .
+\]
+But at the shared side the projected ray between $3,5$ has
+components $1/2$ along the acute rim edge and $s\sin\lambda$
+perpendicular to it toward the other rim edge. Its dot product
+with the latter is $b$, giving
+$b-\tfrac12\cos\beta=s\sin\lambda\sin\beta$.
+This proves the claim.
+
+\subsection*{The gap before the other links}
+Put $t_0=Q_{4354}(26)\in(21,22)$. For $\lambda\le26$,
+$\theta\ge t_0$. At $C,H,G$ we have $q<33$. Indeed
+$Q_{5363}(t_0)<33$ and $Q_{5336}(t_0)<33$.
+At $G$ use $q<Q_{5363}(\theta)$ for $\theta\le Y$,
+and $q<21.626$ for $\theta\ge Y$, by \emph{Local tools}.
+At $D$ the edge $en$ borders a pentagon and
+$q\le Q_{5353}(t_0)<62$, whereas $e$ would have link $4353$
+and $q\ge Q_{4353}(26)>71$.
+
+In the other cases the edge $en$ is off pentagons.
+At $e$ the link $4363$ gives $q\ge Q_{4363}(26)>57$.
+The remaining links $4336,4335,43333$ require
+$h_R(\lambda,q)\ge-1/2$, with equality only at $4336$.
+Since $h_R(26,33)<-1/2$ and $h_R$ increases in both arguments
+in this range, $q>33$ in every case.
+Thus $\lambda\le26$ forces $E$ at every $n$.
+
+For $\lambda\le X/2$ we then have $q=2\lambda\le X<42$,
+excluding $4363$. Now
+\[
+ -\tfrac12\le h_R(\lambda,2\lambda)=2x-4x^3,\qquad
+ x=s\cos\lambda\ge s\cos(X/2)=(1+\sqrt5)/4 .
+\]
+The cubic decreases from $-1/2$ on this interval. Thus
+$\lambda\ge X/2$, and at equality all four tips have link
+$4336$. Both ends of the face against each $ee'$ are then
+obtuse, as asserted.
+
+Since $X/2>20$, we have $\theta<Q_{4354}(20)<27$ and
+$b/2+s d_5\cos\theta>1/2$. An acute face between two
+ordinary vertices of a rim is therefore impossible by the
+same triangle and trapezoid tests as in the strip lemma.
+Alternation and the two terminal triangles give $m=3$.
+
+\subsection*{One $E$ forces equality}
+On the pentagon against the middle rectangle let $n,n'$
+be the remote vertices of its two neighboring flank triangles
+and $z$ its vertex opposite the rectangle side.
+Suppose $n$ has link $E$ and $\lambda>X/2$. The fold $p$
+on $nz$ satisfies
+\[
+ b^2-d_5^2\cos p=(1-3\cos(2\lambda))/4>b .
+\]
+At $z$ two pentagons meet, ruling out $555$ and $556$,
+which would give $b$ and $-1/2$ respectively. Thus $z$ itself
+has link $E$. The same identity fixes its $3|3$ fold at
+$2\lambda$, and the other two folds at $\theta$ by uniqueness
+in a four-sector link. In particular $zn'$ borders an acute
+sector at $z$, so $n'$ cannot have link $E$. Hence $\lambda>26$.
+
+Both edges of the middle pentagon at $n'$ have fold
+$\theta<t_0<22<Y$ and therefore both adjoining sectors there
+are acute. The scalar product of the outer rays across
+$3,5,3$ is
+\[
+ J(\theta,\theta)=b/4-d_5s\cos\theta
+      -3b\cos^2\theta/4+3\sin^2\theta/4
+ < J(22,22)<-1/2 .
+\]
+The expression increases up to $22$ by differentiation.
+The remaining sectors span at most $120$, a contradiction.
+\end{proof}

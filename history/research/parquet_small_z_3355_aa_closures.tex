@@ -1,0 +1,68 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=.86in]{geometry}
+\usepackage{booktabs,microtype}
+\title{The last pairing on belt \(3355.22\)}
+\date{}
+\begin{document}
+\maketitle
+\noindent
+On the face budget \(3^3,4^4,5^5,(3,6,3,6),Z=(6,6,3,3)\), no convex
+parquet polyhedron contains two \(Z\)-faces sharing a short base with
+first-layer word \(A=\texttt{85050000}\) on both faces. Together with
+the earlier \(AC\) and \(CC\) exclusions, where \(C=\texttt{85150000}\),
+this completes the enumeration of pattern \(3355\) on this budget.
+
+\section*{From the marked patch to closed maps}
+The paired marking prescribes a 14-face disk with 16 vertices and a
+ten-edge rim. The incidence and curvature bounds allow its complement
+at most 44 interior vertices and 76 facets. At each stage the disk
+enumerator chooses an exposed edge, attaches every possible incident
+face word, and enumerates its cyclic contacts with the rim. These
+contacts determine the smaller disks still to fill. This procedure
+allows the side lengths of all faces to vary.
+
+Of the 275 original five-face prefixes, 35 already had complete
+records. These were replayed against their archived outputs. All 240
+previously open prefixes now have full-bound exhaustion records.
+The seed has four symmetries, including reflection and exchange of the
+two marked faces. Each of the two seed pentagons has one far edge whose
+dihedral can be read from either wing. Both comparisons must hold for
+the same two wing folds. This test alone excludes 3,917 of the 29,433
+nine-face prefixes surveyed, before filling their complements.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Previously open prefixes & 240\\
+Prefixes yielding a terminal marked disk after pruning & 18\\
+Distinct terminal marked disks & 69\\
+Distinct maps admitting positive shared lengths, up to reflection & 66\\
+Convex PP types with the paired marking & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The count uses one exhaustive traversal per prefix. Of the 66 maps, 40
+fail the spherical link, Gram or fold equations. Six have intrinsic
+metrics incompatible with the proposed facets. Fourteen coincide with
+previously excluded maps and six others contain the excluded \(CC\) pair.
+
+\section*{A map with fifteen flat seams}
+One candidate has 44 proposed faces and positive shared edge lengths.
+An exact model of its intrinsic surface has 36 vertices in an affine
+frame with coordinates and positive definite Gram matrix over
+\(\mathbb Q(\sqrt5)\). Checking the corner angles, supporting planes, and
+planar subdivisions gives 29 maximal facets. Nine pairs of triangles
+merge into rhombi, and six triangle--trapezoid pairs merge into pentagons
+of type \((3,6,6,6,6)\). Thus all fifteen marked seams are flat.
+If the proposed map admitted a convex realization with all its seams
+genuine, positive-length transfer would give one for this same metric.
+Alexandrov uniqueness excludes it. This exclusion consequently applies
+throughout the positive length cone.
+
+\section*{Catalogue consequence}
+Belt \(3355.22\) occurs on four types. Together they have 25 physical
+\(A\) markings, each opposite \(3344.213/\texttt{855531}\).
+Over all belts of pattern \(3355\) the catalogue contains
+2,261 distinct types up to reflection. The remaining patterns for
+additional reduced-budget \(Z\) types are \(4444,4445,4455\).
+\end{document}

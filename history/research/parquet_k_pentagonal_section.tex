@@ -1,0 +1,43 @@
+\section{The trivalent belt with pentagonal panels}
+At each of the two consecutive \(120^\circ\) corners of \(K\), both other
+sectors have angle \(108^\circ\). The three panels across the edges
+incident to these two corners are consequently equiangular pentagons:
+all residual words containing a label 5 are constant. Consider the middle
+pentagon, on the edge joining the two corners.
+
+At the far end of either of its spokes the angle between the free rays
+of the two pentagons is again \(120^\circ\), since the spoke dihedral and
+the two \(108^\circ\) sectors are the same at either end. The remaining
+angular budget is strictly less than \(144^\circ\). Two sectors could
+only be \(60^\circ,60^\circ\), which attain the end-ray distance only if
+coplanar. Hence one \(120^\circ\) sector closes this link. Along either
+edge from a spoke tip to the remaining vertex of the middle pentagon,
+the dihedral cosine is therefore the same quantity
+\[
+ x=\frac{\cos108^\circ-
+       \cos108^\circ\cos120^\circ}{\sin108^\circ\sin120^\circ}.
+\]
+
+The test \texttt{parquet\_eleven\_55\_links.py}, applied with the pair
+\((6,6)\), is precisely this local configuration. Here is the last step
+of its obstruction. At the remaining pentagon vertex, the two flanking
+sectors have labels adjacent to 6 in a residual face word, hence in
+\(\{3,6,12\}\). The two known folds \(x\) determine the gap between
+the outer rays. For the pair \((3,6)\) this gap is between \(48^\circ\)
+and \(49^\circ\), and the budget permits at most one more sector.
+Pairs \((3,12)\), \((6,6)\), or coordinatewise larger have insufficient
+budget even for one \(60^\circ\) sector; in the positive-budget cases
+their end rays are distinct. The only remaining pair is \((3,3)\).
+Its gap lies strictly between \(87^\circ\) and \(88^\circ\), so it
+requires two further \(60^\circ\) sectors.
+
+In the resulting putative spherical pentagon, the diagonal joining
+the ends of the gap splits one of its interior angles into two angles
+\(A,B\). The cosine law gives
+\[
+ \sin60^\circ\sqrt{1-G^2}\,(\cos A+\cos B)
+    =\frac{15-7\sqrt5}{4}<0,\qquad
+ G=\frac{5\sqrt5-11}{4},
+\]
+where \(G\) is the cosine of the gap. Thus \(A+B>180^\circ\), violating
+convexity. This excludes this entire belt independently of side lengths.

@@ -1,0 +1,43 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\newtheorem{proposition}{Proposition}
+\newcommand{\dg}{^\circ}
+\title{The second trapezoid along an adjacent-contact bridge}
+\author{}\date{}
+\begin{document}
+\maketitle
+Use the setup and the notation $k,e,b,d,r,x$ of the adjacent-contact bridge. In the four-valent short-end branch take a second trapezoid whose long base is the short base of the first. This note analyzes that choice independently of the exclusion of the triangle alternative. At the left end $u'$ of the shared base the second trapezoid has a side of unit direction $r$, directed to the next short-base endpoint $w$. The outward ray on the outer pentagon at $u'$ has unit direction $d$, and the face $G$ between $r,d$ contributes $60\dg$. The next outer-pentagon direction after $d$ is $h=2kd-b$. Normalize $e$ to point along each base from left to right. Then $r\cdot e=1/2$, $d\cdot e=x$, and $r\cdot d=1/2$. Reflection across a plane perpendicular to $e$ negates the first coordinate of a direction; denote it by a bar. The right-side directions are the reflections. Write $w'$ for the right endpoint. Even when the two outer pentagons have unequal side lengths, these directions at the two ends still agree up to reflection.
+
+\begin{proposition}
+Let $J$ be the facet across the second trapezoid's short side $ww'$. If the flank $G$ is obtuse at $w$ on either side, both flanks are obtuse there and both are trapezoids with a leg on the preceding flank edge. Both endpoints $w,w'$ are trivalent. Either $J$ is rectangular and $x=0$, or $J$ is pentagonal and $x=-k$.
+\end{proposition}
+\begin{proof}
+At $w$ the second trapezoid gives $120\dg$ and the obtuse flank gives another $120\dg$. The angular total must be $330\dg$ off the pentagons or $348\dg$ at a singly pentagonal vertex. Hence the third sector is occupied by a single rectangle or pentagon. The outgoing flank ray from $w$ on $G$ is $d$: it makes $120\dg$ with $-r$ and points to the interior side of this line. Thus the angle of $J$ at $w$ is $\arccos x$, giving the two discrete values. In particular its right-side ray is $\bar d$, by the constant angle of $J$ and coincidence of the plane along $ww'$.
+
+At either value of $x$ the bridge formulas give $r\cdot h<-1/2$; the attached dyadic certificate verifies respectively a value between $-0.668$ and $-0.667$, and between $-0.653$ and $-0.652$. If an obtuse flank is a parallelogram, or if an acute flank at $w$ is a trapezoid, its other endpoint on the outer pentagon has flank angle $120\dg$. From that endpoint its flank ray is parallel to $r$, in the positive direction. The remaining corners there have total $120\dg$, while the separating angle of $r,h$ exceeds $120\dg$. Thus the obtuse flank must be trapezoidal and an acute flank must be triangular.
+
+Suppose the other flank were such a triangle, using the reflected construction there. At its short-end vertex the remaining gap between the outward flank ray $p=d-r$ and the $J$ ray $d$ is a single $60\dg$ sector. Indeed the other known corners are $120\dg$, $60\dg$ and either $90\dg$ or $108\dg$. For the rectangular case a further pentagon would leave $30\dg$ unfilled, so that vertex is ordinary. At the triangle's vertex on the outer pentagon, the newly inserted face is acute or obtuse. In the acute case its next ray is $d-p=r$; with the two known $60\dg$ corners the remaining directions have angular gap at most $120\dg$, contrary to $r\cdot h<-1/2$. In the obtuse case its next ray is $d$; the remaining single $60\dg$ requires $d\cdot h=1/2$, contrary to $d\cdot h=k$. This proves the assertion.
+\end{proof}
+
+\begin{proposition}
+The facet across $ww'$ cannot be a triangle. If both flank angles at $w,w'$ are acute, the possibilities for $J$ are a rectangle, a pentagon, or another trapezoid with its long side $ww'$.
+\end{proposition}
+\begin{proof}
+In the proposed triangular case the preceding proposition forces both flanks acute. A flank at $w$ has outward ray $p=d-r$. Let $t$ be the next side ray of the proposed triangle at $w$. It has $t_x=1/2$. The remaining angle at $w$, after $120\dg,60\dg,60\dg$, is filled by one rectangle or pentagon. At $w'$ the same choice is forced because the two ray pairs $(p,t)$ are reflected and their dot products agree. Two distinct pentagonal flanks would meet at the apex of this new triangle, adding a forbidden repeated pentagon incidence. A single pentagonal flank could not contain two sides of the triangle. Thus both flanks of the new triangle are rectangles and $p\cdot t=0$.
+
+At its apex they contribute $90\dg$ each alongside $60\dg$ from the triangle. One remaining sector is therefore either a rectangle or a pentagon. Its sides are parallel to $p$ and $\bar p$ in the positive directions. Their dot product equals $1-2(x-1/2)^2$ and must equal $0$ or $-k$. The two rectangular flank planes are reflected, distinct, and intersect at the apex, forcing the left outgoing direction $p$ to have nonpositive first coordinate. Therefore
+\[
+ x=\tfrac12-1/\sqrt2\quad\hbox{or}\quad x=-k .
+\]
+For both values $r\cdot h<-1/2$. Each preceding flank ($G$ and its right-side counterpart) must consequently be triangular, since the outcome with $G$ trapezoidal was excluded by the same outer-pentagon short-end condition in the first proof. At the third vertex of $G$, now on the outer pentagon, the incident angles of $108\dg,60\dg,90\dg$ leave exactly one right angle, so $t\cdot h=0$.
+
+This is impossible. With $P=p_{yz}$, $B=1-p_x^2$, let
+\[
+ a=-p_x/(2B),\qquad c=\sqrt{3/(4B)-a^2}.
+\]
+The only possibilities for $t$ are $t_x=1/2$, $t_{yz}=aP\pm c(-P_z,P_y)$. The exact interval calculation gives $t\cdot h$ in $(0.219,0.221)$ or $(-0.105,-0.103)$ for the first value of $x$, and in $(0.246,0.248)$ or $(0.004,0.006)$ for the second. The check uses 80-bit outward dyadic intervals and compares each expression directly with zero.
+
+For acute flanks, an obtuse corner of $J$ would make the known angles $120\dg,60\dg,120\dg$, leaving either $30\dg$ at an ordinary vertex or insufficient room for a pentagon. Hence $J$ has either two acute, two right or two pentagonal corners. This leaves the listed options.
+\end{proof}
+\end{document}

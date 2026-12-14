@@ -1,0 +1,212 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem*{theorem}{Result}
+\title{Six trivalent belts around the parquet pentagon
+\texorpdfstring{\((3,6,6,6,6)\)}{(3,6,6,6,6)}}
+\date{}
+\begin{document}
+\maketitle
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+Write \(B=(3,6,6,6,6)\), with \(j\) denoting the angle
+\(\alpha_j=\pi-2\pi/j\). We allow all equiangular facets and the three
+nonconstant words \(B,(3,6,3,6),(3,3,6,6)\). Types identify unmarked
+facet maps with their cyclic corner labels, allowing reflection.
+Restoring the two missing tips of \(B\) gives an equilateral triangle
+of side \(L\). The tips removed are equilateral triangles of sides
+\(u,v>0\) with \(u+v<L\). These parameters describe every representative.
+
+The belts in this experiment have three equiangular \(n\)-gons across
+the original triangle sides and rectangles across the two clipped tips.
+Their five complementary vertex states in order from the acute corner
+are \((n,n),(n,4),(4,n),(n,4),(4,n)\).
+\begin{theorem}
+For \(n=7,9,11\) there is no closed polyhedron. For \(n=5\) there is
+exactly one closed type. For \(n=8\) exactly 246 closed types occur,
+and for \(n=10\) at least \(22\,848\,864\) occur. Each of the stated
+types realizes every prescribed parquet representative of \(B\).
+Exactly 62 octagonal rim patterns occur up to reflection of the
+marked pentagon. The 36 entirely trivalent rims give 127 shallow-bevel
+cube types and 45 further types in which one, two, or three octagonal
+panels have become rectangles. The other 26 rims each occur in four
+types. Their union consists of 37 uncut and 37 cut cupola types, all
+distinct from the first 172. Among the six belts considered here,
+exhaustion of the closed types remains open for \(n=10\).
+Exactly \(1\,258\) decagonal angular rims occur: 272 entirely trivalent
+and 986 with a quadrivalent vertex. They carry \(60\,491\) first-layer
+word assignments up to reflection, all realized by the counted families.
+The decagonal rims \((17,17,17)\), \((17,18,17)\) and \((9,9,9)\)
+give exactly 288, 512 and 2,112 unmarked closed types respectively.
+Their union has 2,874 types.
+\end{theorem}
+
+\section{Matching folds across an entire side panel}
+A spoke is the edge outside the marked face at one of its five
+vertices. At its far endpoint the two original neighboring facets make
+the same angles with the spoke as at its near endpoint. The spherical
+cosine law therefore gives the same gap between the exposed rays as
+the seed angle. At the spoke shared by two \(n\)-gons the gap is
+\(60^\circ\). At each spoke shared with a rectangle it is \(120^\circ\).
+
+For \(n\ge7\), the budget at the first kind of tip is
+\(360^\circ-2\alpha_n<120^\circ\), so the gap has a single sector.
+At the second kind the budget is \(270^\circ-\alpha_n<150^\circ\).
+Splitting would require two \(60^\circ\) angles. Their sum equals
+the distance between the end rays, precluding a strictly convex split.
+Thus each of the five tips has just one completing sector. The dihedral
+cosines at the two ends of the exposed rectangle edge agree since its
+two endpoint links have identical sectors.
+
+Write \(C(f,a,b)=(\cos\alpha_b-\cos\alpha_f\cos\alpha_a)/
+(\sin\alpha_f\sin\alpha_a)\). On the exposed edge of an \(n\)-gon
+at either kind of tip the fold cosine is the same number
+\[
+        C(n,3,n)=C(n,6,4).
+\]
+There are \(n-4\) other vertices along the exposed polygonal arc of
+this panel. Each has degree three or four by positive defect. Every
+sector there has label at most 41, since
+\(\alpha_7+\alpha_3+\alpha_{42}=2\pi\).
+
+Enumerate the two- and three-sector complementary states in order from
+each end of the arc, allowing adjacent sector labels across an edge
+only when they occur consecutively in a residual word. For a state
+\((a,b)\) the incoming fold must equal \(C(n,a,b)\), and the outgoing
+fold is \(C(n,b,a)\). For a state \((a,b,c)\), lay out the base rays
+and the first new ray from the incoming fold. Its distances and those
+from the far base ray prescribe two small circles for the final ray.
+Strict convexity chooses its side of the separating diagonal and
+requires strict oriented-edge inequalities. The implementation uses
+the equivalent convex spherical quadrilateral transfer. Walk to a
+common edge, matching its labels and its fold cosine. Disjoint
+outward-rounded intervals certify inequality. Overlapping intervals
+are followed by exact real algebraic comparisons.
+\[
+\begin{array}{c|rrrrr}
+n&7&8&9&10&11\\ \hline
+\text{Oriented compatible paths on one panel}&0&10&0&34&0
+\end{array}
+\]
+The two endpoint labels \(3,6\) allow the same neighboring labels
+\(\{3,6\}\), so the list is the same on each of the three panels.
+Failure of a single panel excludes a closed polyhedron for any metric.
+
+\input{parquet_sixty_n5_section}
+
+\section{Realizing the closures}
+\subsection{Existence for the pentagonal panels}
+In a regular icosahedron choose a face \(PQR\) and delete the three
+vertices opposite its three edges in the adjacent triangles, taking the
+convex hull of the other nine. The three deleted vertices are pairwise
+nonadjacent. Their neighbor rings become regular pentagons. The
+resulting tridiminished icosahedron has three pentagons bordering
+\(PQR\).\footnote{The parent is Johnson solid \(J_{63}\).
+\href{https://mathworld.wolfram.com/TridiminishedIcosahedron.html}{MathWorld}.}
+Bevel the two pentagon--pentagon spokes at \(Q,R\).
+Each adds a rectangle. The triangle
+becomes the marked pentagon. The exact support-plane and angle checks
+recover the unmarked map forced in the preceding section.
+
+\input{parquet_sixty_ncap_edge_orbits}
+
+\subsection{Allowing every seed metric}
+Scale the triangular facet to side \(L=1\). For the selected two
+edges write \(u,v\) for the fractions cut off the incident triangle
+sides. A bevel replaces a vertex \(p\) by two points of the form
+\((1-t)p+tq\), where \(q\) runs through its triangle neighbors
+and \(t=u\) or \(v\). Every new vertex is therefore affine in
+\((u,v)\). The verifier first checks the model at \(u=v=1/4\),
+including strict extremality, all maximal supporting facets, all
+angles, and the complete unmarked map. It then uses this interior
+model's oriented edge directions and inward facet normals at the
+three limits \((0,0),(1,0),(0,1)\). At each limit every edge is a
+nonnegative multiple of its direction. Each incident plane slack
+vanishes and every nonincident vertex has nonnegative slack.
+All these tests are affine, and all required strict inequalities
+hold at the interior model. Since every interior point of the simplex
+has positive barycentric coordinates, all inequalities are strict
+throughout \(u,v>0,\ u+v<1\). Thus the cyclic angles, positive shared
+lengths and maximal facets persist. The certificate checks this argument
+for all three parents.
+
+For a larger bevel subset on the cube or dodecahedron, first make
+only the two prescribed cuts at a vertex of selected degree two.
+The remaining selected edge segments still have their original
+endpoints. A sufficiently small cut around each segment affects
+only its incident polygon edges and triangle-tip sectors. The
+third edge at the marked triangle is unselected, so these further
+cuts preserve that representative of \(B\).
+
+\section{The remaining even rims}
+An angular rim is specified by its three oriented arc lists
+\((A,M,C)\) on seed sides \(0,2,4\). The other two sides carry the
+rectangles. At a joining rectangle the word on the new face must
+contain four consecutive labels \(a,6,6,b\). At the single acute
+tip it must contain \(a,3,b\). Here \(a,b\) are the adjoining end
+labels of the free-arc lists. Every pair of arc endings admits each
+relevant segment in a residual face word. The full word lists are
+in the certificate. Reflection reverses all three lists and all
+their states and exchanges \(A,C\). For \(p\) possible oriented
+paths, \(s\) of them invariant under reversal, there are
+\((p^3+ps)/2\) angular rims. For \(n=8,10\), respectively,
+\((p,s)=(10,4),(34,10)\).
+
+The entirely trivalent paths consist of \(n/2-2\) consecutive
+two-vertex blocks, each either \(((3,n),(n,3))\) or
+\(((6,4),(4,6))\). In the bevel construction a block records whether
+the corresponding old edge is kept or beveled. Apart from the three
+edges already prescribed at the marked triangle, the edges on the
+three incident original facets are distinct. These bits can therefore
+be chosen independently.
+\[
+\begin{array}{c|rrr}
+ n & \text{Angular rims} & \text{All trivalent} &
+     \text{At least one quadrivalent}\\ \hline
+8  &520&36&484\\
+10 &19\,822&272&19\,550
+\end{array}
+\]
+Every rim in the middle numerical column thus has a closed witness.
+The last column counts local fold and consecutive-word candidates.
+The following section treats the 484 octagonal candidates.
+The decagonal sections determine the angular rims and their first-layer
+words and count several families of closures.
+
+\input{parquet_sixty_n8_quadrivalent_section}
+\input{parquet_sixty_n8_closure_section}
+\input{parquet_sixty_n8_rim365_section}
+\input{parquet_sixty_n8_all_quadrivalent_section}
+\input{parquet_sixty_n8_trivalent_section}
+\input{parquet_sixty_n10_arc_section}
+\input{parquet_sixty_n10_family_section}
+
+\clearpage
+\section*{Reproduction}
+Run \texttt{python3.10} \path{research/parquet_sixty_six_belts.py} with
+python-flint, NumPy, SciPy and NetworkX. Run
+\path{research/parquet_rim8_closures.py} with the same interpreter
+to reconstruct the control maps and test the twenty other rims.
+Pass \texttt{--all-quadrivalent} or \texttt{--all-trivalent} to enumerate
+all closures in the corresponding branch and compare the unmarked maps.
+Pass \texttt{--rim A M C} to examine one canonical
+rim, including the detailed control \texttt{--rim 3 6 5}.
+The certificates are in \path{output/parquet-rim8-*.json}. The orbit sums are in
+\path{output/parquet-sixty-ncap-edge-orbits.json}. Run
+\path{research/parquet_rim10_arc_table.py} for the decagonal arc table,
+its end-fold relations, and all its angular rim witnesses in
+\path{output/parquet-rim10-arc-table.json}.
+Run \path{research/parquet_rim10_families.py} for the family count,
+its independent marked check over every rim, and the exact support
+certificates in \path{output/parquet-rim10-families.json}.
+Run \path{research/parquet_rim10_search.py} with
+\texttt{--rim 17 17 17 --verify-order} for the independent closure
+search and its second traversal. The full comparison is in
+\path{output/parquet-rim10-17-17-17-closures.json}.
+The same search with \texttt{--rim 17 18 17} or \texttt{--rim 9 9 9}
+enumerates the other two complete rims.
+Run \path{research/parquet_rim10_rim33_checks.py} to repeat the three
+selected first-layer searches on \((33,20,24)\) and verify their
+geometric counts and exceptional maps.
+\end{document}

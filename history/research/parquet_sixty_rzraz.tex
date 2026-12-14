@@ -1,0 +1,78 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,booktabs}
+\newtheorem*{theorem}{Theorem}
+\title{The \(RZRAZ\) layer and the two closures of belt \(\#5\)}
+\date{}
+\begin{document}
+\maketitle
+Mark the face \(B=(3,6,6,6,6)\) and number its edges from the acute
+corner. In belt \(\#5\) the successive complementary pairs are
+\((3,4),(4,3),(3,4),(4,3),(6,3)\). Work with the residual face words
+\(B\), \(A=(3,6,3,6)\), \(Z=(3,3,6,6)\), and all equiangular words.
+Write \(R\) for a rectangle and \(T\) for an equilateral triangle.
+
+\begin{theorem}
+The layer \(RZRAZ\) has exactly one completion up to unmarked type.
+Its cap is a second \(B\). For each indexed seed representative,
+every completion is obtained by cutting the \(RTRAZ\) solid parallel
+to its base and retaining the part containing the seed. Every height
+strictly between the base and the cap occurs.
+\end{theorem}
+
+\begin{proof}
+Let \(u,v\) be the two corner cuts in the restored equilateral triangle,
+and \(w\) the length between the cuts. All \(u,v,w>0\) occur. The seed
+edge lengths in order are \((w+v,u,w,v,w+u)\). All five spokes have one
+length \(s\): each side panel has two equal legs and consecutive panels
+share a leg. The basal angles fix each unit spoke direction by its
+dot products with the two incident seed rays and the choice of the
+upper half-space. Those angles agree with the \(RTRAZ\) layer.
+
+In each \(Z\) both basal angles are \(60^\circ\), so the loss of width
+from base to top is \(2s\cos 60^\circ=s\). The other three panels
+are parallelograms. Their upper edges are translates of their bases.
+All upper edges are parallel to their basal edges and form a horizontal
+pentagon of successive widths
+\[
+                  w+v,\quad u-s,\quad w,\quad v,\quad w+u-s.
+\]
+Positivity is exactly \(0<s<u\). For each such \(s\), take the known
+\(RTRAZ\) realization for this same seed and retain the part below
+height \(s\sqrt{2/3}\). The triangle has become a trapezoid, and the
+horizontal section has word \(B\) with corner cuts \(u-s,v\) and
+length \(w\) between them. This is a convex parquet realization for
+the whole stated parameter range.
+
+To prove that the horizontal cap is forced, consider the upper ends
+of the first rectangle and the following trapezoid at their shared
+spoke. They contribute \(90^\circ+120^\circ=210^\circ\). Positive
+curvature leaves strictly less than \(150^\circ\) for further sectors.
+The only possible split is \(60^\circ+60^\circ\), since the least
+two distinct parquet angles are \(60^\circ,90^\circ\). The two free
+rim rays already make an angle of \(120^\circ\). Equality in the
+spherical triangle inequality puts a proposed splitting ray on their
+shorter great-circle arc. The resulting two sectors are coplanar
+and belong to the same maximal face. Thus a single facet contains
+the two nonparallel horizontal rim edges and supports the solid in
+their plane. The five side planes bound exactly the displayed pentagon
+there. This proves exhaustion.
+\end{proof}
+
+The first-layer census gives only the following two assignments for
+belt \(\#5\), up to reflection.
+\[
+\begin{array}{lccc}
+\toprule
+\text{Layer}&\text{Common spoke length}&\text{Cap}&(V,E,F)\\
+\midrule
+RZRAZ&0<s<u&B&(10,15,7)\\
+RTRAZ&s=u&Z&(9,14,7)\\
+\bottomrule
+\end{array}
+\]
+At \(s=u\) the second upper edge disappears and the first trapezoid
+becomes the triangle of \(RTRAZ\). The two rows are distinct unmarked
+types. Marking the upper \(B\) in the first row gives belt \(\#11\)
+with pairs \((4,6),(6,3),(6,4),(4,6),(6,4)\).
+\end{document}

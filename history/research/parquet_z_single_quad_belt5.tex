@@ -1,0 +1,209 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,left=.82in,right=.82in,top=.72in,bottom=.72in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,xcolor,microtype,tikz}
+\definecolor{ink}{HTML}{193746}\definecolor{teal}{HTML}{00675F}
+\color{ink}\setlength{\parindent}{0pt}\setlength{\parskip}{4.5pt}
+\newcommand{\banner}[1]{{\small\color{teal}\sffamily\bfseries PASS Z\quad /\quad #1}\par}
+\newcommand{\titleline}[1]{{\sffamily\bfseries\fontsize{21}{24}\selectfont #1}\par}
+\newcommand{\head}[1]{\par\smallskip{\color{teal}\sffamily\bfseries\large #1}\par}
+\begin{document}
+\banner{ONE ACUTE QUADRIVALENT CORNER}
+\titleline{Belt 5 completes the pattern 3334}
+Eight of the 24 first layers close. They give nine distinct unmarked
+parquet polyhedron types up to reflection, six new to pass $Z$.
+No type occurs on two different first layers of this belt.
+
+Read the marked trapezoid $Z$ from its short base with the quadrivalent corner last.
+The exterior fans are $(6,4),(4,6),(6,6),(3,3,3)$, where label $m$ stands for the
+angle $\pi-2\pi/m$. In the table, $T$ is a triangle, $R$ a rectangle, $A$ the
+$60^\circ,120^\circ$ parallelogram and $H$ an equiangular hexagon.
+\begin{center}\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}lcll@{}}\toprule
+Layer & Facets & Exterior face inventory & Catalogue status\\\midrule
+$5.3$  & 8  & $2R+6Z$ & Belts $1.2$ and $3.1$\\
+$5.5$  & 12 & $2T+2R+4A+4Z$ & New\\
+       & 12 & $2T+3R+3A+4Z$ & New\\
+$5.10$ & 11 & $3R+2A+5Z+H$ & New\\
+$5.13$ & 9  & $2T+R+5Z+H$ & New\\
+$5.14$ & 10 & $2R+6Z+2H$ & New\\
+$5.16$ & 9  & $R+7Z+H$ & Belt $2.18$ and trivalent $6.5$\\
+$5.19$ & 10 & $3R+4A+2Z+H$ & Belt $3.11$\\
+$5.24$ & 9  & $2R+2A+4Z+H$ & New\\\bottomrule
+\end{tabular}\end{center}
+All other rows are empty. On nine, one exposed edge already requires a
+rectangle and excludes it at its other end. Six more fail after trying at
+most one additional facet. On $5.23$ a forced rectangle leaves just $Z$ or
+$H$ along a second edge. The former violates a supporting plane and the
+latter gives inconsistent edge directions.
+
+\head{The same metric first layer admits two caps}
+\begin{center}\begin{tabular}{@{}cc@{}}
+\begin{tikzpicture}[x=1cm,y=1cm,line join=round,line cap=round]
+\path[use as bounding box] (-2.71,-1.81) rectangle (2.71,1.81);
+\definecolor{facetshade}{RGB}{127,143,152}
+\filldraw[fill=facetshade,line width=.58pt,draw=ink] (-0.9891,-1.5833)--(0.7236,-1.7500)--(0.4031,-0.6448)--(-1.3096,-0.4781)--cycle;
+\definecolor{facetshade}{RGB}{134,151,161}
+\filldraw[fill=facetshade,line width=.58pt,draw=ink] (-1.3647,-1.0544)--(-0.9891,-1.5833)--(-1.3096,-0.4781)--(-2.0608,0.5797)--cycle;
+\definecolor{facetshade}{RGB}{117,132,141}
+\filldraw[fill=facetshade,line width=.58pt,draw=ink] (0.7236,-1.7500)--(2.0608,-1.3879)--(1.7403,-0.2827)--(0.4031,-0.6448)--cycle;
+\definecolor{facetshade}{RGB}{57,129,117}
+\filldraw[fill=facetshade,line width=.58pt,draw=ink] (1.7403,-0.2827)--(1.3647,0.2462)--(0.3481,1.5833)--(0.7236,1.0544)--cycle;
+\definecolor{facetshade}{RGB}{75,169,154}
+\filldraw[fill=facetshade,line width=.58pt,draw=ink] (-2.0608,0.5797)--(-1.3096,-0.4781)--(-0.6135,0.6922)--(-1.3647,1.7500)--cycle;
+\definecolor{facetshade}{RGB}{199,142,67}
+\filldraw[fill=facetshade,line width=.58pt,draw=ink] (-1.3096,-0.4781)--(0.4031,-0.6448)--(-0.6135,0.6922)--cycle;
+\definecolor{facetshade}{RGB}{64,145,132}
+\filldraw[fill=facetshade,line width=.58pt,draw=ink] (-0.6135,0.6922)--(0.4031,-0.6448)--(1.7403,-0.2827)--(0.7236,1.0544)--cycle;
+\definecolor{facetshade}{RGB}{72,163,148}
+\filldraw[fill=facetshade,line width=.58pt,draw=ink] (0.3481,1.5833)--(-1.3647,1.7500)--(-0.6135,0.6922)--(0.7236,1.0544)--cycle;
+\draw[draw=ink,line width=1.15pt] (0.4031,-0.6448)--(-1.3096,-0.4781);
+\draw[draw=ink,line width=1.15pt] (-1.3096,-0.4781)--(-2.0608,0.5797);
+\draw[draw=ink,line width=1.15pt] (0.4031,-0.6448)--(1.7403,-0.2827);
+\draw[draw=ink,line width=1.15pt] (1.3647,0.2462)--(1.7403,-0.2827);
+\end{tikzpicture}
+&
+\begin{tikzpicture}[x=1cm,y=1cm,line join=round,line cap=round]
+\path[use as bounding box] (-2.71,-1.81) rectangle (2.71,1.81);
+\definecolor{facetshade}{RGB}{127,143,152}
+\filldraw[fill=facetshade,line width=.58pt,draw=ink] (-0.9891,-1.5833)--(0.7236,-1.7500)--(0.4031,-0.6448)--(-1.3096,-0.4781)--cycle;
+\definecolor{facetshade}{RGB}{134,151,161}
+\filldraw[fill=facetshade,line width=.58pt,draw=ink] (-1.3647,-1.0544)--(-0.9891,-1.5833)--(-1.3096,-0.4781)--(-2.0608,0.5797)--cycle;
+\definecolor{facetshade}{RGB}{117,132,141}
+\filldraw[fill=facetshade,line width=.58pt,draw=ink] (0.7236,-1.7500)--(2.0608,-1.3879)--(1.7403,-0.2827)--(0.4031,-0.6448)--cycle;
+\definecolor{facetshade}{RGB}{57,129,117}
+\filldraw[fill=facetshade,line width=.58pt,draw=ink] (1.7403,-0.2827)--(1.3647,0.2462)--(0.3481,1.5833)--(0.7236,1.0544)--cycle;
+\definecolor{facetshade}{RGB}{75,169,154}
+\filldraw[fill=facetshade,line width=.58pt,draw=ink] (-2.0608,0.5797)--(-1.3096,-0.4781)--(-0.9891,1.2211)--(-1.3647,1.7500)--cycle;
+\definecolor{facetshade}{RGB}{234,166,79}
+\filldraw[fill=facetshade,line width=.58pt,draw=ink] (-1.3096,-0.4781)--(0.4031,-0.6448)--(0.7236,1.0544)--(-0.9891,1.2211)--cycle;
+\definecolor{facetshade}{RGB}{64,145,132}
+\filldraw[fill=facetshade,line width=.58pt,draw=ink] (0.4031,-0.6448)--(1.7403,-0.2827)--(0.7236,1.0544)--cycle;
+\definecolor{facetshade}{RGB}{72,163,148}
+\filldraw[fill=facetshade,line width=.58pt,draw=ink] (0.3481,1.5833)--(-1.3647,1.7500)--(-0.9891,1.2211)--(0.7236,1.0544)--cycle;
+\draw[draw=ink,line width=1.15pt] (0.4031,-0.6448)--(-1.3096,-0.4781);
+\draw[draw=ink,line width=1.15pt] (-1.3096,-0.4781)--(-2.0608,0.5797);
+\draw[draw=ink,line width=1.15pt] (0.4031,-0.6448)--(1.7403,-0.2827);
+\draw[draw=ink,line width=1.15pt] (1.3647,0.2462)--(1.7403,-0.2827);
+\end{tikzpicture}
+\\[-2pt]
+Two caps of type $T2/2$ & A $T2/2$ cap and a $T1/1$ cap
+\end{tabular}\end{center}
+Only $5.5$ has a planar rim. Its pentagonal section of type
+$B=(3,6,6,6,6)$ lies parallel to the marked $Z$. The lower half, capped
+along $B$, is pass-$B$ trivalent belt 2, layer 2 ($T2/2$).
+Above the section one can use that cap type again, or pass-$B$ trivalent
+belt 1, layer 1 ($T1/1$). The heavy edges trace the visible rim, and the
+gold face is triangular on the left and rectangular on the right.
+The samples have identical lower halves and are shown at the same scale.
+
+\newpage\banner{REPRESENTATIVES AND THE COMPLETE CENSUS}
+\titleline{How much freedom do the caps have?}
+Let $s$ be the short-base length of the marked $Z$, $\ell$ its leg length,
+and $r$ the length of the other side of the rectangle on that short base.
+These three lengths range independently over the positive reals. They
+determine the lower $5.5$ patch up to congruence. Its pentagonal rim has
+edge lengths, starting at the acute corner in one sense,
+\[
+  \ell+r,\quad s,\quad \ell,\quad r,\quad s+\ell.
+\]
+The marked face and rim planes are $\sqrt{2/3}\,r$ apart. On that very
+patch the doubled $T2/2$ closure rises a further $\sqrt{2/3}\,s$ above
+the rim, and the $T1/1$ closure rises $\sqrt{2/3}\,\ell$. The exact
+support equations give all three parameter cones (the lower body and
+the two closed bodies) as $s,\ell,r>0$. Their lower vertex coordinates
+agree for every positive triple. Thus every admissible metric patch
+has both closures, one of each type, with no remaining cap parameter.
+
+\head{The four new closures on skew rims}
+\begin{center}\setlength{\tabcolsep}{1.5pt}\begin{tabular}{@{}cccc@{}}
+\begin{tikzpicture}[x=1cm,y=1cm,line join=round,line cap=round]
+\path[use as bounding box] (-1.99,-1.61) rectangle (1.99,1.61);
+\definecolor{facetshade}{RGB}{169,120,57}
+\filldraw[fill=facetshade,line width=.58pt,draw=ink] (0.9323,-1.2179)--(0.2386,-0.9472)--(-0.8240,-1.0087)--(0.5634,-1.5500)--cycle;
+\definecolor{facetshade}{RGB}{122,138,145}
+\filldraw[fill=facetshade,line width=.58pt,draw=ink] (0.2386,-0.9472)--(0.9323,-1.2179)--(1.4094,-0.2543)--(0.7157,0.0163)--cycle;
+\definecolor{facetshade}{RGB}{78,168,154}
+\filldraw[fill=facetshade,line width=.58pt,draw=ink] (-0.8240,-1.0087)--(0.2386,-0.9472)--(0.7157,0.0163)--(0.1303,0.9185)--(-0.9323,0.8571)--(-1.4094,-0.1065)--cycle;
+\definecolor{facetshade}{RGB}{131,148,156}
+\filldraw[fill=facetshade,line width=.58pt,draw=ink] (0.7157,0.0163)--(1.4094,-0.2543)--(0.2386,1.5500)--(0.1303,0.9185)--cycle;
+\definecolor{facetshade}{RGB}{162,182,192}
+\filldraw[fill=facetshade,line width=.58pt,draw=ink] (-0.9323,0.8571)--(0.1303,0.9185)--(0.2386,1.5500)--(-0.8240,1.4886)--cycle;
+\definecolor{facetshade}{RGB}{157,177,187}
+\filldraw[fill=facetshade,line width=.58pt,draw=ink] (-1.4094,-0.1065)--(-0.9323,0.8571)--(-0.8240,1.4886)--(-1.1929,1.1565)--cycle;
+\end{tikzpicture}
+&
+\begin{tikzpicture}[x=1cm,y=1cm,line join=round,line cap=round]
+\path[use as bounding box] (-1.99,-1.61) rectangle (1.99,1.61);
+\definecolor{facetshade}{RGB}{169,120,57}
+\filldraw[fill=facetshade,line width=.58pt,draw=ink] (0.5777,-1.2500)--(-0.0489,-1.0056)--(-1.0087,-1.0611)--(0.2445,-1.5500)--cycle;
+\definecolor{facetshade}{RGB}{122,138,145}
+\filldraw[fill=facetshade,line width=.58pt,draw=ink] (-0.0489,-1.0056)--(0.5777,-1.2500)--(1.4396,0.4907)--(0.8130,0.7351)--cycle;
+\definecolor{facetshade}{RGB}{78,168,154}
+\filldraw[fill=facetshade,line width=.58pt,draw=ink] (-1.0087,-1.0611)--(-0.0489,-1.0056)--(0.8130,0.7351)--(0.2843,1.5500)--(-0.6755,1.4945)--(-1.5375,-0.2462)--cycle;
+\definecolor{facetshade}{RGB}{131,148,156}
+\filldraw[fill=facetshade,line width=.58pt,draw=ink] (0.8130,0.7351)--(1.4396,0.4907)--(1.5375,1.0611)--(0.2843,1.5500)--cycle;
+\definecolor{facetshade}{RGB}{157,177,187}
+\filldraw[fill=facetshade,line width=.58pt,draw=ink] (-1.3418,0.8946)--(-1.5375,-0.2462)--(-0.6755,1.4945)--cycle;
+\end{tikzpicture}
+&
+\begin{tikzpicture}[x=1cm,y=1cm,line join=round,line cap=round]
+\path[use as bounding box] (-1.99,-1.61) rectangle (1.99,1.61);
+\definecolor{facetshade}{RGB}{169,120,57}
+\filldraw[fill=facetshade,line width=.58pt,draw=ink] (0.8782,-1.2179)--(0.1844,-0.9472)--(-0.8782,-1.0087)--(0.5093,-1.5500)--cycle;
+\definecolor{facetshade}{RGB}{122,138,145}
+\filldraw[fill=facetshade,line width=.58pt,draw=ink] (0.1844,-0.9472)--(0.8782,-1.2179)--(1.3553,-0.2543)--(0.6616,0.0163)--cycle;
+\definecolor{facetshade}{RGB}{78,168,154}
+\filldraw[fill=facetshade,line width=.58pt,draw=ink] (-0.8782,-1.0087)--(0.1844,-0.9472)--(0.6616,0.0163)--(0.0761,0.9185)--(-0.9864,0.8571)--(-1.4636,-0.1065)--cycle;
+\definecolor{facetshade}{RGB}{64,138,126}
+\filldraw[fill=facetshade,line width=.58pt,draw=ink] (0.6616,0.0163)--(1.3553,-0.2543)--(1.4636,0.3772)--(0.8782,1.2793)--(0.1844,1.5500)--(0.0761,0.9185)--cycle;
+\definecolor{facetshade}{RGB}{162,182,192}
+\filldraw[fill=facetshade,line width=.58pt,draw=ink] (-0.9864,0.8571)--(0.0761,0.9185)--(0.1844,1.5500)--(-0.8782,1.4886)--cycle;
+\definecolor{facetshade}{RGB}{157,177,187}
+\filldraw[fill=facetshade,line width=.58pt,draw=ink] (-1.4636,-0.1065)--(-0.9864,0.8571)--(-0.8782,1.4886)--(-1.2470,1.1565)--cycle;
+\end{tikzpicture}
+&
+\begin{tikzpicture}[x=1cm,y=1cm,line join=round,line cap=round]
+\path[use as bounding box] (-1.99,-1.61) rectangle (1.99,1.61);
+\definecolor{facetshade}{RGB}{169,120,57}
+\filldraw[fill=facetshade,line width=.58pt,draw=ink] (1.1028,-1.1330)--(0.2316,-0.7930)--(-1.1028,-0.8702)--(0.6396,-1.5500)--cycle;
+\definecolor{facetshade}{RGB}{122,138,145}
+\filldraw[fill=facetshade,line width=.58pt,draw=ink] (0.2316,-0.7930)--(1.1028,-1.1330)--(1.7020,0.0771)--(0.8308,0.4170)--cycle;
+\definecolor{facetshade}{RGB}{78,168,154}
+\filldraw[fill=facetshade,line width=.58pt,draw=ink] (-1.1028,-0.8702)--(0.2316,-0.7930)--(0.8308,0.4170)--(0.0956,1.5500)--(-1.2388,1.4729)--(-1.8380,0.2628)--cycle;
+\definecolor{facetshade}{RGB}{131,148,156}
+\filldraw[fill=facetshade,line width=.58pt,draw=ink] (0.8308,0.4170)--(1.7020,0.0771)--(1.8380,0.8702)--(0.0956,1.5500)--cycle;
+\end{tikzpicture}
+\\[-2pt]
+$5.10$ & $5.13$ & $5.14$ & $5.24$
+\end{tabular}\end{center}
+The marked $Z$ is gold, and each visible hexagon is teal. Each column
+shows one representative in the same orientation, scaled individually.
+The number of independent parameters up to similarity is respectively
+$3,2,4,3$. To compute them, take one length multiplier per edge of the
+exact witness and require the directed edge vectors to close on every
+facet. The four kernel dimensions are $4,3,5,4$. Positivity gives the
+complete metric cone. For example, all $5.13$ representatives are
+positive Minkowski sums of a regular octahedron, a square pyramid
+(half a regular octahedron), and an equilateral triangle in the fixed
+relative orientations of the model.
+
+\head{Reconciliation of all five belts}
+\begin{center}\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Belt & First layers & Closing layers & Distinct types on belt & New when counted\\\midrule
+1 & 6 & 3 & 3 & 2\\
+2 & 25 & 4 & 4 & 2\\
+3 & 12 & 8 & 9 & 5\\
+4 & 4 & 4 & 88 & 0\\
+5 & 24 & 8 & 9 & 6\\\midrule
+Union & 71 & 27 & 109 & 15\\\bottomrule
+\end{tabular}\end{center}
+On belt 5 the two exact gluing orders visited 119 and 114 partial surfaces
+and reached identical terminal maps on every row. Each closed map admitted
+positive shared lengths and strict facet supports. Comparing the full
+angular maps and re-reading every physical $3334$ face removes duplicate
+markings across belts. Of the 109 types, 94 also carry a trivalent $Z$.
+The remaining 15 are the contribution of pattern $3334$ beyond the
+trivalent catalogue.
+\end{document}

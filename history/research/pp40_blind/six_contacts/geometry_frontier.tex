@@ -1,0 +1,32 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\newtheorem{proposition}{Proposition}
+\title{Supporting heights on a fragment of a five-face polyhedron}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+Let $K$ be a fragment of the boundary of a strictly convex polyhedral realization, meaning that its prescribed polygons are genuine facets and its vertices are extreme. At every specified quadrilateral keep a set of admissible cyclic markings. For a facet $F$ of $K$, choose its outward normal $n$, and assign each existing vertex $v$ its height $h_v=\langle n,x_v\rangle$. Subtract the supporting value so that exactly the vertices of $F$ have height zero. The other vertices have negative height. Heights need never be computed to apply the following conditions.
+
+\begin{proposition}
+The signs of the directed differences $h_w-h_v$ obey the following conditions for every choice of $F$.
+\begin{enumerate}
+\item Around each face with oriented edge bearings $b_j$, the signs are either all zero or $\operatorname{sgn}\cos(\theta-b_j)$ for a common $\theta$.
+\item The outgoing signs at the known rays around a vertex, in their induced cyclic order, occur as the signs of an affine functional at the extreme vertices of a convex plane polygon. No three distinct rays have sign zero. At every completed vertex off $F$ at least one ray points strictly up.
+\item Every order comparison of two heights is transitive. A completed vertex having no descending edge is a global minimum. A horizontal facet other than $F$ is the unique minimizing facet. Every vertex outside it lies strictly above its height.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Project $n$ into a facet plane. Its scalar product with each directed unit edge gives the sign in the first assertion. Restricting the tangent cone at a vertex to a transverse plane gives a convex polygon with the rays represented by its extreme vertices. The sign of $\langle n,r\rangle$ on a ray $r$ is the sign of the corresponding affine functional on that plane. The same conclusion applies after deleting vertices of the polygon. In particular a line can meet at most two extreme vertices. If the vertex lies below the maximum of the polyhedron then an ascending vector in the tangent cone is a nonnegative combination of extreme rays. Some ray must therefore ascend. Applying the same argument to $-n$ proves the assertion about local minima. Every horizontal facet is supported by $n$ or $-n$. An exposed face of dimension two has exactly the extreme vertices of its facet.
+\end{proof}
+
+All bearings differ by multiples of $6^\circ$. Critical projection directions where a sign changes also have this form, so testing multiples of $3^\circ$ and the horizontal case gives every possible sign word exactly. At a vertex, with both positive and negative signs present, the nonzero signs have one cyclic block of each kind. A zero is permitted at either transition. If all nonzero signs have one sign, two zeros must be adjacent. For an unfinished star these tests apply to the known subset of rays. Valence at most five permits at most two separate paths of known corners, whose relative cyclic order is forced.
+
+The implementation maintains a three-element sign domain for each edge, one shared marking domain per quadrilateral, and strict and weak reachability among heights. Deleting unsupported signs, enforcing the local factors, and closing the height order transitively give necessary conditions at every step. Any contradiction excludes every completion. Rays on different pentagons can thus constrain one another through arbitrarily many intervening faces. A separate experimental test also orders the magnitudes $|\langle n,u_e\rangle|$ for unit edge vectors $u_e$. Their comparisons around a specified facet are determined by $\theta$. Exact angular sampling at $1.5^\circ$ includes every possibility, since equal absolute projections may occur halfway between edge bearings or their perpendiculars.
+
+\section*{Blind checks}
+A connected-growth sample contained 1,921 open search nodes at forty vertices with six pentagons prescribed. Testing the present pentagons as supporting facets excluded 1,194. Testing all present facets excluded 1,633 and narrowed marking domains on another 158. The separate slope comparison excluded 32 of the remaining 288. These counts depend on the search that supplied the queue.
+
+Four constructed spherical controls and their random subcomplexes gave 512 marked tests. Every correct marking survived. For a fixed shuffle of the search sample, independent real-linear satisfiability tests certified 64 single-pole exclusions. Those tests introduce real vertex heights. On each face the directional bearing and its antipode can be replaced by $(1,b)$ and $(-1,-b)$ in the same cyclic order on the circle. The family of sign words is unchanged. At a vertex a convex polygon can be represented for this sign test by points $(j,j^2)$ in consecutive order. Enumerating each still-allowed whole face marking yields a finite disjunction of rational linear statements, hence an independently decidable necessary condition. All 64 replayed systems were infeasible.
+\end{document}

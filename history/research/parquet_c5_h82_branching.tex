@@ -1,0 +1,112 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{booktabs,longtable}
+\newcommand{\degrees}{^{\circ}}
+\newcommand{\parent}[1]{\texttt{#1}}
+\input{h82totals.tex}
+\makeatletter
+\let\inputtablerows\@@input
+\makeatother
+\newif\ifcensuscomplete
+\ifnum\exactcount=348\relax\censuscompletetrue\fi
+\title{Second-layer branching for the 348 residual H82 parents}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent Mark an equiangular pentagon with five faces at each of its vertices.
+Its first layer consists of the 15 other faces that meet the pentagon.
+An H82 parent specifies which of these are triangles (\parent{T}) and which
+are quadrilaterals (\parent{Q}). A second-layer face shares a vertex with
+the first layer and misses the marked pentagon. A \emph{child} records
+the incidences and face sizes through the second layer, up to rotations and
+reflections of the marked pentagon. Different angle assignments to the same
+map give one child.
+
+\smallskip
+\noindent\textbf{Branching counts.}
+\ifcensuscomplete
+The 348 parents have \orbitbound\ distinct marked children under the filters
+below. Exactly \zerocount\ parents have no child.
+\else
+The 348 parents have at least \orbitbound\ distinct marked children under the
+filters below. All-sizes counts are complete for \exactcount\ parents,
+of which \zerocount\ have no child. The sign $\ge$ denotes a lower bound
+where the search is incomplete.
+\fi
+Restricting the second layer to at most five faces gives 106 children on
+30 parents. Raising the limit to seven gives 2,111 on 58 parents. The snub
+dodecahedron, for example, contributes a child with 15 second-layer faces
+to the all-triangle parent.
+
+\smallskip
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+First-layer quadrilaterals & Parents & \ifcensuscomplete Childless parents\else Known childless parents\fi & Children of all sizes\\
+\midrule
+\inputtablerows h82groups.tex
+\midrule
+Total & 348 & \zerocount & \ifcensuscomplete\else$\ge$\,\fi\orbitbound\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent\textbf{First-layer identifications.}
+A word specifies the angles of a face in cyclic order.
+The joint test at the five rim sites leaves 2,153 assignments of words to the
+15 faces. Cutting the first layer open gives a disk. Extra contacts identify
+vertices along its boundary in a noncrossing partition, since arcs to distinct
+identified vertices must be disjoint outside the disk. We enumerate these
+partitions, enforcing convex face intersections. Two opposite directed edges
+bounding a gap become one edge. The remaining gaps bound the components
+where new faces can attach. The angle and metric tests leave 4,748 distinct
+first-layer maps on 326 parents. In each of the other 22 parents, an exposed
+tip already accounts for $300\degrees$. Another corner would add at least
+$60\degrees$ and exhaust the angular defect. The two bounding edges must
+therefore coincide, forcing incompatible lengths.
+
+\smallskip
+\noindent\textbf{Building a child.}
+At a directed boundary edge incident to a first-layer vertex, attach a triangle,
+quadrilateral or pentagon. Enumerate its contacts along the component boundary
+in cyclic order, including contacts that split the component. Stop when every
+first-layer vertex has a complete cycle of incident faces. Each child recovers
+its own first-layer map. For a fixed map we count children up to the symmetries
+of the marked pentagon that preserve that map. For each completed search split
+across several jobs, we also check that the sum of the orbit sizes equals
+the number of children counted before taking symmetries.
+
+\smallskip
+\noindent\textbf{Conditions for convex completion.}
+Each vertex must admit positive angular defect with three to five incident
+faces, including a sector for each exterior component that meets it. The first-layer
+words must still satisfy the joint rim test. We check possible trapezoids
+and added pentagons against their allowed neighboring faces. Fixed words also
+allow tests of Gram matrices, edge directions and shared lengths. A vertex on
+$j>0$ pentagons uses at least $12j$ degrees of the total $720\degrees$ of
+angular defect. A vertex on no pentagon uses at least $30\degrees$. These
+bounds limit the final numbers of pentagons, vertices and faces. Passing the
+tests leaves a candidate for convex completion.
+
+\clearpage
+\noindent\textbf{Counts by parent.}
+Read the five triples around the marked pentagon. At each corner the first
+letter gives the face on the outgoing pentagon edge, and the next two give
+the faces meeting the pentagon only at that corner. The first numeric column
+after the parent counts distinct first-layer maps. The columns $\le5$ and
+$\le7$ count children with at most five and seven second-layer faces,
+respectively. The last column includes every size.
+\ifcensuscomplete\else
+A lower bound combines the direct search, the completed size bands and the
+independently checked collar families by taking their maximum. An entry
+$\ge 0$ leaves the existence of a child open.
+\fi
+
+\begin{longtable}{@{}r@{\quad}l@{\quad}r@{\quad}r@{\quad}r@{\quad}r@{}}
+\toprule ID & H82 parent & First-layer maps & $\le5$ & $\le7$ & All sizes\\\midrule\endfirsthead
+\toprule ID & H82 parent & First-layer maps & $\le5$ & $\le7$ & All sizes\\\midrule\endhead
+\bottomrule\endfoot
+\inputtablerows h82rows.tex
+\end{longtable}
+\end{document}

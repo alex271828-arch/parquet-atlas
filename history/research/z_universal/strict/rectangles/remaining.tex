@@ -1,0 +1,231 @@
+\section*{The collar of a single rectangle}
+\phantomsection\label{onemark}
+
+\noindent\textbf{Collar lemma.}
+Suppose $d=2$ and $R$ is the only rectangle.
+Call a side of $R$ marked if it is the short base of a trapezoid.
+At least two sides are marked.
+
+\begin{proof}
+The four corners have cost one each. With $455,456$ excluded by
+the trivalent lemma, their stars, read from $R$, are
+\[
+         466,\ 4335,\ 4353,\ 4533,\ 4336,\ 4363,\ 4633,\ 43333 .
+\]
+Take four such words in cyclic order. Along a side compare the
+second letter of the first word with the last of the next.
+A $5$ must face a $5$, and $66$ counts as a mark.
+Keep at most one mark. Factor out rotations and reversal,
+reversing the letters after the $4$ in each word under reflection.
+This gives the two middle columns below. We use the full range
+of every fold in every row.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Corners $43333$&No mark&One mark&Excluded&Terminal boxes\\
+\midrule
+0&67&33&100&506\\
+1&56&16&72&452\\
+2&24&3&27&25\,692\\
+3&4&0&4&50\,840\\
+4&1&0&1&158\,865\\
+\midrule
+Total&152&52&204&236\,355\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent\textbf{One local test.}
+At both ends of a directed edge take the full stars with bounds
+on their folds. Test one incident face. Incompatible sectors fail.
+Allow $44,55,66$ without further tests. In the other cases, up to
+reversing the edge, try all the following words beginning on it.
+\[
+\begin{array}{c|c}
+33&333,\ 3366\\
+36&3636,\ 3663
+\end{array}
+\]
+For a triangle both folds at its third corner bordering this
+face are known within bounds. For a quadrangle at least one
+new corner has sector $6$, hence at most four rays. Start there.
+Its one known fold suffices to find the opposite side's fold.
+The last corner now has two consecutive folds too.
+
+Off $R$ try all rotations of the ordinary stars and the apex,
+including both orientations,
+\[
+555,\ 556,\ 566,\ 5336,\ 5633,\ 5363,\ 5353,\ 5533,\ 53333,\ 33333 .
+\]
+Permit also the four stars on $R$ in either orientation, subject
+to proper intersection. Two vertices on $R$ joined by an edge
+must be consecutive on $R$. If the face being tested already
+touches $R$, a further common vertex must be reached along a
+common side. Check agreement of the other incident sectors
+across each edge and intersect the known fold bounds.
+
+Repeat across every other side of the chosen face. Allow success
+at depth zero. A choice must pass on all sides, with independent
+continuations allowed. By induction a true body passes at every
+depth, even when the same vertex is encountered on different
+paths. Independence only enlarges the possibilities.
+
+\newpage
+\subsection*{How strict convexity enters}
+
+Closed intervals alone can retain a limiting link with a flat
+crease indefinitely. We keep one more piece of information on
+each edge, its possible comparisons with a fixed list of angles.
+This list comes from four spherical polygons. Folds in the table
+precede the sectors in the indicated words.
+\[
+\begin{array}{c|l}
+\text{Sectors}&\text{Reference folds}\\ \hline
+33333&X,X,X,X,X\\
+566&Y,Y,X\\
+5363&y,Y,x_*,X\\
+4336&90-X/2,\ X/2,\ X,\ X
+\end{array}
+\]
+Here $X=\arccos(\sqrt5/3)$ and
+$\cos Y=(1-\cos108)/(2\sin108\sin60)$.
+The first link is regular and the second is a spherical triangle.
+For $5363$ prescribe $Y$ between the $5$ and the following $3$.
+The opposite fold is $X$ by the diagonal formula. The two
+endpoint angles determine $y$ and $x_*$ as in \emph{Local tools}.
+For $4336$ the same formula at $X/2$ gives the indicated folds
+by $\cos60=1/2$ and the half-angle identities. Equivalently,
+the two diagonals have cosines $-(1+\sqrt5)/4$ and
+$(1-\sqrt5)/4$. The triangles on either side give positive
+folds throughout.
+
+Include every rotation and reversal. Also allow splitting
+any subset of the $6$ sectors in a reference into two $3$ sectors
+with zero intervening fold. The possible thresholds in degrees are
+\[
+       0<y<X/2<x_*<Y<X<90-X/2<180.
+\]
+Use the six interior points and the seven intervening open
+intervals as thirteen separate possibilities. In particular the
+actual fold at a split never equals zero.
+
+\medskip
+\noindent\textbf{Comparison rule.}
+Against each reference with matching sector list, keep only
+comparisons in which all folds agree or the cyclic signs change
+at least four times after zeros are deleted. This is Cauchy's
+spherical sign lemma, with exterior angles reversing all signs.
+On a shared edge intersect the possible sets.
+
+For clarity, the rule applies also to the split references here.
+With no equal folds one can first make the reference strictly
+convex while preserving its sides. Shorten the sides to be split
+slightly in the original triangle or quadrilateral, holding a
+diagonal fixed in the latter case. Restore each shortened side
+by two arcs of length $60$ forming a shallow outward bend.
+The original corners remain strict by continuity. The signs
+are unchanged for a sufficiently small bend.
+
+If a fold agrees, cut off that corner in both links. The removed
+triangles agree, so the two neighboring angle differences stay
+unchanged. The remaining triangle or quadrilateral has the same
+sides in both links. In these splits the remaining polygon has
+area, since the split points lie on distinct sides and the cut
+is at a strict corner. For a quadrilateral an equal angle fixes
+both triangles on its diagonal. Otherwise a possible straight
+corner is handled by the same small outward bend. This proves
+the rule also with equalities.
+
+\medskip
+\noindent\textbf{Example.}
+A corner $43333$ compared with a split $4336$ has signs
+$(s_0,s_1,s_2,s_3,+)$, since the last reference fold is zero.
+If $s_0=s_1=0$, three nonzero signs could give at most two
+cyclic changes. Thus both folds bounding the rectangle cannot
+agree with that reference. The calculation applies the same
+rule to all sectors at each visited vertex.
+
+\newpage
+\noindent\textbf{Fold bounds.}
+For sectors $a,b$ and intervening exterior fold $g$ the diagonal
+cosine is
+\[
+                D_{ab}=\cos a\cos b-\sin a\sin b\cos g.
+\]
+After a third sector $c$ with intervening fold $h$ it is
+\[
+ D=D_{ab}\cos c-
+ (\cos a\sin b+\sin a\cos g\cos b)\sin c\cos h
+ +\sin a\sin c\sin g\sin h.
+\]
+The complementary two sectors close a spherical triangle.
+Thus the diagonal cosine gives their fold directly.
+The fold at either endpoint of the diagonal is the supplement
+of the sum of the two angles there. For example, at the end of
+$c$ on the three-sector side the cosine and sine of the endpoint
+angle, both scaled by $\sqrt{1-D^2}$, are
+\[
+ p=\frac{D_{ab}-D\cos c}{\sin c},\qquad
+ P=(\cos a\sin b+\sin a\cos g\cos b)\sin h+\sin a\sin g\cos h .
+\]
+These are scalar and oriented triple products of the rays.
+Reverse the chain for the other endpoint. If $q,Q$ are the
+corresponding values on the other side, use both angle addition
+and $\tan(\text{fold}/2)=(p+q)/(P+Q)$. Both sums are positive.
+This last formula keeps the bounds sharp close to a flat fold.
+
+\medskip
+\noindent\textbf{Exhaustion.}
+The program \texttt{collar.py} generates the table from the eight
+words. For the first $203$ collars \texttt{collar.cpp} starts with four
+cosines in $[-1,1]$. Intersect the bounds at the four corners
+and test all four sides as above, to depth at most six.
+On failure discard the box. Otherwise bisect a cosine interval,
+retaining the midpoint in both halves. To choose variables,
+use one edge on each chain of four-ray corners between successive
+five-ray corners, allowing an empty chain. A three-ray corner
+already fixes its incident folds. On a cycle of four-ray corners
+use the first edge. This choice affects efficiency only.
+
+At the bisection limit of $40$, or when the selected intervals
+are too narrow to continue, enumerate the remaining comparison
+cells at the four stars and repeat the local test at depth six.
+The program uses outward dyadic bounds with denominator $2^{44}$,
+widened integer products and integer square roots checked in
+both directions. A division with uncertain positive denominator
+allows the full range $[-1,1]$ for a normalized quantity.
+
+All $77\,490$ terminal boxes in the first four rows fail.
+Just three require the final subdivision by comparison cells.
+The same test accepts a control with two marks, four $4336$
+corners up to reflection, and flank folds $X/2$.
+A surviving box or an interrupted search gives no exclusion.
+
+\medskip
+\noindent\textbf{Changing the starting edge.}
+With four five-valent corners the rectangle itself leaves
+four folds free. We retain the same local test and start
+instead on a side and an edge leaving it. This reduces the
+number of parameters to three or fewer and allows us to
+test the link reached by two different paths.
+
+\medskip
+\noindent\textbf{Companion results and checks.}
+The component argument uses \emph{Removing all rectangles with
+eleven or twelve pentagons}. The link comparisons use
+\emph{Eight pentagons force equality in pass $Z$}, especially
+\emph{Local tools} and \emph{The short pentagon arguments}.
+The other reductions are in \emph{The strict rectangle-free
+branch of pass $Z$}, \emph{The thirteen exceptions in
+rectangle-free pass $Z$} and \emph{Enumerating pass $Z$ by
+inverse contraction}.
+
+The driver \texttt{run.py} repeats the checks and constructs
+the $103$ maps. The isolated-rectangle calculation may also
+be run separately with \texttt{collar.py}. Its log
+\texttt{collar.json} lists the stars, outcome and subdivision
+counts for each collar. The last entry gives the separate counts
+for the six starting stars on the next page.
+The optional archive comparison is made after the calculation.
+
+\input{four}

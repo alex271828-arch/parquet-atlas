@@ -1,0 +1,80 @@
+\documentclass[10pt]{amsart}
+\usepackage[hmargin=1.04in,vmargin=0.8in]{geometry}
+\usepackage{booktabs}
+\title{A three-face obstruction for belt 2 of 43443}
+\date{}
+\begin{document}
+\maketitle
+
+In residual pass \(B\), no convex parquet polyhedron contains the second
+angular belt of \(43443\). Write \(k\) for a face angle of \(\pi-2\pi/k\).
+Starting at the acute corner of \(B=(3,6,6,6,6)\), the sectors exterior
+to the seed are
+\[
+ ((4,3,4),(4,6),(3,5,3),(3,5,3),(6,4)).
+\]
+Of the 54 first-layer assignments up to reflection, four pass the outer
+vertex-link test. All four admit positive shared edge lengths and strictly
+supporting face planes. They differ only in the panel incident to the
+acute corner and disjoint from the interior of every seed edge. Its word is
+\((3,3,3)\), \((3,3,6,6)\), \((3,6,3,6)\), or \(B\).
+
+\section*{The common patch}
+Keep the trapezoid on the edge between the two consecutive quadrivalent
+corners and the equiangular pentagon touching the seed at each of those
+corners. Name the three oriented boundaries
+\[
+ (v,u,p,q),\qquad (u,a,b,c,p),\qquad(v,q,d,e,f).
+\]
+The trapezoid has acute angles at \(v,u\). The seed links give the same
+dihedral cosine, \(-\sqrt{(5-2\sqrt5)/3}\), on \(up\) and \(vq\).
+This fixes the three face frames up to a rigid motion in every layer,
+without fixing the side lengths.
+
+\section*{Five terminal cases}
+Across \(pq\) the exterior face must have a \(60^\circ\) angle at both
+endpoints. Each endpoint already has sectors \(108^\circ\) and \(120^\circ\)
+in a prescribed fold; completing that spherical link fixes the exterior
+hinge. The two possible rooted words are \(T=(3,3,3)\) and
+\(Z=(3,3,6,6)\), read starting with \(q,p\). Let \(s\) be the vertex after
+\(p\) on that face.
+
+\begin{center}
+\begin{tabular}{ll@{\qquad}l}
+\toprule
+Faces already attached & Next directed edge & Admissible rooted words\\
+\midrule
+None & \(pq\) & \(T,\ Z\)\\
+\(T\) & \(qd\) & \(T,\ Z\)\\
+\(Z\) or \(TT\) & \(ps\) & \(T,\ Z\)\\
+\(TZ\) & \(ps\) & none\\
+\(ZT\) or \(TTT\) & \(cs\) & none\\
+\(ZZ\) or \(TTZ\) & \(bc\) & none\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each row tests the two vertex links at the indicated edge. At an endpoint
+whose known sectors use at least \(\pi\), strict positive curvature leaves
+room for at most two further sectors. A single missing sector is determined
+by the angle between the two bounding rays. For two missing sectors, each
+label belongs to \(\{3,4,5\}\); intersecting their two small circles on the
+unit sphere and retaining the strictly convex link gives the possible
+folds. For each resulting fold and oriented face word, the opposite endpoint
+must also admit the new sector at that fold. The accompanying verifier
+evaluates these conditions in exact real algebraic arithmetic; at each
+nonterminal row there is one hinge for each indicated word.
+
+For example, after \(ZZ\) or \(TTZ\), the known sectors at \(c\) are
+\(108^\circ\) and \(120^\circ\), leaving less than \(132^\circ\) for new
+sectors. The spherical distance between the bounding rays is strictly
+between \(900^\circ/7\) and \(135^\circ\), the angles for labels 7 and 8.
+A single sector cannot span that gap. The only possible pair under the
+budget is \(60^\circ,60^\circ\), whose total is smaller than the gap.
+
+Every completion must cover the tested edge, and all five terminal cases
+have empty menus. This excludes every representative of each layer. As a
+separate check, two gluing orders on the full nine-face disks exhausted
+all four trees. The union for belts 1 and 2 thus still consists of 66
+unmarked types, including the 18 additions from belt 1.
+\end{document}

@@ -1,0 +1,72 @@
+\subsection*{The unique closure for \(n=5\)}
+Each side pentagon has two basal vertices, two spoke tips and one
+further vertex, which we call its apex. The angles of the two panels
+along a spoke are the same at both ends. Their dihedral therefore
+gives the same angular gap at the tip as at the marked facet, namely
+\(60^\circ\) at the pentagon--pentagon spoke and \(120^\circ\) at
+each rectangle--pentagon spoke. The possible sector lists filling
+these gaps, read from the pentagon under consideration, are
+\((3)\) or \((3,3)\) at the first kind, and \((6)\) or \((3,4)\)
+at the second. They follow by intersecting the small circles of
+prescribed spherical side lengths and requiring a strictly convex
+link. The reverse split \((4,3)\) at a rectangle fails this last
+condition. At the two ends of the exposed edge of a rectangle the
+choices must agree since the dictionary has no edge with labels
+\(4,6\).
+
+The apex test also compares tips lying on different spokes. Write
+\(c_j=\cos\alpha_j,\ s_j=\sin\alpha_j\). In the link of a spoke tip,
+let \(u,v,z\) be the unit rays along the other panel's rim edge, the
+returning spoke, and the pentagon's rim edge, respectively. Let
+\(w\) be the next ray after \(z\) on the side of the gap, with
+\(w=u\) for a single sector. If \(z,w\) bound the new sector \(j\),
+the fold cosine on the pentagon rim edge is
+\[
+                 \frac{v\mathbin{\cdot}w-c_5c_j}{s_5s_j}.
+\]
+At an apex the newly known chain of sectors is \((a,5,b)\).
+The sectors \(a,b\) are neighbors of the corresponding tip labels
+on whole faces, so each belongs to \(\{3,6\}\).
+The two end folds just computed determine all four rays of this
+chain. The remaining budget is at most \(132^\circ\). Thus the
+only possible completions are a coincident end-ray pair, one sector
+having exactly the end-ray distance, or a pair of \(60^\circ\)
+sectors. In the last case the additional unit ray must lie on the
+two small circles centered at the ends of the chain. Its side of the
+diagonal is forced by convexity.
+
+For both possible kinds of pentagon (touching the acute spoke or
+lying between the two rectangles), the exact comparison gives
+\[
+\begin{array}{lc}
+\text{Choices at its two spoke tips}&
+\text{Admissible apex chain and remaining sector}\\ \hline
+\text{both single}&(3,5,3)\ \text{with one further }3\\
+\text{one or both split}&\varnothing .
+\end{array}
+\]
+The verifier \texttt{parquet\_sixty\_rectangle\_rims.py} checks both
+kind orders where needed, using exact algebraic fold cosines and
+strict oriented-edge inequalities for the spherical links.
+
+It follows that the face at the acute spoke has a \(3\) flanked
+on both sides by \(3\), forcing a triangle. The face across each
+rectangle must contain the chain \(3,6,6,3\), forcing a trapezoid.
+Together these three faces supply an edge between each pair of
+pentagon apices. These edges have positive lengths, hence the three
+apices are distinct. At each apex the only unfilled sector joins
+the two edges to the other apices at \(60^\circ\). A single
+equilateral triangle consequently fills all three sectors.
+
+The five vertices of the marked face are distinct. All spoke tips
+lie off its supporting plane. The two tips on a rectangle are
+distinct by its positive width, and tips on different rectangles
+cannot coincide since each has only one rectangular sector. The
+acute spoke tip has two pentagonal sectors and no rectangle. All
+five tips are trivalent, whereas each apex is quadrivalent. The
+two upper trapezoids are distinct since their unique \(6\)--\(6\)
+edges are nonparallel. The two upper triangles use different
+sectors at their common apices. This leaves a closed map with
+\((V,E,F)=(13,21,10)\). Its facets comprise the marked pentagon,
+three equiangular pentagons, two rectangles, two trapezoids and
+two equilateral triangles.

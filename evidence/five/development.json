@@ -1,0 +1,21 @@
+{
+  "bases": 410,
+  "by_word_including_standards": {
+    "3": 8,
+    "4": 30,
+    "5": 72,
+    "A": 13,
+    "Z": 6202
+  },
+  "candidates": 410,
+  "cores": 1169,
+  "tests": {
+    "fan excluded": 135,
+    "fold": 159,
+    "no compatible opening": 1,
+    "no lengths": 224,
+    "possible": 1305
+  },
+  "types": 6325,
+  "unresolved": 0
+}

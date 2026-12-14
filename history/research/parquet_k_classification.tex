@@ -1,0 +1,162 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem*{theorem}{Classification}
+\title{The residual parquet polyhedra containing a face of type
+\texorpdfstring{\(K=(6,6,12,4,4,12)\)}{K}}
+\date{}
+\begin{document}
+\maketitle
+\raggedbottom
+
+Write \(\alpha_j=\pi-2\pi/j\). The face word gives the cyclic sequence
+of labels \(j\) of the interior angles \(\alpha_j\) of a maximal facet.
+A type of closed polyhedron records the incidences and these labels,
+up to isomorphism, including reflection. The choice of a particular
+facet for the search is forgotten in the final count. A parquet facet
+admits a finite dissection into equiangular polygons. Our face dictionary
+is drawn from Pryakhin's Lemma~1 \cite{Pryakhin}.
+
+\section{Result and scope}
+All constant words \((j^j)\), \(j\ge3\), are admitted. The seven
+admitted nonconstant words are
+\[
+\begin{gathered}
+ (3,6,3,6),\quad(3,3,6,6),\quad(3,6,6,6,6),\quad K,\\
+ (4,12,12,4,12,6,12),\quad(3,12,12,3,12,12),\quad
+ (3,12,12,6,6,12,12).
+\end{gathered}
+\]
+This specifies the exclusions throughout the computation, including the construction of the first layer. Some later rim
+obstructions use the larger original dictionary, which is sufficient for exclusion.
+\begin{theorem}
+There are exactly \textbf{33} unmarked types with a \(K\) facet in this
+dictionary. There are 21 with two \(K\) facets and 12 with four.
+The remaining facets are rectangles, equilateral triangles or trapezoids
+of type \((3,3,6,6)\). Each of the 33 types can be realized with any
+prescribed parquet representative of \(K\) as a facet.
+\end{theorem}
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Corners on the marked \(K\)&Edge tests&Compatible folds&Admit closure\\
+\midrule
+Degree at most four, with a trivalent corner &439&51&6\\
+All quadrivalent &105&21&0\\
+At least one degree-five corner &239&6&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each column counts belts up to the reflection of \(K\). The first column
+requires a common allowed panel and overlapping fold ranges at the ends
+of each edge. The second requires a single consistent choice around the
+hexagon. Each compatible belt with flexible folds is counted once.
+The last column counts marked belts and is distinct from the count
+of unmarked polyhedra in the theorem.
+
+\input{parquet_k_angular_section}
+
+\section{Tests on the exposed rims}
+For the 51 belts having a trivalent anchor and degree at most four,
+enumerate a rooted whole face across every marked edge, and one at each
+quadrivalent corner. The initial count is 2,169,178 assignments up to
+the belt stabilizers. Testing all forced links at the first new vertices
+leaves 252. Requiring positive shared edge lengths and planar closure of
+each face leaves 203 on 18 belts. Each test is necessary for arbitrary
+parquet representatives. In particular these linear length constraints
+keep all compatible positive side lengths.
+
+At an exposed vertex the already fixed sectors form a chain on the
+unit sphere. For a known chain of length at least \(\pi\), its complement
+can have at most two sectors. For one additional sector its angle must
+equal the distance between the end rays. For two, intersect the two
+small circles about these rays with the required angular radii and retain
+the strictly convex solution. If the end rays coincide, allow a closed
+link. Any completions on opposite ends of a rim edge must have equal
+dihedrals there, and their two added angle labels must occur consecutively
+in one facet. A finite link at one vertex can also prescribe the first
+sector and dihedral at the next vertex.
+
+This test excludes anchored belts 1, 2, 7, 20, 21, 30, 31 and 32.
+Belts 11 and 12 have the pentagon obstruction proved below. In 49 and 50
+the central panel is flanked by pentagons and each outer eave tip has
+known labels 5 and 4. These are precisely the folds and angle labels of
+the two-pentagon obstruction in belt 42 of the earlier octagon.
+The common routine \texttt{pentagonal\_roof} checks the two possibilities:
+a crown corner triangle, or a wholly trapezoidal crown block. This leaves
+the six belts described in Section~\ref{sec:k-prism}.
+
+For the all-quadrivalent belts the crown states are both \((3,m,3)\),
+\(m\in\{3,4,5\}\), the eaves both have \((3,3,3)\), and the two
+floor states agree when read from the eaves toward the floor. The seven
+floor readings are
+\[
+ (3,3,3),\ (3,3,4),\ (3,4,3),\ (3,4,4),\ (3,5,3),\ (3,5,4),\ (6,3,3).
+\]
+For \(m=4,5\) the three panels across the crown and its adjoining edges
+already have incompatible rim links. For \(m=3\) enumerate whole
+corner and edge words around all six edges. Across a rim arc with one
+intermediate vertex, also transport the prescribed endpoint folds
+and test the spherical link at that vertex. In the limit of a nearly
+straight missing arc, an end-ray distance exceeding \(168^\circ\)
+forces a single label \(j>30\) when the remaining budget is at most
+\(180^\circ\). Its face is equiangular, so the adjacent rim vertex
+must accept the same large label. This test preserves all constant
+words even arbitrarily close to a flat limiting fold.
+
+The seven one-parameter exclusions are certified on the closed interval
+\([-5/32,5/32]\), which contains the admissible fold cosines.
+A box is rejected only if a rigorous outward enclosure gives incompatible
+menus or no cyclic assignment of whole words. Equivalences that become
+possible at isolated parameter values survive any box containing them
+until some other test excludes the box.
+
+In each of the six belts with a degree-five corner both floor corners
+have degree five. For fixed side and floor dihedrals the three remaining
+spokes at each floor follow by intersecting the two small circles of
+angular radius \(60^\circ\) about the two known spokes. Convexity
+selects the branch. Three belts have a fixed roof and one free floor
+cosine. The surviving portions of their closed interval are excluded by
+entering the link at the middle floor spoke through a corner triangle.
+Two further belts have the already excluded crown states with \(m=4,5\).
+The remaining belt has a crown with \(m=3\) and two variable folds.
+\input{parquet_k_five_section}
+
+\input{parquet_k_quad_roof_section}
+\input{parquet_k_pentagonal_section}
+\input{parquet_k_prism_sections}
+
+\section{Computational certificates}
+\begin{sloppypar}
+The Python programs in the research directory use FLINT real algebraic
+arithmetic and Arb interval enclosures. The belt census is
+\texttt{parquet\_k\_belts.py}; the exact anchored rim tests are in
+\texttt{parquet\_k\_anchored.py}. The continuous rim checks are in
+\texttt{parquet\_k\_rim.py}, \texttt{parquet\_k\_quad\_roof.py},
+\texttt{parquet\_k\_fixed\_five.py} and \texttt{parquet\_k\_five\_cover.py}.
+An undecided interval comparison retains the candidate or causes a
+subdivision. The closed boxes cover the entire parameter domains.
+The prism comparisons are in \texttt{parquet\_k\_prism\_checks.py}.
+
+For each geometric construction \texttt{parquet\_k\_witnesses.py}
+checks an exact coordinate model. It verifies facet coplanarity,
+strict support, the cyclic ordering and each corner angle.
+It encodes each labelled surface by traversing directed edges under
+the face-successor and edge-reversal permutations, minimizing over
+all directed roots and both surface orientations. There are 33 distinct
+codes. The output \texttt{parquet-k-closed-witnesses.json} gives all
+facet cycles, the angle at each incident vertex, and the dimensions
+needed to reproduce each witness. The summary program
+\texttt{parquet\_k\_classification.py} marks every \(K\) face in each
+witness and matches its complete first layer to the independent census.
+\end{sloppypar}
+
+\begin{thebibliography}{1}
+\bibitem{Pryakhin} Yu.~A. Pryakhin, \emph{Convex polyhedra with faces
+having equal angles or constructed of these ones}, Zap. Nauchn. Sem.
+LOMI \textbf{45} (1974), 111--112.
+\href{https://www.mathnet.ru/eng/znsl2750}{Math-Net.Ru, znsl2750}.
+\end{thebibliography}
+\end{document}

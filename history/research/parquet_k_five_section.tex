@@ -1,0 +1,61 @@
+For this last belt let \(v\) be the cosine on a \(6\)--\(12\)
+edge, \(x\) the cosine on the adjacent \(12\)--\(4\) edge, and
+\(y\) the cosine on the \(4\)--\(4\) edge. On each of the six
+intervals for \(v\) in Section~\ref{sec:k-quad-roof}, the decreasing
+eave transfer encloses \(x\) between the images of the two interval
+endpoints. Put \(y=2t^2-1\), so that
+\(\sqrt{1-y^2}=2t\sqrt{1-t^2}\) for \(0\leq t\leq1\).
+This covers even the limiting flat edge. In the coordinate frame of
+Section~\ref{sec:k-angular}, write \(d=w\cdot z\). The middle
+ray of a strictly convex floor link is
+\[
+ m=\frac{w+z}{2(1+d)}
+   +\sqrt{\frac{1-1/[2(1+d)]}{1-d^2}}\,(w\times z).
+\]
+Indeed its products with \(w,z\) must both equal \(1/2\), and the
+orientation of \(w,m,z\) determines the sign of the square root.
+The spherical cosine law now gives the three spoke cosines. Both floor
+links have the same two input folds and opposite boundary readings.
+
+The rim test uses each entire face word on an edge, together with the
+two corner-only face words at each pentavalent vertex. In cyclic order,
+the outer sector list of a corner face is the face word after its seed
+sector; that of an edge face runs backwards from its last sector to its
+third. A triangular edge face contributes a single sector at the common
+end of its two spokes. Concatenating the contributions between successive
+distinct spoke tips determines the known sector chain at each tip,
+including the fold between each successive pair. On every interval the
+algorithm retains all possible strict convex completions of this chain,
+using an unrestricted choice whenever the spherical tests cannot bound
+the completion. When the known angular sum is at least \(180^\circ\)
+and the gap exceeds \(168^\circ\), a single new sector is required,
+since two more sectors of total angle strictly less than \(180^\circ\)
+can sum to at most \(168^\circ\). Its label then exceeds 30 and
+propagates unchanged along edges because its face must be equiangular.
+
+An exposed edge must have equal folds at its ends, and its exterior
+labels must occur consecutively in a residual word. At a tip with just
+two known sectors, the exterior face arriving on a single exposed edge
+from a bounded neighboring completion supplies a third sector and its
+fold. The two original faces already share their spoke, so this entering
+face is distinct from both. The algorithm tests that augmented chain.
+When two tips are joined by a boundary arc with one intermediate
+vertex, the two arriving folds likewise constrain the link there.
+Each bounded completion at a tip is bound to the same choice at all
+of its incidences, in particular on both sides of a triangular panel.
+Repeated deletion of unsupported choices and face words preserves every
+possible cyclic assignment.
+
+For the six closed \(v\) intervals in the order printed in
+Section~\ref{sec:k-quad-roof}, dyadic subdivision covers the entire
+interval \(0\leq t\leq1\) using respectively
+\[
+              737,\quad 793,\quad 793,\quad
+              2091,\quad 164,\quad 460
+\]
+terminal exclusion intervals. In each, some necessary link or rim
+compatibility fails for every whole-word assignment. The computation
+is \texttt{parquet\_k\_five\_cover.py}, using
+\texttt{parquet\_k\_five\_rim.py}; the stored report gives the counts
+at each subdivision depth. Thus no belt containing a degree-five
+vertex on \(K\) extends to a closed polyhedron.

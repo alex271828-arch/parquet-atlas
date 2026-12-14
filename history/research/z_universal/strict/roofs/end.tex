@@ -1,0 +1,46 @@
+\section*{Undoing the reductions}
+
+There was a free nonapex and this property survived contraction.
+After the trivalent and $F$ arguments it must be a $Q$. The only
+possibilities are the two pentagonal joins. At each equatorial
+$Q$ in either join the folds alternate $X$ and $180-2Y$, with
+$X<\alpha<180-2Y$. A contraction would have left a $Q$ with
+four folds $\alpha$. Thus no contraction actually took place.
+Both joins are realized by the cuts of a pentagonal bipyramid
+described above. Neither has a mixed fold $m_0$ or an edge from
+$553$ to $5533$.
+
+This proves the theorem. The free nonapices alone distinguish
+the following four rows.
+\begin{center}
+\begin{tabular}{llr}
+\toprule
+Free nonapices & Construction & Types\\
+\midrule
+One $3333$ & Square roof & 3\\
+Two $366$ & Ridged roof & 7\\
+Three $366$ & Triangular frustum & 1\\
+Five $3333$ & Pentagonal joins & 2\\
+\midrule
+&Total &13\\
+\bottomrule
+\end{tabular}
+\end{center}
+With the two exhaustive classes in \emph{The strict rectangle-free
+branch of pass $Z$}, the strict rectangle-free count is therefore
+\[
+                        10+27+13=50 .
+\]
+Strict means $p+u<12$, where $u$ counts apices. A free nonapex
+already implies this inequality by the defect identity.
+
+\subsection*{Reproduction}
+The five scripts ending in \texttt{\_check.py} beside this paper
+check the local comparisons and interval subdivisions with
+Arb via \texttt{python-flint}. They use the link functions from
+\texttt{forced/pent\_checks.py}. The parent directory contains
+\texttt{check\_high.py} for the earlier switch test, and
+\texttt{run.py} for generating all fifty maps. None of these
+calculations loads the previous catalogue. The separate
+\texttt{audit.py} compares unmarked angle-labelled maps in
+both orientations after generation.

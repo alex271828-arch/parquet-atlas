@@ -1,0 +1,140 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{booktabs,amsmath,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\dg}{^{\circ}}
+\pagestyle{plain}
+\title{Pruning unfinished patches in the five-face parquet search}
+\date{9 December 2026}
+\begin{document}
+\maketitle
+\noindent
+Between 12:36:28 and 12:47:18 Dubai time, v1.5 on \texttt{-02} advanced
+from 185,528,956 to 238,138,734 topology visits. In those 52,609,778
+visits, 560 additional canonical topologies reached labeling, only two
+fully assigned markings reached the leaf check, and the distinct candidate
+count stayed at 314. The following three necessary conditions reject
+unfinished patches before those costs accumulate.
+
+\section{A quadrilateral angle budget}
+Give a quadrilateral corner of angle $a$ the integer weight
+$u(a)=(120\dg-a)/30\dg$. The three possible angles $60\dg,90\dg,120\dg$
+have weights $2,1,0$. Every allowed quadrilateral has total weight four.
+For any set $S$ of closed vertices, define $b_v$ to be the least total
+quadrilateral weight permitted at vertex $v$ by its incident corner
+choices and strict convexity. If $D_f$ is the current set of permitted
+markings of a quadrilateral $f$, any completion must satisfy
+\[
+  \sum_{v\in S} b_v \ \le\
+  \sum_{f\text{ quadrilateral}}
+        \max_{m\in D_f}\ \sum_{v\in S\cap f} u(a_{f,v}(m)).
+\]
+Indeed, summing the actual corner weights first over vertices and then
+over faces gives the same number. The left side is a lower bound on
+that number and the right side an upper bound. The prototype searches
+for a violating set by adding and removing individual vertices. Any
+violating set is a certificate, even when the selection procedure is
+incomplete.
+
+\medskip
+\noindent
+\textbf{A 29-face witness.}
+Seven closed vertices in a patch accepted by v1.5 have the following
+incidences. Here $Q$ denotes an unresolved quadrilateral and $P$ a
+pentagon. Strict angular defect alone gives the displayed lower bounds.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Incidences & Vertices & Minimum units each & Subtotal\\
+\midrule
+$QQQQ$ & 3 & 5 & 15\\
+$QQQP$ & 3 & 4 & 12\\
+$QQPP$ & 1 & 4 & 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+These vertices need at least 31 units. Nine quadrilaterals meet the set.
+Three meet it once and can supply at most two units each. The other six
+can supply at most four each. The total available is only 30.
+This certificate works with \emph{all seven} quadrilateral markings
+available and uses only the partial edge pairing.
+
+\section{Joint dihedral constraints}
+At a four-valent vertex, one dihedral and the cyclic face angles determine
+the two triangles on opposite sides of a diagonal in the spherical link.
+Every incident edge must therefore admit the \emph{same} marking of the
+four angles and the \emph{same} generating dihedral. The prototype keeps
+sets of admissible cosine intervals, which may be disconnected, and
+passes unsupported marking choices back to the faces. In one 20-face
+patch the neighboring stars demand a cosine at least $-15/16$, while
+the vertex with sectors $60\dg,108\dg,60\dg,108\dg$ forces the cosine
+below $-15/16$. A separate Cartesian checker reproduces the contradiction
+from the unmarked patch. Released v1.5 exceeded 12,000 further visits there.
+
+\newpage
+\noindent
+At a five-valent vertex, two nonadjacent dihedrals determine two
+diagonals by the spherical cosine law. The two outer triangles and the
+central triangle then determine the remaining three folds. A positive
+defect leaves only three face-angle multisets: five $60\dg$ sectors,
+or four $60\dg$ sectors with one $90\dg$ or $108\dg$ sector. This makes
+an interval table for the two free folds practical. The table includes
+the convex configurations for every retained pair of input intervals.
+The independent checker instead works directly with the three spherical
+triangles and outward-rounded rational bounds.
+\href{https://www.math.purdue.edu/~arapura/460/spherical.pdf}{Spherical
+cosine law, Theorem~113.}
+
+For example, if all five sectors are $60\dg$, two nonadjacent dihedrals
+cannot both equal $90\dg$. If they did, each ear diagonal would have
+cosine $1/4$. At the vertex shared by the ears the two outer angles $E$
+have $\cos E=1/\sqrt5$. The central angle $C$ has $\cos C=7/15$.
+Thus $\cos(\pi-2E)=3/5>7/15$, so $2E+C>\pi$, contrary to convexity.
+
+\section{Search measurements}
+The three-rule prototype combines the angle budget and both joint-fold
+tests. All local runs used one worker and the five-face alphabet.
+For a separate sample, the released engine divided each root tree at
+breadth into 512 disjoint subtrees where possible. The pentagon root
+finished first. Sampling the 1,009th visit of each surviving subtree
+gave 402 triangle-rooted and 317 quadrilateral-rooted patches. Another
+two samples used random walks among children accepted by v1.5.
+All subtree replays had the production 92-face limit and a 12,000-visit
+budget per patch. Entry rejections count as zero visits.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{Visited nodes} & \multicolumn{2}{c}{Hit budget}\\
+Sample & v1.5 & Three rules & v1.5 & Three rules\\
+\midrule
+719 disjoint subtrees & 56,269 & 254 & 3 & 0\\
+100 walks to 20 faces & 322,039 & 24,778 & 25 & 2\\
+100 walks to 28 faces & 233,440 & 12,007 & 15 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+The prototype rejected 675 of the 719 disjoint patches at entry. Among
+the 716 subtrees completed by both builds, visits fell from 20,269 to
+254. Median traversal time across all 719, excluding initialization,
+was 3.58 seconds for v1.5 and 0.030 seconds for the prototype over five
+paired passes. This sampling selects branches that lived long enough
+to reach visit 1,009. It cannot give a whole-run speedup.
+
+The full enumeration through 14 faces went from 3,912,598 to 2,309,060
+topology visits, and from 269 distinct marked candidates to 248. Independent
+arithmetic certified every one of the 21 excluded maps. One matched
+single-core run took 53.86 seconds for v1.5 and 41.43 seconds for the
+prototype, including initialization and output. Through 12 faces,
+end-to-end medians over five passes were 4.87 and 4.59 seconds. All 75
+catalogue reference paths survived through final marking and up to 92 faces.
+On the frozen 314 live candidates the native prototype excluded 52. The
+independent checker certified all 52 and two further exclusions.
+
+An optional test temporarily fixes the marking of difficult interior
+quadrilaterals and discards the patch only if all tried alternatives are
+proved impossible and together exhaust the choices. It cut the two random-walk
+cohorts further, to 12,742 and one visit, respectively. Its 12-face median
+was 6.13 seconds. The three main rules provide the better tested default.
+\end{document}

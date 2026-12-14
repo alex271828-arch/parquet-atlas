@@ -1,0 +1,254 @@
+\section*{When all pentagon corners are ordinary}
+
+\begin{lemma}
+Suppose that no rectangle occurs, the curvature cost
+$\sum_v k_v=12-p$ is at most four, and every vertex on a pentagon
+is ordinary. Then every vertex off the pentagons is an apex.
+\end{lemma}
+
+\begin{proof}
+Call vertices off the pentagons free. Their possibilities, grouped by
+curvature cost, are
+\[
+\begin{array}{c|l}
+1 & 33333,\ F=6333,\ 366\\
+2 & 3333\\
+3 & 333
+\end{array}
+\]
+since $336$ violates the strict spherical triangle inequality.
+There are at most four free vertices. Write $B$ for $566$.
+For clarity, a crease off the pentagons means an edge whose
+two incident facets are nonpentagonal.
+
+\smallskip\noindent
+\textbf{Ordinary endpoints.}
+Here we use only ordinary pentagon estimates from the contraction
+proof, pp.~5--8, 12--14, 19 and 21. These use no vertices off the
+pentagons. In particular $556$ is excluded, the mixed folds are
+above $8.12$, and a mixed fold below $y$ has both neighbors above
+$Y$. Such a fold occurs at most once on a pentagon and has no
+$D,E$ endpoint. At $C$ put $\ell(j)$ on the $6|3$ side adjacent
+to the mixed fold $j$ at a $3$ sector. The function $\ell$ decreases,
+$\ell(y)=X$ and $\ell(8.12)<61$. Write $k(j)$ for the
+corresponding $3|3$ fold at $H$ and $q_E(j)$ for that at $E$.
+The endpoint inequalities give the following bounds.
+\begin{itemize}
+\item At $G$, a middle crease is below $X$ and an outer crease at a
+mixed fold $j$ is below $\ell(j)$ for $j\le Y$ and below $x$ for
+$j\ge Y$. At $H$ both nonpentagonal creases are below $53$, since
+$k(8.12)<53$ and its $6|3$ fold is below $X$.
+Thus at an ordinary end a crease off pentagons above $61$ forces
+$E$ and is below $73$, by $q_E(y)<73$.
+\item If such a crease exceeds $53$, one of its neighbors at this end
+is a mixed crease on a $3$ sector at $j<21.6$. At $E$ both are,
+by $q_E(21.6)<53$. At $G,C$ one has $j<y$ and the given fold is at
+most $\ell(j)$. If this $3$ belongs to a triangle whose opposite
+tip is free, its other spoke there is above $19$. Indeed at the
+other end of its mixed base the remaining crease borders a
+nonpentagon and is at least $k(j)\ge k(21.6)>19$
+by the $5,3,3$ outer ray test of p.~33.
+\item At an ordinary vertex an acute sector between two nonpentagons
+is $G$ or $H$. Its two bounding folds $c,t$ satisfy
+$W(c,t)\le b$ in one order by the endpoint inequality at $G$ or
+the split $H$ equation, where $b=\cos108$.
+\end{itemize}
+In projecting these bounds along an edge from a free vertex,
+any mixed fold below $Y$ at the far end forces a second acute
+sector at the other end of that mixed edge. Thus when the face
+is acute at the free vertex too, it is triangular, having three
+acute corners.
+
+A side on a pentagon at mixed fold $j<18$ cannot have two $E$
+ends. Both adjacent $5|5$ folds would exceed $79$, forcing $E$
+again at their far ends and repeating $j$ on both remaining sides.
+But two mixed folds below $24.5$ cannot meet.
+In particular, any ordinary $E$ reached by an edge off pentagons
+above $68$ has $j<18$, since $q_E(18)<68$.
+
+\smallskip\noindent
+\textbf{Every spoke bounding a free $6$ reaches another free vertex.}
+Such a spoke has fold at least $\alpha$. For $366$ the $6|6$
+fold is $\beta$ and the others $\alpha$. At $F$ the bounds were
+proved above. If the far end were ordinary, it would be $E$.
+The face carrying the $6$ would have acute corners there and at
+the next vertex since its next side lies on a pentagon at
+$j<18$. It must be a trapezoid with long base on that pentagon.
+Its short base must reach another free $6$ since the short-base
+fold is at least $\alpha$ and cannot meet $E$. If this fold
+is $\beta$ both ends are $366$. Otherwise both are $F$ by
+the strict bounds. In either case the two legs have equal folds
+of at least $\alpha$, forcing both long-base ends to be $E$,
+just excluded.
+
+This eliminates $333$, since it has three folds $\beta$ and
+can afford only one other free vertex. At $366$ all three neighbors
+must be free, using the whole budget, hence they all have cost one.
+The $\beta$ edge therefore reaches another $366$, by the upper
+bound at $F$ and at an apex. The two faces along this edge now
+present short bases. All four legs need free ends, necessarily
+distinct since two maximal faces cannot intersect beyond a
+common edge. This is impossible.
+
+\smallskip\noindent
+\textbf{A $6333$ vertex on a parallelogram.}
+Suppose the $6$ at a vertex $U$ of type $F$ belongs to a
+parallelogram with cyclic vertices $U,V_1,O,V_2$. The $V_i$ are
+free. Put $a_i$ on $UV_i$ and $r_i$ on $V_iO$.
+If $V_i$ is an apex then $r_i<\tau(a_i)$.
+If it is $F$, its $6$ lies on the other side of $UV_i$,
+so $r_i=\tau(a_i)$. If $3333$, then $r_i<\alpha$ by the
+decreasing transfer of the four-acute link, whose fixed fold
+is $\alpha$. Thus $O$ is ordinary and necessarily $C$, since
+its incident sides of the parallelogram are off pentagons.
+In particular both $r_i$ are below $61$. The case $3333$ at
+$V_i$ would now give $a_i>80$, by the transfer at $80$.
+The opposite fold there also equals $a_i$, requiring a fourth free
+vertex outside the parallelogram, in excess of the budget.
+
+For either remaining possibility at $V_i$, split its $6$ if present
+with a flat crease. Write its five folds in order as
+\[
+                    a_i, r_i, m_i, w_i, q_i .
+\]
+The last is zero at a split $F$. We claim that on both sides
+\[
+                   w_i>68,\qquad q_i<19,\qquad m_i<70.
+\]
+Here is a reproducible two-variable check of the claim. Number
+the sides so $a_1\ge a_2$. The fixed point of the $F$ transfer
+between $a_1,a_2$ exceeds $81$. Since $\tau(100)<13$,
+$\tau(81)<35$ and the decreasing $C$ transfer $\phi$
+exchanging $r_1,r_2$ satisfies $\phi(61)>16$, take
+\[
+ 81\le a_1\le100,\quad16\le r_1\le35,\quad
+ r_2=\phi(r_1),\quad 16\le r_2\le61,\quad r_i\le\tau(a_i).
+\]
+The quadrilateral with sides $120,60,60,60$ gives
+$a_1,\tau(a_1),\tau(a_2),a_2$. Each pair $a_i,r_i$
+gives $q_i,m_i,w_i$ by the five-ray construction, also valid
+at $q_i=0$ by continuity. The file \texttt{pure\_check.py}
+proves the three bounds by outward subdivision in 51 terminal
+rectangles. Explicitly, number the rays $v_0,\ldots,v_4$ so
+$a_i,r_i$ in the fold list are at rays 1 and 2. With
+$H_* = K(a_i,r_i)$ the projection of ray 4 onto the span of
+rays 0 and 3 is $(v_0+v_3)/(2+2H_*)$. Its normal component
+has the sign opposite to rays 1 and 2. Scalar products with
+those two rays give $Z_3(q_i),Z_3(m_i)$ and $H_*=Z_3(w_i)$.
+
+The edge carrying $w_i$ must go to a free vertex $W_i$.
+Indeed for a split $F$ this edge borders its $6$. For an apex
+an ordinary end would be $E$, forcing on the $q_i$ side a
+triangle on a pentagon and $q_i>19$. The two $W_i$ are outside
+the parallelogram, so must be the same by the budget.
+But $V_iW_i$ has negative scalar products with both $V_iU$
+and $V_iO$ since the normalized products are
+$Z_3(q_i), Z_3(m_i)<0$. It therefore has negative scalar
+product with $V_iV_{3-i}$, the sum of those vectors.
+This is impossible for the two ends of the diagonal and a
+single point $W_1=W_2$, by orthogonal projection onto its line.
+
+\smallskip\noindent
+\textbf{A $6333$ vertex on a trapezoid.}
+Let $UU'$ be the short base and $VV'$ the long base, with
+legs $UV,U'V'$. The fold on $UU'$ exceeds $\alpha$ so
+$U'$ is another $F$ and the two links coincide. The legs
+require two more free vertices, necessarily of cost one.
+They are apices, since another $F$ at $V$ or $V'$ would
+require its second large edge to leave this face and reach
+a fifth free vertex.
+
+Write $a$ for the common leg fold and $u=\tau(a)$ for
+the next fold at $U$ outside the trapezoid.
+At $V$ the folds read
+\[
+  a, v, m, w, q
+\]
+with $v$ on $VV'$, and the list at $V'$ agrees by $a,v$.
+Here $q<u$. Across $UV$ the neighbor is a triangle $UVS$.
+Otherwise it would present a long base with both legs off
+pentagons and their far ends ordinary. Such legs have equal
+folds. If the short base is on a pentagon the upper links
+are both $B$ or both $H$, otherwise both $C$, with identical
+data from the common short base. This would give $q=u$.
+Thus $S$ is ordinary and $W(u,q)\le b$ or $W(q,u)\le b$.
+
+We first show $m<53$. If the face across $VV'$ is triangular,
+its tip is ordinary and $W(m,m)\le b$, so $m<25$ since
+$m<73$ and $W(m,m)=(5-9\cos^2m)/8$. But $K(m,w)=Z_3(a)>0$
+would contradict $K(25,73)<0$, since $w<73$ as well. Thus the face is
+a trapezoid with legs at $m$. If $m\ge53$, its short-base
+ends must be $C$. At either end the mixed fold $j$ adjacent
+to $m$ is below $y$. The other mixed fold $t$ is above
+$48.3$ by the $C$ transfer at $53$. The neighbor across the
+short base has two acute ends and both pentagon flanks at
+$t$. A triangle would violate $D$ at its tip. A trapezoid
+has $H$ at both remote obtuse ends, where $t>48.3$
+forces another mixed fold below $y$ on the same pentagon
+as $j$, impossible.
+
+The two apex identities are
+\[
+ K(a,q)=Z_3(m),\qquad K(m,w)=Z_3(a)>0 .
+\]
+They give $q<19$. Indeed for $a\ge74$,
+$K(74,19)>Z_3(53)$ and $K$ increases in either fold
+up to its actual value by strict support. For $a<74$
+we have $u>50$, and both orders of $W$ exceed $b$ on
+$[50,71]\times[19,71]$ by the four corners.
+
+We must have $w>53$. Otherwise $K(53,53)<Z_3(72)$
+and $K(50,53)<0$ give $a<72$ and $m>50$.
+From $K(72,18)<Z_3(50)$ we get $q>18$.
+But $u>57$ and both orders of $W$ exceed $b$ on
+$[57,71]\times[18,71]$, again by the four corners.
+These corner tests work because each variable separately
+has a positive sine coefficient and no interior minimum.
+
+At the other end of the $w$ edge, which is ordinary, an adjacent
+triangle with a mixed base at $j<21.6$ is forced by the ordinary
+endpoint estimates. Its other spoke exceeds $19$, so it
+cannot be on the $q$ side. In particular the ordinary end
+is not $E$. Thus the base fold is below $y$, and $w\le\ell(j)$.
+The triangle must be on the $m$ side and hence $m>19$.
+The other end of the $m$ edge
+has a triangle between a pentagon and a $6$, forcing $C$.
+Then $m=\ell(j)\ge w$, contrary to $m<53<w$.
+
+\smallskip\noindent
+\textbf{Four acute sectors.}
+Only $3333$ and apices remain among free vertices. Suppose $U$
+has type $3333$, with successive folds $a,t,a,t$ where
+$a\ge\alpha\ge t$. If $a\le73$ then $t>68$. At least one
+neighbor is ordinary and must be $E$. Its two incident faces
+along this edge are triangles with mixed bases below $18$.
+The corresponding next neighbors of $U$ are on pentagons
+and so are ordinary, also $E$. This gives two $E$ ends on
+a pentagon side of fold below $18$, impossible.
+
+If $a>73$, both $a$ edges go to apices, exhausting the budget.
+Thus $a<\beta$. Each incident face of $U$ contains an
+$a$ edge with two acute ends. We claim each is triangular.
+Indeed on a trapezoid with long base joining $U$ to one of
+these apices the legs would again have equal folds, both $t$.
+But $K(a,t)=1/2$ across three of the four sectors of $U$,
+whereas at the apex it is $Z_3(g)<1/2$ for a fold $g<\beta$.
+At either end of the $t$ edges the two triangles together
+with their outside flanks give four successive nonpentagonal
+sectors. The ordinary star must be $G$ with middle fold
+$t<X$. This gives $a>105$ by the four-acute transfer.
+Hence each spoke adjacent to $a$ at either apex is below
+$\tau(105)<5$.
+
+Call the two apices $V,V'$. The two remaining spokes at $V$
+cannot reach $V'$. Both make obtuse angles with $VU$ since
+the corresponding cosine $Z_3(q)$ is negative for $q<5$.
+But $|UV|=|UV'|$ by the equilateral triangles, hence
+$\overrightarrow{VU}\cdot\overrightarrow{VV'}=|VV'|^2/2>0$.
+Their folds $m,w$ are therefore below $73$ by the ordinary ends. In fact
+$K(m,w)=Z_3(a)>Z_3(105)>K(62,73)$ so both exceed $62$.
+Either ordinary end is therefore $E$ and the triangle on
+its side adjacent to a spoke of fold below $5$ has a mixed
+base below $21.6$. This forces that spoke above $19$,
+the final contradiction.
+\end{proof}

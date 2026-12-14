@@ -1,0 +1,166 @@
+\section*{A triangle at an unmarked end}
+\phantomsection\label{apextip}
+
+\noindent\textbf{Apex lemma.}
+In the remaining three-rectangle case, let $ee'$ have two
+$43333$ ends and bound a triangle $ee't$. Then $t$ cannot
+be a five-acute apex. Its star must be $H=5336$ or $G=53333$,
+and the equal folds at $et,e't$ are less than $24.332$.
+
+\begin{proof}
+Let $U$ be the face across $en$ from the flank triangle $oen$,
+and $W_*$ the face across $et$ from the terminal triangle.
+They share an edge $eV$. At $e$ the cyclic folds, starting
+with the flank $oe$, are
+\[
+                 \lambda,\ q,\ m,\ r,\ \rho .
+\]
+The two links at $e,e'$ are mirror images by the two adjacent
+folds $\lambda,\rho$. In particular $r$ occurs on both $et,e't$.
+Measure height along the common generators from the rim of $e$
+towards that of $e'$. The tip $t$ lies at half height.
+The unit direction $eV$ has height component
+$h_R(\lambda,q)<1/2-x<0$ by the strip lemma. Thus $V$ and $t$
+are both off the rectangles.
+
+Write $Z_3(a)=(1-3\cos a)/4$ and
+\[
+ K(a,v)=\frac{1-3(\cos a+\cos v+\cos a\cos v)
+                    +6\sin a\sin v}{8},\qquad
+ W(a,v)=K(a,v)-Z_3(v).
+\]
+Here $K$ is the outer-ray product across three acute sectors.
+For $G$ use $J$ and $z$ from the terminal-face lemma.
+The ordinary mixed-fold bound $8.12$ is available on each
+pentagon. Except for the two middle pentagons, each has
+all five corners ordinary off rectangles, so the ordinary
+pentagon argument applies. On the two middle pentagons the folds
+$\eta,\theta$ exceed $15$ and $g,g'$ exceed $27$ by the
+strip and terminal-face bounds.
+
+\subsection*{Bounds forced by an apex}
+Suppose $t$ is an apex. Its five folds have the form
+$r,r,w,k,w$. Indeed reflection in the plane of half height
+preserves the two adjacent folds $r,r$ and exchanges their rays.
+They determine the entire link, so reflection preserves that link.
+At $e$ and $t$ respectively the identities are
+\[
+ h_R(\lambda,q)=Z_3(r),\quad K(m,r)=-x,\qquad
+ K(r,r)=Z_3(k),\quad W(r,w)=0 .
+\]
+We claim
+\[
+       34.75<r<47,\quad 6<m<19,\quad w>30.4,\quad k<57 .
+\]
+For $r$ use $K(34.75,34.75)<-1/2$ and
+$h_R(36.4,42)<Z_3(47)$, since $q<42$.
+For $m$ use $K(19,34.75)>-\sin60\cos36.4$.
+The function $K$ increases in both arguments up to $90$.
+At fixed $r<47$ it has no interior minimum in $m$ and
+$K(180,r)=1/2$. The same test with $K(16,38)$ gives
+$m<16$ if $r\ge38$.
+
+If $m\le6$, then $\lambda\le \arccos(-K(6,r)/\sin60)$.
+For each quarter-degree interval $[l,u]$ between $34.75$ and
+$47$, we have
+\[
+ h_R\bigl(\arccos(-K(6,u)/\sin60),42\bigr)<Z_3(l),
+\]
+a contradiction. The remaining bounds follow from
+$K(47,47)<Z_3(57)$ and $W(47,30.4)<0$. Also $w>54$
+if $r\le38$, since $W(38,54)<0$. Indeed $W$ increases
+in both variables for $34.75\le r\le47$, $0\le w\le54$,
+by differentiation. All numerical comparisons in the proof
+are checked in \texttt{unmarked\_tri.py}.
+
+\subsection*{The two faces at the side of the triangle}
+The face $W_*$ has two adjacent acute sectors at $e,t$.
+If it is a trapezoid, both legs are off pentagons, with
+folds $m,w$. Their upper ends are off rectangles since
+$V$ is and any $6$ on a rectangle here belongs to a marked
+short base. The leg folds must agree. Indeed a mixed short
+base forces both ends $566$ or both $H$, according as its
+fold equals $Y$ or exceeds it, while an unmixed one forces
+both $C=5363$. In each case the short-base fold determines
+the leg fold. Since $m<w$, the face is the triangle $eVt$.
+
+Suppose $U$ is acute at $V$. Denote by $a$ the fold at its
+other side from $V$, besides $Ve$. If off pentagons,
+this side has $a<42$. If mixed, it has $a>41$.
+To see this, when $U$ is a triangle the side is $Vn$.
+At $n$ the star is $G$ or $H$, and $Vn$ is the middle
+crease of $G$ or the $3|6$ crease of $H$, both below $X$.
+Otherwise $U$ is a trapezoid with long base $eV$ and
+short base $nn_*$. Now $n$ has star $C$. The short base
+is off pentagons. If $Vn_*$ is off pentagons, then $n_*$
+is also $C$ and $a=q<42$. If mixed, then $n_*$ is $H$
+or $566$. The short-base fold $h_0(\theta)<X$ excludes
+$566$, where $h_0$ is the increasing opposite transfer
+at $C,H$ in \emph{Local tools}. Thus $a=Q^-_{5336}(\theta)
+>Q^-_{5336}(22)>41$.
+
+\subsection*{Forcing a mixed side beyond $Vt$}
+The vertex $V$ cannot be an apex since
+$K(a,m)\le K(42,19)<-1/2$. The triangle $eVt$ is between
+two nonpentagonal faces at $V$, so $V$ is $H$ or $G$.
+If $H$ with $U$ obtuse, the ordinary transfers at a mixed
+fold above $8.12$ give $m>16$ and $w<53$, impossible by the
+bounds above. If $H$ with $U$ acute, the side with fold
+$a$ is mixed below $Y$, again impossible.
+
+At $G$ call the face across $Vt$ from $eVt$ the face $L$.
+The fold $m$ is either the middle crease or an outer crease
+of the four successive acute sectors. Suppose it is outer.
+Then $a$ is mixed, so $a>41$. Let $u$ be the other mixed
+fold at $V$. The link gives
+\[
+ z(u)=K(m,w),\qquad J(a,u)=Z_3(w).
+\]
+Here $w$ is the middle crease, so $w<X$. Since
+$K(6,30)>z(31)$ and $K(6,36)>z(Y)$, we have $u>31$
+and $w<36$, using $\min(a,u)<Y$. But
+$J(a,u)>J(41,31)>Z_3(36)$, a contradiction.
+We use the monotonicity of $J$ up to its admissible
+arguments as in \emph{Local tools}. More explicitly the
+derivative in each variable stays positive on decreasing
+that variable from the realized pair by strict support.
+After reducing $a$ to $41$, the derivative in $u<Y$
+is positive directly.
+
+Thus $m$ is middle, and $L$ meets a pentagon at $V$ at
+a mixed fold $j$. Write $u$ for the other mixed fold.
+Now
+\[
+             z(u)=K(m,w),\qquad J(u,j)=Z_3(m).
+\]
+In this case $w$ might exceed $90$, but $K(m,w)$
+increases up to the realized $w$ by strict support, or
+directly since an outer crease of $G$ is below $94$ and
+$m<19$. For each integer $i=6,\ldots,18$ put
+$v_i=z^{-1}(K(i,30.4))$. For $i\le m\le i+1$ one has
+\[
+                 u>v_i,\qquad J(v_i,20)>Z_3(i+1).
+\]
+Hence $j<20$. Indeed if $j\ge20$, reduce $j$ first to $20$
+by strict support and then decrease $u$ to $v_i$.
+The derivative of $J(u,20)$ is positive for $0<u<94$.
+
+\subsection*{The final contradiction}
+The face $L$ is acute at $V,t$. It must be triangular since
+the mixed side from $V$ at $j<20$ cannot meet a $6$ against
+a pentagon. The same argument holds on the other side.
+The two triangles share the fifth edge of $t$ with fold $k$.
+Its opposite endpoint lies at half height by reflection of the
+link at $t$, hence off rectangles. It has two consecutive
+acute sectors with a pentagon on each side, forcing $E=5335$.
+Consequently $k=Q_{5335}(j)>Q_{5335}(20)>57$, impossible.
+
+Finally, with an ordinary $t$ the terminal triangle is between
+two nonpentagonal faces, forcing $H$ or $G$. By the acute
+sector inequality from \emph{A short base on a pentagon with
+two $H$ endpoints}, in the section \emph{The bound on $k$},
+$W(r,r)\le b$ with equality precisely at $H$. This is the
+local inequality across three acute sectors, independent of
+the global assumptions there. Thus $(5-9\cos^2r)/8\le b$
+and $r<94$, giving $r<24.332$.
+\end{proof}

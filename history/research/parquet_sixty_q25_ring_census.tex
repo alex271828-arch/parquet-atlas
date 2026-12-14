@@ -1,0 +1,164 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amssymb,booktabs,longtable}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{The complete pentagon rings of belt Q25}
+\date{6 December 2026}
+\begin{document}
+\begin{abstract}
+Exactly 24 rings occur around the pentagon opposite the acute corner
+of the marked face in belt Q25, up to reflection. On 21 rings every
+representative admits a parallel cut opening all five corners into an
+equiangular decagon. The other three have a decagon, a triangle or a
+mixed quadrilateral opposite the marked corner. The table records all
+138 angular rings, their opening tests and their closure verdicts.
+\end{abstract}
+\maketitle
+
+\section{The marked ring and its enumeration}
+A label $k$ denotes the angle $\pi-2\pi/k$. Allow the nine constant
+words $k^k$ for $k=3,4,5,6,8,10,12,16,20$, and the three mixed words
+$B=(3,6,6,6,6)$, $A=(3,6,3,6)$ and $Z=(3,3,6,6)$, with arbitrary
+admissible edge lengths. Write $R=4^4$, $D=10^{10}$ and $T=3^3$.
+The unique first layer of marked Q25 has successive edge neighbors
+$R,D,R,D,R$ on $B$. At its acute corner $v_0$ the fourth facet is the
+equiangular pentagon $P$. Number the other vertices of $P$ in cyclic
+order $v_1,\ldots,v_4$. A ring specifies the side neighbors and the
+facets meeting $P$ only at a vertex, with their entire rooted face words.
+The first layer and all incidences forced while adjoining these facets
+are retained. Further attachments can identify parts of the exposed
+boundary. Reversing the reading at $v_0$ is allowed.
+
+\begin{theorem}
+The marked first layer admits 138 angular rings up to reflection. Each
+has a strictly supported positive metric as a partial disk. Exactly
+24 occur in closed parquet polyhedra.
+\end{theorem}
+\begin{proof}
+Start with the seven framed facets of the first layer. While a vertex
+of $P$ has an incomplete link, choose an exposed edge touching $P$ for
+which at least one endpoint determines a finite list of folds. Propagate
+the spherical link at that endpoint, match the fold and rooted word
+against the other endpoint, and try every admissible whole facet.
+An already present outward normal requires the same maximal facet.
+Coincident directed rays at a vertex require the same edge. Angle
+deficit, strict convexity of the link and supporting-plane inequalities
+are necessary at each step. Every continuation covers the chosen edge
+and occurs in its list. Every nonterminal branch of this calculation
+supplied such an edge.
+
+Two pivot orders give the same 252 oriented rings. Including the frames
+gives exactly the same equivalence classes as the angle-labelled
+incidences. The edge $v_2v_3$ is the only side of $P$ whose neighbor
+varies. The other four carry rectangles. To check local metric
+feasibility, solve the two planar closure equations per facet with
+one positive length per shared edge. On a disk the facial boundaries
+generate its cycles, so the edge vectors integrate on every path.
+The witnesses verify strict support of each facet at every vertex
+outside that facet, giving a supported partial disk for every row.
+
+For each exposed edge, match possible next facets in the twelve-word
+catalogue against the available links at both ends. An empty list
+excludes every completion. An undetermined fold is retained by this
+screen. The screen eliminates 114 rings. For each of the other 24,
+the saved exact coordinates give a closed convex PP. Direct verification
+checks planarity, every indicated angle, strict extremality and strict
+separation of all off-facet vertices. Reading the marked ring back from
+the closed map gives the original assignment. The $60^\circ,120^\circ$
+facets admit a parquet dissection by clipping their acute tips. These
+witnesses establish sufficiency for the ring census.
+\[
+\begin{array}{lrrrr}
+\toprule
+\text{Neighbor on }v_2v_3 & \text{Oriented} & \text{Up to reflection}
+ & \text{Occur in a closed PP} & \text{Open there}\\
+\midrule
+R&225&120&21&21\\
+D&9&6&1&0\\
+T&9&6&1&0\\
+Z&9&6&1&0\\
+\midrule
+\text{Total}&252&138&24&21\\
+\bottomrule
+\end{array}
+\]
+\end{proof}
+
+\section{How to read every ring that occurs}
+Read from $v_0$ toward $v_2v_3$ on either side of $P$. Record the two
+corner-only facets encountered on each side as an ordered pair. The
+two pairs are unordered relative to one another. At a corner-only
+facet start its word at the corner on $P$ and follow the edge it
+shares with the side neighbor just traversed. Write
+$Z_-=(3,6,6,3)$ and $Z_+=(3,3,6,6)$ for the two readings of $Z$.
+Write $\varnothing$ at a trivalent vertex. The corner-only facet at
+$v_0$ is always the marked $B$.
+
+For the 21 rings with five rectangular neighbors choose an unordered
+pair with repetitions of entries from one of the following sets:
+\begin{align*}
+\mathcal U&=\{(A,A),(A,B),(B,A),(B,B),(Z_-,Z_+)\},\\
+\mathcal V&=\{(A,Z_-),(B,Z_-),(Z_-,T)\}.
+\end{align*}
+These give $\binom{6}{2}+\binom{4}{2}=15+6$ rings.
+The other three each have equal pairs. They are
+$(Z_-,\varnothing)$ on both sides for $D$, and $(Z_-,R)$ on both
+sides for either $T$ or $Z$. In the latter case $Z$ meets $P$
+along its edge between the two $60^\circ$ corners.
+
+\section{Simultaneous opening and its scope}
+Consider an opening that retains the facet normals and inserts one
+positive edge at each old corner of $P$ using the existing facets,
+with all resulting words in the catalogue. At a quadrivalent
+corner let $p,q$ be the unit edge rays on $P$ and $u,v$ the two rays
+in the opposite facet $M$, paired with $p,q$ in the side facets.
+The allowed split on $M$ is $3\mapsto(6,6)$. Its chord is parallel to
+$v-u$; two equal $144^\circ$ corners on $P$ require the same chord to be
+parallel to $q-p$. Reflection in the plane perpendicular to $q-p$
+then interchanges both pairs of unit rays. Thus the adjacent side
+sectors and their folds with $P$ must agree.
+
+In an all-rectangle ring the five sides have the same determined fold
+and all five opposite sectors are $60^\circ$. Section the given PP a
+sufficiently small distance $t>0$ inward from the supporting plane of
+$P$. At every corner the two reflected rays meet this same plane, giving
+two $144^\circ$ corners on $P$ and splitting the opposite $60^\circ$
+corner into two $120^\circ$ corners. The five old side lengths persist
+and the five new sides all have length $t\sqrt{(5+\sqrt5)/2}$.
+Taking $t$ below the height of every vertex outside $P$ preserves
+the exterior. This works on every representative. For $D$ the
+endpoints of $v_2v_3$ are trivalent. For $T$ and $Z$ the opposite
+sectors there are rectangular. These obstruct the specified opening
+even if other supports move. A complete proof is in
+\nolinkurl{parquet_sixty_q25_opening.tex}.
+
+The 24 ring witnesses use 20 unmarked PP maps. Inverse reconstruction
+identifies 17 ordinary decorated dodecahedral maps and one each with
+an uncapped diminution, a whole gyrated cupola and a cut gyrated
+cupola. These provide the three exceptional rings respectively.
+Exhausting all exteriors, including the inverse bevel required for the
+trivalent decagonal parent, remains a separate step.
+
+\section{Individual ring table}
+The first letter of each row identifier gives the face on $v_2v_3$.
+All folds in the ring at $P$ are determined. The split column records
+the local five-corner test; the closed column records existence of a
+closed PP. The last column begins the full incidence identifier in the
+machine-readable catalogue. Complete rooted face words, exposed rims
+and fold cosines are in \nolinkurl{q25-rings.json}. The certificates
+of closed witnesses are in \nolinkurl{q25-ring-witnesses/}. Both are
+under \nolinkurl{output/parquet-sixty-single-quad/}.
+
+\small
+\begin{longtable}{@{}lccccc@{}}
+\toprule
+Row & First half & Second half & Split & Closed & Ring identifier\\
+\midrule\endfirsthead
+\toprule
+Row & First half & Second half & Split & Closed & Ring identifier\\
+\midrule\endhead
+\bottomrule\endfoot
+\input{../output/parquet-sixty-single-quad/q25-pentagon-ring-rows.tex}
+\end{longtable}
+\end{document}

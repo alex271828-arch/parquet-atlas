@@ -1,0 +1,157 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,left=.84in,right=.84in,top=.73in,bottom=.72in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,xcolor,microtype,tikz}
+\definecolor{ink}{HTML}{193746}\definecolor{teal}{HTML}{00675F}
+\color{ink}\setlength{\parindent}{0pt}\setlength{\parskip}{4.4pt}
+\newcommand{\banner}[1]{{\small\color{teal}\sffamily\bfseries PASS Z\quad /\quad #1}\par}
+\newcommand{\titleline}[1]{{\sffamily\bfseries\fontsize{21}{24}\selectfont #1}\par}
+\newcommand{\head}[1]{\par\smallskip{\color{teal}\sffamily\bfseries\large #1}\par}
+\begin{document}
+\banner{ONE ACUTE QUADRIVALENT CORNER}
+\titleline{All closures of belt 1 on 3334}
+Read the marked trapezoid $Z$ from the short base in degree order $3334$.
+Belt 1 has exterior sectors $(3,6),(3,4),(4,3),(3,3,3)$, with label $m$
+denoting the angle $\pi-2\pi/m$. Write $T$ for an equilateral triangle,
+$R$ for a rectangle, and $A$ for the $60^\circ,120^\circ$ parallelogram.
+The six first-layer assignments include the four edge neighbors and the
+face touching only the quadrivalent corner.
+\medskip
+
+\textbf{Result.} Exactly three unmarked types close, up to reflection.
+The six-facet type was previously found on trivalent layer $23.1$.
+The seven- and eight-facet types are new to pass $Z$.
+
+\begin{center}
+\begin{tabular}{@{}lcll@{}}\toprule
+Layer & Closed types & Closure or obstruction & Facets of the closed type\\\midrule
+$1.1$ & 1 & Already closed & $2T+R+3Z$\\
+$1.2$ & 1 & Add $R$ and $Z$ along a common edge & $2R+6Z$\\
+$1.3$ & 0 & Rim crosses a forced supporting plane & \\
+$1.4$ & 1 & Cap the four rim edges with $A$ & $2T+R+2Z+2A$\\
+$1.5$ & 0 & Rim forces the previously retired pentagon $B$ & \\
+$1.6$ & 0 & Rim crosses a forced supporting plane & \\\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Two cuts of one polyhedron}
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\begin{tikzpicture}[x=1cm,y=1cm,line join=round]
+\path[use as bounding box] (-2.3,-1.72) rectangle (2.3,1.72);
+\definecolor{tile}{RGB}{111,144,154}
+\filldraw[fill=tile,draw=ink,line width=.55pt] (1.1147,-1.3273) -- (0.2901,-1.6250) -- (-0.7686,-0.5542) -- (-0.4734,0.2789) -- cycle;
+\definecolor{tile}{RGB}{155,172,171}
+\filldraw[fill=tile,draw=ink,line width=.55pt] (1.2369,0.0189) -- (1.1147,-1.3273) -- (-0.4734,0.2789) -- (-0.3512,1.6250) -- cycle;
+\definecolor{tile}{RGB}{155,143,122}
+\filldraw[fill=tile,draw=ink,line width=.55pt] (0.2901,-1.6250) -- (-1.2369,-0.8743) -- (-0.7686,-0.5542) -- cycle;
+\definecolor{tile}{RGB}{175,154,120}
+\filldraw[fill=tile,draw=ink,line width=.55pt] (-1.2369,-0.8743) -- (-0.3512,1.6250) -- (-0.4734,0.2789) -- (-0.7686,-0.5542) -- cycle;
+\end{tikzpicture}
+&
+\begin{tikzpicture}[x=1cm,y=1cm,line join=round]
+\path[use as bounding box] (-2.3,-1.72) rectangle (2.3,1.72);
+\definecolor{tile}{RGB}{111,144,154}
+\filldraw[fill=tile,draw=ink,line width=.55pt] (1.1147,-1.0596) -- (0.2901,-1.3573) -- (-0.7686,-0.2865) -- (0.0560,0.0112) -- cycle;
+\definecolor{tile}{RGB}{155,172,171}
+\filldraw[fill=tile,draw=ink,line width=.55pt] (1.2369,0.2865) -- (1.1147,-1.0596) -- (0.0560,0.0112) -- (0.1782,1.3573) -- cycle;
+\definecolor{tile}{RGB}{155,143,122}
+\filldraw[fill=tile,draw=ink,line width=.55pt] (0.2901,-1.3573) -- (-1.2369,-0.6066) -- (-0.7686,-0.2865) -- cycle;
+\definecolor{tile}{RGB}{175,154,120}
+\filldraw[fill=tile,draw=ink,line width=.55pt] (-1.2369,-0.6066) -- (-0.6464,1.0596) -- (-0.7686,-0.2865) -- cycle;
+\definecolor{tile}{RGB}{68,172,155}
+\filldraw[fill=tile,draw=ink,line width=.55pt] (-0.6464,1.0596) -- (0.1782,1.3573) -- (0.0560,0.0112) -- (-0.7686,-0.2865) -- cycle;
+\end{tikzpicture}
+&
+\begin{tikzpicture}[x=1cm,y=1cm,line join=round]
+\path[use as bounding box] (-2.3,-1.72) rectangle (2.3,1.72);
+\definecolor{tile}{RGB}{111,144,154}
+\filldraw[fill=tile,draw=ink,line width=.55pt] (1.1147,-1.0596) -- (0.2901,-1.3573) -- (-0.2392,-0.8219) -- (0.0560,0.0112) -- cycle;
+\definecolor{tile}{RGB}{155,172,171}
+\filldraw[fill=tile,draw=ink,line width=.55pt] (1.2369,0.2865) -- (1.1147,-1.0596) -- (0.0560,0.0112) -- (0.1782,1.3573) -- cycle;
+\definecolor{tile}{RGB}{155,143,122}
+\filldraw[fill=tile,draw=ink,line width=.55pt] (0.2901,-1.3573) -- (-1.2369,-0.6066) -- (-1.0027,-0.4466) -- (-0.2392,-0.8219) -- cycle;
+\definecolor{tile}{RGB}{175,154,120}
+\filldraw[fill=tile,draw=ink,line width=.55pt] (-1.2369,-0.6066) -- (-0.6464,1.0596) -- (-0.7075,0.3865) -- (-1.0027,-0.4466) -- cycle;
+\definecolor{tile}{RGB}{68,172,155}
+\filldraw[fill=tile,draw=ink,line width=.55pt] (-0.6464,1.0596) -- (0.1782,1.3573) -- (0.0560,0.0112) -- (-0.7075,0.3865) -- cycle;
+\definecolor{tile}{RGB}{225,154,66}
+\filldraw[fill=tile,draw=ink,line width=.55pt] (-1.0027,-0.4466) -- (-0.7075,0.3865) -- (0.0560,0.0112) -- (-0.2392,-0.8219) -- cycle;
+\end{tikzpicture}
+\\[-2pt]
+$1.1$\quad Six facets & $1.4$\quad Seven facets & $1.2$\quad Eight facets
+\end{tabular}
+\end{center}
+The three representatives are shown at the same scale and orientation.
+In the middle, the new teal face is a parallelogram parallel to the marked
+base. The second cut creates the gold rectangle and clips one corner of
+the teal parallelogram, turning it into a $Z$. Page 2 specifies these two
+cuts and gives the complete metric family for each type.
+
+\head{Checks against the catalogue}
+Each closed type has two markings on its own belt-1 layer. The six-facet
+type has a third trapezoid with all corners trivalent, as in the earlier
+catalogue. The two new types have no trivalent $Z$. On the eight-facet
+type the four other trapezoids supply two marks each on $3334/3.1$ and
+$3334/5.3$. This type should be counted once as those belts are completed.
+The remaining $3334$ belts are 2, 3 and 5, with 25, 12 and 24 first layers.
+
+\newpage\banner{GEOMETRY AND REPRESENTATIVES}
+\titleline{Why the six verdicts are exhaustive}
+The trivalent corners of the marked face fix all four seed folds. The
+quadrivalent corner then fixes the directions of its two spokes. This
+determines the planes and boundary directions of the six starting facets
+up to rigid alignment. Their edge lengths are free.
+
+On $1.1$, coincident edge rays already pair the entire boundary. On all
+other layers consider the outer corner where the rectangle meets the $Z$
+on the long base. With the marked face horizontal, the two exposed edges
+at this corner are horizontal and bound a $60^\circ$ gap in the spherical
+link. The known sectors are $90^\circ,120^\circ$. Positive curvature leaves
+room for at most two new sectors, and the only possible pair is
+$60^\circ,60^\circ$. The known spherical triangle has angle cosine
+$-1/\sqrt3$ at the end incident to the $90^\circ$ sector. In the proposed
+equilateral spherical triangle the corresponding cosine is $1/3$.
+These two angles sum to more than $\pi$, contradicting convexity.
+A single $60^\circ$ sector is forced, and the horizontal plane of its edges
+is an upper supporting plane.
+
+On $1.3$ and $1.6$ the next exposed edge has strictly positive vertical
+component. On $1.4$ and $1.5$ the whole rim lies in the supporting plane.
+The cyclic turns respectively force $A$ and $B=(3,6,6,6,6)$, of which
+only $A$ belongs to the residual face list. On $1.2$, at another rim
+corner, two $120^\circ$ sectors leave less than $120^\circ$ available and
+their end rays enclose $90^\circ$. This forces a rectangle. The six
+exposed edges now form two paths of three edges with common endpoints
+in two distinct supporting planes. Their common chord completes the
+rectangle and the upper $Z$. A separate exact search over face words
+and dihedrals exhausted the six cases in 13 partial surfaces in each of
+two gluing orders, reproducing all three types.
+
+\head{Every representative in Cartesian coordinates}
+For $a,h>0$, let $K(a,h)$ be the intersection of the six half-spaces
+\[
+ \begin{gathered}
+ x+y+z\le0,\qquad 0\le x+y-z\le2h,\qquad y\ge-a,\\
+ -x+y+z\le0,\qquad -x+y-z\le2h.
+ \end{gathered}
+\]
+Up to a rigid motion allowing reflection, the full families are
+\[
+\begin{array}{ll}
+ 1.1 & K(a,h),\\
+ 1.4 & K(a,h)\cap\{x+y+z\ge-2h\},\\
+ 1.2 & K(a,h)\cap\{x+y+z\ge-2(a+b),\ x\ge-b\},\qquad 0<b<h .
+\end{array}
+\]
+The figure takes $a=1$, $h=2$, and $b=1$. To see completeness, align the
+forced facet normals with those in the display and translate the
+three planes with zero offsets to meet at the origin. The four planes at
+the marked quadrivalent vertex give the common offset $2h$. On $1.4$
+the cap goes through $(-h,0,-h)$. On $1.2$ the second rectangle has
+plane $x=-b$ and the upper face passes through $(-b,-a,-a-b)$. The
+vertex $(-b,0,-b)$ lies strictly inside $-x+y-z<2h$, giving $b<h$.
+Conversely the listed incidences and all strict support inequalities
+hold throughout the displayed parameter ranges. This leaves one shape
+parameter up to scale for $1.1$ and $1.4$, and two for $1.2$.
+\end{document}

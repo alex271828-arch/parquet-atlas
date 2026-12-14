@@ -1,0 +1,162 @@
+\section*{The two upper $3336$ corners}
+We prove that a trapezoid $ABVU$ with long base $AB$ on a
+pentagon $P$ at fold $m\le m_0$ cannot have $F=3336$ at both
+$U,V$. This is the case where the cost argument of
+\emph{Eight pentagons force equality in pass $Z$} used the number
+of pentagons. We replace it by a test on a single real variable.
+We use the notation of \emph{Local tools} in that paper, in
+particular $C=5363$, $G=53333$, $D=5353$ and $E=5533$.
+
+\subsection*{A forced $5333$}
+Every mixed side of fold at most $m_0$ has equal flanking folds
+on its pentagon. For a triangle the two endpoints are $H$ by the
+local roof lemma. For a trapezoid this is the first paragraph
+of \emph{The last possibility at a small fold}. The common
+short base forces equal leg folds, and a base fold and a leg
+fold determine the lower link. Neither argument uses a cost bound.
+
+Write the cyclic folds on $P$ as $m,a,c,e,a$. We have $a>71$
+by the same paragraph. At a far end of an $a$ edge the next fold,
+unless the star is $5333$ or $553$, is mixed below $21$. Indeed,
+$E$ has mixed folds below $56$, $566$ gives $Y$, and at $D$
+use $D(65)<21$. For $C,H,G$ use the bound $7.69$ in
+\emph{The critical small fold}. Two mixed folds below $21$ cannot
+meet, so at least one far end is $5333$ or $553$.
+
+If one is $553$, say at $a,c$, then $a=M$ and $c$ is shared
+by pentagons at $\rho=116.565\ldots$. The next fold $e$ is $M$
+or lies in $(8,9)$, by the $553,E$ transfers. The latter cannot
+meet $M$ on the last corner. At $D$ the partner of $M$ lies
+in $(15,16)$, at $C,H,G$ it is at most $m_0$, and the mixed
+folds at $5333$ exceed $65$. Thus $e=M$ and the last corner
+is $5333$.
+
+Otherwise assume $5333$ at $a,c$. Its mixed transfer is a decreasing
+involution with fixed point $M$ on $(\nu,\mu)$, where
+$\nu=65.198\ldots$ and $\mu=114.801\ldots$, as in
+\emph{Eight pentagons force equality in pass $Z$}.
+If both far ends are $5333$, then $c=e>\nu$, forcing $5333$
+at the remaining corner and $a=c=M$. Otherwise $e<21$ is mixed.
+Its two ends are both $D$ or both drawn from $C,H,G$, since
+$D(\mu)>8.36$ whereas the other three give $e<7.69$.
+In the first case $a=c$ by the involution at $D$. In the second,
+$\max(a,c)\ge M$ gives $e\le m_0$, so the equal flanks at $e$
+again give $a=c$. Thus $a=M$ throughout.
+
+Choose the labeling so that the side $AS$ of $P$ has fold $M$
+and ends in $5333$ at $S$. Write $q$ for the fold on $AU$.
+Since $q>\alpha$ at $F$, the lower star at $A$ cannot be $H$,
+which would give $q=\alpha$. It is $C$ or $G$. From $AB$ to $AS$
+outside $P$ the folds are
+\[
+                         m,q,g,t,M .
+\]
+For $C$ insert $g=0$ by splitting the obtuse sector. The bounds in
+\emph{Local tools} give $0<t<15$ and $0\le g<15$ since
+$h_0(m)\le h_0(m_0)<15$.
+
+\subsection*{The face across $AS$}
+Both ends are acute. Its other two edges at $A,S$ are off pentagons
+at $t,X$, respectively, by the $5333$ link at $M$.
+An off-pentagon crease bounding a $6$ is at least $h_0(0)>13$
+at $C,H$, equals $X$ at $566$ and is at least $\alpha$ at
+$366,F$. At $H$ it is strictly below $X$.
+Consequently if the face were a trapezoid, its upper corners,
+in order, would be $C$ or $H$, and $566$ or $C$.
+A $566$ would require a mixed short base at $Y$, impossible at
+either $C$ or $H$. A $C$ requires the other corner to be $C$,
+forcing equal leg folds by the decreasing transfer. Thus the
+face is a triangle $ASN$.
+
+At $N$ the acute sector bounded by $t,X$ forces $G$, with $t$
+the middle crease among the four acute sectors. Here are the
+details. Neither crease is mixed. Trivalence is impossible,
+and $C,D,E$ have no such acute sector. At $3333,F,5333,H$
+the crease next to $X$ would exceed $15$, by the quadrilateral
+calculation. At $F$ the two small creases would both be $3|3$,
+and at $H$ only $3|3$ can have fold $X$ off pentagons.
+At $33333$ the dot product across three acute sectors would be
+$K(t,X)\le K(15,X)<-1/2$, impossible for the remaining two.
+Here
+\[
+ K(v,w)=\frac{1-3(\cos v+\cos w+\cos v\cos w)
+                    +6\sin v\sin w}{8}.
+\]
+At $G$ the middle crease is strictly below $X$, proving the claim.
+
+\subsection*{The next two faces}
+At $N$ write $l$ for the other crease next to $t$.
+At $U$ write $q,p,r,q'$ for the successive folds from $UA$ to
+$UV$ through the three acute sectors. Thus $p,r<\alpha$.
+The calculations below give
+\[
+ p>26,\qquad l<23,\qquad
+ g\ge13\ \Longrightarrow\ p>55,\quad l>17 .
+\]
+For $C$ at $A$ the link is fixed and $l<5$. In this case a single
+face contains $U,A,N$, acute at $U,N$ and obtuse at $A$, so
+it is a parallelogram. The off-pentagon crease at $l$ would
+reach its fourth, obtuse corner, violating the lower bound $13$.
+
+Hence $A$ is $G$. The faces across $AU$ and $AN$ have acute
+ends and share an edge $AJ$ of fold $g$. Neither can be a
+trapezoid. Indeed that would give $g>13$, so $55<p<\alpha$
+and $17<l<23$. For the first face, the upper corner reached by
+$p$ would be $C$, since $X<p<\alpha$. The other would also
+be $C$ and $g=p$, impossible. For the second face both upper
+corners would be in $\{C,H\}$. They agree since the short base
+is mixed exactly at $H$. In either case the short-base fold
+determines the leg fold, whereas $g<15<l$.
+
+Thus $AUJ$ and $ANJ$ are triangles. At $J$ the three successive
+off-pentagon folds $l,g,p$ between and around two acute sectors
+force $G$. Indeed $3333$ cannot have adjacent folds below
+$\alpha$, and $333,366,F$ cannot supply these three folds
+below $\alpha$. At $33333$ use $K(l,g)\le K(23,15)<-1/2$.
+Of the stars with pentagons only $G$ has three successive
+off-pentagon creases.
+
+\subsection*{The final link test}
+At $J$ let $x_0,\ldots,x_4$ be the successive unit rays spanning
+four acute sectors, the internal rays pointing toward $N,A,U$.
+Let $j$ be the mixed fold at $x_4$. Necessarily
+\[
+ x_0\cdot x_4=b,\qquad x_0\cdot x_3=b/2-ds\cos j .
+\]
+On the intervals where the first equality is possible the
+calculation gives $j<16$ and
+\[
+ b(1-3\cos r)/4-ds\cos j(1+\cos r)/2+ds\sin j\sin r<-1/2 .
+\]
+But the face across $UJ$ is acute at both ends and its side
+at $j<Y$ must end in another acute corner. It is a triangle
+$UJO$. At $O$ the mixed fold $j$ is adjacent to the off-pentagon
+crease $r$. The possible stars are $C,H,G,E$.
+The left side is the dot product across $5,3,3$, splitting
+a $6$ at $C$. The remaining sectors span at most $120$, a
+contradiction.
+
+\subsection*{Reproducing the interval test}
+The file \texttt{upper\_check.py} uses Arb intervals and bisects
+$1.7639\le m\le3.5470$. The lower endpoint follows from
+$J(1.7639,M)<-1/2$ and monotonicity of $J(m,M)$ on $[0,3.5470]$,
+where $J$ is the product across $3,5,3$ of \emph{Local tools}.
+At $A$ use sectors $(60,108,60,60,60)$ with $m,M$ at rays
+$1,2$, numbering from zero. Rays $0,3,4$ have folds $q,t,g$.
+At $N$ use $(60,60,60,108,60)$ with $t,X$ at rays $1,2$,
+giving $l$ at ray zero. In each case construct the first four
+rays by the two folds, then solve the two scalar products for
+the last ray on the opposite side of the diagonal from rays
+$1,2$. At $U$ the quadrilateral formula gives, with
+$z=-(1+3\cos q)/4$,
+\[
+ v=\frac{-1-z}{2s\sqrt{1-z^2}},\quad
+ w=\frac{1-z}{2s\sqrt{1-z^2}},\quad
+ \cos p=\sqrt{1-v^2}\sqrt{1-w^2}-vw,\quad
+ \cos r=\cos q+2/3 .
+\]
+Propagate the four acute sectors at $J$ with internal folds
+$l,g,p$. Of the resulting closed intervals, $1,392$ fail the
+first dot-product equality at $J$ and the remaining $57$ fail
+at $O$. No assumption on the number of pentagons has entered
+this exclusion.

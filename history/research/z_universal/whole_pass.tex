@@ -1,0 +1,73 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,top=.72in,bottom=.7in,left=.9in,right=.9in]{geometry}
+\usepackage{microtype}
+\pagestyle{empty}
+\title{Exhausting pass \(Z\) by vertex stars}
+\author{}\date{}
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+We seek convex polyhedra up to isomorphism of their corner-labelled facet
+maps, allowing reflection. The facets are maximal. The alphabet consists
+of equiangular triangles \(T\), rectangles \(R\), equiangular pentagons
+\(P\), and convex quadrangles with two angles of \(60^\circ\) and two of
+\(120^\circ\). The acute corners are opposite in \(A\) and adjacent in
+\(Z\). Pass \(Z\) requires at least one \(Z\). Edge lengths are free.
+
+\medskip\noindent\textbf{1. Bound the inventories.}
+At a vertex the degree lies between three and five. The cyclic corner
+word has sum less than \(360^\circ\), and its largest angle is less than
+the sum of the others, by the spherical link. If \(j\) corners belong to
+pentagons, the defect in degrees is \(12j+30h\) with \(h\) integral, since
+\(108\equiv-12\pmod {30}\). Positivity gives \(h\ge0\) for \(j\le2\);
+the only star with \(j=3\) has three pentagonal corners and \(h=0\).
+In particular \(j+h\ge1\) at every vertex. For \(p\) pentagons, total
+curvature \(720^\circ\) gives
+\[
+ \sum j=5p,\qquad \sum h=24-2p,\qquad
+ p\le12,\qquad V\le24+3p\le60.
+\]
+Sum unit edge tangents along all coherently oriented face boundaries.
+Each edge cancels with its reverse. The tangents of each equiangular
+face and each \(A\) sum to zero, whereas those of a \(Z\) sum to a unit
+vector parallel to its bases. Thus at least two \(Z\)'s occur. Enumerate
+inventories by adding admissible stars and enforcing Euler's formula and
+corner totals. One may group by \((V,p,T,R,A+Z)\) because \(A,Z\)
+supply the same angle counts. Both cyclic words remain available in
+every such group.
+
+\medskip\noindent\textbf{2. Sew complete stars.}
+A facet collar specifies its face word and the full cyclic star at each
+corner, with that corner distinguished. List every collar allowed by the
+inventory. The degree counts satisfy \(\sum n_d=V\) and
+\(\sum d n_d=2E\). Try every such triple, allowing \(d n_d\) sectors of
+degree \(d\). One may further partition by the star multiplicities with
+\(h>0\), since they must spend exactly \(24-2p\) units of \(h\). A specified
+star contributes one sector per corner, counted with multiplicity. In
+the unpartitioned case all degree-compatible stars remain available.
+A convex body supplies a collar at every facet and matches the cyclic
+orders and the dihedral along every shared side.
+
+Choose a required sector or face kind and try each possible incident
+collar as root. Equivalently, use the least such collar occurring in
+the body. At each step select one exposed side. Its partner is either
+another exposed side or a side of a fresh collar, and both lists are
+tried. Along the branch supplied by a body, forced pairs complete its
+vertex links or the common edge of two facets already sharing two vertices.
+Any angular deletion must exclude every possible common fold, with
+outward enclosures retaining boundary cases. Induction on paired sides
+recovers the whole body. Finite face and side budgets bound the recursion.
+
+\medskip\noindent\textbf{3. Decide the closed maps.}
+Keep connected orientable spheres with completed links and at least two
+\(Z\)'s. Canonical traversal in both orientations identifies repeated
+roots and reflections. Test existence of vertex coordinates, positive
+edge lengths, the prescribed facet angles and strict supporting planes.
+These are real algebraic conditions. Positive certificates replay the
+coordinates, strict face convexity and every outsider--facet inequality.
+The face geometry suffices for the parquet condition. Cutting small
+equilateral triangles from both acute corners of either oblique quadrangle leaves an
+equiangular hexagon. The census certifies the pass only when every
+inventory and sewing branch finishes and every closed map receives a
+geometric decision. Any cutoff or undecided map leaves its inventory open.
+\end{document}

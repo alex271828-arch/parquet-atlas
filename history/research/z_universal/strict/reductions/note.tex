@@ -1,0 +1,345 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,margin=.93in]{geometry}
+\usepackage{booktabs,amssymb,tikz,hyperref}
+\definecolor{ink}{HTML}{153953}
+\colorlet{INK}{ink}
+\definecolor{sea}{HTML}{128B87}
+\definecolor{bluegray}{HTML}{7899C6}
+\definecolor{sand}{HTML}{D6C59E}
+\definecolor{amber}{HTML}{F78E10}
+\definecolor{coral}{HTML}{E36045}
+\hypersetup{colorlinks=true,allcolors=ink,pdftitle={Simultaneous contractions in pass Z}}
+\title[Simultaneous contractions in pass $Z$]{\color{ink}Simultaneous contractions in pass $Z$}
+\date{}
+\newcommand{\head}[1]{\par\medskip\noindent{\bfseries\color{ink}#1.}\enspace}
+\newcommand{\pg}[1]{\newpage\section*{\color{ink}#1}}
+\begin{document}
+\maketitle
+\raggedbottom
+\noindent
+The $833$ recorded types with rectangles and deficit at least three
+admit a cover by \textbf{120 starting maps}. This is the minimum for the
+contraction defined below. The calculation organizes the catalogue.
+We also give an independent exhaustion for $d=12$ on pp.~4--5. The cases $3\le d\le 11$ remain open in this derivation.
+
+\head{Setting}
+The maximal facets have cyclic angle words
+\[
+ T=333,\quad A=3636,\quad R=4444,\quad Z=3366,\quad P=55555.
+\]
+The labels $3,4,5,6$ mean $60,90,108,120$ degrees. We count
+angle-labelled sphere maps up to reflection. Put $d=12-p-u$, where
+$p$ counts pentagons and $u$ counts vertices of type $33333$.
+Our targets have both $R$ and $Z$. A parent can lose either or both.
+
+\head{The operation}
+Fix the edge directions of a convex representative. Vary the lengths,
+keeping every face closed, until some lengths vanish. Keep a limit
+if it is three-dimensional and its maximal facets use only the five
+allowed words. A terminal map has no proper contraction of this kind.
+
+\begin{center}
+\input{tripod}
+\par\smallskip
+\small From left to right, the triaugmented dodecahedron $J_{61}$,
+the opening seen from its new central triangle, and the same opening
+seen across one of the three short bases.
+\end{center}
+
+\head{Why simultaneous contraction matters}
+In the recorded $d=3$ example the three sides of the central
+{\color{coral}triangle} each lead through two
+{\color{sea}rectangles} to the short base of a trapezoid.
+One vanishing short base forces the equal opposite sides through
+both rectangles, hence one side of the equilateral triangle. Its other
+two sides must vanish too. All three arms contract together.
+
+Conversely, in $J_{61}$ take the $555$ vertex whose three neighbors
+each have an apex as a neighbor. Open the three paths of length two
+into the six rectangles. At each apex cut the triangle opposite the
+incoming path edge. Fill the center with a triangle.
+The result has nine pentagons, thirteen triangles, six rectangles and
+three trapezoids. For one exact realization give the three long bases
+length $2$, the three edges between $555$ vertices length
+$(1+\sqrt5)/2$, and the other $54$ edges length $1$.
+The program \texttt{tripod.py} verifies all face angles and supporting
+planes in the ordered field $\mathbb Q(\sqrt5,\sqrt{(5+\sqrt5)/2})$.
+
+\pg{Detecting every contraction of a given type}
+
+\noindent
+\textbf{Criterion.} On a realizable input, the following three steps
+give exactly its three-dimensional parents on this alphabet.
+They use only incidences and corner angles.
+
+\head{1. Mark the edges that disappear}
+A bit $b_e$ is one for positive limiting length and zero for
+vanishing length. Enumerate every assignment satisfying the table,
+omitting the two constant assignments.
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+Face & Condition on bits\\
+\midrule
+$T,P$ & All bits agree.\\
+$R,A$ & Opposite bits agree.\\
+$Z$ & Leg bits agree and $b_{\rm long}=b_{\rm short}\lor b_{\rm leg}$.\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $P$ equality of bits imposes no equality of positive lengths.
+A proper partial collapse would leave a $36$-degree corner where two
+exterior turns of $72$ degrees combine. Three successive turns cannot
+combine in a convex polygon. No two pentagon edge directions are
+opposite, so a pentagon cannot become a segment. For $Z$ the rule
+follows from $L=s+a$ for long base, short base and common leg.
+
+\head{2. Form the quotient}
+Identify vertices connected by zero edges. Remove point and segment
+faces. A trapezoid losing just its short base becomes a triangle.
+All other area faces retain their words. Require a polyhedral sphere
+in which every edge of positive length projects to an edge.
+The endpoint identifications must agree with all bits.
+
+\head{3. Test the quotient lengths}
+In every quotient face take planar unit edge directions $t_i$ in
+cyclic order, with turns given by its word. Solve
+\[
+                 \sum_i \ell_i t_i=0,\qquad \ell_i>0
+\]
+with one variable per shared edge. This is an exact linear test over
+$\mathbb Q(\sqrt5)$ in the basis of the first two directions.
+For sufficiency pull a solution back to the original edges.
+Every collapsed segment has equal opposite copies, and the cut
+triangle obeys the equation for $Z$ with $s=0$. All original
+faces therefore close, even when many old edges have the same image.
+
+\head{Why these lengths realize the proposed limit}
+Use the original spatial edge directions. The edge vectors integrate
+because the face cycles generate the cycle space. Write $x_v$ for the
+resulting vertex positions. On each original normal cone at $v$ set
+$h(n)=n\cdot x_v$. These linear pieces agree on the walls.
+Every gradient jump has nonnegative size in the direction of crossing,
+so $h$ is convex. It is the support function of the convex hull of
+the $x_v$. Its linearity regions merge across exactly the zero edges.
+Thus connected zero classes are precisely the merged vertices.
+An old facet normal survives as a facet normal exactly when its
+image has area. A planar limit has at most two area faces, one per normal. The sphere check therefore rules it out.
+Linear interpolation from the original lengths keeps all edges
+positive up to the endpoint. This also proves independence of the
+starting representative.
+
+\pg{The smallest cover of the recorded maps}
+
+\noindent
+The program \texttt{catalogue.py} reads the archive, recomputes $p,u$
+and the presence of rectangles, and applies the criterion to each target
+and every resulting parent. It identifies isomorphic labelled maps in
+both orientations. There are $961$ maps including intermediates.
+The two right columns below can overlap.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$d$ & Targets & Terminal & Reducible & Can lose all $Z$ & Can lose all $R$\\
+\midrule
+3&1&0&1&1&1\\
+4&141&32&109&26&20\\
+5&95&12&83&72&40\\
+6&96&5&91&56&59\\
+7&47&7&40&12&12\\
+8&142&6&136&103&64\\
+9&54&3&51&22&21\\
+10&93&5&88&70&26\\
+11&5&1&4&1&1\\
+12&159&1&158&155&85\\
+\midrule
+Total&833&72&761&518&329\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Lower bound}
+Every contraction of a contraction is a contraction of the original
+map. Pull back the lengths twice. Thus one can replace any starting
+map by one of its terminal parents without losing a single target.
+Among $131$ possible terminal parents, $119$ occur each as the
+\emph{only} terminal choice for some target. These cover $832$
+targets. The remaining type, with inventory $A^4R^2T^2Z^4$,
+has exactly two terminal options, $A^2T^2Z^2$ and $A^2R^2T^4$.
+Both lie outside the forced set. Hence $120$ starting maps are
+necessary and either addition suffices.
+
+\head{One disjoint assignment}
+Choose the former option and assign each target to an available
+chosen parent with fewest vertices, breaking ties by facet count,
+sorted facet names and canonical map code.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Terminal parent contains & Available & Chosen & Targets assigned\\
+\midrule
+Both $R$ and $Z$&72&72&303\\
+$Z$ only of the two&9&5&16\\
+$R$ only of the two&34&27&264\\
+Neither&16&16&250\\
+\midrule
+Total&131&120&833\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+The files \texttt{roots.jsonl} and \texttt{assignments.jsonl} give
+the terminal maps and one zero set for every target--terminal pair.
+An independent classification must still bound the possible terminal
+maps and enumerate their inverse openings. The observed minimum
+alone provides neither step.
+
+\head{A quick obstruction}
+Of the $72$ terminal targets, $69$ have no nonconstant bit pattern
+even before the quotient test. One more always leaves fewer than four
+area faces. The two others fail the positive quotient length test.
+
+\pg{An independent exhaustion at the other end}
+
+\noindent
+\textbf{Theorem.} With $Z$ and $R$ present and $d=12$, there are exactly
+$\boxed{159}$ types up to reflection. Here $p=u=0$, so there is no
+pentagon and no five-acute vertex. This calculation uses no starting
+maps. It works whether or not a smaller parent exists.
+
+\head{The budget}
+In general write the angular defect in degrees as $12j+30h$ at a
+vertex on $j$ pentagons. The integer $h$ is nonnegative by the angle
+list. Put $a=1$ at a five-acute vertex and $a=0$ elsewhere.
+The three nonnegative charges sum over the vertices as follows.
+\[
+ \sum(h-2a)=2d,\qquad
+ \sum(2j+5h)=120,\qquad
+ \sum(j+5a)=5(12-d).
+\]
+The last two follow from total defect $720$ degrees and five corners
+per pentagon. At $d=12$ each vertex costs at least $30$ degrees, so
+there are at most $24$ vertices.
+
+\head{Enumerate the sphere maps}
+A collar records all the cyclic vertex words around one face, each
+starting with the sector of that face. Generate words of length three
+to five with total below $360$ and largest sector smaller than the
+sum of the others. Match sector pairs along each side.
+Using the common menu for all deficits gives $148$ oriented words
+and $12\,234$ collars up to symmetry. The shared vertex routine
+encloses the possible dihedral cosines by $128$ closed cells in
+$[-1,1]$. It requires support around each face and across each edge,
+as in the finite verification for $d=2$. This leaves $4\,983$ collars,
+including $437$ rectangle collars.
+
+Root at the first rectangle collar present in a fixed order. At
+each step pick a free half-edge with fewest possible partners. Try
+every free partner and every new vertex star. Require simple face
+paths extendible to allowed collars, matching fold cells, sufficient
+remaining defect in each complementary disk and no contradiction
+among equal edge lengths or the inequalities $L>s,a$ in a trapezoid.
+Every true completion supplies one such choice. At closure check
+the sphere and proper face intersections. At least two trapezoids
+are needed since oriented unit edge tangents cancel on a sphere,
+sum to zero on all other faces and have nonzero sum on a trapezoid.
+
+\head{The run}
+All $437$ roots finish in $287\,240$ states. The $809$ rooted outputs
+give $579$ different maps under canonical traversal including reversal.
+The positive length test leaves $470$. The remaining computation is
+entirely on these closed maps.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Certificate & Maps\\ \midrule
+Incompatible folds by interval subdivision &114\\
+Exact weak links with a flat crease &197\\
+Exact strictly convex links &159\\ \midrule
+Total &470\\ \bottomrule
+\end{tabular}
+\end{center}
+Only one of the $159$ is terminal. It has seven vertices and two
+faces each of types $T,R,Z$. Of the $470$ candidates, $428$ have
+a contraction conditional on realization. Of the other $42$, the
+interval test excludes $29$ and flat creases exclude $12$.
+
+\head{Reproduction}
+In \texttt{research/z\_universal/strict/growth} run
+\texttt{python3.10 pass12.py} to regenerate the candidates and check
+the stored witnesses. Add \texttt{--output DIR} to generate the witnesses
+as well in a fresh directory.
+
+\pg{Three verifiable outcomes for a closed map}
+
+\head{Empty fold ranges}
+Start each exterior fold $g$ with cosine in $[-1,1]$ and sine in
+$[0,1]$. Apply the spherical link solver of the rectangle proof
+in each cyclic position. Three rays give a fixed triangle.
+For four or five rays, respectively one or two consecutive folds
+give a chain whose ends are joined through the remaining ray.
+Convexity selects the opposite side of the diagonal. Intersect the
+resulting enclosures on each common edge and bisect a cosine range
+when necessary. A rejection requires empty ranges on every branch.
+All cutoffs pass the map to the next step. The $114$ rejections
+use $264$ boxes altogether, including internal nodes.
+
+\head{An exact solution}
+For the other $356$ maps we exhibit one matching system of
+convex spherical links, allowing isolated straight corners.
+For each edge put $y=\cos g$, multiplied by $\sqrt3$ if exactly
+one incident face is a rectangle. At each vertex build four times
+the Gram matrix of the unit edge rays. Its diagonal is $4$, and
+successive entries are $2c_\alpha$ with $c_\alpha=2\cos\alpha$.
+The entry across the intervening ray at sectors $\alpha,\beta$ is
+\[
+ c_\alpha c_\beta - k y,\qquad
+ k=3,2,4\quad\text{for respectively zero, one, two rectangle sectors}.
+\]
+This determines all entries for up to five rays. Check agreement
+where entries repeat. A consecutive triple with positive determinant gives a positive
+definite basis Gram matrix. Its Schur complement vanishes and every cyclic
+triple has positive orientation except exactly the consecutive
+triples with straight middle corner. These tests give a convex
+spherical polygon. Indeed consecutive sides support all the rays,
+and summing their inward normals gives a common open hemisphere.
+
+Each witness supplies a polynomial with a sign change on a rational
+interval and derivative of constant strict sign there. All $y$ are
+rational polynomials in that root. The verifier checks equalities by
+remainders and inequalities by rational derivative bounds. Numerical
+iteration and integer relations only propose the certificates.
+
+\head{Why a flat solution excludes a strict one}
+Compare the two fold assignments by signs on the edges. At each
+vertex Cauchy's spherical sign lemma requires either agreement or
+at least four changes, ignoring zeros. The same rule holds with
+the isolated straight corners here. Without equalities, perturb the
+weak polygon to a strict one with the same sides. Shorten the joined
+sides slightly in the polygon with straight corners removed, then
+restore their two pieces by shallow outward bends. With an equal
+fold cut off the congruent corner triangles first, as in the
+single-rectangle proof. The neighboring angle differences are unchanged. A remaining quadrilateral with an equal
+angle is fixed by its diagonal. A triangle is fixed by its sides.
+
+On a nonempty connected component of the nonzero edges, each
+face walk of length $k\ge3$ has at most $2k-4$ changes.
+Summing gives at most $4V-8$ by Euler, contradicting $4V$.
+Thus any flat crease rules out a strict realization.
+
+\head{Why strict links suffice}
+Glue the polar links along the matching folds. Around each face
+normal the exterior turns sum to $360$ degrees. This spherical
+metric develops isometrically onto the unit sphere, giving the normal
+fan. Integrate the positive lengths as on p.~2 to realize the map.
+
+\head{Extension to pentagons}
+The same Gram test has a natural variable
+$z_e=4\sin\alpha\sin\beta\cos g_e$ on every edge. Indeed a face
+has the same sector sine at both ends of any side, even on a leg
+of $Z$. Hence both ends use the identical $z_e$. The entry across
+the ray becomes $c_\alpha c_\beta-z_e$ over $\mathbb Q(\sqrt5)$.
+This extension concerns the equations. The numerical and exact
+replays here are for $d=12$.
+\end{document}

@@ -1,0 +1,7 @@
+# Lattice cap and frustum checks
+
+Run `python3 research/pp57_blind/lattice/test_caps.py` using the Python standard library. The run on -01 took 2.59 seconds. Its output is in `output/pp57-blind/lattice/frustum-caps.json`.
+
+The test enumerates all ordered five-tuples with entries from one to five. For each tuple with positive cap altitudes, it develops the boundary in axial triangular-lattice coordinates and cuts the cone along a lattice ray. It counts individual grid triangles by the winding number about each triangle's centroid, computed in integer coordinates. The count must agree with the sum of the five predicted triangular areas. After identifying the two radial seams the test checks the boundary, Euler characteristic, orientation, the link of every vertex and its degree.
+
+The positive gluing fixture takes two parallel, coaxial regular pentagons of side lengths 2 and 1. Their circumradii differ by $1/(2\sin36^\circ)$, which is less than one. Taking the height to be the positive square root of one minus the square of this difference gives unit legs, so every lateral face is a $60^\circ/120^\circ$ trapezoid. Each of the five long bases lies on the larger pentagon. The test glues the converted caps to independently triangulated trapezoids and checks every vertex link at scales one and three. The long-rim vertices have degree four in this fixture. The 57-vertex angle hypothesis is needed for the general degree-five/six conclusion.

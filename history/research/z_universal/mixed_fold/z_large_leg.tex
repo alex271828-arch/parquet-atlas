@@ -1,0 +1,124 @@
+\section*{A trapezoid at two apices cannot have a leg fold above $X$}
+In this section $H$ is allowed. We use the preceding reduction
+that a mixed fold below $y$ must occur on a triangle with an apex.
+In particular such a fold occurs at most once on any pentagon,
+since its two neighbors exceed $Y$ and two such neighbors cannot
+meet at a corner. We also use the two-apex property of a trapezoid
+through an apex, with equal leg folds. This follows from the proof
+on page 21 of the contraction theorem, applied when the other
+long-base end is ordinary.
+
+\begin{lemma}
+The two legs of a trapezoid through an apex have fold at most $X$.
+In particular, if a triangle with an apex meets a pentagon at
+$m<y$ and one end of this edge is $C$, the face across the
+corresponding spoke is a parallelogram.
+\end{lemma}
+
+\begin{proof}
+Suppose the leg fold of such a trapezoid $F$ is $\ell>X$.
+The two short-base ends $c_i$ ($i=1,2$) are $C$, since neither
+$B$ nor $H$ admits this nonpentagonal fold at a $6$.
+On the face across each leg, the next side at $c_i$ borders
+a pentagon $P_i$ at a fold $m<y$ by the $C$ transfer.
+Across the short base the neighbor $N$ has two acute ends
+and both flanks border the $P_i$ at the same fold $t>Y$.
+A triangle would violate the $D$ transfer at its tip. Thus
+$N$ presents a long base. Its two obtuse ends $h_i$ are $H$
+since $t>Y$. In order at $h_i$ write
+\[
+       N\ \overset{t}{|}\ P_i\ \overset{a}{|}\
+       E_i\ \overset{q}{|}\ M\ \overset{g}{|}\ N .
+\]
+Here $M$ faces the short base of $N$, and $E_i$ denotes a face.
+Both links have the same folds. Each $P_i$ already carries
+$m<y$, so $y\le a<Y$. Thus $0<q<31$. Write $\eta(g)=q$ for
+the decreasing transfer from $6|3$ to $3|3$ at $H$.
+
+We recall a useful comparison. If a $60$ sector borders a
+pentagon at $a<Y$ and a nonpentagon at $v$, then $v\ge q$
+at $H,G,C,E$. Indeed the outer dot product for the chain $5,3,3$
+is $-1/2$ at $H$ and strictly larger at $G,C$, splitting a
+$6$ in two at $C$. At $E$ the same dot product is $\cos108>-1/2$ from the remaining
+pentagon sector. It increases with the second fold up to
+the admissible value. The same comparison applies at any other
+$H$ data in place of $a,q$.
+
+\smallskip
+\noindent\textbf{If $M$ is a triangle.}
+Its tip $Q$ cannot be an apex, since $K(31,31)<-1/2$.
+At $Q$ neither flanking face $E_i$ is a pentagon. Both cannot be
+obtuse there. If exactly one is obtuse, the star is $H$, and
+the acute flank is a triangle having two pentagon flanks below
+$Y$, impossible by $D$ at their intersection. In fact any
+$E_i$ acute at $Q$ is triangular, since its side on $P_i$
+starts at $h_i$ at fold $a<Y$ and must have two acute ends.
+Thus $Q$ is $G$ and both $E_i$ are triangles $h_iQr_i$ with
+$r_i$ on $P_i$.
+
+Read the $G$ folds at $Q$ as $A,q,q,v,e$ with $E_1$ on the
+pentagon side at $A$. The vertex $r_1$ gives $A=D(a)$.
+The face on the $e$ side also contains $Qr_2$, so $e<y$ would
+force this face to be a triangle with apex $r_2$, impossible
+on $P_2$. Thus $e\ge y$. These are precisely the hypotheses
+of the two numerical inequalities for the $HH$ pair opposite
+a triangle in \emph{Short bases facing two acute sectors},
+Lemma 2. For $q\le10$ the diagonal formula gives $z(e)<z(y)$.
+For $10\le q\le31$ the dot product $J(A,e)$ is strictly above
+$Z_3(q)$ on $[y,94]$, contradicting closure of $G$.
+Only the two local lower bounds $a,e\ge y$ are used here.
+
+\smallskip
+\noindent\textbf{If $M$ presents a long base.}
+Its legs have fold $q<31$ and meet $E_i$. Write $W_i$ for
+their other ends. Each $E_i$ is acute there since $6|6$ would
+require $X$. As above it is a triangle $h_iW_i r_i$ with
+$r_i$ on $P_i$. Neither leg of $M$ borders a pentagon.
+If its short base also avoids pentagons, both $W_i$ are $C$.
+The neighbor across that base then has two acute ends and
+two pentagon flanks at equal folds, necessarily at least $Y$ by
+$D$ for a triangle or the remote obtuse corners for a trapezoid.
+The $C$ transfer would give $q\ge X$.
+
+Consequently this short base lies on a pentagon $P^*$ with $H$
+at both ends. Write the order at $W_i$ as
+\[
+       M\ \overset{t_2}{|}\ P^*\ \overset{a_2}{|}\
+       L_i\ \overset{v}{|}\ E_i\ \overset{q}{|}\ M .
+\]
+Thus $v=\eta(q)$ and $a_2<Y$. The face $L_i$ has its side
+$W_i j_i$ on $P^*$ with two acute ends. If $L_i$ is a
+trapezoid on that long base, $a_2\ge y$ by the preceding
+reduction. Hence $q\ge x$ by the opposite-fold transfer at $H$
+and $v\le\eta(x)<31$. But $r_i$ must then be $C$, with the
+$60$ sector of $E_i$ between $P_i$ and the obtuse corner of $L_i$.
+For $q\ge x$, the first $H$ transfer gives $a\le a(q=x)<20.5$.
+The $C$ transfer on that sector gives $v>34$, a contradiction.
+
+Thus $L_i$ is a triangle $W_i r_i j_i$. At $r_i$ an $H$ would
+place another mixed fold above $Y$ next to $a$ on $P_i$.
+Indeed the five sides would read $m,t,a,i(a),e$ with $e>Y$,
+so the last two would meet, impossible. The star is therefore
+$E$ or $G$. The first would put the remaining side $r_i j_i$
+on a pentagon at fold $a$, impossible at $j_i$ by $D$ since
+$a,a_2<Y$. The second gives the list $a,v,c,\ldots$ with $c$
+middle on $r_i j_i$. At $r_i$ the initial comparison gives
+$v\ge q$. At $j_i$ it gives $c\ge v$, since $r_i j_i$ is off
+pentagons. 
+
+Let $r$ be the fixed point of $\eta$. Then $v=\eta(q)\ge q$
+implies $v\ge r$. The strict endpoint inequality at $G$ gives
+\[
+ b>\frac{-1+3\cos v-3(1+\cos v)\cos c+6\sin v\sin c}{8}
+ \ \ge\ \frac{5-9\cos^2 v}{8}
+ \ \ge\ \frac{5-9\cos^2 r}{8}=b.
+\]
+Indeed $r\le v\le c<X<90$, and the first expression increases
+in $c$ there. The final equality is the corresponding equality
+at $H$, obtained by splitting its $6$ with a flat intermediate
+crease. This proves the desired contradiction in the last case.
+
+Finally at a $C$ base end of a triangle with fold below $y$, the
+spoke fold is above $X$ and the adjacent face has an obtuse angle
+there. The trapezoid has just been excluded, leaving a parallelogram.
+\end{proof}

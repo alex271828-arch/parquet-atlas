@@ -1,0 +1,71 @@
+\section{\color{ink}The three largest labels}\label{sec:b-large-caps}
+Among bodies with largest label $20$ there are \textbf{119 types over
+two ordinary cores}, with multiplicities $112$ and $7$. No pass $B$
+body has largest label $16$. Largest label $12$ gives \textbf{one
+type}, its own ordinary core.
+
+\head{Geometric input}
+Use the large-face collar reductions of the project notes
+\code{parquet_c20_belts.tex}, \code{parquet_c16_belts.tex} and
+\code{parquet_c12_belts.tex}, including their component proofs,
+up to the planar sections. Here is why those deductions still apply
+with $B$ admitted. The possible sectors and ordered pairs of consecutive
+labels are unchanged. The same links and fold equations hold at the
+large face. Three deductions involving longer words still hold because
+$B$ has only one $3$.
+\begin{itemize}
+\item A panel starting with $3,3$ is $T$ or $Z$.
+\item In the alternating $(3,6)$ ring the spoke tests force both
+neighbours of a panel's basal $6,6$ pair to be $3$, forcing $Z$.
+\item In the quadrivalent ring the intervening panel needs three
+consecutive $3$'s, forcing $T$.
+\end{itemize}
+For $n=12$ the mixed fold treated in \code{parquet_c12_mixed_quad.tex}
+has two high apices with $3$ on both sides. The middle panels beside
+the low apex require $3,3,3$ and $3,3,6$ respectively, forcing $T$ and
+$Z$. The same pentagon direction test excludes that fold. A mixed
+horizontal rim contains $\alpha_n$, so $B$ cannot close it directly.
+
+It remains to cap the alternating collar of $n/2$ triangles and $n/2$
+trapezoids. Temporarily give the cap the base $C_m$, $m=n/2$. Its rim
+stars are trivalent with other sectors $3,k$, $k=4,5$. For $n=16$ the
+$k=5$ cap fold cosine on the $3$ edge is
+$(1+\sqrt2-\sqrt5)/\sqrt6<\tan(\pi/16)/\sqrt3$, violating strict
+convexity at the seam. For $n=12$ the cosine $(2-\sqrt5)/3$ is
+negative. Both sizes therefore require $k=4$.
+
+\head{Finite search}
+Around $C_m$ the $C_k$ panels alternate with $T$ or $Z$. The latter
+choices form binary bracelets of length $m/2$. Trivalence fixes every
+initial panel normal. At an exposed edge, if an endpoint's consecutive
+fan occupies at least $\pi$, its missing sectors total less than $\pi$.
+One sector is determined by the gap. Two sectors can use only labels
+$3,4,5$. Intersect the prescribed spherical circles on the convex side.
+This gives a finite list of folds and end labels.
+
+Choose an edge with such a list at either end. Try all rooted words
+and folds satisfying every available list. A known normal forces reuse
+of its facet. Coincident rays at a common vertex force the same edge,
+recursively. This includes identifications of separate boundary pieces.
+Reject inconsistent incidence, nonpositive defect, violation of strict
+support or an impossible vertex link. Every actual completion follows
+a branch. The program would stop if no finite edge were available.
+This never occurred.
+\[
+\begin{array}{ccrrr}
+ n&k&\text{bracelets}&\text{closed marked caps}&\text{with } B\\\hline
+12&4&4&4&1\\
+16&4&6&2&0\\
+20&4&8&2&0\\
+20&5&8&144&119
+\end{array}
+\]
+The surviving $12$-gon case is $TZZ$, with $B$ on top. Opposite tie
+orders visited $1\,998$ and $1\,931$ nodes and gave identical marked sets.
+For all $120$ candidates \code{c20.py} verifies positive algebraic
+lengths, spatial closure and strict support. It replaces the temporary
+base by the collar with sufficiently short spokes, checking the directions
+exactly and the strict support inequalities by outward rounding.
+Forgetting the marking and identifying reflections leaves $120$ codes.
+Ordinary contraction gives the three cores stated above.
+

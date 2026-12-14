@@ -1,0 +1,541 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem*{theorem}{Theorem}
+\newtheorem*{proposition}{Proposition}
+\newcommand{\dg}{^{\circ}}
+\newcommand{\T}{\mathrm T}
+\newcommand{\Z}{\mathrm Z}
+\title{The parquet pentagon \(P=(3,12,4,4,12)\)}
+\date{}
+\begin{document}
+\maketitle
+
+Write \(j\) for the angle \(180\dg-360\dg/j\). A parquet polygon admits
+a finite dissection into convex equiangular polygons. Polyhedron types
+record facet incidences and the cyclic angles of the maximal facets.
+The face-word catalogue is Lemma~1 of
+\href{https://www.mathnet.ru/eng/znsl2750}{Pryakhin (1974), pp.~111--112}.
+
+\section{A metric characterization of the entire face class}
+\begin{theorem}
+A parquet representative of \(P\) is exactly a rectangle with an
+equilateral triangle attached along a whole side of both figures.
+Its side lengths, starting with an edge out of the \(60\dg\) apex, are
+\((s,a,s,a,s)\) for arbitrary \(s,a>0\).
+\end{theorem}
+
+\begin{proof}
+Place the edge joining the two right angles on a horizontal line, with
+the polygon above it. Call this edge the floor and its length \(s\).
+The adjacent edges are vertical. Write \(a,b\) for their heights.
+Fix one parquet dissection, with no assumption on its tile sizes.
+
+First consider a horizontal boundary segment starting at a right-angle
+corner of a polygon tiled by equiangular polygons. That corner belongs
+to a single rectangle, since the minimum tile angle is \(60\dg\).
+At the first change of tile along the segment, the rectangle takes
+\(90\dg\) of the available \(180\dg\). Exactly one more tile takes the
+remaining \(90\dg\), and hence is again a rectangle. Iterating through
+the finitely many changes shows that the whole segment is bordered by
+rectangles. It also excludes an additional tile touching the relative
+interior of the segment only at a point.
+
+Raise the floor by intersecting every tile with the half-plane above
+height \(u\), discarding zero-area intersections. Up through
+\(u=\min(a,b)\), every positive-area intersection is either an untouched
+tile or a rectangle. To see this, partition the height interval at the
+heights of all original tile vertices. At the start of each interval
+below \(\min(a,b)\), the new floor has two right-angle corners. By the
+preceding argument, every tile touching it is a rectangle with sides
+parallel and perpendicular to the floor. All of these remain rectangles
+when cut. Any other current tile has its lowest vertex strictly above
+the floor and cannot be cut before the next vertex height. This proves
+the assertion inductively, including the upper endpoint of each interval.
+
+If \(a\ne b\), the final floor has positive length \(s\), a right angle
+at its taller end and a \(60\dg\) angle at its shorter end. Indeed the
+roof edge makes \(60\dg\) with the horizontal there. Once more the floor
+must be bordered by rectangles starting from its right-angle end, which
+is impossible at the other end. Thus \(a=b\). The segment joining the
+vertical sides at this height cuts off a triangle with all angles
+\(60\dg\), and leaves a rectangle. Conversely these two pieces supply a
+parquet dissection for every \(s,a>0\).
+\end{proof}
+
+\newpage
+\section{Constructions over a fixed pentagon}
+\begin{proposition}
+After the eleven prior face exclusions, exactly eleven unmarked types
+contain a face of type \(P\).
+Every fixed parquet representative of \(P\) occurs
+in each of these eleven types.
+All use only \(P\), rectangles, equilateral triangles \(\T\), trapezoids
+\(\Z=(3,3,6,6)\), and hexagons \(K=(6,6,12,4,4,12)\).
+\end{proposition}
+
+\begin{proof}[Construction of the first seven types]
+Take the right prism of height \(k>0\) over the given pentagon. Its two
+bases have type \(P\) and its five lateral facets are rectangles. This is
+the first type. Work on the rectangular wall \(S\) over the floor edge.
+Choose coordinates \(0\le x\le s\) along the floor, \(0\le z\le k\) along
+the prism axis, and \(y\) perpendicular to \(S\), positive outward.
+
+For four more types adjoin to \(S\) a cap whose sections at depth
+\(0\le y\le t\) are the rectangles
+\[
+ y/\sqrt2\le x\le s-y/\sqrt2,\qquad
+ y/\sqrt2\le z\le k-y/\sqrt2.
+\]
+Each corner ray has unit components of magnitudes
+\((1/2,1/\sqrt2,1/2)\) in \((x,y,z)\); its angle to either incident
+side is \(60\dg\). A cap panel is therefore \(\Z\) or \(\T\) according as
+its outer edge stays positive or collapses. Every such trapezoid is
+parquet since trimming a small equilateral triangle at each acute corner
+leaves an equiangular hexagon. The cap ends are listed below.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Cap end & Condition & Panel on the floor & Panel on a vertical side of \(S\)\\
+\midrule
+Rectangle & \(0<\sqrt2t<\min(s,k)\) & \(\Z\) & \(\Z\)\\
+Point & \(\sqrt2t=s=k\) & \(\T\) & \(\T\)\\
+Vertical ridge & \(\sqrt2t=s<k\) & \(\T\) & \(\Z\)\\
+Horizontal ridge & \(\sqrt2t=k<s\) & \(\Z\) & \(\T\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the last two types attach another right prism, this time with axis
+parallel to the floor. Its section in the \((y,z)\)-plane is given by
+\[
+    0\le y\le d,\qquad y/\sqrt3\le z\le k-y/\sqrt3,
+    \qquad 0<d\le \sqrt3 k/2.
+\]
+At equality the section is an equilateral triangle. For strict inequality
+it is \(\Z\). The two prism ends at \(x=0,s\) merge with the neighboring
+rectangles of the original prism. The enlarged maximal facets are two
+copies of \(P\) in the triangle case and two copies of \(K\) in the
+trapezoid case. Their component dissections certify that they are parquet.
+All other new facets are rectangles.
+
+Both attachments are convex. In each construction retain the original
+prism half-spaces except \(y\le0\); intersect them with the displayed
+sloping inequalities and the cap's upper depth bound. On \(y\le0\)
+these new inequalities are redundant. On \(y\ge0\) the seed's two roof
+half-spaces are redundant for \(0\le x\le s\). Thus the intersection is
+precisely the stated union.
+
+The last two types are distinguished by having four \(P\) facets or two
+\(K\) facets, respectively. Each of the other five has exactly two \(P\)
+facets and no \(K\). The bare prism has only rectangles between the bases.
+In the four cap types either base identifies its unique floor edge
+and hence the ordered panel pair in the table. Those four pairs differ.
+Each choice is available for any fixed \(s,a>0\) by varying \(k\) and the
+depth. Section~4 supplies the four further types.
+\end{proof}
+
+\newpage
+\section{The belt census and two metric tests}
+The census in \texttt{parquet\_pentagon\_belts.py} excludes the eleven
+previously classified nonconstant words. Up to reflection, it finds three
+belts having seed degrees at most four and at least one trivalent corner.
+The first two belts in the table are trivalent throughout. In the third
+the two right corners are quadrivalent and all other corners trivalent.
+The counts refer to assignments of complete neighboring face words.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Belt & Assignments & Outer links & Positive lengths\\ \midrule
+Five upright walls &135&3&3\\
+Floor dihedral \(150\dg\) &234&5&5\\
+Two quadrivalent corners &5,256&24&20\\ \bottomrule
+\end{tabular}
+\end{center}
+The argument below reduces the middle row from five to four. Section~4 settles all four.
+The single-edge tests also give 42 all-quadrivalent candidates.
+Appendix~\ref{app:apex} eliminates all 42. Appendix~\ref{app:five}
+excludes a degree-five vertex anywhere on the marked pentagon.
+
+The same floor argument applies to \(K\). Its two vertical sides also end
+at \(150\dg\) corners; unequal heights would again produce a floor with
+endpoint angles \(60\dg\) and \(90\dg\). Thus \(K\) consists of a rectangle
+and an isosceles trapezoid \(\Z\). If their common edge has length \(k\)
+and either sloping side has length \(r\), the shorter parallel edge has
+length \(k-r\). In particular \(0<r<k\). Conversely every such
+combination gives a parquet \(K\).
+
+For the exceptional trivalent belt the first-layer census gives five
+assignments up to reflection after the outer-link and positive-length
+tests. The two roof edges of the seed carry rectangles. Write \((L,M,R)\)
+for the panels on the next three edges in succession, so that \(M\)
+meets the floor, and let \(I\) denote a rectangle. The five triples are
+\[
+ (P,I,P),\quad (P,I,K),\quad (P,P,P),\quad (P,K,P),\quad (K,I,K).
+\]
+The roof rectangles share a spoke (a nonseed edge at a seed vertex),
+so their three vertical spokes have the same length \(k\).
+In either flanking panel \(L,R\) its unique \(90\dg\)--\(90\dg\) edge
+is one such spoke. If the panel is \(P\), its outgoing spoke at the
+seed's floor is a side of the equilateral roof, of length \(k\); if it
+is \(K\), the outgoing spoke is a sloping side of length \(r<k\).
+These two outgoing spokes are the perpendicular sides adjacent to the
+floor edge of \(M\). They have equal lengths for every representative
+of each possible \(M\), by the rectangle property and the two floor
+lemmas. This excludes \((P,I,K)\). Of the four remaining assignments,
+\((P,I,P)\) and \((K,I,K)\) are realized by the prism attachments in
+Section~2.
+
+In all three belts, the two roof rectangles and the rectangular
+portions of the two flanks give four entire translated boundary edges
+in the plane \(z=k\). For the ordinary and two-quadrivalent belts,
+all four of these panels are rectangles in every surviving assignment.
+The plane \(z=k\) must support. Indeed, at the translated apex and eaves
+the two known sectors are \(90\dg,90\dg\). One further facet there makes
+the plane supporting. Otherwise each vertex has exactly two upper sectors,
+since three exceed the strict budget of \(180\dg\). Each upper sector is
+then among \(60\dg,90\dg,108\dg\).
+
+Consider a roof edge joining the \(60\dg\) apex to a \(150\dg\) eave.
+At either end let \(f\) be the rim angle, \(a\) the upper sector incident
+to this edge and \(b\) the other upper sector. Their common ray and the
+two rim rays give a nondegenerate spherical triangle. In particular
+\(f<a+b<180\dg\), and the cosine of the fold against the horizontal
+section is
+\[
+ C(f,a,b)=\frac{\cos b-\cos f\cos a}{\sin f\sin a}.
+\]
+The same upper face along the edge gives the same cosine at either end.
+At \(f=60\dg\) direct substitution gives only \(1/3\) in the open
+interval \((0,1/2)\). At \(f=150\dg\) the only ordered pairs are
+\((60\dg,108\dg)\) and its reverse. The former gives \(0<C<1/3\),
+the latter \(1/3<C<1/2\), using \(\cos108\dg=(1-\sqrt5)/4\).
+This proves the supporting-plane claim.
+
+In the all-upright belt the three candidates have floor panel \(I,P,K\).
+The latter two extend strictly above the line joining the ends of
+their perpendicular side spokes at height \(k\); this contradicts the horizontal
+support. The five rectangular walls and the two base planes bound the
+right prism exactly. This settles the ordinary trivalent belt.
+
+\section{All closures of the exceptional trivalent belt}
+We use the five first-layer assignments from Section~3, in the census
+excluding the previously classified face words.
+\begin{theorem}
+The exceptional trivalent belt has exactly six unmarked closures. One
+has flanking panels \(P,P\), and five have flanking panels \(K,K\).
+\end{theorem}
+
+\begin{proof}
+Use the coordinates of Section~2. By Section~3 the horizontal
+supporting facet has a four-edge chain with
+internal angle labels \(12,3,12\). In Pryakhin's list the only possible
+cyclic readings, starting at the first endpoint of the chain, are
+\[
+ (4,12,3,12,4),\quad (12,12,3,12,12,3),\quad
+ (12,12,3,12,12,6,6).
+\]
+At either endpoint the flanking panel already contributes \(150\dg\).
+A second \(150\dg\) angle would leave no room for a third sector
+under strict positive defect. Hence the upper base is precisely the
+translated \(P\), and the polyhedron contains the whole prism. At each
+upper floor endpoint the base and flank contribute \(90\dg+150\dg\),
+so exactly one sector remains. The panel along the upper floor edge
+thus contains the upper outgoing ray of each flank. These rays, and the
+corresponding lower rays, incline at \(30\dg\) to the outward horizontal
+in their vertical flank planes. The two panels therefore support along
+\[
+                 y/\sqrt3\le z\le k-y/\sqrt3.
+\]
+Together with \(0\le x\le s\) these bound the part outside the prism.
+
+If the flanks are \(P\), their tips attain the maximum possible depth
+\(y=\sqrt3 k/2\). A middle panel \(P\) or \(K\) would extend beyond
+that line after its two side spokes reach it. Hence only \((P,I,P)\)
+survives. Convexity fills the triangular prism spanned by the four
+floor endpoints and the two tips; the supporting inequalities bound
+it exactly. This gives one closure.
+
+\newpage
+If both flanks are \(K\), the only surviving lower assignment is
+\((K,I,K)\). Its middle rectangle forces equal sloping side lengths
+\(r\) in the two flanks, so their terminal vertical edges have common
+depth \(d=\sqrt3 r/2\) and height \(k-r>0\). The upper panel has
+two right angles along the upper floor edge, giving \(I,P,K\) as its
+only allowed words. Suppose it is \(P\) or \(K\). At each upper
+terminal tip the flank then contributes \(120\dg\), the upper panel
+\(150\dg\). Exactly one \(60\dg\) sector must join the downward vertical
+to the outgoing edge of this panel. Inside the upper tilted plane the
+edge turns \(60\dg\) from the direction along the terminal width;
+the outward perpendicular direction within that plane descends at
+\(30\dg\) to the horizontal. Its unit edge direction thus has
+downward vertical component \(\sin60\dg\sin30\dg=\sqrt3/4\),
+different from \(\cos60\dg=1/2\). This proves that the upper panel
+is a rectangle as well.
+
+The top and bottom terminal edges and the two vertical terminal edges
+now bound a rectangle of dimensions \(s,k-r\) at \(y=d\); convexity
+fills it and the four existing facet planes bound its section exactly.
+At each corner one rectangular panel and one \(K\) panel contribute
+\(90\dg+120\dg\). A single further facet there makes the terminal
+plane supporting and gives the flat rectangular end. Otherwise all
+four corners have two further sectors, necessarily \(60\dg+60\dg\).
+The common ray points outward, since a ray making \(60\dg\) with the two
+inward rectangle sides and pointing backward would immediately enter
+the filled body. Its outward unit component is \(1/\sqrt2\), and
+the two in-plane components have magnitudes \(1/2\).
+
+Each side panel at this rectangle consequently begins with consecutive
+\(60\dg\) angles. The face list allows only \(\T\) and \(\Z\). The two
+rays at its ends reach equal depth, since their tips coincide or their
+joining edge is parallel to the base. Thus all four rays reach a common
+additional depth \(t\). The sections have dimensions \(s-\sqrt2 t\)
+and \(k-r-\sqrt2 t\) there. If one dimension vanishes the four panel
+supports prohibit any greater depth. If both are positive, the two
+\(120\dg\) sectors at each terminal tip permit only one further facet,
+forcing the terminal face to be the rectangle. Convexity fills every
+intermediate rectangle, so the four cap endings of Section~2 exhaust
+this alternative.
+
+All four endings are obtained by attaching the same taper to the terminal
+rectangle using \(y-d\) as the additional depth. Its inward slopes
+\(1/\sqrt2\) exceed the prior slopes \(1/\sqrt3\) on the bottom
+and top and zero on the two flanks. The combined body is the
+intersection of the old supporting half-spaces (except the terminal
+cut) and the new cap half-spaces. Each ending is attainable for any
+fixed seed by choosing \(k,r,t\). Both \(K\) facets persist. Either
+of the two \(P\) bases identifies its floor panel; the opposite edge of
+that panel identifies the horizontal side of the terminal rectangle.
+Thus the ordered panel pairs in Section~2 distinguish these four
+unmarked types. The flat end has no such cap panels. This gives five
+types with \(K\) flanks, and one with \(P\) flanks. Four of these six
+are additional to the seven exhibited in Section~2.
+\end{proof}
+
+\newpage
+\section{All closures of the belt with two quadrivalent corners}
+In each of the twenty assignments from Section~3 the four upright
+panels are rectangles. Their translated edges contain all five translated
+vertices, so convexity already puts the whole prism inside the body.
+At either lower floor endpoint the remaining
+two sectors are \(60\dg,60\dg\). Their common ray has unit components
+\((\pm1/2,1/\sqrt2,1/2)\) in \((x,y,z)\): it makes \(60\dg\) with the
+floor edge and the upward vertical, and lies outside the prism.
+In particular the corner panel incident to the vertical spoke is in
+a vertical supporting plane, whose horizontal trace makes angle
+\(\theta=\arctan\sqrt2\) with the floor edge.
+
+The supporting facet in \(z=k\) contains the four translated edges,
+so has one of the three readings in Section~4. At either floor
+endpoint it is confined by the adjacent upright wall and the vertical
+support just described. Their horizontal wedge through the floor-edge
+direction has angle \(90\dg+\theta<150\dg\), ruling out either longer
+reading. The upper base is therefore an exact translate of \(P\);
+the section of the vertical floor plane \(y=0\) is the full rectangle
+\(S\), and the prism fills the inner side. Material lies on both sides
+of this plane.
+
+At each upper floor endpoint the upper base and upright wall contribute
+\(90\dg+90\dg\). A single additional facet there would contain both
+the upper floor edge and the vertical spoke, making \(y=0\) supporting.
+Three additional sectors violate strict positive defect. Thus both
+upper floor vertices are quadrivalent. The other upper corners are
+trivalent: their two upright rectangular facets share a vertical edge
+and each shares a rim edge with the upper base, exhausting the link.
+Regard the upper \(P\) as the marked seed. The same census now forces
+the unique belt with these two quadrivalent corners. Hence its two
+further sectors at each floor endpoint are also \(60\dg,60\dg\).
+
+The rectangle \(S\) consequently has the same two \(60\dg\) cap sectors
+at all four corners. The argument at the end of Section~4 forces four
+triangular or trapezoidal panels ending at a common depth. It yields
+exactly the four endings of Section~2, each realized there. The three
+classified belts thus contribute respectively one, six, and four
+distinct unmarked types. The face counts and intrinsic panel pairs in
+Sections~2 and~4 separate every pair among the eleven.
+\appendix
+\newpage
+\section{A finite and exact seed search}
+Write \(\alpha_j=180\dg-360\dg/j\). Strict positive defect bounds the
+degree by five. At a \(150\dg\) corner every other angle is less than
+\(150\dg\). The strict spherical side inequalities and positive defect
+give 17 ordered trivalent states and the single quadrivalent state
+\((3,3,3)\). The spherical cosine law and the strict quadrilateral fold
+interval give \(18\dg<\delta<162\dg\) for every fold on an incident seed
+edge. The exact endpoint comparisons are in
+\texttt{parquet\_pentagon\_bounds.py}.
+
+Suppose a remaining face with a sector of label \(n>12\) contains a
+seed edge. It is equiangular by the residual face catalogue. Only the
+floor can carry its two equal labels, since every other edge meets a
+\(150\dg\) corner. At a floor endpoint the defect then forces degree
+three. The third angle is strictly between \(60\dg\) and \(120\dg\),
+so its label \(j\) is 4 or 5. On the adjacent edge the only compatible
+label at the eave is the same \(j\). The possible rooted remaining
+pairs there are \((4,4),(4,5),(5,3),(5,4)\), all giving a fold less
+than \(150\dg\). At the floor endpoint the same fold has cosine
+\(\cos\alpha_n/\sin\alpha_j\leq\cos\alpha_n\), a contradiction.
+
+If the sector of label \(n>12\) meets the seed only at a vertex, the
+defect forces its neighbors to be two \(60\dg\) sectors at the apex.
+Both unit rays bounding it have vertical component greater than
+\(m=\sin60\dg\sin18\dg\), by the fold bounds at the adjacent eaves.
+Their spherical distance is at most \(2\arccos m<150\dg\).
+This also rules out the large sector. Hence the labels 3 through 12
+exhaust the possibilities at the seed, including degree five.
+
+For degrees three and four the census first matches the allowable
+incident dihedral ranges across each seed edge. A trivalent link fixes
+its folds. A strict convex quadrivalent link transfers an incoming fold
+to a unique outgoing fold, by intersecting the unit sphere with the two
+planes prescribed by its sector angles and selecting the strictly convex
+solution. Between successive trivalent vertices the computations from
+both ends must agree. The code checks strict inequalities, rejects
+disjoint outward-rounded intervals, and verifies surviving equalities
+over the real algebraic numbers. The symmetry group of the marked word
+consists of the identity and reflection fixing the apex. With respectively
+zero through five quadrivalent corners the single-edge tests give
+\[
+           2,\quad 3,\quad 5,\quad 126,\quad 108,\quad 42
+\]
+orbits. For zero through four quadrivalent corners the simultaneous
+tests leave \(2,0,1,0,0\), respectively. The following appendix treats
+the last 42 by propagating an interval across the apex.
+
+The file \texttt{parquet-pentagon-belts.json} records the surviving first
+layers and all eleven closed examples. The witness check verifies the
+facet planes, strict supporting half-spaces, and exact corner angles.
+It recovers each first layer from the incidence data and distinguishes
+the maps after removing the choice of marked face.
+
+\newpage
+\section{The two roof folds at a quadrivalent apex}\label{app:apex}
+In all 42 all-quadrivalent candidates the two \(150\dg\) eaves have
+state \((3,3,3)\), and the \(60\dg\) apex has state \((3,m,3)\).
+There are fourteen candidates for each \(m=3,4,5\), up to reflection.
+
+Consider the strict spherical link \(A,B,C,D\) of an eave, in cyclic
+order, with \(AB=150\dg\) and \(BC=CD=DA=60\dg\). The angle
+\(\delta=\angle BAD\) is the interior dihedral on one seed edge.
+Since \(BD<BC+CD=120\dg\), the spherical cosine law in \(BAD\) gives
+\[
+   -\tfrac12<\cos BD=\tfrac{\sqrt3}{4}(\cos\delta-1).
+\]
+Extend the minor arc \(AD\) by another \(60\dg\) to \(E\).
+The diagonal \(DB\) lies inside \(\angle ADC<180\dg\), so
+\(\angle BDC<180\dg-\angle BDA=\angle BDE\).
+Since \(DC=DE\), the cosine law gives \(BE>BC=60\dg\). In \(BAE\)
+this yields
+\[
+   \cos BE=\tfrac{\sqrt3}{4}(1+\cos\delta)<\tfrac12.
+\]
+By symmetry the bounds apply at \(B\) as well. Thus either roof fold
+satisfies
+\[
+  |\cos\delta|<2/\sqrt3-1
+  =\tan15\dg/\sqrt3<\sin15\dg,
+  \qquad |\delta-90\dg|<15\dg .
+\]
+
+At the apex, each of the two nonseed edge rays makes \(60\dg\) with
+its incident roof edge. First put each incident wall in the upright
+position. For unit roof-edge rays \(u,v\) and unit upward normal \(k\),
+the two reference rays are \(u\cos60\dg+k\sin60\dg\) and
+\(v\cos60\dg+k\sin60\dg\). Their dot product is
+\[
+       \cos^2 60\dg\cos60\dg+\sin^2 60\dg
+       =\tfrac78>\cos30\dg .
+\]
+Each actual ray is obtained by rotating the corresponding reference
+ray by less than \(15\dg\) about its roof edge. Such a rotation moves
+a unit ray through spherical distance at most the rotation angle.
+The spherical triangle inequality therefore bounds the angular
+separation of the two actual rays strictly below
+\(15\dg+30\dg+15\dg=60\dg\). The middle sector requires
+\(\alpha_m\ge60\dg\), a contradiction for all 42 candidates.
+
+As an independent check, the census intersects the exact allowed
+fold-cosine intervals of the left eave and apex, and transfers that
+intersection through the apex. For each of the three apex states even
+the supremum of its image is below the lower endpoint allowed at the
+right eave. Both arguments use only the face angles.
+
+\newpage
+\section{Excluding degree five on the seed}\label{app:five}
+At a \(150\dg\) eave four more sectors give at least \(390\dg\).
+At a \(90\dg\) floor corner the only degree-five state is
+\((3,3,3,3)\). At the \(60\dg\) apex there are nine ordered states.
+One has four \(60\dg\) sectors. In the other eight, one of the four
+angles is \(90\dg\) or \(108\dg\).
+
+The counts up to reflection enforce positive defect, strict spherical side
+inequalities, and a residual face word on every seed edge. The final
+column also matches fold cosines edge by edge, allowing the entire
+interval \((-1,1)\) at degree five.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}\toprule
+Locations of the degree-five corners & Before folds & After individual edge tests\\ \midrule
+Apex only                   &18,064&449\\
+One floor corner only       & 9,056& 91\\
+Both floor corners only     &   230& 16\\
+Apex and one floor corner   & 1,136&188\\
+Apex and both floor corners &    27& 27\\ \midrule
+Total                       &28,513&771\\ \bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{A degree-five apex}
+Let \(x=\cos\delta\) on a roof edge, and let \(k\) be the label of the
+sector there at the apex. The eave at the other end gives the bounds
+\[
+  x>-1/3\quad(k=3),\qquad x>-2/3\quad(k=4,5).
+\]
+Orient each eave state from roof to floor. An eave
+\((3,n)\) with \(7\le n\le11\) would put an equiangular \(n\)-gon on
+the side toward the floor. A trivalent floor with an \(n\)-sector
+has no matching fold. The sole possible quadrivalent floor state
+beginning with \(n\) is \((n,3,3)\), and the eave fold is exactly the
+excluded upper endpoint of its cosine interval. A degree-five floor
+has only \(60\dg\) sectors. For the other eaves, apply the trivalent
+cosine law to each compatible state or use the interval in
+Appendix~\ref{app:apex} for \((3,3,3)\). The exact finite comparisons
+including the endpoint equalities are in
+\texttt{parquet\_pentagon\_five\_apex.py}.
+
+The spherical polygon of outward facet normals at the apex has area
+equal to its angular defect \(D\). It contains the triangle spanned by
+the seed normal and the normals of the two adjacent roof walls. At
+the seed normal the included angle is \(A=120\dg\). Write
+\(t_i=\tan((180\dg-\delta_i)/2)\) for the two adjacent exterior folds,
+so that \(t_i^2=(1+x_i)/(1-x_i)\). The spherical triangle area \(E\)
+satisfies
+\[
+ E/2=\arg(1+t_1t_2 e^{iA}).
+\]
+By this solid-angle formula \(E\) increases with \(t_1t_2\) and equals
+the angular defect \(D\) in radians at
+\(t_1t_2=\sin(D/2)/\sin(A-D/2)\).
+
+If both end sectors at the apex have label~3, then \(t_1t_2>1/2\).
+This gives \(E>\pi/3\), while \(D\le\pi/3\).
+If one end label is 4 or 5, the other is 3. Now
+\(t_1t_2>1/\sqrt{10}>\tan15\dg\), giving \(E>\pi/6\), while
+\(D\le\pi/6\). Both contradict containment, excluding all 664 rings.
+
+\subsection*{Degree five confined to the floor}
+The 107 remaining rings all have a quadrivalent apex. They give
+25 distinct ordered triples of left eave, apex, and right eave.
+For each triple let \(L,R\) be the fold-cosine ranges on the roof edges
+given by the corresponding eaves. A trivalent eave gives a singleton
+and a quadrivalent eave gives an open interval. Intersect \(L\) with
+the domain of the decreasing apex transfer \(T\). In each of the 25
+triples the image of that intersection is disjoint from \(R\).
+For a singleton the check evaluates \(T\) at its one point. For an open
+interval \((a,b)\) it compares \(R\) with
+\((T(b),T(a))\), using the continuous endpoint values.
+The enumeration and these real algebraic comparisons are implemented
+in \texttt{parquet\_pentagon\_belts.py} and
+\texttt{parquet\_pentagon\_five\_floor.py}. Hence no degree-five belt
+has compatible folds. Together with the preceding appendices this
+completes the residual classification over \(P\).
+\end{document}

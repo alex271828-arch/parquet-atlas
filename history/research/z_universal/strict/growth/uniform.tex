@@ -1,0 +1,169 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,margin=.89in]{geometry}
+\usepackage{amssymb,booktabs,xcolor,hyperref}
+\definecolor{ink}{HTML}{163B55}
+\definecolor{teal}{HTML}{006E69}
+\colorlet{INK}{ink}
+\hypersetup{colorlinks=true,allcolors=ink,pdftitle={A uniform opening rule for pass Z}}
+\title[Pentagon-preserving openings]{\color{ink}A uniform opening rule for pass $Z$}
+\date{}
+\newcommand{\head}[1]{\par\medskip\noindent{\bfseries\color{teal}#1.}\enspace}
+\begin{document}
+\maketitle
+\raggedbottom
+\setlength{\parskip}{2.5pt}
+\noindent
+Use maximal facets $T=333$, $R=4444$, $A=3636$, $Z=3366$, $P=55555$,
+with letters $3,4,5,6$ denoting $60,90,108,120$ degrees.
+A type gives a sphere map and the angle at each corner, up to reflection.
+Pass $Z$ requires at least one $Z$. No representative of any face is fixed.
+
+\head{The rule}
+Keep every pentagon. In the cone of nonnegative shared edge lengths
+satisfying the two planar closure equations on each face, allow some
+edges to vanish while every pentagon side stays positive. Require a
+three-dimensional limit. Choose a nonempty vanishing set minimal by
+inclusion. This gives a \emph{parent}. A map with no such parent is a
+\emph{source} for this rule. Pentagon shapes may change.
+
+\head{Why this suffices}
+For a realizable map, the edge directions integrate every positive
+solution on its normal fan. By continuity, nonnegative solutions
+give coarsenings. A surviving area face is unchanged in type except
+that a $Z$ may become a $T$. The other possibilities are a strip
+collapsing to a segment and a face collapsing to a point. Thus the
+parent stays on the alphabet and has fewer vertices. Supply the
+classified maps without $Z$ as boundary inputs. Induction on vertices
+now gives every pass $Z$ map from the sources containing $Z$ and these
+boundary inputs, provided every inverse step is enumerated.
+
+\head{How to recognize a source}
+For each edge $e$ impose $x_e=0$ on the nonnegative closure cone.
+Mark every coordinate forced to vanish. All other coordinates can be
+positive simultaneously, since we can add one feasible witness for each.
+Discard this choice if any pentagon side is marked or fewer than four
+area faces remain. A planar limit has at most two area faces, one for
+each choice of normal, while a solid has at least four. Retain the
+inclusion-minimal marked sets. This finds every elementary contraction,
+since starting with any edge of such a set forces a subset of it.
+The implementation groups equivalent choices before performing the
+linear tests.
+
+\head{Why the inverse is small locally}
+At a vertex with $j$ pentagon sectors the defect is $12j+30h$ degrees,
+where $h=12-2n_3-3n_4-4n_5-4n_6$ and $n_i$ counts sectors.
+The link inequalities give $h\ge0$ and $h+j\ge1$.
+Suppose $m$ child vertices merge here. Their normal cones subdivide
+the old cone, and every pentagon corner survives. Hence
+\[
+   \sum_i j_i=j,\qquad \sum_i h_i=h,\qquad
+   \boxed{m\le h+j\le6}.
+\]
+The final inequality follows from at least three sectors at the old
+vertex. This bound applies equally to every deficit.
+
+\head{One inverse operation}
+Over each old vertex the zero edges form a connected plane graph.
+Its bounded cells are the faces that disappear there, as seen in the
+subdivision of the normal cone. Its outer walk consists of strip ends
+on the old rays, with angle pairs $44,36,63$, and cuts of incident
+triangles, with pair $66$. List these in cyclic order, allowing several
+strips per ray. If the walk has length $b$ and there are $f_3,f_4$
+bounded cells of the two possible sizes, Euler's formula gives
+\[
+                      b+f_3+2f_4=2(m-1)\le10.
+\]
+At a selected open side, either pair it with another side of the walk
+or attach a whole triangle or quadrilateral. This exhausts its possible
+opposite incidences, even at a bridge. Match the ordered strips across
+each old edge and the sectors around each old face. Retain polyhedral
+maps with positive shared lengths, a minimal contraction and strict
+compatible folds. Identify equal labelled maps in both orientations.
+
+\newpage
+\section*{\color{ink}What the computation establishes}
+\noindent
+Write $p$ for the number of pentagons and $u$ for the number of
+$33333$ vertices. The parameter $d=12-p-u$ organizes the measurements.
+An opening can change $u$ in either direction. The algorithm uses
+vertex count for induction.
+
+\head{Independent census at $d=9$ with $R,Z$}
+Root at the least pentagon collar or, in the absence of pentagons, at
+the least face collar touching a $33333$ vertex. One exists since
+$p+u=3$. All $2\,079$ possible roots were exhausted. The 32-worker
+growth stage took $234.83$ seconds and visited $152\,193\,501$ states.
+Of $2\,260$ angular maps, $308$ admitted positive shared lengths.
+Interval tests excluded $120$ and flat certificates excluded $134$.
+The $54$ strict maps comprise $35,14,5,0$ for $p=3,2,1,0$.
+Exactly seven have no pentagon-preserving parent. Three admit no
+parent even when pentagons may vanish.
+
+\head{One pruning rule for every disk}
+At a free half-edge try every old partner and every possible new
+endpoint star. If $k$ half-edges encircle a hole, its remaining defect
+in degrees is
+\[
+ K=360+180k-\sum_{\text{known path corners}}(180-\alpha).
+\]
+Indeed, if filling adds $v$ vertices, $e$ edges and $f$ faces, then
+$v-e+f=1$ and the new vertices carry $2e-k$ corners. Apply the formula
+to both holes produced by a proposed pairing. Positive defect needs at
+least three remaining connections by polyhedral connectivity. Zero
+defect requires an even number. Along each open face path retain
+endpoint choices supported by a common face word, allowing a direct
+pair or a shared next vertex. A genuine filling always supplies support.
+
+\head{Testing the inverse}
+For the range $3\le d\le9$ with $R,Z$, take all $1\,862$ independently
+listed boundary maps with $p\le9$ outside this range or lacking $R$ or
+$Z$. Keep only children in the range with both letters. This is valid
+because every immediate parent outside it is already supplied.
+Both runs exhausted all supplied parents and all descendants.
+\begin{center}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Sources within the range & Parents & Proposals$^*$ & Strict new & Total\\
+\midrule
+Seven derived at $d=9$ & 2\,144 & 420 & 275 & 282\\
+Same seven plus 78 recorded sources & 2\,438 & 646 & 491 & 576\\
+\bottomrule
+\end{tabular}\\[3pt]
+$^*$ Distinct maps sent to the fold test after identifying reflections.
+\end{center}
+
+\head{The remaining proof obligation}
+The second run agrees map for map with the catalogue. Its extra inputs
+are controls. For $d=3,4,5,6,7,8$ with both $R,Z$, the recorded source
+counts are $0,35,18,10,7,8$. A proof from scratch must derive the
+source lists and rule out additional sources. In particular, recovering
+the recorded $d=3$ map supplies no upper bound. The completed strata
+account for $5\,680$ types. The first run independently constructs
+another $228$ in the open strata.
+
+\head{Scale of the open problem}
+In a bounded $d=3$ trial, $283$ million states yielded over $1.8$
+million rooted records. Early face equations reduced the sampled tree
+size, but the median estimate was still $3.1\cdot10^{13}$ states
+with rectangle roots. Sampling estimates computational cost and gives
+no rigorous lower bound.
+
+\head{The whole catalogue as a test}
+The same rule identifies $242$ sources among the $6\,202$ recorded
+types. Choose one smallest admissible vanishing set for each other type.
+The resulting forest also uses $93$ roots without $Z$. The longest
+chain has seven steps. Directed replay reconstructed every child.
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Largest number of copies at any one vertex & 2 & 3 & 4 & Total\\
+\midrule
+Selected parent--child steps & 5\,915 & 31 & 14 & 5\,960\\
+\bottomrule
+\end{tabular}
+\end{center}
+This replay uses the recorded choices. The bound for a fresh search
+remains six.
+\end{document}

@@ -1,0 +1,121 @@
+\clearpage
+\section{The 22 decagonal arcs and the resulting angular rims}
+Read each of the six free vertex states from the incoming to the outgoing
+side of its decagonal arc. Use the two-vertex blocks
+\[
+ U=((3,10),(10,3)),\quad D=((6,4),(4,6)),\quad Q=((3,4,3),(3,4,3)).
+\]
+Write \(s=(3,4,3)\) and \(A=((3,3,4),(4,3,3))\). The exceptional
+blocks \(X=(s,A,s)\) and \(Y=(s,A,A,s)\) use concatenation and have
+four and six vertices, respectively. Each block is invariant under
+reversing the arc and every state. The 34 oriented paths comprise
+22 classes under this reversal.
+
+The table uses the orientation of the first listed path number.
+Assign a complete rooted face word to each of the five internal
+edges and to each facet incident only at a quadrivalent corner.
+At the outer boundary use all fans internal to the strip, keeping the
+two end fans open. The columns count the raw word assignments, those
+passing every individual spherical-link test, those matching adjacent
+finite fold menus, and those passing propagation through the complete
+open strip. The final column also identifies reflected assignments when
+the arc is invariant under reversal. Counts refer to face assignments;
+a single assignment can have multiple fold choices.
+\[
+\begin{array}{c|l|r|r|r|r|r}
+ \text{Path IDs}&\text{Arc}&\text{Raw}&\text{Links}&\text{Adjacent}&
+ \text{Open strip}&\text{Up to reversal}\\\hline
+ 1&Y&5000&2&0&0&0\\
+ 2,5&XQ&400&0&0&0&0\\
+ 3,15&XU&200&1&0&0&0\\
+ 4,25&XD&300&1&0&0&0\\
+ 6&QQQ&32&0&0&0&0\\
+ 7,16&QQU&16&0&0&0&0\\
+ 8,26&QQD&24&0&0&0&0\\
+ 9&QUQ&16&4&4&4&3\\
+ 10,19&QUU&8&4&4&4&4\\
+ 11,29&QUD&12&6&6&6&6\\
+ 12&QDQ&36&4&4&4&3\\
+ 13,22&QDU&18&6&6&4&4\\
+ 14,32&QDD&30&10&10&6&6\\
+ 17&UQU&8&2&2&2&2\\
+ 18,27&UQD&12&2&2&2&2\\
+ 20&UUU&4&4&4&4&3\\
+ 21,30&UUD&6&6&6&6&6\\
+ 23&UDU&9&9&9&5&4\\
+ 24,33&UDD&15&15&15&8&8\\
+ 28&DQD&18&2&2&2&2\\
+ 31&DUD&9&9&9&9&6\\
+ 34&DDD&25&25&25&13&9
+\end{array}
+\]
+The 15 surviving classes are exactly the three-block words in \(U,D,Q\)
+without \(QQ\), up to reversal. They admit 68 locally surviving
+whole-face assignments up to reversal. The exclusions are independent
+of the side lengths and of the choices on the two neighboring panels.
+For instance, at a \(QQ\) junction a triangular edge facet gives the
+fan \((4,3,4)\) with end-ray cosine \(-3(1+\sqrt5)/20\). Its gap is
+strictly between \(108^\circ\) and \(120^\circ\), with less than
+\(120^\circ\) available. The alternative trapezoid gives \((4,6)\)
+with cosine \(-(15+\sqrt5)/20\), whose gap is strictly between
+\(\alpha_{11}\) and \(150^\circ\). Two \(60^\circ\) sectors are too short.
+
+For each assignment propagate the folds on the decagon from the
+prescribed initial dihedral. On the exposed strip, identify coincident
+rays of any closed interior fan. Enumerate spherical completions at
+the vertices with finite fold menus and propagate in both directions.
+Across a common edge the dihedral cosines must agree and the adjacent
+exterior corner labels must occur in a residual face word. Keep the
+incoming and outgoing corner labels and fold cosines as a pair. One
+assignment on \(DDD\) also has a continuous family. Its exposed fans
+alternate \((4,3),(3,4),(4,3),(3,4)\). If each is completed by three
+\(60^\circ\) sectors, strict convexity fixes the next ray for a given
+incoming fold. Reflection at each successive fan forces equal interior
+dihedral cosines \(x\) at the two ends. The five-sector link gives
+\[
+ -\sqrt{\frac{7+3\sqrt5}{30}}<x<-\sqrt{\frac{3-\sqrt5}{6}}.
+\]
+At either endpoint a consecutive pair of the three unknown \(60^\circ\)
+sectors merges. Flattening the turn between the last known sector and
+the first unknown one leaves a gap greater than the sum of the two
+remaining sectors. The turn between the known sectors is already fixed.
+The verifier tests the two limiting four-sector links and the strict
+convexity inequalities between successive limiting values. End folds
+from the finite completions are recorded separately.
+
+At the two rectangular bridges and the acute bridge, match the full
+words and the fold data of the two neighboring ends. Require one and
+the same strip assignment and compatible pair of end folds on each
+panel. Before the strip tests, the forced-edge test eliminates
+\(11\,139\) quadrivalent rims and the forced-fold test another
+\(5\,895\), leaving \(2\,516\). After matching the surviving strips,
+986 quadrivalent and 272 entirely trivalent angular rims remain.
+
+\subsection{Closed witnesses for all \(1\,258\) angular rims}
+Start with a uniformly truncated regular dodecahedron. If \(\phi\) is
+the golden ratio, a cut at fraction \(1/(2+\phi)\) of each original
+edge makes the decagons regular. At a chosen old vertex bevel two
+remnants so its triangle becomes \(B\). Its three decagonal panels
+have nine other remnant edges in total. Across these nine edges lie
+six distinct decagons outside the three marked panels. Choose a subset
+of these six whose members are pairwise nonadjacent and put a pentagonal
+cupola on each chosen face, with its lateral triangles on remnant edges.
+At a marked panel the two ends of each such edge now give \(Q\).
+Each other visible remnant can independently be kept (\(U\)) or
+shallowly beveled (\(D\)). Such segments have disjoint endpoints and
+two original decagons and one triangle at each end. Sufficiently
+shallow cuts act only in disjoint neighborhoods.
+
+There are \(1,6,9,2\) choices with respectively zero, one, two, or
+three cupolas. For an explicit realization let \(e\) be the base edge
+length, \(a\) the decagon apothem, and \(r=e/(2\sin(\pi/5))\) the
+circumradius of the upper pentagon. Place the five upper vertices
+in the radial directions of the remnant midpoints at height
+\(\sqrt{3e^2/4-(a-r)^2}\). Check planarity, strict supporting
+inequalities, cyclic order, and all corner angles for each choice of
+cupolas, both with the two required bevels alone and with all available
+visible bevels. Read one complete marked face assignment from the
+construction for each distinct angular rim. The set agrees exactly
+with the joined arc table. This proves existence for every surviving
+angular rim. Counting all closed types above these rims, including
+closures outside this construction, remains open.

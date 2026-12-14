@@ -1,0 +1,125 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb,booktabs}
+\usepackage[margin=.88in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{proposition}{Proposition}
+\title{An exhaustive search for exceptional Q27 cores}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+In the residual pentagon pass the allowed nonconstant face words are
+\((3,6,6,6,6)\), \((3,3,6,6)\), and \((3,6,3,6)\). Write
+\(T=(5,6,6)\), \(Q=(3,5,3,5)\), and \(V=(3,3,3,3,3)\).
+A vertex is exceptional when its cyclic star differs from these three
+up to reversal and rotation. A core records the spherical face map and its
+corner angles after contracting all edges between two \(6\) sectors with
+two \(T\) endpoints. At a resulting \(Q\) vertex an optional edge can reopen.
+The search asks whether a core with an exceptional vertex admits a convex
+expansion with at least one Q27 marking. Its unit of output is the unmarked
+core together with a formula specifying its feasible openings.
+
+\section{Generating the cores}
+The core theorem in \emph{Contracting the ordinary edges of a Q27 parquet polyhedron}
+supplies a marked triangle with three \(Q\) corners and three pentagons across
+its edges. Reopening exactly two corners recovers the marked pentagon.
+An exceptional star persists under every such contraction or reopening.
+The global bounds \(n\le60\) on the face labels and \(F\le1554\) on the number
+of facets are derived in \emph{Finite bounds for the exceptional Q27 core search}
+from Pryakhin's Lemmas 2--4 and total curvature. A section with at most
+\(f\) facets can further restrict face sizes to \(f-1\). In the original
+convex realization, the facets across different sides of a facet are
+distinct, and contraction only deletes sides.
+
+\begin{proposition}
+The finite traversal visits at least one rooted copy of every target core.
+\end{proposition}
+\begin{proof}
+Fix a marked realized target, its reduced map and an orientation. Start with
+its triangle. At the next free directed side chosen by the program, its
+partner in the target either belongs to a face already present, or starts
+a new face. In the first case the traversal tries the opposite free side.
+In the second it tries the cyclic word read from that side, with all allowed
+readings included. The move determines the next partial map. Induction
+reconstructs the target. Once the seed links are complete there are five
+possible rooted words at each of the three opposite facets. One may choose
+the initial direction and starting corner to give the canonical reading
+under the six symmetries of the triangle. This leaves 30 initial patches.
+
+Partial vertex links are chains or closed cycles. A chain whose angular
+budget cannot accommodate another sector must close by pairing its two
+ends. Each closed link has positive curvature. A partial surface of positive
+genus cannot embed in the target sphere. A loop on a face boundary,
+two sides between the same pair of faces, or a remaining contractible
+edge in a pair of complete \(T\) stars also precludes the target.
+The dart representation permits distinct edges between the same pair of
+vertices and multiple boundary components. The labelled map is canonized
+at closure in both orientations.
+\end{proof}
+
+Early geometric checks apply to the surviving edges. In a facet the turn
+between two such edges at an acute corner is \(120^\circ\). When it opens,
+the two \(60^\circ\) turns give the same change in direction. A determined
+dihedral therefore transports an entire face frame independently of the
+opening bit. Sources of determined folds include trivalent links and the
+three marked corners. Opposite dihedrals agree at an alternating four-link
+by splitting its spherical quadrilateral along a diagonal. These facts allow
+an incompatible tangent or supporting plane to discard a whole partial
+core. The code compares frames only within a connected set of forced folds
+and uses outward-rounded intervals or exact real algebraic comparisons.
+
+\newpage
+\section{One realization problem per unmarked core}
+Give each original edge a positive length and each optional edge a
+nonnegative length. A Boolean parameter records whether the optional
+length is positive. First test the linear face closures for an exact
+obstruction. The full formula uses the positions of the two potential
+endpoints of each optional edge and a unit outward normal for each
+facet. Zero optional length identifies the endpoints. Positive lengths
+impose the prescribed cyclic turns, including both new turns at a split.
+Each facet is planar, every other actual vertex lies strictly on its
+inner side, and distinct facets have distinct outward normals. The
+formula requires dimension three and a marked triangle with exactly two
+open corners. These conditions are necessary for a convex realization.
+Conversely, each facet has positive turns summing to a full turn and hence
+is convex. Its supporting plane cuts out exactly that facet of the hull.
+The glued closed surface therefore realizes the labelled type.
+The remaining nonconstant faces are parquet for all such lengths
+by clipping their acute corners and retaining an equiangular hexagon.
+
+Existence of one admissible reopening is a real algebraic decision
+problem. An affirmative answer certifies the core. The formula itself
+retains the other choices as parameters. An exact archived coordinate
+witness can be checked against every assertion after canonical relabelling.
+A solver timeout remains unresolved. The query can be rerun without a
+time limit.
+
+\section{Checks and operation}
+The generator recovered 199 exceptional cores representing 2,804 archived
+types. The four other archive cores belong to the three-star class.
+A separate traversal with no archive input exhausted the entire section
+through ten facets and gave zero candidate cores. A positive continuation
+control supplied 27 initial gluing decisions from a 17-facet witness.
+The program then used the global size bounds, tried all continuations,
+and in 61 states found exactly two unmarked cores, of 17 and 18 facets.
+Both have certified Q27 realizations. Interrupting after five states
+and resuming with a different number of workers gave the same complete
+list as an uninterrupted run. These checks leave the global census open.
+
+From the project directory the following commands inspect the full
+checkpoint, advance it by 10,000 states and test the resulting families.
+Each committed batch saves its unexplored roots atomically. Replace
+\verb|--nodes 10000| by a larger budget to continue further.
+\begin{verbatim}
+runner=research/parquet_sixty_q27_core_search.py
+out=output/parquet-sixty-single-quad/q27-core-search
+python3.10 "$runner" status "$out/exceptional.sqlite"
+python3.10 "$runner" run "$out/exceptional.sqlite" --jobs 4 --nodes 10000
+python3.10 "$runner" families "$out/exceptional.sqlite" \
+  --output "$out/queries" --archive --timeout 30
+python3.10 "$runner" list "$out/exceptional.sqlite" --status sat
+\end{verbatim}
+Use \verb|--retry-unknown --unlimited| on the family command for
+unresolved queries. A fresh checkpoint is created by \verb|init DB|;
+\verb|--max-faces|, \verb|--max-label|, or an explicit rooted prefix
+restricts the scope shown in its status.
+\end{document}

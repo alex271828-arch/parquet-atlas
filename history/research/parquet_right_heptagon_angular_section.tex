@@ -1,0 +1,78 @@
+\section{Angular belts of degrees three and four}
+Number the marked corners in the order \((4,12,12,4,12,6,12)\), starting
+at zero. A state gives the ordered list of nonseed sectors between the
+incoming and outgoing edges. For a trivalent state its two folds are
+fixed by the spherical law of cosines. For a quadrivalent state \(s\)
+at a seed angle \(\alpha_f=\pi-2\pi/f\), let \(I_f(s)\) denote the open
+interval of its incoming fold cosine, and \(T_{f,s}\) its outgoing fold
+cosine as a function of the incoming one. Strict convexity selects
+one branch. The function is strictly decreasing, and reversal of the
+state gives its inverse.
+
+All candidate states here can be enumerated finitely. Every seed edge
+has a \(150^\circ\) endpoint, where even a trivalent vertex requires
+each further sector to be strictly smaller than \(150^\circ\). A label
+greater than 12 occurs only on a constant face in the residual catalogue.
+Such a face consequently cannot share an edge with the seed. If it
+met the seed only at a vertex, it would be accompanied by the two facets
+along the incident seed edges. Their two sectors of at least
+\(60^\circ\) each, the seed angle of at least \(90^\circ\), and the
+proposed angle greater than \(150^\circ\) already exceed a full turn.
+Thus labels at the marked face are at most 12.
+
+First list, at every seed corner, all states satisfying positive defect
+and the strict polygon inequalities for the spherical side lengths.
+Along each seed edge require that the indicated end labels be consecutive
+in some residual face word and that the two fold projections intersect.
+The reflection sends corner \(i\) to \(3-i\pmod 7\) and reverses its
+state. Taking one representative per orbit gives
+\[
+\begin{array}{lrr}
+ &\text{After individual edges}&\text{After cyclic folds}\\
+\hline
+\text{All vertices trivalent}&1&1\\
+\text{Both degrees three and four}&660&0\\
+\text{All vertices quadrivalent}&18&0 .
+\end{array}
+\]
+
+For a belt with trivalent anchors, propagate their fixed folds through
+the intervening quadrilaterals in both directions until the two paths
+meet on one edge. Require membership in every strict transfer domain
+and equality on the meeting edge, including the run from the last
+anchor to the first. First perform this test on just the
+\(12,6,12\) window. In the case in which all three window vertices
+are quadrivalent the obstruction below applies. The only surviving
+window readings in their listed orientation, with numbers of entire
+belts still possible, are
+\[
+\begin{array}{lrr}
+\text{States at }12,6,12 & \text{after window} & \text{after cycle}\\
+((4,4),(4,4),(4,4))&8&1\\
+((6,3),(3,3,3),(3,6))&39&0\\
+((4,5),(5,5),(5,4))&8&0 .
+\end{array}
+\]
+The remaining cyclic fold comparisons use exact real algebraic
+arithmetic. The reproducible census is
+\texttt{parquet\_right\_heptagon\_belts.py}. Its only survivor has state
+\((4,4)\) at all seven corners.
+
+For the last row it suffices to examine the three successive labels
+\(12,6,12\). Each outer corner has quadrivalent state \(Q=(3,3,3)\)
+and fold interval \(E=(-u,u)\), where \(u=2/\sqrt3-1\). Both
+folds at the central \(6\) would therefore have to belong to \(E\).
+Enumerating the residual words on the edges to its neighbors leaves
+only the central states \(s=(3,m,3)\), \(m=3,4,5\).
+On \(I_6(s)\cap E\), the supremum of \(T_{6,s}\) is its continuous
+limiting value at the left endpoint. The exact comparisons in
+\texttt{check\_center} give \(-u\) when \(m=3\), and strictly smaller
+values when \(m=4,5\) (respectively between \(-0.807,-0.806\) and
+between \(-0.970,-0.969\)). Hence the image misses \(E\) in all
+three cases. This excludes even isolated strict solutions.
+
+In the unique belt, every edge panel requires consecutive labels
+\(4,4\). Only the rectangle supplies this pair. Thus exactly one
+assignment of complete first-layer face words passes both the outer
+link and the positive length tests. No side length was prescribed in
+the angular exclusion.

@@ -1,0 +1,29 @@
+id	seed	word	module	closure_obligation	previous_count
+01-F	F	5 30 6 6 30 30 6 6 30	early.py	F0, F2, F4 and F6 give 1, 4, 10 and 0. Include the outer-link failure and unordered cap pairs.	15
+02-J30	30-heptagon	5 30 3 30 30 3 30	early.py	Two-acute heptagon. Record the belt exclusion and the bare-prism witness as an explicit row.	1
+03-O	O	3 30 30 6 6 30 5 30	early.py	O. Complete all tilted-wall cases plus the upright prism.	5
+04-H	H	3 30 5 5 5 30	early.py	H. Eliminate double tilt and quotient reflected single sites before adding the prism.	5
+05-Hp	Hp	6 6 30 5 5 5 30	early.py	Hp. Reduce nineteen belts to four closing positions with 1 + 4 + 4 + 16 types.	25
+06-mixed11	mixed eleven-gon	6 12 12 12 12 12 12 12 12 12 12	early.py	Mixed eleven-gon. Exclude the supported (5,5) patch. Verify one prism and seven slabs.	8
+07-mixed8	mixed octagon	6 6 12 12 6 6 12 12	early.py	Octagon. Include the segment collapse and free folds. One prism, fourteen wall attachments and eight slabs.	23
+08-D	symmetric decagon	6 12 12 12 12 6 12 12 12 12	early.py	D. Cover all belts and include the prism omitted by the 333 register.	7
+09-E	unequal decagon	6 12 12 6 12 12 12 12 12 12	early.py	E. Assign the two earlier slab markings by full code. The comparison file has nine entries including its prism.	7
+10-N	mixed nonagon	6 12 12 6 12 12 6 12 12	early.py	N. Six new slabs after removing old markings. Include the non-333 alternatives and add the upright prism.	7
+11-right8	right octagon	4 12 12 4 12 12 12 12	early.py	Right octagon. Verify both right-angle windows and the unique prism.	1
+12-house	P	3 12 4 4 12	early.py	House. Enforce equal walls and cover the extra band and possible ends.	11
+13-K	K	6 6 12 4 4 12	early.py	K. Anchored, free, roof and degree-five exclusions. Six closing belts, 32 attachments and one prism.	33
+14-G	G	4 12 12 4 12 6 12	early.py	G. Exclude nonvertical and degree-five cases. Certify the unique heptagonal prism.	1
+15-S	S	3 12 12 3 12 12	early.py	S. Propagate opposite acute corners and exhaust all tilted possibilities.	1
+16-W	W	3 12 12 6 6 12 12	early.py	W. Only the crown can carry a cap. One prism plus four end states.	5
+17-B	B	3 6 6 6 6	pass_b.py	B. Keep the ordinary and paired families disjoint. A complete output is a constructive orbit description.	53252615
+18-C20	C20	20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20	large.py	C20. Five angular belts. Enumerate both cap classes above the decagonal rim.	27
+19-C16	C16	16 16 16 16 16 16 16 16 16 16 16 16 16 16 16 16	large.py	C16. Whole and cut square cupolas above the octagonal rim.	2
+20-C12	C12	12 12 12 12 12 12 12 12 12 12 12 12	large.py	C12. All seven belts. Verify the nonregular TTZ witness as well as TTT and ZZZ.	3
+21-C10	C10	10 10 10 10 10 10 10 10 10 10	large.py	C10. Resolve all 36 belts. Discharge the 91.1 cap handoff. Forget repeated decagon marks.	49235
+22-C8	C8	8 8 8 8 8 8 8 8	large.py	C8. All 53 belts including continuous folds. Check 80 + 59 − 32 + 10.	117
+23-C6	C6	6 6 6 6 6 6	large.py	C6. Of 122 belts, 35 occur. Rebuild belt 81 before any B test and join the remaining closures.	11245
+24-Z	Z	3 3 6 6	five.py	Z. Select finished five-word maps containing Z. Record shared ancestors.	6202
+25-C5	C5	5 5 5 5 5	five.py	C5. Select after Z and exclude the standard pentagonal prism and antiprism.	70
+26-A	A	3 6 3 6	five.py	A. Require a rhombus after removal of Z and C5.	13
+27-C4	C4	4 4 4 4	five.py	C4. Require rectangles with triangles or rectangles only. Remove the remaining applicable standards.	27
+28-C3	C3	3 3 3	five.py	C3. The triangular residue excludes the octahedron.	7

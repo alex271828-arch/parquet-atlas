@@ -1,0 +1,318 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.89in]{geometry}
+\usepackage{amssymb,booktabs}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{INK}{HTML}{173D57}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\dg}{^\circ}
+\title{\color{INK}Contracting the trapezoids in pass $Z$\\
+with eleven or twelve pentagons}
+\date{}
+\begin{document}
+\ifdefined\startpage\setcounter{page}{\startpage}\fi
+\raggedbottom
+\maketitle
+\noindent
+Consider a convex three-dimensional polytope with maximal facets.
+In a cyclic word let $3,4,5,6$ denote the angles $60,90,108,120$
+degrees. Our hypotheses are
+\[
+ T=333,\quad R=4444,\quad P=55555,\quad A=3636,\quad Z=3366,
+ \quad \#Z>0,\quad p=\#P\in\{11,12\}.
+\]
+The initial side lengths may be arbitrary. In particular we make no
+regularity assumption on $P$.
+
+\smallskip
+\noindent\textbf{The proposed contraction.}
+Use auxiliary lengths. Keep every side of $P,T,A$ and every long base of
+$Z$ at one. On each $Z$ set either the short base or both legs to zero.
+On each $R$ set one opposite pair to zero. Give all remaining sides
+length one. The question is whether all the faces can agree, with
+the zero edges forming a matching.
+
+\begin{theorem}\label{main}
+Such a contraction exists in each of the following cases.
+\begin{enumerate}
+\item There is at least one rectangle.
+\item No five-valent vertex lies on a pentagon.
+\item The cyclic star $3356$ does not occur, in either orientation.
+\end{enumerate}
+In the rectangle-free case, whenever the faces can agree, the matching
+condition follows automatically.
+\end{theorem}
+
+\noindent
+The first two cases use small finite calculations starting with the
+angle words alone. The third is a geometric argument that allows five-valent vertices
+on any number of pentagons. Thus a counterexample must have no rectangles and contain
+\emph{both} $53333$ and $3356$. This last case is open. The argument
+does not presume a list of limiting parents or inverse operations.
+
+\section*{Where the choices can fail}
+At a vertex incident with $j$ pentagons the angular defect in degrees
+is $12j+30h$ for an integer $h\ge0$. For $j\le2$ this follows from
+positivity by reduction modulo $30$, and $j=3$ forces $555$.
+The total defect is $720$, so $\sum h=24-2p$.
+In the absence of rectangles put $k=h/2$, an integer. Then
+\[
+                       \sum_v k_v=12-p.
+\]
+Thus all vertices are on pentagons except possibly one, and at most
+one has $k=1$. We call a vertex ordinary if $k=0$.
+In particular the only possible five-valent vertex on a pentagon is
+$G=53333$.
+
+Call a side flexible if it is a short base or a leg of $Z$.
+With no rectangles, discard a choice if the neighboring face cannot
+agree on an edge. One simultaneous round forces every trapezoid or
+reports a conflict, except possibly at the unique vertex $w$ off
+the pentagons. Indeed, a still undecided trapezoid must meet flexible
+sides across all three flexible sides. At one endpoint of its short
+base the neighboring trapezoid also presents $120\dg$. A pentagon there
+would force the star $566$, with the next leg on that pentagon.
+Thus this endpoint is $w$. The neighbor across the leg away from $w$
+cannot also contain $w$, by proper intersection of facets. That
+neighbor is decided, so a second round suffices. This proves uniqueness
+if agreement is possible. It does not rule out a conflict.
+
+\section*{The limiting polytope}
+For any consistent choice the oriented vectors of every face close.
+In particular, in a $Z$ the long base has length equal to the short
+base plus a leg. A trapezoid with short base zero becomes a triangle,
+and one with zero legs becomes a segment. The face boundaries generate
+the cycle space of the sphere, so the vectors integrate to vertices.
+
+Interpolate linearly from the original lengths to the auxiliary ones,
+keeping the oriented directions. Every generic linear functional
+retains its increasing paths from each vertex to the original unique
+maximum until the endpoint. This proves that the normal fan stays
+fixed, and at the endpoint it can only coarsen. More explicitly, for
+a direction normal to an old face every old vertex can follow edges
+strictly increasing the functional until it reaches the face. At the
+limit any additional maximizing vertex must reach that face along
+zero edges, so the exposed face is exactly the image of the old one.
+The surviving pentagons remain two-dimensional in distinct normal
+directions. This forces a three-dimensional limit. Its only facets
+are regular unit pentagons, unit equilateral triangles and unit
+rhombi of type $A$.
+
+The fiber of each new vertex is connected by zero edges. To see this,
+take a generic direction exposing that vertex and follow increasing
+paths to its original maximum. All steps within the fiber have length
+zero in the limit. The normal regions of the old vertices in the fiber
+partition the new normal region, up to boundaries. Their areas give
+additivity of defect. Distinct pentagon corners in a fiber belong to
+distinct pentagons, since no pentagon collapses. Consequently $k$ is
+also additive when there are no rectangles.
+
+\begin{lemma}\label{match}
+With no rectangles, a consistent assignment has no two zero edges
+incident at a vertex.
+\end{lemma}
+\begin{proof}
+The exceptional vertex $553$ is impossible both on the original
+polytope and on any limit with eleven pentagons, by the parity lemma
+in the accompanying note \emph{The exceptional two-pentagon vertex}.
+It is also impossible with twelve, by curvature.
+
+No two zero edges are consecutive around a vertex. If two meet at a
+vertex off all pentagons, then $p=11$ and their other endpoints
+belong to pentagons. In the limit the vertex would have $k=1$ and
+at least two pentagons. Three would force $k=0$ and two force $553$,
+also impossible.
+
+At a vertex on a pentagon there are two consecutive positive sides.
+Thus two zero edges require degree five and the star $G$. Each zero
+edge is a leg shared by two trapezoids, acute here and obtuse at
+the far end. At that end the star must be $566$ or $366$. No further
+zero edge can leave either trivalent endpoint. The three original
+vertices form the entire fiber since at most two zeros fit at $G$.
+At most one far endpoint can be $366$, and one such endpoint would
+again give $553$ in the limit. Hence both far endpoints are $566$
+and the limit vertex is $555$.
+
+On the unit sphere of normals the last vertex gives a triangle with
+angles $72\dg$ and side $D=\arccos(1/\sqrt5)<64\dg$. Each $566$
+vertex gives a subtriangle with angles $72\dg,60\dg,60\dg$ at a
+different pentagon corner. At this corner it fills the entire angle,
+as both angles are $72\dg$. The two adjacent sides of the subtriangle
+have length
+\[
+ Y=\arccos\frac{1+\cos72\dg}{\sqrt3\sin72\dg}>37\dg
+\]
+by the spherical cosine law for angles. The two subtriangles thus
+occupy lengths $Y$ from opposite ends of the same side of length
+$D$. Since $2Y>D$, their interiors overlap, a contradiction.
+\end{proof}
+
+\section*{A finite proof when no pentagon has a five-valent corner}
+Now assume that there is no rectangle and no $G$. The exceptional
+star, if any, is one of
+\[
+ 356,\quad3335,\quad366,\quad3336,\quad33333,
+\]
+since $553$ is excluded. All other vertices occur on pentagons.
+We bound the possible folds at each such vertex from a whole
+pentagon, then test whether the other faces can meet those bounds.
+The computation keeps outer bounds throughout. A surviving row need
+never be asserted realizable.
+
+\subsection*{One vertex}
+Write $r_i$ for consecutive unit edge rays from the vertex,
+$\alpha_i$ for the angle from $r_i$ to $r_{i+1}$, and $\delta_i$
+for the interior dihedral at $r_i$. Record
+\[
+ X_i=\sin\alpha_{i-1}\sin\alpha_i\cos\delta_i.
+\]
+The value is the same at both ends of the edge, since on each of our
+faces the sine is constant. At a trivalent vertex with the cosines
+$a,b,c$ in order, $X_0=b-ac$.
+
+For four sectors $\alpha,\beta,\gamma,\lambda$ with cosines $a,b,c,d$,
+write $z=r_1\cdot r_3=ad+X_0$ and $w=r_0\cdot r_2$.
+Cut the spherical link along the diagonal $r_1r_3$. The two triangles
+must be nondegenerate, and the two sums of base angles must be below
+$\pi$. By the spherical cosine law these conditions are
+\begin{align*}
+ |z-ad|&<\sin\alpha\sin\lambda,&
+ |z-bc|&<\sin\beta\sin\gamma,\\
+ (d-az)\sin\beta+(c-bz)\sin\alpha&>0,&
+ (a-dz)\sin\gamma+(b-cz)\sin\lambda&>0.
+\end{align*}
+They define an open interval. Conversely gluing the triangles on
+opposite sides there gives a strictly convex link. Projecting the
+remaining rays onto the diagonal plane yields
+\begin{align*}
+ D(i,j)&=1-z^2-i^2-j^2+2zij,\\
+ w&=\frac{ab+cd-z(ac+bd)-\sqrt{D(a,d)D(b,c)}}{1-z^2},\\
+ X_1&=w-ab,\qquad X_2=z-bc,\qquad X_3=w-cd .
+\end{align*}
+In particular $X_1$ decreases strictly with $X_0$. Indeed the four-ray
+Gram matrix has a kernel vector $v$ of alternating signs, by intersecting
+the diagonals in a planar section of the cone. Differentiation gives
+$v_0v_2\,dw+v_1v_3\,dz=0$. Thus the open interval endpoints map to
+the reversed endpoints of the cyclically shifted problem.
+
+\subsection*{One pentagon}
+Choose five cyclically ordered stars starting with the designated
+pentagon sector. On each side the other face must have an allowed
+pair of endpoint angles. Count modulo rotations, keeping both
+orientations. Intersect the bounds on each side from its two ends.
+At each corner propagate the preceding formula forward and backward
+until no interval changes. Bisect the set of possible cells for the
+first side, repeating until each surviving branch there is a single
+cell. Take the interval hull of the survivors for each crease at
+each vertex. These operations preserve every actual ring.
+
+The mesh consists of the points $j/8192$ in $[-1,1]$ together with
+the exact domain endpoints and all separate open gaps between consecutive
+points. In \texttt{pentagon.py} a point has even index and a gap has odd
+index. All cuts lie in $\mathbb Q(t)$, where
+\[
+ t=\sin60\dg\sin108\dg=\sqrt{3(5+\sqrt5)/32},
+ \qquad t^4-15t^2/16+45/256=0.
+\]
+The radical in $w$ is compared to a cut by first checking signs and
+then squaring. Polynomial arithmetic is rational modulo the displayed
+polynomial. Every required nonzero sign is certified by ball arithmetic
+at the specified real root. An undecided comparison aborts the check.
+An open input endpoint excludes its image if that image is a mesh point.
+
+\subsection*{A possible uncovered vertex}
+Every incident edge ends on a pentagon-bearing vertex. Use the union of
+the available bounds at such ends. For $366$ and $3336$ use the same
+triangle and quadrilateral formulas. For $33333$, if $x=X_i$,
+$y=X_{i+1}$ and $z=X_{i+3}$, projection onto the plane of the two
+successive rays gives
+\[
+ \tfrac14+z=\tfrac12(\tfrac14+y)+\tfrac23 x(\tfrac34-y)
+ +\sqrt{(\tfrac34-\tfrac43x^2)(\tfrac34-\tfrac43y^2)}.
+\]
+The two remaining rays lie on the same side of the plane, fixing the
+sign. For every triple of interval components, test the sign and the
+squared relation by outward interval arithmetic. Keep cyclic lists
+passing all five tests. The implementation in \texttt{exception.py}
+uses closed hulls for this step.
+
+\subsection*{Agreement between faces}
+A label at a vertex consists of the cyclic star and the intervals for
+all its creases, starting with the sector of the current face. An actual
+vertex can take its label from any one incident pentagon, consistently
+rotating that label for all its faces. Other incident pentagons must
+supply compatible labels, meaning identical stars and overlapping
+intervals in every coordinate. The unique uncovered vertex has its own
+labels as above.
+
+On an oriented side with labels $(a,b)$ the reverse side has labels
+$(\rho^{-1}b,\rho a)$ where $\rho$ shifts the starting sector forward.
+The common crease intervals must meet and the other face must admit
+the endpoint angles. A pentagon side must be supported by a pentagon
+row. Delete a side if its reverse is missing or if it cannot occur in
+a cyclic walk around its face. For each pentagon require a cyclic walk
+with compatible labels at all five corners. Delete unsupported pentagon
+rows and repeat the calculation. Each step retains the labels of every
+actual polytope. The final walks for $T,A,Z$ use at most one uncovered
+corner apiece. The program is \texttt{join.py}.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Allowed exception & $P$ & $T$ & $A$ & $Z$\\
+\midrule
+None & 27&5&0&12\\
+$356$ or $3335$ &27&5&0&12\\
+$366$ or $3336$ &0&0&0&0\\
+$33333$ &35&9&12&12\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are counts of angular rows up to rotations, after forgetting
+the intervals. The ordinary pentagon count went from 1,350 to 129
+after the one-pentagon test. The additional 40 rows allowed by a
+covered exception all disappear. The second line thus contains only
+ordinary rows and cannot supply the required exceptional vertex.
+
+For each surviving $Z$ label its short base zero if the opposite
+sectors there are $66$, $36$ or $63$. Otherwise label both legs zero.
+The final test in \texttt{cycles.py} compares every proposed zero with
+every compatible reverse side, retaining the fold intervals in this
+test. There are no disagreements, including on $A$ sides. No remaining
+$Z$ contains the uncovered vertex. Lemma~\ref{match} finishes the proof
+in this case. The driver \texttt{verify.py} reads no polyhedra.
+
+\section*{The other cases}
+The separate proof \emph{Removing all rectangles} gives a single
+ten-rectangle belt, determines its caps and supplies a matching.
+For the third case assume there are no rectangles. The pentagon
+cycle proof excludes $556$ in general. Thus if $3356$ is absent,
+the ordinary stars belong to the six permitted in the local criterion.
+That criterion settles $p=12$. For $p=11$ the exceptional vertex is
+unique. The parity arguments exclude $553$ and $536$, and the note on
+two impossible exceptional links excludes $366$ and $3336$. The notes
+on $33333$ and $5333$ give the two remaining extensions. Throughout
+these arguments folds are exterior angles, supplementary to
+$\delta_i$ above. This proves Theorem~\ref{main}.
+
+\section*{The remaining obstruction}
+The words $3356$ and $3536$ have the same angles with different
+adjacencies. At $3356$ a pentagon borders an obtuse sector and a
+pair of consecutive acute sectors fills the rest of the link.
+In the ordinary argument without $3356$, an edge between a pentagon
+and an obtuse sector forces $566$, and thereby fixes its fold.
+Allowing $3356$ removes that implication. In the other argument
+the spherical quadrilaterals still transfer a given fold uniquely,
+but the pentagonal link at $53333$ can vary after one fold is fixed.
+This is why the two arguments leave precisely a question of
+coexistence. It would suffice to exclude incompatible edge choices
+in this joint case. Excluding either star outright is a stronger
+claim than the contraction requires.
+
+\medskip
+\noindent\textbf{Guide to the accompanying proofs.}
+The two parity arguments and the pentagon cycle are on pages 5--7.
+The geometric criterion is on pages 8--10, with the additional cases
+for eleven pentagons on pages 11--14. The rectangle argument on
+pages 15--20 can be read independently.
+\end{document}

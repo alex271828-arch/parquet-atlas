@@ -1,0 +1,86 @@
+\begin{lemma}
+Suppose a triangle $UAB$ on a pentagon $P$ at $m<y$ has
+$G$ at both ends of its base. If all five sectors at $U$ are
+triangular, the spoke opposite this triangle cannot end at an apex.
+\end{lemma}
+\begin{proof}
+Suppose that spoke ends at an apex $V$. Denote the five triangles
+at $U$ by
+\[
+ UAB,\quad UBW',\quad UW'V,\quad UVW,\quad UWA .
+\]
+Write the folds on $UA,UB,UW',UV,UW$ as $q,r,p',w,p$.
+The preceding middle-crease lemma makes $W,W'$ ordinary.
+At $A$ write the $G$ list $(m,q,c,j,e)$ as before, with
+$c,j<x$ and $e>Y$. At $W$ the two triangles $UWA,UVW$
+are flanked by nonpentagons since the first meets $G$ at $A$
+and the second contains $V$. Thus $W$ is $G$ with folds
+\[
+ (\mu,c,p,z,\nu)
+\]
+starting at its pentagon. Here $p<X$ is middle, and $z$ is
+the fold on $WV$. The face across $WV$ from $UVW$ is a triangle
+$VWI$ by the one-apex trapezoid exclusion. It borders the
+pentagon at $\nu<Y$. Write $\lambda$ for the fold on $VI$.
+Use primes for the other side.
+
+\smallskip
+\noindent\textbf{An $E$ is forced.}
+At $U,V$ split off the two sectors flanking the common fold $w$.
+The cut quadrilaterals have identical sides, and the endpoint folds
+on the new side increase by the same fixed amount. Thus on one
+side, say at $W$, we have $z\le p$ by decreasing transfer, and then
+$\lambda\ge q$. Necessarily $\nu\ge y$. Otherwise $z>30.9$
+so $p>30.9$ and $z(\nu)=K(c,p)>K(0,30)>z(y)$, impossible.
+Here $z(t)$ denotes the mixed diagonal cosine, as distinct from
+the crease $z$.
+
+Suppose $I$ is not $E$. Its star would be $C,H$ or $G$,
+with $\lambda\le\ell(\nu)\le X$ by comparison with the $C$
+transfer. Thus $q\le X$. Since $q\ge k(m)$ and $k(11.3)>42$,
+we get $m>11.3$ and $r\le\ell(m)<52$. For $30\le q\le42$,
+$30\le r\le52$ the five-ray formula at $U$ gives $p>33$.
+Hence $z(\nu)=K(c,p)>K(0,33)>z(28)$, which implies
+$\lambda\le\ell(28)<30<q$. This proves $I$ is $E$.
+
+\smallskip
+\noindent\textbf{A symmetric configuration.}
+The last face at $V$ has acute ends on $VI$, hence is a triangle
+$VII'$ whose base borders a pentagon at $\nu$ by $E$. At $I'$
+the two triangles have both flanks on pentagons, so the star is
+also $E$ and $\nu'=\nu$. Thus $\lambda'=\lambda=q_E(\nu)$.
+Two consecutive equal folds in the apex link imply reflection
+symmetry, so $z=z'$. The two $G$ links at $W,W'$ now agree by
+the pair $\nu,z$, whence $p=p'$. The two cut quadrilaterals
+at $UV$ have equal endpoint folds on their respective new sides.
+Strictly decreasing transfer gives $p=z$, and hence
+$q=r=\lambda$. Moreover $q>X$, since otherwise $p,q,r$ would
+be three consecutive folds at most $X$, one strictly smaller.
+
+The test now has just one parameter $41\le q\le61$.
+Use the same five-ray notation as before. Determine
+\[
+ (p,p,w)=\mathcal L_{60,60,60}(q,q),\qquad
+ (\nu,c,\mu)=\mathcal L_{60,60,108}(p,p),\qquad
+ (m,j,e)=\mathcal L_{60,60,108}(q,c).
+\]
+The condition $q_E(\nu)=q$ together with the previous bounds
+forces $\mu<Y$, $j<13$, $h(\mu,j)>-1/2$.
+Thus the face across $AW$ is a triangle $AWD$, since it has
+acute ends and a pentagon flank $\mu<Y$. At $D$ the pair
+$\mu,j$ forces $G$. Indeed $j<13$ excludes $C$, the strict
+inequality excludes $H$, and $q_E(\mu)>x$ excludes $E$.
+The $G$ list begins with $\mu,j,\beta$, and the same arithmetic
+gives $\beta<20$.
+
+The neighbor across $AD$ has acute ends and flanks $e>Y$
+on $P$ and $\beta<x$ off pentagons. Exactly as in the
+middle-crease lemma it must be triangular with star $G$
+at its third corner and list $(e,\beta,*,*,a)$, where $a\ge y$.
+The interval test gives $a<15.75$, a contradiction.
+
+The file \texttt{opposite\_check.py} verifies the first
+two-variable bound in $67$ rectangles and the final one-variable
+test in $46$ intervals, using the comparisons
+$8.12\le m\le15.753$, $15.75\le\nu\le Y$ and $c\le22$.
+\end{proof}

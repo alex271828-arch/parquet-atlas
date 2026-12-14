@@ -1,0 +1,203 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb}
+\title{The three flexible triangular flanks of the Q27 seven-face patch}
+\author{}
+\begin{document}
+\maketitle
+We give necessary local conditions that exhaust the XXX branch. They use
+face angles, outward normals, and strict convexity at vertices. Write
+$C_n=\cos(\pi-2\pi/n)$, $S_n=\sin(\pi-2\pi/n)$, and
+$L(y)=\sqrt{1-y^2}$. A fold denotes the cosine of the interior dihedral.
+Figure-free notation agrees with the companion note on XFF and XXF.
+At each end of an exceptional flank $X$ the consecutive sectors of the
+old triangle, old pentagon, and three outside faces have lengths
+$T,P,N,M,R=(3,5,3,3,3)$. The $T,P$ fold is the fixed $c$; let $y$
+be the $P,N$ fold, $h$ the $N,M$ fold, and $g$ the $M,R$ fold. Each
+$X$ carries one scalar $y$ in the open interval
+\[
+ I=(\ell,c),\quad \ell=-\sqrt{(65+2\sqrt5)/75},\qquad
+ c=-\sqrt{(5+2\sqrt5)/15}.
+\]
+The three scalars $y_1,y_2,y_3$ are independent until tip, side, or
+cycle compatibility is imposed. We impose no symmetry on the realization.
+
+\section{The pentagon tips}
+Two new faces $N,N'$ lie against the same old pentagon at its tip.
+The possible labels they have there before imposing the link are $3,6$.
+For prescribed folds $y,z\in I$ and labels $a,b$, the cosine of the
+spherical gap remaining after the three sectors $(a,5,b)$ is
+\[
+ G_{ab}=C_5 C_a C_b+S_5(C_a S_bz+S_a C_by)
+             +S_aS_b(-C_5yz+L(y)L(z)).
+\]
+For $(6,6)$ the budget leaves less than $12^\circ$, hence one
+would have the closed trivalent $(6,5,6)$ link, which forces both
+folds equal to the excluded endpoint $c$. For $(3,6)$ put
+$A=C_3=1/2$, $S=S_3=S_6$. Then
+\[
+ \partial_zG_{36}=S_5AS+S^2(-C_5y-L(y)z/L(z))>0
+\]
+because $S_5 A>S|C_5|$ and $y,z<0$. Direct substitution gives
+$G_{36}(c,c)=1/2$ and $\partial_yG_{36}(c,c)=0$; the function
+$G_{36}(y,c)$ is strictly concave. Thus the gap exceeds $60^\circ$,
+whereas the remaining budget below $72^\circ$ permits only one
+$60^\circ$ sector or none. Reversal excludes $(6,3)$.
+Both incident labels consequently equal $3$, and all the panels $N$
+and $R$ have adjacent $3$ corners, so are either $T$ or $Z=(3,3,6,6)$.
+The two partial derivatives of $G_{33}$ are positive by the same
+inequality. The strict upper limit $G_{33}(c,c)=C_5$ shows that a
+single remaining sector must be $6$. A pair must be $(3,3)$; the
+remaining budget is less than $132^\circ$. In particular every tip
+requires $G_{33}\geq-1/2$. At equality the literal single $6$ is
+required, since two $60^\circ$ sectors could reach $120^\circ$ only
+by flattening their intervening edge.
+
+\section{An exact one-dimensional quadrivalent test}
+At a tip with the single $6$, the four sectors make a spherical
+quadrilateral $(3,5,3,6)$. Given $y$, start with the three unit rays
+$r_0,r_1,r_2$ that bound the first two sectors. The next ray is given by
+\begin{align*}
+ t&=r_0\mathbin{\cdot}r_2,\qquad
+ m=\frac{(C_6-t C_3)r_0+(C_3-t C_6)r_2}{1-t^2},\\
+ r_3&=m+\sqrt{\frac{1-\lVert m\rVert^2}{1-t^2}}\,(r_0\times r_2).
+\end{align*}
+The plus sign is forced by convex cyclic order. These four rays give
+$z$ and the two hinges of $N,N'$ against the $6$-sector. The three
+edges of each of $T,Z$ incident to the two old $X$ ends may now be
+tested by their complete endpoint menus. In particular if $M$ has a
+$3$ at each neighboring corner then it is $T$ and its third edge must
+receive the same fold at its two ends. At each of the two $X$ sides of
+the present tip we test this equality whenever the face word forces it.
+The projected ordinate $z(y)$ is decreasing by the two derivatives of
+$G_{33}$. Reflection allows $y\leq z$ without imposing any reflection
+on the remainder of the polyhedron.
+
+For clarity on a coarse interval cut, put $u=(1-3g)/4$. For an $R=T$
+the far ray-gap cosines at labels $(3,3),(3,6),(6,6)$ are respectively
+\[
+  1-2u^2,\qquad \tfrac12+u-2u^2,\qquad \tfrac12+2u-2u^2 .
+\]
+For $R=Z$ they are $-u$ and $1/2-u$ at far labels $3,6$. If
+$u\geq\sin84^\circ$ then the first gap is at least $168^\circ$; even
+that endpoint would require two sectors $60^\circ,108^\circ$ separated
+by a flat fold. The mixed triangle gap and the trapezoid $6$ gap are
+larger than the permitted single $108^\circ$, while the triangle
+$(6,6)$ gap is positive with budget below $60^\circ$. The trapezoid
+$3$ gap exceeds $168^\circ$. All endpoints of this cut are thus covered.
+
+Two interval traversals on the closed dyadic hull of $I$ exclude all
+possible ordinates. One obtains $(g,h)$ from the four-ray Gram
+polynomial of the XFF note. The second reconstructs them from the
+original spherical rays. Both have empty frontiers. This excludes any
+XXX case containing even one quadrivalent pentagon tip.
+
+\section{The remaining quintivalent tip}
+At each tip the two missing sectors now have label $3$ and belong
+to two faces $K,K'$. At a far corner of a triangular or trapezoidal
+panel the known sectors and hinges leave at most $\pi$ of angle
+budget in all uses made below. Intersections with the admissible
+single sectors and all ordered pairs of sectors below this bound give
+a finite menu of pairs (outside label, outside fold). A gap filled by
+zero sectors is also retained whenever possible. All strict
+convexity comparisons in the computation use outward enclosures;
+a comparison which fails to separate a possible value retains it.
+
+For ordinary values of $y$, every $M$ corner at $R$ is $3$. For a
+far $6$ on $R$ the budget admits at most one missing sector. Substituting
+the five explicit gap polynomials from the preceding section and
+isolating their real roots leaves just one attainable exception, with
+$u$ the unique root in $((1+\sqrt5)/4,1)$ of
+\[
+ 16u^4-16u^3+2u-1=0.
+\]
+Here $y\simeq-.91835255$; the sole exceptional panel is a true triangle
+with complementary far labels $6,3$ and one missing pentagon. Cells
+containing that ordinate can conservatively return the entire domain
+as their neighbor image. The maximum of a feasible triple cannot itself
+be that small, by $G_{33}(y,y)<-1/2$ there.
+
+For each remaining ordinate $y$, enumerate possible $N$-to-$K$ folds
+and the other incident face label. On $Z$ the incidences at both
+far endpoints must agree on its opposite edge. On $T$ with far $M$
+corner $6$ the known $6,3$ sectors already give a finite link menu.
+On $T$ with $M$ corner $3$, the third edge of $M$ inherits its hinge
+from $R$; adjoining this edge to $M,N$ gives the needed finite menu.
+Reading the tip backwards, these possibilities give all neighboring
+ordinates $z$ for $(N,P,N',K',K)$. Choices where a denominator or
+square-root comparison is undecided are retained with outward bounds.
+Let $Y$ be an interval enclosing the maximum of the three ordinates.
+The two smaller ordinates lie among the computed images of $Y$, may
+be equal, and must each admit the other two as neighbors. The maximum
+algorithm applies these three mutual tests on intervals; splitting
+replaces a closed dyadic parent by its two closed children.
+
+\section{Correlated choices and possible identifications}
+The two ends of one $R$ use one actual panel and one of its complete
+spherical choices. Number those choices on each of the three $X$'s.
+For neighboring flanks put an arrow between two choices if the two
+outside $N$ panels can serve that pentagon tip. A feasible closure
+requires a three-cycle in these relations. At every mandatory
+triangular $M$, the folds computed from $N$ and $R$ for its third
+edge must coincide. This test does not assume that the three $R$'s
+or the six $N$'s are globally distinct; ignoring possible additional
+identifications only enlarges the relation.
+
+There is a further local test at the remote endpoint $W$ of the edge
+$KK'$. At the old pentagon tip the hinge of $K,K'$ is already known.
+The $N$-panel menu gives the adjacent label of $K$ at its first remote
+corner, together with the face label and hinge across $K$'s following
+side. Walk each admissible cyclic word of $K$ from that corner toward
+$W$. At each intervening corner try all compatible neighboring labels
+and all possible links. If less than $\pi$ is known, retaining a fully
+unconstrained state suffices. Repeat the same walk on $K'$. The two
+walks must now fit $W$. If both outside faces $U,U'$ are determined,
+the known fan has sectors $U,K,K',U'$. When $U=U'$, also test the
+closed three-sector fan $U,K,K'$ and its last hinge. These are all
+possible local repetitions: $K,K'$ are distinct sectors of the strict
+link at the old tip; $U=K'$ would make the distinct facets $K,K'$
+share their common side and an additional consecutive, noncollinear
+side of $K$. The same argument excludes $U'=K$. Additional remote
+coincidences are allowed. This deals with polygonal faces of all
+admissible lengths: only the cyclic angles and necessary hinges have
+entered the calculation.
+
+\section{Reproduction}
+The two quadrivalent certificates leave zero undecided intervals. The separate
+all-equal $y$ control already gives no surviving rim (without assuming
+symmetric choices of exterior words). Its stronger version excludes
+even a single equal pair at a quintivalent tip. For the full
+three-variable test, the scalar certificate records excluded and
+unresolved dyadic leaves. Sorting the leaves verifies a partition of
+the entire interval without gaps. The final checks use each surviving
+three-coordinate box, treating the two smaller coordinates independently.
+Software implementing these checks is in the research directory, under
+the prefix \texttt{parquet\_sixty\_q27\_xxx\_}. The final 192-bit run partitions the entire maximum-ordinate interval into
+703 leaves, with no undecided leaf. Tip-gap tests exclude 4 leaves;
+absence of a smaller neighbor excludes 87; incompatible smaller
+neighbors exclude 140; mutual neighbor conditions exclude 461; and
+correlation through $R$ and $K,K'$ excludes the remaining 11.
+Consequently XXX has no reduced angular core, hence no parquet polyhedron.
+
+An additional control reconstructs the original spherical rays and permits
+any pair of third-edge labels on $M$. At $W$ it uses the three spherical
+cosine laws for the possible identification $U=U'$ and the general
+four-sector spherical chain test when these faces are distinct. Ten of the
+11 difficult boxes are excluded without further subdivision. Independent
+subdivision of all three coordinate intervals excludes the eleventh. The
+two remaining parent intervals in the depth-16 maximum frontier are
+eliminated by their six scalar child leaves. The corresponding source
+filenames end in \texttt{scalar\_cycle.py}, \texttt{shared\_tip.py},
+\texttt{remote\_control.py}, and \texttt{quadrivalent\_curve.py}.
+
+A replay at 288-bit precision verifies the exclusion reason on each of
+the 703 intervals. Starting instead from 256 equal subintervals gives
+a second full partition with 828 leaves at 224-bit precision.
+An independent implementation propagates the link rays in Cartesian
+coordinates. Its primary cover excludes 1,575 maximum-ordinate
+intervals and leaves one. Subdividing the first neighbor range for
+that interval into 512 pieces rules out each by the common outer
+vertex of the two panels, with the third ordinate unrestricted.
+The Cartesian implementation also retains all 700 tested subchains
+from the realized mixed core with a $20$-gon.
+
+\end{document}

@@ -1,0 +1,98 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,margin=.88in]{geometry}
+\usepackage{amssymb,booktabs,tikz}
+\usepackage{hyperref}
+\definecolor{INK}{HTML}{174B65}
+\definecolor{WARM}{HTML}{A34520}
+\definecolor{TEAL}{HTML}{267A7C}
+\definecolor{GOLD}{HTML}{E3AC51}
+\hypersetup{colorlinks=true,allcolors=INK,pdftitle={Eight pentagons force equality in pass Z}}
+\newtheorem{lemma}{Lemma}
+\newtheorem*{theorem}{Theorem (Conjecture I)}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{\color{INK}#1.}\quad}
+\title[Eight pentagons in pass $Z$]{\color{INK}Eight pentagons force equality in pass $Z$\\
+\large A curvature argument with a sharp threshold}
+\date{}
+\begin{document}
+\maketitle
+\raggedbottom
+\emergencystretch=1.3em
+\noindent
+Let $Q$ be a convex three-dimensional polytope whose maximal facets
+have cyclic angle words
+\[
+            333,\qquad P=55555,\qquad A=3636,\qquad Z=3366,
+\]
+including at least one $Z$. Here $3,5,6$ mean $60,108,120$ degrees.
+Thus rectangles are excluded. All lengths are free subject to
+realizability. Let $p$ count the pentagons and $u$ the vertices with
+five acute sectors, called \emph{apices}. Any face with a $60$ degree
+corner can supply such a sector.
+
+\begin{theorem}
+If $p\ge8$, then $p+u=12$. There exists a polytope on this alphabet
+with $p=7$ and $u=0$.
+\end{theorem}
+
+\head{The curvature budget}
+At a vertex incident to $j$ pentagons the defect is $12j+60k$
+degrees. The integer $k$ is nonnegative by congruence and positivity,
+since $j\le3$. We call $k$ its \emph{cost}. Summing the defects gives
+\[
+          720=60p+60\sum_v k_v,\qquad
+          \boxed{\ \sum_v k_v=12-p\le4\ }\quad(p\ge8).
+\]
+The list below follows by summing the sectors, allowing cyclic shifts
+and reversal. At a trivalent vertex $336$ violates the strict triangle
+inequality of the spherical link.
+\[
+\begin{array}{c|l|l}
+\toprule
+ k& \text{On pentagons}&\text{Off pentagons}\\
+\midrule
+0 & 555,\ 556,\ B=566,\ C=5363,\ D=5353 & \\
+  & E=5533,\ H=5633,\ G=53333 &\\
+1 & 553,\ 536,\ 5333 & 366,\ F=3336,\ 33333\\
+2 & 533 &3333\\
+3 & &333\\
+\bottomrule
+\end{array}
+\]
+
+\head{Proof strategy}
+Call the zero-cost corners ordinary. We must show that every unit
+of cost is spent at an apex. First remove $533$ and $536$. On
+edges with exactly one pentagon we then exclude a very small fold
+by locating the vertices it would require off the pentagons.
+This forces the large folds into cycles. A closed cycle must return
+both its tangent and its pentagon normal to their starting directions.
+Only two words survive that test, and neither fits the adjacent
+faces. This removes $553$ and $5333$. Finally, with all pentagon
+corners ordinary, the remaining off-pentagon configurations require
+too many vertices or incompatible folds. A separate construction
+proves sharpness.
+\newpage
+\input{links}
+\newpage
+\input{high}
+\input{alpha}
+\input{small}
+\input{triangle}
+\input{bases}
+\input{endpoints}
+\input{cycles}
+\input{last}
+\newpage
+\input{pure}
+\head{Conclusion of the proof}
+The only vertices of positive cost are now the apices, each of
+cost one. Hence $u=12-p$, as asserted. All arguments used the
+original convex realization, without selecting a representative
+of any polygonal type.
+\newpage
+\input{sharp}
+\newpage
+\input{pentagons}
+\newpage
+\input{end}
+\end{document}

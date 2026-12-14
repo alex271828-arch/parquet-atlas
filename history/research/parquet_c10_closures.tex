@@ -1,0 +1,146 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,left=.94in,right=.94in,top=.82in,bottom=.78in]{geometry}
+\usepackage{booktabs,amssymb,microtype,xcolor}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\definecolor{ink}{HTML}{184953}
+\newcommand{\head}[1]{{\small\sffamily\bfseries\color{ink} PARQUET POLYHEDRA\quad PASS 10}\par
+{\Large\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\subhead}[1]{\par\medskip{\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\C}[1]{C_{#1}}
+\begin{document}
+\head{The 49,235 closed types with an equiangular decagon}
+Let $\C n=n^n$. Following passes $B,20,16,12$, take the six constant face
+words $\C3,\C4,\C5,\C6,\C8,\C{10}$ and the two mixed words
+$Z=(3,3,6,6)$ and $A=(3,6,3,6)$. Require at least one $\C{10}$.
+With reflections identified, the 36 surviving belts give
+\textbf{49,235 distinct nonfamily types}. The four standard types in this
+budget are the decagonal prism and antiprism and the singly and doubly
+clipped pentagonal antiprisms. Including them gives 49,239.
+
+\subhead{A disjoint construction catalogue}
+\begin{center}
+\begin{tabular}{@{}lr@{}}\toprule
+Construction class&Unmarked types\\\midrule
+Ordinary decorated dodecahedron&48,488\\
+One, two, or three modified centers&$65+22+9=96$\\
+Five-block belts on $P,V$&181\\
+Uniform belts $(3,3,3)$, $(3,4)$ and $(4,4)$&$10+2+27=39$\\
+Remaining types with a cut pentagonal cupola&431\\\midrule
+Total&49,235\\\bottomrule
+\end{tabular}
+\end{center}
+The first two rows share a host. Start with a truncated dodecahedron.
+Choose shallow rectangular bevels on original edges and allow selected
+original decagonal panels to collapse to pentagons. Each collapsed panel
+requires all five boundary edges beveled. At an old vertex with $k$
+incident bevels and $d$ incident collapsed panels, its new face has
+$3+k-d$ sides. Discard $k-d=2$, which produces the retired word $B$.
+Whole or cut pentagonal cupolas can occupy mutually nonadjacent original
+panels with no boundary bevels and no adjacent collapsed panel.
+
+A collapsed panel whose five neighbors have also collapsed is the crown
+of a removable cupola. Replace its disk by the basal decagon or put back
+a whole or cut cupola in the other orientation. Modified centers must
+have disjoint disks. Three are possible only on the fully collapsed host.
+The full host symmetry group has order 120. The census checks resulting
+unmarked maps across recipes and retains only those bearing a decagon.
+
+Outside that construction sit \textbf{220} types in the third and fourth
+rows. The final 431 are obtained by attaching one cut pentagonal cupola to
+one of those 220 types or to the singly clipped pentagonal antiprism.
+The catalogue records a parent, seat and orientation for each. The bodies
+in this last row carry only the belt $Y^5$ on their decagons.
+
+\subhead{Verifying the union}
+The canonical description labels a directed edge by the angle at its
+origin in its incident face. Successors are the next edge of that face
+and the opposite directed edge. Take the least traversal code over all
+possible roots and both orientations. The code retains every
+corner angle and forgets the seed face. Reading the belt of every
+decagon back from each positive map verifies the multiplicities on page 2.
+A mixed $Z$ or $A$ of any of the permitted lengths is parquet:
+clip sufficiently small equilateral triangles from its two acute tips,
+leaving an equiangular hexagon. Each constant face is itself an
+equiangular tile.
+
+\newpage\head{Counts for each belt}
+An entry $(a,b,\ldots)$ lists the exterior sectors at one corner of the
+marked decagon. Neighboring entries advance one corner. Define
+\[
+\begin{aligned}
+P&=(3,5)(5,3),&V&=(6,3)(3,6),\\
+X&=(3,10)(10,3),&Y&=(6,4)(4,6),&S&=(3,4,3)(3,4,3).
+\end{aligned}
+\]
+Each five-letter word is taken cyclically up to reversal. In a uniform
+two-sector belt the unequal pairs alternate in orientation. Each entry
+below counts distinct unmarked types admitting that belt.
+
+\begin{center}
+\input{parquet_c10_closure_table.tex}
+\end{center}
+The four uniform belts give 79 types. The eight $P,V$ belts give 181,
+the eight $X,Y$ belts give 47,442, and the sixteen belts involving $S$
+give 43,442. For example, 41,871 types occur on both an $X,Y$ belt and
+a belt containing $S$ while appearing in neither of the first two families. One
+additional type appears in the uniform, $X,Y$ and $S$ families.
+Each of the forty types on $(4,5)$ occurs among the dodecahedral constructions.
+
+Adding the 36 individual entries counts 332,934 pairs consisting of a
+type and a distinct belt word on it. Counting every decagonal facet in
+one copy of each type gives 540,007. Forgetting the marked facet gives
+the stated 49,235. There are 650 types with exactly one decagon and
+17,434 with twelve, the maximum.
+
+\newpage\head{Exhausting the five-block families}
+\subhead{The trivalent pentagon and hexagon blocks}
+At a trivalent seed corner its three angles fix the face planes. Walk
+around the decagon, assign whole cyclic words, and check each exposed
+vertex link. For the seven nonuniform or all-$V$ rows there are 594
+first layers in total. At an exposed edge with finitely many admissible
+hinges, attach each allowed whole face and test both ends, or identify
+a previously exposed face when its supporting plane and edge rays agree.
+The $\C{10}$ side lengths are variables throughout. Every realized
+completion supplies a branch at each chosen edge. Two orders of gluing
+give the same terminal marked maps and leave no free boundary. Testing
+shared positive lengths and strict supports, and adding the
+previously exhausted all-$P$ case, gives the eight counts on page 2.
+Only two of these 181 types have a second decagon; its belt is $Y^5$.
+
+\subhead{The large family on $X,Y,S$}
+A locally classified trapezoid can be used wherever it occurs in a
+partial map. The reusable certificate covers every $Z$ with a trivalent
+corner and maximum degree four. Read the complete maps from that certificate
+on the current face budget, retaining each of their physical decagon belts.
+The pass order is still by decagon size. To apply this test before the
+link is complete, bound the final degree by filling every missing sector
+with the minimum angle $60^\circ$, subject to positive curvature.
+
+A second reduction handles a shared edge of two decagons with an
+equilateral triangular tip at each end. Shallowly bevel that edge
+symmetrically in the two decagonal support planes. The fold determined by
+$(3,10,10)$ is the same at both ends. In each tip the cut removes a small
+equilateral triangle: the two setbacks are equal by reflection of the
+two $144^\circ$ faces in their angle bisector. The new face is a rectangle
+and each tip becomes $Z$. Both new obtuse vertices are trivalent. Its
+two untouched acute vertices each lie on a decagon, where a fifth sector
+would violate positive curvature. This proves applicability of the
+trapezoid certificate on every sufficiently shallow bevel. Inverting
+this step enumerates rectangles bordered on opposite sides by decagons
+and on the other two by short $Z$ bases. The thirteen candidates beyond
+the re-rooted census all have independent strict metric witnesses.
+
+The 24 belts on $X,Y,S$ give 320 first layers. A fixed-fold walk using
+these two reductions visits 484 partial maps. It stops at 256
+trapezoid reductions and 33 two-triangle reductions. There is one
+direct terminal, the truncated icosidodecahedron, and a single
+continuous boundary, layer 91.1 of $Y^5$. The other dead ends have an
+invalid partial surface or an empty edge menu. Reversing edge priority visits 508 partial maps and gives the same direct
+terminal and the same exceptional first layer. No facet-count cutoff is used. The planar excision on page 4 exhausts the continuous boundary.
+
+\newpage\head{The last rim and its inverse}
+\input{parquet_c10_xys_caps.tex}
+
+\newpage\head{The three-triangle belt and the unmarked union}
+\input{parquet_c10_antiprism.tex}
+\end{document}

@@ -1,0 +1,132 @@
+\section*{A single short base with trivalent ends}
+
+\noindent\textbf{Lemma.}
+If the only rectangle has just one marked side, neither end
+of that side can be $466$.
+
+\begin{proof}
+Both ends would be $466$ by the marked-side comparison.
+The two rows of the collar test have stars $4353,4353$
+or $43333,43333$ at the other corners.
+Write the rectangle as $ABB'A'$ and the marked trapezoid as
+$AA'U'U$. Its neighbor on $AB$ is the quadrangle $ABJU$,
+obtuse at $A$, acute at $B$. The vertices $U,J$ are off the
+rectangle by proper intersection. Use primes for the other
+flank. The two $466$ links give folds
+\[
+  \lambda_0=\arccos(1/\sqrt3)\quad\text{on }AB,A'B',AA',
+ \qquad \alpha=\arccos(1/3)\quad\text{on }AU,A'U'.
+\]
+We use $Q$ as in the strip lemma and $X,Y,k,\ell$ as in
+the long-base argument. See \texttt{one\_trivalent.py} for
+the numerical inequalities.
+
+\subsection*{The two vertices on the long base}
+If $UU'$ borders a pentagon, that pentagon is ordinary.
+It cannot pass through $B$, since it already contains $U$,
+opposite $B$ on the same quadrangle, and similarly for $B'$.
+Thus a mixed $UU'$ has fold above $8.12$ by
+\emph{The short pentagon arguments}.
+
+If the flank $ABJU$ is a trapezoid, $U$ has a $3|6$ crease at
+$\alpha$. At an ordinary vertex the only possibilities are
+$C=5363$ and $H=5336$. The latter gives a negative transfer
+$Q^-_{3653}(\alpha)$. The former puts $UU'$ on a pentagon
+at $Q^-_{3635}(\alpha)<6$. Hence the flank is a parallelogram.
+
+Now the two sectors at $AU$ in the link of $U$ are acute.
+A mixed $UJ$ has fold at least $Y$ because of the obtuse sector
+at $J$. At $E=5335$ both mixed folds would be
+$Q_{3355}(\alpha)<17$. At $H$ or $G=53333$, the crease
+$\alpha$ must adjoin a mixed side on one of its acute sectors,
+since the middle crease at $G$ is below $X$. But for a mixed
+fold $a>8.12$ such a crease is at most $\ell(8.12)<\alpha$
+by the ordinary link bounds, including the bound below $22$
+at $G$ for $a\ge Y$. This proves that $U,U'$ are both apices.
+
+\subsection*{From the flank to its next triangle}
+Write $q,z$ for the folds on $BJ,JU$ respectively.
+The link at $J$ contains the obtuse flank sector and $JU$
+is off pentagons.
+\begin{itemize}
+\item For $4353$ we have $44<q=Q_{4353}(\lambda_0)<45$ on
+a pentagon. Thus $J$ is $H$, since $566,556$ have other
+mixed folds. At $J$ the face across $JU$ is acute with
+its next side on that pentagon. The corresponding folds are
+\[
+            24<z=Q_{5633}(q)<25,\qquad
+            19<t=Q^-_{5633}(q)<20 .
+\]
+\item For $43333$ both $BJ$ and $JU$ are off pentagons, forcing
+$C$ at $J$. The link at $B$ gives $h_R(\lambda_0,q)<0$
+by the strip lemma, whence $q<40$ by the value at $40$
+and monotonicity up to the realized fold. Here
+\[
+ q=Q_{3635}(z),\qquad t=Q^-_{3635}(z).
+\]
+Since $Q_{3635}(22)>40$, we obtain $z>22$ and
+$t<Q^-_{3635}(22)<Y$. Again $t$ is on a pentagon adjacent
+to the acute sector across $JU$.
+\end{itemize}
+In either case the face across $JU$ is the triangle $JUL$.
+Indeed it is acute at $U,J$, and the other end $L$ of the
+mixed side at $t<Y$ is acute as well. That endpoint cannot
+be on the rectangle. In the first case its pentagon already
+touches the rectangle only at $B$, which is opposite $U$ on
+the parallelogram. In the second case no rectangle vertex
+meets a pentagon.
+
+At $U$ write the five folds in order as $\alpha,z,p,m,a$,
+where $p$ is on $UL$ and $a$ on $UU'$. For the $4353$ case
+put $D=\arccos K(\alpha,z)$ and use $\phi$ from the ordinary
+triangle tip argument. Splitting along this diagonal gives
+\[
+      48<p=180-\phi(60,D,90)-\phi(60,D,60)<49,
+\]
+since $Z_3(\alpha)=0$. Yet at $L$ the crease $UL$ is off
+pentagons, so $p\le\ell(t)<37$ at $C,H,G$ or
+$p=Q_{5335}(t)>60$ at $E$. This excludes the first row.
+
+\subsection*{Across the long base in the $43333$ case}
+The two links at $B,B'$ agree by their folds $\lambda_0$
+and the common fold on $BB'$. Hence $q,z$ agree on the two
+flanks, and so do the links at $U,U'$ by $\alpha,z$.
+We have
+\[
+ Z_3(m)=K(\alpha,z)=(-\cos z+\sqrt2\sin z)/2,\qquad
+                         m>53,\quad m>z .
+\]
+Indeed $22<z<94$ and $K(\alpha,22)>Z_3(53)$.
+The difference $4(K(\alpha,z)-Z_3(z))$ is
+$\cos z-1+2\sqrt2\sin z>0$ on this range.
+
+If the face across $UU'$ is a trapezoid, let $O$ be the other
+end of its leg from $U$. This obtuse corner cannot be $B,B'$
+and the two trapezoids already share $UU'$, excluding $A,A'$.
+At $O$ the leg has fold $m>53$
+off pentagons, forcing $C$, since at $566,H$ such a crease
+against a $6$ is at most $X$. The face across $UO$ thus
+has two acute ends and a mixed side from $O$ at
+$Q^-_{3635}(m)<Y$. Hence it is the triangle $UOL$.
+At $L$ the two triangles sharing $UL$ have their other sides
+on pentagons, giving $E$. The mixed folds must agree,
+$Q^-_{3635}(z)=Q^-_{3635}(m)$, contrary to $m>z$.
+
+Finally let the face across $UU'$ be a triangle of tip $O$.
+This tip is off the rectangle, as $U,B$ and $U',B'$ are opposite
+on parallelograms. It receives consecutive folds $m,m$ off
+pentagons. At $H,G$ one of these would be below $X$.
+Thus $O$ is an apex, which implies $m<\alpha$. Indeed strict
+support gives $\partial_1 K(m,m)>0$ by the oriented volume
+of the first two and last rays of this three-sector chain.
+Thus $1+3\cos m>0$. Also $K(m,m)<1/2+Z_3(m)$ by the
+end-sector comparison, so $(5-9\cos^2m)/8<1/2$.
+Together these give the claim.
+
+Compare the link at $U$ with its reversal
+$m,p,z,\alpha,a$. Since $\alpha>m$, Cauchy's four sign
+changes require $p>z$. But the face across $UO$ has three
+acute corners at $U,O,L$ if $L$ is $E$, giving a pentagon
+through $O$. This excludes $E$. Thus at $L$ we have
+$p\le\ell(t)=z$, the final contradiction.
+\end{proof}

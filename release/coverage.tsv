@@ -1,0 +1,441 @@
+proposed_path	scope	snapshot_status	reference
+proof/Dockerfile	Start	planned	proof/README.md
+proof/README.md	Start	snapshot version	proof/README.md
+proof/angular.py	Common	planned	proof/README.md
+proof/belts.py	Common	planned	proof/README.md
+proof/bounds.py	Bounds	planned	proof/README.md
+proof/check.py	Check	snapshot version	proof/check.py
+proof/early.py	01-16	planned	proof/README.md
+proof/families.py	Families	planned	proof/README.md
+proof/five.py	24-28	planned	proof/README.md
+proof/formats.md	Start	snapshot version	proof/formats.md
+proof/geometry.py	Common	planned	proof/README.md
+proof/input/five-order.txt	24-28	present	proof/input/five-order.txt
+proof/input/lemmas.tsv	Start	planned	proof/README.md
+proof/input/order.tsv	Start	present	proof/input/order.tsv
+proof/input/standards.json	Start	present	proof/input/standards.json
+proof/input/words.tsv	Start	present	proof/input/words.tsv
+proof/large.py	18-23	planned	proof/README.md
+proof/maps.py	Common	planned	proof/README.md
+proof/pass_b.py	17-B	planned	proof/README.md
+proof/reconcile.py	Reconcile	planned	proof/README.md
+proof/reduction.py	Common	planned	proof/README.md
+proof/requirements.lock	Start	snapshot version	proof/requirements.lock
+proof/run.py	Start	planned	proof/README.md
+proof/tasks.toml	Start	planned	proof/README.md
+proof/tests/cases.json	Check	planned	proof/README.md
+proof/tests/corruptions.json	Check	planned	proof/README.md
+proof/tests/independence.json	Check	planned	proof/README.md
+proof/tests/invariance.json	Check	planned	proof/README.md
+proof/tests/pentagon.json	Check	planned	proof/README.md
+proof/worker/CMakeLists.txt	Worker	planned	proof/README.md
+proof/worker/balance.hpp	Worker	planned	proof/README.md
+proof/worker/domains.hpp	Worker	planned	proof/README.md
+proof/worker/rim.hpp	Worker	planned	proof/README.md
+proof/worker/worker.cpp	Worker	planned	proof/README.md
+results/01-F/receipt.json	01-F	future output	results/README.md
+results/01-F/types.jsonl.gz	01-F	future output	results/README.md
+results/02-J30/receipt.json	02-J30	future output	results/README.md
+results/02-J30/types.jsonl.gz	02-J30	future output	results/README.md
+results/03-O/receipt.json	03-O	future output	results/README.md
+results/03-O/types.jsonl.gz	03-O	future output	results/README.md
+results/04-H/receipt.json	04-H	future output	results/README.md
+results/04-H/types.jsonl.gz	04-H	future output	results/README.md
+results/05-Hp/receipt.json	05-Hp	future output	results/README.md
+results/05-Hp/types.jsonl.gz	05-Hp	future output	results/README.md
+results/06-mixed11/receipt.json	06-mixed11	future output	results/README.md
+results/06-mixed11/types.jsonl.gz	06-mixed11	future output	results/README.md
+results/07-mixed8/receipt.json	07-mixed8	future output	results/README.md
+results/07-mixed8/types.jsonl.gz	07-mixed8	future output	results/README.md
+results/08-D/receipt.json	08-D	future output	results/README.md
+results/08-D/types.jsonl.gz	08-D	future output	results/README.md
+results/09-E/receipt.json	09-E	future output	results/README.md
+results/09-E/types.jsonl.gz	09-E	future output	results/README.md
+results/10-N/receipt.json	10-N	future output	results/README.md
+results/10-N/types.jsonl.gz	10-N	future output	results/README.md
+results/11-right8/receipt.json	11-right8	future output	results/README.md
+results/11-right8/types.jsonl.gz	11-right8	future output	results/README.md
+results/12-house/receipt.json	12-house	future output	results/README.md
+results/12-house/types.jsonl.gz	12-house	future output	results/README.md
+results/13-K/receipt.json	13-K	future output	results/README.md
+results/13-K/types.jsonl.gz	13-K	future output	results/README.md
+results/14-G/receipt.json	14-G	future output	results/README.md
+results/14-G/types.jsonl.gz	14-G	future output	results/README.md
+results/15-S/receipt.json	15-S	future output	results/README.md
+results/15-S/types.jsonl.gz	15-S	future output	results/README.md
+results/16-W/receipt.json	16-W	future output	results/README.md
+results/16-W/types.jsonl.gz	16-W	future output	results/README.md
+results/17-B/bases.json.gz	17-B	previous run	results/17-B/bases.json.gz
+results/17-B/blocks.jsonl.gz	17-B	future output	results/README.md
+results/17-B/cores.json.gz	17-B	previous run	results/17-B/cores.json.gz
+results/17-B/counts.tsv	17-B	previous run	results/17-B/counts.tsv
+results/17-B/paired-parent.tsv	17-B	future output	results/README.md
+results/17-B/paired.json.gz	17-B	previous run	results/17-B/paired.json.gz
+results/17-B/parent.tsv	17-B	previous run	results/17-B/parent.tsv
+results/17-B/receipt.json	17-B	future output	results/README.md
+results/17-B/total.json	17-B	previous run	results/17-B/total.json
+results/18-C20/receipt.json	18-C20	future output	results/README.md
+results/18-C20/types.jsonl.gz	18-C20	future output	results/README.md
+results/19-C16/receipt.json	19-C16	future output	results/README.md
+results/19-C16/types.jsonl.gz	19-C16	future output	results/README.md
+results/20-C12/receipt.json	20-C12	future output	results/README.md
+results/20-C12/types.jsonl.gz	20-C12	future output	results/README.md
+results/21-C10/receipt.json	21-C10	future output	results/README.md
+results/21-C10/types.jsonl.gz	21-C10	previous run	results/21-C10/types.jsonl.gz
+results/22-C8/receipt.json	22-C8	future output	results/README.md
+results/22-C8/types.jsonl.gz	22-C8	previous run	results/22-C8/types.jsonl.gz
+results/23-C6/receipt.json	23-C6	future output	results/README.md
+results/23-C6/types.jsonl.gz	23-C6	previous run	results/23-C6/types.jsonl.gz
+results/24-Z/receipt.json	24-Z	future output	results/README.md
+results/24-Z/types.jsonl.gz	24-Z	future output	results/README.md
+results/25-C5/receipt.json	25-C5	future output	results/README.md
+results/25-C5/types.jsonl.gz	25-C5	future output	results/README.md
+results/26-A/receipt.json	26-A	future output	results/README.md
+results/26-A/types.jsonl.gz	26-A	future output	results/README.md
+results/27-C4/receipt.json	27-C4	future output	results/README.md
+results/27-C4/types.jsonl.gz	27-C4	future output	results/README.md
+results/28-C3/receipt.json	28-C3	future output	results/README.md
+results/28-C3/types.jsonl.gz	28-C3	future output	results/README.md
+results/five/ancestry.tsv	24-28	previous run	results/five/ancestry.tsv
+results/five/base-families.tsv	24-28	previous run	results/five/base-families.tsv
+results/five/bases.json.gz	24-28	previous run	results/five/bases.json.gz
+results/five/cores.json.gz	24-28	previous run	results/five/cores.json.gz
+results/five/families.json	24-28	previous run	results/five/families.json
+results/five/types.json.gz	24-28	previous run	results/five/types.json.gz
+results/tables/addresses.tsv.gz	Reconcile	future output	results/README.md
+results/tables/ancestry.tsv.gz	Reconcile	future output	results/README.md
+results/tables/classical.tsv	Reconcile	future output	results/README.md
+results/tables/families.csv	Reconcile	previous run	results/tables/families.csv
+results/tables/finite.json	Reconcile	future output	results/README.md
+results/tables/graph-shapes.csv	Reconcile	previous run	results/tables/graph-shapes.csv
+results/tables/later-map-ids.csv	Reconcile	previous run	results/tables/later-map-ids.csv
+results/tables/ordinary-cores.csv	Reconcile	previous run	results/tables/ordinary-cores.csv
+results/tables/overlaps.tsv.gz	Reconcile	future output	results/README.md
+results/tables/pass-matrix.csv	Reconcile	previous run	results/tables/pass-matrix.csv
+results/tables/pass-words.csv	Reconcile	previous run	results/tables/pass-words.csv
+results/tables/standards.tsv	Reconcile	future output	results/README.md
+results/tables/subdivisions.csv	Reconcile	previous run	results/tables/subdivisions.csv
+evidence/01-F/coverage.jsonl.gz	01-F	future output	evidence/README.md
+evidence/01-F/markings.tsv.gz	01-F	future output	evidence/README.md
+evidence/01-F/witnesses.jsonl.gz	01-F	future output	evidence/README.md
+evidence/02-J30/coverage.jsonl.gz	02-J30	future output	evidence/README.md
+evidence/02-J30/markings.tsv.gz	02-J30	future output	evidence/README.md
+evidence/02-J30/witnesses.jsonl.gz	02-J30	future output	evidence/README.md
+evidence/03-O/coverage.jsonl.gz	03-O	future output	evidence/README.md
+evidence/03-O/markings.tsv.gz	03-O	future output	evidence/README.md
+evidence/03-O/witnesses.jsonl.gz	03-O	future output	evidence/README.md
+evidence/04-H/coverage.jsonl.gz	04-H	future output	evidence/README.md
+evidence/04-H/markings.tsv.gz	04-H	future output	evidence/README.md
+evidence/04-H/witnesses.jsonl.gz	04-H	future output	evidence/README.md
+evidence/05-Hp/coverage.jsonl.gz	05-Hp	future output	evidence/README.md
+evidence/05-Hp/markings.tsv.gz	05-Hp	future output	evidence/README.md
+evidence/05-Hp/witnesses.jsonl.gz	05-Hp	future output	evidence/README.md
+evidence/06-mixed11/coverage.jsonl.gz	06-mixed11	future output	evidence/README.md
+evidence/06-mixed11/markings.tsv.gz	06-mixed11	future output	evidence/README.md
+evidence/06-mixed11/witnesses.jsonl.gz	06-mixed11	future output	evidence/README.md
+evidence/07-mixed8/coverage.jsonl.gz	07-mixed8	future output	evidence/README.md
+evidence/07-mixed8/markings.tsv.gz	07-mixed8	future output	evidence/README.md
+evidence/07-mixed8/witnesses.jsonl.gz	07-mixed8	future output	evidence/README.md
+evidence/08-D/coverage.jsonl.gz	08-D	future output	evidence/README.md
+evidence/08-D/markings.tsv.gz	08-D	future output	evidence/README.md
+evidence/08-D/witnesses.jsonl.gz	08-D	future output	evidence/README.md
+evidence/09-E/coverage.jsonl.gz	09-E	future output	evidence/README.md
+evidence/09-E/markings.tsv.gz	09-E	future output	evidence/README.md
+evidence/09-E/witnesses.jsonl.gz	09-E	future output	evidence/README.md
+evidence/10-N/coverage.jsonl.gz	10-N	future output	evidence/README.md
+evidence/10-N/markings.tsv.gz	10-N	future output	evidence/README.md
+evidence/10-N/witnesses.jsonl.gz	10-N	future output	evidence/README.md
+evidence/11-right8/coverage.jsonl.gz	11-right8	future output	evidence/README.md
+evidence/11-right8/markings.tsv.gz	11-right8	future output	evidence/README.md
+evidence/11-right8/witnesses.jsonl.gz	11-right8	future output	evidence/README.md
+evidence/12-house/coverage.jsonl.gz	12-house	future output	evidence/README.md
+evidence/12-house/markings.tsv.gz	12-house	future output	evidence/README.md
+evidence/12-house/witnesses.jsonl.gz	12-house	future output	evidence/README.md
+evidence/13-K/coverage.jsonl.gz	13-K	future output	evidence/README.md
+evidence/13-K/markings.tsv.gz	13-K	future output	evidence/README.md
+evidence/13-K/witnesses.jsonl.gz	13-K	future output	evidence/README.md
+evidence/14-G/coverage.jsonl.gz	14-G	future output	evidence/README.md
+evidence/14-G/markings.tsv.gz	14-G	future output	evidence/README.md
+evidence/14-G/witnesses.jsonl.gz	14-G	future output	evidence/README.md
+evidence/15-S/coverage.jsonl.gz	15-S	future output	evidence/README.md
+evidence/15-S/markings.tsv.gz	15-S	future output	evidence/README.md
+evidence/15-S/witnesses.jsonl.gz	15-S	future output	evidence/README.md
+evidence/16-W/coverage.jsonl.gz	16-W	future output	evidence/README.md
+evidence/16-W/markings.tsv.gz	16-W	future output	evidence/README.md
+evidence/16-W/witnesses.jsonl.gz	16-W	future output	evidence/README.md
+evidence/17-B/bases-decision.jsonl.gz	17-B	future output	evidence/README.md
+evidence/17-B/bases.json	17-B	previous run	evidence/17-B/bases.json
+evidence/17-B/candidates.json.gz	17-B	previous run	evidence/17-B/candidates.json.gz
+evidence/17-B/circulation.json	17-B	future output	evidence/README.md
+evidence/17-B/cores-decision.jsonl.gz	17-B	future output	evidence/README.md
+evidence/17-B/cores.json	17-B	previous run	evidence/17-B/cores.json
+evidence/17-B/eight.jsonl.gz	17-B	future output	evidence/README.md
+evidence/17-B/example-574.json	17-B	future output	evidence/README.md
+evidence/17-B/fixed-sets.jsonl.gz	17-B	future output	evidence/README.md
+evidence/17-B/large.jsonl.gz	17-B	future output	evidence/README.md
+evidence/17-B/links/certified.json	17-B	previous run	evidence/17-B/links/certified.json
+evidence/17-B/links/certified.json.gz	17-B	previous run	evidence/17-B/links/certified.json.gz
+evidence/17-B/links/proofs.jsonl.gz	17-B	previous run	evidence/17-B/links/proofs.jsonl.gz
+evidence/17-B/links/small.json.gz	17-B	previous run	evidence/17-B/links/small.json.gz
+evidence/17-B/orbits.json	17-B	previous run	evidence/17-B/orbits.json
+evidence/17-B/seven/coverage.json	17-B	previous run	evidence/17-B/seven/coverage.json
+evidence/17-B/seven/marked.inputs.sha256	17-B	previous run	evidence/17-B/seven/marked.inputs.sha256
+evidence/17-B/seven/marked.log	17-B	previous run	evidence/17-B/seven/marked.log
+evidence/17-B/seven/marked.maps.gz	17-B	previous run	evidence/17-B/seven/marked.maps.gz
+evidence/17-B/seven/marked.stats	17-B	previous run	evidence/17-B/seven/marked.stats
+evidence/17-B/seven/marks	17-B	previous run	evidence/17-B/seven/marks
+evidence/17-B/seven/menu.json	17-B	previous run	evidence/17-B/seven/menu.json
+evidence/17-B/seven/ordered.inputs.sha256	17-B	previous run	evidence/17-B/seven/ordered.inputs.sha256
+evidence/17-B/seven/ordered.log	17-B	previous run	evidence/17-B/seven/ordered.log
+evidence/17-B/seven/ordered.maps.gz	17-B	previous run	evidence/17-B/seven/ordered.maps.gz
+evidence/17-B/seven/ordered.stats	17-B	previous run	evidence/17-B/seven/ordered.stats
+evidence/17-B/seven/raw.json.gz	17-B	previous run	evidence/17-B/seven/raw.json.gz
+evidence/17-B/seven/screen.json	17-B	previous run	evidence/17-B/seven/screen.json
+evidence/17-B/seven/screened.json.gz	17-B	previous run	evidence/17-B/seven/screened.json.gz
+evidence/17-B/seven/weak.jsonl.gz	17-B	previous run	evidence/17-B/seven/weak.jsonl.gz
+evidence/17-B/ten/angular.json.gz	17-B	previous run	evidence/17-B/ten/angular.json.gz
+evidence/17-B/ten/continuous.jsonl.gz	17-B	future output	evidence/README.md
+evidence/17-B/ten/paired.json.gz	17-B	previous run	evidence/17-B/ten/paired.json.gz
+evidence/17-B/ten/raw.json.gz	17-B	previous run	evidence/17-B/ten/raw.json.gz
+evidence/17-B/ten/summary.json	17-B	previous run	evidence/17-B/ten/summary.json
+evidence/17-B/ten/walk.json	17-B	previous run	evidence/17-B/ten/walk.json
+evidence/18-C20/coverage.jsonl.gz	18-C20	future output	evidence/README.md
+evidence/18-C20/markings.tsv.gz	18-C20	future output	evidence/README.md
+evidence/18-C20/witnesses.jsonl.gz	18-C20	future output	evidence/README.md
+evidence/19-C16/coverage.jsonl.gz	19-C16	future output	evidence/README.md
+evidence/19-C16/markings.tsv.gz	19-C16	future output	evidence/README.md
+evidence/19-C16/witnesses.jsonl.gz	19-C16	future output	evidence/README.md
+evidence/20-C12/coverage.jsonl.gz	20-C12	future output	evidence/README.md
+evidence/20-C12/markings.tsv.gz	20-C12	future output	evidence/README.md
+evidence/20-C12/witnesses.jsonl.gz	20-C12	future output	evidence/README.md
+evidence/21-C10/coverage.jsonl.gz	21-C10	future output	evidence/README.md
+evidence/21-C10/markings.tsv.gz	21-C10	future output	evidence/README.md
+evidence/21-C10/reroot.tsv	21-C10	future output	evidence/README.md
+evidence/21-C10/witnesses.jsonl.gz	21-C10	future output	evidence/README.md
+evidence/22-C8/coverage.jsonl.gz	22-C8	future output	evidence/README.md
+evidence/22-C8/markings.tsv.gz	22-C8	future output	evidence/README.md
+evidence/22-C8/reroot.tsv	22-C8	future output	evidence/README.md
+evidence/22-C8/witnesses.jsonl.gz	22-C8	future output	evidence/README.md
+evidence/23-C6/coverage.jsonl.gz	23-C6	future output	evidence/README.md
+evidence/23-C6/markings.tsv.gz	23-C6	future output	evidence/README.md
+evidence/23-C6/reroot.tsv	23-C6	future output	evidence/README.md
+evidence/23-C6/witnesses.jsonl.gz	23-C6	future output	evidence/README.md
+evidence/24-Z/selection.tsv	24-Z	future output	evidence/README.md
+evidence/25-C5/selection.tsv	25-C5	future output	evidence/README.md
+evidence/26-A/selection.tsv	26-A	future output	evidence/README.md
+evidence/27-C4/selection.tsv	27-C4	future output	evidence/README.md
+evidence/28-C3/selection.tsv	28-C3	future output	evidence/README.md
+evidence/bounds/initial.json	Bounds	future output	evidence/README.md
+evidence/bounds/odd.json	Bounds	future output	evidence/README.md
+evidence/bounds/residual.json	Bounds	future output	evidence/README.md
+evidence/early/K-rims.json	01-16	future output	evidence/README.md
+evidence/early/nonagon-arms.json	01-16	future output	evidence/README.md
+evidence/early/one-tilt.json	01-16	future output	evidence/README.md
+evidence/early/shortening.json	01-16	future output	evidence/README.md
+evidence/early/slabs.tsv	01-16	future output	evidence/README.md
+evidence/families/01.jsonl.gz	Families	future output	evidence/README.md
+evidence/families/02.jsonl.gz	Families	future output	evidence/README.md
+evidence/families/03.jsonl.gz	Families	future output	evidence/README.md
+evidence/families/04.jsonl.gz	Families	future output	evidence/README.md
+evidence/families/05.jsonl.gz	Families	future output	evidence/README.md
+evidence/families/06.jsonl.gz	Families	future output	evidence/README.md
+evidence/families/07.jsonl.gz	Families	future output	evidence/README.md
+evidence/families/08.jsonl.gz	Families	future output	evidence/README.md
+evidence/families/09.jsonl.gz	Families	future output	evidence/README.md
+evidence/families/10.jsonl.gz	Families	future output	evidence/README.md
+evidence/families/11.jsonl.gz	Families	future output	evidence/README.md
+evidence/families/12.jsonl.gz	Families	future output	evidence/README.md
+evidence/families/13.jsonl.gz	Families	future output	evidence/README.md
+evidence/five/coverage-partitions.json	24-28	future output	evidence/README.md
+evidence/five/development.json	24-28	previous run	evidence/five/development.json
+evidence/five/equality.txt	24-28	previous run	evidence/five/equality.txt
+evidence/five/example-icosahedron.json	24-28	future output	evidence/README.md
+evidence/five/interval-proofs.jsonl.gz	24-28	future output	evidence/README.md
+evidence/five/inverse.jsonl.gz	24-28	future output	evidence/README.md
+evidence/five/recognition/bases.json.gz	24-28	previous run	evidence/five/recognition/bases.json.gz
+evidence/five/recognition/recognition.json	24-28	previous run	evidence/five/recognition/recognition.json
+evidence/five/recognition/unit-check.json	24-28	previous run	evidence/five/recognition/unit-check.json
+evidence/five/recognition/unit-hints.json.gz	24-28	previous run	evidence/five/recognition/unit-hints.json.gz
+evidence/five/recognition/unresolved.json.gz	24-28	previous run	evidence/five/recognition/unresolved.json.gz
+evidence/five/rectangle.json	24-28	previous run	evidence/five/rectangle.json
+evidence/five/search/A/closed.maps.gz	24-28	previous run	evidence/five/search/A/closed.maps.gz
+evidence/five/search/A/hashes	24-28	future output	evidence/README.md
+evidence/five/search/A/ids.json	24-28	previous run	evidence/five/search/A/ids.json
+evidence/five/search/A/run.log	24-28	previous run	evidence/five/search/A/run.log
+evidence/five/search/A/run.stats	24-28	previous run	evidence/five/search/A/run.stats
+evidence/five/search/PT/closed.maps.gz	24-28	previous run	evidence/five/search/PT/closed.maps.gz
+evidence/five/search/PT/hashes	24-28	future output	evidence/README.md
+evidence/five/search/PT/ids.json	24-28	previous run	evidence/five/search/PT/ids.json
+evidence/five/search/PT/run.log	24-28	previous run	evidence/five/search/PT/run.log
+evidence/five/search/PT/run.stats	24-28	previous run	evidence/five/search/PT/run.stats
+evidence/five/search/R-first/closed.maps.gz	24-28	previous run	evidence/five/search/R-first/closed.maps.gz
+evidence/five/search/R-first/hashes	24-28	previous run	evidence/five/search/R-first/hashes
+evidence/five/search/R-first/ids.json	24-28	previous run	evidence/five/search/R-first/ids.json
+evidence/five/search/R-first/run.log	24-28	previous run	evidence/five/search/R-first/run.log
+evidence/five/search/R-first/run.stats	24-28	previous run	evidence/five/search/R-first/run.stats
+evidence/five/search/R-high/closed.maps.gz	24-28	previous run	evidence/five/search/R-high/closed.maps.gz
+evidence/five/search/R-high/hashes	24-28	previous run	evidence/five/search/R-high/hashes
+evidence/five/search/R-high/ids.json	24-28	previous run	evidence/five/search/R-high/ids.json
+evidence/five/search/R-high/run.log	24-28	previous run	evidence/five/search/R-high/run.log
+evidence/five/search/R-high/run.stats	24-28	previous run	evidence/five/search/R-high/run.stats
+evidence/five/search/R-middle/closed.maps.gz	24-28	previous run	evidence/five/search/R-middle/closed.maps.gz
+evidence/five/search/R-middle/hashes	24-28	future output	evidence/README.md
+evidence/five/search/R-middle/ids.json	24-28	previous run	evidence/five/search/R-middle/ids.json
+evidence/five/search/R-middle/run.log	24-28	previous run	evidence/five/search/R-middle/run.log
+evidence/five/search/R-middle/run.stats	24-28	previous run	evidence/five/search/R-middle/run.stats
+evidence/five/search/R-noZ/closed.maps.gz	24-28	previous run	evidence/five/search/R-noZ/closed.maps.gz
+evidence/five/search/R-noZ/hashes	24-28	future output	evidence/README.md
+evidence/five/search/R-noZ/ids.json	24-28	previous run	evidence/five/search/R-noZ/ids.json
+evidence/five/search/R-noZ/run.log	24-28	previous run	evidence/five/search/R-noZ/run.log
+evidence/five/search/R-noZ/run.stats	24-28	previous run	evidence/five/search/R-noZ/run.stats
+evidence/five/search/Z/closed.maps.gz	24-28	previous run	evidence/five/search/Z/closed.maps.gz
+evidence/five/search/Z/hashes	24-28	future output	evidence/README.md
+evidence/five/search/Z/ids.json	24-28	previous run	evidence/five/search/Z/ids.json
+evidence/five/search/Z/run.log	24-28	previous run	evidence/five/search/Z/run.log
+evidence/five/search/Z/run.stats	24-28	previous run	evidence/five/search/Z/run.stats
+evidence/five/search/bases.json.gz	24-28	previous run	evidence/five/search/bases.json.gz
+evidence/five/search/coverage.json	24-28	previous run	evidence/five/search/coverage.json
+evidence/five/search/menu.json	24-28	previous run	evidence/five/search/menu.json
+evidence/five/search/prefix/closed.maps.gz	24-28	previous run	evidence/five/search/prefix/closed.maps.gz
+evidence/five/search/prefix/hashes	24-28	future output	evidence/README.md
+evidence/five/search/prefix/ids.json	24-28	previous run	evidence/five/search/prefix/ids.json
+evidence/five/search/prefix/run.log	24-28	previous run	evidence/five/search/prefix/run.log
+evidence/five/search/prefix/run.stats	24-28	previous run	evidence/five/search/prefix/run.stats
+evidence/five/search/raw.json.gz	24-28	previous run	evidence/five/search/raw.json.gz
+evidence/five/search/screen.json	24-28	previous run	evidence/five/search/screen.json
+evidence/five/search/screened.json.gz	24-28	previous run	evidence/five/search/screened.json.gz
+evidence/five/search/support.json	24-28	previous run	evidence/five/search/support.json
+evidence/five/search/weak.jsonl.gz	24-28	previous run	evidence/five/search/weak.jsonl.gz
+evidence/five/search/z-bases.json.gz	24-28	previous run	evidence/five/search/z-bases.json.gz
+evidence/five/support-witnesses.jsonl.gz	24-28	future output	evidence/README.md
+evidence/five/undecided.json.gz	24-28	previous run	evidence/five/undecided.json.gz
+evidence/five/unit-proofs.jsonl.gz	24-28	future output	evidence/README.md
+evidence/five/unused.json.gz	24-28	previous run	evidence/five/unused.json.gz
+evidence/join/audit.json	Reconcile	future output	evidence/README.md
+evidence/join/blocks.jsonl.gz	Reconcile	future output	evidence/README.md
+evidence/join/cells.tsv.gz	Reconcile	future output	evidence/README.md
+evidence/join/classical.json	Reconcile	future output	evidence/README.md
+evidence/join/ownership.jsonl.gz	Reconcile	future output	evidence/README.md
+evidence/large/91.1.json	18-23	future output	evidence/README.md
+evidence/large/C10-forward.jsonl.gz	18-23	future output	evidence/README.md
+evidence/large/C10-pv.jsonl.gz	18-23	future output	evidence/README.md
+evidence/large/C10-reverse.jsonl.gz	18-23	future output	evidence/README.md
+evidence/large/C6-anchored.jsonl.gz	18-23	future output	evidence/README.md
+evidence/large/C8-anchored.jsonl.gz	18-23	future output	evidence/README.md
+evidence/large/c6-anchors.tsv	18-23	future output	evidence/README.md
+evidence/large/c8-overlap.tsv	18-23	future output	evidence/README.md
+evidence/large/cap-lemmas.json	18-23	future output	evidence/README.md
+evidence/large/q27-cores.jsonl.gz	18-23	future output	evidence/README.md
+evidence/large/q27-roots.json	18-23	future output	evidence/README.md
+evidence/large/q27-selection.tsv	18-23	future output	evidence/README.md
+evidence/large/trapezoids-coverage.tsv	18-23	future output	evidence/README.md
+evidence/large/trapezoids.jsonl.gz	18-23	future output	evidence/README.md
+evidence/run/bounds.json	Check	future output	evidence/README.md
+evidence/run/early.json	Check	future output	evidence/README.md
+evidence/run/families.json	Check	future output	evidence/README.md
+evidence/run/five.json	Check	future output	evidence/README.md
+evidence/run/large.json	Check	future output	evidence/README.md
+evidence/run/pass_b.json	Check	future output	evidence/README.md
+evidence/run/reconcile.json	Check	future output	evidence/README.md
+evidence/worker/B-marked.json	Worker	future output	evidence/README.md
+evidence/worker/B-ordered.json	Worker	future output	evidence/README.md
+evidence/worker/five-symmetric.json	Worker	future output	evidence/README.md
+evidence/worker/five.json	Worker	future output	evidence/README.md
+paper/appendices/A-tests.tex	Paper	planned	paper/README.md
+paper/appendices/B-running.tex	Paper	planned	paper/README.md
+paper/appendices/C-certificates.tex	Paper	planned	paper/README.md
+paper/appendices/D-figures.tex	Paper	planned	paper/README.md
+paper/appendices/E-matrix.tex	Paper	planned	paper/README.md
+paper/chapters/01-problem.tex	Paper	planned	paper/README.md
+paper/chapters/02-realizations.tex	Paper	planned	paper/README.md
+paper/chapters/03-infinite.tex	Paper	planned	paper/README.md
+paper/chapters/04-finite-counts.tex	Paper	planned	paper/README.md
+paper/chapters/05-constructive-families.tex	Paper	planned	paper/README.md
+paper/chapters/06-contact-graphs.tex	Paper	planned	paper/README.md
+paper/chapters/07-proof-method.tex	Paper	planned	paper/README.md
+paper/chapters/08-mixed-words.tex	Paper	planned	paper/README.md
+paper/chapters/09-bounds-and-reductions.tex	Paper	planned	paper/README.md
+paper/chapters/10-pass-b.tex	Paper	planned	paper/README.md
+paper/chapters/11-descending.tex	Paper	planned	paper/README.md
+paper/chapters/12-five-words.tex	Paper	planned	paper/README.md
+paper/chapters/13-reconciliation.tex	Paper	planned	paper/README.md
+paper/chapters/14-classical.tex	Paper	planned	paper/README.md
+paper/chapters/15-atlas.tex	Paper	planned	paper/README.md
+paper/figures/01-word.tex	Paper	planned	paper/README.md
+paper/figures/02-dictionary.tex	Paper	planned	paper/README.md
+paper/figures/03-realization.tex	Paper	planned	paper/README.md
+paper/figures/04-prisms.tex	Paper	planned	paper/README.md
+paper/figures/05-antiprisms.tex	Paper	planned	paper/README.md
+paper/figures/06-single-cut.tex	Paper	planned	paper/README.md
+paper/figures/07-double-cut.tex	Paper	planned	paper/README.md
+paper/figures/08-stabilizers.tex	Paper	planned	paper/README.md
+paper/figures/09-dodecahedron.tex	Paper	planned	paper/README.md
+paper/figures/10-seams.tex	Paper	planned	paper/README.md
+paper/figures/11-tip-states.tex	Paper	planned	paper/README.md
+paper/figures/12-matching.tex	Paper	planned	paper/README.md
+paper/figures/13-midpoint.tex	Paper	planned	paper/README.md
+paper/figures/14-wheel.tex	Paper	planned	paper/README.md
+paper/figures/15-diamonds.tex	Paper	planned	paper/README.md
+paper/figures/16-one-diamond.tex	Paper	planned	paper/README.md
+paper/figures/17-frames.tex	Paper	planned	paper/README.md
+paper/figures/18-paths.tex	Paper	planned	paper/README.md
+paper/figures/19-triangles.tex	Paper	planned	paper/README.md
+paper/figures/20-walls.tex	Paper	planned	paper/README.md
+paper/figures/21-cycles.tex	Paper	planned	paper/README.md
+paper/figures/22-folds.tex	Paper	planned	paper/README.md
+paper/figures/23-F.tex	Paper	planned	paper/README.md
+paper/figures/24-shortening.tex	Paper	planned	paper/README.md
+paper/figures/25-roofs.tex	Paper	planned	paper/README.md
+paper/figures/26-reductions.tex	Paper	planned	paper/README.md
+paper/figures/27-corrected-support.tex	Paper	planned	paper/README.md
+paper/figures/28-base-574.tex	Paper	planned	paper/README.md
+paper/figures/29-large-collars.tex	Paper	planned	paper/README.md
+paper/figures/30-growth.tex	Paper	planned	paper/README.md
+paper/figures/31-icosahedron.tex	Paper	planned	paper/README.md
+paper/figures/32-tail.tex	Paper	planned	paper/README.md
+paper/figures/33-seams-classical.tex	Paper	planned	paper/README.md
+paper/figures/34-atlas.tex	Paper	planned	paper/README.md
+paper/lemmas/b.tex	Paper	planned	paper/README.md
+paper/lemmas/classical.tex	Paper	planned	paper/README.md
+paper/lemmas/five.tex	Paper	planned	paper/README.md
+paper/lemmas/large.tex	Paper	planned	paper/README.md
+paper/lemmas/local.tex	Paper	planned	paper/README.md
+paper/lemmas/mixed.tex	Paper	planned	paper/README.md
+paper/lemmas/orbits.tex	Paper	planned	paper/README.md
+paper/lemmas/reduction.tex	Paper	planned	paper/README.md
+paper/main.tex	Paper	planned	paper/README.md
+paper/notation.tex	Paper	planned	paper/README.md
+paper/references.bib	Paper	planned	paper/README.md
+paper/supplement.tex	Paper	planned	paper/README.md
+paper/tables/classical.tex	Paper	planned	paper/README.md
+paper/tables/families.tex	Paper	planned	paper/README.md
+paper/tables/matrix.tex	Paper	planned	paper/README.md
+paper/tables/passes.tex	Paper	planned	paper/README.md
+paper/tables/proof.tex	Paper	planned	paper/README.md
+.gitattributes	Project	present	.gitattributes
+.github/workflows/check.yml	Project	planned	planning/PLAN.md
+.github/workflows/release.yml	Project	planned	planning/PLAN.md
+.gitignore	Project	present	.gitignore
+CITATION.cff	Project	pending author decision	NOTICE.md
+LICENSE	Project	pending author decision	NOTICE.md
+Makefile	Project	snapshot version	Makefile
+NOTICE.md	Project	snapshot version	NOTICE.md
+README.md	Project	snapshot version	README.md
+SHA256SUMS	Release	future release	release/README.md
+parquet-evidence.tar.gz	Release	future release	release/README.md
+parquet-polyhedra.pdf	Release	future release	release/README.md
+parquet-proof.tar.gz	Release	future release	release/README.md
+parquet-results.tar.gz	Release	future release	release/README.md
+parquet-site.tar.gz	Release	future release	release/README.md
+proof-supplement.pdf	Release	future release	release/README.md
+release/manifest.tsv	Project	present	release/manifest.tsv
+release/resources.tsv	Project	planned	planning/PLAN.md
+atlas/README.md	Atlas	present	atlas/README.md
+atlas/build.py	Atlas	planned	planning/PLAN.md
+atlas/check.mjs	Atlas	present	atlas/check.mjs
+atlas/site/	Atlas	deposited site	atlas/site/
+history/README.md	History	present	history/README.md
+history/compare.py	History	planned	planning/PLAN.md
+history/index.tsv	History	present	history/index.tsv
+history/provenance.tsv	History	present	history/provenance.tsv
+history/worker-inputs.tsv	History	present	history/worker-inputs.tsv

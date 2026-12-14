@@ -1,0 +1,821 @@
+% Self-contained AMS-LaTeX plan. Compile with Tectonic or a current LaTeX distribution.
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs,tabularx,array,tikz,microtype}
+\usepackage[left=21mm,right=21mm,top=20mm,bottom=22mm,footskip=10mm]{geometry}
+\usepackage{fancyhdr}
+\usepackage[unicode,hidelinks,pdftitle={Parquet Polyhedra | Plan of the paper}]{hyperref}
+\definecolor{ink}{HTML}{142E43}
+\definecolor{muted}{HTML}{3D596D}
+\definecolor{sea}{HTML}{00675F}
+\definecolor{gold}{HTML}{9A401B}
+\definecolor{linec}{HTML}{ABCBCE}
+\definecolor{pale}{HTML}{E3F3F1}
+\definecolor{sand}{HTML}{FBEADF}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.16}
+\setlength{\tabcolsep}{4pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{.35pt}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}\hyperlink{top}{PARQUET POLYHEDRA}\quad / \quad PLAN OF THE PAPER}
+\fancyfoot[R]{\sffamily\footnotesize\bfseries\color{sea}\thepage}
+\raggedbottom
+\newcommand{\sheet}[4]{\clearpage\hypertarget{pg#1}{}\pdfbookmark[0]{#4}{b#1}%
+{\sffamily\small\bfseries\color{sea}#2\hfill\hyperlink{top}{CONTENTS}}\par
+\vspace{2pt}{\sffamily\bfseries\fontsize{21}{24}\selectfont #3\par}
+\vspace{3pt}{\color{linec}\hrule height .8pt}\vspace{5pt}}
+\newcommand{\sect}[2]{\par\addvspace{9pt}{\sffamily\bfseries\large\textcolor{sea}{#1}\enspace #2\par}\nobreak}
+\newcommand{\entryhead}[3]{\par\addvspace{9pt}{\sffamily\bfseries\large\textcolor{sea}{#1}\enspace #2\hfill\textcolor{gold}{#3}\par}\nobreak}
+\newcommand{\note}[1]{\par{\small\raggedright\color{muted}#1\par}}
+\newcommand{\plate}[2]{\par{\small\raggedright\color{muted}\textsf{\textbf{\textcolor{gold}{Plate #1}}}\enspace #2\par}}
+\newcommand{\src}[1]{\par{\small\raggedright\color{muted}\textsf{\textbf{\textcolor{sea}{Computation}}}\enspace #1\par}}
+\newcommand{\code}[1]{{\small\ttfamily\detokenize{#1}}}
+\newcommand{\basebox}[2]{\par\vfill{\color{linec}\hrule height .6pt}\vspace{5pt}
+{\small\raggedright\textsf{\textbf{\color{sea}#1}}\enspace #2\par}}
+\newcommand{\row}[3]{\hyperlink{pg#1}{\textcolor{sea}{\textsf{\bfseries #2}}}&\hyperlink{pg#1}{#3}&\hyperlink{pg#1}{#1}\\}
+\newcommand{\hdr}[1]{\textsf{\small\bfseries\color{sea}#1}}
+\newcommand{\C}[1]{C_{#1}}
+\newcommand{\bul}[1]{\textsf{\bfseries\color{sea}#1}\enspace}
+\newcommand{\plink}[2]{\href{#1}{\textcolor{sea}{\underline{#2}}}}
+\begin{document}
+\color{ink}
+\hypertarget{top}{}\pdfbookmark[0]{Plan of the paper}{toc}
+{\sffamily\small\bfseries\color{sea}MANUSCRIPT PLAN\hfill GEOMETRY \quad / \quad ENUMERATION}\par
+\vspace{8pt}
+{\sffamily\bfseries\fontsize{31}{36}\selectfont Parquet Polyhedra\par}
+{\sffamily\Large\color{muted}Construction families and a proof of completeness\par}
+\vspace{6pt}{\color{sea}\hrule height 1.1pt}\vspace{6pt}
+\textbf{Proposed main theorem.} Up to isomorphism of angle-labelled face maps, with reflections identified, convex parquet polyhedra form four infinite families and exactly \textbf{53,319,718 further types}. The latter split into thirteen disjoint construction families. Each admits an explicit rule for selecting its members.
+
+Give the reader two routes through the paper. The first starts with a familiar solid and shows what can be built. The second starts with a possible face and proves that every body has been accounted for. The two routes meet in a table whose entries count the same unmarked maps.
+
+\smallskip
+{\small\renewcommand{\arraystretch}{1.27}
+\begin{tabularx}{\linewidth}{@{}lYr@{}}
+\toprule
+\hdr{Chapter}&\hdr{Contents of the proposed paper}&\hdr{Plan page}\\\midrule
+\row{2}{1}{The enumeration problem and Pryakhin's face dictionary}
+\row{4}{2}{The linear family of three-dimensional realizations}
+\row{5}{3}{The four infinite families}
+\row{6}{4}{How to read and count the thirteen finite families}
+\row{7}{5}{Five large constructions on three familiar solids}
+\row{9}{6}{Contact graphs, prisms and slabs}
+\row{12}{7}{The proof by passes. Local geometry and global certificates}
+\row{13}{8}{The sixteen early mixed words}
+\row{16}{9}{Remaining equiangular faces and canonical reductions}
+\row{17}{10}{Pass 17. The pentagon $B$}
+\row{19}{11}{Passes 18--23. From twenty sides down to six}
+\row{20}{12}{Pass 24. The trapezoid $Z$ and the five-word census}
+\row{22}{13}{Passes 25--28 and reconciliation}
+\row{23}{14}{Regular faces, Johnson solids and conditional edges}
+\row{24}{15}{A short guide to the Atlas}
+\midrule
+\row{25}{A--D}{Proof archive, computational checks and illustrations}
+\row{26}{E}{The family--pass table and final checks}
+\bottomrule
+\end{tabularx}}
+\par\vfill{\centering\begin{tikzpicture}[scale=1.23,line join=round,line width=.58pt]
+\begin{scope}[shift={(0,0)}]
+\draw[ink,fill=sea!32](-1.1599,-0.4862)--(-0.3740,-1.0546)--(-0.3740,-0.0654)--(-1.1599,0.5030)--cycle;
+\draw[ink,fill=sea!18](-0.3740,-1.0546)--(0.9287,-0.8491)--(0.9287,0.1401)--(-0.3740,-0.0654)--cycle;
+\draw[ink,fill=sea!53](0.9287,-0.8491)--(0.9480,-0.1537)--(0.9480,0.8355)--(0.9287,0.1401)--cycle;
+\draw[ink,fill=pale](-0.3428,1.0598)--(-1.1599,0.5030)--(-0.3740,-0.0654)--(0.9287,0.1401)--(0.9480,0.8355)--cycle;
+
+\node[font=\small\sffamily] at (0,-1.57){Regular $C_5$};
+\end{scope}
+\begin{scope}[shift={(4.35,0)}]
+\draw[ink,fill=sea!32](-0.8657,-0.2858)--(0.0949,-0.9806)--(0.0949,0.0086)--(-0.8657,0.7034)--cycle;
+\draw[ink,fill=sea!18](0.0949,-0.9806)--(0.9287,-0.8491)--(0.9287,0.1401)--(0.0949,0.0086)--cycle;
+\draw[ink,fill=sea!53](0.9287,-0.8491)--(0.9480,-0.1537)--(0.9480,0.8355)--(0.9287,0.1401)--cycle;
+\draw[ink,fill=pale](-0.3428,1.0598)--(-0.8657,0.7034)--(0.0949,0.0086)--(0.9287,0.1401)--(0.9480,0.8355)--cycle;
+
+\node[font=\small\sffamily] at (0,-1.57){Nonregular $C_5$};
+\end{scope}
+\begin{scope}[shift={(8.7,0)}]
+\draw[ink,fill=sea!32](-0.8542,-0.7084)--(-0.3847,-0.9303)--(-0.3847,0.0589)--(-0.8542,0.2808)--cycle;
+\draw[ink,fill=sea!18](-0.3847,-0.9303)--(0.7999,-0.7434)--(0.7999,0.2458)--(-0.3847,0.0589)--cycle;
+\draw[ink,fill=sea!53](0.7999,-0.7434)--(0.9418,-0.4251)--(0.9418,0.5641)--(0.7999,0.2458)--cycle;
+\draw[ink,fill=sand](-0.4374,1.2157)--(-0.8542,0.2808)--(-0.3847,0.0589)--(0.7999,0.2458)--(0.9418,0.5641)--cycle;
+
+\node[font=\small\sffamily] at (0,-1.57){Mixed $B$};
+\end{scope}
+\end{tikzpicture}\par}
+\basebox{Editorial convention}{The numbers are the project's census results. Each proof section specifies what the manuscript must establish. Plates are proposed multi-panel illustrations. The diagrams in this plan are preliminary sketches. Click any contents row to navigate.}
+
+\sheet{2}{PART I \quad / \quad CHAPTER 1}{What counts as one polyhedron?}{1. The enumeration problem}
+\sect{1.1}{From regular faces to parquet faces}
+Open with a regular pentagonal prism, a prism over a nonregular equiangular pentagon and a prism over a mixed pentagon. The first two have the same type. The third changes the corner data while keeping the same graph. Introduce the historical questions of Johnson and Zalgaller, Milka's equiangular case and Pryakhin's finiteness theorem. Compare the scope of \plink{https://www.mathnet.ru/eng/cheb84}{Timofeenko's work on parquet facets}. State the new enumeration theorem and its constructive and computational claims separately.
+\sect{1.2}{Tiles, facets and vertices}
+Use bounded three-dimensional convex polyhedra. A facet is a maximal planar face. Each facet must admit a finite dissection into convex \emph{equiangular} polygons, possibly of different sizes. One tile is allowed. A tile need not be regular. There is no unit-edge condition and the dissection carries no mark. A true vertex is an extreme point, with positive angular defect. Flat seams, points inside a facet and subdivisions of a straight edge do not create new vertices of the counted map.
+\sect{1.3}{Equivalence, marking and the object of the census}
+Define a type as an incidence map on the sphere with the angle at every face--vertex incidence specified, admitting at least one convex parquet realization. Isomorphisms preserve incidences and the corner labels and may reverse orientation. A face word is cyclic, up to reversal. Keeping track of which corner meets which edge is essential. Forget lengths, seams, names, construction history and any root used to enumerate.
+\sect{1.4}{Three questions that will recur}
+For a candidate map, ask in turn whether compatible spatial directions exist, whether positive shared lengths close its faces, and whether the realized facets admit parquet dissections. State which implications require a witness. Distinguish counting types from parametrizing representatives of one type.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,thick]
+\draw[sea,fill=pale](0,0)rectangle(1.55,1.55);
+\draw[sea,fill=pale](3.1,.25)rectangle(5.65,1.3);
+\draw[sea,fill=pale](6.65,0)--(8.45,0)--(9.35,1.559)--(7.55,1.559)--cycle;
+\draw[gold,dashed](8.45,0)--(7.55,1.559);
+\draw[sea,fill=pale](10.1,0)--(13.1,0)--(12.35,1.299)--(10.85,1.299)--cycle;
+\draw[gold,dashed](10.85,1.299)--(11.6,0)--(12.35,1.299);
+\foreach \x/\t in {.8/{C_4},4.4/{C_4},8/{A},11.6/{Z}}{\node at (\x,-.45){$\t$};}
+\end{tikzpicture}
+\end{center}
+\plate{1}{Two lengths, one word on the left. On the right the same four angles in different cyclic orders give different words. Use dashed lines for optional seams throughout.}
+\basebox{Primary source}{J. A. Pryakhin, \plink{https://www.mathnet.ru/eng/znsl2750}{Zap. Nauchn. Sem. LOMI 45 (1974), 111--112}, \S\S1--4. Explain the term equiangular and the one-tile case. See also the \plink{https://doi.org/10.1007/BF01476855}{English translation}.}
+
+\sheet{3}{PART I \quad / \quad CHAPTER 1}{Pryakhin's face dictionary}{1.5. All face words}
+\sect{1.5}{The complete list of words}
+Use $k$ for the angle $\alpha_k=\pi-2\pi/k$. An exponent repeats an entry or a parenthesized block. Every word $w=(k_1,\ldots,k_m)$ satisfies $\sum_i1/k_i=1$. A constant word is $\C n=(n^n)$ for any $n\ge3$. Use $T=\C3$, $R=\C4$ and $\C5$ for the triangle, rectangle and equiangular pentagon. Reserve $P_*$ for the mixed pentagon called $P$ in the early files.
+
+Pryakhin's Lemma 1 lists 23 possibilities for a dissection into more than one piece. Four are $\C3,\C4,\C6,\C{12}$. Adding the one-piece case leaves all $\C n$ and precisely the following nineteen nonconstant words to consider. List them in enumeration order, retaining the pass numbers.
+
+{\small\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\linewidth}{@{}rYll@{}}
+\toprule
+\hdr{Pass}&\hdr{Facet}&\hdr{Cyclic word}&\hdr{Section}\\\midrule
+1 & $F$ & $(5,30,6^2,30^2,6^2,30)$&8.1\\
+2 & Heptagon with two acute corners $J_{30}$ & $(5,30,3,30^2,3,30)$&8.2\\
+3 & Octagon $O$ & $(3,30^2,6^2,30,5,30)$&8.3\\
+4 & Hexagon $H$ & $(3,30,5^3,30)$&8.4\\
+5 & Heptagon $H_p$ & $(6^2,30,5^3,30)$&8.5\\\midrule
+6 & Mixed eleven-gon & $(6,12^{10})$&8.6\\
+7 & Symmetric octagon & $(6^2,12^2)^2$&8.7\\
+8 & Symmetric decagon $D$ & $(6,12^4)^2$&8.8\\
+9 & Unequal-run decagon $E$ & $(6,12^2,6,12^6)$&8.9\\
+10 & Nonagon $N$ & $(6,12^2)^3$&8.10\\
+11 & Octagon with two right angles & $(4,12^2,4,12^4)$&8.11\\
+12 & House pentagon $P_*$ & $(3,12,4^2,12)$&8.12\\
+13 & Hexagon $K$ & $(6^2,12,4^2,12)$&8.13\\
+14 & Heptagon $G$ & $(4,12^2,4,12,6,12)$&8.14\\
+15 & Symmetric hexagon $S$ & $(3,12^2)^2$&8.15\\
+16 & Heptagon $W$ & $(3,12^2,6^2,12^2)$&8.16\\\midrule
+17 & Pentagon $B$ & $(3,6^4)$&10.1--10.8\\
+24 & Trapezoid $Z$ & $(3^2,6^2)$&12.1--12.7\\
+26 & Rhombus $A$ & $(3,6,3,6)$&13.2\\
+\bottomrule
+\end{tabularx}}
+\sect{1.6}{What the list tells us about lengths}
+Supply a dissected witness for each word. The angle test alone does not establish a dissection at prescribed lengths. Contrast an arbitrary $\C{12}$, already a tile, with the equal-wall condition for $P_*$. Distinguish the label $30$ inside a word from a thirty-sided facet.
+\plate{2}{A two-page dictionary of nineteen dissected faces, with the starting corner and direction keyed to this table. Give two nonsimilar realizations of $F$ in a common scale.}
+\basebox{Index}{Compare cyclic representatives against \code{parquet_face_domains.py} and the ordered table \code{pass-words.csv}. Include a concordance with Pryakhin's printed order.}
+
+
+\sheet{4}{PART I \quad / \quad CHAPTER 2}{All realizations of a given type}{2. The linear realization theorem}
+\sect{2.1}{Planar closure with one variable per shared edge}
+Read each face $f$ in its own plane. Start with a unit direction and turn by $2\pi/k$ at each succeeding corner. Let $d_{fe}$ be the resulting oriented directions. Stack two scalar equations per facet in a matrix $M$ indexed by the shared edges $E$.
+\[
+ \sum_{e\subset\partial f}\ell_e d_{fe}=0,\qquad
+ \mathcal L=\ker M,\qquad \mathcal C=\mathcal L\cap\mathbb R_{>0}^{E}.
+\]
+\sect{2.2}{Theorem on the linear family}
+\textbf{Proposed statement.} Fix a labelled angle map with one convex realization having the prescribed maximal facets. Its corresponding dihedrals are fixed. Up to congruence its convex realizations are parametrized bijectively by $\mathcal C$. In a frame fixed by one witness, vertex coordinates depend linearly on $\ell$. Up to similarity use $\sum_e\ell_e=1$, giving dimension $|E|-\operatorname{rank}M-1$. For unlabelled shapes also divide by the angle-preserving automorphism group.
+
+Prove this form of Cauchy's angle rigidity and the Biedl--Lubiw--Spriggs theorem. Carry the witness directions $u_{vw}$ along a spanning tree by $p_w-p_v=\ell_{vw}u_{vw}$. The facial cycles generate all cycles. For each supporting normal a strictly ascending path to its facet stays ascending, so no extra vertex reaches the supporting plane. Interpret the result as parallel motion of face planes.
+\sect{2.3}{Which points of the cone are parquet?}
+For each word $w$ let $\mathcal D_w$ be the ordered length vectors admitting a dissection. Impose $\ell|_{\partial f}\in\mathcal D_{w_f}$ on $\mathcal C$. Every point works for constant words and for $A,Z,B$. Clip the acute tips by small equilateral triangles, leaving an equiangular hexagon. For $P_*$ and $K$ prove the equal-wall rule. Exhibit a closed asymmetric house prism failing that rule. State the remaining planar conditions at the level actually established.
+\sect{2.4}{Worked example and a boundary}
+In a right prism over $B$ take height $h>0$ and base sides
+\[
+ (L-u,\ u,\ L-u-v,\ v,\ L-v),\qquad u,v>0,\quad u+v<L.
+\]
+Set $L=1$ and identify $u,v$ under interchange. At $u+v=1$ an edge disappears. Explain why the boundary belongs to a separate combinatorial analysis.
+\plate{3}{Draw the prism at three points of the parameter triangle, the wall $u=v$ of the symmetry quotient and a first collapse. Add a normal diagram shared by the three drawings.}
+\par\vfill{\centering
+\begin{tikzpicture}[scale=.96,line width=.75pt]
+\fill[pale](0,0)--(5,0)--(2.5,1.2)--cycle;
+\draw[sea,dashed](0,0)--(5,0)--(0,2.4)--cycle;
+\draw[gold](0,0)--(2.5,1.2)node[pos=.57,above,sloped,font=\small]{$u=v$};
+\node[above,sloped,font=\small] at (2.9,1.62){$u+v=1$};
+\node[below] at (5,0){$u$};\node[left] at (0,2.4){$v$};
+\foreach \x/\y/\lab in {1.6/.50/a,3/.46/b,3.9/.46/c}{\fill[ink](\x,\y)circle(1.65pt)node[below,font=\scriptsize]{$\lab$};}
+\foreach \x/\u/\v/\lab in {7/.32/.208/a,9.6/.60/.192/b,12.2/.78/.192/c}{
+\begin{scope}[shift={(\x,0)}]
+\draw[muted,dashed,thin](0,1.99)--(-1.15,0)--(1.15,0)--cycle;
+\draw[sea,fill=pale](0,1.99)--({-1.15+1.15*\u},{1.99*\u})--({-1.15+2.3*\u},0)--({1.15-2.3*\v},0)--({1.15-1.15*\v},{1.99*\v})--cycle;
+\node[below]at(0,0){$\lab$};
+\end{scope}}
+\end{tikzpicture}\par}
+\basebox{Sources}{\plink{https://cs.uwaterloo.ca/~alubiw/papers/cauchy.pdf}{Biedl, Lubiw and Spriggs, \S4.1, Theorem 3}. Use \code{parquet_representative_cones.tex} for the proof and \code{parquet_representative_cone.py} for the rank and reconstruction example.}
+
+\sheet{5}{PART II \quad / \quad CHAPTER 3}{The four infinite families}{3. Prisms, antiprisms and their sections}
+Begin the classification with the four series in Pryakhin's \S2. In each section give a representative, a recognition rule on the unmarked map and one type for every integer $n\ge3$. The cut heights used to draw representatives do not index types. Write $(V,E,F)$ for the numbers of vertices, edges and facets.
+\sect{3.1}{Prisms}
+Choose $n$. Join two copies of $\C n$ by a cyclic strip of $n$ rectangles. A regular prism provides a witness. The counts are $(2n,3n,n+2)$. Explain why the cube at $n=4$ counts once even though several pairs of facets can serve as bases.
+\plate{4}{A triangular prism, a box and a deformed pentagonal prism. Mark corresponding edges in the box and in its net.}
+\sect{3.2}{Antiprisms}
+Stagger the two $n$-gons by half a step and insert the alternating strip of $2n$ triangles. Use the regular-faced witness and derive $(2n,4n,2n+2)$. At $n=3$ recover the regular octahedron. Show why the different choices of axis are equivalent.
+\plate{5}{Unfold one period of the strip and identify its two ends. Place the octahedron next to the $n=5$ example.}
+\sect{3.3}{An end piece of an antiprism}
+A plane parallel to the bases cuts all $2n$ oblique edges. Keep one end. Its facets are $\C n,\C{2n}$, $n$ triangles and $n$ trapezoids $Z$ in alternation. Obtain $(3n,5n,2n+2)$. Both ends give the same type. Prove the section angles by tracking consecutive edge directions in the cutting plane.
+\plate{6}{A single cut seen from the side and along the axis. Compare the midpoint section with a nonregular equiangular section away from mid-height.}
+\sect{3.4}{A middle piece of an antiprism}
+Keep the part between two distinct interior parallel sections. Its two $\C{2n}$ facets and $2n$ trapezoids give $(4n,6n,2n+2)$. Derive the alternating orientation of long bases. Check the four series pairwise by incidence and labels, including small orders.
+\plate{7}{Use the same antiprism as in Plate 6. Explode the three pieces, shade both sections, and lay out the complete trapezoid belt.}
+\par\vfill{\centering\begin{tikzpicture}[scale=1.18,line join=round,line width=.58pt]
+\begin{scope}[shift={(0,0)}]
+\draw[ink,fill=sea!43](0.4477,-0.8861)--(0.9888,-0.3539)--(0.9888,0.5063)--(0.4477,-0.0260)--cycle;
+\draw[ink,fill=sea!18](-0.8878,-0.1953)--(-0.7121,-0.7881)--(-0.7121,0.0720)--(-0.8878,0.6648)--cycle;
+\draw[ink,fill=sea!53](-0.7121,-0.7881)--(0.4477,-0.8861)--(0.4477,-0.0260)--(-0.7121,0.0720)--cycle;
+\draw[ink,fill=pale](0.9888,0.5063)--(0.1634,0.9332)--(-0.8878,0.6648)--(-0.7121,0.0720)--(0.4477,-0.0260)--cycle;
+
+\node[font=\small\sffamily] at (0,-1.31){Prism};
+\end{scope}
+\begin{scope}[shift={(3,0)}]
+\draw[ink,fill=sea!15](0.4477,-0.8861)--(0.9888,-0.3539)--(0.8878,0.1953)--cycle;
+\draw[ink,fill=sea!15](-0.8878,-0.1953)--(-0.7121,-0.7881)--(-0.9888,0.3539)--cycle;
+\draw[ink,fill=sea!43](-0.1634,-0.0731)--(-0.9888,0.3539)--(-0.7121,-0.7881)--cycle;
+\draw[ink,fill=sea!15](-0.7121,-0.7881)--(0.4477,-0.8861)--(-0.1634,-0.0731)--cycle;
+\draw[ink,fill=sea!43](0.8878,0.1953)--(-0.1634,-0.0731)--(0.4477,-0.8861)--cycle;
+\draw[ink,fill=pale](-0.9888,0.3539)--(-0.1634,-0.0731)--(0.8878,0.1953)--(0.7121,0.7881)--(-0.4477,0.8861)--cycle;
+
+\node[font=\small\sffamily] at (0,-1.31){Antiprism};
+\end{scope}
+\begin{scope}[shift={(6,0)}]
+\draw[ink,fill=gold!14](0.4477,-0.8861)--(0.9888,-0.3539)--(0.9383,-0.0793)--(0.6677,-0.3454)--cycle;
+\draw[ink,fill=gold!14](-0.8878,-0.1953)--(-0.7121,-0.7881)--(-0.8504,-0.2171)--(-0.9383,0.0793)--cycle;
+\draw[ink,fill=sea!43](-0.8504,-0.2171)--(-0.7121,-0.7881)--(-0.4378,-0.4306)--cycle;
+\draw[ink,fill=gold!14](-0.7121,-0.7881)--(0.4477,-0.8861)--(0.1421,-0.4796)--(-0.4378,-0.4306)--cycle;
+\draw[ink,fill=sea!43](0.1421,-0.4796)--(0.4477,-0.8861)--(0.6677,-0.3454)--cycle;
+\draw[ink,fill=pale](-0.8504,-0.2171)--(-0.4378,-0.4306)--(0.1421,-0.4796)--(0.6677,-0.3454)--(0.9383,-0.0793)--(0.8504,0.2171)--(0.4378,0.4306)--(-0.1421,0.4796)--(-0.6677,0.3454)--(-0.9383,0.0793)--cycle;
+
+\node[font=\small\sffamily] at (0,-1.31){End};
+\end{scope}
+\begin{scope}[shift={(9,0)}]
+\draw[ink,fill=gold!14](0.9551,-0.1708)--(0.9214,0.0123)--(0.7411,-0.1651)--(0.5944,-0.5256)--cycle;
+\draw[ink,fill=gold!14](-0.8043,-0.4075)--(-0.8965,-0.0268)--(-0.9551,0.1708)--(-0.9214,-0.0123)--cycle;
+\draw[ink,fill=gold!33](-0.8965,-0.0268)--(-0.8043,-0.4075)--(-0.5292,-0.5498)--(-0.3463,-0.3114)--cycle;
+\draw[ink,fill=gold!14](0.2440,-0.6151)--(0.0403,-0.3441)--(-0.3463,-0.3114)--(-0.5292,-0.5498)--cycle;
+\draw[ink,fill=gold!33](0.0403,-0.3441)--(0.2440,-0.6151)--(0.5944,-0.5256)--(0.7411,-0.1651)--cycle;
+\draw[ink,fill=pale](-0.8965,-0.0268)--(-0.3463,-0.3114)--(0.0403,-0.3441)--(0.7411,-0.1651)--(0.9214,0.0123)--(0.8043,0.4075)--(0.5292,0.5498)--(-0.2440,0.6151)--(-0.5944,0.5256)--(-0.9551,0.1708)--cycle;
+
+\node[font=\small\sffamily] at (0,-1.31){Middle};
+\end{scope}
+\end{tikzpicture}\par}
+\basebox{Controls and verification}{Only $n$ and the choice of series are discrete inputs. Show alternate metric choices separately. Check the formulas, vertex cycles and sampled large orders with \code{parquet_infinite_check.js} and \code{parquet_infinite_mesh_check.js}.}
+
+\sheet{6}{PART II \quad / \quad CHAPTER 4}{The finite catalogue at a glance}{4. Counting the finite families}
+\sect{4.1}{What the construction must specify}
+For every family name the starting map, discrete controls, compatibility conditions, quotient by symmetry and inverse recognition rule. Provide a metric witness for each admissible construction by formula or a common existence lemma. Explain how to reproduce the pictured examples. A representative may have more symmetry than a generic realization of its type.
+\sect{4.2}{The count by construction}
+{\small\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\linewidth}{@{}rYrrr@{}}
+\toprule
+\hdr{ID}&\hdr{Atlas family}&\hdr{Pass $B$}&\hdr{All other passes}&\hdr{Types}\\\midrule
+1&Decorated dodecahedra&22,916,715&48,590&22,965,305\\
+2&Paired pentagonal rotundas&17,451,051&12,510&17,463,561\\
+3&Midpoint cuts of the icosahedron&10,376,999&1,825&10,378,824\\
+4&Beveled paired rotundas&1,360,017&1,416&1,361,433\\
+5&Beveled icosahedral cuts&1,094,111&342&1,094,453\\
+6&Pentagonal wheel and its extension&33,364&960&34,324\\
+7&Two disjoint diamonds&13,253&131&13,384\\
+8&One diamond and its extensions&4,028&157&4,185\\
+9&No pentagon contacts&1,606&651&2,257\\
+10&Paths and disjoint paths&1,269&297&1,566\\
+11&Triangles and their extensions&202&16&218\\
+12&Prisms and slabs&0&155&155\\
+13&Cycles, prisms and antiprisms&0&53&53\\\midrule
+&\textbf{All finite families}&\textbf{53,252,615}&\textbf{67,103}&\textbf{53,319,718}\\
+\bottomrule
+\end{tabularx}}
+\sect{4.3}{A counting lemma used throughout}
+For a representative parent $M$, let $X_M$ be its admissible decorations, $G_M$ its full symmetry group. Prove the intrinsic recovery of the parent before summing
+\[
+ \sum_{[M]}\frac{1}{|G_M|}\sum_{g\in G_M}
+       |\{x\in X_M:gx=x\}|.
+\]
+Count fixed sets as unions of cycles, subject to the same feasibility conditions. When parents overlap, canonicalize the finished incidence maps and assign a unique owner before adding. Explain why dividing the number of labelled choices by the group order alone fails.
+\plate{8}{A symmetric and an asymmetric marking of the same parent, with stabilizers and orbit sizes. Show one admissible and one forbidden opening.}
+\basebox{Reading convention}{The numbers at the right of family sections count final types. Counts of templates, cores and rootings are intermediate. Appendix E gives the complete cross-table.}
+
+\sheet{7}{PART II \quad / \quad CHAPTER 5}{Dodecahedra and paired rotundas}{5.1--5.2. Dodecahedra and paired rotundas}
+\entryhead{5.1}{Family 1. Decorated dodecahedra}{22,965,305}
+Begin with a truncated dodecahedron. Use the original twelve panels, indexed by the vertices of the dual icosahedral graph. Show how truncation and shallow bevels change the remnant at an old vertex. Treat the bare dodecahedron separately.
+
+\bul{Controls} Choose independent ordinary cupola seats $U$, and mark which cupolas are cut. Choose collapsed panels $D$ outside the closed neighborhood of $U$. Select independent modified centers $M$ whose closed neighborhoods lie in $D$. Give each center the three permitted states, a flat decagon or a whole or cut gyrated cupola. Bevel all edges required by collapsed panels, forbid those at seats and choose the free edges. Explain the simultaneous small-perturbation construction and how to recognize its data.
+
+\bul{Counting} Average over all 120 symmetries. For invariant $D,U,M$ count $2^{c_U+c_E}3^{c_M}$ choices, using the cycle counts on ordinary seats, free edges and modified centers. Sum over the compatible invariant sets. Obtain $22{,}965{,}304+1$. Separate the $48{,}590$ without $B$ to explain why this family is larger than the paired branch of Chapter 10.
+\plate{9}{A face of the dual graph beside the solid, then an undecorated host, a collapse, two shallow bevels and a modified center. Use contrasting filled faces and a magnified cross-section.}
+\src{\code{parquet_dodecahedral_burnside.py} computes the fixed counts by centers and seats. Work out one nonidentity symmetry in full.}
+\entryhead{5.2}{Family 2. Paired pentagonal rotundas}{17,463,561}
+\bul{Controls} Join two caps along a partial seam, aligned or staggered rectangles, alternating trapezoids, or a decagonal antiprism. A partial seam has five symbols $0,+,-$ for retaining an edge or inserting a trapezoid with the short base on either cap. Restore eligible polar and lateral tips, then open feasible surviving contacts. Show the effect of reversing the seam and exchanging the caps.
+
+\bul{Counting} Derive the 22 seam words and their 767 cores. Each other join adds three cores. Apply the appropriate symmetry action to restored tips, shifts and openings. Tabulate the five totals in order
+\[
+ 17{,}361{,}010+33{,}218+33{,}240+33{,}240+2{,}853.
+\]
+\plate{10}{Explode one seam. Place the five joins on the same axis and show how a short-base reversal changes the local triangle.}
+\basebox{Computation}{Regenerate the admissibility conditions with \code{parquet_rotunda_cuts.py}. In \code{parquet_rotunda_burnside.py} expose the action on the two poles and the shifted rims.}
+
+\sheet{8}{PART II \quad / \quad CHAPTER 5}{Midpoint cuts and two bevel families}{5.3--5.5. Cuts and bevels}
+\entryhead{5.3}{Family 3. Midpoint cuts of the icosahedron}{10,378,824}
+\bul{Controls} Cut a subset $S$ of the twelve vertices through the five incident midpoints. Adjacent cut vertices give pentagons touching at a point. Select edges $O$ of the graph induced by $S$ to open. In an old triangular face with two cut vertices, opening their contact changes $A$ to $B$. Show how this discrete change is realized with movable support planes.
+
+\bul{Counting} Take the 82 orbits of $S$ under the 120 symmetries. Count admissible $O$ under the setwise stabilizer. Derive the three rules from the common length equations. For the fully cut case project onto the six antipodal axes and prove the directed circulation criterion.
+
+{\small\begin{tabularx}{\linewidth}{@{}Yrr@{}}\toprule
+\hdr{Allowed sets of openings}&\hdr{Patterns}&\hdr{Types}\\\midrule
+Any subset&64&166,773\\
+Meet both specified groups or neither&17&4,041,327\\
+Every selected arc lies on a directed cycle&1&6,170,724\\\bottomrule
+\end{tabularx}}
+\plate{11}{Follow one triangle through the eight local cut and opening states. Contrast a single forbidden arc with a directed cycle in the fully cut case.}
+\src{\code{parquet_icosahedron_midpoint.py} gives the stabilizer counts. Include a hand calculation for a small $S$.}
+\entryhead{5.4}{Family 4. Beveled paired rotundas}{1,361,433}
+Keep the seam and restoration choices of Family 2. Widen one to three disjoint eligible tip edges into rectangles. Recompute the contacts after beveling. Count orbits of the admissible masks on 1,292 cores and suppress the bevels to recover the underlying pair. Explain how a pole used by a bevel is counted.
+\plate{12}{Hold the seam fixed and vary the matching. Show why two bevels cannot use the same tip.}
+\entryhead{5.5}{Family 5. Beveled icosahedral cuts}{1,094,453}
+Choose $k$ cuts and a matching of $b\ge1$ eligible edges with uncut ends. Start with $k+2b\le12$, then impose the geometric conditions on openings. Derive the 1,003 cores and sum their admissible orbits. Check the eight types with no cuts and the 2,578 with $(k,b)=(6,3)$.
+\plate{13}{Locate the same edge on the uncut parent, beveled core and opened descendant.}
+\basebox{Verification}{For both families give the mask test, stabilizer and inverse. Relate the two bevel counts to \code{parquet_final_bevel_bridge.py} and the two beveled explorer checks.}
+
+
+\sheet{9}{PART II \quad / \quad CHAPTER 6}{Reading a completed contact graph}{6.1--6.3. Wheels and diamonds}
+First separate the five large constructions and the early prisms and slabs by intrinsic recognition tests. Close ordinary openings, clip tips surrounded by five $60^\circ$ sectors and close the new ordinary openings. Join two equiangular pentagons at an alternating $3535$ contact. Omit isolated pentagons. Distinguish this completed graph from a template, which retains a labelled map after further prescribed simplifications, and a core, which retains the map after ordinary contraction alone. State the order and prove that the classification is independent of drawing choices.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,line width=.85pt]
+\foreach \j in {0,1,2,3,4}{\coordinate(w\j) at (72*\j+18:1);}
+\draw[sea] (w0)--(w1)--(w2)--(w3)--(w4)--cycle;
+\foreach \j in {0,1,2,3,4}{\draw[sea](w\j)--(0,0);\fill[ink](w\j)circle(2pt);}
+\fill[ink](0,0)circle(2pt);
+\foreach \x in {4.2,6.55,10.6}{
+\begin{scope}[xshift=\x cm]
+\draw[sea](-.94,0)--(0,.64)--(.94,0)--(0,-.64)--cycle (0,.64)--(0,-.64);
+\foreach \a/\b in {-.94/0,0/.64,.94/0,0/-.64}{\fill[ink](\a,\b)circle(2pt);}
+\end{scope}}
+\draw[gold](11.54,0)--(12.35,0);\fill[gold](12.35,0)circle(2pt);
+\node[font=\small\sffamily] at (0,-1.35){Wheel};
+\node[font=\small\sffamily] at (5.38,-1.35){Two diamonds};
+\node[font=\small\sffamily] at (11,-1.35){Diamond with a leaf};
+\end{tikzpicture}
+\end{center}
+\entryhead{6.1}{Family 6. Pentagonal wheel and its extension}{34,324}
+Select one of 64 wheel templates or the extension by a triangle on a rim edge. Restore the indicated tips and splits, then quotient feasible openings under the whole core group. Derive $510+22=532$ cores and $30{,}827+3{,}497$ types. Show a contact whose apparent freedom disappears under the common length equations.
+\plate{14}{The six pentagons of a wheel on the solid, their graph and two contrasting descendants.}
+\entryhead{6.2}{Family 7. Two disjoint diamonds}{13,384}
+A diamond consists of two triangles sharing an edge. Classify the ten ternary joins of length three up to the prescribed reversals and interchange, and the eleventh join by eight rectangles. Mark eligible tips on both diamonds. Derive 156 cores, allowing the symmetry to exchange the two components.
+\plate{15}{An exploded join with the two short-base directions and the rectangular alternative.}
+\entryhead{6.3}{Family 8. One diamond and its extensions}{4,185}
+Start with the common nine-face patch. Take a diamond alone, with a separate edge, or with two or one terminal leaves. Resolve the 74 templates into 446 cores. The four graph totals in that order are $2{,}029,1{,}320,742,94$. Explain how to identify two presentations of the same template.
+\plate{16}{The common patch, the four graphs and one reconstruction from each graph.}
+\basebox{Scripts}{Use \code{parquet_wheel_catalogue.py}, \code{parquet_diamond_template.py} and \code{parquet_one_diamond_constraints.py}. Distinguish the recognition tables from the completeness proof in Part III.}
+
+\sheet{10}{PART II \quad / \quad CHAPTER 6}{Empty graphs, paths and triangles}{6.4--6.6. Empty graphs, paths and triangles}
+\entryhead{6.4}{Family 9. No pentagon contacts}{2,257}
+The graph may be empty even in the presence of pentagons. Give a constructive decision tree, assigning a type to the first applicable row. Specify the allowed plane cuts, cap seats, bevels and degenerations for each row. Several rows may share a template. Each of the 2,257 cores here has exactly one type.
+
+{\small\begin{tabularx}{\linewidth}{@{}Yr@{}}
+\toprule
+\hdr{First applicable construction}&\hdr{Types}\\\midrule
+Box with diagonal cuts&693\\
+Two reflected cubic frames&694\\
+Reflected frames with additional equatorial planes&36\\
+Octagonal constructions, including square cupolas&391\\
+Decagonal constructions, including pentagonal cupolas&63\\
+Other large faces with collars or roofs&6\\
+Remaining small faces, including removable caps and collars&374\\
+\bottomrule
+\end{tabularx}}
+\plate{17}{Superpose the two cubic frames and their planes. Follow with a removable roof, its parent, and a body with isolated pentagons. Include all seven branches in the gallery.}
+\src{Use \code{parquet_empty_frame.py} and \code{parquet_empty_nonframe.py} for construction, then \code{parquet_no_contacts_index.py} for ownership. Reconcile the seven rows against 650 distinct templates.}
+\entryhead{6.5}{Family 10. Paths and disjoint paths}{1,566}
+Select the path graph and an admissible surrounding template. Restore tips, test the ends of each path and quotient the allowed contact openings. Distinguish graph reversal from an actual symmetry of the entire surround. Use 202 templates and 684 cores.
+\[
+\begin{array}{c|rrrrrr}
+\text{Graph}& P_4 &P_2&2P_2&P_3&P_5&P_2\sqcup P_3\\ \hline
+\text{Types}&819&376&230&77&40&24
+\end{array}
+\]
+Here $P_i$ denotes a path on $i$ vertices.
+\plate{18}{Show the six graph silhouettes, then two inequivalent realizations of the same path with their different end conditions.}
+\entryhead{6.6}{Family 11. Triangles and their extensions}{218}
+Choose a triangle alone, one leaf, two leaves at distinct vertices or a two-edge tail. Explain the allowable inverse tip operations and which contacts may open together. The ten templates give 38 cores. In this order recover $16+112+46+44$ types.
+\plate{19}{A triangle contact on the body, followed by its three extensions in the same orientation.}
+\basebox{Scripts}{Use \code{parquet_paths_realizations.py} and \code{parquet_triangles_realizations.py} with their index builders. Print a small table of admissible subsets and full stabilizers.}
+
+\sheet{11}{PART II \quad / \quad CHAPTER 6}{Caps on prisms and the last graphs}{6.7--6.9. Prisms, slabs and cycles}
+\entryhead{6.7}{Family 12. Prisms and slabs}{155}
+Select one of the first sixteen mixed words. Start from a right prism on an admissible representative. Distinguish the three construction branches.
+ 
+\bul{Bare prisms} Each word supplies one, for 16 types. Explain why none belongs to the infinite prism series, whose bases have constant words.
+
+\bul{Caps on walls} On the eight words admitting attachments, mark eligible wall positions. Choose a flat wall, rectangular frustum, point or ridge in either direction, with the allowed extra band for $P_*$ and $K$. Enforce a common height and the word-specific restrictions. Compare the wall symmetries before counting the 106 nonbare outcomes.
+
+\bul{Slabs} Specify the six shrinking panels by a word on $T,Z$ and the intervening panels by the seed. Only $T^6$ can continue past its hexagonal rim. Describe the optional second band and equivalences on viewing the slab from the opposite end. The five eligible passes contribute $7+8+6+6+6=33$.
+\plate{20}{A bare prism, the four ends on a wall of $W$, and a slab seen from both ends. Show the common-height obstruction with a pair of individually possible caps.}
+\src{\code{parquet_prisms_bases.py}, \code{parquet_prisms_walls.py} and \code{parquet_prisms_slabs.py} reconstruct and compare the three lists. Chapter 8 proves the site restrictions for every representative.}
+\entryhead{6.8}{Family 13. Cycles, prisms and antiprisms}{53}
+The names refer to contact graphs. Choose the four-cycle, eight-cycle, triangular prism, triangular prism missing a lateral edge or square antiprism. Restore all indicated pentagons to tips. At a marked rectangle retain it or use a point or a ridge in either direction. Explain the compatibility and the quotient on each whole map. Twelve templates give $37+1+10+2+3$ types. There are no remaining ordinary openings.
+\plate{21}{Place all five graphs above representative bodies and label the four possible rectangle states on a common diagram.}
+\src{\code{parquet_cycles_index.py} recovers the rectangle states. Verify them against the cycle and prism-graph meshes.}
+\sect{6.9}{What the construction catalogue establishes}
+Sum the first five families to $53{,}263{,}576$. The seven completed-graph families have 23 graphs, 1,024 templates, 4,166 cores and 55,987 types. Add the 155 prisms and slabs. Explain the inverse tests needed for disjointness both within and between families.
+\basebox{Transition to the proof}{The remaining question is whether an arbitrary convex parquet polyhedron necessarily occurs in the catalogue. Begin again from the face dictionary and the four standard series.}
+
+\sheet{12}{PART III \quad / \quad CHAPTER 7}{How to prove exhaustion}{7. Local and global tests}
+\sect{7.1}{A finite problem and a disjoint order}
+Remove the four series by their incidence and angle signatures. Derive the preliminary bound $n\le60$ on constant faces from Pryakhin's large-label lemmas. List cyclic stars up to reflection using $\sum\alpha_i<2\pi$ and $2\max\alpha_i<\sum\alpha_i$. Degrees are $3,4,5$. Reproduce the preliminary $247+83+3=333$ stars and bound the number of vertices by the minimum positive defect and total curvature $4\pi$.
+
+A \emph{pass} owns a finished type if its first present word in the order of Appendix E is that pass's seed. Delete earlier words from the search unless an argument explicitly uses a larger necessary superset. Root at one occurrence for enumeration. Forget all marks before counting. Show on a body with multiple identical facets why summing marked belts would fail.
+\sect{7.2}{From a vertex link to a whole first layer}
+Define the spherical link, angular belt, rooted face assignment and exposed rim. At a trivalent corner the interior dihedral on the $i,j$ edge with third sector $k$ satisfies
+\[
+ \cos D(i,j;k)=
+ \frac{\cos\alpha_k-\cos\alpha_i\cos\alpha_j}
+      {\sin\alpha_i\sin\alpha_j}.
+\]
+Require matching values at both ends. At degrees four and five propagate all possible folds, with the strict convex branch specified. Explain when a parameter survives. Use exact comparison or proved interval exclusion with a covering of the full domain.
+\sect{7.3}{Extending a disk}
+Choose one unfinished incidence. Either identify compatible boundary incidences or supply a new face or vertex star. Include rim identifications, partial stars and a closing cap. Prove completeness of this branching choice and of every pruning test. Use shared edge equations on partial faces only when the omitted variables have been correctly eliminated. Explain the role of symmetry at the current mark.
+\sect{7.4}{Acceptance and unmarking}
+Check the sphere map, strict fan or explicit spatial realization, positive lengths, supporting planes and dissections. Record the least full code over all root darts and both orientations, using the angle, next dart and opposite dart. Hashes serve as indices. Distinguish infeasibility certificates, upper bounds and positive witnesses.
+\plate{22}{A complete belt calculation at $F$, a free fold on a quadrivalent link and two possible identifications of one rim. Align the labels with the recorded code.}
+\basebox{Computational convention}{Short script names in Chapters 8 and 11 denote files \code{research/parquet_<name>.py}. Give each pass its input words, rejected classes, remaining maps, proof of realizability and unmarked count.}
+
+
+\sheet{13}{PART III \quad / \quad CHAPTER 8}{The five words with a 30 corner}{8.1--8.5. The five words with a 30 corner}
+Open the proof with the smallest complete example. Define a tilted wall by its dihedral with the seed. Use the same notation for an upright prism, a single attached cap and two attached caps throughout. In this group keep all allowed constant words.
+\entryhead{8.1}{Pass 1. The nine-sided face $F$}{15}
+Take the reader from the two $6$--$6$ sites to the four belts $F_0,F_2,F_4,F_6$ indexed by the number of quadrivalent seed vertices. Exhibit the obstruction at the outer vertex of $F_6$. Record $1,4,10,0$ admitted first layers and prove uniqueness of the closure in each positive case. The ten unordered pairs of four ends illustrate the count $(4^2+4)/2=10$ under interchange. Prove that forgetting the seed gives no further identifications.
+\src{Use \code{mixed_ring}, \code{five_window}, \code{f6_layers} and \code{f_cap_witnesses}. Include the first worked input, two rejected extensions and one full positive certificate.}
+\entryhead{8.2}{Pass 2. The two-acute heptagon $J_{30}$}{1}
+Run the link and whole-face tests at both acute corners. Prove that the remaining vertical walls terminate on the translated heptagon. Give the unit model composed of a pentagon and two triangles for later use in the conditional-edge corollary.
+\src{Use \code{heptagon_belt} and the bare-prism register.}
+\entryhead{8.3}{Pass 3. The octagon $O$}{5}
+Use the upright solution and the only tilted site. With wall width $s$ and height $h$, derive the support bound $0<t\le\min(s,h)/\sqrt2$ for the outward depth. Prove that an additional rim cannot occur beyond the four possible end states.
+\entryhead{8.4}{Pass 4. The hexagon $H$}{5}
+Apply the one-wall lemma again, now identifying the two candidate tilt positions by reflection. Recover the prism and the four caps. Show why an arbitrary parquet representative of the hexagon can be used.
+\src{Use \code{one_tilt_closures} for both sections. State exactly where the upright walls force a horizontal supporting facet.}
+\entryhead{8.5}{Pass 5. The heptagon $H_p$}{25}
+Reduce nineteen compatible belts to the four realizable positions. The two inequivalent single sites and the simultaneous pair give $1+4+4+16$. Contrast this ordered pair count with $F$. Check the common height and the symmetry of the marked seed.
+\src{Use \code{hp_belts} and \code{hp_witnesses}.}
+\basebox{Plate 23}{Draw the $F$ calculation in four columns, including the failed outer link. Below it place the sites on all five faces and the four terminal sections of one cap. Subtotal $51$.}
+
+\sheet{14}{PART III \quad / \quad CHAPTER 8}{Slabs and the first edge collapse}{8.6--8.11. Slabs and collapse}
+State the shortening lemma before using it. Track the offsets of the moving lines, positivity of every old edge and the induced planar dissection up to the first collapse. Treat a face, a segment and a point as different possible limits. Explain precisely which implication proves necessity and how a reverse construction gives existence.
+\entryhead{8.6}{Pass 6. The mixed eleven-gon}{8}
+Use the unique $120^\circ$ corner as root. Present the trivalent $(5,5)$ patch, which has positive shared lengths and a parquet base but admits no convex closure. Analyze the remaining belts, including the $(3,3,3)$ layer, and obtain one prism and seven slabs.
+\src{Use \code{eleven_closures} and \code{eleven_333_closures}. Reproduce the failed extension of the supported patch.}
+\entryhead{8.7}{Pass 7. The symmetric octagon}{23}
+Separate belts with a trivalent anchor from all-quadrivalent rings. Carry the common fold parameter through the entire rim. Prove the limiting argument when the shortened polygon is a segment. Record one bare prism, fourteen wall attachments and eight slabs.
+\src{Use \code{octagon_closures} and the independent comparison of wall and slab maps.}
+\entryhead{8.8}{Pass 8. The symmetric decagon $D$}{7}
+Treat the upright and pentagonal belts, then the three quadrivalent alternatives at the two exceptional corners. Follow the $T^6$ rim through the possible second bands. Remove the marking and obtain one prism and six slabs.
+\src{Use \code{decagon_333_closures}, \code{decagon_quad_closures} and the trivalent argument in \code{parquet_decagon_trivalent_closures.tex}.}
+\entryhead{8.9}{Pass 9. The unequal-run decagon $E$}{7}
+Recompute the stabilizer for unequal runs. Identify earlier $D$ maps by canonical code. Obtain a prism and six new slabs with \code{unequal_decagon_closures}.
+\entryhead{8.10}{Pass 10. The nonagon $N$}{7}
+Use its threefold repetition to reduce the rim words. Track the first edge collapse and the alternative horizontal mark. Recover six new slabs and a prism with \code{nonagon_333_closures} and \code{nonagon_square}.
+\entryhead{8.11}{Pass 11. The right octagon}{1}
+Analyze the two right angles directly. Prove that only the prism survives with \code{right_octagon_belts} and \code{right_octagon_closures}.
+\basebox{Plate 24}{Compare the supported but unclosable eleven-gon layer, the segment limit and the $T^6$ continuation. Label the opposite seed in each repeated slab. Subtotal $53$.}
+
+\sheet{15}{PART III \quad / \quad CHAPTER 8}{Houses, roofs and upright walls}{8.12--8.16. The last five early passes}
+\entryhead{8.12}{Pass 12. The house pentagon $P_*$}{11}
+Start from the planar strip lemma. A parquet house consists of a rectangle and an equilateral triangle on a full side. Derive the necessary side vector $(s,a,s,a,s)$ for $s,a>0$. Enumerate the belts at the acute tip, including degree five. Explain how the remaining wall can take an end directly or carry an additional band. Recover ten attachments and the bare prism.
+\src{Use \code{pentagon_belts}, \code{pentagon_witnesses} and the dissection proof in \code{parquet_pentagon_structure.tex}.}
+\entryhead{8.13}{Pass 13. The hexagon $K$}{33}
+Prove the truncated roof formula $(s-r,r,a,s,a,r)$ with $0<r<s$, $a>0$. Separate the following three cases. Count the surviving attachments after unmarking. Explain any duplication between marked realizations.
+ 
+{\small\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\toprule
+\hdr{Marked belt class}&\hdr{Edge tests}&\hdr{Common fold}&\hdr{Closing belts}\\\midrule
+An anchor of degree three, no degree five&439&51&6\\
+Every corner of degree four&105&21&0\\
+Some corner of degree five&239&6&0\\\bottomrule
+\end{tabularx}}
+\src{Use \code{k_classification} and \code{k_witnesses}. End with the 32 nonbare maps and the prism.}
+\entryhead{8.14}{Pass 14. The right heptagon $G$}{1}
+Use the right-angle and $120^\circ$ sectors to force the prism. Prove that every realization has the asserted form with arbitrary height. Use \code{right_heptagon_closures}.
+\entryhead{8.15}{Pass 15. The symmetric hexagon $S$}{1}
+Mark one acute corner and propagate to its opposite. Exclude the nonvertical possibilities and give the unit square with opposite triangular additions as the special unit model. Use \code{symmetric_hexagon_closures}.
+\entryhead{8.16}{Pass 16. The acute heptagon $W$}{5}
+Prove that only the crown, the unique $6$--$6$ edge, can carry the exceptional wall. Varying the lengths can make another wall square without changing its forbidden link. Give the prism, smaller rectangle, point and two oriented segment ends with \code{acute_heptagon_closures}.
+\plate{25}{Show the common strip proof for $P_*$ and $K$ and the five closures of $W$, using a second, visibly different $W$ representative as a check.}
+\basebox{Corollary}{This group adds $51$. Together $51+53+51=155$ types exhaust the sixteen early passes and coincide with Family 12. This is the first complete comparison of a proof block with a construction family.}
+
+\sheet{16}{PART III \quad / \quad CHAPTER 9}{A smaller alphabet and two reductions}{9. The residual alphabet and the parent maps}
+\sect{9.1}{Which constant faces remain?}
+Now only $A,Z,B$ and constant words are available. Adapt the large-face argument of Gr\"unbaum and Johnson to this precise assumption. An acute corner can lie on any of four words. Carry the shared dihedral to the far end before identifying the panel. Prove the large-label bound, exclude odd $n\ge13$ and eliminate $14,18$ by a half-cycle parity test and a separate argument for a skew rim. Establish that $16$ and $20$ occur.
+\sect{9.2}{Three small odd cases}
+For $11$, alternating blocks of weights one and two force divisibility by three. For $9$, follow the rectangle to its fourth corner. For $7$, explain why the block test fails and finish the finite anchored calculation and the $14$-gon section. Outside the four series conclude
+\[
+           n\in\{3,4,5,6,8,10,12,16,20\}.
+\]
+Together with Chapter 8 this gives the finite Atlas face menu. A large angle label on a mixed word is a separate matter.
+\src{Give proofs from \code{parquet_gj_residual.tex}, \code{parquet_hendecagon.tex} and the two equiangular odd-face notes. Include the algebraic checks in \code{parquet_gj_angle_checks.py} and the \code{parquet_seven_} scripts.}
+\sect{9.3}{Two canonical levels of simplification}
+Describe the spherical normal fan, with one cell per vertex and fixed side lengths given by exterior turns. Merge two $566$ cells across an edge between the two $6$ sectors at both ends. The resulting alternating $3535$ contact records a possible inverse opening. Closing all ordinary openings gives the \emph{ordinary core}.
+
+Reach the \emph{angular base} by removing the other paired $66$ diagonals ($k66$ ends with $k=3,4$), eliminating complete pentagonal wheels with the required contact splits, and suppressing eligible rectangular bevels. Specify the local tests and order in full. Prove preservation of a strict fan, compatibility at touching operations, termination and uniqueness of the parent up to map isomorphism.
+\sect{9.4}{The inverse theorem}
+List precisely the legal inverse operations and prove that every original body is recovered. Require a fresh support and length test after inverse choices. A reduced fan can lose metric realizability. Explain why testing all bases for ordinary positive face lengths would invalidate the proof.
+\plate{26}{Draw the three pair moves, wheel and rectangular bevel in the primal map and normal fan. Distinguish a formal angular map from a certified spatial model.}
+\basebox{Common proof dependency}{Develop the reduction and reconstruction lemmas once, using \code{b_universal/pass-b-enumeration.tex} and \code{b_universal/five/five.tex}. Both Chapters 10 and 12 use them independently of any list of known bodies.}
+
+
+\sheet{17}{PART III \quad / \quad CHAPTER 10}{Pass 17. Finding the angular bases of B}{10.1--10.4. Pass B from scratch}
+\sect{10.1}{The theorem and its three independent checks}
+State that every $B$ type determines exactly one core and one base. A base may have many cores and a core many types. In the generating direction establish coverage, then existence, then absence of repetitions. Specify the input and output of \code{b_universal/stages/bases.py}. It accepts the residual alphabet and geometric lemmas. It must work without any list of descendants.
+\sect{10.2}{The corrected length test on a bare map}
+For permanent lengths $x_e>0$ introduce nonnegative corner corrections $c_{Fv}$. Write
+\[
+ \sum_{e=vw\subset\partial F}(x_e+c_{Fv}+c_{Fw})d_{Fe}=0.
+\]
+Derive the columns from the two sides restored by an equilateral tip. Couple opposite $3$ sectors at $3k3k$, the five pentagon variables at $33333$, and both ends of an eligible bevel. Check the model folds. Explain which equations may safely be omitted in a necessary test. Try every possible source of a future $B$, including the wheel alternative. Show why this first test only gives an upper bound.
+\sect{10.3}{Largest label at most six}
+Use $T,R,\C5,A,Z,B,\C6$ together. Enumerate marked stars and collars. Intersect neighboring fold intervals and prune unsupported choices. Search first from a $B$ or $\C6$ collar in the designated range, then by marking the future source of $B$ for the complementary range. Prove coverage even if neither $B$ nor $\C6$ remains. Explain the 1,196 starts, 7,476 unrooted maps and 644 candidates after preliminary tests. The adjusted equations and prospective $B$ test leave 593.
+
+Break down these 593 into 154 five-word bases with intrinsic positive lengths, 69 without them, and 370 containing $B$ or $\C6$. Develop one of the 69 in detail. Their 902 cores yield 1,137,852 types. This is the clearest reason to keep the correction columns.
+\sect{10.4}{The large faces in a reduced map}
+A large label persists under reduction. Give separate lemmas for octagons including the continuous-fold exclusion and the open crown, decagons divided by adjacency, and $12,16,20$ via planar sections and shrinking cap panels. Explain why the auxiliary section does not become a forbidden reduction site. Give the minimal-counterexample argument for the open crown.
+\plate{27}{A base with impossible uncorrected lengths, its feasible corrected equations and the realized descendant. Beside it show how to undo a crown at an octagon.}
+\basebox{Scripts}{Use \code{stages/support.py} for the necessary test, \code{seven/all.py} for the two ranges and the octagon, decagon and large-face routines called by \code{stages/bases.py}. The next stage receives only 898 bare maps.}
+
+\sheet{18}{PART III \quad / \quad CHAPTER 10}{Pass B. From bases to all openings}{10.5--10.8. Cores and openings of B}
+\sect{10.5}{From bases to cores}
+Read only the bare maps. Restore bevels at eligible $3kk$ ends, allow both opposite pairs at $3333$ as alternative splits, split eligible $3434$ cells and insert selected wheels at $33333$. Include the empty choices. Recontract ordinary edges, check the returned parent and compare full codes. Store the paired decagonal branch by its independent choices.
+\sect{10.6}{From cores to types}
+Open a subset of eligible $3535$ contacts. Require the prescribed diagonal and use positive variables exactly on the opened sites. On a face with $n_i$ corners of label $i\in\{3,6\}$, one surviving acute corner identifies $B$ by $2n_3+n_6=6$. Prove that the strict link solution develops to the spherical fan and that positive common lengths integrate to a convex polyhedron. This supplies the existence argument needed before applying Chapter 2.
+\sect{10.7}{Counting compatible sets of openings}
+Derive the positive balance test. A separating functional forces the selection of a negative column. Conversely a strict balance can absorb optional columns in its span. Impose equality on permutation cycles for each automorphism. Justify Burnside by the unique contraction. At 30 contacts recover the directed circulation test of Family 3 and the $6{,}169{,}903$ orbits with $B$. For adjacent decagons prove that the possible shallow bevels are disjoint, select the choices giving $B$ and show that each is its own core.
+\sect{10.8}{The two branches and the theorem}
+{\small\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}\toprule
+\hdr{Base class}&\hdr{Candidates}&\hdr{Bases}&\hdr{Cores}&\hdr{Types}\\\midrule
+Largest label at most 6&644&593&5,544&30,318,648\\
+Largest label 8&28&11&282&282\\
+10, no adjacent decagons&195&119&544&16,850\\
+12, 16 or 20&6&2&3&120\\\midrule
+Ordinary branch&873&725&6,373&30,335,900\\
+Adjacent decagons&173&173&22,916,715&22,916,715\\\midrule
+\textbf{Both branches}&\textbf{1,046}&\textbf{898}&\textbf{22,923,088}&\textbf{53,252,615}\\\bottomrule
+\end{tabularx}}
+
+Every surviving base and core has a descendant. The 6,373 count excludes the compressed singleton families. Keep this convention explicit at every comparison with the Atlas.
+\plate{28}{Follow zero-based base 574, containing a twenty-gon, to two cores and $112+7$ types. On the facing page show a paired base and two independent shallow bevels.}
+\par\vfill{\centering
+\begin{tikzpicture}[every node/.style={font=\sffamily\small,align=center},bc/.style={draw=sea,fill=pale,minimum width=3.15cm,minimum height=.78cm},arr/.style={->,thick,sea}]
+\node[bc] (a) at (0,0){898 bases};
+\node[bc] (b) at (4.45,.56){725 ordinary};
+\node[bc] (c) at (4.45,-.56){173 paired};
+\node[bc] (d) at (8.7,.56){6,373 cores};
+\node[bc] (e) at (8.7,-.56){Bevel orbits};
+\node[bc,fill=sand,draw=gold] (f) at (13,.56){30,335,900 types};
+\node[bc,fill=sand,draw=gold] (g) at (13,-.56){22,916,715 types};
+\draw[arr](a.east)--(b.west);\draw[arr](a.east)--(c.west);
+\draw[arr](b)--(d);\draw[arr](c)--(e);\draw[arr](d)--(f);\draw[arr](e)--(g);
+\end{tikzpicture}\par}
+\basebox{Scripts}{\code{stages/cores.py} writes ordinary codes, paired families and the parent table. \code{stages/develop.py} counts supports and can materialize sample types. Publish the full input and output schema and the inverse checks.}
+
+\sheet{19}{PART III \quad / \quad CHAPTER 11}{Six descending equiangular passes}{11. Passes 18--23, from twenty to six}
+Remove $B$. Keep $A,Z$ and the allowed constants no larger than the current seed. Exclude standard members by their full signatures. In each section retain arbitrary lengths of the marked face. For the last three passes prove the auxiliary trapezoid and cap lemmas on their own alphabets before using them. Their hypotheses differ from those of Chapter 12.
+\entryhead{11.1}{Pass 18. The twenty-gon}{27}
+List the five matching angular belts. The only nonstandard collar alternates ten triangles and ten $Z$ panels. Enumerate both cap classes of its decagonal rim by the $3,4$ and $3,5$ sector pairs. Use \code{c20_belts}, \code{c20_collar}, \code{c20_direct_caps} and \code{c20_families}.
+\entryhead{11.2}{Pass 19. The sixteen-gon}{2}
+Reduce to the alternating collar with an octagonal rim. The two closures carry a whole or a cut square cupola. Use \code{c16_pass}. Explain why this positive result coexists with no sixteen-gon base in pass $B$.
+\entryhead{11.3}{Pass 20. The dodecagon}{3}
+Of seven angular belts, the alternating collar gives the three nonstandard caps over a hexagonal section. Analyze $TTT,TTZ,TZZ,ZZZ$ and retain all except $TZZ$. The $TTZ$ solution requires a nonregular base. Use \code{c12_pass}.
+\entryhead{11.4}{Pass 21. The decagon}{49,235}
+Resolve 36 matching belts by ordinary decorated hosts, modified centers, five-block belts, uniform belts and the remaining cut pentagonal cupolas. Show the disjoint split $48{,}488+96+181+39+431$. Explain the canonical treatment of several decagons. Use \code{c10_belts}, \code{c10_pass} and \code{c10_closures}.
+\entryhead{11.5}{Pass 22. The octagon}{117}
+Of 53 belts, 20 occur outside the standard families. Cover anchored and continuous rings. Reconcile cube constructions and cut square cupolas by $80+59-32+10$. Use \code{c8_pass}, \code{c8_quad_certificate} and \code{c8_cut_cupola}.
+\entryhead{11.6}{Pass 23. The hexagon}{11,245}
+Group by zero, two, four or six quadrivalent corners. Of 122 belts, 35 occur. Explain the 297-core branch giving 8,555 types, including why the full angular input before any $B$ filter is required. Complete the remaining folds and deduplicate. Use \code{c6_full_hexagon_openings}, \code{c6_quad}, \code{c6_cut_cupola} and \code{c6_pass}.
+\basebox{Plate 29}{Draw the three alternating collars at $20,16,12$, the irregular $TTZ$ witness, a repeated decagon and a hexagon opening. Subtotal $60{,}629$.}
+
+\sheet{20}{PART III \quad / \quad CHAPTER 12}{Pass 24. One five-word search}{12.1--12.4. The five-word enumeration}
+\sect{12.1}{A theorem for the whole remaining alphabet}
+Begin anew on $\{T,R,\C5,A,Z\}$. Reuse the proven reductions and inverse theorem. Enumerate all reduced maps on these words. An opening can create a trapezoid, so defer the test for $Z$ to the finished map. Include the six standard members temporarily. The same proof covers the four later passes.
+\sect{12.2}{Curvature as an integer bound}
+Measure angles in degrees. Write $j_v$ for the number of equiangular pentagon corners and $a_v$ for the indicator of a $33333$ apex. Let $p$ count pentagons and $u$ count apices. Define
+\[
+ \delta_v=360-\sum_{i\text{ at }v}\alpha_i,\qquad
+ h_v=(\delta_v-12j_v)/30,\qquad q_v=h_v-2a_v .
+\]
+The charge $h_v$ replaces each $108^\circ$ sector by $120^\circ$ for accounting purposes. The residual charge $q_v$ also sets aside the $60^\circ$ at each apex. Prove nonnegative integrality, the vertex bound of 60 and
+\[
+        \sum_v q_v=2d,\qquad d=12-p-u\in\{0,\ldots,12\}.
+\]
+Work $555,33333,43333$ by hand. Explain why reductions preserve $p+u$ and why the search can carry all values of $d$ at once.
+\sect{12.3}{From five words to 4,862 roots}
+Generate 148 marked stars and all collars using the face words, local reductions and compatible fold ranges. Root each map at a least collar. Explain why the priority order changes cost only. Verify a permutation of the entire domain and account for ties. At each step pair a free half-edge or insert a new endpoint with its entire star. Prove the completion invariant and termination. Give pseudocode short enough to read beside a small example.
+\sect{12.4}{Two precisely scoped shortcuts}
+For the remaining 426 collars after the initial 4,436, prove the equality-case exclusion of $3356$ only in the rectangle-free part with $Z$. At the last rectangle root all rectangle corners are $43333$. There $2d=4r$, with $r$ rectangles. The isolated-rectangle lemma excludes the single rectangle with $Z$ by the two required short bases. Prove transfer to a base even when its descendant lacks $Z$. State the weaker exhaustive branching rule available without either shortcut.
+\plate{30}{A labelled collar, one old-end pairing, one new-star insertion, and the four neighboring collars of the last rectangle.}
+\basebox{Scripts}{\code{z_universal/angular_build.py} and \code{angular_square.py} supply the roots and tie-breaking rules. Document the compiled worker, the two shortcut lemmas and the check for zero unfinished roots.}
+
+\sheet{21}{PART III \quad / \quad CHAPTER 12}{From 8,814 maps to 6,202 types with Z}{12.5--12.7. Screening, development and ownership}
+\sect{12.5}{Tests with independently checkable reasons}
+Print a subtraction table. The search visits 53,552,844 nodes and emits 21,623 rooted records. Forgetting the marking leaves 8,814 maps. Explain each exclusion by an example with a verifiable certificate.
+ 
+{\small\begin{tabularx}{\linewidth}{@{}Yrr@{}}\toprule
+\hdr{Test}&\hdr{Removed}&\hdr{Left}\\\midrule
+Weak fan with a forced flat fold and the comparison lemma&7,266&1,548\\
+Interval exclusion of all strict fold choices&1,059&489\\
+Failure of simultaneous support in the corrected equations&58&431\\
+Unit metric with a different maximal face map&21&410\\\bottomrule
+\end{tabularx}}
+
+For the last row, unit lengths would close every prescribed facet. Retriangulate the same intrinsic metric by legal diagonal flips. Certify a convex embedding with more maximal edges by interval Newton inclusion and strict support. Alexandrov uniqueness excludes the proposed map. This keeps the regular-faced catalogue available as an independent check.
+\sect{12.6}{Inverse construction}
+Restore bevels, eligible diagonals and wheels. Recontract, compare parent codes and obtain 1,688 trial cores. Test the model folds, simultaneous positive lengths and every admissible set of $3535$ openings, including the empty set. Retain 1,169 contributing cores. Verify every finished type by contraction and record all ancestor indices.
+\sect{12.7}{Count the finished types}
+{\small\begin{tabularx}{\linewidth}{@{}Yrrr@{}}\toprule
+\hdr{Condition on the finished map}&\hdr{Bases}&\hdr{Cores}&\hdr{Types}\\\midrule
+All five words allowed&410&1,169&6,325\\
+With $Z$&364&1,079&6,202\\
+Without $Z$, including standards&103&123&123\\
+Shared by these last two rows&57&33&0\\\midrule
+Outside the four series&405&1,163&6,319\\
+Outside the series and without $Z$&97&117&117\\\bottomrule
+\end{tabularx}}
+
+Demonstrate $364+103-57=410$. The six standards are the prisms and antiprisms of orders three through five. Their removal loses five bases because the octahedral base still has a nonstandard descendant.
+\plate{31}{The icosahedral base gives 82 cores and 576 descendants. Show a branch with $Z$ and one without it, and explain the split $570+6$.}
+\par\vfill{\centering
+\begin{tikzpicture}[every node/.style={font=\sffamily\small,align=center},bc/.style={draw=sea,fill=pale,minimum width=3.1cm,minimum height=.8cm},arr/.style={->,thick,sea}]
+\node[bc](a) at (0,0){410 bases};
+\node[bc](b) at (4.1,0){1,169 cores};
+\node[bc](c) at (8.2,0){6,325 types};
+\node[bc,fill=sand,draw=gold](d) at (12.6,.58){6,202 with $Z$};
+\node[bc](e) at (12.6,-.58){123 without $Z$};
+\draw[arr](a)--(b);\draw[arr](b)--(c);\draw[arr](c.east)--(d.west);\draw[arr](c.east)--(e.west);
+\end{tikzpicture}\par}
+\basebox{Scripts}{The driver \code{angular_complete.py} coordinates \code{angular_sieve.py}, \code{angular_support.py}, \code{angular_unit.py}, \code{angular_lift.py} and \code{angular_summary.py}. Give a fresh run separately from replay or comparison.}
+
+
+\sheet{22}{PART III \quad / \quad CHAPTER 13}{The last four passes and the total}{13. The last passes and reconciliation}
+Begin with the 117 nonstandard finished types without $Z$. Read the first available word in the order $\C5,A,R,T$. Give the exclusion list at the head of every section. Release the list of canonical codes for these small classes in full.
+\entryhead{13.1}{Pass 25. Equiangular pentagons $\C5$}{70}
+Allow $\C5,A,R,T$ and require a pentagon. Of the 72 possibilities before the series exclusion, set aside the pentagonal prism and antiprism. Separate 35 all-constant and 35 rhombus-bearing types. Explain why each can be given unit edges on the maximal-face map.
+\entryhead{13.2}{Pass 26. Rhombi $A$}{13}
+Require $A$ and allow only $A,R,T$. Use a rhombus marking and a second equivalent marking of a single body to illustrate the unmarked output. Exhibit the unique unit diagonal dividing the rhombus into two equilateral triangles.
+\entryhead{13.3}{Pass 27. Rectangles $\C4$}{27}
+Only rectangles and triangles are left. Require a rectangle and exclude the standard members. Normalize simultaneously to squares and unit triangles by Chapter 2. Identify the three Archimedean and 24 Johnson representatives in Chapter 14.
+\entryhead{13.4}{Pass 28. Triangles $\C3$}{7}
+Close the proof with the seven remaining deltahedra. Put the missing octahedron beside them and identify its position in the antiprism series. Check the list without using a prior classification to prune the search.
+\sect{13.5}{Proof of the main theorem}
+Prove that the first-face rule partitions the claimed universe. For each accepted map exhibit the construction and conversely recover its family parameters up to the appropriate action. Show how the separate counts agree on each cell of Appendix E. Sum once.
+\[
+ \underbrace{155}_{1\text{--}16}
+ +\underbrace{53{,}252{,}615}_{17}
+ +\underbrace{60{,}629}_{18\text{--}23}
+ +\underbrace{6{,}202+70+13+27+7}_{24\text{--}28}
+ =\boxed{53{,}319{,}718}.
+\]
+\plate{32}{The last four filters as a sequence of nested alphabets. Include the eight deltahedra, with the octahedron explicitly marked as standard.}
+\basebox{Computation}{Use \code{angular_summary.py} and the finished maps for ownership. Check against \code{parquet_grand_reconciliation.py} and \code{parquet_final_pass_matrix.py}. Explain why totals alone cannot certify completeness.}
+
+\sheet{23}{PART IV \quad / \quad CHAPTER 14}{Recovering the classical catalogues}{14. CRPs, Johnson solids and conditional edges}
+\sect{14.1}{Equiangular facets and ordinary CRPs}
+Restrict to constant words. The all-ones vector closes each face. By Chapter 2 every such type has exactly one unit-edge regular-faced representative up to congruence. Conversely every convex regular-faced polyhedron (CRP) gives such a type. Derive the parallel translation of facets in \plink{https://www.mathnet.ru/eng/mt551}{Milka's Theorem 4}. Explain why the cube and octahedron occur in Chapter 3. Recover all prisms and antiprisms separately.
+\sect{14.2}{The Johnson subcatalogue}
+After unit normalization, separate the regular and Archimedean solids by the vertex-transitive action, counting mirror images once. Face restrictions alone do not distinguish the Johnson solids. Print the identifier match $J_1$ through $J_{92}$ as an appendix table.
+
+{\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+\hdr{Largest constant face}&$\C{10}$&$\C8$&$\C6$&$\C5$&$\C4$&$\C3$&\hdr{Total}\\\midrule
+Platonic, outside the series&0&0&0&1&0&2&3\\
+Archimedean&2&2&3&3&3&0&13\\
+Johnson&18&5&9&31&24&5&92\\\midrule
+Ordinary finite CRPs&20&7&12&35&27&7&108\\\bottomrule
+\end{tabular*}}
+\sect{14.3}{Conditional edges and $\mathrm{CRP}^{0}$}
+Allow a flat dihedral between regular faces in a common plane. Require every vertex to be proper. Merge such faces into maximal facets. Require edge-to-edge regular faces. Three tile corners at a true vertex in a single facet would sum to at least $\pi$. Thus the internal diagonals have disjoint endpoints. Across a diagonal the two angles must sum to less than $\pi$, allowing only $3+3,3+4,3+5$. A triangle can use just one diagonal. Connectivity leaves precisely these five composites.
+\begin{center}
+\begin{tikzpicture}[scale=.90,line width=.8pt]
+\begin{scope}[shift={(0,0)}]
+\draw[sea,fill=pale](-.95,0)--(-.32,1.091)--(.94,1.091)--(.31,0)--cycle;
+\draw[gold,dashed](-.32,1.091)--(.31,0);
+\end{scope}
+\foreach \x/\j in {3/0,9/1}{\begin{scope}[shift={(\x,0)}]
+\draw[sea,fill=pale](-.55,0)--(.55,0)--(.55,1.1)--(0,2.0526)--(-.55,1.1)--cycle;
+\draw[gold,dashed](-.55,1.1)--(.55,1.1);
+\ifnum\j=1
+\draw[draw=none,fill=pale](-.55,0)--(.55,0)--(0,-.9526)--cycle;
+\draw[sea](-.55,0)--(0,-.9526)--(.55,0);
+\draw[white,line width=1.3pt](-.54,0)--(.54,0);\draw[gold,dashed](-.55,0)--(.55,0);
+\fi\end{scope}}
+\foreach \x/\j in {6/0,12/1}{\begin{scope}[shift={(\x,.72)}]
+\foreach \i in {0,...,4}{\coordinate (p\i) at (90+72*\i:.88);}
+\coordinate (a) at (-1.528,-.497);\coordinate (b) at (1.528,-.497);
+\ifnum\j=0
+\draw[sea,fill=pale](p0)--(p1)--(a)--(p2)--(p3)--(p4)--cycle;
+\else
+\draw[sea,fill=pale](p0)--(p1)--(a)--(p2)--(p3)--(b)--(p4)--cycle;
+\draw[gold,dashed](p3)--(p4);
+\fi
+\draw[gold,dashed](p1)--(p2);
+\end{scope}}
+\foreach \x/\w/\t in {0/A/3+3,3/{P_*}/3+4,6/H/3+5,9/S/3+4+3,12/{J_{30}}/3+5+3}
+{\node at (\x,-1.36) {$\w$};\node[font=\small] at (\x,-1.9) {$\t$};}
+\end{tikzpicture}
+\end{center}
+\plate{33}{The five allowable seams. Conversely their unit models close and split canonically. Count 71 additions containing $A$ and seven others. Thus 78 types require a seam, or 186 finite types if ordinary CRPs are included. Exclude subdivisions adding flat vertices.}
+\sect{14.4}{Two independent checks}
+Group the 71 rhombus cases by first face $\C{10},\C8,\C6,\C5,A$ to get $13,3,7,35,13$. On the smaller alphabet $T,R,\C5,A$ recover 75 ordinary and 48 conditional types before removing the six standard members. Check the individual maps against the external catalogues only after enumeration.
+\basebox{Check}{Compare the seven other additions by pass, $J_{30},H,P_*,S$ giving $1,2,3,1$. Cite the \plink{https://tupelo-schneck.org/polyhedra/index.html}{conditional-edge catalogue}, Timofeenko's \plink{https://doi.org/10.1090/S1061-0022-10-01105-2}{paper} and \plink{https://doi.org/10.1090/S1061-0022-2012-01217-3}{correction}.}
+
+\sheet{24}{PART IV \quad / \quad CHAPTER 15}{The Atlas as a companion to the paper}{15. The Atlas}
+\sect{15.1}{Start with a construction or a face}
+Introduce the Infinite view and the thirteen finite families. Show how the construction controls depend on the chosen parent and how to return to the classification table. Contrast an original type number with its position among the current matches. Demonstrate direct selection, previous and next, random selection and a copied link to the same example.
+\sect{15.2}{The face filters and the classification table}
+Explain all 28 face controls. \textbf{In} requires the word, \textbf{Out} forbids it and \textbf{Any} leaves it unrestricted. Required words must all be present. The test sees maximal facets only. Show the reset operation, live family and pass counts, the subdivision tables and the link to the first match. With an active filter the displayed alphabet is finite, even for the Infinite view. Reset before asking for an arbitrary order $n$.
+
+{\small\begin{tabularx}{\linewidth}{@{}Yr@{}}
+\toprule
+\hdr{Worked queries on the finite catalogue}&\hdr{Matches}\\\midrule
+Exclude all nineteen mixed words&108\\
+Allow constants and $A$ only&179\\
+Also permit $J_{30},H,P_*,S$&186\\
+Allow only $T,R,\C5,A,Z$ and require $Z$&6,202\\
+Require $B$ and exclude the first sixteen words&53,252,615\\\bottomrule
+\end{tabularx}}
+\sect{15.3}{Inspect a representative}
+Rotate the model, select a face and compare the angle word with the inspector and normalized edge ratios. Toggle labels, tile seams and the available comparison view. Explain why a displayed tiling gives one witness and why a triangular rendering mesh adds no facets. Show coordinate and face-cycle export where available. For very large orders explain the sampled drawing and the exact belt data.
+\sect{15.4}{How the table and viewer agree}
+Give one diagram connecting the canonical map, construction parameters, orbit representative, face bit mask, filtered index and displayed mesh. Separate exact combinatorial counts from display approximations. Describe downloads of the classification, CSV tables and verification program. End the paper with a reproducible walk from a printed figure to the Atlas and back.
+\plate{34}{Two annotated screenshots. Start with the $Z$ query, follow a matching row to a body, select its trapezoid and show the same word in the face dictionary. Give a permanent static alternative to each link.}
+\basebox{Technical note}{Pin the Atlas release. Describe the role of \code{face-index.js}, \code{face-filters.js} and \code{filtered-classification.js}. Replay \code{parquet_filters_check.js}, \code{parquet_classification_check.js} and the family-specific viewer tests against the published build.}
+
+\sheet{25}{APPENDICES \quad / \quad A--D}{What the paper must make reproducible}{Appendices A--D. Reproduction and illustrations}
+\sect{A.1}{Sources, notation and exact local tests}
+Give the concordance of words, star symbols, pass numbers and Atlas names. Include the tables of allowed stars, fold formulas, algebraic sign checks and domain endpoints. Distinguish a spherical link from its polar. Specify which arithmetic is rational or algebraic, which tests use outward interval bounds and how zero and equality cases are settled.
+\sect{A.2}{Proof dependencies}
+Print a dependency diagram. The planar lemmas and fan reconstruction precede every use. Auxiliary trapezoid and three-triangle contraction results used in passes 21--23 need independent statements with the full input ranges used there. Trace back every imported table to its generator. Forbid using the output of the classification as a hypothesis in its own search.
+\sect{B.1}{A script register before drafting}
+Prepare a versioned GitHub repository and a permanent release archive before freezing manuscript references. Give each program a stable identifier, theorem or lemma number, exact input and output, dependencies, working directory, command, test cases, runtime and memory. Cite a release tag, commit and archival DOI once deposited. Keep historical comparisons optional. Do not require private machine paths, old caches or a live website.
+\sect{B.2}{Small reproducible entry points}
+From the repository root, with Python 3.10, assertions enabled, pinned libraries and a C++20 compiler, document these existing drivers. Keep the early and descending passes in a separate manifest with their geometric inputs.
+{\footnotesize
+\begin{verbatim}
+python3.10 -B research/b_universal/stages/bases.py --workers 32
+python3.10 -B research/b_universal/stages/cores.py --workers 32
+python3.10 -B research/b_universal/stages/develop.py --workers 32
+python3.10 -B research/z_universal/angular_complete.py \
+  --workers 8 --equality --strip --symmetry
+python3.10 -B output/parquet-atlas-tables/verify.py
+\end{verbatim}}
+\sect{C.1}{Verification independent of the generators}
+Publish canonical incidence arrays, ancestry tables, symmetry actions, negative certificates, positive witnesses and checksums. Distinguish a fresh traversal from replay of saved leaves and from a sum of table entries. Require coverage of every root with zero unresolved cases. Provide a small checker for a single family as well as an end-to-end check.
+\sect{D.1}{The illustration register}
+Commission Plates 1--34 as numbered groups, with a common view for parent and child, color plus line style for old and new edges, dashed flat seams and legible grayscale versions. For every solid store its code, parameters, lengths, camera, rendering script and caption. Include the $J_1$--$J_{92}$ cross-reference and the 78 additional conditional-edge examples in the supplement.
+\basebox{Publication sequence}{First freeze the mathematical definitions and input contracts. Then replay the proofs on a clean installation, reconcile the Atlas, archive the release and insert permanent citations. The paper should remain readable with the site offline.}
+
+
+\sheet{26}{APPENDIX E \quad / \quad RECONCILIATION}{One table for both classifications}{Appendix E. The full family by pass matrix}
+\sect{E.1}{Read across for a family or down for a pass}
+Write $m_{ij}$ for the number of unmarked finite types in Atlas family $i$ owned by pass $j$. A dot means zero. The entire $13\times28$ matrix fits here using the following simplification. For columns 1--16 only Family 12 contributes. Its entries in order are
+\[
+    (15,1,5,5,25,\quad 8,23,7,7,7,1,\quad 11,33,1,1,5).
+\]
+They sum to 155. In the two tables the first column gives the Atlas family number of Chapter 4. Column titles use the face symbols of the corresponding passes.
+\medskip
+
+{\small\renewcommand{\arraystretch}{1.00}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}\toprule
+\hdr{ID}&$B$&$\C{20}$&$\C{16}$&$\C{12}$&$\C{10}$&$\C{8}$&$\C6$\\\midrule
+1 & 22,916,715 & $\cdot$ & $\cdot$ & $\cdot$ & 48,584 & $\cdot$ & $\cdot$\\
+2 & 17,451,051 & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & 7,851\\
+3 & 10,376,999 & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & 1,249\\
+4 & 1,360,017 & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & 1,339\\
+5 & 1,094,111 & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & 308\\
+6 & 33,364 & 25 & $\cdot$ & $\cdot$ & 580 & $\cdot$ & 219\\
+7 & 13,253 & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$\\
+8 & 4,028 & $\cdot$ & $\cdot$ & $\cdot$ & 12 & $\cdot$ & 24\\
+9 & 1,606 & 2 & 2 & 3 & 32 & 108 & 202\\
+10 & 1,269 & $\cdot$ & $\cdot$ & $\cdot$ & 27 & $\cdot$ & 39\\
+11 & 202 & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & 14\\
+12 & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$\\
+13 & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & 9 & $\cdot$\\
+\midrule\hdr{Total} & 53,252,615 & 27 & 2 & 3 & 49,235 & 117 & 11,245\\
+\bottomrule\end{tabular*}}
+
+\medskip
+{\small\renewcommand{\arraystretch}{1.00}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
+\hdr{ID}&$Z$&$\C5$&$A$&$\C4$&$\C3$&\hdr{All 28 passes}\\\midrule
+1 & $\cdot$ & 6 & $\cdot$ & $\cdot$ & $\cdot$ & 22,965,305\\
+2 & 4,638 & 21 & $\cdot$ & $\cdot$ & $\cdot$ & 17,463,561\\
+3 & 570 & 5 & $\cdot$ & $\cdot$ & 1 & 10,378,824\\
+4 & 77 & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & 1,361,433\\
+5 & 34 & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & 1,094,453\\
+6 & 120 & 15 & $\cdot$ & 1 & $\cdot$ & 34,324\\
+7 & 131 & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & 13,384\\
+8 & 117 & 1 & $\cdot$ & 3 & $\cdot$ & 4,185\\
+9 & 250 & 17 & 12 & 20 & 3 & 2,257\\
+10 & 224 & 5 & 1 & 1 & $\cdot$ & 1,566\\
+11 & 2 & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & 218\\
+12 & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & 155\\
+13 & 39 & $\cdot$ & $\cdot$ & 2 & 3 & 53\\
+\midrule\hdr{Total} & 6,202 & 70 & 13 & 27 & 7 & 53,319,718\\
+\bottomrule\end{tabular*}}
+\sect{E.2}{Check a row by hand}
+Family 3 spans five passes. Its $10{,}376{,}999$ members in $B$ gain $1{,}249+570+5+1$ in later passes, including the uncut icosahedron. In the full catalogue the 6,373 ordinary cores of $B$ have 17,370 additional descendants later. A further 949 cores contribute 988 types. This explains the 7,322 identifiers in the Atlas core table outside Families 1 and 12.
+\basebox{Archive}{Release the exact matrix, 232 subdivisions and the 66,948 post-$B$ map identifiers. Compare the family totals and the first present word independently. The table certifies the arithmetic once the geometric enumerations have been proved.}
+\end{document}

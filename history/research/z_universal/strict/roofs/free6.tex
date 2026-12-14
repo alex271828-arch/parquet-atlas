@@ -1,0 +1,385 @@
+\section*{Excluding a free obtuse corner on a parallelogram}
+
+Assume every pentagon corner is ordinary, and no $333$ occurs.
+We prove that if a pentagon occurs, $F=6333$ is impossible.
+Free vertices, meaning vertices off pentagons, may include
+$3333$ and $366$. The proof first places the obtuse sector of
+$F$ on a trapezoid, then uses its short base to determine the
+links on both sides. All arguments apply to a spherical diagram
+of the prescribed links with proper face incidences.
+
+We use the ordinary endpoint estimates of \emph{When all pentagon
+corners are ordinary} in \emph{Eight pentagons force equality in
+pass $Z$}. Those estimates and the proof there that every spoke
+bounding a free $6$ has a free far end precede the first use of the
+cost bound. In particular all mixed folds exceed $8.12$, and a
+crease off pentagons at an ordinary endpoint is below $73$,
+and below $61$ unless the star is $E=5533$.
+
+Suppose $U,V_1,O,V_2$ in cyclic order form a parallelogram, with
+$U$ of type $F$ and obtuse in this face. Write $a_i$ on $UV_i$
+and $r_i$ on $V_iO$. Thus $\alpha<a_i<\beta$, and each $V_i$
+is free. It cannot be $366$, whose folds are $\alpha$ or $\beta$.
+At $3333$ we have $r_i<\alpha$ by decreasing transfer.
+At an apex or $F$ we have $r_i\le\tau(a_i)<\alpha$, with
+equality in the first inequality for $F$, by \emph{Two large
+folds at a five-acute vertex}. Here the folds at $U$, starting
+on $UV_1$ and going through the acute sectors, are
+$a_1,\tau(a_1),\tau(a_2),a_2$.
+
+Now $O$ cannot be free, since no free obtuse sector has bounding
+folds below $\alpha$. Its two edges in the parallelogram are off
+pentagons. The only possible star is therefore $C=5363$, giving
+$r_i<61$. Write $j_i$ for the mixed fold at $O$ adjacent to $r_i$,
+so $r_i=\ell(j_i)$. In particular the two mixed folds belong to
+a single pentagon.
+
+\subsection*{Two tests at the neighboring faces}
+Let $L_i$ be the face across $V_iO$ and let $m_i$ be the fold
+on its other edge at $V_i$. It is acute at $O$ and $V_i$.
+Whenever $j_i<Y$, its next corner along the pentagon is acute as
+well, so $L_i$ is a triangle. At that third corner $m_i$ lies off
+pentagons since $V_i$ is free. The possibilities $H,G,C,E$ there
+require
+\[
+             k(j_i)\le m_i\le r_i
+             \qquad\text{or}\qquad m_i=q_E(j_i).
+\]
+Indeed the first three give, respectively, the lower endpoint,
+the open interval and the upper endpoint by \emph{Local tools}.
+This test uses only the adjacent pentagon and its two incident
+faces $L_i$.
+
+First discard $3333$ at $V_i$. At such a vertex $m_i=a_i$,
+which exceeds $80$ since $r_i<61$ and the four-acute transfer
+at $80$ exceeds $61$. The same transfer at $\beta$ gives
+$r_i>22$, whence $j_i<Y$ by the $C$ link. The triangle would
+send a fold above $80$ to an ordinary end, a contradiction.
+
+It remains to test apices and $F$. Split the obtuse sector of
+an $F$ at $V_i$ with a zero fold, so the five folds are
+$a_i,r_i,m_i,w_i,q_i$ in order, including $q_i=0$ in the split
+case. The two inputs $a_i,r_i$ determine $m_i$.
+Number the rays from zero, with $a_i,r_i$ on rays $1,2$.
+Writing $h=K(a_i,r_i)$ and $t=Z_3(a_i)$, the dot product of
+rays $2,4$ is
+\[
+ Z_3(m_i)=\frac{1/2+t}{2(1+h)}
+ -\sqrt{1-\frac1{2(1+h)}}\,
+  \sqrt{1-\frac{1/4-ht+t^2}{1-h^2}} .
+\]
+Indeed the projection of ray $4$ onto the span of rays $0,3$ is
+their sum divided by $2(1+h)$, and it lies across the diagonal
+from ray $2$. The formula extends to the split link by continuity.
+
+\subsection*{An interval check}
+Label so $a_1\ge a_2$. The decreasing transfer between $a_1,a_2$
+has fixed point above $81$, so $r_1\le\tau(a_1)<35$.
+The decreasing $C$ transfer between $r_1,r_2$ sends $61$ above
+$16$, so both $r_i>16$. Since $\tau(100)<13$, we have $a_1<100$.
+The file \texttt{free6\_check.py} bisects the longer side of
+\[
+               [81,100]\times[16,35]\quad\text{for }(a_1,r_1).
+\]
+It computes the remaining folds at $U,O$ by the quadrilateral
+transfers. It discards rectangles violating $16<r_i<61$ or
+$r_i\le\tau(a_i)$. Whenever $8<j_i<Y$ throughout a rectangle it
+also applies the triangle test above, computing $\cos m_i$ by
+the displayed formula. All branches terminate by exclusion,
+in $41$ terminal rectangles. This rules out the parallelogram.
+
+\section*{The possible lower corners of an $F$ trapezoid}
+Let $UU'$ be the short base of a trapezoid with $F$ at $U$.
+The short base has fold strictly between $\alpha$ and $\beta$,
+so $U'$ is also $F$. The leg folds are equal, say $a$.
+Write $V,V'$ for their other ends and $v$ for the fold on $VV'$.
+At $U$ the successive folds from $UV$ through the three acute
+sectors are $a,u,r,a'$, with $u=\tau(a)$ and $r=\tau(a')$.
+The two lower corners are free. As above each is an apex,
+$F$ or $3333$. They have the same star, determined by
+\[
+\begin{array}{c|ccc}
+ &\text{apex}&F&3333\\ \hline
+ &v<u&v=u&v>u .
+\end{array}
+\]
+Indeed the four-acute transfer has $K(a,v)=1/2$, whereas
+$K(a,u)=1/2+Z_3(u)<1/2$ by the split $F$ equation.
+Both $u,v$ are below $\alpha$ and $K(a,\cdot)$ increases
+throughout $(0,\alpha)$. For example its derivative has
+the sign of $(1+\cos a)\sin v+2\sin a\cos v$ in this range.
+
+We will use the following consequence of the ordinary estimates.
+If a nonpentagonal face has an edge with two acute ends and the
+two flanking sides are off pentagons at unequal folds below
+$\alpha$, the face is a triangle. Otherwise the two far ends of
+the flanking sides are obtuse and ordinary. A short base on a
+pentagon gives $566$ at both or $H$ at both, according as its fold
+is $Y$ or greater. A short base off pentagons gives $C$ at both.
+In all cases the short base forces equal leg folds.
+
+\subsection*{An alternating strip cannot close}
+Suppose the lower corners are $F$. Then the face across each leg
+is obtuse at the lower end of that leg. By the parallelogram
+exclusion it too is a trapezoid, with that side a leg, and has
+an $F$ lower corner at the original upper end of the leg.
+Thus the same situation propagates. At every reached vertex
+the two trapezoids meet along their common leg of fold $a$.
+The corresponding face normals form a simple cycle on the sphere
+of normals, since each trapezoid has exactly two legs. The strip
+is two-sided on the sphere. Following the bases on one side,
+short and long alternate, since at each such vertex precisely
+one of each occurs. The cycle has even length.
+
+The oriented base directions of unit length
+satisfy, for any three successive directions,
+\[
+         e_{i-1}+e_{i+1}=2c_0e_i,\qquad c_0=(1+3\cos a)/4 .
+\]
+To see this, develop the two neighboring trapezoids into the
+one containing $e_i$. The neighboring oriented bases then
+point along $e_i$, since the two angles at each joint add to
+$180$. Choose $e_i$ as the first coordinate direction and
+point the second axis into this trapezoid. The two leg directions
+pointing into it are $(\pm1/2,\sqrt3/2,0)$ with opposite first
+coordinates. Fold back through opposite signed angles of magnitude
+$a$ about these respective axes. In the sum, the components
+perpendicular to $e_i$ cancel, proving the recurrence.
+
+Thus the $e_i$ lie in one vector plane and turn through a constant
+signed angle of magnitude $\arccos c_0$ strictly between $60$ and
+$90$. For a proof using only directions, put $z$ along
+$e_i\times e_{i+1}$, which is independent of $i$. The projection
+of the face normal onto $z^\perp$ points along $z\times e_i$
+or its negative, with the same sign throughout. Indeed its sign
+is the sign of the normal component of $e_{i+1}$, which has
+constant magnitude $\sin(60)\sin a$ and constant sign by the
+fold-back rule. The shorter spherical arcs of the normal cycle
+therefore project to turns of that same constant angle, never
+hitting the origin. A simple closed curve on the sphere avoiding
+the two poles winds at most once about the polar axis, by the
+Jordan curve theorem. The number of bases is consequently five,
+contrary to the alternation.
+
+\subsection*{Paired four-acute lower corners}
+Suppose both lower corners are $3333$. The face across $VV'$ has
+acute ends and both its flanking sides have fold $a$. It cannot
+be a triangle. At its tip two off-pentagon folds above $\alpha$
+cannot bound an acute sector, by the ordinary endpoint list
+and the free links. Hence it is a second trapezoid, with $F$
+at both upper ends by the leg folds. At $V$ denote the upper
+neighbor on the second trapezoid by $\widehat U$.
+
+Across each leg the face has acute ends and its flanking folds
+are $u$ and $v$. Since $u<v<\alpha$ the face is a triangle.
+At $V$ the triangles are $UVS$ and $\widehat U VS$, with a
+common edge $VS$. At $S$ the two acute sectors have three
+successive off-pentagon folds $u,v,u$. The only possibilities
+are an apex or $G$. Indeed three consecutive folds below $\alpha$
+exclude $366,F,3333$, and among ordinary stars only $G$ has
+three consecutive off-pentagon folds.
+
+At $G$ the middle fold $v$ would be below $X$. Thus $a>105$
+by the four-acute transfer, so $u<5$ and $r>61$. One of the
+two mixed folds at $S$ is $j<Y$. Choose the labels so it is
+on the face next to $SU$ outside the triangle. This face has
+acute ends on $SU$ and must be triangular since $j<Y$.
+At its third corner the crease of fold $r>61$ forces $E$ and
+$j<19$. But at $S$ this gives $u>k(j)>k(19)>5$, impossible.
+
+Consequently $S$ is an apex. Its two remaining folds agree,
+say at $w$, by symmetry. With $h=K(u,v)=Z_3(w)$ its closure
+requires
+\[
+             (1/2-h)^2=(1-Z_3(v))/2 .
+\]
+Indeed among the five rays numbered in order from zero the
+folds on $1,2,3$ are $u,v,u$. Reflection exchanging rays
+$1,3$ exchanges $0,4$, whose scalar product is $1/2$.
+Projecting the unit vector of ray zero on the difference
+of rays $1,3$ gives the displayed equation.
+
+The file \texttt{free6\_check.py} bisects $[\alpha,\beta]$ for
+$a$, enclosing the monotone transfers $u,r,v$ by their endpoint
+values. In nine terminal intervals, the last equation either
+fails or implies
+\[
+           84<a<85,\quad u<31,\quad 39<r<42,\quad 45<w<50<v .
+\]
+Thus the two faces across $SU,S\widehat U$ outside the triangles
+are themselves triangles, by their unequal flanks $r,w$.
+Their third vertices are distinct neighbors of $S$. Both are
+apices. Indeed the two successive folds $r,w$ are too large
+for an ordinary end since both orders of $W(r,w)$ exceed $b$
+on the stated box, by the four corner tests. They are both
+below $\alpha$ and above $35$, excluding $3333,366,F$.
+For $F$ use $\min(\tau(a),\tau(a'))<35$.
+
+Apply the same argument at $V'$ to obtain an apex $S'$.
+It is distinct from $S$, since at $S$ the two remaining edges
+have folds below $50$ whereas $v>50$ at $V'$.
+Nor can $S'$ be either of the two extra apices adjacent to $S$,
+since each receives a fold $r$ strictly smaller than $w$ but
+greater than $u$, and the folds at $S'$ are $u,v,u,w,w$.
+We have found four $F$ vertices, two $3333$ and at least four
+apices. Their total defect already reaches $720$ degrees.
+Thus for any positive number of pentagons this case is impossible.
+
+In particular, in the presence of a pentagon, every $F$ lies
+above two apices. The two faces across the legs are triangles,
+since the flank at the lower apex is strictly below $u$.
+
+\section*{The short base above two apices}
+We now exclude the remaining $F$ trapezoid when a pentagon occurs.
+Continue with the notation $U,U',V,V'$ of the last section.
+Write $UVS$ for the triangle on the leg $UV$. At $V$ list the
+folds from $VU$ toward $VS$ through the long base as
+\[
+                        a,v,m,w,q .
+\]
+Here $q<u$. Write $L$ for the face across $UU'$ and let $R$
+be the neighbor of $U$ in $L$ other than $U'$. The face $L$ is
+acute at $U,U'$ and its two flanking folds are $r$. The face
+$D_0$ between $UVS$ and $L$ is acute at $U$, with sides $US,UR$.
+Two useful identities from the link at $U$ are
+\[
+            K(u,r)=-1/2,\qquad \cos a=\cos r-2/3 .
+\]
+
+\subsection*{When $L$ is a triangle}
+Here $R$ is its tip. The two off-pentagon creases at $r<\alpha$
+around the acute sector exclude $3333,366$.
+
+If $R$ is ordinary, its star is $H$ or $G$, so
+$W(r,r)\le b$. This gives $r<25$ and $u>X$.
+At one of the two flanks, say $UR$, the next edge of $D_0$
+at $R$ is mixed at fold $j$, bordering an acute sector of $D_0$.
+Indeed $G$ has three consecutive off-pentagon creases and $H$
+has a $3|3$ crease next to the acute mixed side. We must have
+$j>18$ since $k(18)>25$. If $D_0$ were a trapezoid, $S$ would
+be obtuse and ordinary by $u<\alpha$. Yet $S$ has a sector of
+$UVS$ bounded by the two off-pentagon folds $u,q$, so would be
+$H$, whose off-pentagon fold on a $6$ is below $X$.
+If $D_0$ were a triangle, $S$ would again be ordinary and now
+$H$ or $G$. This requires $u\le\ell(j)\le\ell(18)<X$
+for $j\le Y$, or $u<x<X$ for $j>Y$, also impossible.
+
+Suppose $R$ is an apex or $F$. The folds at $R$ on either
+side of the pair $r,r$ agree, say at $n$. At an apex this
+follows from symmetry of the five-ray construction. At $F$
+the equal pair forces the fixed point of the transfer between
+the two $6|3$ folds. In this case $r=u$ and $n>\alpha$.
+At an apex $r>u$ since $K(r,r)>-1/2=K(r,u)$, and $n>u$
+since $K(r,n)>-1/2$.
+Thus $D_0$ is the triangle $URS$. Indeed flanking folds
+$u,n$ below $\alpha$ are unequal, and if $n\ge\alpha$ the
+upper end of that leg would have to be free, forcing both
+upper ends free and $u\ge\alpha$.
+
+At $S$ the folds $q,u,n$ are consecutive off-pentagon creases
+with $q<u\le r$. The star cannot be free. The pair $q,u$
+already excludes $3333$ and $366$, and
+$K(q,u)<K(r,u)=-1/2$ excludes an apex or $F$, since at $F$
+these two small folds would have to be the internal folds of
+the three acute sectors. Thus $S$ has star $G$. In particular
+$n<61$, disposing of $F$ at $R$.
+
+For $R$ an apex its cyclic folds are $r,r,n,h,n$, with
+$Z_3(h)=K(r,r)$. At $S$ the folds read
+\[
+                       j,n,u,q,e
+\]
+starting with the mixed side next to $n$. Thus
+$z(j)=K(q,u)<K(n,u)=z(e)$, so $j<e$ and $j<Y$.
+For the strict comparison use $q<u<n<61$.
+The face on $SR$ outside $URS$ is therefore a triangle, and
+at its third vertex $h$ must satisfy
+\[
+           k(j)\le h\le\ell(j)
+           \qquad\text{or}\qquad h=q_E(j).                 \tag{1}
+\]
+This is the same ordinary triangle test as for the parallelogram.
+In particular $h<73$. From $K(34,34)<-1/2$ and
+$K(54,54)>Z_3(73)$ we obtain $34<r<54$.
+
+\subsection*{A test at $VS$}
+Whenever $S$ has the displayed $G$ link, the following two
+conditions are necessary. If $e<Y$, the face across $VS$ outside
+$UVS$ must be a triangle, so $(e,w)$ satisfies (1) in place
+of $(j,h)$. If $e>19$, then $w<61$. Indeed an ordinary end at
+$w\ge61$ would be $E$, requiring $e<19$ in the triangle case.
+In the trapezoid case the upper corner reached by $e$ is
+ordinary. Both upper ends are then ordinary by the short-base
+fold, so $w<61$ at the obtuse end.
+
+For $R$ an apex the interval test below shows that (1) and
+the test at $VS$ are incompatible. This finishes the triangle
+case.
+
+\subsection*{When $L$ is a trapezoid}
+Now $R,R'$ are the upper corners of $L$. They are ordinary
+since $r<\alpha$, and have equal stars $C,C$, $566,566$
+or $H,H$, according to the common short base.
+
+For $C,C$, let $t$ be the mixed fold next to $r$ at $R$, and
+$t'$ its mixed partner. Across $RR'$ the other face has acute
+ends and both flanking edges are mixed at $t'$. Hence $t'\ge Y$,
+since otherwise that face is a triangle and its tip would
+require two equal mixed folds below $Y$ at $5353$. Thus $t\le y$
+and $r=\ell(t)\ge X$, giving $u<28$. But $D_0$ must be a triangle
+since $t<Y$, and at $S$ the ordinary triangle test gives
+$u\ge k(t)\ge k(y)>30$.
+
+For $566,566$ we have $r=X$, so $27<u<28$. The face $D_0$
+is obtuse at $R$ and its next side $RJ$ lies on a pentagon
+at $Y$. If $D_0$ is a parallelogram, $S$ is obtuse and ordinary
+by $u<\alpha$. The triangle $UVS$ forces $H$ there and $SJ$
+is mixed above $Y$. But $J$ would be $5353$ receiving $Y$
+and a larger fold. If $D_0$ is a trapezoid, its short base $RJ$
+has another $566$ at $J$, giving fold $X$ on $SJ$. The three
+consecutive off-pentagon folds $q,u,X$ at $S$ are below
+$\alpha$, leaving an apex or $G$. An apex fails
+$K(q,u)<K(28,28)<-1/2$, and $G$ fails because both orders of
+$W(u,X)$ exceed $b$.
+
+Finally let both $R,R'$ have star $H$. Write $t$ for the acute
+mixed fold there. These two folds belong to the same pentagon,
+so $y\le t<Y$ by uniqueness of a side below $y$. Then
+$r=h_0(t)$ and the next fold after $r$ at $R$ in $D_0$ is
+$n=k(t)$. The interval test verifies $n<u$ throughout. Thus
+$D_0$ is a triangle $URS$ by unequal flanks. At $S$ the three
+successive off-pentagon creases $q,u,n$ below $\alpha$ force
+an apex or $G$. In either case the face across $SR$ outside
+$URS$ is acute at $S,R$ and triangular by $t<Y$.
+If $S$ is an apex, its next fold $h$ beyond $n$ must therefore
+satisfy (1) with $t$ in place of $j$. If $S$ has star $G$,
+its next fold $j$ is mixed. The triangle tip requires $5353$,
+so $j=D(t)$. The test at $VS$ applies again.
+
+\newpage
+\subsection*{The last two interval checks}
+\input{fdiagram}
+
+Here are the details for reproducing the tests with
+\texttt{free6\_check.py}. As in the exclusion of two upper
+$3336$ corners, two consecutive folds determine a link with
+five known sectors. For clarity, the order of inputs and outputs
+is specified by the following list.
+\begin{itemize}
+\item For $L$ triangular with $R$ an apex, start from
+$r\in[34,54]$. The five acute sectors at $R$ give $n,h$
+from $r,r$. Discard $n>61$ or $h>73$.
+\item For the trapezoid with $H,H$, start from $t\in[y,Y]$.
+The quadrilateral gives $r,n$. If $S$ is an apex its five
+acute sectors give $q,h$ from $u,n$. Require $q<u$ and (1)
+for $(t,h)$.
+\item In both checks $r$ determines $a,u$ by the $F$ link.
+For $G$ at $S$, compute $q,j,e$ from $u,n$. In the first
+check require $8.12<j<Y$ and (1). In the second require
+$j=D(t)$. In either check the apex at $V$ gives $w$ from
+$q,a$. Apply the test at $VS$.
+\end{itemize}
+Outward bisection terminates in $820$ intervals for the first check
+and $34$ for the second. No branch remains. This excludes $F$
+when a pentagon occurs, using only the spherical diagram and the
+ordinary pentagon bounds.

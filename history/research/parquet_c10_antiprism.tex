@@ -1,0 +1,61 @@
+\subsection*{The continuous belt with three exterior triangle sectors}
+Let $C_j$ denote an equiangular $j$-gon, and put $c_j=\cos(\pi-2\pi/j)$,
+$s_j=\sin(\pi-2\pi/j)$. At each corner of the marked $C_{10}$ the
+three exterior sectors are $60^\circ$. The convex spherical link
+interchanges its two basal fold cosines by a decreasing involution.
+Thus all ten basal cosines alternate. Erect virtual unit equilateral
+triangles on the sides of a regular decagon at the actual folds. They
+reproduce all actual directions along the rising edges, irrespective of
+the actual lengths. If $x$ is a basal fold cosine, the virtual opposite
+apex has half-angle sine $u=(1-c_{10})/2-s_{10}s_3x$, by projection of
+the two adjacent apex radii. Let $v$ be the alternating value. Both
+range over $(-c_{10},1)$. The two alternating ascending hinge cosines
+are $g=(1-4u)/3$ and $h=(1-4v)/3$.
+
+A base-edge panel is $T$ or $Z$, and both ascending hinges of that
+panel are equal. If a middle panel has a far $6$, the opposite gap at a
+base panel leaves room for at most one new sector. Otherwise each such
+middle panel has three consecutive $3$ and is triangular. Across its
+third edge the possibilities are a single sector or an ordered pair from
+$(3,3),(3,4),(4,3),(3,5),(5,3)$. In the pair case the sector at the
+shared edge has the same label $b$ at both ends. Its unique hinge gives
+a common scalar $k=c_3c_b+s_3s_b d$. The central link gives the Gram
+matrix with upper triangular entries $(1/2,1/2-v,c_{10},1/2,1/2-u,1/2)$.
+At either end of the middle edge the corresponding entries are
+$(1/2,z(x),c_b,t(x),k,c_a)$, where $x$ is $u$ or $v$. At a triangular
+panel $(z,t)=(1-2x^2,1/2-x)$, and at a trapezoid end $(z,t)=(-x,-1/2)$.
+All determinants vanish since their associated vectors lie in $\mathbb R^3$.
+These local equations including the separate single-gap equations
+are exactly the equations of the Q27 flexible three-triangle calculation.
+They contain no reference to the structure on the other side of the marked
+decagon. In particular, no Q27 irreducibility assumption is used.
+
+Taking resultants and field norms gives 114 real root isolants on the open
+interval. Recomputing the physical $v$ from the proper convex $C_{10}$ link
+on each isolant leaves eleven possibilities. Eight require a triangular
+apex to read the same asymmetric ordered pair from both neighboring middle
+edges, although the two readings reverse. At two more only one parity can
+carry a far $6$, and at most once on each such panel. Thus at least five
+of the ten middle faces are genuine triangles. At any such triangle the
+two ends of its opposite edge have disjoint hinge menus, even admitting
+a far $6$ on the neighbor. The surviving scalar is the unique symmetric
+basal fold $-\tan(\pi/20)/\sqrt3$. The middle-edge test allows only
+matching panel kinds at its two ends. Consequently all ten basal panels
+are triangular or all ten are trapezoids, and all ten middle faces are
+triangles. At either start the upper directions are horizontal and turn
+strictly consistently through $36^\circ$ or $18^\circ$ respectively.
+Thus a positive closed rim is simple. Alternatively the consecutive collar
+sectors at every upper rim station already sum to $180^\circ$, preventing
+any identification of two disjoint stations under strict curvature.
+
+Use these two first layers as ordinary decagon disks on the residual
+alphabet. In the forward pivot order the triangular start visits 2,512
+partial disks, and the trapezoidal start seven; a reversed pivot order
+recovers exactly the same terminal maps. The triangular start has 28
+unmarked angular terminals; 17 fail positivity by exact Gordan certificates.
+One of the eleven realizations is the decagonal antiprism. Among the ten
+nonfamily closures two carry a cupola-side cap with alternating $3,4$,
+and eight carry a pentagon-side cap with alternating $3,5$. The trapezoidal
+start has no terminal map. Exactly one of the ten also has a further
+decagon, with belt 91. Coordinate and incidence certificates accompany
+the code in \texttt{parquet\_c10\_antiprism.py}.

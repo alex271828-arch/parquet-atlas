@@ -1,0 +1,24 @@
+number,shape,graph,templates,cores,types
+6,1,Pentagonal wheel,64,510,30827
+6,2,Wheel with an extra triangle on a rim edge,1,22,3497
+7,3,Two disjoint diamonds,11,156,13384
+8,4,Diamond,55,277,2029
+8,5,Diamond and a separate edge,12,69,1320
+8,6,Diamond with a leaf on each tip,6,93,742
+8,7,Diamond with a leaf on one tip,1,7,94
+10,8,Path on four vertices,61,250,819
+10,9,Single edge,89,273,376
+10,10,Two disjoint edges,31,113,230
+10,11,Path on three vertices,14,29,77
+10,12,Path on five vertices,1,7,40
+10,13,Separate edge and three-vertex path,6,12,24
+11,14,Triangle with a leaf,5,22,112
+11,15,Triangle with leaves at two vertices,1,10,46
+11,16,Triangle with a two-edge tail,1,3,44
+11,17,Triangle,3,3,16
+13,18,Four-cycle,8,37,37
+13,19,Eight-cycle,1,1,1
+13,20,Triangular prism,1,10,10
+13,21,Triangular prism minus one lateral edge,1,2,2
+13,22,Square antiprism,1,3,3
+9,23,No pentagon contacts,650,2257,2257

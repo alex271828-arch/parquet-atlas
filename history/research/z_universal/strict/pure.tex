@@ -1,0 +1,61 @@
+\section*{No pentagons}
+At every vertex the defect is a positive multiple of $60$ degrees.
+There are at most twelve vertices. Thus the direct census is short.
+
+\head{Maps}
+The project copy of \texttt{plantri} 5.5 with options
+\texttt{-pa -f4} enumerates the simple three-connected plane
+graphs with face sizes at most four on four through twelve
+vertices. Every required polyhedral graph occurs. Discard degrees
+above five. Assign to each quadrilateral the six possible pairs of
+obtuse corners. The star conditions leave precisely
+\[
+                     333,\quad366,\quad3333,\quad3336,\quad33333 .
+\]
+In particular $336$ fails the strict spherical triangle inequality.
+At a trivalent end the interior dihedral cosine is $1/3$ or $-1/3$
+according as the opposite sector is acute or obtuse. Match these at
+both trivalent ends. Such a fold cannot meet $3336$ by the strict
+bounds in \cite{eight}, \emph{Two large folds at a five-acute vertex}.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Graphs & 2\,604\,433\\
+Maximum degree at most five &80\,164\\
+Angle assignments with a $Z$ and allowed stars &91\,418\\
+After trivalent matching &1\,513\\
+Up to reflection &899\\
+Positive shared lengths &31\\
+Compatible spherical links &10\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Exact decisions}
+The shared length equalities are linear. The triangles have three
+equal sides, the parallelograms have equal opposite sides and
+each trapezoid has equal legs of length the difference of its
+bases. For positive solutions use one interior dihedral cosine per
+edge orbit. This symmetry reduction is necessary by Cauchy rigidity.
+Indeed averaging lengths over the automorphisms preserves positivity
+and closure in the old directions. It realizes the symmetric metric
+in those directions by the support-function argument. Every
+automorphism now preserves the folds.
+
+At a vertex the Gram matrix of unit edge rays is determined by
+these cosines. Adjacent rays have scalar product $\pm1/2$.
+Across the edge between sectors $a,b$, the corresponding entry
+is $\cos a\cos b+(3/4)\cos\delta$ with $\delta$ the interior
+dihedral. Valence at most five leaves no unknown entry. Require a
+positive definite leading triple, rank three and positive determinants
+for each ordered consecutive pair followed by any other ray, in
+one orientation. These are precisely the strict supporting tests
+for the cyclic link. The equations are decided by real algebraic
+arithmetic. A solver timeout requires a verified algebraic witness
+or stops the calculation.
+
+Gluing the polar polygons and integrating the positive lengths
+as above proves sufficiency. With $6,7,8,9,10,11,12$ vertices the
+counts are respectively $1,2,3,1,1,0,2$. This proves the
+pentagon-free assertion.

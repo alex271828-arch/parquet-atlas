@@ -1,0 +1,109 @@
+\section*{A trivalent corner of an isolated rectangle}
+
+\noindent\textbf{Lemma.}
+For $d=2$, if $R$ is the only rectangle, no corner has type
+$455$ or $456$. In particular any common side of $R$ and a
+pentagon must have type $4335$ at both ends, up to reversal.
+
+\begin{proof}
+Each corner of $R$ has odd cost at least one. By the component
+lemma every corner therefore has cost one, and every vertex off
+$R$ on a pentagon is ordinary. Fix a pentagon $P$ with side $UV$
+on $R$. The other three vertices $W,S,T$ in cyclic order lie
+off $R$ by proper intersection. Write $a$ for the exterior fold
+on $VW$ and $e$ for that on $WS$. We will compare the two folds
+arriving at $S$ by starting at $V$ and $U$.
+
+\subsection*{Local comparisons}
+A side of $P$ is mixed if the other face is not a pentagon,
+and shared if it is. Put $b=\cos108$, $d_0=\sin108$, $s=\sin60$,
+using degrees. If both sides at $W$ are mixed, the ordinary
+possibilities are $5353$, $5363$, $5633$, $566$, $53333$ up to
+reversal and cyclic shift. Split each $6$ into two acute sectors
+by inserting a ray with zero fold. In the spherical link the
+outer rays of the consecutive sectors $3,5,3$ have dot product
+\[
+ J(a,e)=\frac{b-2d_0s(\cos a+\cos e)-3b\cos a\cos e
+                            +3\sin a\sin e}{4}.
+\]
+Indeed put the two rays of the $5$ sector at $(1,0,0)$
+and $(b,d_0,0)$. The outer rays are
+$(1/2,-s\cos a,s\sin a)$ and
+$(b/2-d_0s\cos e,d_0/2+bs\cos e,s\sin e)$.
+In every case $J\ge-1/2$ since the remaining sectors span at
+most $120$. Except at $5353$ the remaining sectors are two
+acute ones. Then with $z(t)=b/2-d_0s\cos t$,
+\[
+                J(a,e)\le 1/2+\min\{z(a),z(e)\}.
+\]
+To see this, take the diagonal between the outer rays.
+At either endpoint the two angles on its sides sum to at most
+$180$, so their cosines sum to a nonnegative number. Multiplying
+by $s\sqrt{1-J^2}$ gives $1/2+z(e)-J$ at the first endpoint
+and $1/2+z(a)-J$ at the second.
+
+For a four-sector link $p,q,r,t$ let $Q(p,q,r,t\mid a)$ list
+the folds starting between $p,q$ and continuing around the link.
+For reproducibility put
+\[
+ D=\arccos(\cos p\cos q-\sin p\sin q\cos a),\qquad
+ C(i,j,k)=\arccos\frac{\cos k-\cos i\cos j}{\sin i\sin j}.
+\]
+The second, third and fourth entries are
+\[
+ 180-C(q,D,p)-C(r,D,t),\quad 180-C(r,t,D),\quad
+ 180-C(p,D,q)-C(t,D,r)
+\]
+by splitting along the diagonal of length $D$.
+
+We use two inputs
+\[
+ M=\arccos\frac{-b}{2d_0s}\in(79,80),\qquad
+ t_* = Q(90,108,60,60\mid \arccos(-b/d_0))_2\in(46,47).
+\]
+For $a=M$ a mixed $e$ is less than $16$.
+For $a=t_*$ it is less than $30$.
+In fact write $L$ for the respective bound. At $5353$ the
+second entry of $Q(108,60,108,60\mid a)$ is below $L$.
+Otherwise $J(a,e)-1/2-z(e)$ is positive at $L,a$ and
+$J(a,e)-1/2-z(a)$ is positive at $a,180$. These endpoint tests
+suffice on $[L,a]$ and $[a,180]$ respectively since each
+expression is constant plus a linear combination of sine and
+cosine of $e$ with positive sine coefficient, so has no interior
+minimum.
+
+A shared $e$ following a mixed $a$ is possible only at $556$ or
+$5533$. At $556$ the mixed fold is
+$\arccos(-3b/(2d_0s))\in(55,56)$. At $5533$ use
+$Q(108,60,60,108\mid a)$. For $M$ the second entry is negative,
+so impossible. For $t_*$ the fourth entry, which is $e$,
+belongs to $(49,50)$. All numerical comparisons are checked
+by \texttt{trivalent\_check.py} with outward enclosures.
+
+\subsection*{The two cases}
+If $V$ is $456$, the fold on $UV$ is $\arccos(1/(2d_0))$
+and $a=M$, by the spherical cosine law. The remaining rays of
+the $4,5$ sectors are separated by $120$. Thus $U$ is also
+$456$, since the two acute sectors of $4335$ span strictly
+less than $120$. Both folds arriving at $S$ are mixed below
+$16$. This contradicts $J(16,16)<-1/2$. Here $J$ increases in
+each argument up to $30$ when both are in $[0,30]$, as the
+cosine coefficient is negative and the sine coefficient
+nonnegative.
+
+If $V$ is $455$, the folds on $UV,VW$ respectively are
+$\arccos(-b/d_0)$ and $\chi=\arccos(b^2/d_0^2)\in(83,84)$.
+At $W$ the shared side $VW$ can end only at $5533$, since the
+shared folds of $555,556$ are in $(63,64),(48,49)$ respectively.
+Hence
+\[
+        e=j=Q(108,108,60,60\mid\chi)_2\in(16,16.31).
+\]
+The other end $U$ is $455$ or $4335$. In the first case the
+other fold at $S$ is again $j$. In the second the fold on
+$UT$ is $t_*$, so the other fold at $S$ is mixed below $30$
+or shared in $(49,50)$. A mixed fold is impossible by
+$J(16.31,30)<-1/2$. A shared fold next to $j$ would have to be
+$\chi$ by the unique $5533$ link read backwards. This gives
+the final contradiction.
+\end{proof}

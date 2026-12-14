@@ -1,0 +1,79 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\newtheorem*{theorem}{Classification}
+\title{Parquet polyhedra containing the heptagon\texorpdfstring{\(\ (4,12,12,4,12,6,12)\)}{} after the \texorpdfstring{\(K\)}{K} pass}
+\date{}
+\begin{document}
+\maketitle
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+Let \(G=(4,12,12,4,12,6,12)\), with each label \(j\) denoting
+the facet angle \(\alpha_j=\pi-2\pi/j\).
+We consider convex polyhedra whose maximal facets are parquet polygons,
+and identify their types by incidence and cyclic facet angles up to
+isomorphism and reflection. The marked facet is forgotten in this
+comparison. Under the exclusions through \(K\), the allowed words from
+Pryakhin's catalogue\footnote{Yu.~A. Pryakhin, \emph{Convex polyhedra with faces
+having equal angles or constructed of these ones}, Zap. Nauchn. Sem.
+LOMI \textbf{45} (1974), 111--112, Lemma~1.
+\href{https://www.mathnet.ru/eng/znsl2750}{Math-Net.Ru, znsl2750}.} comprise all constant words
+\((j^j)\), \(j\ge3\), together with
+\[
+\begin{gathered}
+ (3,6,3,6),\quad(3,3,6,6),\quad(3,6,6,6,6),\quad G,\\
+ (3,12,12,3,12,12),\quad(3,12,12,6,6,12,12).
+\end{gathered}
+\]
+
+\begin{theorem}
+Exactly one closed type contains \(G\) in this dictionary. Its realizations
+are precisely the right prisms over parquet representatives of \(G\),
+with arbitrary positive height. It has two congruent heptagonal bases,
+seven rectangular lateral facets, fourteen vertices and twenty-one edges.
+\end{theorem}
+
+\begin{center}
+\begin{tikzpicture}[x={(1.35cm,-.17cm)},y={(.60cm,.65cm)},z={(0cm,1.05cm)},
+    line join=round,line cap=round]
+\pgfmathsetmacro{\c}{sqrt(3)/2}
+\foreach \i/\x/\y in {0/0/0,1/1/0,2/{1+\c}/.5,3/{1.5+\c}/{.5+\c},
+    4/1.5/{1+\c},5/.5/{1+\c},6/0/1}{
+    \coordinate (b\i) at (\x,\y,0);
+    \coordinate (t\i) at (\x,\y,1);
+}
+\coordinate (c) at (1,1,1);
+\foreach \i/\j/\a in {0/1/14,1/2/23,2/3/32}{
+    \filldraw[fill=black!\a,draw=black!85] (b\i)--(b\j)--(t\j)--(t\i)--cycle;
+}
+\filldraw[fill=black!4] (t0)--(t1)--(t2)--(t3)--(t4)--(t5)--(t6)--cycle;
+\draw[thin,black!55] (t1)--(c)--(t2) (t4)--(c)--(t5) (t6)--(c);
+\end{tikzpicture}
+
+\small One realization. The upper base is dissected into two squares and three equilateral triangles.
+\end{center}
+
+The spherical link test below leaves one belt with all seven vertices
+trivalent. Including degree five, the individual edge tests initially
+admit \(1+660+18+522=1201\) belts up to reflection. Here 522 is the
+conservative count obtained by allowing the entire cosine interval
+\([-1,1]\) at each degree-five corner for this initial screen. The
+four-vertex obstruction below excludes all 522 belts with a degree-five corner.
+
+\input{parquet_right_heptagon_angular_section}
+\input{parquet_right_heptagon_fives}
+\input{parquet_right_heptagon_geometry}
+
+\section*{Reproducing the result}
+The following command reruns the belt and degree-five tests and
+verifies the tiling and exact convex witness. It uses Python 3.10 with
+python-flint and runs from the project directory.
+\begin{center}
+\texttt{python3.10 research/parquet\_right\_heptagon\_closures.py}
+\end{center}
+The certificate records the belt counts and the cyclically labelled
+facets of the prism witness.
+
+\end{document}

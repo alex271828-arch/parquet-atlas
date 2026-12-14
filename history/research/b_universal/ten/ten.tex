@@ -1,0 +1,113 @@
+\section{The decagonal branch}\label{sec:b-ten}
+For largest label $10$, outside the two decorated markings, we obtain
+\textbf{119 angular bases, 544 ordinary cores and 16,850 types}.
+Write $D=C_{10}$. Since $144^\circ+2\cdot120^\circ>360^\circ$,
+operation I cannot change a corner of $D$. Neither can II.
+Operation III can replace a rectangular bevel by a $D$--$D$ edge.
+We enumerate the reduced fans, initially without any metric condition.
+
+\paragraph{Starting the search.}
+Use the decagon calculation of \texttt{parquet\_c10\_belts.py}.
+At a trivalent corner the two incident folds are prescribed. At a
+quadrivalent one the incoming fold fixes the outgoing fold by the
+strict convex spherical link. Higher valence is impossible at $D$.
+The permissible endpoint pairs are unchanged by admitting $B$.
+There are $76$ rings with a trivalent anchor and $15$ without one.
+
+We use the continuous-ring lemmas of the pass $10$ notes
+(\texttt{parquet\_c10\_quad}, \texttt{dimer\_cycle},
+\texttt{quad\_pentagon} and \texttt{antiprism}).
+The fourteen rings on $(3,4,3)$ and $(3,3,4)(4,3,3)$ are excluded.
+The uniform $(3,3,3)$ ring has basal cosine
+$-\tan(\pi/20)/\sqrt3$, triangular corner panels and either all $T$
+or all $Z$ edge panels. Apply the metric exclusion on the original
+polyhedron. These rings have no $D$--$D$ incidence, so their folds
+and corner sectors are unchanged by the reductions. A basal panel
+with two consecutive $3$'s is still $T$ or $Z$. The intervening-panel
+tests use at most consecutive triples of labels, whose set is
+unchanged, or specify two consecutive $3$'s.
+The three-triangle calculation already allows far $6$'s.
+On the reduced fan its local directional argument applies again,
+including the matching of the two panel kinds.
+
+\paragraph{Growth.}
+Enumerate the whole first layer, checking the exposed links, now with
+$B$ present. Grow along an exposed edge for which one end has known
+consecutive sectors of sum at least $\pi$. At most two sectors fit
+in the gap. For one, test the angle directly. For two, intersect two
+small circles and keep the strictly convex choice. Hence the fold
+menu is finite. Try every compatible whole word, identifying equal
+normals and coincident rays. These steps require only the strict
+spherical fan. At each vertex a boundary ray has strictly negative
+dot product with each normal of a facet through the vertex that
+does not contain the ray. Reject a reduction I--III as soon as forced.
+For example, along the opposing $66$ flanks of a rectangle incident
+to $D$, the two opposite gaps are $144^\circ$. Each must be one
+$D$ sector since two sectors under the strict $150^\circ$ budget
+span at most $120^\circ$. This forces III.
+
+If the fan contains any $D$--$D$ edge we may mark a $D$ with the
+largest number of such edges. In searches from a positive number
+we may thus reject any larger count already exposed elsewhere.
+The full search gives $247$ distinct angular terminals, $173$ with
+a $D$--$D$ edge. One open disk needs a separate argument.
+
+\newpage
+\paragraph{The open disk.}
+Its ten walls alternate $Z$ with $R$, with short bases on $D$.
+This entire crown persists in an original realization.
+At a lower corner the two known sectors are $3,4$. The only
+inverse operation that could change them splits a $3434$ cell.
+The hinge cosine across their common wall edge, multiplied by
+$\sin\alpha_4\sin\alpha_3$, is $\cos\alpha_{10}$ from the crown
+and would be $\cos\alpha_6$ from that split, which is impossible.
+
+The equal lateral edges and common wall folds place the lower
+circuit in a parallel plane. Its sides are parallel to the crown
+sides, giving a convex decagon. If the section is a facet the
+isolated crown has no $B$. Otherwise replace the crown by this
+decagon, as in \texttt{parquet\_c10\_xys\_caps.tex}.
+The replacement commutes with reduction. The old lower corners
+admit no change involving the removed walls. At the new decagon
+I and II are impossible, and a new III would require complementary
+sectors $4,6$, formerly giving total angle $360^\circ$.
+
+At each side the parent dihedral plus the corresponding wall angle
+must be less than $\pi$. Testing both parities on rings with a surviving first layer leaves the uniform
+rings $(3,3,3),(3,4),(4,4),(4,5)$, the eight bracelets on
+$(3,5)(5,3)$ and $(6,3)(3,6)$, and one parity of the uniform
+$(3,10)$ ring. Unequal pairs alternate with their reversals.
+In particular the open disk cannot recur at the exposed seat.
+Reattach both parities, even when only one is possible.
+
+If a base has adjacent decagons, choosing a decagon with the
+most such adjacencies avoids the open crown. Thus all these
+bases occur among the $173$ direct terminals with adjacencies.
+For a base without adjacent decagons the new seat can only
+create adjacencies incident to itself. It is therefore an
+eligible root, and its ring cannot be the open crown again.
+The $91$ distinct trial reattachments to parents with adjacent
+decagons all retain an adjacency. The $136$ on the other parents
+give a union of $195$ candidates without adjacent decagons,
+including the direct terminals.
+
+\paragraph{No adjacent decagons.}
+The inverse operations give $2,951$ choices and $840$ distinct codes.
+Of these, $103$ have no possible $B$ and $193$ have inconsistent folds.
+The other $544$ reduce to $119$ bases. For each, construct all strict
+links by completing the last two sectors from known hinges. As starting
+values use the $566$ split hinges at every $3535$ site, the symmetric
+three-triangle fold above, and where needed the sum of that dihedral
+and the rectangular wall angle at a crown seam. These are witness
+choices. The checker verifies all common folds and strict convexity
+of each completed link by exact algebra. All $1,461$ optional sites
+are simultaneously admissible. None of the existing $B$ faces
+has either decorated marking, and any newly made $B$ has a $6$
+beside sectors $5,6$, excluding both markings.
+For the length equations use the
+first two unit directions of a decagon as basis and
+$u_{i+2}=\frac{1+\sqrt5}{2}u_{i+1}-u_i$.
+The ordinary opening calculation, with all decagon equations
+included, gives a positive count on every core and $16,850$ types
+in total. The drivers are \texttt{ten/assemble.py} and
+\texttt{ten/count.py}, with the link check in \texttt{ten/links.py}.

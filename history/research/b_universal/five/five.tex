@@ -1,0 +1,413 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,top=.93in,bottom=.92in,left=1in,right=1in,headheight=14pt,headsep=17pt]{geometry}
+\usepackage{amssymb,booktabs,array,xcolor}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{173950}
+\colorlet{INK}{ink}\pdfstringdefDisableCommands{\def\color#1{}}
+\definecolor{sea}{HTML}{006958}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={The five-word angular bases without positive lengths}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\head}[1]{\par\medskip\noindent{\bfseries\color{sea}#1.}\enspace}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\partpage}[1]{\newpage\section{\color{ink}#1}}
+\newcommand{\counts}[1]{\textbf{\color{ink}#1}}
+\newcommand{\Q}{\mathbb Q}
+\title[Five-word bases without positive lengths]{\color{ink}The five-word angular bases without positive lengths\\in pass $B$}
+\date{}
+\begin{document}
+\begin{abstract}
+An ordinary core of pass $B$ has a canonical reduction on the sphere.
+We enumerate the contributing bases on the five words of pass $Z$
+whose own face equations have no positive solution.
+The key is a necessary length test which anticipates all future cuts
+without deciding which ones will be made.
+The search starts from the five angle words alone.
+\end{abstract}
+\maketitle
+\raggedbottom
+\setlength{\parskip}{1.6pt}
+\setlength{\emergencystretch}{1.4em}
+\section{\color{ink}Statement and conventions}
+In an angle word, $k$ means $\alpha_k=\pi-2\pi/k$.
+The five words under consideration are
+\[
+ T=333,\qquad R=4444,\qquad P=55555,\qquad A=3636,\qquad Z=3366 .
+\]
+A type records the sphere map with its corner labels, up to either
+orientation. The faces of a realization are maximal, and all vertices
+have positive angular defect. Side lengths are free.
+In pass $B$ at least one face has word $B=36666$.
+
+Use the ordinary contraction and the three operations of
+\emph{Angular reduction of the ordinary cores of pass $B$}, Sections 2--3,
+recalled below. A base $D$ \emph{contributes} if it is the reduction of
+the ordinary core of at least one realized type. Its \emph{uncorrected}
+equations, with one unknown per undirected edge, are
+\begin{equation}\label{eq:plain}
+     \sum_{e\subset\partial F} x_e u_{Fe}=0\qquad(F\text{ a face}).
+\end{equation}
+Here $u_{Fe}$ are planar unit vectors in boundary order, with turns
+$2\pi/k$ at the indicated corners. Each face can use its own frame.
+
+\begin{theorem}\label{thm}
+Among contributing angular bases on the five words, exactly
+\counts{69} admit no solution of \eqref{eq:plain} with every $x_e>0$.
+Precisely \counts{902} distinct ordinary cores reduce to these bases.
+Both counts include identification under reflection.
+\end{theorem}
+
+The qualification \emph{contributing} is essential. A formally labelled
+map with an inconsistent length system need never lift to a polyhedron.
+Each core is counted once, regardless of the number of openings or the
+choice of a marked face.
+
+\head{Consequence}
+The earlier positive-length calculation gave $154$ bases and $2\,155$
+cores. Its hypothesis is complementary, since a contributing base already
+has a strict spherical fan. Thus the five-word branch has
+\counts{223 bases and 3,057 ordinary cores} in all.
+
+
+\partpage{The search space}
+The spherical normal fan is tiled by convex polygons in open hemispheres.
+Its vertices represent faces, and its cells represent vertex stars.
+The angle at a normal in a cell is $2\pi/k$ for a sector labelled $k$.
+We recall the reduction in the range needed here.
+
+\head{I. Pairs}
+Erase an edge flanked by $6$ sectors at both ends. Its two stars
+are $k66$ with the same $k$, since the cosine of the length of the
+erased spherical arc is $(\cos(2\pi/k)+1/4)/(3/4)$. The joined cell
+is $3k3k$. First do this for $k=5$, obtaining the \emph{ordinary core}
+$C$, then for $k=3,4$. Distinct pairs use disjoint triangles.
+
+\head{II. Wheels}
+Erase each $P$ surrounded entirely by $566$ and alternating $3535$
+cells. Split the latter along their model diagonal first. There are
+five congruent $566$ triangles around the centre and a regular $33333$
+cell remains. Indeed the $3535$ side transfer is an involution, by
+congruence of the two triangles along a diagonal in its polar. A $566$
+fixes the model, and an odd cycle of transfers also forces the fixed
+value. Two removed centres may be neighbours. The diagonal introduced
+at their contact can have zero primal length.
+
+\head{III. Bevels}
+Suppress every rectangular bevel between two $P$ faces with four
+trivalent $456$ corners, leaving a $P$--$P$ edge with ends $355$.
+The two right angles on each bank make a straight arc and the two
+$60^\circ$ angles at the transverse normal combine to $120^\circ$.
+This ends the reduction. None of the three configurations remains.
+
+\begin{prop}\label{inv}
+Given a reduced $D$ on the five words, the following list includes
+every ordinary core above it.
+\begin{enumerate}
+\item Restore any subset of eligible bevels along $355$--$355$ edges
+between pentagons.
+\item Split any subset of alternating $3434$ or $3333$ cells across
+opposite $3$ sectors, trying both possibilities for $3333$.
+\item Insert wheels at any subset of $33333$ cells. Contract the
+ordinary edges and forget all markings.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+Read the operations backwards. Operation III created only $355$ ends,
+and II did not change any of the $3333$ or $3434$ sites of I.
+An old $3535$ contact at a restored wheel is recovered by the final
+contraction. This is precisely the inverse proposition in the angular
+reduction. In particular, intermediate maps need no support numbers.
+A lift from this alphabet can add only $P,R$ faces and replace $3$
+sectors by $66$. Thus no larger constant word enters this branch.
+\end{proof}
+
+The only possible sources of $B$ are $T,A,Z$. One of their $3$
+sectors must remain and every other $3$ on that face must be cut.
+Moreover $D$ contains at least one $Z$, since the other four words
+close with all lengths one.
+
+
+\partpage{A positive test before choosing the cuts}
+For each potential cut at a $3$ corner $v$ of $F$ write $c_{Fv}\ge0$.
+Use zero elsewhere. A diagonal of I uses a common value at its two
+opposite sectors, with independent variables for the two alternatives
+at $3333$. At $3535$ this includes opening an ordinary contact. For a
+bevel we may even allow independent widths at the two transverse ends.
+At a wheel use five variables in cyclic order satisfying equiangular
+pentagon closure. Define the corrected lengths in each old face by
+\begin{equation}\label{eq:corr}
+     L_{Fe}=x_e+c_{Fv}+c_{Fw},\qquad e=vw .
+\end{equation}
+
+\begin{lemma}\label{lift}
+Every contributing base admits a solution of the face equations with
+$L_{Fe}$ in place of $x_e$, with \emph{all} $x_e>0$.
+Every nonzero correction can be confined to a site admitting its model
+in the spherical fan.
+\end{lemma}
+\begin{proof}
+Read an actual opening backwards. In the planar equation a cut replacing $3$ by $66$ removes
+an equilateral triangle, so the new side length must be added back
+to both adjacent sides. Opposite banks of a bevel are equal, so the
+old edge can carry their common length. A restored wheel uses the
+five sides of its pentagon. These assignments give \eqref{eq:corr},
+initially with $x_e\ge0$. The only possible zero on a surviving
+base edge comes from a temporary diagonal drawn at a closed contact
+in II. It is incident to a removed wheel.
+
+At each such wheel subtract one small $\epsilon>0$ from each of its
+five corrections and add $\epsilon$ to each of its five radial edge
+variables. Choose $\epsilon$ smaller than all the involved pentagon
+sides. The wheel equation persists since the regular pentagon closes.
+Both incident faces at each radial edge have a $3$ at the tip, so
+every corrected length is unchanged. If two wheels meet, both changes
+add. This makes all base edges positive. The operation uses only
+auxiliary variables and changes no fold requirement.
+\end{proof}
+
+\head{Application to partial maps}
+Put $t=(\sqrt5-1)/2$. Use equal sides for $T$, equal opposite sides
+for $R,A$, and equal legs with long base equal to short base plus
+a leg for $Z$, always on the corrected lengths. Four successive
+pentagon sides satisfy
+\[
+               -L_0-tL_1+tL_2+L_3=0 .
+\]
+This follows by projection perpendicular to the fifth side. Use only
+rows already determined, including a missing corner of a quadrangle
+when it is forced and has no possible correction. A row of one sign
+with a nonzero coefficient on a compulsory variable disproves
+feasibility. Row elimination uses $t^2=1-t$ and integer sign tests.
+If a storage or coefficient bound is reached, the undecided test is
+abandoned and the branch is retained.
+
+
+\partpage{Exhausting the angular maps}
+Write $n_k$ for the number of sectors $k$ at a vertex, $j=n_5$,
+$h=12-2n_3-3n_4-4n_5-4n_6$ and $a=1$ at $33333$, zero elsewhere.
+The defect in degrees is $12j+30h>0$. Here $j\le3$, and $j=3$
+forces $555$. Hence $h\ge 2a$. The least possible defect is $12^\circ$,
+so there are at most 60 vertices. If $p$ counts pentagons and $u$
+counts $33333$ vertices, then $d=12-p-u$ ranges from 0 to 12 and
+\[
+  \sum(h-2a)=2d,\qquad \sum(2j+5h)=120,\qquad
+  \sum(j+5a)=5(12-d).
+\]
+All summands are nonnegative. The worker carries all thirteen
+possibilities at once.
+
+\head{Collars}
+List all ordered stars of degree three to five with angle sum below
+$360^\circ$ and largest angle less than the sum of the others.
+Both conditions follow from the strictly convex spherical link.
+There are 148 marked words. Around each of the five faces list
+complete cyclic choices of stars. Check the sector pairs across
+each edge and the common fold range. Remove the configurations of
+I--III. In this alphabet a remaining pair of I would use the short
+base of a $Z$. Four $456$ corners at an $R$ necessarily alternate
+the pentagon banks and the $66$ ends. After symmetry there are
+$12\,112$ preliminary collars.
+
+We use the collar procedure of \emph{Enumeration by contraction of
+convex parquet polyhedra in pass $Z$}, in its angular part only.
+Partition $[-1,1]$ into 128 closed cosine intervals. At each corner
+retain all possible incoming and outgoing interval pairs. Require a
+cycle around each face and support by some collar across each edge.
+Iteration leaves $4\,862$ collars, including $1\,247$ on $Z$.
+No metric base or previously known collar is supplied.
+
+\begin{prop}\label{growth}
+Growth from a marked source of $B$ includes every base in Theorem~\ref{thm}.
+\end{prop}
+\begin{proof}
+Take a realized opening and mark any occurrence of $B$. Undo the cuts.
+The marked face is now a $T,A$ or $Z$ with one distinguished acute corner.
+Choose its stored orientation and the corresponding mark of Section~5. At each step choose
+one unpaired half-edge of smallest remaining domain. Its mate is
+either another free half-edge or a marked position in a new star.
+Try both kinds, always installing the whole new star. A path in any
+unfinished face must extend to a retained collar. Its two ends must
+admit simultaneous continuation. We require a $Z$ at closure.
+If no longer path is possible, the closing pair is forced.
+
+In a complementary disk with $k$ free ends the remaining defect is
+$360+180k-\sum(180-\alpha)$, summing over known path corners with
+multiplicity. This follows from Euler's formula for the disk.
+Test both disks when pairing two ends. A zero budget requires even
+parity. A positive budget requires three distinct attachment vertices
+by three-connectivity. Every spherical cell is a convex polygon with short sides.
+Two distinct cells can share only a vertex or an entire side.
+This is a polyhedral sphere map and hence three-connected. Together with the
+necessary tests in Sections~3 and~5, every step thus keeps the
+specified completion. Finitely many stars and pairings suffice.
+\end{proof}
+
+
+\partpage{How angular exclusions are certified}
+\head{The starting face}
+For each retained collar of a $T,A$ or $Z$, select one acute sector
+to leave uncut. Every other acute sector must lie at a star
+\[
+              355,\quad3333,\quad3434,\quad3535,\quad33333 .
+\]
+Require the model folds at the last four kinds. At $355$ it is safe
+to postpone the partner test. A triangle with three $3535$ corners
+has three equivalent markings by rotation. We keep one of these
+and allow repetitions elsewhere. This gives $501$ starts, of which $53$ are on $T$, $165$ on $A$ and $283$ on $Z$.
+There is no priority restriction on other collars. In particular
+each of the $1\,247$ trapezoid collars is available throughout.
+
+\head{Folds}
+Let $g$ be the exterior fold, the angle between outward normals.
+With consecutive sectors $\alpha,\beta$ incident to an edge, set
+$y=-\sin\alpha\sin\beta\cos g$. This is shared along the edge,
+since $\sin\alpha_3=\sin\alpha_6$. Write $b_k=\cos\alpha_k$.
+The dot product of the two exterior rays of those sectors in a
+link is $\cos\alpha\cos\beta+y$.
+At a trivalent star the remaining sector gives this dot product.
+A split $3k3k$ requires $y=b_6-b_6 b_k$ on each of its four
+rays. A wheel at $33333$ requires $y=b_5-b_6^2$ on each radial ray.
+Both formulas follow by reading the adjacent triangles.
+
+A quadrilateral link with a given fold has a fixed diagonal.
+The two remaining vertices lie on opposite sides of its plane,
+so all other folds follow by the cosine law. We tabulate a finite
+set of these implications in real algebraic numbers, retaining
+equality of values exactly. Any untabulated output is left free.
+
+For every link we also use closed outward dyadic intervals.
+Assigning one fold in a quadrilateral or two consecutive folds
+in a pentagon leaves one unit ray with two specified dot products.
+Project it onto the span of its neighbours and determine the
+orthogonal component from its norm, using convexity for the sign.
+Intersect the implied ranges on shared edges. On a complete map
+try each possible first active cut in turn, setting earlier cuts
+to zero. There must be a first one since $B$ is required.
+A bevel permits a relaxed test of all remaining choices together.
+Reject only by a fold contradiction, the absence of a possible mark,
+or a contradiction of Lemma~\ref{lift}. Bisection covers both closed
+halves. Reaching a subdivision limit keeps the candidate.
+
+
+\partpage{From closed maps to ordinary cores}
+\head{Strictness and uniqueness}
+Unroot each map by minimizing its dart code over starting darts and
+both orientations. Decide \eqref{eq:plain} exactly and retain the
+nonpositive branch. Some angular candidates have a convincing
+approximate solution because one or more folds are actually zero.
+We use the weak-witness lemma of the pass $Z$ proof. A verified
+convex spherical link system with isolated straight corners, each
+joined pair of sides of sum below $\pi$, excludes any strict solution
+on the same map. Indeed, comparing two solutions, the spherical
+Cauchy lemma gives at least four changes of sign at each vertex
+incident to a changed edge. In a nonempty connected component of
+the graph of changed edges, the total is at most $4V-8$ by Euler's
+formula. This also gives uniqueness among strict solutions.
+Failure to find a weak certificate leaves the map for inversion.
+
+\head{Full inverse}
+Apply Proposition~\ref{inv}. Test each resulting ordinary code
+with the following necessary and sufficient rule. Require a strict
+system of matching spherical links. At its alternating $3535$
+contacts permit a nonnegative opening $z_v$ only where the four
+folds agree with the $k=5$ model. Use \eqref{eq:corr} on this
+\emph{core}, adding $z_v$ at each of its two acute sectors.
+Every permanent edge must be positive. On one face in $3,6$ require
+exactly one acute corner to remain uncut.
+
+Necessity follows by reading the openings backwards. For sufficiency
+insert the positive model diagonals in the polar links. The corrected
+equations are face closure in the opened map. The polars glue into
+a spherical metric with angle sum $2\pi$ at each normal, hence
+develop isometrically onto the unit sphere. The oriented edge vectors
+integrate since facial boundaries generate the cycles. Their endpoints
+give the gradients of a continuous piecewise linear support function
+on the cones. Its jumps have the strict convex sign by positivity of
+the edge lengths. This realizes exactly the opened fan. The marked
+word is $36666$ since $2n_3+n_6=6$ on that face. Its mixed faces
+are parquet by the acute-tip construction of the angular reduction.
+
+\head{Certificates}
+The link verifier uses the Gram matrix of the cyclic rays. For at
+most five rays all entries follow from the sectors and folds.
+Polynomial remainders and isolated-root signs check rank three,
+positive orientation of cyclic triples and shared folds. Nonlinear
+iteration only proposes data. For the linear test, columns in
+$\Q(t)$ are replaced by two rational columns in the basis $1,t$.
+This preserves nonnegative feasibility on each support. Approximate
+in the kernel over $\Q(t)$ and multiply by a large power of $1+t$.
+Its conjugate tends to zero, so both coefficients of each positive
+entry become positive. Integer primal or separating certificates
+decide each step. A separating row forces all variables on which
+it is positive to vanish. Iterate, rejecting a killed compulsory
+variable. No unresolved decision counts as a negative.
+
+
+\partpage{Execution and checks}
+\begin{proof}[Proof of Theorem~\ref{thm}]
+The root alternatives and the growth procedure cover every
+contributing base by Proposition~\ref{growth} and Lemma~\ref{lift}.
+We give the workload separately for the single largest start. A node is a call of the
+growth procedure on a partial map. The last column counts emitted
+rooted maps before removing repetitions.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Starting collar & Starts & Nodes & Emitted\\\midrule
+$T$ with three $3535$ corners &1&90,728,267&8,124\\
+All other marks &500&523,718&11,069\\
+\bottomrule
+\end{tabular}
+\end{center}
+All $501$ starts finished in $1\,519$ seconds with 32 workers.
+Of $2\,263$ unrooted maps, $431$ have positive
+uncorrected lengths, $574$ admit weak witnesses, and $1\,178$ are
+excluded by interval tests. The $80$ remaining maps give
+$3\,523$ inverse choices, or $1\,921$ distinct codes. Of these, $138$
+cannot acquire $B$, $880$ fail the length test and one more cannot
+meet the marked conditions. All $902$ survivors pass the full strict
+opening test. We group them by the number of pentagons in the
+\emph{base}.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Pentagons in the base&0&1&2&3&4&5&6& Total\\\midrule
+Contributing bases &23&22&16&4&1&2&1&\counts{69}\\
+Ordinary cores &643&118&50&19&4&52&16&\counts{902}\\\bottomrule
+\end{tabular}
+\end{center}
+Wheels add pentagons, so only $34$ of the $643$ cores in the first
+column are themselves pentagon-free. Every counted core has a strict certificate and an admissible
+opening with $B$. Reducing the accepted codes again gives precisely
+the indicated contributing bases. This proves the lower bound.
+The full inverse and the exhaustions above give the upper bound.
+None of the $69$ bases contains a triangle with three alternating
+$3535$ corners. The single start accounting for $99.43\%$ of
+the nodes therefore contributes no core.
+\end{proof}
+
+\head{Reproduction}
+From the project root in the pass $Z$ Python 3.10 environment run
+\begin{center}\small
+\code{python3.10 -B research/b_universal/five/all.py --workers 32}
+\end{center}
+The driver builds the C++20 worker and runs all starts. It checks
+that every scheduled root finished, decodes the maps, runs the
+inverses and replays the certificates. Its directory
+\code{output/b-universal/five} contains the coverage ledger, raw
+codes, proofs and accepted maps. \code{parents.json} gives the
+zero-based parent index in the sorted list of contributing bases
+for every core in sorted order. The optional \code{compare.py}
+compares whole tuples with the older catalogue only after the run.
+
+\head{Earlier lemmas}
+The accompanying project notes are \emph{Angular reduction of the
+ordinary cores of pass $B$} and \emph{Enumeration by contraction of
+convex parquet polyhedra in pass $Z$}. The latter supplies the
+growth, weak-link and certificate arguments. Its lists of realized
+types are never used by this enumeration.
+\end{document}
+

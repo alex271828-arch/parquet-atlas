@@ -1,0 +1,26 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\newtheorem{proposition}{Proposition}
+\newcommand{\dg}{^\circ}
+\title{A rigid two-trapezoid strip for regular pentagons only}
+\author{}\date{}
+\begin{document}\maketitle
+For this restricted statement require that the three pentagons at the two contacts are regular, with equal side lengths within each. This restriction does not hold for general $5^5$ faces. Let a convex forty-vertex parquet polyhedron have six pentagons. Suppose that a central pentagon $P$ meets distinct outer pentagons $U,V$ at adjacent vertices $u,v$, respectively. Each contact is a single vertex. The two contact stars are alternating $108,60,108,60$ degrees. Every other vertex incident to a pentagon has angular total $348\dg$. These are the angular inventories for this contact pattern. In particular the face across $uv$ has two adjacent $60\dg$ corners. A triangle there would have one opposite vertex shared by $U$ and $V$, a third contact. Thus that face is a trapezoid $Z$ with long base $uv$.
+
+\begin{proposition}At both endpoints of the short base of $Z$ the star is trivalent. The opposite face sharing this short base is another trapezoid, also on its short base. Its long base joins the next two vertices of $U,V$. The exterior dihedral angle between $Z$ and $P$ is uniquely determined. At the two vertices of $U,V$ adjacent to $u,v$ on the other side (away from $Z$) the stars are likewise trivalent, with corner angles $108,120,120$ degrees.
+\end{proposition}
+\begin{proof}
+Let $e$ point along $uv$ and let $a$ be the unit direction of the other edge of $P$ at $u$. Write $b$ for the unit direction of the $Z$ leg from $u$ and $c$ for the other direction of $U$ at $u$. Set $k=\cos72\dg=(\sqrt5-1)/4$ and $A=a\cdot b$. The four known sectors give
+\[
+e\cdot a=b\cdot c=-k,\qquad e\cdot b=a\cdot c=1/2.
+\]
+The half-turn about the vector $a+b$ takes $e$ to $c$: it gives the required dot products and puts $e,c$ on opposite sides of $\operatorname{span}(a,b)$, as selected by the convex spherical link. Hence $c=\lambda(a+b)-e$, where $\lambda=(1/2-k)/(1+A)>0$. The directions of the five sides of $U$, starting with $b$, are $b,d,h,j,-c$, with $d=c+2kb$, $h=2kd-b$, and $j=2kh-d$. These are the regular pentagon recurrences. At the far end of $b$, the known corner angles are $108,120$ degrees. The complementary link joins $e,d$ and has length $120\dg$, so $e\cdot d\ge-1/2$. But $e\cdot d=\lambda(1/2-k)-1+k$. This gives $\lambda\ge1$.
+
+Let $L$ be the length of $uv$ and $l$ the common length of all sides of $U$. The short base of $Z$ has length $L-l>0$. At $u$ the other $60\dg$ sector, between $a,c$, belongs to a face $F$ with consecutive side lengths $L,l$. It cannot be triangular. A parallelogram there is obtuse at the far end $z$ of $c$, with outgoing side parallel to $a$ in the positive direction. If $F$ is a trapezoid, its long base is incident to its $60\dg$ corner, and its length strictly exceeds the leg length; hence the long base follows $a$. Once again $F$ is obtuse at $z$ and has outgoing unit direction $a$ there. At $z$ its $120\dg$ and $U$'s $108\dg$ leave a complementary link of length $120\dg$ between $a$ and $-j$. Thus $-a\cdot j\ge-1/2$. Substitution of $j=(4k^2-1)d-2kb$, $a\cdot d=1/2+2kA$ and $4k^2+2k=1$ gives
+\[
+-a\cdot j=k+A=k-1+\frac{1/2-k}{\lambda}.
+\]
+Consequently $\lambda\le1$, proving equality. Both complementary links in the argument have length equal to the spherical distance between their endpoints. The minimizing geodesic is unique since its length is less than $180\dg$. An intermediate ray would give two coplanar adjacent facets. Each link therefore comprises a single $120\dg$ sector. The same computation applies at $v$. At the short base of $Z$ its two opposite $120\dg$ sectors belong to the unique neighboring face, a trapezoid having that edge as its short base. Trivalence forces its two legs onto the already prescribed outer-pentagon edges. The dihedral angle follows from $A=-1/2-k$, or equivalently $\cos\gamma=(1+k)/(2\sin72\dg\sin60\dg)$.
+\end{proof}
+\end{document}

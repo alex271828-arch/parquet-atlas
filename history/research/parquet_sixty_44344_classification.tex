@@ -1,0 +1,142 @@
+\documentclass[10pt]{amsart}
+\usepackage[hmargin=.95in,vmargin=.8in]{geometry}
+\usepackage{booktabs}
+\title{The two \(44344\) belts in pass \(B\)}
+\date{}
+\begin{document}
+\maketitle
+
+Exactly 32 unmarked parquet-polyhedron types in residual pass \(B\)
+contain a pentagon \(B=(3,6,6,6,6)\) of degree pattern \(44344\),
+up to reflection. Sixteen types are new. Number the vertices of \(B\)
+from 0 at the acute corner, with vertex 2 trivalent.
+The exterior sectors at the five corners, in sequence, distinguish the
+two angular belts. The label \(k\) denotes the angle \(\pi-2\pi/k\).
+\begin{center}
+\begin{tabular}{clrrr}
+\toprule
+Belt&Exterior sectors&Closed&Previously counted&New\\
+\midrule
+1&\(433,\ 334,\ 44,\ 433,\ 334\)&12&0&12\\
+2&\(533,\ 334,\ 45,\ 533,\ 335\)&20&16&4\\
+\midrule
+&Distinct union&32&16&16\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Belt 1. Two roofs of different widths}
+Take a right prism over \(B\). The lateral rectangles on edges \(01\)
+and \(34\) carry roofs. On a rectangle of width \(w\) along the edge
+of \(B\) and prism height \(h\), the four roof planes bound the height
+above the rectangle by
+\[
+ z\le\sqrt 2\min\{x,w-x,y,h-y\},\qquad
+ 0\le x\le w,\quad 0\le y\le h.
+\]
+The summit is a point (\(P\)) for \(w=h\), a parallel ridge
+(\(\parallel\)) for \(w>h\), and a perpendicular ridge (\(\perp\))
+for \(w<h\), with directions relative to the shared edge of \(B\).
+Clipping strictly below the summit gives a rectangular top (\(F\)).
+
+Let \(e_i\) be the length from vertex \(i\) to \(i+1\), cyclically.
+The successive directions are \(0,60,120,180,240\) degrees, so planar
+closure gives \(e_0=e_2+e_3\) and \(e_4=e_1+e_2\).
+The first roof is therefore strictly wider than the second.
+For two untruncated roofs the common height \(h\) can be below
+\(e_3\), equal to \(e_3\), strictly between \(e_3,e_0\), equal to
+\(e_0\), or above \(e_0\). These five cases, together with seven
+choices having at least one flat top, give the twelve ordered pairs.
+Entries in the table are the realized first-layer numbers.
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+\(01\ \backslash\ 34\)&\(\parallel\)&\(P\)&\(\perp\)&\(F\)\\
+\midrule
+\(\parallel\)&30&14&15&31\\
+\(P\)& & &1&6\\
+\(\perp\)& & &2&7\\
+\(F\)&36&18&19&39\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Belt 2. One roof on five bases}
+Removing the roof on edge \(34\) gives five distinct angle-labelled
+bases. Every base admits all four roof shapes, giving \(5\cdot4=20\)
+types. The base yielding the four new types consists of one \(B\),
+three equiangular pentagons, two rectangles, two equilateral triangles,
+and seven \((3,3,6,6)\) trapezoids, for a total of 15 faces.
+The point, perpendicular ridge,
+parallel ridge and flat top occur on layers \(113,114,179,182\),
+respectively. Each new type has just one \(B\). All 16 members of the
+other four families carry a \(43343\) face; eight also carry \(43333\).
+
+\newpage
+\section*{Exhaustion and existence}
+We used the residual mixed words \(B,(3,3,6,6),(3,6,3,6)\) and the
+equiangular labels \(3,4,5,6,8,10,12,16,20\).
+The trivalent corner determines the folds on its two incident edges.
+Propagating both folds across two quadrivalent corners leaves 91
+rings with two strictly convex half-chains in the chosen reading.
+Exactly two match on the remaining edge. Reversing the reading
+gives the same two belts. Independently, of 3,410 edge-compatible
+rings tested by walking the link rays in Cartesian coordinates,
+3,281 fail strict convexity and 127 fail to return the initial fold.
+
+\begin{center}
+\begin{tabular}{crrrrr}
+\toprule
+Belt&Whole-word assignments&Outer links&Positive lengths&Strict disks&Layers on PPs\\
+\midrule
+1&2,500&90&59&52&12\\
+2&2,500&246&246&246&8\\
+\bottomrule
+\end{tabular}
+\end{center}
+The direct search retained all 305 layers passing shared-length
+compatibility. Two gluing orders exhausted them in 2,038 and 2,510
+nodes without an undetermined rim. With markings forgotten they gave
+56 candidate maps, 12 on belt 1 and 44 on belt 2. Exact shared
+lengths and strictly supporting facet planes certify all 12 on belt 1
+and 20 on belt 2. For each of the remaining 24, a signed combination of
+the face-closure equations contradicts positivity of the edge lengths.
+Every mixed face in a positive realization can be dissected by cutting
+a sufficiently small equilateral triangle from each acute corner,
+leaving an equiangular hexagon.
+
+An independent search contracts the ordinary edges separating the two
+\(6\)-sectors at both of their \((5,6,6)\) endpoints. An ordinary edge
+on \(B\) would need two adjacent trivalent endpoints. A transverse
+ordinary edge ending on \(B\) would need a \(5\)-sector of \(B\).
+Thus the marked pentagon persists. All 44,853 possible identifications
+of two named vertices in the first-layer disks were excluded, with 105
+cases needing exact positive-length separation certificates. Each disk
+has a unique restriction of contraction and serves as its own root.
+Two orders of extending reduced disks gave 52 closed marked frames on
+48 unmarked angular cores. Expanding their admissible openings gave
+60 marked presentations of the same 56 candidate maps. Exact metric
+verdicts and unmarked map identifiers agree for every first layer.
+In the realized coordinates, each rectangular roof rim is coplanar,
+its summit vertices are strictly outside the cutting plane, and all
+vertices away from the roof and its rim are strictly inside.
+
+\section*{The completed degree sector}
+Reading every \(B\) face on every closed type shows that \(44344\),
+\(43444\), and \(34444\) have pairwise disjoint catalogues in the
+residual pass. These are all the degree words with four quadrivalent
+corners and one trivalent corner, up to reflection fixing the acute corner.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Pattern&Closed types&New beyond the earlier degree patterns\\
+\midrule
+\(34444\)&20&20\\
+\(43444\)&622,444&10,293\\
+\(44344\)&32&16\\
+\midrule
+Union&\(\mathbf{622{,}496}\)&\(\mathbf{10{,}329}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{document}

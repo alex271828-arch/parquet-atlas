@@ -1,0 +1,85 @@
+\section{Belts with vertex degrees at most four}
+Set \(\alpha_j=\pi-2\pi/j\). Each edge of the marked hexagon has a
+\(150^\circ\) endpoint, where positive defect requires every other
+sector to be strictly below \(150^\circ\). Since all residual
+nonconstant words use labels at most 12, a label exceeding 12 belongs
+to a constant face and cannot occur along a seed edge. If such a face
+met the seed at a corner alone, positive defect would force the
+complementary state \((3,n,3)\) at a \(60^\circ\) corner.
+The dihedrals at the two incident seed edges are strictly between
+\(18^\circ\) and \(162^\circ\), as follows by checking the trivalent
+and quadrivalent \(150^\circ\) links below. Each ray bounding the
+\(n\)-sector then has vertical component greater than
+\(\sin60^\circ\sin18^\circ>\sin15^\circ\) on the unit sphere.
+Their angular separation is strictly below \(150^\circ\).
+Thus the seed links require only labels at most 12, even with arbitrary
+equiangular faces available.
+
+An arm is one of the two consecutive pairs of \(150^\circ\) corners
+between the acute vertices. Write \(Q=(3,3,3)\). A single
+\(150^\circ\) corner admits 17 ordered trivalent states, or the
+quadrivalent state \(Q\). Across the common edge of the arm,
+compatibility of the face word and the dihedral forces a trivalent
+state \(a\) to be followed by \(a^{\rm rev}\).
+A quadrivalent state is followed by another \(Q\). The arm therefore
+exposes the same sector label and dihedral at both ends. For a
+trivalent arm this is the label \(a_1\) and the fixed incoming fold at
+the first state \(a\). For a \(Q\) arm the fold cosine ranges in
+\((-u,u)\), where \(u=2/\sqrt3-1\); the two successive quadrilateral
+transfers are inverse.
+
+For each unordered pair of arms, enumerate all states at a single
+acute corner of degree three or four. Require a residual face word
+along each seed edge and equality of the two prescribed dihedrals.
+For the quadrivalent acute link the incoming dihedral determines
+the outgoing one on the strict convex branch. If both folds are
+variable, intersect the incoming domain with the arm interval and
+test whether its image under the decreasing transfer intersects the
+outgoing interval. The exact comparisons give the following complete
+list. The state at the acute corner is read from the first arm towards
+the second.
+\[
+\begin{array}{ccc}
+\text{First arm}&\text{Second arm}&\text{Acute state}\\ \hline
+(4,4)&(4,4)&(4,4)\\
+(3,8)&Q&(3,3,3)\\
+(3,10)&Q&(3,3,6),\ (3,3,12)\\
+(3,11)&Q&(3,3,6),\ (3,3,12),\ (3,4,3)
+\end{array}
+\]
+For each fixed \(n\) in the last three rows, distinct listed states
+give distinct folds at the \(Q\) arm. Since that fold must agree at
+both ends of the arm, the acute states must agree when both are read
+from the fixed arm. Conversely every listed join can be repeated at
+the opposite corner with its order reversed. This leaves seven
+angular belts up to the symmetries of the marked word.
+
+In each mixed belt the central panel of the trivalent arm has both
+base angles labelled \(n\), and must be an equiangular \(n\)-gon.
+The next panel, toward the acute corner, has two consecutive labels
+3 and must be a triangle or a trapezoid \((3,3,6,6)\). In the
+trapezoid case the outer spoke at the \(150^\circ\) corner has
+incident sectors \((n,6)\). In the triangle case the two spokes end
+at a common vertex, with incident chain \((n,3,a)\). Here \(a\)
+is the neighboring label on the corner-only face at the acute
+vertex. Its possibilities are \(3,6,12\) when this face has seed
+label 3, and 4 when its seed label is 4.
+
+Each chain already uses at least \(135^\circ+120^\circ=255^\circ\).
+Its only possible completions are an existing closed link or a single
+additional sector of \(60^\circ\) or \(90^\circ\). The following
+strict enclosures give the angular distance between the end rays.
+\[
+\begin{array}{c|c}
+\text{Known chain} &\text{Gap in degrees}\\\hline
+(n,6)\text{ or }(n,3,3)&(90,108)\\
+(n,3,4)&(60,90)\\
+(n,3,6)\text{ or }(n,3,12)&(0,60)
+\end{array}
+\]
+These inequalities use the spoke dihedrals forced by the trivalent
+arm. They are verified by applying consecutive spherical cosine rules
+with outward enclosures in \texttt{mixed\_obstruction}. Consequently
+none of these belts admits a complete first layer. The all-trivalent belt
+has precisely six rectangles as its neighboring facets, since no
+remaining nonconstant word has two consecutive labels 4.

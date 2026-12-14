@@ -1,0 +1,78 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.9in]{geometry}
+\newtheorem{lemma}{Lemma}
+\title{A possible exceptional corner of a pentagon}
+\date{}
+\begin{document}
+\ifdefined\startpage\setcounter{page}{\startpage}\fi
+\maketitle
+Angles are in degrees. Use the stars and exterior folds of
+\emph{A local contraction criterion}. Suppose $p=11$, with no
+rectangles and no stars $556$ or $3356$, including reversals.
+Here we give a direct way of handling a vertex $U$ of type $5333$.
+No assumption about whether this vertex can actually occur is needed.
+All other stars are ordinary.
+
+\begin{lemma}
+A trapezoid with both leg folds equal to $X$ cannot have an acute
+corner at $U$.
+\end{lemma}
+\begin{proof}
+At $U$ both folds bordering the pentagon exceed $65$. Indeed the
+diagonal across the corresponding pair of sectors has length less
+than $120$, so
+\[
+ \cos108\cos60-\sin108\sin60\cos a> -1/2 .
+\]
+If one $3|3$ fold is $X$, its diagonal has length $108$.
+Cutting along it gives triangles with sides $(60,60,108)$ and
+$(60,108,108)$. Equivalently, by the opposite-diagonal identity,
+the opposite $5|3$ fold is
+\[
+ m=\arccos\frac{-\cos108}{2\sin108\sin60}.
+\]
+The other $5|3$ fold is also $m$ and the other $3|3$ fold is $X$.
+To see the symmetry directly, the triangle of sides $108,108,60$
+has a base angle at the junction of $108,60$ equal to $180-m$.
+At the other junction of a $108$ with that $60$ the adjacent
+triangle of sides $60,60,108$ adds its base angle $Y$, giving
+$180-X$ by the cosine law.
+
+At the other acute corner of the proposed trapezoid, the leg fold
+is $X$. Its long base would have either a pentagon neighbor at fold
+$m$, or a nonpentagonal neighbor at fold $X$. Neither is possible.
+With the pentagon neighbor, $D$ would require a second pentagon at
+fold $X$, impossible at $U$. At $C$ the mixed fold must be $y$,
+and at $E,G$ it is less than $Y$. With two nonpentagonal neighbors
+only $G$ is possible, and one of the two folds $X$ would be the
+forbidden middle acute crease. This proves the lemma.
+\end{proof}
+
+\noindent\textbf{Parallelograms.}
+An obtuse corner $B$ of $A$ gives one side on a pentagon at fold
+$Y$ and one against a $6$ sector at fold $X$. The first side cannot
+end at $U$. If the second ends there, the face across it has
+angles $6,3$ along it. When $A$ has both obtuse corners among $B,C$,
+the acute corner of $A$ at $U$ cannot have a pentagon edge, since
+that would have fold $Y$ at its far end. Hence $A$ occupies the
+middle $3$ at $U$ and the face across this second side borders the
+pentagon there. It cannot itself be a parallelogram since the far
+end of its pentagon edge would force $Y$. It is a trapezoid with
+short base on a pentagon at $B$, so both legs have fold $X$, contrary
+to the lemma. Thus the argument excluding an obtuse corner $B$ on
+$A$ is unaffected. If both obtuse corners are $C$, their neighbors
+are acute there, and the acute corners of $A$ are $G$ or the
+middle $3$ at $U$. All its neighbors are acute along their whole
+common side.
+
+\medskip
+\noindent\textbf{Trapezoids.}
+The short-base analysis uses only $B,C$ at the obtuse ends and $D$
+at a triangle apex between two pentagons. For a short base on a
+pentagon, triangle or long base, both leg folds are $X$, so neither
+acute end is $U$. In the remaining triangle check a mixed fold
+$y$ is required at its last corner, also impossible at $U$.
+These are all the places where the ordinary proof examines an
+acute corner. Its choices therefore agree also in the presence
+of $5333$. The matching lemma applies.
+\end{document}

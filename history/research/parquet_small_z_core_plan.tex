@@ -1,0 +1,191 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem*{theorem}{Marked deletion theorem}
+\newcommand{\conv}{\operatorname{conv}}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\raggedbottom
+\title{A core strategy for the trapezoid pass}
+\author{}\date{}
+\begin{document}
+\maketitle
+
+The face budget is \(C_3,C_4,C_5,A,Z\), with \(C_j=j^j\),
+\(A=(3,6,3,6)\), and \(Z=(6,6,3,3)\). At least one face is \(Z\).
+Faces are maximal facets of a strictly convex polyhedral surface in the
+sense that distinct adjacent facets have distinct support planes.
+The census identifies angle-labelled sphere maps up to reflection and
+forgets the marked seed. It currently has 6,156 witnessed types.
+The aim is to give necessary and sufficient inverse operations on smaller
+marked convex polyhedra and to classify the exteriors on which they operate.
+
+\section{Removing one vertex gives a unique metric inverse}
+\begin{theorem}
+Let \(ABCD\) be a \(Z\)-facet, in cyclic order, with long base \(AB\).
+For either obtuse corner, say \(D\), set
+\(K=\conv(\operatorname{vert} P\setminus\{D\})\).
+Then \(K\) is three-dimensional, has one fewer vertex, and \(ABC\) is a
+triangular facet of \(K\). Given \(K\) and the ordered triangle \(ABC\),
+there is at most one opening restoring this marked \(Z\).
+\end{theorem}
+\begin{proof}
+The three retained vertices in the old support plane are noncollinear and
+there is a surviving vertex outside that plane. All surviving vertices
+remain extreme. Put \(L=|AB|\), \(h=|BC|\), and \(e=(B-A)/L\). Each leg
+has projection \(h/2\) on the long base in absolute value. Consequently
+\[
+                    L>h>0,\qquad D=C-(L-h)e .
+\]
+Conversely take this point on the plane of a marked triangle with
+\(\angle ABC=60^\circ\) and \(L>h\). Form \(\conv(K\cup\{D\})\).
+Accept precisely when the four marked vertices form the required maximal
+facet, the prescribed vertices and incidences survive, and all required
+angle words and strict supports hold. These tests recover the original
+body whenever the marked parent came from a deletion. No fold parameter
+is needed once the metric parent is given.
+\end{proof}
+
+At the first deletion the obtuse corner has degree three or four since
+\(120^\circ+4\cdot60^\circ=360^\circ\). Each newly exposed supporting facet
+uses only former neighbors of \(D\). Indeed, at a nonneighbor all old
+edge rays survive and generate its old tangent cone, so its tangent cone
+is unchanged. The other facets through \(D\) are clipped or disappear.
+This description allows auxiliary triangles of variable shape.
+
+One can repeat the operation on any \emph{intact original} \(Z\)-facet.
+Its plane stays strictly supporting until one of its vertices is removed.
+Record the ordered triangles in reverse deletion order. The marked metric
+parent and this record recover every deleted vertex. The first-deletion
+degree bound concerns original stars. Later auxiliary facets and vertex
+degrees must be retained as they occur. Different legal orders can lead
+to different parents. A useful family catalogue requires control of these
+ambiguities and a compact enumeration of the metric parent domains.
+
+An exact control on the fifteen new coordinate models tested all eighty
+\(Z\)-faces at both obtuse corners. All 160 openings recovered the original
+vertex. Seventy-two deletions exposed one triangle and eighty-eight
+exposed two triangles. The proof also allows a planar quadrilateral.
+
+\newpage
+\section{Removing the short edge as a single patch}
+In every remaining belt both acute corners have degree at least four.
+Delete the two obtuse endpoints \(P,Q\) of the short edge and take the hull
+of the remaining vertices. At an acute corner \(V\), exactly two incident
+facets contain either deleted vertex. They are the seed and the panel on
+the adjacent leg. A distinct facet containing both ends of a seed diagonal
+would meet the relative interior of the seed. Hence at least two facets
+in distinct planes survive intact at \(V\); the parent is three-dimensional.
+At a vertex outside the removed patch all old edge rays survive, so every
+new supporting facet has its vertices in the patch. The exterior and the
+marked interface can therefore be searched separately if their full shared
+metric and support conditions are retained.
+
+The local data are the whole face across the short edge, both leg panels,
+and all other sectors at \(P,Q\), in order. Reflection exchanges the ends.
+The following counts use indexed first-layer words from the joint frontier
+and group the local data up to this reflection.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Degree pattern & Open belts & First-layer words & Short-edge templates\\
+\midrule
+\(3345\)&1&2&2\\
+\(3355\)&30&2,077&8\\
+\(3455\)&1&68&1\\
+\(4444\)&63&174&21\\
+\(4445\)&48&169&25\\
+\(4455\)&122&9,469&32\\
+\midrule
+Union&265&11,959&64\\
+\bottomrule
+\end{tabular}
+\end{center}
+Several patterns share templates. The nominal boundaries have four to
+twelve edges. A completed body can impose further identifications and metric
+conditions. For each template retain every admissible incidence, every
+planar or skew filling, and the constraints on the omitted vertices \(P,Q\).
+The two-point opening can be multivalued. Final hull and support tests must
+hold for the same parent parameters throughout.
+
+Start with the rectangle and four equilateral triangles. Its existing
+six-face cap proof gives a planar hexagon or one of two skew fillings and
+at most one inverse per ordered metric rim. Its use of degree four at
+the acute corners is to ensure two surviving support planes; degree five
+satisfies the same requirement. It covers 820 \(4455\) assignments and
+another 59 in \(4444,4445\). The pentagon and four triangles cover another
+807 in \(4455\). This second case needs its own inverse analysis, allowing
+the full \(C_5\) metric. These numbers count possible exterior problems
+sharing a local operation. Exterior enumeration and metric acceptance
+determine their closures.
+
+\section{Existing controls}
+Among the 5,949 known types containing both \(C_5\) and \(Z\), contraction
+of paired short edges with eligible trivalent ends acts on 5,282 maps.
+These yield 362 distinct unmarked quotient maps; the inverse must retain
+its opening marks and satisfy metric constraints. On a different test,
+3,591 maps admit a three-dimensional \(Z\)-free parent in the original
+alphabet by coarsening the same normal fan. Even allowing cropped pentagons,
+489 admit no three-dimensional \(Z\)-free coarsening by this method.
+Use these controls, the eleven types with length freedom only up to scale,
+and the 207 known pentagon-free \(Z\)-types in the parent audit.
+
+\newpage
+\section{Execution and the proof of exhaustion}
+\begin{enumerate}
+\item \emph{Audit the inverse operations.} Reopen representative metric
+parents exactly. Record the canonical marked exterior, cyclic interface
+incidences, permitted length and fold domains, and its automorphisms.
+Compare all 6,156 control maps against the projected openings. For each
+operation distinguish a verified example from a proof covering every
+metric of the template. For multiply marked maps either keep all parents
+and deduplicate unmarked children, or prove the chosen canonical reduction
+always retains a path.
+\item \emph{Enumerate exteriors.} On the rectangular cap in \(4455\) and
+then the pentagonal one, construct the entire set of exterior continuations.
+Reuse a boundary only with a proved equivalence of the extension problems,
+including topology, metric parameters, exterior constraints, and visibility
+from the opening points. Polygonal rims sharing an angle word can have
+different completions. Keep a symbolic test on parent parameters wherever
+a physical sample would establish only existence. Measure distinct exterior
+states and their descendants, the reduction in search nodes on replay, and
+the time spent certifying each terminal state.
+\item \emph{Use both seed censuses.} A genuinely new closure must have an
+open marking at every visible \(Z\) and every visible \(C_5\).
+Enforce agreement on the whole observed stars and on their common folds.
+Of the surviving first-layer words 8,197 already show a pentagon.
+The other 3,762 can still acquire one at greater distance. Thirteen known
+mixed maps have no pentagon sharing any vertex with any \(Z\).
+\item \emph{Search the remaining exteriors and original patches.}
+Run independent, checkpointed branches on both machines, split by template,
+marked exterior and certified fold domain. Prioritize the boundary
+incidence with the fewest admissible continuations, allowing both new faces
+and identifications of exposed edges or vertices. Transfer to direct growth
+whenever the auxiliary exterior costs more than retaining the patch.
+The original positive-curvature budget gives a finite backstop. All corner
+angles lie in \(\{60,90,108,120\}\) degrees. At degree three to five the
+smallest positive defect is \(12^\circ\), or \(30^\circ\) without
+pentagons. Total defect \(720^\circ\) gives \(V\le60\), or \(V\le24\)
+without pentagons. Since the two obtuse seed vertices have degree at most
+four and all other vertices at most five, Euler gives respectively
+\(F\le91\) and \(F\le37\). Charge these bounds to original bodies.
+\item \emph{Issue certificates.} A terminal record must give an exact
+realization of an unmarked angle-labelled sphere map, a certified
+exclusion, or a transfer to a completely enumerated marked parent with
+all inverse branches covered. Verify positive shared lengths, face angles,
+convex support, and maximal facets. For this face budget every positive
+realized facet is parquet. Isolated folds, tangencies and equality cases
+retained by interval tests require exact treatment; for any fixed map the
+coordinate and strict-support conditions admit an exact real-algebraic
+decision. Sum only after identifying reflected and multiply rooted maps.
+\end{enumerate}
+The first production milestone is an exhaustive exterior-and-opening ledger
+for the 820 rectangle-cap assignments in \(4455\), with the 807 pentagonal
+assignments as the independent test of generality. If distinct exteriors
+grow nearly one-for-one with first layers, direct bounded growth remains
+available. Long runs are warranted once the search states, branching
+rules, restart and independent replay have been verified.
+
+\end{document}

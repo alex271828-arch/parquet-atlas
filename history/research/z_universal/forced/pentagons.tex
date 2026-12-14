@@ -1,0 +1,65 @@
+\section*{Appendix. The short pentagon arguments}
+Here are the details needed from the earlier contraction proof.
+They are local, so they continue to work when more than one
+pentagon has an exceptional corner.
+
+\head{Reference values}
+The quadrilateral calculation at $C$ with $6|3$ fold $X$ gives
+diagonal cosine $-(1+\sqrt5)/4$ and opposite fold $Y$. At
+$D$ the diagonal across $M$ has cosine $b$. The adjacent fold
+at $D$, and the fold adjacent to $X$ on the acute sector of
+$C$, are both the acute angle $y$ with
+$\cos^2 y=(65+2\sqrt5)/75$. Hence $D(M)=y$.
+These substitutions use the cosine law twice. At $E$ the same calculation gives
+$p_E(y)>85$, $q_E(Y)=x$, and $p_E,q_E$ both decrease. With diagonal
+cosine $v$ and the adjacent triangle angles having cosines
+$l/\sqrt{1-v^2},r/\sqrt{1-v^2}$, the fold has cosine
+\[
+ \frac{\sqrt{(1-v^2-l^2)(1-v^2-r^2)}-lr}{1-v^2}.
+\]
+
+\head{Two useful comparisons}
+At $G$ suppose $a\ge e$. Strict support gives $J_a(a,e)>0$,
+and the derivative stays positive as $a$ decreases to zero.
+Thus
+\[
+ 0>J(e,e)-1/2-z(e)=(1-b)/4-3(1+b)\cos^2 e/4 .
+\]
+The bound $e<94$ now gives $e<Y$. At $C$ the mixed folds
+vary oppositely and $t_C(Y)=y$, and at $H$ the acute mixed
+fold is below $Y$. Thus if the larger fold is at least
+$L=\arccos(-3b/(2ds))$, the smaller is below $24.5$.
+Indeed $J(a,e)-1/2-z(e)>0$ on $[L,180]\times[24.5,Y]$
+by the four corners. At $E$ the mixed fold is strictly below
+$L$ since convexity at the $3|3$ end gives $z(a)<2b=z(L)$.
+
+\head{Excluding $556$}
+The $5|5$ edge there has to end at $556$ again. The angle between
+the two other pentagon rays must be $120$ at both ends, and two
+acute sectors span strictly less. On either pentagon the flanking
+folds are $L$. Each must continue to a mixed fold below $24.5$
+or another $5|5$ edge of $556$, by the comparisons and
+$D(L)<24.5$. Two such small mixed folds cannot meet since
+$J(24.5,24.5)<-1/2$. And another $556$ edge forces a mixed
+fold $L$ on the last edge, which cannot follow $L$ either.
+
+\head{An ordinary pentagon}
+Use only its own five ordinary corners. Two mixed folds at least
+$Y$ can meet only with both equal to $Y$. A mixed fold below $y$
+forces each neighbor above $Y$ if mixed, by $D$, the transfers
+at $C,H$, or $J(Y,y)=-1/2$ at $G$. A $5|5$ neighbor would be
+above $85$ by $p_E(y)>85$, hence would end at $E$ again,
+repeating the small mixed fold. This is impossible since the other
+two edges would meet with each mixed above $Y$ or $5|5$ above
+$85$. Neither two such mixed folds, nor two such shared edges,
+nor one of each can meet at an ordinary corner.
+
+Thus a mixed fold below $y$ has two mixed neighbors above $Y$,
+and occurs at most once. A fold above $M$ would force two such
+small neighbors by $D$ and Lemma~\ref{numeric}. A fold equal to
+$M$ forces both neighbors at most $y$, hence the two remaining
+folds are mixed at least $Y$ or shared above $85$, and must both
+equal $Y$. This proves uniqueness of $M$ and rules out $D$ below
+$y$. Finally a fold at most $8.12$ would have both neighbors
+above $L$ by $J(8.12,L)<-1/2$. Both remaining folds would then
+be mixed below $24.5$, impossible.

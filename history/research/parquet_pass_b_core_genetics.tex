@@ -1,0 +1,105 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs,tikz}
+\usepackage[letterpaper,margin=.90in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\definecolor{pine}{HTML}{135A54}
+\definecolor{slate}{HTML}{426577}
+\newcommand{\subh}[1]{\par\medskip\noindent{\sffamily\bfseries\color{pine}#1}\par\nobreak\smallskip}
+\newcommand{\pagehead}[1]{\noindent{\large\bfseries\color{pine}#1}\par\medskip}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus .2pt}
+\setlength{\emergencystretch}{1.4em}
+\renewcommand{\arraystretch}{1.15}
+\raggedbottom
+\title[Generating the ordinary cores of pass B]{Generating the ordinary cores of pass B}
+\date{7 December 2026}
+\begin{document}
+\maketitle
+This note concerns the 6,373 ordinary cores outside the decorated-dodecahedron chapter of pass \(B\). Their feasible openings give 30,335,900 unmarked parquet-polyhedron types. An ordinary core is a spherical facet map with corner angles, obtained by contracting the distinguished edges between two \((5,6,6)\) vertices. All operations below act on these labelled maps. A type counts whenever an expansion has a convex parquet realization.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Starting construction & Ordinary cores & PP types over them\\ \midrule
+Midpoint cuts of the icosahedron & 77 & 10,376,999\\
+Two pentagonal rotundas and restored corners & 779 & 17,451,051\\
+\midrule
+Union of these disjoint families & \textbf{856} & \textbf{27,828,050}\\
+Outside these two families & 5,517 & 2,507,850\\ \bottomrule
+\end{tabular}
+\end{center}
+
+\subh{A subset of the twelve icosahedral vertices}
+Choose a set \(S\) of vertices of the regular icosahedron containing the two ends of at least one edge. Cut each selected vertex by the plane through the five midpoints of its incident edges. The cuts at neighboring selected vertices meet at their common midpoint. In the core this gives a \((3,5,3,5)\) vertex, an ordinary opening site. Consequently the contact graph is the graph induced by \(S\), after discarding its isolated vertices. An isolated selected vertex still contributes a pentagonal facet to the core.
+
+To see a \(B\) in an expansion, make the cut at one endpoint of a selected edge slightly shallower. In either adjoining old triangle, if the third vertex is unselected, the two clipped tips now have a positive edge between them. If the third vertex is selected, the other two cuts still meet and exactly two of the three contacts open. In both cases the remnant has word \(B=(3,6,6,6,6)\). If \(S\) contains no edge, there are no contacts and no \(B\).
+
+\begin{center}
+\begin{tikzpicture}[scale=.67,line join=round]
+\foreach \dx/\t/\captiontext in {0/.5/Two midpoint cuts,6/.28/One contact opened}{
+  \begin{scope}[xshift=\dx cm]
+  \filldraw[fill=slate!13,draw=slate!65] (0,0)--(4,0)--(2,3.464)--cycle;
+  \filldraw[fill=pine!36,draw=pine,thick] ({2*\t},{3.464*\t})--({4*\t},0)--(2,0)--(3,1.732)--(2,3.464)--cycle;
+  \fill[pine] (2,0) circle(2.4pt);
+  \ifdim\t pt<.4pt \fill[pine] ({4*\t},0) circle(2.4pt); \node at (2,1.6) {\large $B$};\fi
+  \node[font=\small] at (2,-.50) {\captiontext};
+  \end{scope}}
+\end{tikzpicture}
+\end{center}
+The \(2^{12}\) subsets give 82 orbits under the full icosahedral group. Five orbits are independent sets. The other 77 give different full core maps. In particular this one construction reaches all 56 connected contact-graph shapes.
+
+\newpage
+\pagehead{Two rotundas and five seam choices}
+Take two pentagonal rotundas with their bases removed. On the decagonal rim of each cap, five edges border pentagons and five border triangles, alternately. Join the rims in the phase in which pentagons face pentagons. There are five pentagon--pentagon edges around the seam.
+
+At each of these five edges, independently, choose \(0,+,-\). A zero leaves the seam unchanged. A plus inserts a trapezoid of word \((3,3,6,6)\) towards the first rotunda. This shifts its pentagon edge and clips the tips of the two triangles at the ends of that edge. A minus performs the same operation towards the second rotunda. A triangle can have both of its rim tips clipped. This interaction is allowed.
+
+The symmetry on these words is that of a five-cycle, together with simultaneous exchange of the two caps, which interchanges \(+\) and \(-\). Burnside's lemma gives
+\[
+  \frac{243+4\cdot3+5\cdot27+5\cdot1+5\cdot9}{20}=22.
+\]
+Here the first three terms count fixed words for the identity, nonidentity rotations, and reflections without a cap exchange. With a cap exchange each of the five rotations fixes one word and each of the five reflections fixes nine. Direct reconstruction verifies that the 22 orbits yield different unmarked maps.
+
+Four additional constructions separate the caps with a whole decagonal belt. The options are a ring of rectangles in either relative rim alignment, a ring of ten trapezoids with acute pairs towards the pentagons, or a decagonal antiprism.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Joining the two rotundas & Cores & PP types\\ \midrule
+Five independent seam choices & 22 & 9,599,793\\
+Ring of rectangles & 2 & 58,684\\
+Ring of trapezoids & 1 & 29,342\\
+Decagonal antiprism & 1 & 2,387\\ \midrule
+Two full wheels & 26 & 9,690,206\\ \bottomrule
+\end{tabular}
+\end{center}
+Their complete labelled maps exhaust the class whose contact graph consists of two full pentagonal wheels.
+
+\subh{From the 26 prototypes to 779 cores}
+An eligible pentagon has five distinct side-neighbors. At each of its corners the remaining sectors, read around the vertex, are \((6,6)\) or \((3,k,3)\), with \(k=3,4,5\). Undoing its truncation restores a vertex with five \(60^\circ\) sectors. The operation preserves the far side of a contact when the neighboring pentagon is retained. Each prototype has two to seven eligible pentagons. Restore \emph{any subset} of them simultaneously. Every choice yields a pass-B core. Full-map comparison gives 779 distinct cores, accounting for 17,451,051 PP types.
+
+Restoring all the eligible pentagons gives 26 distinct parents with 30, 40, or 50 facets. The corresponding restoration in the icosahedral construction gives the 20-facet icosahedron, separating the two families. Together the families represent all 100 nonempty contact graphs. A tetrahedron with two of its corners clipped shallowly supplies the empty graph: two faces acquire word \(B\), and no face has word \(5^5\).
+
+\newpage
+\pagehead{How to regenerate the entire catalogue}
+A second construction uses 415 starting maps and recorded choices of six local operations. These give all 6,373 target cores. Each step strictly increases the ordered pair (number of facets, number of darts) in lexicographic order, where a dart is an oriented edge of a facet. The longest chosen path has fifteen steps. The number of starting maps is an upper bound furnished by these particular reductions.
+
+\begin{enumerate}
+\item \textbf{Clip corners.} Replace designated vertices with all-\(60^\circ\) sectors by faces of the appropriate degree. Record the edges where two cutting points meet, or where a cut reaches the opposite endpoint.
+\item \textbf{Split a vertex.} At a four-way vertex split between two specified opposite \(60^\circ\) sectors. Each becomes two \(120^\circ\) corners, and a new edge separates the two resulting vertices.
+\item \textbf{Bevel an edge.} Insert a rectangle along the chosen edge. At its two trivalent ends, split the transverse \(60^\circ\) corner into a pair of \(120^\circ\) corners.
+\item \textbf{Insert a band.} Separate the two sides of a specified simple cycle and join corresponding edges by a ring of rectangles.
+\item \textbf{Attach a cap.} Replace a facet by the prescribed cap with a specified alignment around its boundary. The construction records the cap and the identification of its rim.
+\item \textbf{Insert a diagonal.} Split a face between two designated \(120^\circ\) corners. Each of those corners becomes two \(60^\circ\) sectors in the two new faces.
+\end{enumerate}
+
+The construction book stores the starting maps and the site or sites of each operation. The decoder uses those data alone to rebuild every target. A separate audit compared every reconstructed map, including its edge pairings and cyclic corner labels, with the original census. It also generated the two named families directly and compared their outputs. In the named families the free choices above describe exactly which outputs to keep. For the complete catalogue the recorded site choices carry information: arbitrary applications of the six moves can leave the pass.
+
+\subh{Where to seek a shorter rule}
+Restoring eligible pentagons alone gives 2,225 parents. On 376 parents with a genuine choice of pentavalent tips, take all subsets of the tips, clip, contract ordinary edges, and retain maps with a face that can acquire the word \(B\) at ordinary sites. On each of these 376 parents the resulting set agrees exactly with its census family. They cover 3,195 cores and 29,224,460 PP types. On other parents the same test can admit extraneous maps or miss needed contacts. A version allowing cuts to reach adjacent \((3,6,6)\) and \((4,6,6)\) vertices covers all the true cores but admits 16,833 extra candidates. At a permanent edge with two trivalent ends, the spherical links must give the same dihedral. This test reduces the excess to 1,857 maps, all over 181 parents, and retains every true core. These parents are a concrete place to seek an intrinsic compatibility criterion.
+
+The operations specify angle-labelled maps. For example, insertion of a diagonal prescribes two new maximal faces and their corner angles. Drawing a diagonal on a fixed planar representative supplies no fold. Realizability of the final expansions is supplied by the pass-B metric certificates.
+
+\subh{Reproduction}
+Run \texttt{python3.10 research/parquet\_pass\_b\_genetics.py} with \texttt{named} to generate the 856 named cores, \texttt{replay} for all 6,373, \texttt{show} followed by a core ID prefix for one construction, or \texttt{audit} to check the complete maps against the census.
+\end{document}

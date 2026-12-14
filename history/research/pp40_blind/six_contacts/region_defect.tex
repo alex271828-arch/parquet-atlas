@@ -1,0 +1,51 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\newtheorem{proposition}{Proposition}
+\title{Curvature in a complementary disk of a planted parquet complex}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+For a convex five-face parquet sphere with $V=40$ and six pentagons,
+write $p_v$ for the number of pentagonal corners and $\delta_v$ for
+the angle defect in degrees. Set
+\[
+  U_v={\bf1}_{p_v=0},\qquad e_v=(\delta_v-12p_v)/30-U_v .
+\]
+Replacing every pentagonal corner of $108^\circ$ by $120^\circ$ gives
+an integral multiple of $30^\circ$ for the adjusted defect. By the strict
+angle bound $e_v\ge0$ (the only possible multiplicities are $0,1,2$).
+Writing $C=\sum_v(p_v-1)_+$ gives $\sum_v e_v=2-C$.
+
+\begin{proposition}
+Place all six pentagons and any number of nonpentagonal facets from a target
+sphere. Consider one connected component $K$ of this partial complex.
+For each of its complementary disks $D$, take the boundary walk with
+its repeated vertex visits. Write $L_D$ for its length and $\theta_j$ for
+the missing sector at each visit. Let $k_D$ be the number of vertices yet to
+be introduced in $D$, and let $I_D$ be the set of other old components
+embedded in it. For an old component $B$ write $P_B$ for the number of its
+pentagons and $U_B$ for the number of its ordinary vertices. Then
+\[
+  {1\over30}\sum_j\theta_j-(6L_D-12)
+    = k_D+\sum_{B\in I_D}(2P_B+U_B)+\sum_{v\in\operatorname{int}D}e_v .
+\]
+The sets $I_D$ partition the other planted components, and $\sum_D k_D$
+is the number of vertices still missing.
+\end{proposition}
+\begin{proof}
+Take the disk after separating the branches of its boundary at a repeated
+vertex. The intrinsic polygonal disk formula gives
+$\sum_j(180^\circ-\theta_j)+\sum_{v\in\operatorname{int}D}\delta_v
+=360^\circ$. It also follows by triangulating the disk and counting the
+angles of all triangles. Each connected component disjoint from $K$ is
+contained in one complementary disk. Its pentagonal incidences contribute
+$12\cdot5P_B/30=2P_B$; every as-yet-unplaced vertex is ordinary.
+Substituting the defect decomposition proves the identity.
+\end{proof}
+The search obtains possibilities for each $\theta_j$ from its incident
+face words. Impossible allocations of fresh vertices, entire other
+components, and excess across all these disks exclude the current fragment.
+For any complementary disk, a zero right-hand side means that its interior
+contains no vertex, since every vertex of the target has positive defect.
+\end{document}

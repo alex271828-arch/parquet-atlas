@@ -1,0 +1,82 @@
+\section*{A long base between two apices}
+Retain $F,P,U,R,S,N,M,i,j,k,l$ from the preceding argument. Use
+primes for the other side of $F$.
+\begin{lemma}
+If $S,S'$ are ordinary, then $R,R'$ cannot both be apices.
+\end{lemma}
+\begin{proof}
+Suppose both are apices. The two $H$ links agree by their common $i$.
+Across the leg $UR$ the neighbor $M$ is the triangle $URS$,
+since a long base from an apex would end at an apex.
+The links at $R,R'$ agree from the common fold on $RR'$ and equal
+leg folds $l$. Denote the folds at $R$ in cyclic order by
+\[
+\begin{array}{c|ccccc}
+\text{edge}& RU&RS&RI&RO&RR'\\ \hline
+\text{fold}& l&w&\sigma&g&v .
+\end{array}
+\]
+In particular $R'S'$ carries $w$ as well.
+
+Both neighbors of $M$ at $S$ are off pentagons, so $S$ is $G$ or
+$H$, and $w<X$. Since $l<X$, the three consecutive fold bound
+gives $\sigma>X$. Moreover
+\[
+  -1/2<K(l,w)=Z_3(g)<K(X,X)=Z_3(X).
+\]
+Thus $g<X$, and $l,w>27$ by $K(27,X)<-1/2$.
+By $h_0(21)<27$ and $k(21)<21$, we have $j>21$ and $k<21$.
+The side of $N$ on $P$ has acute ends since $j<Y$.
+It cannot be a long base, since the leg $US$ would meet an obtuse
+corner at $S$ with fold $k<x$. Hence $N$ is a triangle $USD_0$,
+with $UD_0$ on $P$ ($D_0$ is labelled $D$ in the drawing).
+
+If $S$ is $H$, the acute sectors of $M,N$ meet at fold $k$.
+Since $M$ has no pentagon flank there, $N$ has one along $SD_0$.
+Its fold must be $j$ by strict monotonicity of $k(j)$. But the two
+pentagon sides of $N$ meet at a star $D$ and $D(j)>Y>j$.
+Thus $S$ is $G$, as is $S'$.
+Exactly one of $k,w$ is middle at $S$. When $w$ is middle,
+$SD_0$ is on a pentagon and the mixed fold there is $D(j)$.
+The same fold occurs on the next side of $P$ by opposite equality
+at the star $D$. This cannot happen on both sides, since two mixed folds
+above $Y$ would then meet at the fifth corner of $P$.
+
+Take the side where $k$ is middle. Across $RS$ there is a triangle
+$RSI$ since both ends are acute and $S$ is ordinary. Its side
+$SI$ is on a pentagon at fold $m<Y$ by the triangle bound at
+an apex. Thus $I$ is ordinary and the nonpentagonal fold $\sigma>X$
+forces $E$, with $\sigma=q_E(m)$. The face across $RI$ is likewise
+a triangle $RIO$ and $IO$ is on another pentagon at $m$.
+
+The other face on $RR'$ cannot present a long base. Otherwise
+$O$ is obtuse and the triangle $RIO$ there lies between a
+pentagon and this obtuse sector, forcing $C$. Its short base
+through $O$ is off pentagons. By the argument on p.~3 this
+gives $g=X$, a contradiction.
+
+Consequently $RR'O$ is a triangle, with both $RO,R'O$ at fold $g$.
+At $O$ the pentagon on $IO$ excludes an apex, so $O$ is $G$ or $H$
+because both flanks of
+$RR'O$ are off pentagons. Hence
+\[
+                 (5-9\cos^2g)/8=W(g,g)\le b,
+\]
+so $g<25$. If $k$ were middle also at $S'$, there would be
+three consecutive acute sectors at $O$ between pentagon flanks,
+impossible in the ordinary list. Thus $w$ is middle at $S'$.
+
+The two possible orders of the same pair at $S,S'$ now prescribe
+incompatible folds. In the notation of the five-ray construction,
+\[
+\begin{aligned}
+(v,\sigma,g)&=\mathcal L_{60,60,60}(l,w),\\
+(m,*,*)&=\mathcal L_{60,60,108}(w,k),\\
+(D(j),*,*)&=\mathcal L_{60,60,108}(k,w).
+\end{aligned}
+\]
+The file \texttt{hh\_apex\_check.py} bisects $[21,38]\times[27,42]$
+in $(j,w)$, using $j\le Y$, $w\le X$, $l=h_0(j)$, $k=k(j)$,
+$g\le25$, $15\le m\le38$ and $\sigma=q_E(m)$. All $66$ terminal
+rectangles are excluded by outward enclosures.
+\end{proof}

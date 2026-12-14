@@ -1,0 +1,198 @@
+\section{The octagon branch}\label{sec:b-eight}
+
+\begin{theorem}
+Suppose the largest label is $8$ and a face $B$ occurs.
+There are $282$ types, each its own ordinary core. Their $11$ angular
+bases have multiplicities
+\[
+1,\ 2,\ 3,\ 5,\ 5,\ 5,\ 12,\ 37,\ 37,\ 48,\ 127.
+\]
+\end{theorem}
+
+\begin{proof}
+We work on the original body. The alphabet is
+$T,R,P,H,C_8,A,Z,B$. At the end we apply the three reductions.
+The program \texttt{eight/eight.py} uses the local geometry of the
+octagon pass with $B$ included from the outset. It reads no catalogue
+of either cores or polyhedra. We describe the exhaustion and the
+checks at the continuous folds below.
+
+\paragraph{A marked octagon.}
+List the sectors outside the octagon at each of its corners, from the
+incoming to the outgoing side. Their sum lies strictly between
+$135^\circ$ and $225^\circ$. The two labels on each common panel
+are equal or form the pair $\{3,6\}$. These rules give $161\,580$
+cyclic lists up to the dihedral group. Intersect the fold domains
+at the ends of every edge, retaining $69$ lists. In $60$ of them
+a trivalent corner fixes a dihedral by the spherical cosine law.
+Propagate it around the octagon, using the unique convex continuation
+at a quadrivalent corner. Exact return leaves $44$ lists.
+
+Assign whole cyclic face words to panels incident to the octagon,
+including panels meeting it only at one vertex. A triangle on a
+side identifies its two ascending endpoints. Test the links there
+and divide by the stabilizer of the list. This gives $964$ assignments.
+Match possible sectors and dihedrals along the exposed rim and at the
+far ends of newly forced edges. This leaves $465$ assignments.
+
+For clarity, at a link with known sector sum at least $\pi$ there
+can be at most two more sectors. The end rays either coincide, span
+a single prescribed angle, or bound two sectors with labels in
+$\{3,4,5\}$. In the last case intersect the two small circles on
+the unit sphere and retain the convex ordering. This gives a finite
+list of possible hinges. Grow across one exposed edge with a finite
+list at either end, trying each compatible whole face word. Identify
+equal normals and rays forced equal at the same vertex. Reject
+inconsistent incidences, exhausted angle budgets and violations of
+strict support. The second facet of the chosen edge in a true body
+supplies one of the tried options. No side lengths are fixed. A
+closed map is compared by its entire labelled dart code, allowing
+both orientations. The walk gives $371$ distinct closed maps before
+requiring $B$, and $282$ containing $B$. Exactly one disk has no
+finite move. We return to it below.
+
+\paragraph{The nine lists without an initial hinge.}
+Write $Q=(3,3,3)$, $M=(3,4,3)$ and $D=(3,3,4)(4,3,3)$.
+The lists are $Q^8$, seven cyclic tilings by $M,D$ containing $M$,
+and $D^4$. Here are details of the independent recheck in
+\texttt{eight/continuous.py}. Put $c_j=\cos\alpha_j$ and
+$s_j=\sin\alpha_j$. All inequalities on intervals use enclosing
+real balls. Unresolved intervals must be subdivided or checked
+separately. In particular no earlier exclusion based on a catalogue
+of $Z$ is used.
+
+\newpage
+For $Q^8$ write $x,y$ for the alternating basal cosines and set
+$u=(1-c_8)/2-s_8s_3x$, with $v$ obtained from $y$.
+The ascending cosines are $(1-4u)/3,(1-4v)/3$. The four-ray
+Gram determinant with upper entries
+$(1/2,1/2-v,c_8,1/2,1/2-u,1/2)$ vanishes.
+Each edge panel is $T$ or $Z$. If a corner panel contributes
+a remote $6$, at most one sector is missing there. Equate the
+gap cosine to $1$ or the cosine of an admissible angle.
+Use the same equation whenever at most one sector is missing.
+Otherwise all corner panels are triangles, since three consecutive
+$3$'s force $T$. At the two ends of the remote edge of one such
+triangle the two missing sectors give a second Gram determinant
+with upper entries
+\[
+(1/2,z,c_b,t,k,c_a),\qquad
+(z,t)=(1-2u^2,1/2-u)\ \text{or}\ (-u,-1/2)
+\]
+for $T$ or $Z$ respectively. Here $b$ borders the common edge
+and $k$ is the scalar product determined by its fold and labels
+$3,b$. The other end uses $v$ and the same $b,k$.
+Eliminate $k,v$ and take the field norm. Isolating real roots
+and restoring the physical links gives $122$ candidate roots,
+then $19$. If remote $6$'s are possible, they occur on one parity
+only and no triangular corner panel can match. Thus all four
+edge panels on that parity must be $Z$ to supply eight such
+incidences. A triangle could supply at most one. Each corner panel
+then has a $3$ and a $6$ beside its basal $3$, forcing $Z$.
+In the other cases enumerate the $2^8$ assignments with triangular
+corner panels. The rim test leaves just the all-triangle disk at
+$x=y=-\tan(\pi/16)/\sqrt3$. Growth gives three maps, none with $B$.
+
+For an $M$ choose its smaller basal dihedral. The transfer at $M$
+is a decreasing involution with fixed cosine
+\[
+ x_*=(1/2-\sqrt{1-c_8}-c_8/2)/(s_8s_3).
+\]
+The neighboring panel on this side has basal labels $3,3$.
+A $Z$ would leave a gap larger than $135^\circ$ across $6,4$.
+For a triangle between two $M$'s the remaining sector must be $5$,
+so its ascending cosine is $-\sqrt{(1-c_5)/(2s_3^2)}$.
+Between $M,D$ a far $6$ leaves too wide a gap for $3$, and a
+far $3$ attains the allowed gap only at $x_*$. These bounds are
+the endpoint inequalities in \texttt{parquet\_c8\_quad.m\_pins}.
+The fixed point and the two orientations of the pentagonal value
+exhaust the possibilities. No assignment passes the rim test.
+
+For $D^4$ the four rectangles alternate with $T$ or $Z$.
+A corner panel has a $3$ at the rectangle end, since a $6$
+would leave a gap larger than $135^\circ$. Thus it too is $T$ or
+$Z$. For a corner $Z$ put $g=(s_8y-1/4)/(3/4)$, where $y$ is
+the basal cosine at a rectangle. A neighboring basal $Z$ requires
+$1/4+3g/4=c_5$. A basal triangle with two remote $6$'s cannot
+close, and with one it requires
+$3/4+9g^2/4=2-2c_j$, $j=4,5$. There are two distinct admissible
+values in these equations. Neither gives a closed map.
+
+When all corner panels are triangular, all ascending lengths
+agree. Thus all four rectangle tops have equal height. A fold
+cosine there exceeding $-y$ would expose just this edge at maximal
+height. Use this bound and match the possible links above
+the four intervening panels in cyclic order. Transport the angles
+of each possible next face to its neighboring vertices, including
+all rotations of $B$. The interval computation in
+\texttt{parquet\_c8\_quad\_dimer} partitions the normalized
+basal cosine interval into $522$ exclusions and eight boxes of
+width $1/524288$. In box $9173$ a single octagonal sector fixes
+the fold by a scalar equation with derivative of constant strict
+sign. In box $31306$ a single $6$ fixes the apex gap. Both exact
+values have empty continuations.
+
+\newpage
+In boxes $26916$ through $26921$ the ascending unit ray above
+each intervening panel is perpendicular to the basal edge and
+has scalar product $1/2$ with the slanted ray. Only one choice
+passes support. Two $3,3$ splits at opposite ends of one rectangle
+top fail at their far vertices. Hence some end has a single $6$,
+fixing this common gap to $120^\circ$ and precluding every strict
+split. Writing $p=s_3x$, $b=s_8y$, $t=1/2-p-1/\sqrt2$, the equations
+for the lower and upper unit rays are
+\[
+\begin{aligned}
+ (3/4-p^2)(1-2b^2)&=(1/2-(1/2+p)b)^2,\\
+ (1/2-(b-p)t)^2&=(1-(b-1/2)^2-(b-p)^2)(1-t^2).
+\end{aligned}
+\]
+Elimination and root isolation give one $p$ in these boxes.
+There are six binary bracelets of intervening panels. For each,
+try $2^8$ choices of slant faces with basal $3,3$, and $5^4$
+choices above rectangle tops with basal $6,6$ (including the
+three possible placements of $B$). Exactly one assignment per
+bracelet passes the vertex test. All slants are triangles and all
+four upper panels are $Z$. Only the two constant bracelets match
+along the edges. Every remaining link forces one sector of a
+common $R$ or $C_8$. Neither possibility contains $B$.
+
+\paragraph{The disk with no finite move.}
+The crown has alternating rectangles and $Z$'s with their short
+bases on the crown. The lateral edges of each wall have equal
+lengths, and hence all eight lengths agree. Their inclinations
+agree by the trivalent folds at the rectangles. The far rim lies
+in one plane and consists of eight positive edges parallel in
+order to the crown edges. Successive turns of $45^\circ$ give
+a convex octagonal section, supported along each edge by its wall.
+The isolated cap contains no $B$. Otherwise replace the cap by
+this $C_8$. This preserves every $B$, preserves strict convexity
+at the seam, and decreases the face count. For reattachment,
+the old interior dihedral $\delta$ at each side must satisfy
+$\cos\delta+1/\sqrt3>0$ at a $Z$ and
+$\cos\delta+1/\sqrt2>0$ at a rectangle, by the cosine law.
+Checking every physical octagon and both phases on the $282$
+maps gives $45$ attachments to $38$ parents and $42$ distinct
+children, all already among the $282$. Induction proves the
+upper bound.
+
+\paragraph{Realization.}
+Independently, \texttt{parquet\_pass\_b\_empty\_octagons.generate}
+intersects cube, corner and edge half-spaces using integer
+cofactors. It gives $198$ cube maps. A further $42$ shells have
+a top octagon in $z=200$ with vertices
+$(\pm200,\pm184)$ and $(\pm184,\pm200)$ in that plane.
+Attach a square cupola with top vertices $(\pm16,0),(0,\pm16)$
+at height $184\sqrt2$ above the seat. This gives equilateral
+triangles over the axial sides and rectangles over the others.
+The new wall normals are proportional to $(0,\sqrt2,1)$ and
+$(1,1,\sqrt2)$ up to signs and horizontal permutations.
+They make strict convex seams with the vertical and corner
+walls respectively. Cutting at half height gives the second
+choice. The $198+2\cdot42$ maps coincide with the entire upper
+bound by full dart codes. Small equilateral cuts at the $3$
+corners of the mixed faces leave equiangular hexagons, giving
+the parquet property. No pentagon $P$ occurs, so no ordinary
+contraction is possible. Applying the remaining reductions gives
+the multiplicities asserted.
+\end{proof}

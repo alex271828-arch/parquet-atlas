@@ -1,0 +1,60 @@
+Suppose the intervening basal face is \(Z\). Its short edge is
+horizontal and both endpoint gaps \(\gamma\) exceed \(150^\circ\):
+\(\cos\gamma=(3g-1)/4\) with \(g<-s_3\).
+Only the pair \((3,5)\) can span such a gap within the strict
+\(180^\circ\) budget. Across the short edge the upper face has both
+angles \(3\) or both \(5\). In the former case an upper triangle has two
+flanking pentagons; at its apex their ray chord is at least
+\(2(c_5-\cos\gamma)>1\), while only a \(60^\circ\) sector fits.
+An upper trapezoid has an end gap with cosine
+\(\cos\gamma-c_5<c_6\) and less than \(132^\circ\) to complete it.
+Thus the upper face is a pentagon.
+
+Use the directions \(H,L\) of the isolated-apex proof with the basal
+trapezoid on the right of its left tip \(H\).
+Write \(e=(1,0,0),\ u=L-H,\ r=(c_{10},s_{10},0)\).
+The short edge runs along \(e\), and the rectangle upper edge along
+\(r\). The next outgoing pentagon ray \(z\) at \(H\) satisfies
+\(z\cdot e=c_5\), \(z\cdot u=1/2\).
+The face between \(z\) and \(u\) has \(3\) at \(H\), and also \(3\)
+at the next vertex \(Q\) along \(z\): a \(6\) there would give the
+same impossible \(\cos\gamma-c_5\) gap just calculated.
+Its corner at \(L\) consequently determines this face completely:
+it is a triangle if that corner is \(3\), a trapezoid if \(6\).
+Put \(t=e-2c_5z\), the next outgoing pentagon direction at \(Q\).
+
+In the triangular case \(p=z-u\) runs from \(L\) to \(Q\).
+If a single sector \(b\) completes the corner at \(L\) between \(p,r\),
+test \(p\cdot r=c_b\). For each possible far label \(j\) of that face,
+its exposed ray at \(Q\) is
+\[
+ v=-c_jp+(s_j/s_b)(r-c_bp).
+\]
+A split at \(L\) instead consists of \(3,3\).
+For each unit \(w\) with \(w\cdot p=w\cdot r=1/2\) test the supporting
+planes of its two sectors and put \(v=w-(1/2+c_j)p\), \(j\in\{3,6\}\).
+In both cases \(t,v\) must leave a gap within the greatest allowed
+sum strictly below \(360^\circ-108^\circ-60^\circ-\alpha_j\).
+All vectors are calculated by dot products and sphere intersections;
+\texttt{parquet\_c10\_quad\_pentagon.py} tests both solutions in
+closed, outward-rounded parameter intervals.
+
+In the trapezoidal case the direction out of \(L\) along its short
+edge is \(z\), which must make \(60^\circ\) with \(r\): the
+\(4,3,6\) sectors leave room only for a \(3\). Let \(G\) be this
+face on the rectangle's upper edge and let \(U\) be the far end
+of the short edge. At \(U\) the trapezoid's other ray is \(z-u\).
+If \(G\) has a \(6\) there its other ray is \(r\); in the only
+intervals retaining this alternative,
+\(r\cdot(z-u)<c_5\), although the two \(6\)'s leave at most
+\(108^\circ\). Thus \(G\) has a \(3\) at \(U\).
+Suppose two such trapezoidal stations flank the same rectangle.
+Then \(G\) has consecutive \(3\)'s at both rectangle corners and
+at \(U\), hence is a triangle. At its apex the two trapezoids
+contribute \(6,6\), so their exposed rays would have to coincide.
+Their components along the horizontal edge are opposites:
+\[
+   r\cdot(z-u)=\tfrac12+c_{10}/2+s_{10}s_3 x<0
+\]
+at one end, since \(c_{10}/2+s_{10}s_3x<c_{10}<-1/2\).
+This excludes the proposed juxtaposition for all positive side lengths.

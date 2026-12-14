@@ -1,0 +1,124 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,margin=.94in]{geometry}
+\usepackage{amssymb,booktabs,xcolor,hyperref}
+\definecolor{ink}{HTML}{163B55}
+\colorlet{INK}{ink}
+\definecolor{teal}{HTML}{006E69}
+\hypersetup{colorlinks=true,allcolors=ink,pdftitle={Pentagon sides and irreducibility}}
+\title[Pentagon sides and irreducibility]{\color{ink}Pentagon sides and irreducibility in pass $Z$}
+\newcommand{\head}[1]{\par\medskip\noindent{\bfseries\color{teal}#1.}\enspace}
+\newcommand{\R}{\mathbb R}
+\date{}
+\begin{document}
+\maketitle
+\raggedbottom
+\noindent
+Fix a convex realization on the alphabet
+$333,4444,3636,3366,55555$, including a trapezoid $Z=3366$.
+A source has no proper three-dimensional contraction keeping every
+pentagon. Let $V$ be the space of signed shared lengths satisfying the
+two closure equations of every facet. Write $x_e\in V^*$ for a side
+coordinate, $C=\{x\in V:x_e\ge0\ \forall e\}$, and $M$ for the pentagon sides.
+
+\head{Cone criterion}
+Suppose $M$ is nonempty. Unless a flat limit retains every pentagon,
+the map is a source if and only if
+\[
+ \boxed{\displaystyle x_e\in\operatorname{cone}\{x_m:m\in M\}
+                      \quad\text{for every edge }e.}
+\]
+Thus every side is a nonnegative linear combination of pentagon
+sides, identically on the signed solution space. The coefficients
+may depend on the map. No fixed pentagon shapes enter the criterion.
+
+\begin{proof}
+All coordinate functions are nonzero, by the given positive solution
+$\ell$. Hence the displayed condition makes every side positive as
+soon as the pentagon sides are positive. If it fails for $e$, separation
+gives $v\in V$ with $v_m\ge0$ on $M$ and $v_e<0$.
+Move from $\ell$ toward $v$ until the first side vanishes. All pentagon
+sides are still positive. By the normal-fan integration argument this
+boundary point gives the required contraction unless the limit is flat.
+\end{proof}
+
+\head{The only flat possibility}
+A retained pentagon forces a planar limit to be that very polygon.
+Both plane normals expose its full area. Their original facets must
+therefore be pentagons, since dimension cannot increase and none of
+the smaller faces has five sides. Every retained pentagon needs one
+of these two normals. Thus there are exactly two pentagons.
+
+This possibility can be recognized without coordinates. Starting from
+all ten sides, mark the opposite side through a rectangle or a
+parallelogram, and transfer between the two bases of a trapezoid.
+Repeat to stability. A flat limit exists precisely when no triangle
+side, no trapezoid leg and no two adjacent sides of a parallelogram
+or rectangle are marked. Indeed, only opposite pairs can survive on
+a quadrilateral of zero area. In a trapezoid that pair must be its
+bases. Conversely, the indicator $f$ of the marked sides solves all
+closure equations and leaves exactly two area faces.
+
+Every flat limit retaining both pentagons has precisely this support.
+On each marked path the lengths are equal, fixed by the end pentagons.
+Deleting all further positive edges would still solve the equations
+and give the same planar polygon. The polygon determines all the
+lengths uniquely, since on each original vertex cone the linear
+support function has a unique gradient.
+
+\newpage
+\section*{\color{ink}Completing the test}
+\head{One extra coordinate}
+In the flat case choose \emph{any} unmarked edge $g$.
+Such an edge exists because the original realization has positive
+area on $Z$. The same cone criterion holds with $M\cup\{g\}$ in
+place of $M$.
+\begin{proof}
+Failure gives a contraction still positive at $g$, which cannot be
+flat. Conversely suppose the enlarged cone condition holds. For
+an unmarked edge $e$, evaluate its representation at $f$. Every
+coefficient on $M$ must be zero, hence $x_e$ is a positive multiple
+of $x_g$. Any contraction with $x_g=0$ then loses every unmarked
+edge and is flat. If $x_g>0$ no contraction is possible.
+\end{proof}
+
+\noindent
+In particular the signed length space in this exceptional source case
+has dimension four. Its restriction to the unmarked edges has rank
+one. The kernel consists of the five marked path lengths satisfying
+the two pentagon equations. Each path joins opposite pentagons since
+its edges are parallel and a pentagon has no parallel sides. The
+other pentagon then closes automatically by coherent orientation.
+
+\head{No pentagons}
+If $\dim V=1$ the map is a source. Otherwise a source must have
+$\dim V=2$ and both boundary rays of $C$ flat. To see this, intersect
+$C$ with the hyperplane of total length one. Every boundary point
+must give a flat body. Some vertex of the slice gives a polygon,
+since sums of segments have centrally symmetric facets and hence
+cannot give a trapezoid. If the slice has dimension at least two,
+every incident edge midpoint is on the boundary. Support functions
+add, so every adjacent vertex gives a body parallel to the plane of
+the polygon. The incident edge directions span the slice, forcing
+the original realization to be planar. This is impossible.
+For a two-dimensional cone one tests both boundary rays directly.
+
+\head{Exact computation}
+To test one coordinate $e$, look for a signed solution strictly
+positive on the prescribed coordinates and negative at $e$.
+Strict positivity is equivalent here by adding a small multiple
+of $\ell$ to a separating vector. Eliminate unrestricted variables.
+Over $\mathbb Q(t)$ with $t=(\sqrt5-1)/2$, multiply by a sufficiently
+large power of $1+t$. Each required positive entry then has both
+rational coefficients positive, since its conjugate tends to zero.
+This gives the rational strict feasibility test of
+\emph{Terminal maps and the last three deficits}, p.~4.
+A long base is the sum of two strictly shorter sides, so only classes
+without a long base require testing.
+
+\head{Scope}
+On the recorded pass, \texttt{criterion.py} finds $236$ sources by
+pentagon sides alone, two with an extra coordinate, two with no
+pentagons and dimension one, and two with no pentagons and dimension
+two. The test presupposes a realizable map. Its use on a list of such
+maps does not establish completeness of the list.
+\end{document}

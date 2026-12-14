@@ -1,0 +1,58 @@
+\section*{A second check of the two different orders}
+The last angle test has a short alternative proof by dot products.
+In particular this gives a way to check the computation without
+implementing a five-ray reconstruction. The face types in the following
+table specify the sectors in order. The first fold precedes the
+first sector. Asterisks stand for unused folds.
+\[
+\begin{array}{ccc}
+\toprule
+\text{Vertex}&\text{Sectors}&\text{Folds}\\
+\midrule
+ R &3,3,3,3,3 & v,l,w,\sigma,g\\
+ S &3,3,3,3,5 & m,w,k,*,e\\
+ S'&3,3,3,3,5 & D(j),k,w,*,e'\\
+\bottomrule
+\end{array}
+\]
+The first and last mixed folds at a $G$ determine the cosine of
+the diagonal across its middle crease. Indeed, for the chain $3,5,3$
+the outer ray dot product at folds $a,t$ is
+\[
+ J(a,t)=\tfrac14\left[b-2ds(\cos a+\cos t)-3b\cos a\cos t+
+                                              3\sin a\sin t\right].
+\]
+This follows by taking the two rays of the $5$ sector in a coordinate
+plane and resolving the other two rays parallel and perpendicular
+to that plane. Each expression for the outer dot product also
+gives the dot product across the complementary two sectors.
+
+\head{The two orders share a diagonal}
+At $S,S'$ we have $z(e)=K(w,k)=K(k,w)=z(e')$, so $e=e'$.
+At $R$ we similarly have $Z_3(g)=K(l,w)$. Thus $j,w$ determine
+both $e,g$ because $k=k(j)$ and $l=h_0(j)$. The other three
+diagonals give the necessary equations
+\[
+ \boxed{\begin{aligned}
+ J(m,e)&=Z_3(k),\\
+ J(D(j),e)&=Z_3(w),\\
+ K(q_E(m),g)&=Z_3(l).
+ \end{aligned}}
+\]
+For example, the last equation spans the successive folds
+$\sigma,g$ at $R$, with $\sigma$ determined at $I$ by the star $E$.
+
+\head{Outward enclosures}
+The program \texttt{identities.py} starts with
+\[
+ 21\le j\le38,\qquad 27\le w\le42,\qquad 15\le m\le38 .
+\]
+It imposes $j,m\le Y$ and $w\le X$. For each box it uses the
+four-sector cosine law at $H,D,E$ and the two common diagonals
+to obtain enclosures for $\cos e,\cos g$. It intersects these with
+$[-1,1]$ and $[\cos25,1]$ respectively, using the nonnegative
+square roots for the sines. An empty intersection or disjoint
+enclosures in a displayed equation excludes that box. Otherwise
+it bisects the longest interval. This version excludes all
+$156$ terminal boxes. It uses the same geometric reductions as
+the preceding proof and a separate calculation of the final obstruction.

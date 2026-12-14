@@ -1,0 +1,306 @@
+\section{Six belts admitting a prismatic middle}
+\label{sec:k-prism}
+Number the vertices of the marked face by \(0,\ldots,5\) in the order
+\((6,6,12,4,4,12)\), and put \(e_i=[i,i+1]\), with indices modulo six.
+Call \(e_0\) the crown, \(e_3\) the floor, and vertices 2 and 5 the eaves.
+We use the full metric description from the floor-shortening lemma.
+A parquet \(K\) consists of a rectangle of width \(s\) and height \(a\)
+with an isosceles trapezoid on its side of length \(s\). Both sloping
+sides have length \(r\), the base angles of the trapezoid are
+\(60^\circ\), and the crown width is \(w=s-r\). Here
+\(a>0\) and \(0<r<s\). Indeed, shortening the two right-angle sides
+until the first eave leaves a floor tiled along its length by rectangles
+from any right-angle endpoint. An unequal pair of side heights would
+give a \(60^\circ\) endpoint at the other end. Thus the heights agree
+and the trapezoid follows by its angles. Conversely every such shape is
+parquet. The trapezoid admits a dissection by cutting off a small
+equilateral triangle at each acute corner to leave an equiangular hexagon.
+
+In the following six rows the census has the indicated panels after
+the outer-link and positive-length tests. Write \(I\) for a rectangle,
+\(T\) for an equilateral triangle and \(Z=(3,3,6,6)\) for the
+isosceles trapezoid. In all six rows the panels on \(e_1,e_5\) are
+upright rectangles. A flat crown has a rectangular upright panel.
+A capped crown has two further \(60^\circ\) sectors at each crown
+endpoint. Its corner-only panel contains the vertical edge there, with
+angles \(60^\circ,60^\circ\) at the ends of that edge. A flat floor has
+an upright \(I\) or \(K\) on \(e_3\). A tilted floor has a rectangular
+panel on \(e_3\) and \(K\) panels on \(e_2,e_4\). A capped floor has
+two further \(60^\circ\) sectors at each floor endpoint. The panels on
+\(e_2,e_4\) are upright rectangles for both the flat and capped floor.
+\begin{center}
+\begin{tabular}{c|cc|rr}
+Belt & Crown & Floor & First layers & Closed types\\ \hline
+8  & flat   & flat   & 2 & 1\\
+9  & flat   & tilted & 1 & 5\\
+10 & flat   & capped & 20 & 4\\
+46 & capped & flat   & 9 & 4\\
+47 & capped & tilted & 5 & 11\\
+48 & capped & capped & 109 & 12
+\end{tabular}
+\end{center}
+The first-layer counts are up to reflection. The last column counts distinct
+closed types admitting that marking. Four types occur in both rows 9 and 47.
+We first prove that even when the two ends are both capped, the opposite
+horizontal face is a translate of the marked face. We then classify
+the material beyond its floor and crown separately.
+
+\subsection{The common upper supporting plane}
+Take the seed plane to be \(z=0\), with the solid above it.
+The two upright panels adjacent to each eave give two translated
+boundary segments at the height of the common vertical edge. In a
+tilted floor belt, one segment belongs to the rectangular portion of
+the flanking \(K\). Thus on each side of the seed there is a horizontal
+two-edge chain, from the translated floor endpoint through its eave to
+the translated crown endpoint. We do not assume that the heights of
+these two chains agree.
+
+At either translated eave, two right-angle sectors meet at the downward
+vertical. If a single further face fills the link, its two horizontal
+rays make its plane supporting. Any other completion uses two sectors,
+each having label in \(\{3,4,5\}\), with sum less than \(180^\circ\).
+Their sum must strictly exceed the angle \(150^\circ\) between the
+chain rays. The only ordered pairs are thus \((3,5)\) and \((5,3)\).
+Write \(\alpha_j=180^\circ-360^\circ/j\), and label the sector
+incident to the edge towards the crown by \(a\) and the other by \(b\).
+The spherical cosine law gives the cosine of the angle of the adjacent
+facet with the inward horizontal half-plane as
+\[
+ C(f,a,b)=
+ \frac{\cos\alpha_b-\cos\alpha_f\cos\alpha_a}
+      {\sin\alpha_f\sin\alpha_a}.
+\]
+For \(f=12\) the values are respectively in \((0.286,0.287)\) and
+\((0.488,0.489)\). At a flat crown the two known sectors are again
+right angles. If the upper face is single there, its plane is
+horizontal. Otherwise the same cosine at that endpoint must occur
+among \(C(6,p,q)\), for \(120^\circ<\alpha_p+\alpha_q<180^\circ\).
+The four distinct possibilities lie in
+\((-0.079,-0.078)\), \(\{1/3\}\), \((0.419,0.420)\), and
+\((0.577,0.578)\). The sets are disjoint.
+
+For a capped crown one more calculation is needed. At its translated
+endpoint take horizontal coordinates \(x\) inward along the crown,
+\(y\) outward perpendicular to it. The unit vector towards the eave and
+the inward horizontal normal to that edge are
+\[
+ e=(-1/2,-\sqrt3/2,0),\qquad n=(\sqrt3/2,-1/2,0).
+\]
+The lower crown ray makes \(60^\circ\) with the crown and the upward
+vertical. Its outward sign is forced since the inward alternative lies
+in the cone spanned by the two seed edges and the upward vertical.
+The vertical corner-only panel is \(T\) or \(Z\), with both angles
+on the vertical edge equal to \(60^\circ\). Hence its ray at the
+upper endpoint is \(d=(1/2,1/\sqrt2,-1/2)\).
+Set \(c=C(12,a,b)\). If the upper eave splits, the ray of the next
+sector at the crown, whose label is \(j\), is
+\[
+ u=\cos\alpha_j\, e+
+    \sin\alpha_j\bigl(cn+\sqrt{1-c^2}\,(0,0,1)\bigr).
+\]
+To see the sign of the square root, at the eave the corresponding
+cosine against each of the two rim edges is positive. The common
+ray therefore projects strictly into their inward wedge. If its
+vertical component were negative it would belong to the cone spanned
+by the two rim rays and the downward vertical, contradicting extremality.
+The plane, with its upward inclination toward the interior, is constant
+along the entire edge to the crown.
+
+The residual dictionary gives \(j\in\{3,6,12\}\) for \(a=3\), and
+\(j=5\) for \(a=5\). The angle \(g\) of the remaining gap satisfies
+\[
+ \cos g=d\cdot u=
+ (-1/4-\sqrt{3/8})\cos\alpha_j+
+ \bigl((\sqrt3/4-1/\sqrt8)c-\tfrac12\sqrt{1-c^2}\bigr)
+       \sin\alpha_j.
+\]
+\begin{center}
+\begin{tabular}{cc|c}
+\((a,b)\) & \(j\) & strict bounds on \(g\)\\ \hline
+\((3,5)\) & 3  & \(\alpha_{10}<g<\alpha_{11}\)\\
+\((3,5)\) & 6  & \(\alpha_3<g<\alpha_4\)\\
+\((3,5)\) & 12 & \(0<g<\alpha_3\)\\
+\((5,3)\) & 5  & \(\alpha_4<g<\alpha_5\)
+\end{tabular}
+\end{center}
+These inequalities and the flat-crown disjointness are checked over
+the real algebraic numbers by \texttt{parquet\_k\_prism\_checks.py}.
+A single sector cannot fill any gap in the table. The budget remaining
+after \(60^\circ+90^\circ+\alpha_j\) allows two sectors only in the
+first row and only two of \(60^\circ\); their sum is less than \(g\).
+This proves horizontal support at each eave. Both supporting planes
+have the solid below because it contains the seed, so they agree.
+Write their common height as \(h\).
+
+\subsection{Identification of the upper facet}
+The horizontal supporting facet contains the two translated chains,
+hence the translated \(K\) by convexity. Every chain vertex is extreme,
+being a vertex of an actual panel. At a flat crown the translated crown
+edge is supplied by the upright rectangle. At a capped crown the upper
+facet angle at either translated endpoint is at least \(120^\circ\) by
+the containment. The adjacent roof rectangle and the corner-only panel
+use \(90^\circ+60^\circ\); another sector must intervene between the
+corner-only panel's descending ray and the upper facet. Positive defect
+gives an upper angle strictly less than \(150^\circ\).
+A residual face containing the eave angle \(150^\circ\) has no angle
+strictly between \(120^\circ\) and \(150^\circ\). Thus the upper angle
+is \(120^\circ\) and the two crown endpoints determine a single edge.
+The upper facet now contains a five-edge boundary chain, with consecutive
+internal labels \(12,6,6,12\). The complete residual readings starting
+with these four labels are
+\[
+ (12,6,6,12,4,4),\qquad (12,6,6,12,12,3,12).
+\]
+For a flat floor the upright candidate \(K\), rooted at its two right
+angles, would continue beyond the common height of its two rectangular
+sides, violating horizontal support. Hence its floor panel is a
+rectangle and already supplies the missing edge. For a tilted floor
+each flanking \(K\) supplies a \(150^\circ\) sector at the translated
+floor endpoint. Another \(150^\circ\) sector there is impossible by
+positive defect. For a capped floor the lower common ray between the two
+\(60^\circ\) sectors has coordinates \((1/2,1/\sqrt2,1/2)\) in local
+coordinates inward along the floor, outward perpendicular, and up.
+Again the other sign would enter the filled prism. The vertical plane
+of the corner-only panel has horizontal trace at angle
+\(\arctan\sqrt2\) to the floor. Together with the adjacent upright
+support it bounds the upper angle by \(90^\circ+\arctan\sqrt2<150^\circ\).
+This excludes the longer reading in every case. The upper \(K\) is the
+exact translate and the entire prism belongs to the solid.
+
+Between the vertical planes of the floor and crown the two horizontal
+supports, the two supports of the upright side walls, and the two
+sloping roof-wall supports enclose precisely this prism. Its two end
+sections are full rectangles of dimensions \(s\times h\) and
+\(w\times h\). At a flat end the panel closes this section.
+
+At a capped crown the upper facet and the two known panels use
+\(120^\circ+90^\circ+60^\circ\), leaving a single \(60^\circ\) sector.
+At a capped floor the upper facet and upright panel use
+\(90^\circ+90^\circ\). A single further sector would make the
+interior floor-cut plane supporting, so there are exactly two. Let
+\(\alpha\) measure the angle their common ray makes with the inward
+floor direction, and \(\beta\) its angle to the downward vertical.
+The ray is in the known corner-only plane \(y=\sqrt2 x\).
+The unit-length equation becomes
+\[
+             3\cos^2\alpha+\cos^2\beta=1.
+\]
+The side-wall support gives \(x\ge0\); \(\alpha=90^\circ\) would
+duplicate the vertical ray. Thus \(\alpha=60^\circ\), and the strict
+budget \(\alpha+\beta<180^\circ\) gives \(\beta=60^\circ\).
+In particular the same cap rule holds at all four corners of either
+directly capped rectangle.
+
+\subsection{The rectangular cap and the tilted floor}
+In local coordinates for an end rectangle of width \(W\) and height
+\(H\), let \(y\) again increase outward. The outgoing ray at each
+corner of a capped rectangle makes \(60^\circ\) with both inward sides,
+with outward sign forced by convexity and the filled body behind the
+rectangle. Its unit components have magnitudes
+\((1/2,1/\sqrt2,1/2)\) in \((x,y,z)\). Each panel therefore starts with
+two consecutive \(60^\circ\) angles, giving \(T\) or \(Z\) in the
+residual catalogue. The two corner rays of each panel end at the same
+depth, since their tips coincide in \(T\) and lie on a parallel edge
+in \(Z\). All four rays thus have one terminal depth \(t>0\).
+Convexity fills the rectangular sections with side lengths
+\[
+                 W-\sqrt2 y,\qquad H-\sqrt2 y
+                 \qquad(0\le y\le t),
+\]
+and the four supporting planes bound each such section exactly.
+If at least one dimension vanishes, these planes prohibit further
+depth. If both stay positive, at each terminal tip the two sectors of
+\(120^\circ\) leave room for only one further face. It must be the
+terminal rectangle. There are consequently four capped ends: a
+rectangular frustum, a point when \(W=H\), and a ridge parallel to
+one side or the other according to which dimension vanishes first.
+
+At a tilted floor the rectangular portion of each flank \(K\) ends on
+the original vertical floor section. Its trapezoidal remainder has long
+side \(h\). The panel across the lower floor is a rectangle, so the
+sloping lengths on the two flanks agree; call this length \(r'\),
+where \(0<r'<h\). The upper floor endpoint has one \(90^\circ\) and one
+\(150^\circ\) sector. Thus a single upper panel spans the two outward
+rays of the flanks. The planes of the lower and upper panels support
+the body along
+\[
+                   y/\sqrt3\le z\le h-y/\sqrt3 .
+\]
+Their sloping edges in the flanks end at depth \(d=\sqrt3 r'/2\).
+The upper panel has consecutive right angles along the top floor edge.
+It must be \(I\) or \(K\). If it were \(K\), its angle at the distal
+end of a sloping edge would be \(150^\circ\), alongside the flank
+angle \(120^\circ\). Exactly one \(60^\circ\) sector would have to join
+its outgoing edge to the downward vertical. In the tilted panel
+that edge makes \(60^\circ\) with the transverse width direction;
+the unit vector perpendicular to the width descends at \(30^\circ\).
+The outgoing edge therefore has downward component
+\(\sin60^\circ\sin30^\circ=\sqrt3/4\ne\cos60^\circ\), a contradiction.
+
+The two rectangular panels and the two \(K\) flanks bound a second,
+rectangular end section of width \(s\) and height \(H=h-r'>0\).
+Each corner there has known angles \(90^\circ+120^\circ\). One more
+sector makes this end plane supporting. Otherwise each corner must
+have precisely two sectors of \(60^\circ\), and the rectangular cap
+argument applies. The part through depth \(d\) is filled by convexity
+and bounded by the existing planes. This leaves the choice of a flat
+end or one of the four capped endings, with the stated dimension
+conditions. In this case the solid has four \(K\) facets: the original
+pair and the two opposite enlarged flank facets.
+
+Conversely, the indicated attachments give convex bodies. In the
+direction between the two ends, the width and height of the rectangular
+cross sections are constant on the central cuboid. Each subsequent
+trapezoidal band has symmetric inward slope \(1/\sqrt3\) in one
+coordinate and zero in the other. A cap has inward slope \(1/\sqrt2\)
+in both coordinates, so all successive defining planes are supporting.
+Every section is a rectangle about the same centerline, including its
+point or segment limits. The maximal facets in this construction are
+exactly the described \(K,I,T,Z\), all parquet. At the join to a tilted
+floor its two \(K\) flanks are the maximal coplanar unions of a rectangle
+and trapezoid.
+
+\subsection{Metric choices and unmarked types}
+For the cases with two \(K\) facets the ordered end widths are \(w<s\)
+and their height is \(h\). The completely flat choice gives one type.
+Capping only one end gives four at each end. With both ends capped,
+a crown frustum admits any of the four floor endings, and a crown
+ridge from width collapse (\(w<h\)) also admits all four as \(h\)
+varies. A crown point (\(h=w\)) or a crown ridge from height collapse
+(\(h<w\)) each allows just a floor frustum or a floor ridge from height
+collapse. There are \(1+4+4+(4+4+2+2)=21\) possibilities. Each occurs
+for any prescribed \(s,w\), \(0<w<s\), by choosing the prism height and
+cap depths. The two \(K\) facets have intrinsically distinguishable
+crown and floor edges. At either end their incidence with \(T\) or \(Z\)
+panels, and the presence or absence of a terminal rectangle, separate
+the four cap endings and the flat end.
+
+For the cases with four \(K\) facets describe each end by two dimensions
+\((A,B)\), with \(A\) the direction already narrowed by the preceding
+trapezoidal band. At the two ends these pairs are
+\[
+             (A_1,B_1)=(w,h),\qquad (A_2,B_2)=(h-r',s).
+\]
+Each end has five forms: flat, frustum, point, ridge from \(A\)-collapse
+(\(A<B\)) and ridge from \(B\)-collapse (\(B<A\)). Because
+\(A_1<B_2\) and \(A_2<B_1\), the two ends cannot both demand
+\(A\ge B\). These are the only incompatibilities for a fixed seed.
+If the first end requires \(h\le w\), the second end can be flat, a
+frustum or an \(A\)-collapse, and any \(0<r'<h\) works.
+If it allows \(h>w\), choose \(h>s\) and vary \(r'\) so that
+\(h-r'\) is less than, equal to or greater than \(s\), as required.
+
+The two opposite bands have the same incidence structure, with the
+roles of the two transverse coordinate directions interchanged.
+Reversing the axial order and interchanging these directions exchanges
+the two end markings as labelled face maps. Conversely, the four
+\(K\) facets have adjacency graph a four-cycle. Each nonadjacent pair
+identifies one end by the two crown edges of its members. These crown
+edges identify the \(A\) direction there, so a map isomorphism preserves
+its end form. There are thus \(\binom{6}{2}-3=12\) unordered end pairs:
+the forbidden pairs are the three unordered pairs using only the point
+and the ridge from \(B\)-collapse. Belt 9 realizes the five pairs having
+a flat end. Belt 47 realizes the four pairs having just one capped end
+and the seven having two. The four singly capped types occur in both.
+Together the six belts give \(21+12=33\) distinct unmarked types,
+each realizable with every prescribed parquet representative of \(K\).

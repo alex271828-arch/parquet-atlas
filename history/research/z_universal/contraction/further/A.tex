@@ -1,0 +1,140 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\newtheorem{lemma}{Lemma}
+\title{Exclusion of parallelograms with four ordinary corners}
+\date{}
+\begin{document}
+\ifdefined\startpage\setcounter{page}{\startpage}\fi
+\maketitle
+Use the exterior folds and letters of the local contraction criterion, with
+$H=5633$ also allowed. All angles are measured in degrees.
+Write $b=\cos108,\ d=\sin108,\ s=\sin60$.
+\begin{lemma}
+Without rectangles or $556$, a parallelogram $A$ cannot have
+four ordinary corners. In particular there is no $A$ at twelve pentagons.
+\end{lemma}
+\begin{proof}
+There are two types of data at the obtuse corners of $A$.
+\begin{enumerate}
+\item At $C=6353$ both folds are between $13$ and $94$. They are
+exchanged by a strictly decreasing involution $\phi$ and satisfy
+\[
+ D(r,t)=-1/8-3(\cos r+\cos t-\cos r\cos t)/8+
+          3\sin r\sin t/4=b.
+\]
+\item At $B=566$ or $H=5633$, one side is on a pentagon with fold
+$p\in[Y,94]$, the other has fold $r\in[13,X]$. They satisfy
+\[
+ F(p,r)=-b/4-s^2b\cos r-ds\cos p(1-\cos r)/2+
+               ds\sin p\sin r=1/2.
+\]
+\end{enumerate}
+These equations are the dot products of the two outer rays.
+For $B$ substitute $p=Y,r=X$ directly. To check the bounds,
+the diagonal across $6|3$ is shorter than $168$ and has cosine
+$-1/4-3\cos r/4$, giving $r>13$. A $5|6$ crease has $p\ge Y$ since
+the complementary path has length at most $120$. In $H$, $r<X$
+follows by decreasing transfer from the limiting $B$ where $p=Y$.
+The other two $H$ folds satisfy $5|3<Y$ and $3|3<87$.
+Indeed the only two limiting triangles of $H$ come from merging the
+two $3$ sectors or merging the adjacent $5,3$. For $C$, merge a
+$5,3$ pair. The triangle $60,120,168$ has exterior folds below
+$94$, and the one opposite $120$ is below $87$. Adjacent folds
+in a strictly convex quadrilateral vary strictly oppositely. For instance,
+the Gram determinant of its four rays has diagonal-pair derivatives
+of the same nonzero sign since a kernel vector has alternating signs.
+The diagonal parameter ranges over an interval by the triangle inequalities
+and the linear bounds on its cosine from convexity at both ends.
+An endpoint has a straight angle, since the perimeter is below $360$
+and no consecutive sum equals half the perimeter.
+
+We prove two strict comparisons for an acute corner of $A$. All its
+folds lie in $[13,94]$ by the opposite ends of its sides.
+At a five-valent vertex, consider the chain of three sectors with
+the acute corner in the middle. Let $h$ be the dot product of the
+end rays and $z$ the diagonal cosine across the last two sectors.
+Convexity at the first ray means the angles on either side of the
+end-to-end diagonal sum to less than $180$. Equivalently, their cosines
+sum to a positive number. We use this at both ends below.
+
+\smallskip
+\noindent\emph{First comparison.} If neither side meets a pentagon,
+then for the two folds $r,t$ one has
+\[
+                        D(r,t)<b.
+\]
+Indeed the corner is $H$ or $G$. In $H$ put $r$ on $6|3$, $t$ on
+$3|3$. The outer-ray equation gives
+\[
+ J(r,t)=D(r,t)+\tfrac34\cos t(1-\cos r)=b,
+\]
+which suffices since $t<87$. In $G$ take consecutive folds $t,r$ with
+$r$ the middle crease of the four acute sectors. Put $z(v)=1/4-3\cos v/4$.
+The three-sector dot product and the two endpoint tests are
+\[
+ h=\tfrac18-\tfrac38(\cos t+\cos r+\cos t\cos r)
+             +\tfrac34\sin t\sin r,\quad
+ h<z(t)+b,\quad h<\frac{z(r)+s/(2d)}{1/2+sb/d}.
+\]
+In particular $J(r,t)=h-z(t)<b$. If $90\le t\le94$ and
+$15\le r\le94$ then $J>-.30>b$. For the remaining range
+$13\le r\le15$ and $90\le t\le94$ one has $h>-.073$ whereas
+the second upper bound is below $-.087$. Hence $t<90$, as needed.
+These and the following box minima can be checked at the four
+corners, since each expression separately has the form
+$A_0+B_0\cos v+C_0\sin v$ with $C_0>0$.
+
+In $G$ also $r<90$ since $J>.40$ on $90\le r\le94$,
+$13\le t\le94$. Thus both folds in the first comparison are below
+$90$. In particular, if one fold is $r$ in the domain of $\phi$,
+the other is $t<\phi(r)$, since $D(r,t)$ is increasing in $t$
+up to $90$.
+
+\smallskip
+\noindent\emph{Second comparison.} Suppose one side meets a pentagon at
+fold $p$, the other side is nonpentagonal at fold $t$, and the
+obtuse corner on the $p$ side has folds $p,r$. Then
+\[
+                              t<r.
+\]
+The acute corner is $C,E$ or $G$, since $5|3<Y$ at $H$.
+In all cases $F(180-p,t)\le1/2$. For $C$ this is its outer-ray equation.
+For $E,G$ use the chain $5,3,3$ with folds $p,t$, whose outer dot is
+\[
+ h=b/4-ds\cos p(1+\cos t)/2-3b\cos t/4+ds\sin p\sin t.
+\]
+Then $F(180-p,t)=h-b/2+ds\cos p$.
+At $E$ we have $h=b$ and $p\ge Y$. At $G$ the endpoint bounds are
+\[
+ h<1/2+b/2-ds\cos p,\qquad
+ h<\frac{z(t)+d/(2s)}{b+d/(2s)} .
+\]
+In fact $p<90$. At $C,E$ the upper bounds are $87,56$ by the
+quadrilateral limits (for $E$ use the local criterion).
+At $G$ on $90\le p\le94$, $15\le t\le94$ we have
+$F(180-p,t)>.51$. On $90\le p\le94$, $13\le t\le15$ we have
+$h>.33$, whereas the second upper bound is below $.311$.
+Consequently
+\[
+ F(180-p,r)=F(p,r)+ds\cos p(1-\cos r)>1/2.
+\]
+Also $F(180-p,94)>.88$ on $37\le p\le90$. Since there is no
+interior minimum in $t$, the desired $t<r$ follows.
+
+\smallskip
+\noindent\emph{Closing the four sides.}
+With both obtuse corners of type $C$, take folds $r,t$ at one
+acute corner. Then $t<\phi(r)$, while at the other acute
+corner $\phi(t)<\phi(\phi(r))=r$, impossible.
+With one $C$ and one $B$ or $H$, the second comparison gives $t<r$.
+At the other acute corner the first comparison gives
+$r<\phi(\phi(t))=t$, again impossible.
+With both obtuse corners of types $B,H$ in any combination, if
+the two pentagon sides are opposite, the second comparison gives
+both strict inequalities between the two nonpentagonal folds.
+If they meet, that corner is $D$ and both pentagon folds are at
+least $Y$. Thus both equal $Y$, both obtuse corners are $B$,
+and the remaining acute corner violates $D(X,X)<b$.
+\end{proof}
+\end{document}

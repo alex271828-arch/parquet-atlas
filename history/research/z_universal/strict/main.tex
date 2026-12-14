@@ -1,0 +1,88 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,margin=.88in]{geometry}
+\usepackage{amssymb,booktabs,tikz,hyperref}
+\definecolor{INK}{HTML}{194C65}
+\definecolor{SEA}{HTML}{117169}
+\definecolor{FIRE}{HTML}{B34A25}
+\hypersetup{colorlinks=true,allcolors=INK,pdftitle={The strict rectangle-free branch of pass Z}}
+\newtheorem*{theorem}{Theorem}
+\newtheorem*{lemma}{Lemma}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{\color{INK}#1.}\quad}
+\title[The strict rectangle-free branch of pass $Z$]{\color{INK}The strict rectangle-free branch of pass $Z$\\
+\large Fifty types by construction and exhaustion}
+\date{}
+\linespread{1.06}
+\begin{document}
+\maketitle
+\raggedbottom
+\emergencystretch=1.3em
+\noindent
+Let the maximal facets of a convex three-dimensional polytope have
+angle words $333,3636,3366,55555$, where $3,5,6$ stand for $60,108,120$
+degrees. At least one facet is a trapezoid $Z=3366$. The lengths
+are free. We identify angle-labelled maps up to reflection.
+Write $p$ for the number of pentagons, and $u$ for the number of
+vertices $33333$, called apices. We consider
+\[
+                         p+u<12 .
+\]
+A \emph{free} vertex is one lying on no pentagon. Each apex is free.
+
+\begin{theorem}
+With no pentagon there are exactly ten types. With a pentagon and
+every free vertex an apex there are exactly twenty-seven types.
+\end{theorem}
+\noindent
+The second assertion includes bodies with no free vertices.
+Its proof extends the high-fold argument of \cite{eight} and uses
+the equality reduction \cite{eq,apex} on the angular data of a
+modified map. The metric test is made on the original map.
+The first assertion follows from a small independent census.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+\textbf{Exhaustive classes}&\textbf{Types}\\
+\midrule
+No pentagons &10\\
+Only apices off pentagons, single pentagonal frustum&1\\
+Only apices off pentagons, one cap removed&24\\
+Only apices off pentagons, two caps removed&2\\
+\midrule
+\textbf{With a pentagon and a free nonapex}&\\
+\midrule
+Replace a pentagon ridge by a roof&10\\
+Add a triangular frustum&1\\
+Join at a large pentagonal base&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{The thirteen exceptions}
+The last three rows give the remaining thirteen types. The
+companion paper \emph{The thirteen exceptions in rectangle-free
+pass $Z$} proves their exhaustion using the local lemmas below.
+The independent generator produces all fifty maps. A separate
+audit compares them with the earlier catalogue and finds exact agreement.
+
+\head{Where the inequality enters}
+For $j_v$ pentagons incident at $v$, the defect is $12j_v+60k_v$
+degrees with $k_v$ a nonnegative integer. Hence
+\[
+               12-p-u=\sum_{v\ {\rm not\ an\ apex}} k_v .
+\]
+If all free vertices are apices, a strict inequality requires
+at least one positive-cost corner on a pentagon.
+\newpage
+\input{frustum}
+\newpage
+\input{high}
+\newpage
+\input{caps}
+\newpage
+\input{pure}
+\newpage
+\input{roof}
+\newpage
+\input{end}
+\end{document}

@@ -1,0 +1,340 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{output/parquet-sixty-single-quad/q27-core-search/three-triangles/}{../output/parquet-sixty-single-quad/q27-core-search/three-triangles/}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Q}{Q}
+\title{The seven-face Q27 patch with three opposite triangles}
+\date{December 6, 2026}
+\begin{document}
+\maketitle
+
+An angle label $k$ means $\pi-2\pi/k$. Work in the residual pass with
+all constant face words and the three mixed words $(3,6,6,6,6)$,
+$(3,3,6,6)$ and $(3,6,3,6)$. As in the Q27 core theorem, contract every
+edge whose two endpoints have star $(5,6,6)$ and whose two incident
+faces have label $6$ at both ends. Opening a core site $Q=(3,5,3,5)$
+inserts an edge between the two nonpentagons. The number of facets is
+unchanged. We distinguish a triangle $S$ in the core with three $Q$
+corners, with pentagons $P_0,P_1,P_2$ across its edges and with
+triangles $A_0,A_1,A_2$ opposite $S$ at its corners. A Q27 marking
+in the expanded PP requires exactly two sites of $S$ open.
+An unmarked PP type is the full embedded map with all its corner
+labels up to isomorphism, including reflection.
+
+\begin{theorem}
+In this branch, 17 is the minimum number of facets. Through 17 facets
+there are exactly two core types and 138 unmarked PP types. Their
+complements outside the seven marked facets are as follows. Here $T$
+denotes a triangle, $P$ a pentagon of word $5^5$, $A$ a $60^\circ$--$120^\circ$ parallelogram of word $(3,6,3,6)$, and $D$ a decagon of word $10^{10}$.
+\[
+\begin{array}{lcr}
+\toprule
+\text{Core}&\text{Exterior}&\text{PP types}\\
+\midrule
+\text{Pentagonal rotunda}&6T+3P+D&112\\
+\text{Core with four parallelograms}&3T+2P+4A+D&26\\
+\bottomrule
+\end{array}
+\]
+\end{theorem}
+
+\noindent\textit{The patch.}
+The old edge directions in a face turn through $2\pi/k$ at its
+$k$-corners. An opened $3$-corner contributes the same cumulative turn
+through its two new $6$-corners. At the marked triangle all its old
+folds, and the old $P$--$A$ folds at its corners, have the forced
+dihedral of the $5,6$ edge at a $(5,6,6)$ vertex. This follows at an
+opened corner from the spherical cosine law, and at the third corner
+from equality of the opposite dihedrals in the alternating four-link.
+Consequently all seven face frames are fixed up to an overall rigid
+motion. The patch has nine exposed sides: one on each $A_i$ and two
+on each $P_i$. No two can pair. Of the 36 pairs of oriented tangents,
+only three are antiparallel. In each of these three cases the inward
+tangent perpendicular to the side on one face has positive dot product
+with the outward normal of the other, contradicting convex support.
+The exact computation appears in \texttt{host/control.json}.
+
+\medskip
+\noindent\textit{The dual graph.}
+A realized core has a spherical dual given by its outward normals. To
+obtain this graph from the expanded PP, erase the diagonal between the
+two triangular normal cells at each contracted edge. The resulting
+normal quadrilateral is strictly convex. Indeed its four angles are
+$120^\circ,72^\circ,120^\circ,72^\circ$. Its four normals lie in the
+open hemisphere centered in the direction $n_a+n_b$ of the two
+nonpentagons: $n_a,n_b$ are nonantipodal and each pentagon normal has
+positive scalar product with both by the $(5,6,6)$ fold. Central
+projection into a plane then proves convexity. Thus distinct dual
+cells meet along a full common edge, a single vertex, or the empty
+set. Their cones are convex and no boundary side acquires a vertex
+in its interior. This gives a polyhedral sphere map, hence a simple
+3-connected dual graph. This argument permits cores whose support
+numbers cannot all be chosen with the openings closed.
+
+\medskip
+\noindent\textit{Removing four vertices.}
+In the dual, $A_i$ has neighbors $P_i,P_{i+1},X_i$ (indices modulo
+three), with $X_i$ exterior by the tangent test. At each $A_i$ join
+its three neighbors pairwise around the three wedges and erase $A_i$.
+Perform the same operation at $S$. An existing neighbor edge already
+bounds the corresponding triangle: any vertices in that wedge would
+be separated by its two endpoints. Every new edge can therefore be
+drawn inside its wedge. After deletion of any other two vertices,
+paths through the eliminated vertex can be rerouted around its neighbor
+triangle. Each step preserves 3-connectivity and cannot increase the
+maximum face size. The result is a graph $H$ on $F-4$ vertices with all
+face sizes at most five. Here positive curvature and the minimum
+$60^\circ$ sector give the bound five in the original dual.
+
+The $P_i$ enclose a triangular face of $H$. The triangle across its
+$i$th edge has third vertex $X_i$. The $X_i$ are distinct. A repetition
+would close the neighbor cycle at their common $P$ with only three
+neighbors, while the two other $P$'s and its two distinct original
+exterior neighbors require four. If $P_iX_i$ was present originally,
+$A_i,P_i,X_i$ formed a three-sector link. Its missing angle is
+$144^\circ$: the seed fold between a $60^\circ$ and a $108^\circ$
+sector gives the other two rays a scalar product
+$-(1+\sqrt{5})/4$. The only such residual face is a decagon. At the
+other endpoint of the exposed side of $A_i$ there is room for no fourth
+sector ($144+60+108+60>360$). Thus the two $P$--$X_i$ sides were
+both present or both absent. If $k_i$ indicates presence, then
+\[
+ k_{i-1}+k_i=6-\deg_H(P_i).
+\]
+This determines the three binary choices uniquely. The inverse restores
+the central triangle and the three opposite triangles at their prescribed
+positions in the rotations. Enumerating $H$ with a marked triangular
+face therefore covers every possible original exterior.
+
+\medskip
+\noindent\textit{Blind census and exact exclusions.}
+Plantri 5.5 generated all simple 3-connected plane graphs with this
+maximum face size through $F-4=13$ vertices. For a triangle--pentagon
+rim corner, the ordered lists of missing sectors, read from triangle
+to pentagon, are
+\[
+ (10),\ (3,4),\ (3,5),\ (4,3),\ (4,4),\ (5,3),\ (6,3),\ (7,3),\ (3,3,3).
+\]
+For two missing sectors, strict curvature implies each is less than
+$132^\circ$. Given the two bounding rays, intersect the two small
+circles on the unit sphere with the prescribed sector cosines. The
+positive oriented convex link selects at most one intersection.
+For three missing sectors the $192^\circ$ residual budget forces
+$(3,3,3)$. These are length-independent necessary tests.
+
+\begin{center}\small
+\begin{tabular}{r r r r r r}
+\toprule
+$F$&Graphs $H$&Marked maps$^*$&Word assignments&Fold test&Frame test\\
+\midrule
+$8$--$12$&292&0&0&0&0\\
+13&2,473&0&0&0&0\\
+14&29,846&0&0&0&0\\
+15&394,498&16&39&0&0\\
+16&5,528,006&941&2,279&45&0\\
+17&80,495,824&22,539&69,764&1,109&11\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent $^*$After curvature bounds and the six rim-corner tests,
+before removing repeated markings. At $F=15,16,17$ the distinct
+rooted maps number $14$, $928$ and $22{,}469$, respectively. The seven
+facets alone leave all nine sides exposed. Each cyclic word in the
+residual catalogue is tested, with the seed data fixed. The fold test
+includes positive curvature, exclusion of an uncontracted eligible
+edge, and spherical cosine-law consistency of all forced folds.
+The frame test also compares normals and shared tangents and tests
+incident supports.
+
+For each of the eleven remaining labelled cores, every eligible seed of
+this patch was tested. In nine cores two directed sides in a single face
+are forced to make an angle incompatible with its face word. The
+observed and prescribed angles are $(144,120)$ four times, $(72,120)$
+twice, $(180,144)$ twice, and $(180,120)$ once, in degrees.
+These are algebraic dot-product comparisons. The two remaining cores
+were independently recovered from the realized archive.
+
+\medskip
+\noindent\textit{Opening families.}
+Exact coordinates for each all-closed reference core give positive old
+edge lengths and strict support at nonincident vertices. A signed
+linear form in the support numbers describes the opening at each
+standard $Q$ site. Its zero preserves concurrency and its positive
+side produces the specified pair of $(5,6,6)$ vertices. The rotunda
+has ten such forms of rank ten. On the second core the seven forms
+increase the rank from two (the compulsory concurrence equations) to
+nine. All subsets of sites are therefore realizable by sufficiently
+small support perturbations. On each permitted core $3$-corner, the
+local opening creates the prescribed pair of $6$-corners. The resulting
+mixed faces are parquet: cut off small equilateral triangles at the
+acute corners to leave an equiangular polygon. Constant faces are
+already equiangular.
+
+On the rotunda, $901$ of $2^{10}$ subsets open two corners of at least
+one of its five eligible triangles. The dihedral group of order ten has
+fixed-subset counts $901,1,1,1,1,43,43,43,43,43$, yielding $112$
+orbits. On the second core just one triangle has the required opposite
+faces. It gives $3\cdot 2^4=48$ subsets, four fixed by the
+reflection, hence $26$ orbits. Contraction recovers the core and the
+opened subset from the unmarked PP, so the two counts add.
+
+\medskip
+\noindent\textit{Reproduction.}
+Run the benchmark script in the project's research directory with
+Python~3.10 and the path to the plantri~5.5 source file
+\texttt{plantri.c}.
+\begin{center}\small\texttt{parquet\_sixty\_q27\_three\_triangle\_benchmark.py}\end{center}
+The directory \texttt{q27-core-search/three-triangles} contains the
+host counts, rooted graph streams, exact tangent exclusions, support
+ranks, marked site triples and automorphism counts.
+
+\medskip
+\noindent\textit{Beyond the facet bound.}
+Each of the three exposed triangle edges carries two rim-corner
+links. Along the entire edge their dihedrals agree. The other three
+rim vertices are the outer tips of the pentagons, where the choices on
+adjacent triangle edges must fit one more link. Up to rotations and
+reflection of the marked triangle, these tests leave $14$ local patterns
+with a finite choice of folds and $3$ with a continuously variable fold.
+In the latter patterns one, two or three triangle edges have two
+five-sector endpoints. Every other triangle edge then has
+$(5,3)$ as its missing sectors, from triangle to pentagon, at both ends.
+The companion rim-link calculation gives the exact parameter interval.
+These seventeen possibilities describe the boundary data for further
+exterior searches of any size.
+\begin{center}
+\includegraphics[width=.98\linewidth]{seventeen-face-exteriors.png}
+\end{center}
+\clearpage
+\section*{All-constant core words, at arbitrary size}
+Suppose every face word in the contracted core is constant. In the
+frames of any realized expansion, put unit length on every old edge of
+the core. The edge directions around a $k^k$ facet are equally spaced,
+so their unit vectors sum to zero. Every cycle on the sphere is a sum
+of facial boundaries. Consequently these vectors integrate to positions
+$y_v$ at the core vertices. On the normal cone at $v$, define the
+homogeneous function $h(u)=u\cdot y_v$. Its two pieces agree on the
+common wall of adjacent cones. They bend strictly convexly there:
+the displacement to the next vertex is a positive multiple of the
+oriented old edge, perpendicular to the wall and pointing into the
+next normal cone. Hence $h$ is convex, by restriction to lines,
+and is the support function of a polyhedron with precisely these
+normal cones. Its facets are unit regular polygons. Cauchy rigidity
+fixes this regular-faced model, and therefore its facet normals,
+up to a rigid motion. No equality of the edge lengths of the
+original expansion was used.
+
+In the Johnson--Zalgaller classification, the Platonic solids, prisms
+and antiprisms cannot supply three distinct pentagonal neighbors of a
+triangle. The other incidence maps yield fourteen candidates, each with
+one orbit of the required seeds. Thirteen support a Q27 opening:
+the icosidodecahedron and the twelve Johnson solids
+\[
+ J_6,\ J_{21},\ J_{25},\ J_{32},\ J_{33},\ J_{34},\ J_{40},\ J_{41},\
+ J_{42},\ J_{43},\ J_{47},\ J_{48}.
+\]
+Each has a pentagon that shares an edge with the seed and has alternating
+$(3,5,3,5)$ at all five of its corners. The folds along successive
+sides of this pentagon are related by the same involution: a diagonal
+in the alternating spherical quadrilateral determines the next fold by
+spherical SSS, and reversing the order gives the inverse relation.
+The odd cycle therefore makes the two alternating fold values equal.
+The corresponding polar rhombus is the standard one, with adjacent
+normal scalar product $\cot(\pi/3)\cot(\pi/5)$. Moving that pentagon
+slightly outward opens its five sites and opens precisely two corners
+of the seed. The fourteenth incidence candidate, $J_{92}$, has just
+three potential sites. In its exact facet normals, the concurrence rows
+for the other fifteen vertices have rank fourteen. Adding the row for
+any one of the three sites gives rank fifteen, equal to the rank of
+all eighteen rows. Closing any one of the three therefore closes all
+three, which excludes $J_{92}$.
+
+\medskip
+\noindent\textit{A rule for the openings.}
+For any of the thirteen models let $n_i$ be its outward facet normals.
+Write $t_i$ for changes of the supports. At a nonsimple vertex that must
+stay closed require the incident equations $n_i\cdot x=t_i$ to have
+a common solution. Only a $Q$ with the standard opened geometry can
+open. At such a site write $a,b$ for the opposite nonpentagons and
+$p,q$ for its pentagons. Solve the three equations belonging to
+$a,b,p$ for $x$ and put $L_v(t)=t_q-n_q\cdot x$. Require $L_v\ge0$.
+Its positive sign opens the site and zero leaves it concurrent.
+Use support changes $\epsilon t$ for a sufficiently small
+$\epsilon>0$ to preserve all other strict incidences. Retain signs
+opening exactly two corners of at least one seed of this patch and
+identify sign patterns under the full core automorphism group.
+Conversely any realized expansion has the fixed normals just proved.
+Subtracting the original supports gives changes satisfying these same
+linear tests. This describes the opening families without enumerating
+each subset. A constant-word core can acquire mixed face words upon
+opening.
+
+The catalogue check and its exact $J_{92}$ calculation are recorded in
+\texttt{regular-cores.json}. The indexed linear systems are in
+\texttt{regular-supports.json}. For the completeness of Johnson's catalogue see V.~A. Zalgaller,
+\emph{Convex Polyhedra with Regular Faces} (English translation, 1969).
+
+\section*{Fixed-fold rims in the twelve-word catalogue}
+The subsequent heptagon exclusion removes rim 13, which requires a
+$7$-sector.  The nine constant labels in the residual catalogue are
+$3,4,5,6,8,10,12,16,20$.  Use the original numbering in
+\texttt{rim-geometry.json}, so that the decagon rim is still 14.
+With the three mixed words retained, the other thirteen fixed-fold
+rims give the following counts.  A column entry counts unmarked
+types admitting at least one marking on that rim.
+\[
+\begin{array}{r|r|r|r}
+\toprule
+\text{Rim}&\text{Closed framed occurrences}&\text{Angular cores}
+ &\text{Realized PP types}\\
+\midrule
+1&24&16&2{,}555\\
+2&234&111&3{,}402{,}410\\
+3&0&0&0\\
+4&608&402&9{,}081{,}962\\
+5&1&1&0\\
+6&0&0&0\\
+7&0&0&0\\
+8&24&16&2{,}547\\
+9&0&0&0\\
+10&9&9&65{,}314\\
+11&276&51&10{,}879{,}781\\
+12&1{,}809&578&6{,}546{,}120\\
+14&12&8&1{,}320\\
+\midrule
+\text{Union}&2{,}997&875&24{,}794{,}431\\
+\bottomrule
+\end{array}
+\]
+Exactly 874 of the 875 cores admit an opening with the required
+marking.  The sole exception is the $J_{92}$ entry on rim 5.
+The angular search visited 408,989 states. Each terminal was rejected
+or closed, and no boundary requiring an undetermined fold remained.
+
+For each closed occurrence, triangulate its spherical normal cells
+and verify that the cones cover the normal sphere exactly once.
+Transport the geometrically openable sites and marked triangle to the
+canonical angle-labelled core. For a proposed opened subset, require
+positive shared lengths on the permanent edges, positive length on
+each selected split, and zero on every other split. The vector sum
+around every face must vanish. These homogeneous equations integrate on
+the sphere, and positive lengths give convex bending across the true
+edges of the verified normal fan. All mixed faces have only $60^\circ$
+and $120^\circ$ corners and admit the parquet dissection obtained by
+clipping small equilateral triangles at their acute corners. The tests
+therefore apply to the full face classes. In particular the contracted
+core need not have a realization in which every split is closed.
+
+For each core, take the union of opening subsets that open exactly
+two corners of a qualifying triangle, allowing every witnessed rim
+and every image under the full core automorphism group. Burnside's
+lemma then gives its contribution to the unmarked union. Contraction
+recovers the core uniquely, so contributions of different cores add.
+The three variable-fold rims lie outside this total.
+The per-core certificates and the independent marked support tests are
+in \nolinkurl{three-triangles/finite-rims}. The counting program is
+\nolinkurl{parquet_sixty_q27_finite_union.py}.
+\end{document}
+

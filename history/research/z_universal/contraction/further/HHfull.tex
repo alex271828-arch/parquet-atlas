@@ -1,0 +1,576 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.85in]{geometry}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}[lemma]{Theorem}
+\title{A short base on a pentagon with two $H$ endpoints}
+\date{}
+\begin{document}
+\ifdefined\startpage\setcounter{page}{\startpage}\fi
+\maketitle
+Use the alphabet, notation and spherical link calculations of the
+local contraction criterion and pentagon-cycle argument. All angles
+are measured in degrees and folds are exterior dihedral angles.
+Write $H$ in cyclic order $6533$, its folds $i,j,k,l$ starting with
+the $6|5$ fold.
+
+Assume no rectangles, no $556$, and that every $5|3$ fold is at least $y$.
+Assume one of the following two sets of hypotheses.
+\begin{enumerate}
+\item There are twelve pentagons and no parallelograms.
+\item There are eleven pentagons, one vertex $O$ of type $33333$,
+and the conclusions proved for parallelograms in that case hold.
+In particular no trapezoid touches $O$. A parallelogram may touch a
+leg only if the corresponding short base lies on another leg.
+It cannot touch a short base and cannot have an obtuse corner at $H$.
+Its sides on pentagons have fold $Y$. All its other folds lie in
+$[x,X]$, by the calculation at $B,C$.
+\end{enumerate}
+
+\begin{theorem}
+Let $F$ be a trapezoid with short base on a pentagon $P$ and both
+endpoints $H$. If $CH$ is excluded at a short base on a triangle
+or a long base, then $k<24.332$ and the face in the position of
+the first $3$ of $H=6533$ is triangular.
+Suppose further that $HH$ is excluded on such a base and that the
+long base of $F$ does not meet a pentagon. Then both legs of $F$
+meet legs of trapezoids of the same kind with their short bases
+on pentagons and both endpoints $H$.
+\end{theorem}
+
+The angular tests involving more than a few elementary
+substitutions are included in \texttt{hh\_check.py}. Use
+\texttt{python3.10 hh\_check.py} with the Python package \texttt{python-flint}.
+The script uses outward-rounded real balls. It bisects the wider
+coordinate of any box that is inconclusive and fails if a box
+reaches its terminal width without being excluded.
+
+\section*{The bound on $k$}
+\begin{lemma}
+If a trapezoid has short base on a pentagon and both ends $H$,
+then $k<r<l$, where $24.33195<r<24.332$ is the fold at $k=l$ in $H$.
+In particular, $i<44.46$.
+At either end the face touching the pentagon across the $j$ crease
+is triangular. The face across the $l$ crease is a triangle or a
+trapezoid on a leg, in the latter case again with its short base on
+a pentagon and $H$ at both ends.
+\end{lemma}
+\begin{proof}
+The links at both ends agree by the common $i$. Suppose $k\ge r$.
+By the quadrilateral cosine law
+\[
+ 44.45<i<48.3,\quad y\le j<19,\quad
+ r\le k<31,\quad x\le l<24.34.
+\]
+For the bounds one can rotate the link to put any given fold $u$
+first, its incident sides $a,b$ first, and the remaining sides $c,d$
+in order. Then $D=\arccos(\cos a\cos b-\sin a\sin b\cos u)$,
+the opposite fold is $180-\angle(c,d;D)$ and the following fold is
+$180-\angle(b,D;a)-\angle(c,D;d)$, with $\angle$ given by the
+spherical cosine law. Opposite folds increase together and consecutive
+ones decrease by the link involutions. At $j=y$ one gets $l=x$.
+
+Write $F$ for the trapezoid, $P$ the pentagon, and $N,M$ the two
+other sectors in order $F,P,N,M$. At the far end of $P|N$ the
+angle of $N$ is acute, since a $5|6$ fold is at least $Y$.
+Thus $N$ is triangular or presents its long base.
+Call the next fold of $N$ there $q$. The following possibilities
+use the same cosine-law formulas.
+\[
+\begin{array}{c|ccccc}
+\text{star}&C&D&E&H&G\\ \hline
+ q&(36,42)&(68,80)&(60,74)&k&(k,94)
+\end{array}
+\]
+In $G$ use the function $h(j,q)$ in the local criterion.
+It increases with $q$ in the relevant range and equals $-1/2$ at
+$q=k$ by flattening the last two $3$ sectors. Strict convexity requires
+$h>-1/2$.
+
+We first record why the exceptional vertex $O$ cannot occur
+at the other end $K$ of the common side of $M,N$. This argument
+applies to all $k$ with $0<k<31$, not only $k\ge r$.
+Were $K=O$, neither neighbor could be a trapezoid or a parallelogram.
+Indeed $O$ lies on no trapezoid and each face would have two
+consecutive acute corners. Thus $M,N$ would be triangular.
+The other end $R$ of $F|M$ would be $G$. To see this, neither
+neighbor of $M$ there is pentagonal. The alternative $H$ would
+require the face on the third side of $M$ to have an obtuse sector,
+which is impossible since it contains $O$ and a parallelogram
+cannot supply that sector at $H$.
+Let $q_0$ denote the other fold of $M$ at $R$. The inequality
+proved just below shows $q_0<32$, since both orders of
+$W(l,q_0)$ exceed $\cos108$ on $21.62\le l\le42$,
+$32\le q_0\le94$. But three successive $60$ sectors at $O$
+with folds $k,q_0$ have outer dot product
+\[
+ H(k,q_0)=1/8-3(\cos k+\cos q_0+\cos k\cos q_0)/8+
+             3\sin k\sin q_0/4.
+\]
+The remaining two sectors require $H(k,q_0)>-1/2$, impossible
+since $H(k,q_0)\le H(31,32)<-1/2$.
+
+First let $N$ be triangular. At its third corner its neighboring folds
+are $k,q$. Unless the $D$ entry applies, neither neighbor there is a
+pentagon, so this is a $G$ or $H$ corner. Define
+\[
+ W(c,t)=-\tfrac18+\tfrac38(\cos t-\cos c-\cos c\cos t)
+                +\tfrac34\sin t\sin c.
+\]
+At $H$, $W(l,k)=\cos108$ since this is the dot product across
+successive sectors $60,60,120$ with folds $k,l$.
+At $G$ let $c$ be the middle $3|3$ fold and $t$ either flanking
+$3|3$ fold. Then $W(c,t)<\cos108$. Indeed write $h$ for the dot
+product across the three consecutive $60$ sectors with folds
+$t,c$ in this order. The remaining sectors are $60,108$.
+At the end of the three sectors the two angles on either side of the
+diagonal sum to less than $180$. Taking cosines and clearing
+the common positive denominator gives
+$1/4-3\cos t/4+\cos108>h$.
+Substituting
+$h=1/8-3(\cos t+\cos c+\cos t\cos c)/8+3\sin t\sin c/4$
+proves the inequality.
+
+For $r\le c,t\le94$, $W(c,t)\ge W(r,r)=\cos108$ with equality
+only at $c=t=r$. Indeed the other three corners give values
+above $-0.17$, and the function has no interior minimum separately
+in either argument. Applying this with $k,q$ in either order
+leaves only $H$ with $k=q=r$.
+In the $D$ entry the third corner has a $5|3$ fold above $68$
+with a nonpentagonal neighbor on the other side of the $3$.
+Neither $E$ nor $H$ admits it, $C$ would give an opposite
+pentagon-side fold below $y$, and $G$ is impossible by the bounds below.
+
+Suppose instead $N$ presents its long base. The $k$ leg of $N$ reaches
+an obtuse corner. It cannot be $B$.
+If it were $C$, its other incident edge, the short base, meets a leg,
+triangle or long base. The first case forces short-base fold $X$ by
+$B$ at the other end, so $k=x$. In the last two cases the two adjacent
+edges of the opposite face meet pentagons at equal folds. For a
+triangle this fold is $Y$ by $D$ at its apex. For a long base it is
+at least $Y$ by the remote obtuse ends and at most $Y$ by
+the other mixed fold in $C$ being at least $y$. Thus $k=X$.
+All cases fail, so the obtuse corner is $H$ and the short base
+of $N$ meets a pentagon. Both ends are $H$ since $i>Y$ at every $H$.
+Hence both legs of $N$ have fold $k$. In either case the table forces $H$ at
+the far end of $P|N$ as well.
+
+The five folds around $P$ now read $i,j,i,w,j$ in order. If $w$
+is between two pentagons, both ends must be $E$, forcing the
+same mixed fold at both ends, impossible. Otherwise, the $i,w$
+corner forces $w<31.4$. Indeed if the $i$ neighbor is obtuse this is
+$H$ and $w=j$. If acute, $D$ gives $w<31.4$, $C$ gives $w<13$,
+$H$ cannot have $i$ on $5|3$, and $G$ gives $w<31.4$ as below.
+At the $w,j$ corner both neighboring sectors must be acute.
+Removing these sectors and the pentagon leaves at most $120$,
+yet the dot product $J(w,j)$ of the two outer rays is less than
+$-1/2$ by $J(31.4,19)<-0.503$ and monotonicity, a contradiction.
+
+For clarity, the $G$ tests use $b=\cos108$, $d=\sin108$, $s=\sin60$,
+$z(t)=b/2-ds\cos t$ and
+\[
+ J(a,e)=b/4-ds(\cos a+\cos e)/2
+ -3b\cos a\cos e/4+3\sin a\sin e/4
+ <1/2+\min(z(a),z(e)).
+\]
+For $44.45\le a\le48.3$, $31.4\le e\le60$ violates the bound
+using $z(e)$, and $60\le e\le94$ violates the bound using $z(a)$.
+For $68\le a\le80$ and $y\le e\le94$ use $z(e)$.
+In each test the difference has no interior minimum in either variable
+separately, being a constant plus a cosine term and a positive
+multiple of sine, so the four corners suffice.
+
+This proves $k<r<l$. We finish the assertion on the neighboring faces.
+Neither $N$ nor $M$ can present its long base. Otherwise its $k$ leg
+would reach a $6$. This cannot be $B$. At $H$ it would force a short
+base on a pentagon, hence an $HH$ pair with leg fold $k<r$, already
+excluded. At $C$ the preceding short-base test forces $k=x$.
+The opposite leg then meets a pentagon at $Y$ by $B$, and the
+neighbor across the $k$ leg also meets a pentagon at $Y$ by $C$.
+If $N$ presents its long base, the far end of $P|N$ now has type
+$D$ with adjacent folds $j,Y$. If $M$ presents its long base,
+$N$ is a triangle and its third side meets a pentagon at $Y$,
+again forcing this same $D$. Both contradict $j<Y$.
+
+If $M$ presents a leg, at its far end the obtuse corner is neither
+$B$ nor $C$, since $r<l<X$. It is therefore $H$ with the short base
+on a pentagon, as claimed.
+\end{proof}
+
+\section*{The two triangles beside the short base}
+For the remainder assume that $H$ is impossible at either end of
+a short base on a triangle or long base.
+Then every $H$ has its $6$ sector on a trapezoid with short base on a
+pentagon. Indeed, its $6|5$ fold is above $Y$, excluding a leg on a
+pentagon because the short base would meet a leg, triangle or long
+base. In the first case the opposite end would force fold $X$, larger
+than the $6|3$ fold at $H$. A leg on a pentagon thus has fold $Y$ by $B$.
+
+Write $F$ for a trapezoid with both short-base ends $H$ and short base
+on $P$. Assume the face $U$ across its long base is nonpentagonal.
+Suppose that at one end the order is $F,P,N,M$ with $N,M$ both
+triangles. Let $R$ be the long-base end of the $M$ leg and $K$ the
+other end of $M|N$. Let $V,W$ be the faces across the third sides of
+$M,N$ respectively. Denote the folds of $F|U,M|V$ by $s,q$.
+
+\begin{lemma}
+$V$ must be a pentagon.
+\end{lemma}
+\begin{proof}
+Assume the contrary. At $R$ the two neighbors of the $3$ sector of
+$F$ are nonpentagonal. This gives $G$ or $H$. Neither $U$ nor $V$
+could carry the $6$ of $H$ here, since it would need its $5$ neighbor
+on the other side. If $U$ carries it, $M$ would have a pentagonal
+neighbor $V$. If $V$ carries it, $F$ would have a pentagonal neighbor
+$U$. Thus $R$ is $G$ with folds $l$ in the middle and $s,q$ flanking.
+In particular $s,q<k$, since $W(l,k)=\cos108$ and
+$W(l,t)<\cos108$ for either flank $t$, by the acute-sector inequality
+of the preceding lemma. For fixed $l\in(r,X)$ the value at $t=94$ is
+strictly larger than $\cos108$ and there is no interior minimum.
+Here $W(c,t)$ denotes the function of the preceding lemma.
+
+For $G$ with central fold $c$ and flank $t$, let $p(c,t)$ be the
+adjacent pentagon fold on the $t$ side, $e(c,t)$ the opposite pentagon
+fold, and $m(c,t)$ the remaining flank. Write
+$b=\cos108$, $d=\sin108$, $f=\sin60$ and put
+\[
+ H(c,t)=1/8-3(\cos c+\cos t+\cos c\cos t)/8
+              +3\sin c\sin t/4,\quad
+ z(v)=b/2-df\cos v.
+\]
+Also put
+\[
+ z_2(v)=1/4-3\cos v/4.
+\]
+The diagonal across the three acute sectors of folds $t,c$ has cosine
+$h=H(c,t)$, so that $z(e)=h$. With $g=\sqrt{1-h^2}$,
+in the order of folds
+$p,t,c,m,e$ starting after the pentagon, the formulas to use are
+\begin{align*}
+ p&=180-\arccos\frac{z_2(c)-h/2}{fg}
+          -\arccos\frac{1/2-bh}{dg},\\
+ m&=180-\arccos\frac{z_2(t)-h/2}{fg}
+          -\arccos\frac{b-h/2}{fg}.
+\end{align*}
+
+If $W$ is a pentagon, the far end of $P|N$ is $D$.
+Write $D(u)$ for the other fold at $D$ given one fold $u$.
+Thus $N|W$ has fold $D(j)$. At $K$ we cannot have $H$, since the
+$5|3$ fold $D(j)$ exceeds $Y$. Hence we have $G$ with central $q$
+and flank $k$, requiring $p(q,k)=D(j)$. Interval test 1 below
+excludes this.
+
+Now $W$ is nonpentagonal. At $K$ the same reasoning as at $R$ gives
+$G$, of central fold $k$ and flank $q$. Write
+\[
+ p=p(l,q),\quad a=e(l,q),\quad
+ P_1=p(k,q),\quad t=m(k,q).
+\]
+At the other end of $P|N$ we have $t\ge k$. For $G$ this follows
+from the lower diagonal bound as in the larger-fold lemma, and $H$
+gives equality. For $C,E$ it follows from test 2 below.
+The face $V$ has acute corners at both $R,K$ and its neighboring edges
+meet pentagons with folds $p,P_1$. Therefore $V$ is a triangle with
+$P_1=D(p)$ or a trapezoid presenting its long base with $p=P_1=Y$.
+Thus $P_1=D(p)$ in both cases.
+
+If $a\ge Y$, test 3 below gives $p<30$, $P_1<46$, impossible since
+$D(30)>46$. Thus $a<Y$. The edge of $U$ leaving $R$ touches a
+pentagon at fold $a$. Hence $U$ must be a triangle or a trapezoid with
+its long base on that pentagon. In the second case $F|U$ would reach an
+obtuse corner at the opposite end $R'$ of the long base of $F$.
+There $F$ lies between two nonpentagonal neighbors. Since $U$ is
+obtuse it must be $H$, with $U$ on a leg and fold $s>r$,
+contrary to $s<k$. Therefore $U$ is triangular.
+
+At $R'$ the other neighbor $M'$ of $F$ on a leg is either a
+triangle or a trapezoid on a leg. The latter would force $H$ with
+$6|3$ fold $l$, hence $3|3$ fold $s=k$, impossible. In the former
+case $R'$ is $G$. If the third neighbor of $M'$ is nonpentagonal,
+$R'$ has middle fold $l$ and flank $s$ as at $R$. The link is
+determined by these two folds, so $U$ has equal folds $a<Y$ against
+two pentagons, impossible by $D$ at its apex.
+Otherwise $R'$ has middle fold $s$ and flank $l$. Thus the pentagon
+edge of $M'$ has fold $p(s,l)$. At its other end the neighboring
+fold is $k$ on $M'|N'$. This forces $p(s,l)\ge j$.
+Indeed $G$ gives strict inequality by the lower diagonal bound,
+$H$ gives equality and $E$ gives a mixed fold above $j$ by test 2.
+Test 4 excludes this last possibility.
+\end{proof}
+
+\section*{Interval tests}
+The companion script \texttt{hh\_check.py} uses outward-rounded
+ball arithmetic. Its domains are $0\le q\le k\le24.34$,
+with $i,j,l$ obtained from $k$ by the quadrilateral cosine law.
+\begin{enumerate}
+\item If $H(q,k)\ge z(y)$, then $p(q,k)<D(j)$.
+\item At an incoming mixed fold $j$, the next fold of the $3$ sector
+in $C$ or $E$ exceeds $k$.
+\item If $H(k,q)\ge z(y)$ and $H(l,q)\ge z(Y)$,
+then $p(l,q)<30$, $p(k,q)<46$.
+\item If $H(k,q),H(l,q)\ge z(y)$, $m(k,q)\ge k$,
+$p(k,q)=D(p(l,q))$ and $s=m(l,q)$, then $p(s,l)<j$.
+\end{enumerate}
+The assertions only refer to feasible spherical links.
+
+
+\section*{A triangle across the long base}
+With $V$ now forced to be a pentagon, define
+\[
+ h(a,b')=b/4-df\cos a(1+\cos b')/2-3b\cos b'/4
+                  +df\sin a\sin b',
+\]
+the outer dot product across $5,3,3$ with folds $a,b'$.
+Write $g(a)$ for the fold following $a$ in the order $5,3,6,3$
+at $C$. This decreases strictly, with $g(Y)=x$ and $g(y)=X$.
+At $R$ the star must be $G$, since $U$ carrying a $6$ would force an
+$H$ with its $3|3$ fold equal to $l>r$. Write the order at $R$ as
+$V,M,F,U,X'$ with folds $q,l,s,v,p$. Then $h(q,l)<1/2+z(q)$.
+This forces $q<Y$ by testing $37.37\le q\le94$,
+$24.33\le l\le41.82$ in the script.
+Hence $l<g(q)$, since $h(q,g(q))=1/2+z(q)$ and $h$ increases with
+the second argument on this range.
+
+At $K$ the face $W$ cannot be a pentagon, since then
+$N|W$ would have fold $D(j)>Y$ from the far end of $P|N$, and
+$E$ at $K$ would equate this to $q$. Thus $K$ is $G$ or $H$.
+Put $t$ equal to the $N|W$ fold. In $H$ the other folds force
+$q=j,t=l$. In $G$ the fold list starts $q,k,t$.
+Since $h(q,k)>-1/2=h(j,k)$ we have $q>j$.
+The inequality $W(t,k)<\cos108=W(l,k)$ gives $t<l$
+by monotonicity in the first argument. In either case $q\ge j$, so
+$l<g(j)$, where $g(j)$ is the partner of $l$ at the $6$ of $C$.
+Thus $l<29.74$ and $k>14$. At the far end of $P|N$ the possibility
+$C$ requires the outgoing fold of $N$ to be $g(j)>l$.
+At $E$ it is above $29.74$ since $j<26$ by $k>14$. Hence this corner is $H$ with
+$t=k$, or $G$ with $t>k$.
+
+The opposite end of $F|U$ has the same structure. Here are details.
+We have $s<k$. Otherwise $p\ge i$ from
+$z(p)=H(s,l)\ge H(k,l)=z(i)$. At a $G$ the mixed folds $p,q$ satisfy
+$J(p,q)<1/2+z(q)$ in the notation of the larger-fold lemma,
+whereas $J(i,j)=1/2+z(j)$ by flattening a flank at $H$.
+For fixed $q\in[j,Y]$ the difference increases with $p$ on
+$[i,94]$ or has its minimum at the endpoints. At $p=i$ its minimum
+over $[j,Y]$ occurs at an endpoint, and the value at $Y$ is nonnegative
+since $i\ge Y$. At $p=94$ both endpoint tests at $y,Y$ are positive.
+This proves $s<k$. Consequently at the other end of $F|U$ the
+neighbor on a leg cannot be a trapezoid, which would require $H$ and
+$s=k$. It is triangular. The preceding lemma forces another pentagon
+in the position of $V$ and the same $G$ link by the given $l,s$.
+Thus $U$ is a triangle or presents its long base.
+The parameters $q,t$ and the folds at the next corner of $P$ are
+identical on both sides. Indeed two consecutive folds fix a $G$ by
+cutting off a chain of three sectors. The $H$ alternative in either
+position is precisely the equality case of the corresponding $G$
+inequality.
+
+Write $w$ for the other pentagon fold at the far end of $P|N$.
+Since these two equal folds $w$ meet, $w\le Y$ by the vertex tests
+at $C,D,G$ and the strict $5|6$ lower bound $Y$ with equality
+only at $B$. In particular the case $t=k$, which gives $w=i$, is
+impossible.
+
+\begin{lemma}
+$U$ is not triangular.
+\end{lemma}
+\begin{proof}
+Suppose $U$ is triangular. At its third corner the neighboring folds
+are $v,v$. If this corner is $O$, then $H(v,v)>-1/2$ as above.
+The interval test \texttt{ex} on the same rectangle as below excludes
+this inequality using only $k\le t\le l$, the folds at $K,R$
+and the condition $w\le Y$. An $H$ would require $v=r$, excluded by the larger-fold
+lemma. Thus this is a $G$ with central and one flanking fold $v$,
+so $v<r$. Both faces in the position of $X'$ are triangles or
+trapezoids on their long bases. One of them touches pentagons along
+both other sides, giving $p(v,v)=D(p)$ by the argument in the preceding
+lemma. The other either presents its long base with $p=Y$, or is a
+triangle with fold $p$ against a pentagon and $m=m(v,v)$ against
+a nonpentagonal face at the opposite corner. Then either
+$h(p,m)\le1/2+z(p)$ by $C,H,G$, or the two folds satisfy the
+$E$ relation.
+
+For $K$ of type $G$ let $D_0$ denote the remaining flanking fold
+there. At the far end of $P|N$ let $C_0$ be the middle acute crease.
+The face $W$ is either triangular or presents a long base.
+In the latter case its legs meet nonpentagonal faces at both ends of
+that base. The legs then have equal folds above $r$, by the short-base
+test. In the former case its third corner has folds $D_0,C_0$
+and no neighboring pentagon. Thus it is $G$, $H$, or possibly $O$, handled by the apex test below.
+
+The interval test \texttt{okuta} excludes these cases on the
+rectangle $14\le k\le24.333$, $14\le t\le29.74$.
+For reproducibility, $(q,e,D_0)$ is obtained by applying
+$(p,e,m)$ above to $(t,k)$, also valid in the limit
+at $t=l$. To recover the last three folds of a $G$ given the first
+two, split along the diagonal whose cosine is $h$. The two calculations
+use $(q,l)$ at $R$ and $(j,t)$ at the next pentagon vertex.
+The test of $W$ is omitted whenever $t=l$ or $t=k$ remains possible.
+All rejection tests use strict comparisons of enclosing intervals.
+\end{proof}
+
+\section*{Two trapezoids on a common long base}
+If $U$ presents its long base to $F$, its legs meet the faces in
+position $X'$ at both ends. They cannot be pentagons. If its
+short base meets a leg or another short base, at least one leg
+of $U$ meets a pentagon, impossible. If it meets a triangle or
+long base the short-base test gives fold $X$ on each leg,
+impossible for the flank $v$ of $G$ when both pentagon folds
+are at least $y$. Indeed such a flank $X$ would require a mixed
+fold below $y$ by the local criterion. The same argument applies
+to a short base on a pentagon with ends $B,B$. Hence $U$ also
+has its short base on a pentagon with both ends $H$. In particular
+$v>r$ and the faces $X'$ are triangular, since each has acute
+angles at both ends of a leg of $U$.
+
+At the corners of the short base of $U$ the parameters are denoted
+by $i',j',k',l'=v$. Everything above holds with
+the roles of $F$ and $U$ exchanged, including $p$ and $q$ exchanged.
+
+\section*{The pentagon opposite the long base}
+At the far end of $P|N$ the link $G$ has order
+$P,N,W,J,B_1$ with folds $j,t,C_0,R_0,w$.
+At the remaining corner of $P$ the equal mixed folds $w,w$ force
+\[
+                   w_0\le w\le Y,\qquad 24.95<w_0<24.96.
+\]
+Indeed for $3$ on each side the other two rays have dot product
+\[
+ u(w)=b/4-df\cos w-3b\cos^2 w/4+3\sin^2 w/4.
+\]
+In $G$ it exceeds $-1/2$, with equality at the $C$ limit $w=w_0$.
+The upper bound follows from $u(w)<1/2+z(w)$, with equality at $Y$.
+Both comparisons follow directly as quadratic inequalities in
+$\cos w$. At $D$ one has $w=Y$. If the neighboring sectors are
+both $6$ the corner is $B$ with $w=Y$. The order $H$ cannot give
+equal mixed folds. For $w<Y$ the two outgoing folds on the sides
+of the pair of $B_1$ faces are
+\[
+ L(w)=180-\arccos\frac{1-u(w)}{2f\sqrt{1-u(w)^2}}
+         -\arccos\frac{z(w)-u(w)/2}{f\sqrt{1-u(w)^2}}.
+\]
+This includes the $C$ limit by continuity. In the $G$ case the
+middle acute fold is $Z(w)=180-\arccos((u(w)-1/4)/(3/4))$.
+
+\begin{lemma}
+The vertex $K$ cannot have type $H$.
+\end{lemma}
+\begin{proof}
+Otherwise the face $W$ presents a leg to $N$, has its short base
+on $V$, and has the same $i,j,k,l$ as $F$. The long base of $W$
+then meets $J$. The preceding results apply to $W$ in place of $F$
+and force $J$ to be a trapezoid presenting its long base.
+In fact $q=j$ and $t=l$, so the $G$ at the far end of $P|N$
+has the same list as the $G$ at $R$, giving
+$C_0=s,R_0=v,w=p$. Thus $J$ has the same leg folds $v$ as $U$.
+The face $B_1$ is a triangle on a leg of $J$.
+Its side leaving the final corner of $P$ ends at the short base of $J$,
+where its fold is $k'$. Hence $L(p)=k'$ if $p<Y$.
+Equality $p=Y$ has already been excluded above
+applied to $U$.
+
+For the check \texttt{testH}, vary $14\le k\le24.333$,
+obtain $(s,v,p)$ from $(j,l)$, and $k',j'$ from $v$.
+Necessarily $p\ge j'$, and if $p>j'$ the vertex corresponding
+to $K$ for $U$ is $G$ with first folds $p,k'$. Its third fold must
+be at least $k'$. For $p<25.12$, $L(p)>20$, by the displayed
+formula above. The remaining interval tests exclude $L(p)=k'$.
+\end{proof}
+
+\section*{The remaining two-fold calculation}
+We may now assume $K$ is $G$ in order $V,M,N,W,Y_1$
+with folds $q,k,t,D_0,e$.
+The same conclusion applies with $U$ in place of $F$.
+For a face presenting two successive acute corners with opposite
+neighboring nonpentagonal faces, the two folds of the edges
+leaving the shared side pass the following test, called
+\texttt{apex} in the script.
+\begin{itemize}
+\item A trapezoid has equal leg folds at least $r$ by the
+short-base test.
+\item For a triangle the exceptional apex $O$ would require
+$H(a_1,a_2)>-1/2$.
+\item For a triangle the ordinary remaining corner is $H$ or $G$.
+For $H$ one order of the pair $a_1,a_2$ satisfies
+$W(a_1,a_2)=b$. For $G$, in one order $W(a_1,a_2)<b$,
+and $H(a_1,a_2)\ge z(y)$ in either order.
+Here $W$ and $H$ are the functions above.
+\end{itemize}
+Apply this to $W$ with $D_0,C_0$ and to $B_1$ with $L(w),R_0$
+when $w<Y$.
+
+The next test is applied only on boxes where
+\[
+ D_0<x,\qquad R_0<x,\qquad
+ C_0<x\ \text{or}\ x<C_0<24.33195,\qquad e<Y.
+\]
+In addition we check $H(D_0,C_0)<-1/2$ before using the
+triangle apex in the next paragraph.
+Then $W,J,Y_1$ are triangles. For $W$ this follows from $D_0<x$
+and the preceding test. At $J$ neither side could reach a $6$
+of a trapezoid, since a leg has fold $x,X,Y$ or a fold above $r$.
+A parallelogram is ruled out by $R_0<x$ at its opposite obtuse
+corner, where the two folds belong to $[x,X]$ by $C$ and the
+mixed-fold lower bound. For $Y_1$ use its fold $e<Y$ against $V$
+and $D_0<x$. These exclude a leg on $V$, a leg on $W$ and
+a parallelogram.
+
+At the apex of $W$ the vertex is $G$ with successive acute faces
+$Y_1,W,J$. One of $Y_1,J$ borders a pentagon there.
+If it is $Y_1$, its two pentagon sides force
+$p(C_0,D_0)=D(e)$. In this case the third side of $J$
+is nonpentagonal, with fold $m(C_0,D_0)$.
+If it is $J$, its pentagon side has fold $p(D_0,C_0)$.
+
+First consider $w=Y$. At $D$ the other side of $B_1$ borders
+a pentagon. It cannot be a trapezoid on a long base, since its
+other leg has fold $R_0<x$. If the last corner is $B$ instead,
+$B_1$ presents a leg on $P$ and a short base to another such
+trapezoid, so again the opposite leg borders a pentagon.
+In both cases $B_1$ meets this pentagon at fold $Y$ at the far end
+of $J|B_1$. If the third side of $J$ also bordered a pentagon the
+vertex there would be $E$, giving $R_0=x$. Hence $Y_1$ borders a
+pentagon at the apex of $W$ and the first test above applies.
+
+For $25<w<Y$, $L=L(w)<x$ and $H(L,R_0)<-1/2$ the vertex at the far end of
+$J|B_1$ is also $G$. Indeed $B_1$ is triangular and the next
+face $B_2$ leaving the final pentagon vertex across the side at fold
+$L$ cannot reach a $6$ there. This uses the leg and parallelogram tests
+again. The successive acute faces are $J,B_1,B_2$.
+If the third side of $J$ is nonpentagonal, equality of the folds
+along it adds $m(C_0,D_0)=m(R_0,L)$ to the first test.
+If this alternative is impossible, it is impossible on both
+sides by symmetry of the local data. Then
+$p(D_0,C_0)=p(L,R_0)$, and the two faces in position $B_2$
+have nonpentagonal neighbors with folds $m(L,R_0)$ and $Z(w)$.
+A trapezoid requires these to be equal above $r$.
+If both are triangles, the script first checks
+$H(Z(w),m(L,R_0))<-1/2$ to exclude $O$. Their remaining common vertex is then $G$
+with middle crease $Z(w)$ and flank $m(L,R_0)$, requiring
+$W(Z(w),m(L,R_0))<b$. The script also allows the trapezoid option
+whenever it is possible on either side.
+
+\begin{lemma}
+$F$ and $U$ cannot meet in the proposed configuration.
+\end{lemma}
+\begin{proof}
+The verification in \texttt{ll2} uses
+$14\le k\le24.333$, $14\le t\le29.74$, with $k\le k'$ by
+interchange. Thus $v\le l$.
+From $k$ compute $i,j,l$ and from $t,k$ at $K$ compute
+$q,e,D_0$. The remaining folds at $R$ follow from $q,l$ and those
+at the far end of $P|N$ from $j,t$. From $v$ compute $i',j',k'$.
+At the vertex corresponding to $K$ on the other side of the long
+base use the initial folds $p,k'$ to determine the remaining three.
+Apply the tests on both sides.
+An inconclusive box is bisected on its longer side. No boxes
+remain on reaching the requested tolerance.
+\end{proof}
+
+\begin{proof}[Proof of the theorem]
+The first lemma proves the assertion on the bound and the two
+neighbors. In the second case, if a leg meets a triangle, the
+preceding lemmas force and then exclude both possible faces across
+the long base. The alternative of a trapezoid presenting a leg
+is exactly the stated conclusion.
+\end{proof}
+\end{document}

@@ -1,0 +1,360 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs}
+\usepackage[letterpaper,margin=0.92in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\degr}{^\circ}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\HH}{\mathcal H}
+\raggedbottom
+\title{A universal library of triangulations for five-face parquet polyhedra}
+\date{11 December 2026}
+\begin{document}
+\begin{abstract}
+We give a list of 7,372 triangulations containing a decorated core for
+every five-face parquet polyhedron. The input results are the twelve-site
+theorem and the project's certified outer lists for pentagon and trapezoid
+belts. In a tight cover of a polyhedron outside the catalogue, no site
+is adjacent to all eleven others for every choice of corner owners. We also give a finite inverse procedure independent of these
+belt lists, and a library of 483 for the pentagon-free subclass. The
+specific twelve hosts sufficient for the catalogue remain conjectural for
+the full family.
+\end{abstract}
+\maketitle
+
+\section{The library}
+The allowed facets are equilateral triangles, rectangles, equiangular
+pentagons and the two quadrilaterals with two $60\degr$ and two $120\degr$
+angles. The latter two are distinguished by the cyclic order of their
+angles. Write $Z$ for the trapezoid, with its two acute corners on the long
+base. Work with convex polyhedra whose edges and vertices are genuine
+edges and extreme vertices. We use the individual-rectangle core
+construction of \cite{individual}. Its sites are all pentagons, selected
+rectangles, and one singleton for each uncovered vertex. Choose an incident
+selected polygon to own each covered corner. Add centers and spokes in
+selected polygons, remove their perimeter edges, contract each corner to
+its owner, and merge parallel edges. A host contains the resulting abstract
+simple graph as a subgraph. The facet markings and rotations are carried
+by the decoration \cite{seeds}.
+
+\begin{theorem}\label{main}
+The graph6 list \file{universal-degree-ten.g6} contains a host for every
+five-face parquet polyhedron. It has 7,372 distinct twelve-vertex
+triangulations. Its members comprise all 7,367 of maximum degree at most
+ten and five of maximum degree eleven.
+\end{theorem}
+The finite graph calculation uses all 7,595 simple sphere triangulations
+of order twelve from \texttt{plantri} \cite{plantri}. Delete each of their
+30 edges separately and canonicalize. The resulting 227,850 graphs give
+108,597 isomorphism types. Every connected simple planar graph of order
+at most twelve except a full triangulation of order twelve occurs as a
+subgraph of one of these deletions. Indeed, extend the graph to a
+triangulation on twelve vertices, adding vertices if necessary, then
+remove an edge outside the given graph. Five deletion types have maximum degree at most ten yet
+have no completion of maximum degree at most ten. They have four
+distinct completions among them. Those four enter our library. The fifth
+extra host is $K_2\vee P_{10}$, formed by joining every vertex of a
+ten-vertex path to both ends of a separate edge.
+The twelve catalogue hosts all have maximum degree at most nine.
+Section~\ref{switch} proves that these five additions suffice.
+
+A second list $S$, of size 6,489, covers all 108,597 deletion types and
+contains the catalogue twelve. This gives a different way to reduce the
+library. Of the 1,106 triangulations outside $S$, only 1,079 have maximum
+degree at most ten. To find a smaller universal library containing $S$, one need only
+test which of these last triangulations can themselves be required in full.
+There is no need to generate the roughly 332 million planar graphs on at
+most twelve vertices.
+
+\newpage
+\section{When a full triangulation can be required}
+For fixed sites let $I(v)$ be the sites incident to an original vertex $v$,
+including its singleton if applicable. Call an original edge \emph{surviving}
+if it lies on no selected perimeter. A site pair $A,B$ is \emph{forced} if
+it is adjacent for every choice of corner owners.
+\begin{lemma}\label{owned}
+The forced pairs are exactly those witnessed by $I(v)=\{A,B\}$ or by
+a surviving edge $vw$ with $I(v)=\{A\}$ and $I(w)=\{B\}$. If one
+ownership yields a full triangulation $T$, then either a different choice
+gives a proper subgraph of $T$, or every ownership gives the same labeled $T$.
+\end{lemma}
+\begin{proof}
+Both witnesses force adjacency. In their absence, choose an owner outside
+$\{A,B\}$ at each multiple-site corner that meets the pair. Neither a
+spoke nor a surviving edge can now give $AB$. For the second assertion,
+a corner shared by two selected polygons has at most four incident
+facets, since their angles are at least $90\degr$ and the other angles
+are at least $60\degr$. At most one original edge there survives.
+At a triple corner none survives. Thus changing one owner affects
+a junction with at most three branches. A little triangle joining the
+three branches in their cyclic order contains both possible contractions
+as subgraphs after its vertices are contracted along their branches.
+With two branches a single edge suffices. Their union on the sites is
+planar, so if the old graph is a triangulation the new graph is contained
+in it. Change owners one corner at a time until an optional edge is lost.
+\end{proof}
+
+\begin{theorem}\label{degree}
+Every map outside the 6,325 witnessed maps has a cover on fewer than
+twelve sites or a twelve-site cover whose forced pairs form a graph
+of maximum degree at most ten.
+\end{theorem}
+\begin{proof}
+Use the parity-mark cover of \cite{individual}. The exceptional vertex
+with exterior angles $90,60,90$ at a pentagon was settled there using four
+exhausted belts and exclusion of $H381$. Its 119 possible maps are
+catalogued. We may therefore use the ordinary mark inequalities. At a
+vertex $v$ replace each $108\degr$ angle by $120\degr$ and call the remaining
+defect $30\degr s(v)$. For $p$ pentagons, $\sum s(v)=24-2p$. At a rectangle
+corner place a mark when the two incident sides have the same status of
+adjacency to a rectangle. Select each rectangle marked at an ordinary
+vertex with $s=1$ and then the uncovered singletons. Each selected
+rectangle costs at least two marks and each singleton at least two units.
+
+If equality gives twelve sites, every selected rectangle has precisely two
+marks and every unit is used. A private corner of a selected rectangle
+has positive residual and must be marked. Hence there are at most two
+private corners. Each gives at most three surviving original edges. Each
+other corner gives at most one forced pair by Lemma~\ref{owned}. Thus the
+forced degree of a rectangle site is at most eight. A singleton has degree
+at most five. At a pentagonal corner with $r$ incident rectangles,
+$s=r\bmod2$ in the equality case. For $r=0$ there is no available mark;
+for $r=1$ there is one; for $r=2$ the two rectangles are consecutive
+because the exceptional order was handled, and neither is marked there.
+Where a vertex has exactly one rectangle, that rectangle is selected in
+the equality case. At an ordinary vertex the odd residual would otherwise
+have to pay the exact singleton charge two. At a pentagonal vertex its
+unique mark would go unused.
+
+It remains to bound a pentagonal site's forced degree. The port count
+in Section~\ref{sec:p} gives at most ten. If there is no pentagon the singleton and rectangle bounds
+already suffice.
+\end{proof}
+
+\newpage
+\section{Why five additional hosts suffice}\label{switch}
+Call a vertex of a twelve-vertex graph \emph{universal} if it is adjacent
+to all eleven others. Write $D$ for the library on page one.
+
+\begin{lemma}
+If a planar graph $G$ has no universal vertex after adding isolated
+vertices to reach order twelve, it embeds in $D$.
+\end{lemma}
+\begin{proof}
+Extend the padded graph to a triangulation $T$ on the same vertices.
+If $T$ has maximum degree at most ten, the result follows. If $T$ has
+just one universal vertex $u$, some edge $e$ at $u$ is missing from $G$.
+Then $T-e$ has maximum degree at most ten. The finite deletion test
+embeds it in a low-degree host or one of the four exceptional completions.
+
+Any planar graph with two universal vertices $u,v$ embeds in
+$K_2\vee P_{10}$. On deleting $u,v$, a vertex with three neighbors
+would give a $K_{3,3}$ in the original graph. A cycle on $k$ vertices
+together with $u,v$ would have at least $3k+1$ edges on $k+2$ vertices,
+exceeding the planar bound. The remaining graph is a disjoint union of
+paths and fits in $P_{10}$. This also settles the case where $T$ has
+two universal vertices.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Use the catalogue certificate for a witnessed map. Otherwise take the cover
+of Theorem~\ref{degree}. If it has fewer than twelve sites, the lemma
+applies. If an ownership has no universal vertex, apply the lemma to it.
+
+Suppose every ownership has a universal vertex. Start at an ownership
+with universal vertex $u$. Since its degree among the forced pairs is at
+most ten, some choice makes it lose a neighbor. Change one corner at a
+time toward that choice. Immediately before the first loss, $u$ is
+universal. Immediately after it, some $v\ne u$ is universal. The union of
+these consecutive ownership graphs is planar by the junction construction
+in Lemma~\ref{owned}. Both $u,v$ are universal in the union. Therefore
+both encodings lie in $K_2\vee P_{10}$.
+\end{proof}
+
+The graph part of this proof is reusable. For any twelve-site model with
+the same planar one-corner changes, proving that each site can lose at
+least one neighbor suffices for this particular library. It is unnecessary
+to find a single ownership in which all twelve simultaneously lose a
+neighbor.
+
+\newpage
+\section{The finite pentagon calculation}\label{sec:p}
+At a private corner of a pentagon $P$, list its surviving edge ends in
+order. If the exterior fan consists of $h$ facets there are $h-1$ such
+positions. At a shared corner allow one position for a possible forced
+pair. Every distinct forced neighbor requires its own position. The
+following restrictions use only facet incidence.
+\begin{enumerate}
+\item If a triangle abuts a side of $P$ with two private ends, the last
+position at the first end and the first position at the second go to
+the same vertex. They cannot witness distinct forced neighbors.
+\item If the two ends of that side have exterior angles $60\degr,60\degr$,
+the only other possible facet across it is a $Z$ meeting $P$ along its
+long base. If its opposite base lies on one selected polygon, the same
+two positions cannot witness distinct forced neighbors.
+\item If a leg of that $Z$ borders a triangle whose edge opposite the
+private corner lies on one selected polygon, the two corresponding
+consecutive positions at this corner cannot witness distinct neighbors.
+A multiple-site far corner gives no private-to-private witness in the
+first place.
+\end{enumerate}
+For other sides impose no restriction. The selected polygons in these
+tests include every pentagon and any rectangle known to be selected by
+the one-rectangle rule. Incompatibilities concern consecutive members
+of a cyclic list of at most fifteen positions. Each side may admit
+several possibilities. For each independent choice of a possibility per
+side, prohibit its incompatible pairs and take the maximum size of a set
+of positions containing no prohibited pair. The maximum over these
+choices is an upper bound, since the actual neighboring facets and shared
+corners give one of the choices. Remote identifications can impose more
+coincidences.
+
+The incidence tests use two prior, one-sided classifications.
+The pentagon pass has 900 belts. Every unrecorded map has every
+pentagon in an open belt. Removing the excluded $H381$ leaves 244.
+Applying the equality condition $s=r\bmod2$ leaves 204. For a $Z$
+against a private side we use the project's surviving trapezoid words
+and the interval bounds on the possible adjacent pentagon belts.
+There are 61 residual $Z$ belts and 510 words in this ledger. An
+unrecorded map containing that $Z$ must appear among them. All 6,191
+registered $Z$ maps in the ledger occur in the catalogue covering
+certificate. The earlier projection which removed the paired $AA$ seed
+on belt $3355.22$ used a hypothesis discharged by the later exhaustion.
+All 240 remaining branches closed, and all 66 distinct positive-length
+terminal maps were excluded \cite{aa}. The interval chart lists are
+outer bounds on the tested fold cells. The replay checks input hashes
+and that every relevant surviving cell belongs to the tested domains.
+It uses both readings of the long base, and accepts all belts when
+a chart is absent.
+\begin{center}
+\begin{tabular}{lrrrrr}\toprule
+Upper bound on distinct forced neighbors &6&7&8&9&10\\
+Number of pentagon belts &1&43&75&70&15\\\bottomrule
+\end{tabular}
+\end{center}
+This calculation uses the certified exclusions in the two classifications.
+It leaves every unresolved belt in play. It does not require the
+classification of maps within any of those belts.
+\smallskip
+
+The files \file{parquet_universal_pole.py} and
+\file{parquet_universal_switching.py} replay the degree calculation
+and the graph cover separately. The graph test only needs the proposed
+list and the triangulation census. The five extra hosts
+are identified in \file{universal-degree-ten-exceptions.json}.
+
+\newpage
+\section{A finite inverse search independent of the belt classifications}
+There is another route if one wishes to assume only the twelve-site theorem.
+Start with the 6,489 hosts in $S$. For each of the other 1,106 hosts $T$
+perform the following finite test, implemented in
+\file{parquet_rigid_host_lifts.py}.
+\begin{enumerate}
+\item Label the twelve sites as pentagons, rectangles, or singletons.
+Give them respectively five cyclic slots, four cyclic slots, or one slot.
+Partition the at most sixty slots into original vertices. A singleton
+stands alone. Each other block has at most three distinct sites and these
+form a clique in $T$. Insert all polygon perimeters. Distinct selected
+facets may share at most two vertices, and two shared vertices must form
+a side on both.
+\item Add candidate surviving edges between two blocks only when
+every site in one is adjacent in $T$ to every site in the other.
+For every edge $AB$ of $T$ require the two-site corner or private-edge
+witness in Lemma~\ref{owned}. Prune at valence five and at the tighter
+bound from already specified corner angles.
+\item Check that the resulting original graph is simple, planar and
+3-connected and its unique sphere embedding has the prescribed selected
+facets. All remaining faces must be triangles or quadrilaterals.
+Try all permitted angle words and require strictly positive angular
+defect at every vertex. Retain $T$ on the first surviving lift. Remove
+it only when this finite search is exhausted.
+\end{enumerate}
+If a map has no encoding in $S$, the twelve-site theorem gives it a full
+triangulation $T$ on twelve sites. For its fixed selection,
+Lemma~\ref{owned} implies that every ownership gives that same $T$.
+Making any site of a shared block its owner proves the clique test.
+Choosing the owners of the ends of a surviving edge independently proves
+the complete adjacency test between blocks. The original perimeters,
+remaining edges, and angle words therefore follow a branch of the
+search. This proves coverage, even if some of the angular lifts do not
+admit geometric realization. Using Theorem~\ref{degree} one can restrict
+the residual tests to the 1,079 hosts specified on page one.
+This full inverse census has not been run to completion.
+
+Two checks give small exactly exhausted sectors. With only singleton
+sites, valence at most five and the degree sum $60$ force the
+icosahedron. With one polygon site and eleven singletons at most one
+site can have degree over five. Only two census triangulations satisfy
+this condition. Around the polygon, the cycle of $k=4$ or $5$ slots
+and the cycle of its $d$ neighbors bound an annulus. Between successive
+edges crossing the annulus the indices advance by $(1,0),(0,1)$ or
+$(1,1)$. Every outer neighbor has a crossing edge by definition and
+every inner slot needs one for valence three. The first two steps form
+triangles and the third forms a quadrilateral. The complementary faces
+incident to outer vertex $v$ contribute $(\deg_T(v)-2)60\degr$ there.
+Trying the cyclic step words and their angles eliminates the degree-eleven
+candidate for both polygon sizes. Only the icosahedron survives.
+The check is \file{parquet_one_polygon_hosts.py}.
+
+\newpage
+\section{The pentagon-free case and the specific twelve}
+For the pentagon-free case there is a much smaller universal computation
+\cite{pfree}. Select a minimum number $m$ of rectangles covering all
+vertices incident to rectangles, and take $u$ singletons elsewhere.
+Each selected rectangle has a private witness; any other corner belongs
+to at most three rectangles. If $n$ is the number of rectangle vertices,
+then $4m\le m+3(n-m)$. Angular defect gives $n+2u\le24$.
+At equality $m+u=12$, each rectangle has one private corner and three
+triple corners. Assign each triple to its middle rectangle. After removal
+of parallel edges this gives a simple sphere map whose faces are
+triangles or quadrilaterals and whose corner labels sum to $300\degr$
+at every site. The proof of simplicity, including adjacent private
+corners, is given in \cite{pfree}.
+
+Triangulate each quadrilateral by a diagonal. Reversing this operation
+amounts to a matching of the triangles in the face dual. Generate these
+matchings in the twelve-vertex triangulations, checking the valences and
+that exactly two corners per quadrilateral can be assigned $120\degr$.
+The calculation gives 7,135 candidate underlying graphs after choosing
+a canonical completion. Explicit vertex permutations embed all 7,135
+graphs in sixteen hosts. Adding hosts for smaller cores gives a verified
+list of 483 for the entire pentagon-free class. The catalogue twelve
+contain 4,373 of the 7,135 graphs. The other 2,762 are candidates in a
+necessary angular test. A counterexample would require a realized map
+and exclusion of \emph{every} allowed encoding of that map.
+
+For the conjecture about the specific twelve there is also an exact
+termination criterion. For each of the 7,595 hosts allow a subset of
+its vertices to be used. In the slot construction choose an owner for
+each block. Require adjacency only from that owner to its other block
+members and between the owners of each surviving edge. Omit the
+thirty-witness test. This unrestricted construction recovers every
+admissible map from at least one host by the twelve-site theorem.
+For each completed angular map try all site sets of size at most twelve,
+all owners, and all embeddings in the proposed twelve. A map passing
+any one of these tests is settled. Test only the remaining maps
+for strict convex realizability. Introduce Cartesian coordinates,
+positive edge lengths, and oriented supporting planes. Require the
+facet cycles to be strictly convex in their planes, all off-facet
+vertices strictly on the inner side, and the prescribed corner
+dot products. These are polynomial conditions over real algebraic
+numbers, decidable over the reals. A feasible residual map is a
+counterexample; exhaustion with none proves the conjecture. This exact
+decision procedure and the 7,372-host upper bound are different results.
+
+\begin{thebibliography}{9}
+\bibitem{individual} \emph{Twelve sites suffice with individual rectangles},
+project proof and $H381$ interval exclusion, 11 December 2026.
+\bibitem{seeds} \emph{Triangulation seeds for five-face parquet polyhedra},
+catalogue embeddings and thirteen-map lower bound, 11 December 2026.
+\bibitem{aa} \emph{Closures of the paired $AA$ seed}, project exhaustion
+and verdicts, \file{parquet_small_z_3355_aa_closures.tex}.
+\bibitem{pfree} \emph{A finite host list for pentagon-free parquet polyhedra},
+companion proof and embedding certificates.
+\bibitem{plantri} G. Brinkmann and B. D. McKay, \emph{Fast generation of
+planar graphs}, MATCH Commun. Math. Comput. Chem. \textbf{58} (2007),
+323--357. \url{https://users.cecs.anu.edu.au/~bdm/plantri/}
+\end{thebibliography}
+\end{document}

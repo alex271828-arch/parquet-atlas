@@ -1,0 +1,61 @@
+\section*{The remaining branches and the check}
+There are two more constructions with pentagons and a free nonapex.
+Take a pentagonal frustum obtained from a regular pentagonal
+pyramid of unit edges. Join its larger base to a second such
+frustum, or to a whole pyramid on the opposite side. Across
+the equator the fold is $180-2Y$, strictly between zero and $180$.
+The five free equatorial vertices have star $3333$.
+Together with the roof and triangle constructions this gives
+thirteen maps. In these maps the free nonapices appear in just
+four ways.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Free vertices other than apices &Types&Construction\\
+\midrule
+One $3333$ &3&Square roof\\
+Two $366$ &7&Ridged roof\\
+Three $366$ &1&Triangular frustum\\
+Five $3333$ &2&Pentagonal join\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{The converse}
+In \emph{The thirteen exceptions in rectangle-free pass $Z$}
+a mixed fold of at most $m_0$ forces a roof. In the spherical
+diagram its removal and the restoration of two pentagonal caps
+leave at most two cells of a regular dodecahedron to fill.
+A shared pentagon edge from $553$ to $5533$ forces the triangular
+frustum. In the absence of either configuration the high-fold
+argument and the curvature budget force ordinary pentagon
+corners. Free trivalent vertices can then be excluded or
+contracted. The remaining link tests exclude $3336$ and force a
+pentagonal join whenever a free $3333$ remains. Neither join
+admits the inverse contraction. This gives the four rows above
+and completes the count.
+
+\head{Reproduction}
+From the project root, with Python 3.10, \texttt{python-flint},
+\texttt{z3-solver}, SymPy and C and C++17 compilers, run
+\begin{center}
+\texttt{python3.10 research/z\_universal/strict/run.py}
+\end{center}
+The generator reads no saved maps. It enumerates the parent
+placements, checks the trace bounds, generates the cuts and roofs,
+runs the pentagon-free census and compares full canonical
+maps allowing both orientations. A separate command compares
+the result with the saved pass $Z$ catalogue.
+\begin{center}
+\texttt{python3.10 research/z\_universal/strict/audit.py}
+\end{center}
+The comparison finds fifty common types, no duplicates, and
+no difference in either direction.
+
+\begin{thebibliography}{5}
+\bibitem{eight} Project notes, \emph{Eight pentagons force equality in pass $Z$}.
+\bibitem{mixed} Project notes, \emph{The mixed fold lemma in pass $Z$}.
+\bibitem{eq} Project notes, \emph{The exclusion of $3356$ in pass $Z$}.
+\bibitem{apex} Project notes, \emph{Apex rigidity in pass $Z$}.
+\bibitem{enum} Project notes, \emph{Enumerating pass $Z$ by inverse contraction}.
+\end{thebibliography}

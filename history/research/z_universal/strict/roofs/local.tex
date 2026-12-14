@@ -1,0 +1,148 @@
+\section*{A small fold forces the second pentagon}
+All angles in this section are in degrees. We use the link notation of
+\emph{Eight pentagons force equality in pass $Z$}. In particular,
+a mixed edge lies on exactly one pentagon and a fold is the angle
+between outward normals. Put
+\[
+ b=\cos108,\qquad d=\sin108,\qquad s=\sin60,\qquad
+ M=\arccos\frac{-b}{2ds},\qquad \alpha=\arccos(1/3).
+\]
+At $H=5633$ with mixed fold $M$ on $5|6$, the successive folds
+are $M,h,\alpha,m_0$, where $h=14.3592\ldots$ and
+$m_0=3.5469\ldots$. The reference values
+$X=\arccos(\sqrt5/3)$ and $Y=M-X$ are the folds of $566$.
+
+\smallskip
+\noindent\textbf{Local roof lemma.}
+Let $AB$ be a side of a pentagon $P$ at a mixed fold $m\le m_0$.
+Suppose the other facet is a triangle, or a trapezoid with both
+short-base ends of type $366$. Then $m=m_0$. The edge $AB$
+belongs to the rim $ABJ'J$ of a rectangular roof. The opposite
+side $JJ'$ lies on a second pentagon $P'$ at $m_0$. The four
+rim vertices are $H$ and the edges $AJ,BJ'$ are short bases of
+two trapezoids with their legs on $P,P'$ at fold $M$.
+No cost bound or assumption of global minimality is needed.
+
+\begin{proof}
+We first recall the part of the earlier argument that uses only
+local data. The trivalent tests of \emph{The strict rectangle-free
+branch of pass $Z$} allow us to discard $536,556$ and the single
+frustum with $533$. By \emph{The critical small fold}, $A,B$ are
+of type $C=5363$, $H$ or $G=53333$. The two spokes from the base
+have folds at least $\alpha$. Equality requires $m=m_0$ and $H$.
+By \emph{Triangles and paired $366$ corners at a critical fold},
+through the paragraph on the other position of the pair, the
+triangle tip is $3333$ or $366$ and in both cases the two folds
+are $\alpha$. The same holds for the legs of the specified
+trapezoid by the $366$ links. Thus $A,B$ are $H$.
+
+The three possibilities in those paragraphs are as follows. Denote
+the two faces across the spokes by $L,N$, and by $J,J'$ their
+neighbors of $A,B$ outside the original face.
+\begin{enumerate}
+\item The triangle $ABU$ has tip $3333$ and $L,N$ are triangles
+$AUJ,BUJ'$.
+\item The triangle $ABU$ has tip $366$. Then $L,N$ are trapezoids
+$AUVJ,BUVJ'$ with common short base $UV$ and $V$ of type $366$.
+\item The original trapezoid is $ABVU$ and $L,N$ are triangles
+$AUJ,BVJ'$. The face across $UV$ is a trapezoid with the same short
+base.
+\end{enumerate}
+These incidence and fold tests precede the cost argument in the
+earlier proof. In particular $J,J'$ are distinct and off $P$.
+At $J$ the acute sector of $L$ is bounded by two nonpentagonal
+edges with folds $h$ on $JA$ and $\alpha$ toward the interior.
+The same holds at $J'$.
+
+\subsection*{Reading the opposite corners}
+Among ordinary stars only $H$ is possible here. Indeed $G$ would
+require $W(h,\alpha)<b$ or $W(\alpha,h)<b$ in the notation of
+\emph{Two large folds at a five-acute vertex}, whereas the first
+value is $b$ by splitting $H$ and the second exceeds $b$.
+The stars $333,366,3333,3336$ cannot supply these two folds.
+The first two follow immediately by trivalence, $3333$ would
+give four equal folds $\alpha$, and $3336$ has its $3|3$ folds
+strictly below $\alpha$ and its $3|6$ folds strictly above.
+The remaining choices are $5333$ and $33333$.
+
+In all three choices the sector across the $\alpha$ edge is acute.
+Consequently the face completing the sector at $U$ or $V$ between
+$L,N$ in the first two cases is triangular, since it is acute at
+three vertices. In the third case it is the opposite trapezoid.
+Thus $JJ'$ is an edge in all three cases. Write $j$ for its fold
+and $q$ for the fold on the edge following $AJ$ at $J$ along
+the face outside the roof. The links give
+\[
+\begin{array}{c|ccc}
+ &H&5333&33333\\ \hline
+ j &m_0 &(66,67)&(29,30)\\
+ q &M &(100,101)&(63,64)
+\end{array}
+\]
+The three intervals for $j$ are disjoint, so $J,J'$ have the
+same star. If both are $H$, the two opposite sides of the rim
+lie on pentagons as claimed.
+
+\subsection*{Excluding the other two columns}
+In either other column the face outside $AJ$ has an obtuse
+corner at $A$ and an acute one at $J$. Suppose first that it is
+a parallelogram $AJWK$. Then $AK$ lies on $P$ at $M$.
+For $5333$ at $J$ the side $JW$ lies on a pentagon at $q>100$,
+impossible at its obtuse end $W$, where the $5|6$ possibilities
+$566,H$ give $Y$ or a fold below $94$.
+
+For an apex at $J$, $JW$ is off pentagons. At $W$ its fold in
+$(63,64)$ forces $C$. Indeed $566$ has crease $X$, the crease
+of $H$ on its obtuse sector is below $X$, and at $366,3336$
+the folds on the obtuse sector are at least $\alpha$.
+Using the exact $q$ from the five-ray formula below, the $C$ transfer gives the fold $r$ on $WK$ in $(15.84,16)$.
+At $K$, the acute sector of this parallelogram has incoming
+mixed fold $M$. The candidates $5333,553,5353$ would give
+$r=X,M,D(M)$ respectively, where $15<D(M)<15.76$.
+At $C$ the adjacent fold is $\ell(M)<14$.
+At $G$ the outer spoke must satisfy the strict endpoint bound
+of \emph{Local tools},
+\[
+ b(1-3\cos r)/4-ds\cos M(1+\cos r)/2+ds\sin M\sin r
+ <1/2+b/2-ds\cos M .
+\]
+Substitution gives the reverse strict inequality. The mixed
+acute fold is below $Y$ at $H$ and below $56$ at $5533$.
+This exhausts the list at $K$.
+
+Thus both outside faces would be trapezoids with short bases on
+$P$. Each such short base has mixed fold $M$ and therefore an
+$H$ at its far end. Both remaining sides of $P$ would have fold
+$m_0$. Two such small folds cannot meet by the short pentagon
+arguments of the earlier paper. This proves the $H,H$ alternative.
+
+Finally the angles of the roof facets at each outer corner are
+both $60$ and meet along the spoke with fold $\alpha$, giving
+rim angle $90$ by the cosine law. A closed quadrilateral with four
+right angles is a rectangle. Indeed for cyclic edge vectors
+$e_1,e_2,e_3,e_4$, the vector $e_1+e_3$ is perpendicular to
+$e_2+e_4$ and also equals its negative. At $A,J$ the outside face
+has two adjacent obtuse corners and the two legs lie on the
+pentagons. The same holds on the opposite side.
+\end{proof}
+
+\subsection*{Checking the link values}
+The quadrilateral entries follow by splitting along a diagonal.
+For the five-acute case label successive unit rays $r_0,\ldots,r_4$
+so that the folds on $r_1,r_2$ are $h,\alpha$. Set
+\[
+ p=r_0\cdot r_3=
+ \frac{1-3(\cos h+\cos\alpha+\cos h\cos\alpha)
+             +6\sin h\sin\alpha}{8},\qquad
+ z(a)=\frac{1-3\cos a}{4}.
+\]
+The ray $r_4$ projects to $(r_0+r_3)/(2(1+p))$ and lies across
+the diagonal from $r_1,r_2$. Consequently the cosines of $q,j$
+are $(1-4f(\alpha))/3,(1-4f(h))/3$, respectively, where
+\[
+ f(a)=\frac{1/2+z(a)}{2(1+p)}
+ -\sqrt{1-\frac1{2(1+p)}}
+  \sqrt{1-\frac{1/4-pz(a)+z(a)^2}{1-p^2}} .
+\]
+The script \texttt{local\_check.py} checks the stated comparisons
+with outward-rounded intervals.

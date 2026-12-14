@@ -1,0 +1,163 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,booktabs}
+\newcommand{\R}{\mathbb R}
+\newtheorem{proposition}{Proposition}
+\title{A shared long ray for the singleton ends of rectangle belt $4455.36$}
+\date{}
+\begin{document}
+\maketitle
+
+Use the cap notation of the opposite-end matching calculation. The short
+rectangle and four equilateral triangles have the same frame at both ends,
+once one end is reflected. Normalizing the leg to unit length gives
+\begin{gather*}
+ e=(1,0,0),\quad U=(0,1,0),\quad V=(-1/2,p,q),\\
+ M=(k,1/2,z),\quad w=M-V,\quad a=U-M .
+\end{gather*}
+Here $e$ points inward along each base; the transverse components are in a
+common frame. All of $V,M,w,a$ are unit vectors. The short-fold cosine is
+$x=2p/\sqrt3$.
+
+\begin{proposition}
+None of the three remaining marked words of belt $4455.36$ can close with a
+singleton at one of the two exterior $M,U$ ends.
+\end{proposition}
+
+\begin{proof}
+Write $c_b=\cos(\pi-2\pi/b)$ and $s_b=\sin(\pi-2\pi/b)$. The strict
+short cap has $z,q>0$, $\det(U,M,V)=-kq-z/2>0$ and
+$\det(M,V,e)=q/2-zp>0$. Thus $k<0$. The two unit equations and
+$M\cdot V=1/2$ give the following chart:
+\begin{align*}
+ k&=-\sqrt{3/4-z^2}, &\delta&=1/4+z^2,&
+ o&=1/[2(1-k)], &s&=\sqrt{3/(4\delta)-o^2},\\
+ p&=o/2-zs, & q&=zo+s/2 .
+\end{align*}
+The sign of the last determinant selects the displayed branch. In this
+chart $\det(U,M,V)$ vanishes only at $z=1/\sqrt2$. Indeed, at a zero
+the three rays are coplanar, with the two angles at $M$ on the unit
+sphere equal to $60^\circ$. Since $V\ne U$, their endpoints are $120^\circ$
+apart and $M=U+V$. This forces $k=-1/2$ and $z=1/\sqrt2$. At
+$z=\sqrt3/2$ the determinant is negative, so every strict cap is covered
+by $0<z<1/\sqrt2$. The calculation includes the endpoints of this
+interval.
+
+An end mode is $(g,m,u,h,j)$ as in the cap census. Let $d$ be the exterior
+unit ray in the face on $VM$ at $V$, with its mate
+$d'=d-2c_\beta w$ at $M$. The corresponding pair on the face $MU$ is
+$D$ at $M$ and $R=D-(c_m+c_u)a$ at $U$. The ray on the far face at
+$U$ has the form $t=(c_j,s_j H,s_j\sqrt{1-H^2})$, where $H$ is shared
+by both ends. If $h=0$, recover $t$ by imposing
+$t\cdot(-a)=c_u$ and $t\cdot e=c_j$. Then $R=t$. If $g=0$, $d'=D$.
+If $g>0$, recover $d'$ from $d'\cdot(-w)=c_\beta$ and $d'\cdot D=c_g$.
+When $g=0<h$ at a singleton end, one can instead start with
+$d\cdot w=c_\beta$ and $d\cdot a=c_m+2c_\beta w\cdot a$, then recover
+$t$ from $R\cdot t=c_h$ and $t\cdot e=c_j$.
+At a fully double opposite end start with the shared $H$, intersect to find
+$R$ from $R\cdot(-a)=c_u$ and $R\cdot t=c_h$, and continue backwards.
+The $U$ and $M$ links must have negative and positive cyclic triple
+orientations respectively, as follows from the known triples
+$(e,-U,-a)$ and $(-w,-M,a)$.
+
+Both endpoint labels of the long panel are $\lambda=3$. Its outgoing unit
+rays therefore have the same transverse components, since the panel is
+planar and lies on one side of its boundary edge. The inward choices of
+$e$ make their axial components equal as well. A single unit vector $E$
+in the two local frames must satisfy
+\[
+ E\cdot e=c_3,\quad E\cdot d_L=c_4=0,\quad E\cdot d_R=c_3=1/2,\quad
+ y=\frac{(-V)\cdot E-c_3^2}{s_3^2}.
+\]
+The cyclic triples in $(-V,e,E,d,w)$ must be negative at each end.
+Additionally, if the two far labels $j$ agree, the angle between
+$-a$ and $t$ agrees at the two $U$ stations. One singleton
+$120^\circ$ sector cannot match a broken arc with two $60^\circ$ sectors:
+equality in the spherical triangle inequality would give a flat intervening
+dihedral.
+
+Each intersection prescribes two scalar products of a unit vector. Both
+solutions are retained. All coordinates are enclosed by Arb intervals.
+For parallel or ambiguously parallel axes the code retains the untested
+part of the domain; a negative Gram discriminant excludes a branch.
+The univariate subdivisions give the following counts of pairs. The
+shared-ray run shown here uses no azimuth-order shortcut.
+\[
+\begin{array}{lrrrr}
+\toprule
+\text{word} & \text{input} & z\text{ depth }16 & z\text{ depth }19
+            &\text{exterior panel}\\
+\midrule
+4000000240&128&2&0&0\\
+4000000340&129&4&3&0\\
+4010000040&148&1&0&0\\
+\bottomrule
+\end{array}
+\]
+For the middle word the three modes at depth 19 are $205,244,245$ in the
+zero-based $(3,3)$ mode table. Replaying its previously selected outer
+panel on the common fold enclosures removes all three. This step uses
+depth 21 in $z$ and depth 12 in each basal fold cosine. Dyadic endpoint
+values are included on both incident closed cells. The same vector
+construction reproduces all 42 applicable physical markings, on 14
+independently stored closed bodies.
+\end{proof}
+
+\begin{proposition}
+Across all nine asymmetric rectangle belts, none of the 47 remaining
+marked words can close with a singleton end.
+\end{proposition}
+
+\begin{proof}
+For a general rectangle belt the four sectors at a seed-acute station,
+in order from the leg, are $(3,\beta,\gamma,\lambda)$. On these nine
+belts the two values of $\lambda$ are both 3. The same physical ray
+therefore carries across the long panel, with
+$E\cdot d_L=c_{\gamma_L}$ and $E\cdot d_R=c_{\gamma_R}$. The
+cap chart and both link orientation tests are unchanged. The table
+counts pairs separately for each word, identifying an angular pair
+occurring in multiple fold cells of one word.
+\[
+\begin{array}{lrrrrrrrrr}
+\toprule
+4455. & 34 & 35 & 36 & 39 & 40 & 42 & 43 & 44 & 47\\
+\midrule
+\text{words}&6&5&3&4&5&3&5&8&8\\
+\text{singleton pairs}&455&363&405&322&309&199&76&42&198\\
+\bottomrule
+\end{array}
+\]
+The outward-rounded cap and panel tests isolate two cases beyond the
+exclusions already described. One consists of several branches near
+$z_0=(\sqrt5-1)/4$. At this value $p=-z_0$ and $q=-k$; hence the
+six vertices of the rectangle opening lie in a plane. The independent
+planar cap census examined all 820 marked words, found 25 closed types
+and read their physical markings. Its only realized rectangle belt
+under the present restrictions is $4455.33$.
+
+To show that the brackets near $z_0$ contain no other solution,
+evaluate the necessary scalar products at $z_0$ by exact real
+algebraic arithmetic. On each half bracket put
+$z=z_0+\epsilon t^2$, $t\geq0$, $\epsilon=\pm1$.
+For each coordinate $b$ enclose $b$, the divided difference
+$(b-b_0)/t$, and, while available, $(b-b_0)/(z-z_0)$.
+For addition and multiplication the rules follow by subtraction.
+At a square root with positive central value, divide the corresponding
+numerator difference by $\sqrt b+\sqrt {b_0}$.
+If $b_0=0$ and $q$ encloses $(b-b_0)/(z-z_0)$, the quotient
+$\sqrt b/t$ lies in $\sqrt{(\epsilon q)\cap[0,\infty)}$.
+Thus a tangent circle intersection can be tested on both sides of its
+exact endpoint. A required residual with exact central value zero and
+either divided difference of strict sign has no further zero there.
+For all eleven mode pairs of $4455.34$ and five mode pairs of $4455.42$
+near $z_0$, a residual at $M$, on the common far fold, or on the common
+long ray gives such a certificate. This conclusion includes every
+admissible sign of each circle intersection.
+
+The other case is mode 113 of $4455.42$, near $z=0.07946$.
+For each of its two surviving words two intervals of depth 22 remain.
+Bisecting those intervals and carrying both acute spokes to the common
+long ray eliminates every depth-23 interval. A second direct
+implementation reproduces this exclusion. Together these tests remove
+all 2,369 marked singleton word--mode pairs.
+\end{proof}
+\end{document}

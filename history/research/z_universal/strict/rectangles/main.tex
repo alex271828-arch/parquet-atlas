@@ -1,0 +1,118 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,margin=.9in]{geometry}
+\usepackage{amssymb,booktabs,tikz,hyperref}
+\definecolor{INK}{HTML}{163E5E}
+\definecolor{Teal}{HTML}{117565}
+\definecolor{Rust}{HTML}{A84927}
+\hypersetup{colorlinks=true,allcolors=INK,pdftitle={The first two deficits in pass Z with rectangles}}
+\newtheorem*{theorem}{Theorem}
+\title[The first two deficits in pass $Z$ with rectangles]{\color{INK}The first two deficits in pass $Z$ with rectangles}
+\date{}
+\begin{document}
+\maketitle
+\raggedbottom
+\emergencystretch=2em
+
+We work with convex three-dimensional polytopes whose maximal facets
+have cyclic angle words among
+\[
+ T=333,\quad A=3636,\quad Z=3366,\quad R=4444,\quad P=55555.
+\]
+The digits $3,4,5,6$ mean $60,90,108,120$ degrees. Require at
+least one $Z$ and one $R$. Lengths are free subject to realization.
+We count angle-labelled maps up to reflection. Write $p$ for the
+number of pentagons, $u$ for the number of vertices with five acute
+sectors, and $d=12-p-u$.
+
+\begin{theorem}
+The value $d=1$ is impossible. At $d=2$ there are exactly
+\[
+                        \boxed{100+3=103}
+\]
+types up to reflection. The rectangles form a single open strip
+of length one in $100$ types and length three in the other three.
+Both terminal sides are short bases of trapezoids. For length
+three the middle rectangle meets two pentagons on opposite sides
+and the two outer rectangles meet four triangles on the
+corresponding sides.
+\end{theorem}
+
+\begin{center}
+\begin{tikzpicture}[scale=.94, line join=round,font=\small]
+\foreach \x in {0,2,4}{
+ \draw[fill=blue!9,draw=INK,thick] (\x,0) rectangle ++(2,1.25);
+ \node[text=INK] at (\x+1,.625) {$R$};}
+\foreach \x in {0,4}{
+ \draw[draw=INK,fill=black!4] (\x,1.25)--++(2,0)--++(-1,1.15)--cycle;
+ \draw[draw=INK,fill=black!4] (\x,0)--++(2,0)--++(-1,-1.15)--cycle;
+ \node at (\x+1,1.64){$T$}; \node at (\x+1,-.39){$T$};}
+\foreach \y/\d in {1.25/1,0/-1}{
+ \draw[draw=INK,fill=yellow!16] (2,\y)--(4,\y)--(5,\y+\d*1.15)--(3,\y+\d*1.88)--(1,\y+\d*1.15)--cycle;
+ \node at (3,\y+\d*.77){$P$};}
+\foreach \x in {0,6}{
+ \draw[very thick,Teal] (\x,0)--(\x,1.25);
+ \foreach \y in {0,1.25}{\fill[Teal] (\x,\y) circle(.067);}}
+\foreach \x in {1,5}{\foreach \y in {2.4,-1.15}{\fill[Rust] (\x,\y) circle(.065);}}
+\node[left,Teal] at (0,.625){Short base};\node[right,Teal] at (6,.625){Short base};
+\node[above left,Rust] at (1,2.4){$n$};
+\node[above left,Teal] at (0,1.25){$e$};
+\node[below right] at (2,1.25){$o$};
+\node[below left,Rust] at (1,-1.15){$n'$};
+\node[below left,Teal] at (0,0){$e'$};
+\node[above right] at (2,0){$o'$};
+\end{tikzpicture}
+
+\small Incidences for three rectangles. The four remote triangle tips
+are marked in {\color{Rust}rust}. The terminal edges are {\color{Teal}green}.
+\end{center}
+
+\medskip
+\noindent\textbf{The three types.} All arise from the dodecahedron.
+Choose two disjoint pentagons joined by an edge and augment
+both with pentagonal pyramids. Open the path between the apices
+through that edge into the strip. Two further pentagons are
+disjoint from both chosen faces, and a reflection exchanges them.
+At one of these, keep the face, surround it by five trapezoids
+with short bases on it, or augment it with a pyramid.
+\[
+\begin{array}{lrrrrrrr}
+ &p&u&\#T&\#Z&\#A&\#R&\#\text{vertices}\\ \hline
+ \text{Two augmentations}&10&0&8&2&0&3&26\\
+ \text{Two and a cycle}&10&0&8&7&0&3&31\\
+ \text{Three augmentations}&9&1&13&2&0&3&27
+\end{array}
+\]
+
+\noindent\textbf{Plan of proof.}
+The defect budget and a finite test give one strip.
+Its two rims force the arrangement above.
+If an end lacks a short base, the two corners there have
+degree five. The proof excludes a long base
+(p.~\pageref{longbase}) and a triangle, treating an apex
+(p.~\pageref{apextip}) and an ordinary tip
+(p.~\pageref{ordtip}) separately. Contraction then recovers
+the two apices. The inverse construction starts on
+p.~\pageref{invstrip}.
+
+\medskip
+\noindent\textbf{Completeness.}
+For one rectangle the collar lemma (p.~\pageref{onemark})
+excludes all $204$ arrangements with fewer than two short bases.
+For four five-valent corners we start on a side of greatest
+fold (p.~\pageref{fourcorners}). A separate archive comparison
+follows the independent generation of all $103$ maps.
+\newpage
+\input{first}
+\input{screen}
+\input{contacts}
+\input{contacts_strip}
+\input{ends}
+\input{unmarked_z}
+\input{unmarked_tri}
+\input{ordinary_tip}
+\input{inverse}
+\input{trivalent}
+\input{short}
+\newpage
+\input{remaining}
+\end{document}

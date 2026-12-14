@@ -1,0 +1,47 @@
+\begin{center}
+\begin{tikzpicture}[scale=.9,line join=round,line cap=round]
+\foreach \k in {0,1,2} {
+\begin{scope}[xshift=\k*5.12cm]
+\coordinate (a) at (0,.69);
+\coordinate (b) at (0,-.69);
+\foreach \s in {-1,1} {
+\coordinate (c\s) at (1.28*\s,1.11);
+\coordinate (d\s) at (2.08*\s,0);
+\coordinate (e\s) at (1.28*\s,-1.11);
+\coordinate (o\s) at (.93*\s,0);
+\fill[OCEAN!8] (a)--(c\s)--(d\s)--(e\s)--(b)--cycle;
+}
+\ifnum\k>0
+\fill[Sea!17] (a)--(c-1)--(d-1)--(e-1)--(b)--cycle;
+\foreach \v in {a,c-1,d-1,e-1,b}
+  \draw[Sea,thick] (o-1)--(\v);
+\fi
+\ifnum\k<2 \draw[OCEAN,thick] (a)--(b);
+\else
+\fill[Sea!17] (a)--(c1)--(d1)--(e1)--(b)--cycle;
+\foreach \v in {a,c1,d1,e1,b}
+  \draw[Sea,thick] (o1)--(\v);
+\filldraw[fill=Clay!25,draw=Clay,thick] (a)--(o-1)--(b)--(o1)--cycle;
+\fi
+\draw[OCEAN,very thick] (a)--(c1)--(d1)--(e1)--(b)--(e-1)--(d-1)--(c-1)--cycle;
+\foreach \v in {a,b,c1,d1,e1,c-1,d-1,e-1}
+ \fill[OCEAN] (\v) circle(1.5pt);
+\node[above] at (a) {$a$};
+\node[below] at (b) {$b$};
+\ifnum\k=0
+ \node at (o-1) {$x$}; \node at (o1) {$y$};
+ \node at (0,-1.64) {\small Both intact};
+\fi
+\ifnum\k=1 \node at (o1) {$y$};
+ \node at (0,-1.64) {\small One subdivided};
+\fi
+\ifnum\k=2 \node at (0,0) {$D$};
+ \node at (0,-1.64) {\small Both subdivided};
+\fi
+\end{scope}
+}
+\end{tikzpicture}
+
+\small The three fillings of the spherical disk, drawn schematically.
+The green triangles have angles $60,60,72$.
+\end{center}

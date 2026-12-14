@@ -1,0 +1,104 @@
+\section*{The last possibility at a small fold}
+\begin{lemma}\label{minimum}
+All mixed folds are strictly greater than $m_0$.
+\end{lemma}
+\begin{proof}
+Take \emph{any} mixed edge $AB$ at $m\le m_0$ on
+a pentagon $P$. The opposite face has acute ends, so is a triangle
+or a trapezoid $ABVU$ with long base $AB$. In the latter case
+the legs are off pentagons, with folds in $[\alpha,94)$.
+At $U,V$ this excludes the stars $H,B$ since their nonpentagonal
+fold on a $6$ is at most $X$. At $C$ the decreasing transfer
+$\phi$ on the $6$ gives short-base fold at most $\phi(\alpha)<15$.
+At $366$ the short-base fold is $\beta$, and at $F=3336$
+it is strictly between $\alpha$ and $\beta$.
+ Consequently $U,V$ have the same star,
+and the legs have the same fold $q$ by the shared short base.
+At $A,B$ the data $m,q$ distinguish $H,C,G$ and determine the
+whole link, so the two folds flanking $AB$ on $P$ agree. Call
+their value $a$. We have $a>71$ by $J(m_0,71)<-1/2$ and
+$J(m,a)\ge-1/2$.
+
+\head{Two upper $C$ corners}
+At $U$ the neighbor $W$ across $AU$ is acute, with its next edge
+on a pentagon at fold $j$, where $\ell(j)=q\ge\alpha$. Thus
+$j<5.34$ since $\ell(5.34)<\alpha$. If $A$ were $H$ or $G$,
+then $W$ would be acute there too, with its next edge off
+pentagons at fold at most $h_0(m)\le h<15$. This would force
+$W$ to be a triangle, since its side at $j<Y$ has acute ends.
+At the tip the mixed fold $j$ would be next to the fold below
+$15$ against a nonpentagon, impossible. Indeed for any
+$j\le y$ this other fold is at least $k(j)\ge k(y)>30$
+at $C,H,G$, and at $E$ it is above $70$.
+
+Thus $A,B$ are $C$, $q=\ell(m)$ and $j=m$. Now $W$ is obtuse
+at $A$, so is itself a trapezoid, reversed, with long base at $m$
+and one upper corner $A$ of type $C$. Its other upper corner
+is $C$ as well. The same holds across $BV$.
+
+Consider the face opposite the short base of $W$. It has two
+acute ends and both its flanks are on pentagons at the same
+fold $a=t_C(m)>71$, by the equal $C$ links. One of these
+flanks is the side of $P$ following $AB$ at $A$.
+If the face is a triangle, its tip must be $553$ since $D$
+does not admit equal folds above $Y$. The next edge on $P$
+is then $5|5$ at fold $\rho=116.565\ldots$.
+If it is a trapezoid, its obtuse ends have $5|6$ at $a>71$,
+so both are $H$. The next edge of $P$ then has mixed fold
+below $6$, since $i(6)<71$.
+Apply this at both flanks of $AB$. The two remaining sides of
+$P$ cannot meet. Two mixed folds below $6$ are impossible,
+two $5|5$ folds of $\rho$ would require $555$ whose fold is
+below $64$, and a single $\rho$ needs a mixed neighbor of
+$M$ or in $(8,9)$ at $553$ or $E$.
+
+\head{The cost of a second small side}
+We have shown that \emph{every} mixed side at or below $m_0$
+requires at least two units of cost off pentagons.
+For a trapezoid it uses two upper $366$ or two upper $F$.
+For a triangle it uses a tip $3333$ or the pair $366,366$
+proved above. The proof forcing the second $366$ used only
+the folds at the tip and at the ends of the base.
+In particular, if the first side uses two $F$ vertices, a
+different such side on the same pentagon must spend two more
+units. The first two $F$ vertices each have a unique obtuse
+sector, already occupied by the first trapezoid.
+
+\head{Two upper $F$ corners}
+Now choose $m$ to be the \emph{least} mixed fold, assuming
+$m\le m_0$. By the preceding section only this last case remains.
+The cyclic folds on $P$ are $m,a,c,d',a$ with $a>71$.
+At either far end of an $a$ side an ordinary corner gives an
+outgoing mixed fold below $21$. At $D$ use $D(\nu)<21$, and at
+$C,H,G$ use the estimate below $7.69$ in Lemma~\ref{numeric}.
+Since two such small folds cannot meet, at least one of the two
+far ends is exceptional. Both cannot be exceptional. That would
+spend the two remaining units, leaving an ordinary fifth corner
+to receive two folds each either mixed above $\nu$ or $5|5$ at
+$\rho$, impossible.
+
+Choose the exceptional end at $a,c$. If it is $553$, then
+$a=M$ and $c$ is $5|5$ at $\rho$. This forces $d'=M$ or
+$8<d'<9$, whereas at the ordinary corner $d',M$ one needs
+$d'=D(M)=y$ or $d'\le m_0$. Thus the exception is $5333$.
+Now $c$ is mixed above $\nu$, and $a,c$ straddle $M$
+or both equal $M$. The corner $c,d'$ is ordinary as well.
+Indeed $d'<21$ is mixed by the ordinary end at $d',a$,
+and no remaining exceptional star can receive it.
+
+If neither of these ordinary corners is $D$, then the larger
+of $a,c$ forces $d'\le m_0$. This costs two further units
+besides the pair $F,F$ and the $5333$, a contradiction.
+If one is $D$, the other is $D$ too, since $D(\mu)>8.36$
+whereas $C,H,G$ would require $d'<7.69$.
+Hence $a=c=M$ and $d'=y$ by the two involutions.
+
+The lower corners $A,B$ cannot be $H$, since then $a=M$
+would imply $m=m_0$ and $q=\alpha$, whereas $q>\alpha$ at $F$.
+Thus the face across the $a$ side ending at $D$ has acute
+ends and its flank at $D$ lies on a pentagon at $y<Y$.
+It must be triangular. At its other base end the flank off
+pentagons has fold at most $h_0(m)<15$, by $C$ or $G$.
+The tip with mixed fold $y$ and this small nonpentagonal
+neighbor is impossible by the same $k(y)$ test as above.
+\end{proof}

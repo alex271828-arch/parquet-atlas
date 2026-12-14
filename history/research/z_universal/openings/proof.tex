@@ -1,0 +1,368 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,margin=.9in]{geometry}
+\usepackage{booktabs,amssymb,tikz}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{154965}
+\colorlet{INK}{ink}
+\definecolor{sea}{HTML}{167674}
+\definecolor{fire}{HTML}{B64B26}
+\hypersetup{colorlinks=true,allcolors=ink,pdftitle={Enumerating pass Z by inverse contraction}}
+\newtheorem*{theorem}{Enumeration theorem}
+\newcommand{\head}[1]{\par\medskip\noindent{\bfseries\color{ink}#1.}\quad}
+\title[Inverse contraction in pass $Z$]{\color{ink}Enumerating pass $Z$ by inverse contraction\\
+\large From four unit sources to the complete equality branch}
+\date{}
+\linespread{1.10}
+\begin{document}
+\maketitle
+\raggedbottom
+\emergencystretch=1em
+\noindent
+In pass $Z$ the maximal facets of a convex three-dimensional polytope have
+cyclic angle words
+\[
+     T=333,\quad R=4444,\quad P=55555,\quad A=3636,\quad Z=3366,
+\]
+with at least one $Z$. The labels mean $60,90,108,120$ degrees, respectively
+for $3,4,5,6$. A type is a sphere map with its corner labels, up to
+isomorphism including reflection. The lengths can vary. Write $p$ for
+the number of pentagons and $u$ for the number of vertices of type
+$33333$, called apices.
+
+\begin{theorem}
+There are exactly $5\,216$ types in pass $Z$ satisfying $p+u=12$.
+Of these, $114$ contain rectangles.
+\end{theorem}
+
+\noindent
+We use the equality reduction of \cite{eq}. By \cite{forced}, $p\ge 8$ forces
+equality in the absence of rectangles. For $p=11,12$ with
+rectangles see \cite{contract}. The enumeration here includes
+\emph{all} values of $p$ satisfying equality.
+\[
+\begin{array}{lrrrr}
+\toprule
+ &\text{Parents}&\text{Productive}&\text{Length tests}&\text{Types}\\
+\midrule
+\text{Dodecahedron}&5&3&8&8\\
+\text{Icosidodecahedron}&81&81&2\,785&687\\
+\text{Pentagonal orthobirotunda }J_{34}&83&82&12\,005&4\,518\\
+\text{Gyroelongated pentagonal birotunda }J_{48}&3&2&731&3\\
+\midrule
+\text{Total}&172&168&15\,529&5\,216\\
+\bottomrule
+\end{array}
+\]
+
+\head{The three operations}
+First, restore the pyramids removed by the reduction. This produces
+a fixed geometric parent. Second, split selected parent vertices.
+Every split cuts the cyclic link in exactly two places. Matching
+those cuts between neighbors gives a finite list of openings with
+known spatial directions. Third, solve linear equations to decide
+whether the new edges can all acquire positive length together.
+The same parent matrix works for every opening of that parent.
+
+\head{An opening one can see}
+Take the unit dodecahedron. Over one pentagon put a parallel,
+concentric pentagon of side $1-s$, where $0<s<1$, at outward distance
+\[
+   s\sqrt{1-\frac{1}{4\sin^2 36^\circ}} .
+\]
+Each corresponding pair of corners is then distance $s$ apart.
+The five lateral faces are trapezoids of type $Z$, since the
+base difference equals the leg. The five new edges disappear
+together as $s$ tends to zero. This is one cycle of insertions,
+with one positive variable in the length test. The dodecahedron
+without pyramids gives four types in all.
+
+\head{Scope of the computation}
+The generator starts with four explicit solids. No previously
+enumerated polyhedron, belt, cap or inventory is an input. The
+separate comparison with the old catalogue is a check on the result.
+The strict inequality $p+u<12$ requires another argument.
+\newpage
+\section*{1. Construct the parents}
+\head{The forward theorem}
+We recall precisely the information used from \cite{eq}.
+At equality every nonapex vertex lies on a pentagon. Its star,
+up to rotation and reflection, is one of
+\[
+ 555,\quad 566,\quad 5363,\quad 5353,\quad 5533,\quad 53333,\quad 4435 .
+\]
+Indeed the defect at a vertex incident to $j$ pentagons is
+$12j+30h$ degrees, with $h$ a nonnegative integer. Summation
+gives $\sum h=24-2p$. Each apex contributes two, so $h=0$
+elsewhere. The equality theorem excludes $556$, $3356$ and
+rectangle point contacts. In particular $p=0$ is impossible
+since an obtuse corner of $Z$ cannot be an apex.
+
+The theorem assigns lengths $0,1,2$ without changing edge directions.
+The zero edges form a matching away from the apices. Edges joining
+apices get length two. All other positive lengths are one.
+The resulting convex limit $Q_0$ is the \emph{parent}. Each
+trapezoid at an apex has both acute ends apices and survives intact.
+A trapezoid away from apices loses its short base, becoming a
+triangle, or loses both legs, becoming a segment. A rectangle
+becomes a segment. Every pentagon survives.
+
+Cutting off all the apices of $Q_0$ removes unit regular pentagonal
+pyramids with disjoint interiors, leaving one of the four sources.
+Their bases share no edge. Each base corner is an ordinary vertex
+on a surviving pentagon or the midpoint of an edge joining two
+apices, in which case two bases meet there.
+
+\head{Inverting the cuts}
+For each source choose $u$ of its twelve pentagons. Require that
+no two share an edge and that every chosen corner lies on at least
+two source pentagons, counting the chosen one. Point contacts are
+allowed. Reduce by the full symmetries of the source. Attach outward
+unit pentagonal pyramids at the selected faces. Each source triangle
+takes in the pyramid triangles attached along its selected sides.
+The cases of zero, one, two and three selected sides give respectively
+a unit triangle, a rhombus, a trapezoid and a triangle of side two.
+A side adjacent to an unselected pentagon gives a separate triangle.
+This is the inverse of the cut table of \cite{apex}.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.25,line join=round]
+\foreach \j in {0,1,2,3}{
+\begin{scope}[xshift=2.4cm*\j]
+\coordinate (a) at (0,0);
+\coordinate (b) at (1,0);
+\coordinate (c) at (.5,.8660254);
+\coordinate (d) at (1.5,.8660254);
+\coordinate (e) at (-.5,.8660254);
+\coordinate (f) at (.5,-.8660254);
+\fill[INK!9] (a)--(b)--(c)--cycle;
+\ifnum\j>0 \fill[sea!26] (a)--(e)--(c)--cycle; \fi
+\ifnum\j>1 \fill[fire!28] (b)--(d)--(c)--cycle; \fi
+\ifnum\j>2 \fill[sea!26] (a)--(b)--(f)--cycle; \fi
+\draw[densely dashed,INK!75] (a)--(b)--(c)--cycle;
+\ifcase\j
+\draw[thick,INK] (a)--(b)--(c)--cycle;
+\or
+\draw[thick,INK] (a)--(b)--(c)--(e)--cycle;
+\or
+\draw[thick,INK] (a)--(b)--(d)--(e)--cycle;
+\or
+\draw[thick,INK] (e)--(d)--(f)--cycle;
+\fi
+\node at (.5,-1.18) {\small $\j$ added};
+\end{scope}}
+\end{tikzpicture}
+
+\small One source triangle with zero through three coplanar pyramid
+triangles.\\ The resulting facets are $T$, $A$, $Z$ and a triangle of side two.
+\end{center}
+
+\head{Exact geometry}
+The program builds both sources and pyramids in coordinates. With
+$\varphi=(1+\sqrt5)/2$, the other two positive generators are
+\[
+ q=\sqrt{2+\varphi}=2\cos18^\circ,\qquad
+ H=\sqrt{1-\varphi^2(2-q)}.
+\]
+The first radicand has norm five over the rationals. The second
+has a negative conjugate under $q\mapsto-q$. Thus the successive
+quadratic field operations and sign comparisons by squaring are
+exact. The program verifies every facet's side lengths, angles,
+planarity, strict convexity and strict support. The lost vertices
+are exactly the midpoints of the doubled edges. All $172$ placements
+pass these tests.
+\newpage
+\section*{2. Open a matching}
+The exposed-face argument of \cite{apex} says that for each direction
+the maximizing face of $Q_0$ is the image of the old maximizing face.
+Consequently a parent vertex has one old vertex above it or exactly
+two joined by a contracted edge. A surviving edge maps onto a whole
+parent edge. A split requires two distinct surviving pentagons at
+the parent vertex since both old ends were on pentagons and no
+pentagon loses a side.
+
+\begin{center}
+\begin{tikzpicture}[scale=.88,line join=round,line cap=round]
+\foreach \x/\mode in {0/0,5.9/1,11.8/2}{
+\begin{scope}[xshift=\x cm]
+\ifnum\mode=0
+\draw[ink,thick] (-1.6,0)--(0,2.77)--(1.6,0)--cycle;
+\filldraw[fill=sea!12,draw=ink,thick] (-1.6,0)--(-.55,1.82)--(.55,1.82)--(1.6,0)--cycle;
+\draw[fire,ultra thick] (-.55,1.82)--(.55,1.82);
+\node at (0,-.45) {Triangle corner};
+\else
+\ifnum\mode=1
+\filldraw[fill=sea!12,draw=ink,thick] (-1.75,.55)--(-1.1,1.68)--(1.1,1.68)--(1.75,.55)--cycle;
+\draw[fire,ultra thick] (-1.75,.55)--(-1.1,1.68) (1.75,.55)--(1.1,1.68);
+\node at (0,-.45) {Inserted $Z$};
+\else
+\filldraw[fill=sea!12,draw=ink,thick] (-1.5,.55) rectangle (1.5,1.68);
+\draw[fire,ultra thick] (-1.5,.55)--(-1.5,1.68) (1.5,.55)--(1.5,1.68);
+\node at (0,-.45) {Inserted $R$};
+\fi\fi
+\end{scope}}
+\end{tikzpicture}
+
+\small The {\color{fire}red} edges have length zero at the parent.
+The drawings show the incident facets in their own planes.
+\end{center}
+
+\head{Two cuts per split}
+List the rays and intervening sectors cyclically at a parent vertex.
+The two faces touching the new edge specify two distinct slots.
+A sector slot cuts a unit triangle away from apices into a trapezoid,
+introducing two $120^\circ$ corners. A ray slot inserts a trapezoid
+or rectangle along the corresponding edge, duplicating that edge.
+Two different faces cannot collapse onto the same edge. Both
+would have to use the same two zero edges, impossible for maximal
+facets. The two slots divide the remaining link into arcs and
+assign each incidence to one copy of the vertex.
+
+Try all pairs of slots and both orientations of each inserted
+trapezoid. Keep only the allowed stars on the two copies. A
+triangle may be cut at most once. Insertions trace paths or cycles
+on the parent graph, with a cut triangle at each path end.
+A vertex with two triangle cuts is a path of length zero.
+
+\head{Directions}
+Write $w$ for the unit direction from copy 0 to copy 1. Cutting
+a triangle with outgoing rays $a,b$ on the respective copies forces
+$w=b-a$. Otherwise the two slots are distinct unit rays $a,b$
+and specify $a\cdot w,b\cdot w$ in $\{0,1/2,-1/2\}$.
+Solve these equations in their span, then add the two possible
+normal components giving a unit vector. The program verifies each
+required square root by squaring. An unknown root stops the run.
+
+At a surviving face, the outward normal dotted with $w$ must be
+negative on copy 0, positive on copy 1, and zero for a cut triangle.
+At opposite ends of an insertion require the same kind and long
+side, and the same transverse component of the new direction taken
+from one fixed side to the other. These are pairwise constraints.
+Propagate them and branch on every remaining choice at a vertex
+of smallest nonsingleton domain.
+
+\newpage
+\section*{3. Test positive lengths}
+\head{Linear equations}
+For a fixed opening write $\ell^0$ for its limiting lengths.
+A positive realization in these directions exists precisely when
+there are length increments satisfying all homogeneous face
+closure equations and strictly positive on the new edges.
+Necessity follows by subtracting $\ell^0$. For sufficiency use
+$\ell^0+\epsilon\Delta\ell$ for sufficiently small $\epsilon>0$.
+
+One positive variable $z$ suffices for all the new edges on
+each path or cycle, since the inserted faces have equal legs.
+Assign a free signed increment to each parent edge. The two
+copies at an inserted rectangle agree. For an inserted trapezoid
+add $z$ to the long copy. At a cut triangle add $z$ to the two
+sides touching the cut when writing the old equilateral equations.
+Equivalently subtract $z$ on the opposite side. This yields
+\[
+                         Mx+Bz=0,\qquad z>0.
+\]
+The parent matrix $M$ is common to all openings of the parent.
+A basis for its left kernel eliminates $x$. The second implementation
+rebuilds the equations on the expanded map, first identifying equal
+edges and then eliminating the freely signed variables.
+
+\head{Exact arithmetic}
+All coefficients lie in $\mathbb Q(t)$ with
+$t=(\sqrt5-1)/2$. Indeed the five unit edge directions of $P$
+satisfy $d_{j+1}=t d_j-d_{j-1}$. The other equations are rational.
+Writing each unknown as $a+bt$ gives two rational equations per
+field equation since $t^2=1-t$.
+
+One may require \emph{both} rational coefficients of every new
+length increment to be positive. Given any feasible real solution,
+approximate it within the kernel by a solution over the field.
+Multiply that solution by $(1+t)^N$. At the positive embedding
+the required entries tend to positive infinity, and their conjugates
+tend to zero. Solving for $a,b$ then makes both positive for all
+sufficiently large $N$. Conversely positive coefficients suffice.
+After elimination the phase I simplex certifies either $Cz'=0$,
+$z'>0$, or a row $y$ with $yC\ge0$ and $yC\ne0$. The program
+checks the witness with integer arithmetic.
+
+\head{Why the opening is convex}
+The facial cycles generate the cycle space, so the edge vectors
+integrate to vertex positions. Surviving facets retain strict
+support against the other parent vertices by continuity, and against
+the opposite copy of a split vertex by the sign test on page 3.
+For an inserted face on a ridge between normals $n_F,n_G$ let
+$w$ point from $F$ to $G$. Its normal can be taken to be
+\[
+                  (n_G\cdot w)n_F-(n_F\cdot w)n_G .
+\]
+Both coefficients are strictly positive. This normal annihilates
+the ridge and $w$, and strictly supports the ridge against every
+other parent vertex. The four copies over the ridge form the
+prescribed convex quadrilateral by the transverse and length tests.
+Hence every listed facet is maximal for small $\epsilon>0$.
+Each side has both incident facets, so no other facet is missing.
+\newpage
+\section*{Results and reproduction}
+\head{Symmetry and completeness}
+A source symmetry preserves the possible pyramid attachments.
+The same holds for the parent and its openings. The doubled edges
+are specified by the apex labels, so corresponding parent facets
+are congruent and rigidity gives the spatial symmetry.
+The program acts on corner marks and on directed insertion marks,
+reversing the long-side convention under reflection. It checks
+the total orbit sizes against the labelled enumeration. Two choices
+of directions for the same marks give the same map and the same
+length equations once both pass the direction tests.
+
+The search found $320\,277$ compatible labelled assignments.
+Of these $320\,241$ have a $Z$. The $15\,529$ orbits give
+$5\,216$ positive answers in both length calculations. A final
+canonical traversal encodes every face, corner label and adjacent
+face, allowing both orientations. No two positive answers coincide.
+Every actual body supplies an assignment by the forward theorem.
+Conversely page 4 realizes each accepted assignment. This proves
+the enumeration theorem.\hfill$\square$
+
+\[
+\begin{array}{r|rrrrr}
+\toprule
+p&\text{Parents}&\text{Productive}&\text{Length tests}&
+\text{Types}&\text{With }R\\\midrule
+12&4&4&8\,034&494&84\\
+11&5&5&3\,544&2\,041&30\\
+10&13&10&2\,055&1\,319&0\\
+9&19&18&1\,058&785&0\\
+8&32&32&515&359&0\\
+7&32&32&210&124&0\\
+6&32&32&74&55&0\\
+5&16&16&19&19&0\\
+4&10&10&11&11&0\\
+3&5&5&5&5&0\\
+2&3&3&3&3&0\\
+1&1&1&1&1&0\\
+\bottomrule
+\end{array}
+\]
+
+\head{The four exceptions}
+On the dodecahedron the opposite pair and the triple of selected
+pentagons admit no compatible assignment with a $Z$. The same is
+true for the two axial pentagons of $J_{48}$. On $J_{34}$ selecting
+both axial pentagons gives seven orbits with a $Z$, all failing
+the length test.
+
+\head{Reproduction}
+With Python 3.10 and \texttt{python-flint}, run the following command
+in the directory containing the standalone file.
+\begin{center}
+\small\texttt{python3.10 pass\_z\_equality.py --cross-check --workers 6 --output result}
+\end{center}
+The files \texttt{types.jsonl} and \texttt{summary.json} give
+the labelled maps, constructions and counts. The optional comparison
+found exact agreement with the saved equality branch.
+
+\begin{thebibliography}{4}
+\bibitem{eq} Project notes, \emph{Excluding the cyclic star $3356$ in pass $Z$}.
+\bibitem{forced} Project notes, \emph{Eight pentagons force equality in pass $Z$}.
+\bibitem{contract} Project notes, \emph{The contraction theorem for pass $Z$, eleven and twelve pentagons}.
+\bibitem{apex} Project notes, \emph{Apex rigidity in pass $Z$}.
+\end{thebibliography}
+\end{document}

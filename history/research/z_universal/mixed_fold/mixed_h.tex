@@ -1,0 +1,86 @@
+\section*{The minimum cannot have an $H$ endpoint}
+
+Let $m<y$ be the least $5|3$ fold. Suppose a triangle $F$ with
+apex $U$ has its opposite side on a pentagon $P$ at $m$, with
+an $H$ endpoint $V$. At $V$ read the faces $P,F,N,Q$, with
+folds $m,k,h_0,i$ respectively on $P|F,F|N,N|Q,Q|P$.
+Here $Q$ is obtuse at $V$.
+
+First, $Q$ cannot be a parallelogram. If so, its acute corner
+on $P$ is ordinary and its other acute corner must be an apex.
+The other obtuse corner is $C$, since $B$ or $H$ would put
+a second pentagon side at that ordinary acute corner with folds
+$i>Y$ and at least $Y$, impossible by $D$. Write $g$ for the
+nonpentagonal fold at this acute corner. The second comparison
+of the ordinary parallelogram proof gives $g<h_0$. Yet $g$ is
+opposite a $5|3$ fold $m'$ in $C$, just as $h_0$ is opposite $m$
+in $H$. Their common diagonal formula
+\[
+ \cos g=\frac{-1/4-z(m')}{3/4},\qquad
+ \cos h_0=\frac{-1/4-z(m)}{3/4}
+\]
+gives $m'<m$, contradicting minimality.
+
+Thus $Q$ is a trapezoid. Its short base cannot lie on $P$,
+since then its other end would be $H$ with the same $m$ on
+a second side of $P$. So its short base is on $N$.
+The face $N$ has acute ends along $UV$, and it must be a
+triangle since a trapezoid with one long-base end $U$ requires
+an apex also at $V$. At the other end of the short base the
+star has to be $H$. A $C$ there would put the side of $N$
+to $U$ on a pentagon. The same $h_0$ forces the same $m,k,i$.
+The next face at $U$ is another triangle $F'$ with its base on
+a pentagon at $m$, by the same two-apex rule.
+
+The folds at $U$ are therefore $k,k,p,w,p$, in cyclic order.
+Indeed the two consecutive equal folds determine a symmetric
+link, the final ray being fixed by convexity. At the remote
+ends of the two bases the common fold $p$ satisfies
+$k\le p\le\ell$.
+
+If $p=k$, both remote ends are again $H$. Repeating the
+preceding argument forces an alternation around $U$ of triangles
+with a pentagon across the base and triangles with a short
+base across it. This is impossible on a five-cycle. If $p=\ell$,
+both remote ends are $C$. The two remaining faces at $U$ are
+parallelograms by the exclusion of a trapezoid at this $C$.
+At the far end of their common side there are two obtuse
+sectors, forcing $B$ and $w=X$. The test below excludes that
+equality.
+
+Otherwise both remote ends are $G$, with identical folds
+$(m,p,q,d_1,e)$ from the pentagon. The two remaining faces
+at $U$ have acute ends along the spokes of fold $p$ and hence
+are triangles by the two-apex rule. Let $W$ be the other end
+of their common side. At $W$ they have three consecutive
+folds $q,w,q$. The two elementary link evaluations
+\[
+ (\cos p,\cos p,\cos w)=\operatorname{link}(\cos k,\cos k),
+ \quad
+ (\cos e,\cos q,\cos d_1)=
+ \operatorname{link}_{108}(\cos m,\cos p)
+\]
+give $q<20$ and $w<43$ on $8\le m\le16$ subject to the
+stated bounds on $p$. This independently confirms Lemma 2 here. Indeed $W$ cannot be an apex since
+$K(20,43)<-1/2$.
+
+Now the two flanks of the triangle pair at $W$ are off
+pentagons by the remote $G$ links. This forces $G$ at $W$,
+with folds $(a,q,w,q,a)$ by reflection and $a<Y$. The
+rest of the original $H$ calculation applies without any
+restriction on the number of apices. In detail, the face on
+each $q$ side has acute ends and a pentagon flank at $a<Y$,
+so is triangular. Its third corner has folds $a,d_1$ against
+a pentagon and a nonpentagon. The test forces $G$ with
+the next fold $f_1<13$. The face on the $d_1$ edge now
+has acute ends and cannot present a long base since its leg
+at $f_1$ would reach an obtuse corner. It is triangular.
+The third corner has folds $e,f_1$ and is again forced to
+be $G$, with the other fold on the original pentagon below
+$y$. This gives two small folds on that pentagon, a contradiction.
+
+The subscript $108$ denotes the first side of the five-ray
+calculation, all others being $60$. The new bound at $W$ is
+checked in \texttt{mixed\_h.py}. For $p=\ell$ and for the last
+ordinary corners the script repeats the test on page 23
+of \cite{companion} using \texttt{apex\_check.py}.

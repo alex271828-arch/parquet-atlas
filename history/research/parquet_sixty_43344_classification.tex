@@ -1,0 +1,138 @@
+\documentclass[10pt]{amsart}
+\usepackage[hmargin=.9in,vmargin=.77in]{geometry}
+\usepackage{booktabs}
+\title{The \(43344\) pattern and the three-quadrivalent sector of pass \(B\)}
+\date{}
+\begin{document}
+\maketitle
+
+Exactly \(373{,}684\) unmarked parquet-polyhedron types in residual
+pass \(B\) contain a face \(B=(3,6,6,6,6)\) of degree pattern \(43344\).
+Of these, \(5{,}584\) are new to the catalogue. Angles are labelled
+by \(k\) for \(\pi-2\pi/k\); we start at the acute corner of \(B\)
+and take the reading with the two trivalent corners first. Reflections
+are identified. The permitted mixed words are \(B,(3,3,6,6)\) and
+\((3,6,3,6)\); the residual equiangular labels are
+\(3,4,5,6,8,10,12,16,20\).
+
+\section*{The nine belts admitting closures}
+\begin{center}
+\setlength{\tabcolsep}{4.6pt}
+\begin{tabular}{rrrrrr}
+\toprule
+Belt & First layers on PPs & Contributing cores & Closed types &
+\multicolumn{1}{c}{New to earlier patterns} & First counted here\\
+\midrule
+1 &10 &27 &27 &5 &5\\
+3 &15 &66 &66 &13 &11\\
+9 &1 &2 &36 &9 &9\\
+10 &1 &10 &14 &5 &5\\
+13 &20 &373 &54,722 &1,462 &1,460\\
+19 &18 &42 &209 &17 &15\\
+31 &20 &203 &12,524 &245 &220\\
+32 &2 &53 &187 &29 &27\\
+33 &2 &358 &312,715 &4,013 &3,832\\
+\midrule
+Union &89 &1,047 &373,684 &5,584 &5,584\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first-count column assigns a new type to its lowest-numbered belt.
+Seven pairs share types. Their intersections are
+\[
+\begin{array}{c|rrrrrrr}
+\text{Belts}&(1,3)&(10,13)&(13,19)&(13,31)&(13,32)&(13,33)&(19,31)\\
+\text{Types}&4&10&77&1{,}327&8&5{,}362&28 .
+\end{array}
+\]
+No type carries three different \(43344\) belts. Within belt 33,
+layers 3 and 4 occur on \(168{,}427\) and \(169{,}089\) types,
+respectively, with \(24{,}801\) types carrying both markings.
+
+\section*{Angular census and first layers}
+Number the seed corners \(0,\ldots,4\) from the acute one. The trivalent
+corners \(1,2\) fix the dihedral angles along three seed edges. Each
+strictly convex quadrivalent link propagates a known incoming fold to
+its outgoing fold; matching where the two arcs meet leaves 33 angular
+belts. Computing the reverse degree word \(44433\) independently gives
+the reflected list.
+
+Thirteen belts pass the first-layer vertex-link and positive-length tests,
+with \(1{,}650\) assignments in all. Of these, \(1{,}644\) admit a
+nine-face disk with every nonincident vertex strictly inside its facet
+halfspaces. Exact dual certificates exclude the other six, namely
+\(1.2,1.4,1.7,1.9,2.2,2.4\), where the indices mean belt and layer.
+We kept all \(1{,}650\) as inputs to the angular computation.
+Every potential extra identification of two named vertices was checked;
+111 pairs needed a positive side-length obstruction. Four of the
+thirteen belts with first layers, \(2,4,5,21\), have no closure.
+
+\newpage
+\section*{Core reduction and exhaustion}
+An ordinary edge separates the two \(6\)-sectors at both of its
+\((5,6,6)\) endpoints. In the normal fan all such edges contract by
+deleting a side between adjacent spherical triangles. All facet normals
+and all surviving edge directions persist. A reduced angular core can
+admit a positive opening even if its own unsplit edge equations force a
+zero length.
+
+In the only \(43344\) belts with two consecutive \((5,6,6)\) stars,
+the sectors exterior to the seed at corners \(1,2\) are \((6,5),(5,6)\).
+Their shared edge borders a pentagon, and the two candidate ordinary
+edges lead to quadrivalent corners. The marked \(B\) survives.
+Conversely, splitting a quadrilateral to create \(B\) would give
+\((5,6),(6,5)\) in this reading. None of the 33 belts has that ordered
+pair, and none has the exterior fan \((5,3,5)\) needed to open its
+acute corner. The angular belt is thus preserved on the core. The
+face words on the eight panels adjoining \(B\) can still change.
+
+The local contraction census gives \(2{,}065\) restrictions to the
+marked disk. Six assignments require a contraction: layers 2, 4 and 6
+of belts 21 and 33. They reduce to layers 1, 3 and 5 of the same belt,
+respectively. The remaining \(1{,}644\) assignments serve as distinct
+reduced templates. Each proposed local contraction was reversed and
+matched to its full original oriented disk.
+
+Two search orders extended a finite-menu boundary edge by every
+compatible fold and whole face word. They agreed on all \(2{,}698\)
+closed marked frames on \(1{,}949\) unmarked angular cores, with no
+undetermined rim. Their trees contained \(101{,}382\) and \(120{,}495\)
+nodes, respectively. For the openings on those cores, direct expansion
+and reversal of local contraction agreed on all \(4{,}325\) marked
+choices. They recover 108 distinct first layers before the global
+length test, and 89 afterwards.
+
+In each framed opening the two prescribed directions of an inserted
+edge must be opposite. One positive length per edge must close every
+face. An exact projection of these linear equations tests entire
+families of openings together. On a complete convex fan a positive
+solution integrates to a convex polyhedron. Cutting small disjoint
+equilateral triangles at the \(60^\circ\) corners of a mixed face
+leaves an equiangular hexagon, so the resulting facets are parquet.
+For example, the sole angular core of belt 19, layer 36, forces
+\(\ell_{\{2,3\}}=0\) on \(B\). Opening two sites on a
+core of belt 33, layer 3, gives a new type of layer 4 with explicitly
+certified spatial coordinates and positive lengths. Throughout, face
+side lengths remain free subject to the shared equations.
+
+\section*{Catalogue reconciliation}
+Contraction recovers the maximal core; the full angle-preserving core
+automorphism group therefore gives the identifications between its
+feasible opening sets. Decision diagrams and an independent finite-set
+calculation agree on the count for every core, belt and first layer.
+The census also reproduces all 664 explicit controls recovered from
+earlier catalogues, with their original first-layer markings.
+Among \(43344\) types, \(362{,}187\) occur at a \(B\) with at most
+two quadrivalent corners and the others trivalent. Pattern \(43443\)
+accounts for a further \(5{,}844\), and \(44334\) for a further \(69\).
+
+There are six degree words with three quadrivalent and two trivalent
+corners up to reflection fixing the acute corner. The words \(33444\),
+\(34344\), and \(43434\) fail angular matching. The other three have
+respectively \(7{,}294{,}154\) types for \(43443\), \(11{,}350\) for
+\(44334\), and \(373{,}684\) for \(43344\). The pair intersections have
+sizes \(1{,}995\), \(199{,}651\), and \(673\), and the triple
+intersection has size \(72\). Their union comprises
+\(\mathbf{7{,}476{,}941}\) types; \(\mathbf{69{,}907}\) are new beyond
+the preceding trivalent, single- and double-quadrivalent passes.
+\end{document}

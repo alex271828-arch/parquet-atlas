@@ -1,0 +1,183 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amssymb,booktabs}
+\newtheorem{proposition}{Proposition}
+\title{Counting Q27 refinements of a spherical normal fan}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+A normal fan is drawn on the unit sphere. A maximal spherical cell
+corresponds to a polyhedron vertex, and its corners are the outward unit
+facet normals there. The angle of the spherical cell at a normal is the
+supplement of the corresponding planar facet angle. A face letter
+$j$ means $\pi-2\pi/j$. We use the residual $B$ pass, allowing constant
+face words and mixed words $(3,6,6,6,6),(3,3,6,6),(3,6,3,6)$.
+
+\begin{proposition}
+There is a canonical coarsening of the spherical normal fan of any member
+of the pass. In each triangle with sectors $(5,6,6)$, distinguish the side
+joining the two $6$-normals. Erase every side distinguished in both of its
+neighboring triangles. Tag the resulting quadrilaterals with the erased
+diagonal. Tag every original four-way cell with alternating sectors
+$(5,3,5,3)$ with its $3$--$3$ diagonal. Record one bit on each tagged cell
+according as its diagonal was drawn or absent. The decorated coarsening
+and its bits recover the original labelled fan.
+\end{proposition}
+\begin{proof}
+A triangle has a unique distinguished side, so the paired interiors are
+disjoint. The two spherical triangles along a common distinguished side
+are congruent by their angles and are reflections of each other in the
+great circle of the side. Their union has angles $72,120,72,120$
+in degrees. It is a strictly convex spherical quadrilateral.
+Its $120$-corners correspond to planar $60$-corners. Reinserting the
+diagonal recovers the two split corners on both affected facets. A
+four-way cell of a different shape with the same sector labels keeps
+bit zero if its diagonal fails the two $(5,6,6)$ angle tests.
+All rules are invariant under label-preserving map isomorphism.
+\end{proof}
+
+\section*{A single support cone per fixed framed coarsening}
+Give each facet normal $n_i$ a support number $h_i$. Triangulate every
+tagged cell by its specified diagonal and triangulate each remaining
+nonsimplicial cell provisionally. There is a unique homogeneous
+piecewise-linear function on this complete fan interpolating $h_i$ at
+$n_i$. Its change of slope across each triangulation edge is linear in $h$.
+Require strict convex bending on the permanent edges, flatness on the
+provisional diagonals and weak convex bending on the tagged diagonals.
+A tagged diagonal whose split sectors are inadmissible also requires
+flatness. Convex bending on all edges gives convexity of the whole
+function, by restriction to a generic line segment and continuity.
+Consequently it is the support function of a polytope. Its domains
+of linearity are the cells selected by the strict and zero bends.
+Conversely the supports of any desired realization satisfy precisely
+these comparisons. Keep only the admissible residual face words with a
+Q27 mark. Thus one cone and a Boolean condition represent this family;
+the coarsest possible choice of bits need not itself be realizable.
+The outer enumeration must still prove that all coarsened fans occur
+in its search, including those allowing a continuous unresolved fold.
+
+\clearpage
+\section*{The outer search at the marked Q27 corner}
+Call a tagged cell \emph{standard} if its geometry admits the two
+$(5,6,6)$ triangles. Every erased pair is standard. The marked acute Q27
+corner is standard by the local hexagon-opening theorem. The four other
+seed corners pair across its two nonpentagon edges. Thus the initial
+patch contains the three standard cells around the seed normal, exactly
+two split and one unsplit.
+
+\begin{proposition}
+The maximal edge-connected collection of standard cells containing the
+marked Q27 corner is congruent to a connected set of cells in the normal fan
+of the regular icosidodecahedron. Across the boundary of this collection,
+the next cell in the coarsening must be nonstandard. The entire normal fan
+of any residual Q27 polyhedron contains at most thirty standard cells. At
+equality it has exactly the regular icosidodecahedral coarsening.
+\end{proposition}
+\begin{proof}
+Its prototype quadrilateral has two diagonal reflections, one interchanging
+the $5$-normals, the other the normals of the two triangular facets. In
+particular it is transitive on its four edges, preserving endpoint roles.
+An endpoint representing a pentagonal facet has $108^\circ$ sectors in
+the original map. An endpoint of the other kind supplies a $60^\circ$
+sector or two $120^\circ$ sectors on its facet. The residual catalogue
+forbids mixing $108^\circ$ with $60^\circ$ or $120^\circ$ on one facet.
+Thus when two standard cells share an edge, their endpoint roles agree.
+There is a unique copy across a given edge with the specified endpoint
+roles: reflect the cell across that edge's great circle. This is exactly
+the adjacent cell of the regular icosidodecahedral normal fan. Aligning
+the first cell with the prototype and proceeding along shared sides
+places the entire collection in this fixed tiling. Maximality imposes the
+stated test on each boundary edge.
+
+A standard four-way vertex contributes angular defect
+$360^\circ-2(108^\circ+60^\circ)=24^\circ$. A split pair contributes
+$2(360^\circ-108^\circ-2\cdot120^\circ)=24^\circ$.
+The spherical cells partition total area $720$ in angular-defect degrees,
+and every other genuine vertex contributes positive defect. Thus at most
+thirty standard cells occur. At equality no other cells remain, so the
+connected dual tiling is the regular one.
+\end{proof}
+
+This gives a disjoint search by maximal patches after fixing a marked
+corner and factoring by its stabilizer. Enumerate connected sets in the
+thirty-cell template containing that corner. Carry their internal diagonal
+choices as support signs. Require every exterior cell incident to a patch
+boundary side to fail standard membership in the completed coarsening.
+The subsequent search completes the exterior and imposes shared support
+conditions. A captured patch may have several boundary components. This
+argument proves coverage of the decomposition, leaving enumeration of
+the exterior coarsenings, free folds and unmarked equivalences to the search.
+
+At thirty cells no exterior remains. Every feasible sign pattern on this
+fan is attained arbitrarily near the regular icosidodecahedron: interpolate
+the supports between the regular realization (all interior diagonals
+flat) and any witness with the given signs. All permanent bends remain
+strict. The 32-plane circulation count therefore exhausts the entire
+thirty-standard-cell stratum, globally. Its $6,169,903$ members follow from
+a single unmarked skeleton.
+
+\paragraph{An excluded boundary.}
+A complementary component consisting of one template quadrilateral must
+be absorbed into the standard patch. Each pentagon-role corner of this
+hole has $72^\circ$ of spherical angle available and all its actual
+sectors have angle $72^\circ$. Neither pentagon normal can send an
+internal edge into the hole. The four boundary sides already occur
+unsubdivided. If there were any interior normal, deleting the two
+remaining boundary vertices would separate it from the exterior in
+the graph of the polar polyhedron, contrary to its three-connectivity.
+With no interior normals the only fillings are the original cell or the
+diagonal joining the two triangle-role corners. Either gives the standard
+cell on coarsening. In particular a maximal rooted patch cannot have
+exactly twenty-nine cells.
+
+\clearpage
+\section*{Two exhaustive local controls}
+Start from either certified Q27 witness in the table. Hold its facet
+normals fixed. At each old nonsimple vertex preserve concurrence of its
+incident planes, except at the fourteen vertices listed in the certificate.
+Each exceptional vertex lies off the marked $B$ and has the standard
+tagged quadrilateral. The checker verifies this by comparing the three
+pairwise normal products in each half with those of a $(5,6,6)$ triangle.
+For sufficiently small support changes all formerly strict incidences
+stay strict. This follows by checking the finite collection of intersections
+of independent plane triples. Only old multiple intersections can resolve.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Witness prefix & Facets & Permanent rank & Rank with 14 rows & Types\\
+\midrule
+\texttt{4550f6ab6360} & 33&12&26&16,384\\
+\texttt{8f8ef6fea2c6} & 30& 7&21&16,384\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Concurrence yields one linear row per incident facet after fixing three
+independent defining planes at the vertex. The listed ranks are exact
+over the real algebraic numbers. The bend map on the space preserving
+the permanent concurrences is therefore onto $\mathbb R^{14}$. Every
+zero/positive pattern is realized arbitrarily near the witness. An opening
+replaces a $60^\circ$ corner by two $120^\circ$ corners on each affected
+facet. Its remaining angles are $60^\circ$ or $120^\circ$, so its new word
+remains admissible and the facet is parquet by truncating any acute tips.
+All corners of the marked $B$ persist with their stars. A negative bend
+would clip a $108^\circ$ corner of each incident pentagon into two
+$144^\circ$ corners. Each of the fourteen vertices is incident to a
+pentagon also having a permanent corner. The mixed $108^\circ,144^\circ$
+word is forbidden. This excludes all negative bends under these hypotheses.
+
+For each control the bipartite incidence graph of the coarsening, colored
+by facet versus ordinary or tagged cell and edge-labelled by planar sector,
+has trivial automorphism group. Every unmarked type isomorphism descends
+to an isomorphism of this graph. Thus all $2^{14}$ choices are distinct
+even after forgetting the marked $B$. The two families are disjoint by
+facet count. These local classifications fix the stated permanent
+concurrences; further families may arise when those vertices can resolve.
+
+\smallskip
+\noindent\small The reproducible checks are in
+\texttt{parquet\_sixty\_q27\_dual\_cell\_cubes.py}. The source identifiers,
+vertex labels, ranks and symmetry counts are in
+\texttt{q27-dual-cell-cubes.json}.
+\end{document}

@@ -1,0 +1,77 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=.85in]{geometry}
+\usepackage{booktabs,microtype}
+\newcommand{\wa}{\texttt{85050000}}
+\newcommand{\wc}{\texttt{85150000}}
+\title{The mixed pairing on belt \(3355.22\)}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+On the reduced face budget
+\[
+  3^3,\quad 4^4,\quad 5^5,\quad (3,6,3,6),\quad Z=(6,6,3,3),
+\]
+no convex parquet polyhedron has two adjacent \(Z\)-faces sharing their
+short base with first-layer words \(A=\wa\) and \(C=\wc\) on belt
+\(3355.22\). Here \(A\) names a layer word. The enumeration identifies
+reflections and allows the face side lengths to vary.
+
+\section*{Complementary disks}
+The two layers together prescribe a disk of 14 faces on 17 vertices.
+The incidence and curvature bounds for this disk allow at most 43 new
+interior vertices and 75 faces in its complement. The previous sweep
+left 29 five-face prefixes open. Each was searched to these full bounds.
+At a chosen boundary edge, the search enumerates the incident face and
+all allowed ways it can meet the rest of the boundary. Necessary angular,
+metric and symmetry tests can therefore eliminate an entire subtree.
+The table counts the distinct marked terminal disks in the resulting
+search, before the final length and fold tests.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Branch & Terminal disks & Positive shared lengths & Convex closures \\
+\midrule
+\texttt{AC-000} & 2 & 0 & 0 \\
+\texttt{AC-009} & 3 & 0 & 0 \\
+\texttt{AC-012} & 1 & 0 & 0 \\
+\texttt{AC-014} & 11 & 4 & 0 \\
+\texttt{AC-019} & 9 & 0 & 0 \\
+\texttt{AC-025} & 5 & 0 & 0 \\
+\texttt{AC-026} & 21 & 0 & 0 \\
+Other 22 branches & 0 & 0 & 0 \\
+\midrule
+Total & 52 & 4 & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{The four positive maps}
+For 48 terminal disks the face-closure equations have no common solution
+with every edge length strictly positive. The other four represent four
+distinct angle-labelled maps even after forgetting the marked pair and
+identifying reflections. In two, the outer vertex fans on the \(A\) side
+alone exclude its entire fold domain. In each of the other two maps,
+the joint fold test first leaves ten boxes for the two wing parameters.
+Propagating the folds around the complete map excludes all ten in each
+case. The verdicts were replayed at 256-bit precision.
+
+There is an independent geometric check. In each of two pairs of maps,
+subdividing a rhombus along its short diagonal gives the same certified
+intrinsic metric for both maps of the pair. The convex realization of
+each metric has at most four vertices in any maximal facet. Each proposed
+map requires five pentagonal facets. The positive-length transfer theorem
+for a fixed map and face angles makes one such incompatible positive
+metric sufficient to exclude the map.
+
+\section*{Consequence for the belt}
+The earlier partner census left only \(A\) or \(C\) across the short base
+of a \(C\) marking in a new type. The earlier \(CC\) exhaustion and the
+present \(AC\) exhaustion exclude both possibilities. The existing
+catalogue contains no example with \(C\). Thus \(C\) can be retired on
+this budget. For \(3355.22\) the sole pairing still to settle is \(AA\),
+with 240 open prefixes in its archived census. The four known types with
+an \(A\) marking have the opposite layer \(3344.213/\texttt{855531}\).
+\end{document}

@@ -1,0 +1,60 @@
+/* Match the Atlas viewers. Keep all links usable without scripts. */
+@font-face{font-family:"DM Sans";font-style:normal;font-weight:400 700;font-display:swap;src:url(dm-sans.woff2) format("woff2")}
+:root{--ink:#182e40;--paper:#f6f9fb;--teal:#126491;--soft:#e6f3fb;--muted:#4b6273;--line:#d9e1e7}
+body{font:16px/1.5 "DM Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1152px}
+.mast{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mast a{text-decoration:none}
+.mast .brand{color:var(--ink);letter-spacing:-.045em;font:600 1.55rem/1 Georgia,serif;text-transform:none}
+.viewer{display:inline-flex;align-items:center;gap:8px;color:var(--teal);font-size:.94rem;font-weight:600;border:1px solid #c7d6df;border-radius:8px;padding:7px 13px;background:#fff}
+.viewer:hover{background:var(--soft)}
+a:focus-visible{outline:3px solid #1975ab;outline-offset:-2px;border-radius:3px}
+header{border-color:var(--line)}
+.guide,.intro,.inside p,.checks p{font-size:.94rem}
+.labels{background:#eaf0f5;color:#405b70;font-size:.75rem}
+.entry .split{font-size:.88rem}
+.entry[open]>summary,.entry>summary:hover{color:#134e70;background:var(--soft)}
+.entry>summary strong a{display:block;padding:7px 0;margin:-7px 0}
+.grand{background:#153d57}
+.grand .split{color:#c8e4f2}
+.inside{background:#f9fcfe;padding-bottom:14px}
+.register,.scroll,.switch{border-color:var(--line)}
+table{font-size:.94rem}
+th,td{border-color:#e4ebf1}
+thead th{background:#f0f5f9;color:#405b70;font-size:.88rem}
+tbody td,tbody th,tfoot th,tfoot td{padding:0}
+tfoot th,tfoot td{background:#e8f2f9;color:#164c6e}
+table a,.absent{display:block;padding:9px 13px;text-decoration:none;color:inherit}
+table a:focus-visible,table a:hover{background:#d5ebfa}
+tbody tr:hover{background:#edf6fc}
+td:last-child a,th:first-child a,summary strong a,td a:not([tabindex]){color:var(--teal);text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:#9fc2d8;text-underline-offset:.21em}
+td a:not([tabindex]){font-weight:600}
+td a:hover,th a:hover,summary strong a:hover{color:#084669;text-decoration-color:currentColor}
+.absent{color:#8698a6;cursor:default}
+table [tabindex="-1"]{font-variant-numeric:tabular-nums}
+table[data-table="variants"] td:nth-child(2),table[data-table$="-forms"] td:nth-child(2){text-align:left}
+.diagram{min-width:145px}
+@media(max-width:620px){
+ .mast .brand{font-size:1.23rem;gap:7px}
+ .brand img{width:28px;height:31px}
+ .viewer{font-size:.875rem;padding:6px 9px}
+ .entry .split{font-size:.81rem}
+ .guide,.intro,.inside p{font-size:.9rem}
+ table a,.absent{padding:10px 8px}
+ .scroll table{font-size:.875rem}
+ .scroll th:last-child,.scroll td:last-child{z-index:1}
+ .scroll tbody td:last-child{background:white}
+ .scroll tbody tr:hover td:last-child{background:#edf6fc}
+ .diagram{min-width:94px}
+}
+@media(max-width:360px){.controls button{padding-inline:5px}.controls{gap:3px}}
+@media print{.mast .viewer{display:none}table a,summary strong a{color:inherit!important;text-decoration:none!important}}
+/* Keep the parameter label in view while panning a wide matrix. */
+@media(max-width:720px){
+ .scroll table thead th,.scroll table tbody td,.scroll table tfoot td{position:static;box-shadow:none}
+ .scroll table :is(th,td):first-child{position:sticky;left:0;z-index:2;box-shadow:1px 0 0 var(--line)}
+ .scroll table tbody th:first-child{background:#fff}
+ .scroll table tbody tr:hover th:first-child{background:#edf6fc}
+ .scroll table:is([data-table=joins],[data-table=prisms],[data-table=summary]) th:first-child a{max-width:36vw;overflow-wrap:anywhere}
+ .scroll table[data-table=variants] th:first-child a{max-width:32vw;overflow-wrap:anywhere}
+}

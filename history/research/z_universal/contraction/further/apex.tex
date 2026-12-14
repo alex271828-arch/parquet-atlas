@@ -1,0 +1,146 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.85in]{geometry}
+\newtheorem{lemma}{Lemma}
+\title{Propagation from a triangle with apex $33333$}
+\date{}
+\begin{document}
+\ifdefined\startpage\setcounter{page}{\startpage}\fi
+\raggedbottom
+\maketitle
+Suppose the exceptional vertex is $U=33333$, all others ordinary,
+with no $556$. Take any mixed pentagon fold $m<y$.
+Use the pentagon bounds in the proof of the lower bound on mixed
+folds, including the exclusion of $D$ and $E$ there. Suppose a
+triangle $F$ with apex $U$ has its base on a pentagon $P$ at $m$.
+All mixed folds exceed $8.12$ by the exceptional-apex bound. For this small fold write
+\[
+ C=(m,\ell,h,t),\qquad H=(m,k,h,i),
+\]
+beginning with $5|3$ and ending with the other pentagon edge.
+Indeed the opposite fold $h$ is the same by the diagonal. Write
+$D(m)$ for the partner in $D$. Thus $\ell>X$, $k>30.9$,
+$h<x$ and $t,i>Y$. At either end of the base the next fold
+on $F$ lies in $[k,\ell]$. The endpoints give $H,C$ respectively.
+At $G$ both inequalities are strict by the two strict endpoint
+inequalities on the three-sector dot product $h(m,q)$ of the
+local criterion (the values at $k,\ell$ are $-1/2,1/2+z(m)$
+respectively). The repeated notation $h$ with arguments means this dot
+product. There cannot be two mixed folds below $y$ on $P$,
+as each forces mixed neighbors above $Y$ and those cannot meet.
+
+\begin{lemma}
+At an endpoint $V$ of type $C$ the neighboring face across $UV$
+is a parallelogram. Its other obtuse corner cannot be $C$ or $B$.
+\end{lemma}
+\begin{proof}
+The face $N$ in question has an obtuse corner at $V$ and an acute
+one at $U$. The trapezoid exclusion at $U$ applies.
+Consequently $N$ is a parallelogram, say $U,V,W,V'$ in order.
+Suppose $V'$ also has type $C$. If its fold corresponding to $m$
+is smaller, this other neighbor at $U$ is a triangle as well:
+it has acute ends on its edge from $U$ and its next side is on
+a pentagon below $Y$. Interchange the two labels if needed
+so that $m$ is the smaller of the two corresponding folds. Neither side at $W$ meets a pentagon,
+so $W$ is $G$ or $H$. Choose the neighboring sector there that is
+acute and borders a pentagon, say across $WV_0$, $V_0\in\{V,V'\}$.
+At $V_0$ use parameters $m_0,\ell_0,h_0,t_0$ as above for $C$.
+In particular $m_0\ge m$. The neighboring face is acute at both
+ends and its two outgoing sides meet pentagons at $t_0$ and $a$,
+where the latter is at $W$.
+
+If it presents a long base then $a,t_0\ge Y$. This excludes $H$ at
+$W$. The two upper ends are both $B$ or both $H$, so $a=t_0$,
+contrary to strictness of the three-sector inequality at $G$ compared
+with equality at $C$ for $t_0,h_0$. It is therefore a triangle and
+$a=D(t_0)$. If $m_0\ge y$ then $t_0\le Y$, $h_0\ge x$ and $a\ge Y$,
+again excluding $H$ and contradicting strictness of the second
+comparison at $G$. Hence $m_0<y$. The interval check at $W$ now
+excludes $H$ and gives $m_0<9.95$ for $G$, using that the other fold
+on $N$ there is above $13$ by the other $C$. This other fold is
+below $X$ since it is middle at $G$. Hence both folds at $U$ on
+$N$ exceed $x$ by the two $C$ links.
+But the fold at $UV'$ is below $21.5$ when $m<9.95$.
+Indeed in the equilateral link at $U$ the two successive folds on
+$F$ are $\ell$ and $q\in[k,\ell]$. The interval check uses
+$\ell(9.95)\le\ell\le\ell(8)$ and $q\ge k(9.95)$.
+
+Finally if $V'$ is $B$, the side $UV'$ has fold $X$. The face on
+its other side has angles $3,6$ along it, with its next upper side
+on a pentagon at $Y$. A trapezoid would have both legs at $X$.
+The far end of its long base could only be $G$ or $H$, giving
+long-base fold below $19$ by the local criterion or the $H$ transfer
+at $3|3=X$. This is impossible at $U$ next to $X$.
+For a second parallelogram the side on the pentagon has fold $Y$,
+and the far obtuse corner gives either another $B$ or a $C$
+with the side off $U$ of fold at most $x$ by the second comparison.
+Thus we have three consecutive folds $\ell,X,r$ with $r\ge X$ at
+$U$. Cutting off the pair at $X$ gives the link $5333$ with both
+mixed folds at least $X+Y$ and one larger. This contradicts
+decreasing transfer since the common value in the symmetric link
+is $X+Y$ by cutting the regular pentagonal pyramid.
+\end{proof}
+
+\begin{lemma}
+Neither endpoint is of type $H$.
+\end{lemma}
+\begin{proof}
+At such an endpoint the sectors read $P,F,N,Q$, with $Q$ obtuse.
+The face $Q$ cannot be a parallelogram, which would have to
+contain $U$ and would then share two vertices with $F$ without
+their edge. Nor can its short base lie on $P$, as that would
+repeat $m$ at the other end. So its short base touches $N$.
+Now $N$ is acute at both ends of its edge from $U$. If it presents
+a long base, its leg on that short base would force $B$ and fold
+$X$ at the far end, contrary to $h<x$. Thus $N$ is triangular.
+At its remaining corner the same short base ends on a $6$ sector,
+while the side from $U$ meets a nonpentagon. Hence this is another
+$H$ with the same data. The next face $F'$ at $U$ is again a
+triangle at $m$ since its edge from $U$ has two acute ends and its
+adjacent side is on a pentagon at $m<Y$.
+
+At $U$ the two consecutive folds on $N$ equal $k$. The remaining
+folds are $p,w,p$ by symmetry. Since $p$ is the fold at the remote
+end of both triangle bases, $k\le p\le \ell$.
+If $p=k$, both ends are $H$, forcing alternation of the triangles
+with pentagon neighbors and the triangles between them, impossible
+on a five-cycle. Here the equalities at both ends give three
+successive folds $k$ and hence all five equal, since reflection
+in either consecutive equal pair fixes the link.
+If $p=\ell$, both remote ends are $C$. By the preceding lemma the
+remaining two faces at $U$ are parallelograms, forcing $B$ and
+$w=X$ at the far end of their shared edge. The interval check
+excludes this equality.
+
+Thus both ends are $G$, with the same folds $(m,p,q,D_1,e)$.
+Both remaining faces at $U$ are triangles by the exceptional-apex
+bound for $G$. They meet along the edge at $w$. At its far end
+the sectors flanking these two triangles are both nonpentagonal
+since they already meet $G$ along the $q$ edges. This forces $G$
+there with folds $(a,q,w,q,a)$ by symmetry, so $a<Y$.
+Each neighboring face on a $q$ edge has two acute ends. Its two
+adjacent sides have fold $a$ against a pentagon and $D_1$ against
+a nonpentagon. It cannot present a long base since $a<Y$,
+so it is a triangle. At its third corner $J$ use the link with
+mixed fold $a$ and adjacent fold $D_1$. The interval check forces
+$G$ and gives the following fold $f_1<13$. The face on the
+$D_1$ edge has two acute ends and cannot present a long base since
+the $f_1$ leg would have to end at an obtuse corner.
+It is a triangle whose other sides have folds $e,f_1$ against
+a pentagon and a nonpentagon. Its third corner must again be $G$,
+and the next mixed fold on the original pentagon is below $y$.
+This repeats a small fold on that pentagon, impossible.
+\end{proof}
+
+\smallskip
+\noindent\textbf{Interval checks.}
+The file \texttt{apex\_check.py} uses the five-ray link calculation
+from the minimum-fold proof. All folds are stored as cosines.
+The six entries of \texttt{transfer} are $\ell,t,k,i,h,D(m)$,
+computed from the diagonal of cosine $z(m)$. The first test uses $m$
+as variable for the second lemma, testing $J$ and the final corner
+against $C,E,H,G$. The second uses $m$ and then $m_0$ for the
+first lemma.
+Each test starts on $[8,16]$, bisecting undecided intervals.
+The supplementary bound on $UV'$ uses the box
+$54\le\ell\le62$, $46\le q\le62$ and the preceding restrictions.
+\end{document}

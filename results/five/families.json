@@ -1,0 +1,138 @@
+{
+  "all": {
+    "bases": {
+      "Z": {
+        "families": 307,
+        "types": {
+          "Z": 2072
+        }
+      },
+      "other": {
+        "families": 46,
+        "types": {
+          "other": 46
+        }
+      },
+      "shared": {
+        "families": 57,
+        "types": {
+          "Z": 4130,
+          "other": 77
+        }
+      },
+      "total": 410
+    },
+    "by_word": {
+      "3": 8,
+      "4": 30,
+      "5": 72,
+      "A": 13,
+      "Z": 6202
+    },
+    "cores": {
+      "Z": {
+        "families": 1046,
+        "types": {
+          "Z": 5220
+        }
+      },
+      "other": {
+        "families": 90,
+        "types": {
+          "other": 90
+        }
+      },
+      "shared": {
+        "families": 33,
+        "types": {
+          "Z": 982,
+          "other": 33
+        }
+      },
+      "total": 1169
+    },
+    "types": {
+      "Z": {
+        "families": 6202,
+        "types": {
+          "Z": 6202
+        }
+      },
+      "other": {
+        "families": 123,
+        "types": {
+          "other": 123
+        }
+      },
+      "total": 6325
+    }
+  },
+  "finite": {
+    "bases": {
+      "Z": {
+        "families": 308,
+        "types": {
+          "Z": 2073
+        }
+      },
+      "other": {
+        "families": 41,
+        "types": {
+          "other": 41
+        }
+      },
+      "shared": {
+        "families": 56,
+        "types": {
+          "Z": 4129,
+          "other": 76
+        }
+      },
+      "total": 405
+    },
+    "by_word": {
+      "3": 7,
+      "4": 27,
+      "5": 70,
+      "A": 13,
+      "Z": 6202
+    },
+    "cores": {
+      "Z": {
+        "families": 1046,
+        "types": {
+          "Z": 5220
+        }
+      },
+      "other": {
+        "families": 84,
+        "types": {
+          "other": 84
+        }
+      },
+      "shared": {
+        "families": 33,
+        "types": {
+          "Z": 982,
+          "other": 33
+        }
+      },
+      "total": 1163
+    },
+    "types": {
+      "Z": {
+        "families": 6202,
+        "types": {
+          "Z": 6202
+        }
+      },
+      "other": {
+        "families": 117,
+        "types": {
+          "other": 117
+        }
+      },
+      "total": 6319
+    }
+  }
+}

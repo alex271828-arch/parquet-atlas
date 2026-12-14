@@ -1,0 +1,175 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.9in]{geometry}
+\newtheorem{lemma}{Lemma}
+\title{The remaining parallelogram at a triangular apex}
+\date{}
+\begin{document}
+\ifdefined\startpage\setcounter{page}{\startpage}\fi
+\raggedbottom
+\maketitle
+Continue the exceptional triangular apex argument. We use that
+every mixed pentagon fold below $y$ is on a triangle with apex $U$.
+For this one needs the exclusion of a low fold on a trapezoid long
+base, independently of its presence elsewhere on triangles.
+\begin{lemma}
+If a triangle $F$ with apex $U=33333$ meets a pentagon at fold
+$m<y$, neither endpoint can be $C$.
+\end{lemma}
+\begin{proof}
+Let the parallelogram $A$ have corners $U,V,W,V'$ in order.
+The only remaining possibility is $C$ at $V$ and $H$ at $V'$.
+Name all five sectors and the folds between them at $U$ cyclically,
+\[
+  F'\ \overset{r}{|}\ A\ \overset{\ell}{|}\ F\ \overset{q}{|}\ F''
+    \ \overset{p}{|}\ M\ \overset{w}{|}\ F'.
+\]
+Here $r<X$, $\ell>X$, $q>30.9$. Write
+$Z_3(a)=1/4-3\cos a/4$ and
+\[
+ L(a,c)=1/8-3(\cos a+\cos c+\cos a\cos c)/8+3\sin a\sin c/4 .
+\]
+These are endpoint dot products for two and three acute sectors.
+
+\smallskip
+\noindent\textbf{The fifth sector.}
+At $V'$ the nonpentagonal edge of $F'$ leaving $U V'$ has the
+$3|3$ fold $K$ in $H$, with $K<53$ by the mixed lower bound.
+Thus $F'$ is a triangle. Indeed otherwise it presents a long base
+with both legs off pentagons and therefore at equal folds.
+This is impossible at $U$ as shown in the preceding argument:
+$-1/2<L(r,w)=L(r,K)=\cos108+Z_3(K)<-1/2$.
+Call the other end of the $w$ edge $Q$, and that of the $p$ edge $R$.
+
+At the other end of the base of $F$ the star is $G$ or $C$
+by the preceding exclusion of $H$. In the first case $F''$ is
+a triangle with its remaining side off pentagons.
+In the second it is a parallelogram with $H$ at $R$,
+so $M$ is acute there and has its next side off pentagons.
+If $M$ has an obtuse corner at either $Q$ or $R$, that corner
+is adjacent to a triangle having neither side on a pentagon.
+The star is therefore $H$ and the other edge of $M$ there
+is on a pentagon. A parallelogram would have two $H$ ends,
+impossible by $D$ at its opposite acute corner. A trapezoid
+would have its short base on a pentagon and both ends $H$,
+so both legs are off pentagons, again impossible at $U$.
+Consequently $M$ is a triangle.
+
+If $QR$ is off pentagons, $Q$ must be $G$ with middle fold $w$:
+the sectors flanking $M,F'$ are both nonpentagonal.
+Likewise $R$ is $G$ with middle fold $p$ or $H$ with $p$ on
+$6|3$. Thus $p,w<X$. This contradicts
+$Z_3(\ell)=L(w,p)<L(X,X)=Z_3(X)$.
+Hence $F''$ is triangular and $QR$ meets a pentagon at a fold $a$.
+
+At the two endpoints of the remaining side of $F''$ we now have
+successive folds $(m,q,t)$ and $(a,p,t)$, respectively, in links of
+type $G$ or $H$. In $H$ split the $6$ with a flat intermediate
+corner. Cut away the two acute sectors about $t$. This gives convex
+quadrilaterals with the same four sides, with adjacent folds
+$m,q+\beta$ and $a,p+\beta$ where $\beta$ is the common base angle
+of the removed triangle. Even in the split case the quadrilateral is
+strict, since the flat corner gains $\beta$. Thus $a\ge m$ gives
+$p\le q$. The identities
+\[
+ Z_3(q)=L(r,w),\qquad Z_3(p)=L(r,\ell)
+\]
+then force $w\ge\ell$ by increase up to $90$ (and $\ell<62$).
+But at $Q$ the $G$ or $H$ link beginning with $a,w$ requires
+$w<\ell$ if $a\ge m$. Indeed $F(180-a,w)<1/2$ in the
+parallelogram notation, whereas for $m\le a\le80$ and
+$\ell\le w\le94$ the same function is at least $1/2$
+by the endpoint test, with equality at $(m,\ell)$.
+We have proved $8.12<a<m<y$.
+
+\smallskip
+\noindent\textbf{The opposite corner of $A$.}
+The side $WV'$ lies on a pentagon at fold $i>Y$ from $H$ at $V'$,
+and $WV$ lies on a face $N$ at fold $h<x$ from $C$ at $V$.
+At $W$ the possibilities are $C,E,G$ since $H$ would require
+$i<Y$. In $C$, $N$ has acute end $V$ and obtuse end $W$.
+It cannot be a parallelogram since it cannot also contain $U$.
+As a trapezoid it has short-base fold $\ell>X$ by $C$ at $W$.
+The far end of that base is thus also $C$ and the face on the
+base has two adjacent edges on pentagons at fold $m$.
+This is impossible for a triangle by $D$ or a long base by its
+remote obtuse ends. In $E$, $N$ is acute at both ends with
+neighboring sides on pentagons at $t>Y$ and $i>Y$. A triangle
+would again contradict $D$. A long base would have both upper ends
+$H$ and $t=i$, impossible since $F(180-i,h)<1/2$ in $E$
+for $i>Y$ while $F(180-t,h)=1/2$ in $C$.
+
+Thus $W$ has type $G$ with folds beginning $i,h$ and ending $e$.
+We have $e\ge y$. Otherwise this would require a triangle at $U$
+also containing $W$, opposite $U$ in $A$.
+The $H$ link at $V'$ determines both $i=i(r)$ and $K=K(r)$.
+They decrease with $r$. Define
+\[
+ r_0=X-7(\ell-X)/10,\quad i_0=i(r_0),\quad K_0=K(r_0),
+ \quad w_0=w(r_0,\ell),
+\]
+where $w(r,\ell)$ is given by the two folds $r,\ell$ at $U$.
+
+\smallskip
+\noindent\textbf{Two dot-product inequalities.}
+Put $b=\cos108,d=\sin108,s=\sin60$ and $z(B)=b/2-ds\cos B$.
+Use the three-sector dot product
+\[
+ H(B,C)=bZ_3(C)-ds\cos B(1+\cos C)/2+ds\sin B\sin C
+\]
+for the chain $5,3,3$. Let $H_C$ denote the derivative in the
+second variable with respect to radians. Set
+\begin{align*}
+ \Phi(B,C)&=H(B,C)/2-(s/d)\cos y\,[Z_3(C)-bH(B,C)]\\
+ &\qquad+s^2\sin y\,[\sin B(1+\cos C)/2+\cos B\sin C],\\
+ \Psi(B,C,D)&=H(B,C)-z(B)+(1-\cos D)[z(B)-H(B,C)/2]
+                +\sin D\,H_C(B,C).
+\end{align*}
+For rays $v_0,\ldots,v_3$ of the chain $5,3,3$ with folds $B,C$,
+extend it by one acute sector. Extending backwards at fold $y$
+gives $\Phi$ as the new endpoint dot product, and extending
+forwards at fold $D$ gives $\Psi$. For instance the new forward
+ray equals $(1+\cos D)v_3/2-\cos D\,v_2+\sin D(v_2\times v_3)$.
+At $W$ the actual backwards fold is $e\ge y$, so
+$\Phi(i,h)\le1/2$. Indeed the dot product increases up to the
+actual fold by convexity, since the ray to the opposite endpoint
+lies inside the angle at $v_0$. At $Q$ the link begins with
+$a,w,K$, giving $\Psi(a,w,K)=1/2$.
+Here $Q$ is $G$ by the preceding $H$ exclusion at $a<y$.
+
+The derivative checks below give
+\[
+        \Phi(i_0,h)>1/2,\qquad \Psi(m,w_0,K_0)<1/2 .
+\]
+Since $\Phi$ increases in its first argument, $i<i_0$, hence
+$r>r_0>28$. The preceding bound on $UV'$ now requires $m>9.9$
+since $r$ would otherwise be below $21.5$.
+We have $K<K_0<17$ and $30.9<w\le w_0<48$.
+The derivative checks give increase of $\Psi$ in its first two
+arguments. Moreover $\Psi(m,w_0,D)$ increases up to $D=K_0$,
+since the derivative there is positive and the sine coefficient
+$H_C(m,w_0)$ is positive. Consequently
+$1/2=\Psi(a,w,K)\le\Psi(m,w_0,K_0)<1/2$, as required.
+
+\smallskip
+\noindent\textbf{Derivative checks.}
+The file \texttt{cah\_check.py} bisects intervals until each
+strict sign is certified using interval Taylor coefficients.
+On $8\le m\le16$ the second derivative of $\Phi(i_0,h)$
+and the first derivative of $\Psi(m,w_0,K_0)$ are positive.
+At $m=y$ both functions equal $1/2$: then
+$\ell=r_0=w_0=X$, $h=x$, $i_0=Y$, $K_0=0$. These are the two
+orientations of the reference link $C$ with one flat intermediate
+corner splitting its $6$. The first derivative of $\Phi(i_0,h)$
+there vanishes. Indeed $i'(X)=0$ by differentiating the upper-link
+identity $F(i,r)=1/2$, and varying $h$ moves $v_3$ perpendicular
+to the plane of $v_2,v_3$ which contains the other endpoint
+at the flat corner. This proves the two strict inequalities
+for $m<y$.
+
+The remaining checks are $\Phi_B>0$ on $[37,65]\times[16,22]$,
+$w_r<0$ for $28\le r\le42,41\le\ell\le62,r+\ell\ge83$,
+and $\Psi_B,\Psi_C>0$ on $[8,16]\times[30,48]\times[0,17]$.
+The lower bound $r+\ell\ge83$ follows from $r\ge r_0$.
+The sign $\Psi_D(m,w_0,K_0)>0$ is checked on $[9.9,16]$.
+\end{proof}
+\end{document}

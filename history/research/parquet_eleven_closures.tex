@@ -1,0 +1,90 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=.91in]{geometry}
+\usepackage{booktabs,tikz,hyperref}
+\hypersetup{colorlinks=true,citecolor=black,urlcolor=blue!55!black}
+\newcommand{\dg}{^{\circ}}
+\newcommand{\A}{\alpha}
+\title[Parquet polyhedra containing \((6,12^{10})\)]{Parquet polyhedra containing a face of type \((6,12^{10})\)\\
+The side lengths and the last belt}
+\date{}
+\begin{document}
+\maketitle
+\noindent\textbf{Theorem.} The trivalent \((5,5)\) belt admits a convex first-layer patch with a parquet base. It occurs in no closed convex parquet polyhedron. There are exactly eight closed types containing a face of type \((6,12^{10})\). Type means the face incidences together with the corresponding corner angles, as in Pryakhin \cite{P}.
+
+\section{Solving the lengths}
+A label \(n\) denotes \(\A_n=\pi-2\pi/n\). Number the marked eleven-gon's vertices from its sole \(120\dg\) corner. In the \((5,5)\) belt the two other sectors there are \(108\dg\) each. The other ten vertices have a \(90\dg\) and a \(108\dg\) sector. The trivalent panel screen matches the two adjoining face words at each shared spoke, using the dihedral determined at the seed vertex and testing the link at its far end. Of \(1{,}900{,}125\) assignments up to reflection, only equiangular pentagons on the six even edges and rectangles on the five odd edges remain.
+
+Assign one positive unknown to each undirected edge of the patch. For a face with consecutive side lengths \(x_i\) and unit edge directions \(d_i\) in its own plane, impose \(\sum_i x_i d_i=0\). Successive directions turn by \(2\pi/n\) at a vertex labelled \(n\). This gives 24 real linear equations in 39 lengths for this patch. The coefficients are real algebraic numbers. By homogeneity a strictly positive solution can be scaled so that every length is at least one. The script solves this feasibility problem with exact comparisons.
+
+In particular, if a pentagon has seed edge \(b\) and incident spokes \(p,q\) at its left and right ends, its two sides from the spoke endpoints to the apex have respective lengths
+\[
+ q+\frac{b-p}{\varphi},\qquad p+\frac{b-q}{\varphi},
+ \qquad \varphi=\frac{1+\sqrt5}{2}.
+\]
+These follow by resolving the five directed edges in coordinates. Each rectangle requires equal spokes at the ends of its seed edge. A supported model takes every spoke of length one and the successive seed lengths
+\[
+  (1,2,1,1,1,1,1,1,1,2,1).
+\]
+Its six pentagons are regular. The certified base dissection uses 13 equilateral triangles and seven squares. All 12 facets of the patch strictly support all vertices outside the respective facet planes.
+
+\begin{center}
+\begin{minipage}[c]{.41\linewidth}\centering
+\begin{tikzpicture}[x=.60cm,y=.60cm,line join=round]
+\draw[draw=black!75,fill=gray!9,line width=.4pt] (0.0000,0.0000)--(1.0000,0.0000)--(2.7321,1.0000)--(3.2321,1.8660)--(3.2321,2.8660)--(2.7321,3.7321)--(1.8660,4.2321)--(0.8660,4.2321)--(0.0000,3.7321)--(-0.5000,2.8660)--(-0.5000,0.8660)--cycle;
+\draw[draw=black!75,fill=orange!32,line width=.4pt] (0.0000,0.0000)--(1.0000,0.0000)--(1.3090,-0.5352)--(0.5000,-0.8660)--(-0.3090,-0.5352)--cycle;
+\draw[draw=black!75,fill=cyan!17,line width=.4pt] (1.0000,0.0000)--(2.7321,1.0000)--(3.0411,0.4648)--(1.3090,-0.5352)--cycle;
+\draw[draw=black!75,fill=orange!32,line width=.4pt] (2.7321,1.0000)--(3.2321,1.8660)--(3.8501,1.8660)--(3.7321,1.0000)--(3.0411,0.4648)--cycle;
+\draw[draw=black!75,fill=cyan!17,line width=.4pt] (3.2321,1.8660)--(3.2321,2.8660)--(3.8501,2.8660)--(3.8501,1.8660)--cycle;
+\draw[draw=black!75,fill=orange!32,line width=.4pt] (3.2321,2.8660)--(2.7321,3.7321)--(3.0411,4.2673)--(3.7321,3.7321)--(3.8501,2.8660)--cycle;
+\draw[draw=black!75,fill=cyan!17,line width=.4pt] (2.7321,3.7321)--(1.8660,4.2321)--(2.1750,4.7673)--(3.0411,4.2673)--cycle;
+\draw[draw=black!75,fill=orange!32,line width=.4pt] (1.8660,4.2321)--(0.8660,4.2321)--(0.5570,4.7673)--(1.3660,5.0981)--(2.1750,4.7673)--cycle;
+\draw[draw=black!75,fill=cyan!17,line width=.4pt] (0.8660,4.2321)--(0.0000,3.7321)--(-0.3090,4.2673)--(0.5570,4.7673)--cycle;
+\draw[draw=black!75,fill=orange!32,line width=.4pt] (0.0000,3.7321)--(-0.5000,2.8660)--(-1.1180,2.8660)--(-1.0000,3.7321)--(-0.3090,4.2673)--cycle;
+\draw[draw=black!75,fill=cyan!17,line width=.4pt] (-0.5000,2.8660)--(-0.5000,0.8660)--(-1.1180,0.8660)--(-1.1180,2.8660)--cycle;
+\draw[draw=black!75,fill=orange!32,line width=.4pt] (-0.5000,0.8660)--(0.0000,0.0000)--(-0.3090,-0.5352)--(-1.0000,0.0000)--(-1.1180,0.8660)--cycle;
+\fill (3.7321,1.0000) circle (1.2pt) node[right,font=\small] {$P$};
+\end{tikzpicture}
+\end{minipage}\hspace{.02\linewidth}%
+\begin{minipage}[c]{.44\linewidth}\small
+Projection of the positive-length witness onto the base plane. The outer apex \(P\) belongs to a pentagon flanked by two rectangles. Its vertex link supplies the obstruction for every choice of lengths.
+\end{minipage}
+\end{center}
+
+\newpage
+\section{Why the pentagon apex cannot close}
+At the far end of a pentagon--rectangle spoke the two incident sectors are again \(108\dg,90\dg\), with the same dihedral as at the base. Thus the angular gap between their other rays is again \(150\dg\). The remaining sectors must total less than \(162\dg\) by positive defect. A chain of two distinct faces must have total strictly greater than its end-ray distance. No pair of allowed angles has sum strictly between \(150\dg\) and \(162\dg\). Therefore a single upper facet supplies the \(150\dg\) angle.
+
+Use a pentagon flanked by rectangles at both ends. The dihedral cosine on each edge from a spoke end to its outer apex is now fixed by its trihedral link:
+\[
+ x=\frac{\cos\A_4-\cos\A_5\cos\A_{12}}{\sin\A_5\sin\A_{12}}.
+\]
+At the apex, the labels \(a,b\) in the flanking facets each neighbour a \(12\) in an allowed face word, so each lies in \(\{3,4,6,12\}\). In spherical link order let \(u,v\) bound the pentagon sector, and \(w,z\) the next rays beyond \(u,v\) respectively. The gap \(g=\angle(w,z)\) must be spanned by any further sectors. The table gives certified open bounds in degrees for all pairs with positive remaining angle. Write \(B=360\dg-\A_a-108\dg-\A_b\).
+\begin{center}
+\begin{tabular}{@{}lrr@{\qquad}lrr@{}}\toprule
+\((a,b)\)&\(B\)&\(g\)&\((a,b)\)&\(B\)&\(g\)\\\midrule
+\((3,3)\)&132&\((87,88)\)&\((4,4)\)&72&\((38,39)\)\\
+\((3,4)\)&102&\((65,66)\)&\((4,6)\)&42&\((19,20)\)\\
+\((3,6)\)&72&\((48,49)\)&\((4,12)\)&12&\((31,32)\)\\
+\((3,12)\)&42&\((42,43)\)&\((6,6)\)&12&\((13,14)\)\\\bottomrule
+\end{tabular}
+\end{center}
+For example, these bounds follow by placing \(u=(1,0,0)\), \(v=(c_5,s_5,0)\), where \(c_j=\cos\A_j\), \(s_j=\sin\A_j\), and \(y=\sqrt{1-x^2}\). Then
+\[
+ w=(c_a,s_ax,s_ay),\qquad z=(c_5c_b+s_5s_bx,\ s_5c_b-c_5s_bx,\ s_by).
+\]
+No gap is zero or a single admissible sector below its budget. Only \((3,3)\) leaves room for two sectors, necessarily \(60\dg,60\dg\).
+
+Let \(k\) be their intervening ray. In the proposed convex spherical polygon \(u,v,z,k,w\), the diagonal \(wz\) splits the angle at \(w\) into \(A=\angle uwz\) and \(D=\angle zwk\). With \(G=w\cdot z=(5\sqrt5-11)/4\), \(U=u\cdot z=(1-\sqrt5)/2\) and \(h=\sin60\dg\sqrt{1-G^2}>0\), the spherical cosine law gives
+\[
+ h(\cos A+\cos D)=(U-G/2)+(1-G)/2=(15-7\sqrt5)/4<0 .
+\]
+Consequently \(A+D>180\dg\) (in fact between \(194\dg\) and \(195\dg\)). This contradicts convexity of the vertex link.
+
+\smallskip
+\noindent\textit{Complete count.}
+The \((4,4)\) belt gives the right prism. Its rectangular layer has a translated mixed rim, which must close by the \(12\)--\(6\) rim obstruction. The \((3,3,3)\) belt gives seven types, each with a unique eleven-gon. The \((3,4,3)\) and \((3,5,3)\) belts give none. Every seed corner has angle at least \(120\dg\), excluding degree five there by positive defect. The prism has two eleven-gons and is distinct from all seven types.
+
+\begin{thebibliography}{1}
+\bibitem{P} Yu.~A. Pryakhin, \emph{Convex polyhedra with faces having equal angles or constructed of these ones}, Zap. Nauchn. Sem. LOMI \textbf{45} (1974), 111--112, \href{https://www.mathnet.ru/eng/znsl2750}{Math-Net.Ru}.
+\end{thebibliography}
+\end{document}

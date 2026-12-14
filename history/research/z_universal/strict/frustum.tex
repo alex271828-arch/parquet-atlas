@@ -1,0 +1,117 @@
+\section*{The three trivalent tests at a pentagon}
+
+For every pentagon count, the stars $556$ and $536$ are impossible.
+A star $533$ forces exactly one type, the pentagonal frustum.
+
+\subsection*{Local facts}
+Use the notation of \emph{Eight pentagons force equality in pass $Z$},
+sections \emph{Local tools} and \emph{The trivalent stars $533$ and
+$536$}. Angles are in degrees. A mixed edge borders just one
+pentagon, and its fold is the angle between outward normals.
+Put
+\[
+ b=\cos108,\qquad d=\sin108,\qquad s=\sin60,\qquad
+ Y=\arccos\frac{1-b}{2ds},\qquad X=\arccos\frac{\sqrt5}{3}.
+\]
+Write $C=5363$, $D=5353$, $E=5533$, $H=5633$, $G=53333$.
+The appendix \emph{The short pentagon arguments} excludes $556$
+and two mixed folds at most $24.5$ meeting on a pentagon.
+Those arguments are local. In particular $533$ receives neither
+the tested fold $55.751\ldots$ nor a small fold.
+
+At $D$ the folds alternate $a,D(a)$, with $D$ a decreasing
+involution fixing $Y$. A mixed edge at $a>Y$ cannot have two
+$D$ ends. Its other face has acute ends and both flanks on
+pentagons at $D(a)<Y$. A trapezoid would have an obtuse corner
+on each flank, requiring a mixed fold at least $Y$. For a triangle
+the two flanks meet at $553$ or $D$, neither admitting two equal
+mixed folds below $Y$.
+
+\subsection*{The $533$ cycle}
+Mark the mixed edges at $180-Y>142$. They can end only at $533$
+or $D$. Indeed the mixed folds at $E$ are below $56$, at $C,H,G$
+below $94$, and at every remaining star except $D,533$ below
+$115$. At either possible end there are exactly two marked edges.
+Thus every component is a cycle. Its turns are $72$ at $533$
+and less than $14$ at $D$, the latter by the formula
+\[
+ 180-\arccos\bigl(b/2-ds\cos D(180-Y)\bigr)=12.66\ldots .
+\]
+The total turn is at least $360$. Indeed on projection onto a
+uniformly random line its quotient by $180$ equals the expected
+number of sign changes, at least two. No two $D$ are consecutive.
+Four or fewer $533$ corners would therefore give total turn at
+most $4(72+14)<360$.
+
+With $j_v$ pentagons at $v$, write its defect as $12j_v+60k_v$.
+The star list gives $k_v\ge0$ and summation gives
+$\sum_v k_v=12-p$. Each $533$ costs two units, so $p\le2$.
+At $533$ the cycle stays on one pentagon and at $D$ it switches
+pentagons. A switch would require a second switch between the
+same two pentagons. This contradicts convexity, since at $D$
+their intersection is just that vertex. Thus the cycle is the
+full boundary of one pentagon, with all five corners $533$.
+
+\newpage
+\subsection*{The five lateral faces}
+Each presents a triangle or the long base of a trapezoid.
+At each $533$ the edge between consecutive lateral faces has
+fold $X$ by the spherical cosine law. Each run of consecutive
+triangles has a common third vertex, since the lateral faces
+at a base corner share an edge there. If two distinct trapezoids
+flank a nonempty run, this vertex has two obtuse sectors and
+at least one acute sector. Hence it is $366$, whose $3|6$
+fold is $\arccos(1/3)\ne X$. A single trapezoid flanking a run
+of four triangles would have its two short-base ends identified.
+Five triangles close a pyramid without $Z$.
+
+Thus all five lateral faces are trapezoids. At the far end
+of every shared leg the two obtuse sectors meet at $X$.
+The only possibilities are $366$ and $566$, and $366$ has
+$6|6$ fold $\arccos(-1/3)\ne X$. At each $566$ the consecutive
+short bases belong to the same pentagon. This closes the map.
+Cutting a regular pentagonal pyramid of unit edges parallel to
+its base realizes the type.
+
+\subsection*{Exclusion of $536$}
+We can now assume $533$ absent. We detail why the argument
+\emph{Removing $536$} of the same paper uses no cost bound.
+At $536$ the folds on $5|6,5|3,3|6$ respectively are
+\[
+ \mu=\arccos\frac{-(1+b)}{2ds},\qquad
+ \nu=180-\mu,\qquad \tau=\arccos\frac{-1/4-b}{s^2}.
+\]
+Only $536,D$ receive the mixed fold $\mu=114.801\ldots$,
+since at $5333$ both mixed folds lie strictly in $(\nu,\mu)$.
+
+Suppose a $\mu$ edge joins $536$ to $D$. The opposite face
+has an obtuse and an acute end. Its next side at $D$ lies on
+a pentagon at $\delta=D(\mu)=8.370\ldots<Y$, so has acute
+ends. Thus this face is a trapezoid with long base at $\delta$
+and short base at $\tau=85.486\ldots$. The remaining leg must
+receive the same fold at both ends. The quadrilateral transfers
+in the cited section give the following complete possibilities.
+\[
+\begin{array}{c|ccc}
+\text{Short-base end}&C&3336&536\\
+\text{Leg fold}&(13,14)&(77,78)&\mu\\ \midrule
+\text{Long-base end}&C,H,G&E&D\\
+\text{Leg fold}&(51,60)&(111,112)&\mu
+\end{array}
+\]
+Here the $G$ transfer lies between those of $H$ and $C$.
+Only $\mu$ agrees. The pentagon along the long base therefore
+has successive folds $\mu,\delta,\mu$. Its two remaining edges
+both have fold $\nu$, impossible at their common corner.
+
+Indeed, at the far end of a mixed $\nu$ edge the next pentagon
+fold is either $\mu$ at $536$ or mixed below $20.3$ at
+$C,H,G,D$. This is precisely the local transfer bound in
+\emph{Removing $536$}. In particular $E$ is excluded by
+$\nu>56$, and $5333$ by its strict lower bound.
+
+It follows that every mixed $\mu$ edge joins two $536$ corners.
+Its two flanks have fold $\nu$. The last two pentagon sides
+cannot both be below $20.3$, so one has fold $\mu$. Its other
+end must again be $536$, forcing the last side to have fold
+$\nu$ next to $\nu$. This final contradiction excludes $536$.

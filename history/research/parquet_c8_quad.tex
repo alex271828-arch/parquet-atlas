@@ -1,0 +1,168 @@
+\subsection{The eight quadrivalent corners of an equiangular octagon}
+Write \(c_j=\cos((1-2/j)\pi)\), \(s_j=\sin((1-2/j)\pi)\).
+Put \(M=(3,4,3)\), \(D=(3,3,4)(4,3,3)\). Apart from
+\((3,3,3)^8\), the cyclic link table consists of the eight dihedral
+classes of tilings of the eight-cycle by \(M,D\). Their counts by
+number of \(D\)'s are \(1,1,3,2,1\). To verify admission, let
+\[
+ x_*=(1/2-\sqrt{1-c_8}-c_8/2)/(s_8s_3).
+\]
+The \(M\)-transfer fixes \(x_*\); the two mutually inverse transfers in
+\(D\) accept and return it. All transfers are on the open convex domain.
+\par
+Suppose some \(M\) occurs. Its fold transfer \(J\) is a decreasing
+involution; choose the side with basal angle at most the fixed angle.
+Write \(\pi-u,\pi-v\) for the ascending folds at an \(M,D\) end on
+this side. Thus \(0<u\le u_*\), \(0<v\le v_*\) by monotonicity of the
+transfer and of the incident ascending fold as a function of basal angle.
+Each incident panel with basal labels \(3,3\) is a triangle or a trapezoid
+\(Z\). A trapezoid leaves cosine \(-s_3\cos u<c_8\) across sectors
+\(6,4\), whereas the remaining available sum is at most \(135^\circ\).
+On a triangular panel between two \(M\)'s the apex gap has cosine
+\(1-2s_3^2\cos^2u<0\); at most one sector, of size at most
+\(108^\circ\), can complete the link. It must be \(5\). This pins
+the ascending cosine to \(-\sqrt{(1-c_5)/(2s_3^2)}\) and determines
+the basal fold there by the ascending-cosine formula.
+\par
+On a triangle between \(M,D\) the opposite middle facet has
+angle label \(6\) or \(3\) at the apex. For \(6\) the cosine is bounded
+above by
+\[
+ (s_3/2)(1-\cos v_*)+s_3\sin u_*\sin v_*<1/2;
+\]
+only a single \(60^\circ\) sector could fit the budget.
+For \(3\) the gap cosine is
+\[
+ -(s_3/2)\cos u(1+\cos v)+s_3\sin u\sin v.
+\]
+It increases strictly to \(c_8\) at the fixed fold. The remaining sum
+is at most \(135^\circ\), so equality is forced. These exact comparisons
+are checked by \texttt{parquet\_c8\_quad.py}. For a specified \(M\)
+its incoming fold thus belongs to a set of at most three elements:
+\(x_*\), the \(M,M\) pentagon pin, and its image under \(J\). Run the
+whole-word outer link test for every cyclic matching at these pins.
+Only two indexed assignments survive, both on the ring \(DDMDM\).
+Both die in three traversal nodes combined.
+\par
+For \(D^4\) let \(x,y\) denote the base fold cosines on the
+\(3,3\) panels and rectangles, respectively. At a rectangle end the
+exterior angle has cosine \(c_8c_3+s_8s_3x\), strictly between
+\(-s_3\) and \(c_8\). A middle face contributing \(6\) there would
+leave at most \(135^\circ\) free, so its contributions at the base and
+rectangle are both \(3\). Each middle face is a triangle or a \(Z\).
+On the intervening panel the ascending fold cosine is
+\(g=(s_8y-1/4)/(3/4)\).
+If a middle \(Z\) contributes \(6\) there, a basal \(Z\) requires
+\(1/4+3g/4=c_5\). A basal triangle with two such \(6\)'s would
+need coincident end rays, which the open interval of \(g\) excludes.
+With one \(6\) it requires \(3/4+9g^2/4=2-2c_k\),
+\(k=4,5\). The first two pins coincide at \(g=-\sqrt5/3\): there
+are 15 first layers up to symmetry, each with a previously classified
+marked \(Z\). At the other pin no exceptional station passes the local
+test. The certificate is \texttt{parquet-c8-quad-exceptional.json}.
+\par
+For triangular middle faces all rising lengths are equal. The four
+rectangle tops lie at equal height, and their outward fold cosines
+are bounded above by \(-y\): otherwise height would expose just that
+rectangle edge. At each basal triangle apex or basal trapezoid upper
+end the known angle sum is \(180^\circ\). Enumerate a single further
+sector or an ordered pair, matching folds and whole face words over
+the basal trapezoid top when present. The two adjacent rectangle tops
+now each have a known three-sector fan. Complete their links and match
+the labels and folds across all four horizontal edges simultaneously.
+\par
+For additional pruning, take an upper face across a slanted rim
+edge. Its endpoints have prescribed fans. A triangle forces both far
+neighbors onto its third vertex. A quadrilateral forces the far
+neighbors' fans to agree across its opposite edge. At a triangle
+station with two sectors above its apex, follow their common new
+edge. A triangular sector supplies one more neighbor at its far end
+via the adjacent rectangle corner. Require the two supplied chains
+to fit there, allowing their exterior faces to coincide when they
+can fill a three-face link. At a trapezoid station with a square or
+pentagon across the top, use their fixed turning angles to transport
+the neighboring planes one vertex further. These are necessary tests
+on the normals of individual facets; they make no assumption on
+nonprescribed side lengths. Each strict exclusion is checked over a
+closed interval of the normalized \(x\) domain with outward-rounded
+ball arithmetic. The record lists the rational endpoints of a
+partition for independent replay.
+In one narrow interval the only stations have triangular basal panels,
+two \(60^\circ\) additions at the apex \(H\), and two more at each
+rectangle end \(L\). At the far end \(W\) of the new central edge the
+two slant faces are triangles; the only completion has four
+\(60^\circ\) sectors and a pentagon. Consider the next pentagon
+corner \(P\). A trapezoid on \(LW\) would require a gap at most
+\(120^\circ\), while its cosine is less than \(-0.58\).
+Thus its face \(G\) is triangular. If the horizontal face \(K\)
+had a \(120^\circ\) corner at \(P\), the gap cosine would have
+to be \(1/2\) or \(1\), whereas it is between \(0.41\) and \(0.43\).
+Since both endpoints of its base have \(60^\circ\), \(K\) is a triangle.
+Its apex now receives \(K\), two triangular \(G\)'s and a pentagon
+from each side. Distinct pentagons exceed the angle budget; a
+common pentagon would leave exactly one \(60^\circ\) sector across
+the first three known faces, whose actual gap cosine is negative.
+The closed interval partition has 522 direct exclusions and eight
+boxes of denominator \(524288\) requiring exact treatment. In box
+9173, a single horizontal octagon gives a scalar equation with
+derivative bounded away from zero. In box 31306, a single hexagon
+at the triangle apex fixes its exterior gap. Exact whole-face
+extension rejects the two pins, visiting eight and three disks.
+In boxes 26916 through 26921 there is precisely one supported common
+direction at every station. Both a triangle station and a trapezoid
+station with a square on its short edge give the same direction:
+it is orthogonal to the basal edge and has scalar product \(1/2\)
+with the upper slanted ray. A double \(3,3\) split across a horizontal
+rectangle edge fails at the far end of the shared new edges. Thus
+at least one rectangle end receives a single \(6\), fixing the common
+gap everywhere to \(120^\circ\) and precluding any strict split.
+The admissible common root is isolated by the polynomial resultant
+in \texttt{parquet\_c8\_dimer\_square\_pin.py}. The four intervening
+panels then form a binary bracelet, of which there are six.
+
+\paragraph{The six bracelets at the common fold.}
+There is also a direct geometric completion rule. Normalize the
+common ascending length to one and let \(e=(1,0,0)\) point along a
+basal triangular or trapezoidal panel, with \(H\) its upper left
+vertex and \(L\) the adjacent rectangle end. Let \(u=L-H\) and let
+\(w\) be the unit outgoing ray at \(H\) orthogonal to \(e\).
+Reflection across the station bisector changes the sign of the
+first coordinate of a direction and is denoted by \(v\mapsto\bar v\).
+Each face across \(HL\) has two consecutive \(60^\circ\) angles.
+It is a triangle, or a trapezoid obtained by cutting an equilateral
+triangle parallel to \(HL\). Write \(\lambda\) for the length on the
+outgoing ray. At a triangular station the two slant faces share this
+edge; at a trapezoidal station their lengths agree because they are
+opposite sides of the upper rectangle. Thus the two faces are both
+triangles (\(\lambda=1\)) or both trapezoids (\(0<\lambda<1\)).
+For two trapezoids at a triangular station the gap between the
+remaining rays at their common far end has cosine
+\(u\cdot\bar u<-0.47<c_5\), too wide for two sectors already totalling
+\(240^\circ\). At a trapezoidal station a slant trapezoid and the
+upper rectangle would leave a gap with
+\(u\cdot e<-0.85<c_8\), whereas their remaining sum must be below
+\(150^\circ\), hence at most \(135^\circ\). Thus all eight slants
+are triangles.
+\par
+Put \(W=H+w\), \(p=w-u\), and \(r=(c_8,s_8,0)\). The upper face
+\(G\) across a rectangle edge has basal labels \(6,6\) and is either
+\(Z\) or \(C_6\). At \(W\) its outgoing ray is respectively \(r\)
+or \(r+p\), since \(r\cdot p=-1/2\). At a triangular station two
+hexagons would consume all curvature together with the two slant
+triangles. One hexagon and one trapezoid leave less than \(60^\circ\)
+for further sectors and would need \(r+p=\bar r\); the scalar product
+of these unit rays is between \(0.71\) and \(0.72\). For two trapezoids
+\(r\cdot\bar r=0\), so exactly one square-sector facet completes the
+link. At a trapezoidal station the upper rectangle supplies the ray
+\(e\). A hexagon would leave \(e\cdot(r+p)\) between \(0.15\) and
+\(0.16\); only one \(60^\circ\) sector could fit the remaining
+budget. A trapezoid gives \(e\cdot r=c_8\), so the only possibility
+is one octagon sector. These comparisons hold for the exact common
+fold by \texttt{parquet\_c8\_quad\_upper\_cap.py}.
+\par
+Every remaining rim corner therefore belongs to a single closing
+facet. These facets agree along each rim edge. A mixed bracelet would
+require a cap word containing both \(4\) and \(8\), absent from the
+face budget. On \(TTTT\) the unique cap is \(C_4\); on \(ZZZZ\)
+the unique cap is \(C_8\). The exact realizations confirm that both
+closed types occur.

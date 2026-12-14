@@ -1,0 +1,86 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\newtheorem{lemma}{Lemma}
+\newcommand{\dg}{^\circ}
+\title{The exceptional two-pentagon vertex}
+\date{}
+\begin{document}
+\ifdefined\startpage\setcounter{page}{\startpage}\fi
+\maketitle
+\begin{lemma}
+A convex polyhedron with eleven equiangular pentagons and all other
+faces equilateral triangles, rectangles or quadrilaterals with two
+$60\dg$ and two $120\dg$ corners cannot
+have a vertex of type $(108\dg,108\dg,60\dg)$.
+\end{lemma}
+\begin{proof}
+Write $P,T$ for $108\dg$ and $60\dg$ sectors, respectively.
+At a vertex with $j$ pentagons the defect in degrees is $12j+30k$
+for an integer $k\ge0$. Positivity gives this for $j\le2$, and
+for $j=3$ there is no room for any other sector.
+Summing gives $\sum k=2$. The proposed vertex uses this entire
+allowance. Every other vertex therefore has $k=0$ and lies on a pentagon.
+
+Mark the proposed $PPT$ vertex and every cyclic $PPTT$ vertex where
+the two $T$ sectors in the link span a spherical
+distance of $60\dg$. Trace the common $PP$ edge at each marked vertex.
+Its other endpoint has the same gap of $60\dg$ between the two
+outgoing pentagon rays by the common dihedral and the two equal
+pentagon angles. Thus it is marked as well, since the alternatives
+$PPP$ and $PP120$ would give $108\dg$ and $120\dg$, respectively. At each marked $PPTT$ vertex also trace the
+common $TT$ edge. The two consecutive $T$ sectors and their gap
+make a spherical equilateral triangle of side $60\dg$, so the
+dihedral is $\gamma=\arccos(1/3)$. The traced graph will have exactly one vertex of odd degree
+once we show that the other endpoint of this edge is again marked.
+
+At that endpoint the two incident sectors have sizes $60\dg$ or
+$120\dg$. No rectangle can occur, since one pentagon and two right
+angles would leave only $60\dg$. The following cases exhaust the
+possibilities by the spherical cosine law.
+
+\begin{itemize}
+\item Two $120\dg$ sectors span $60\dg$. Their complement has to
+be a single $108\dg$ angle, impossible.
+\item The pair $60\dg,120\dg$ spans $90\dg$, leaving $108\dg,60\dg$.
+One base angle of the first triangle and the smaller
+base angle of the second have respective values
+\[
+\arccos(-1/\sqrt3),\qquad
+\arccos(1/(2\sin108\dg))>\arccos(1/\sqrt3).
+\]
+Thus the link
+would fail convexity at one end of the diagonal.
+\item Two $60\dg$ sectors span $60\dg$. The complement $108\dg,120\dg$
+would have a base angle with cosine
+$(\cos120\dg-\cos108\dg\cos60\dg)/(\sin108\dg\sin60\dg)<-1/3$,
+impossible as the base angles there are at most
+$B=180\dg-\gamma$. The complement $PP$ gives a marked vertex.
+Only the case $PTTTT$ remains.
+\end{itemize}
+
+To finish, remove the spherical equilateral triangle from a
+putative $PTTTT$ link. The remaining convex quadrilateral $xyQR$ can
+be labelled so that $xy=xR=60\dg$ and
+$\{RQ,yQ\}=\{60\dg,108\dg\}$. Its angles at $x,y$ are at most
+$B=180\dg-\gamma$. Set $d=yR$, $s=\cos d$. The bound at $x$ gives
+$s\ge0$. The equal angles $t=\angle xyR=\angle xRy$ satisfy
+\[
+ \cos t\sin d=(1-s)/\sqrt3,\qquad t\ge B/2.
+\]
+Hence $\phi=\angle RyQ\le B-t<90\dg$. This rules out $RQ=108\dg$
+by the spherical cosine law, so $RQ=60\dg$ and $yQ=108\dg$.
+At $R$ the inequality $\angle yRQ\le180\dg-t$ gives
+$2s\le1+2\cos108\dg<1/2$. But
+\[
+ \cos\phi\sin d
+ =\frac{1/2-s\cos108\dg}{\sin108\dg}
+ <\frac{3+2s}{4\sqrt2}
+ <\frac{3+s}{3\sqrt3}
+ \le\cos(B-t)\sin d,
+\]
+contradicting $\phi\le B-t$. Here $-1/3<\cos108\dg<-1/4$,
+the middle inequality is linear and holds at $s=0,1/4$,
+and the last uses
+$\sin t\sin d=\sqrt{2(1-s)(1+2s)/3}\ge\sqrt{2/3}$.
+\end{proof}
+\end{document}

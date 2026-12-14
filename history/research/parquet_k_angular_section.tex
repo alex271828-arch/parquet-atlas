@@ -1,0 +1,150 @@
+\section{Completeness of the angular belt census}
+\label{sec:k-angular}
+Write \(\alpha_n=\pi-2\pi/n\). A link has a distinguished spherical
+side of length \(\alpha_f\) contributed by the seed. Its state lists the
+other sides in order along the complementary boundary path. Its two folds
+are the cosines of the interior angles at the endpoints of the
+distinguished side. This section analyzes compatibility of these folds
+along the six seed edges.
+
+\subsection{Finite cutoff for a priori unbounded constant faces}
+Every sector is at least \(60^\circ\), so strict positive defect
+bounds the degree by five. On this seed degree five is possible only
+at a right angle, with complementary state \((3,3,3,3)\). At a
+\(150^\circ\) eave every other sector is strictly less than
+\(150^\circ\), so all its labels are at most 11. Its only quadrivalent
+state is \(Q=(3,3,3)\).
+
+Suppose some sector on the seed has label \(n\ge24\), hence angle at
+least \(165^\circ\). It must occur at a right-angle or \(120^\circ\)
+corner, and must be part of a trivalent link there. It belongs to a
+constant word, since the residual mixed words use only labels at most
+12. The face therefore follows a seed edge to another vertex with sector
+\(n\), which forces it onto the \(4\)--\(4\) or \(6\)--\(6\) edge.
+At either endpoint of the former, the strict triangle inequality and
+strict defect leave only \(90^\circ\) for the third sector. On the latter
+they leave only \(60^\circ\). Accordingly the cosine of the fold on
+the edge leading towards the eave is
+\[
+              \cos\alpha_n
+ \qquad\text{or}\qquad
+              (4\cos\alpha_n+1)/3.
+\]
+Both are strictly smaller than \(\cos162^\circ\) for \(n\ge24\).
+At the eave one checks the spherical cosine law for its finite trivalent
+list and the lower endpoint of the four-link interval for \(Q\).
+All these cosines exceed \(\cos162^\circ\). This proves the cutoff 23
+on the marked seed and leaves all constant words available elsewhere.
+
+\subsection{Triangle and quadrilateral transfers}
+The angular census in \texttt{parquet\_k\_belts.py} first enumerates
+states meeting the strict defect and side inequalities. It requires a
+residual face word along every seed edge with the specified pair of
+angles and intersects the fold projections of its two endpoint states.
+A trivalent projection is a single cosine. For a strict spherical
+quadrilateral with a specified cyclic side list, either endpoint cosine
+\(x\) varies on an open interval and determines the other one,
+\(T(x)\). To compute the interval, cut along a diagonal. Its cosine
+is affine in \(x\); the strict triangle and endpoint-convexity
+conditions are linear inequalities in \(x\), given explicitly in
+\texttt{quad\_constraints}. The transfer is strictly decreasing:
+as the two vertices adjacent to the distinguished side move about its
+endpoints, the derivatives of their scalar product with respect to the
+two interior angles have the same strict sign. Their magnitudes are
+the absolute scalar triple products of the two vertices with the two
+endpoints respectively; strict convexity gives this common sign after
+accounting for the opposite senses of rotation. The scalar product is
+fixed by the intervening side. Reversing the state inverts the transfer.
+For the first single-edge screen the degree-five projection is enlarged
+to \((-1,1)\). The whole word admits just one reflection, reversing
+the sequence across its \(4\)--\(4\) and \(6\)--\(6\) edges.
+
+For an anchored chain, propagate the exact trivalent folds through
+successive quadrilaterals, checking open domains at every step. Join
+the two ends of each chain by equality of the propagated cosines.
+For the all-quadrivalent possibilities that pass the single-edge screen
+both eaves have state \(Q\) and the two crown corners have states
+\((3,m,3)\), \(m=3,4,5\). In the eave interval, the images under
+the three crown transfers are pairwise disjoint. Thus the crown states
+agree, and injectivity of the crown and eave transfers gives equal
+side folds \(x\) at the floor endpoints. Two different floor states
+(read inwards) give disjoint transfer values at each common \(x\);
+the code certifies this by subdividing their common closed interval
+and comparing monotone endpoint images. For identical floor states a
+strict interior witness also has to pass the eave and crown transfers.
+All 21 equal-state positive intervals found by the census pass this
+last check at their midpoint.
+
+\subsection{The pentagonal link at a right angle}
+For a degree-five floor link write the unit rays in the cyclic order
+\(u,w,m,z,v\), with \(uv=90^\circ\) and the other four successive
+distances \(60^\circ\). Here \(uv\) denotes spherical distance. Put
+\(u=(1,0,0)\), \(v=(0,1,0)\), and write \(x,y\) for the two
+fold cosines, with \(x\) on the side edge and \(y\) on the
+\(4\)--\(4\) floor edge. If \(p=1/2\) and \(q=\sqrt3/2\), then
+\[
+  w=(p,qx,q\sqrt{1-x^2}),\qquad
+  z=(qy,p,q\sqrt{1-y^2}).
+\]
+For fixed \(x\), split along \(vw\), of length \(d\). In the corner
+triangle \(uvw\) let \(\beta=\angle uvw\) and \(\gamma=\angle uwv\).
+Then
+\[
+   \cos d=qx,\quad \cos\beta=p/\sin d,\quad
+   \cos\gamma=-px/\sin d.
+\]
+The remaining quadrilateral with distinguished side \(vw\) has the other
+three sides \(60^\circ\). Its transfer \(T\) is therefore a decreasing
+involution on an explicit interval \((l,h)\). With \(t\) its endpoint
+cosine at \(v\), the necessary and sufficient joining conditions are
+\[
+       l<t<h,\qquad t>-\cos\beta,qquad T(t)>-\cos\gamma.
+\]
+Indeed these inequalities require the two joined angles to be strictly
+below \(\pi\); the two constituent spherical polygons occupy opposite
+sides of their common diagonal. The resulting floor cosine is
+\(y=\cos(\beta+\arccos t)\), strictly increasing on the surviving
+interval. The routine \texttt{floor\_five\_interval} evaluates its
+exact open endpoints, including cases where one constraint is
+redundant. When the four roof vertices include a trivalent anchor,
+this gives the full floor interval at each pentavalent endpoint for its
+fixed \(x\), and the code intersects the two floor projections. For a
+roof without an anchor the preceding symmetry gives equal side cosines
+on both sides. If both floor endpoints are pentavalent, \(x=0\)
+supplies a common strict witness in each of the three crown states.
+
+For the remaining case let just one of these two floor endpoints be
+pentavalent. Extend the spherical side \(uw\) past \(w\) by a further
+\(60^\circ\) to \(w'\); then \(w'=w-u\). The diagonal \(wz\) is
+strictly internal to \(\angle uwm\), so
+\[
+  \angle w'wz=\pi-\angle uwz
+   >\angle uwm-\angle uwz=\angle mwz.
+\]
+Since \(ww'=wm\), the spherical cosine law gives
+\[
+  G(x,y):=w'\cdot z
+  =pq(x-y)+q^2\sqrt{1-x^2}\sqrt{1-y^2}
+  <m\cdot z=1/2.
+\]
+On the opposite ordinary quadrilateral state \((6,3,3)\) the same
+two folds place the vertices adjacent to \(u,v\) at \(w',z\):
+their respective distances from \(u,v\) are \(120^\circ,60^\circ\).
+The middle side forces \(w'\cdot z=1/2\), contrary to strictness.
+For every other opposite state, interval subdivision of the full
+common side-fold domain, using the monotone bounds on \(y=T(x)\),
+certifies \(G(x,y)>1/2\). This excludes all single pentavalent floor
+endpoints for a roof without an anchor.
+
+Altogether the single-edge counts and full angular counts up to
+reflection are as follows. An anchored belt in the table has no
+degree-five vertex. All six surviving degree-five belts have both
+floor corners pentavalent.
+\begin{center}
+\begin{tabular}{lrr}
+ & Individual edges & All seed folds\\ \hline
+Anchored & 439 & 51\\
+All quadrivalent & 105 & 21\\
+Containing a degree-five vertex & 239 & 6
+\end{tabular}
+\end{center}

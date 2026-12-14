@@ -1,0 +1,83 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=.85in]{geometry}
+\usepackage{booktabs,microtype}
+\title{A forced fold in pattern \(4445\)}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+On the face budget \(T=3^3\), \(R=4^4\), \(P=5^5\), \(A=(3,6,3,6)\),
+and \(Z=(6,6,3,3)\), belt \(4445.25\) occurs in seven convex parquet
+polyhedron types up to reflection. Belts \(4445.26\) and \(4445.27\) occur
+in none. Here \(R\) may be any admissible rectangle. Throughout, the size
+and shape of each face may vary within its type.
+
+\section*{The common fold equation}
+The remaining whole-face assignments have the same three quadrivalent
+fans around the marked \(Z\), in order
+\[
+ (3,3,4),\qquad (4,3,3),\qquad (3,5,3).
+\]
+At the outer end shared by the last two of these fans, two triangles and
+a pentagon give three consecutive sectors of \(60^\circ,60^\circ,108^\circ\).
+Write \(x\) for the cosine of the interior dihedral on the short base of \(Z\).
+The preceding census confines every remaining assignment to
+\[
+ I=[-731/2048,-365/1024].
+\]
+The observed three sectors leave less than \(132^\circ\) to fill. At most
+two sectors can fit. Checking the spherical link on \(I\) allows just
+one sector of \(60^\circ\). In particular the first and last unit rays of
+the observed fan must have dot product \(G(x)=1/2\).
+
+The first three quadrivalent links transport the short-base fold to
+the two intervening spokes, so \(G\) depends only on \(x\).
+Outward-rounded differentiation on the whole of \(I\) gives
+\(4805/4096\leq G'(x)\leq4994/4096\). Exact substitution now gives the
+unique solution and, by the same transport, all four fold cosines
+in short-base, leg, long-base, leg order.
+\[
+ x=\frac{1-\sqrt5}{2\sqrt3},\qquad
+ \left(x,-\frac{\sqrt5}{3},-\frac{\sqrt5}{3},-\frac{\sqrt5}{3}\right).
+\]
+
+\section*{What happens at the degree-five corner}
+In \(4445.27\), word \texttt{400000540}, three successive rays in the
+proposed spherical link are at pairwise distances \(60^\circ,60^\circ,120^\circ\),
+with the third distance between the two end rays. The middle ray lies on
+the shorter great-circle arc joining the other two. The two adjacent faces
+are coplanar along the proposed edge. This excludes every closure of
+this assignment. Belt \(4445.26\) reverses this degree-five fan. Its end
+folds agree, so reversal gives the same obstruction for both remaining
+words, \texttt{400000504} and \texttt{400000514}.
+
+In \(4445.25\), word \texttt{400000510}, the degree-five link is strictly
+convex. The following are all terminal branches obtained by starting at
+the exposed edge whose endpoint sector lists are
+\((6,3)\) and \((3,3,3)\). At each subsequent step select the first edge
+with the fewest finite admissible continuations in the reverse boundary
+order used in the replay. Each step allows matching an already present facet.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Successive incident face types & Outcome at the next exposed edge\\
+\midrule
+\(Z,R\)     & Empty menu\\
+\(T,R,Z\)   & Empty menu\\
+\(T,R,T,Z\) & Empty menu\\
+\bottomrule
+\end{tabular}
+\end{center}
+This traversal visits eight partial surfaces. A second traversal visits
+21 and yields the same verdict. Both traversals recover the catalogued
+closure for the control word \texttt{400000513} at this same fold.
+Scanning the 6,182 catalogued types containing \(Z\) gives seven types
+with \(4445.25\), and none with either of the other two belts. All seven
+occur on earlier assignments of \(4445.25\). The last two candidate words
+of \(4445.271\) both require a neighboring \(Z\) of type
+\(4445.26/\texttt{400000514}\) at the degree-five corner. This excludes both,
+and the catalogue contains no earlier occurrence of \(4445.271\).
+Within pattern \(4445\), 27 angular belts and 71 whole-face assignments
+remain open.
+\end{document}

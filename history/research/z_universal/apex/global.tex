@@ -1,0 +1,273 @@
+\section*{The global argument}
+Mark all apices whose links are regular. This definition does not
+assume the theorem. The two local lemmas show that every unmarked
+apex has five triangular faces.
+
+\begin{lemma}
+No edge joins a marked and an unmarked apex. A triangular face
+with two marked apices has three.
+\end{lemma}
+\begin{proof}
+Suppose a marked apex $U$ has an unmarked neighbor $V$.
+Take either face $UVW$ on $UV$, necessarily a triangle.
+If $W$ is ordinary it is $G$, since both other faces along
+$WU,WV$ are nonpentagonal. Its crease $WU$ has fold $X$, so
+$WV$ is middle with fold below $19$. This is impossible at
+$V$ next to the fold $X$ on $UV$. Thus $W$ is an apex.
+If marked, it supplies a second $X$ at $V$, again impossible.
+Therefore $W$ is unmarked.
+
+Iterate around $U$. Its five neighbors are now all unmarked
+apices, with a triangle on each consecutive pair. At each
+neighbor the spoke to $U$ has fold $X$. Its two neighbors in
+the fold list, on the edges of the surrounding five-cycle,
+must lie strictly on opposite sides of $X$. Such alternation
+on an odd cycle is impossible.
+
+Finally, the third corner of a triangle with two marked apices
+cannot be ordinary. It would be $G$ with a middle fold equal
+to $X$. Hence it is an apex, necessarily marked.
+\end{proof}
+
+\head{Auxiliary lengths}
+Assign length two to each edge with two marked ends. On each
+trapezoid without an apex assign length zero to the short base
+if it meets another short base or a leg. Otherwise assign zero
+to both legs. Give every remaining edge length one.
+
+We explain consistency at the zero edges, since the old matching
+argument was stated with fewer apices. Its proof on pages 9 and 11
+is local to the trapezoids without apices. A short base facing a
+short base has both legs on pentagons. One facing a leg has a
+$B$ end, where the receiving trapezoid has short base on a pentagon.
+When a short base faces a pentagon, each leg has fold $X$ and
+faces a short base or a leg with the same obtuse end.
+A possible neighbor $A$ here is excluded below.
+
+For a short base on a triangle or a long base, both legs have
+fold $X$ by the $C,C$ calculation above. The page 9 argument
+forces each to meet a leg with the opposite obtuse end and
+with the same prescription. Its only extra vertices tested
+are ends of sides on pentagons, hence ordinary. For precision,
+the neighbor across the leg is acute at its upper end, with
+a pentagon edge at $y$. If also acute at the lower end, it is
+a triangle or presents a long base. At that end $E$ or $G$
+would either give a second pentagon flank below $Y$, impossible
+by $D$ or $B$, or put the original long base on a pentagon
+and the next crease below $19$ by $G$. In the latter case the
+neighbor must be a triangle since its first flank is at $y$.
+Its tip cannot have consecutive folds $y$ and less than $19$
+on the pentagon side and a nonpentagonal side, by $C,E,G$.
+Thus the neighbor is obtuse at the lower end, with star $C$.
+Its short base cannot face a leg since that would give two
+$X$ folds on this obtuse sector. Hence it too selects the leg.
+
+Here a trapezoid with apices can present only its short base
+to an ordinary trapezoid. It can do so only against a long
+base and both keep that side. As for $A$, Lemma~\ref{A}
+excludes the $C,C$ case. In the $B,B$ case both edges away
+from the apex border pentagons. In the $B,C$ case the only
+available side has fold at most $x$ and cannot receive a
+selected leg, whose fold is $X$. No $A$ can face a short base.
+This verifies the local argument in the present setting.
+Selected edges are never consecutive at a vertex and never
+border a pentagon. At valence at most four this allows at most
+one, since every ordinary vertex touches a pentagon. At $G$
+only legs with fold $X$ could be selected, and there is at most
+one by the outer-crease estimate. The zero edges form a matching.
+
+\head{Existence of the limit}
+The face equations close in the original directions. A triangle
+has all edges one or all edges two by the lemma. The $P$ and $A$
+edges are all one. Each trapezoid at marked apices has long base
+two and three unit sides. An ordinary trapezoid becomes a unit
+triangle or a segment. These are exactly the relations for an
+isosceles trapezoid with base angles $60$.
+
+Interpolate linearly from the given lengths to the auxiliary
+ones, keeping all oriented unit directions fixed. Every cycle
+closes since the facial cycles generate the cycle space of the
+sphere. This gives positions for all vertices. To see convexity,
+fix a linear functional and an old vertex outside its maximizing
+face. There is a strictly increasing edge path to that face, by
+the tangent cone criterion at each step. The path remains strictly
+increasing before the limit. At the limit the only extra maximizing
+vertices are joined to the old maximizing face by paths of zero
+edges and so coincide with its points. Thus for every direction the
+exposed face of the new convex hull is exactly the image of the old
+one. In particular there are no extra facets.
+
+If $u>0$, all rays at each apex persist with positive lengths
+and span three-space. Each such apex remains a vertex, and no
+other old vertex is identified with it, by the path argument
+applied to a functional uniquely maximized there. Its link is
+unchanged. If $u=0$ the theorem is vacuous and the limit is still
+three-dimensional since the twelve surviving pentagons have
+distinct outward normals. Denote the limit by $Q_0$.
+
+\head{The cuts}
+Let $n$ be the number of marked apices. At each, mark a point
+one unit out on every incident edge of $Q_0$. They are the corners
+of a regular pentagon. On a doubled edge the two marks are the
+same midpoint. The portion of the tangent cone up to this plane
+is the unit pentagonal pyramid. It is entirely in $Q_0$ by
+convexity, so the cut removes exactly this pyramid.
+
+Every vertex except the tip is on the retained side, since the
+pyramid has no other extreme points besides its base corners.
+Every other cut's base corners are also retained. They are
+ordinary vertices or midpoints of doubled edges, and on an edge
+incident to the current tip the midpoint lies in the current
+cut. Thus the cuts are compatible and the removed interiors
+are disjoint. An original pentagon is retained. Its plane cannot
+equal a cut plane, for then $Q_0$ would be just that pyramid,
+inconsistent with $p+u=12$ and preservation of the pentagons
+and apices. Hence the result has dimension three. The cuts give
+distinct new facets, since each tip is strictly on the retained
+side of every other cut plane.
+
+The effect on the other faces of $Q_0$ can now be read off.
+\[
+\begin{array}{ll}
+\toprule
+\text{Face before cutting} &\text{Part remaining}\\
+\midrule
+\text{Unit triangle with a marked tip}&\text{Opposite edge}\\
+\text{Unit triangle without a marked tip}&\text{Same triangle}\\
+\text{Triangle of side two}&\text{Unit medial triangle}\\
+A&\text{Unit triangle opposite its marked corner}\\
+Z\text{ with two marked ends}&\text{Unit triangle on its short base}\\
+P&\text{Same regular pentagon}\\
+\bottomrule
+\end{array}
+\]
+For the row concerning $Z$ the third vertex is the midpoint of
+the long base. Every surviving facet is a maximal face of its
+supporting plane. No subdivision into coplanar pieces is needed.
+
+\head{Proof of apex rigidity}
+Write $p',u'$ for the counts after cutting. Every unmarked
+apex and its five incident triangles survive unchanged, by
+the preceding lemma. We have
+\[
+ p'=p+n,\qquad u'\ge u-n,\qquad
+ 12=p+u\le p'+u'\le12
+\]
+by the same defect identity. In particular no other apices arise.
+
+If some unmarked apex survives we have a convex regular-faced
+polyhedron with $p'>0$, $u'>0$, $p'+u'=12$ and only triangles
+and pentagons. A vertex-transitive solid is impossible since both
+a pentagon and a vertex off all pentagons occur. The
+Johnson--Zalgaller classification \cite{Johnson,Zalgaller} leaves
+precisely $J_{58},J_{59},J_{60},J_{61}$. For reproducibility, here
+is the whole inspection of the Johnson solids with only triangles
+and pentagons and at least one pentagon, using the face cycles
+in \cite{McCooey}.
+\[
+\begin{array}{c|rrrrrrrrrrr}
+J &2&11&34&48&58&59&60&61&62&63&64\\
+\midrule
+p'&1&1&12&12&11&10&10&9&2&3&3\\
+u'&1&6&0&0&1&2&2&3&2&0&0
+\end{array}
+\]
+The four possibilities are the dodecahedron augmented on one,
+two or three faces. In each, the indicated apices are exactly
+the tips of the regular pentagonal pyramids. Thus the surviving
+apex was regular in its original link and would have been marked,
+a contradiction. This proves the theorem. \hfill$\square$
+
+\begin{corollary}
+Under the hypotheses of apex rigidity, the cuts reduce $Q_0$ to
+a unit dodecahedron, icosidodecahedron, pentagonal orthobirotunda
+$J_{34}$ or gyroelongated pentagonal birotunda $J_{48}$.
+\end{corollary}
+\begin{proof}
+All apices are marked, so $p'=12$. The only other possibility
+in the classification is the snub dodecahedron, with exactly
+one pentagon at each vertex. If there is a cut, each of its base
+corners belongs to two pentagons at least. A midpoint belongs to
+two cuts, and an ordinary vertex already belongs to an original
+pentagon. If there is no cut, at least one edge collapses since
+a trapezoid was present. Its endpoints lie on distinct surviving
+pentagons, since the vertices of any one pentagon stay distinct.
+Again two pentagons meet.
+\end{proof}
+
+The new pentagons share no edge. A cut side through the relative
+interior of an old facet cannot coincide with a second such side,
+as is seen from the three triangle cuts in a doubled triangle and
+the two cuts of a trapezoid. For an old unit edge to be shared,
+both incident unit triangles would have to disappear. At either
+end their two outside spokes are nonpentagonal and carry $X$.
+The only possible star is $G$ with both outer folds $X$, contrary
+to the outer-crease estimate. This is a necessary reduction.
+It leaves the separate problem of which inverse operations admit
+positive lengths.
+
+\section*{Checking the local inequalities}
+In the interval calculations take consecutive rays
+$r_0,\ldots,r_4$, with sectors $a,60,60,60,60$ and folds $l,q$
+at $r_1,r_2$. Set $s=\sin60$, $v=\cos60$. Choose
+\[
+\begin{aligned}
+r_1&=(1,0,0),& r_2&=(v,s,0),\\
+r_0&=(\cos a,-\sin a\cos l,\sin a\sin l),&
+r_3&=(v^2-s^2\cos q,vs(1+\cos q),s\sin q).
+\end{aligned}
+\]
+With $h=r_0\cdot r_3$ the last ray is
+\[
+ r_4=\frac{v(r_0+r_3)}{1+h}
+ -\frac{\sqrt{(1-v^2)^2-(h-v^2)^2}}{1-h^2}(r_3\times r_0).
+\]
+Indeed both required dot products equal $v$, and the oriented
+triple products select this sign by convexity. Consecutive ray
+triples give the remaining folds by the cosine law. The function
+\texttt{link} returns their cosines in order at $r_0,r_3,r_4$.
+For example, the final trapezoid test feeds it $X,d$ with $a=60$
+and $y,d$ with $a=108$. The outputs used are respectively
+$(\cos c,\cos b)$ in positions two and three, and $\cos t$ in
+position two.
+
+For the quadrilateral transfer let $z=z(m)$ and put
+\[
+ L(g,h)=\arccos\frac{\cos h-z\cos g}{\sin g\sqrt{1-z^2}},
+ \qquad
+ (i,j,k_1,k_2)=\big(L(60,108),L(108,60),L(60,120),L(120,60)\big).
+\]
+These are angles at the ends of the diagonal of cosine $z$.
+Splitting the two quadrilaterals gives
+\[
+\begin{aligned}
+ \ell&=180-i-k_2,&t&=180-j-k_1,&\cos h_0&=\frac{-1/4-z}{3/4},\\
+ k(m)&=180-i-k_1,& D(m)&=180-i-j.
+\end{aligned}
+\]
+These formulas identify the entries of \texttt{transfer} used by
+Lemma~\ref{A}. To compute $D(t)$ the transfer is evaluated again
+with input $\cos t$.
+
+The scripts \texttt{a\_check.py} and \texttt{z\_check.py} use
+Arb balls at 80-bit precision. A strict comparison must hold
+on the whole input interval. An undecided interval is bisected,
+and failure to certify a subinterval is an error. In the $C,C$
+calculation at $W$ the pentagon input is $D(t)$ after the
+transfer at $J$. This also corrects the input formerly used by
+the companion verifier in \texttt{testC}. The corrected check
+retains the same $9.95$ bound. The script
+\texttt{classification.py} counts faces and stars in the 92
+Johnson maps independently of the angle calculations.
+
+\begin{thebibliography}{4}
+\bibitem{contraction} Project notes, \emph{The contraction theorem
+for pass $Z$, eleven and twelve pentagons}, pp.~5--14, 19, 22.
+\newline\texttt{pass-z-contraction-theorem.pdf}.
+\bibitem{Johnson} N.~W. Johnson, \emph{Convex polyhedra with regular
+faces}, Canad. J. Math. \textbf{18} (1966), 169--200.
+\bibitem{Zalgaller} V.~A. Zalgaller, \emph{Convex polyhedra with
+regular faces}, Zap. Nauchn. Sem. LOMI \textbf{2} (1967), 1--221.
+\bibitem{McCooey} D.~McCooey, \href{https://www.dmccooey.com/polyhedra/java/Johnson.html}{\emph{Johnson solids}},
+face cycles on pages 1--5.
+\end{thebibliography}

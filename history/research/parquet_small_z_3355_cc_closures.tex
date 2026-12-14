@@ -1,0 +1,56 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=.83in]{geometry}
+\usepackage{booktabs,microtype}
+\newcommand{\wing}{\texttt{85150000}}
+\title{The double \wing\ marking of belt \(3355.22\)}
+\date{}
+\begin{document}
+\maketitle
+\noindent No convex parquet polyhedron on the reduced face budget carries the word \wing{} on both marked trapezoids of belt \(3355.22\). The allowed faces are triangles, rectangles, equiangular pentagons, the parallelogram of type \((3,6,3,6)\), and the trapezoid of type \((6,6,3,3)\). The equivalence includes reflection and exchange of the two marked trapezoids. Of the three pairings, this settles \(CC\). The other two are \(AA\) and \(AC\), with \(A=\texttt{85050000}\) and \(C=\wing\) denoting wing words.
+
+\section*{The eighteen branches}
+The earlier boundary-identification test gives an embedded 14-face disk for the two whole first layers. The previously certified incidence bounds allow at most 42 new interior vertices and 74 complementary faces. To fill a hole, choose a directed boundary edge and add the unique face that would cover it in a given completion. Enumerate its entire angle word and the cyclically ordered contacts with the boundary. The gaps become smaller disk problems. The earlier sweep left eighteen five-face prefixes at its node cutoff. Each of the eighteen now has a full-bound exhaustion record.
+
+The table counts terminal marked disk orbits after geometric and symmetry tests, using one exhaustive record per branch. In the last large subtree of \texttt{017}, forward and reverse traversals of the same ordered tree met at an identical labeled cap. That cap determines its entire growth path, so the two traversals together cover the subtree. Vertex labels introduced by different peel orders are identified. Both previously finished branches reproduced their archived cap files exactly. The first gave no cap and the second gave two caps, each with impossible length equations. They are omitted from the table. The least cap among the four symmetries of the double marking represents its orbit. A noncanonical reading discarded in this step can still have a canonical reading in another branch.
+
+\begin{center}
+\begin{tabular}{@{}crr@{\qquad}crr@{}}
+\toprule
+Branch & Disks & Positive lengths & Branch & Disks & Positive lengths\\
+\midrule
+\texttt{000} & 25 & 25 & \texttt{010} & 187 & 141 \\
+\texttt{002} & 0 & 0 & \texttt{012} & 0 & 0 \\
+\texttt{003} & 0 & 0 & \texttt{013} & 156 & 156 \\
+\texttt{004} & 0 & 0 & \texttt{014} & 0 & 0 \\
+\texttt{005} & 0 & 0 & \texttt{015} & 0 & 0 \\
+\texttt{006} & 0 & 0 & \texttt{016} & 0 & 0 \\
+\texttt{007} & 171 & 135 & \texttt{017} & 27,067 & 27,023 \\
+\texttt{008} & 1 & 0 & \texttt{018} & 0 & 0 \\
+\texttt{009} & 188 & 147 & \texttt{019} & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The exhaustive records contain 27,795 marked disks. Exactly 168 fail the shared-length equations and 27,627 admit a positive solution. Forgetting the marking gives 27,624 distinct positive angle-labelled maps. All have geometric exclusion certificates. An independent search through all 6,182 registered types also found none containing the seed, allowing both orientations.
+
+\newpage
+\section*{An obstruction on one shared edge}
+Three branches, \texttt{005}, \texttt{006} and \texttt{014}, force a second angular belt, \(4444.338\), on the outside of the seed in their last two remaining patches. In each case the same physical edge occurs as a spoke of both belts. Write \(h=-n_1\cdot n_2\) for its interior dihedral cosine, where \(n_1,n_2\) are outward unit facet normals. The full range of the \wing{} marking on the first belt gives
+\[
+ -0.972797\le h\le -0.745354.
+\]
+On the second belt its two possible words give the respective enclosing intervals
+\[
+\begin{array}{ll}
+ \texttt{05850000} & [-0.738272,-0.078642],\\
+ \texttt{15850000} & [-0.657983,-0.655621].
+\end{array}
+\]
+The rational number \(-37/50\) separates the first interval from both alternatives. These bounds use all surviving closed parameter boxes and both readings of the second belt. Deleting the six prefixes and replaying the three branches leaves no terminal disk in any of them. The same argument at a different edge excludes two distal patches of \texttt{017}. There \(4444.336\) and its two possible words give \(h\ge-0.788808\), while the seed gives \(h\le-0.794583\). A third 26-face patch of \texttt{017} does admit a spatial embedding with all its faces strictly supporting. Its exclusion requires information from beyond that patch.
+
+\section*{Why positive lengths can still fail}
+Many combinatorially different disks prescribe the same intrinsic surface. Whenever a certified metric assigns a unit \(60^\circ\)-\(120^\circ\) rhombus, its short diagonal subdivides it into equilateral triangles. Paired trapezoids with the certified side lengths can likewise form an intrinsic regular hexagon. These changes of subdivision preserve distances across the entire surface. Alexandrov uniqueness makes one certified convex realization of that metric decisive. For large groups its maximal facets are triangles, or have at most four vertices. The marked pentagons would have to be maximal facets. In the verdict ledger, 27,500 of the positive maps are excluded by 42 such shared convex metrics. The largest one accounts for 10,490 maps.
+
+This test also applies when the length equations have several positive solutions. Suppose one such solution gives a convex realization with the required facets. Keep its directed unit edge vectors and assign the lengths of any other positive solution. Each face closes, and the directed edges integrate to vertex positions because the surface is a sphere. For the outward normal of a given facet, each vertex outside it has a strictly ascending edge path to that facet, by convexity. Rescaling edges positively preserves these strict inequalities. The reconstructed faces therefore have parallel supporting planes with the same strict face incidences. An incompatible intrinsic metric excludes the entire angle-labelled type.
+
+Another 51 maps admit individually certified positive metrics incompatible with their proposed facets. The remaining 73 maps have earlier exclusions by intrinsic metric, symmetry, Gram or spatial-fold tests. The companion branch and verdict archives record the five-face prefixes, the cap words, the canonical identifiers, and the evidence used for each exclusion.
+\end{document}

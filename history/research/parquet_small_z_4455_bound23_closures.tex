@@ -1,0 +1,77 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=0.88in]{geometry}
+\usepackage{booktabs,microtype,tikz}
+\definecolor{ridge}{HTML}{21696F}
+\definecolor{seam}{HTML}{B44820}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\title{Pass $Z$\\Closures of word \texttt{0000553001} on belt $4455.120$}
+\date{10 December 2026}
+\begin{document}
+\maketitle
+\textbf{Result.} Exactly ten convex parquet polyhedron types up to reflection
+contain this marking. All ten already occur in the pass~5 catalogue.
+The word occurs on 18 physical faces, each with a simple twelve-edge rim.
+No rim identification yields a closure.
+
+\begin{center}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Interior vertices of the complementary disk & 10 & 11 & 12 & 13 & 14 & 15 & 16\\
+Distinct closed types                       &  1 &  1 &  1 &  3 &  1 &  2 &  1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Simple rim.} The remaining angular defect permits at most
+23 interior vertices in a disk belonging to an additional type. The
+complete disk search visited 1,579 nodes. Its two closed angular maps
+survive positive shared lengths and the Gram test.
+The first has six interior vertices and 28 faces. A certified convex
+realization of a positive intrinsic metric has four noncoplanar vertices
+in the prescribed pentagon. Positive-length transfer for a
+realizable closed angle map and uniqueness of the convex intrinsic
+realization exclude the entire candidate.
+
+The second angular map has eleven interior vertices and 35 faces. Its
+only extra edges are the five dashed diagonals below. Removing them joins
+five disjoint pairs of equilateral triangles into five $60^\circ$--$120^\circ$
+rhombi. The resulting angle-labelled map is the known 30-face type
+\texttt{c5d5a0a635e6}.
+
+\begin{center}
+\begin{minipage}[c]{0.3\linewidth}
+\centering
+\begin{tikzpicture}[scale=1.05,rotate=18,line join=round]
+  \foreach \i/\shade in {0/16,1/27,2/39,3/30,4/21}{
+    \pgfmathsetmacro{\start}{72*\i}
+    \pgfmathsetmacro{\middle}{72*\i+36}
+    \pgfmathsetmacro{\finish}{72*\i+72}
+    \draw[draw=ridge,fill=ridge!\shade,line width=.75pt]
+      (0,0)--(\start:1)--(\middle:1.618034)--(\finish:1)--cycle;
+    \draw[draw=seam,dash pattern=on 2.6pt off 1.4pt,line width=.9pt]
+      (\start:1)--(\finish:1);
+  }
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.64\linewidth}
+The five rhombi shown around their common vertex are facets of the known
+body. For every admissible choice of side lengths in the proposed split
+map, the triangles induce a positive metric on the merged map. Since the
+merged map is realizable, positive-length transfer realizes that metric
+with all five rhombi planar. Reinserting their diagonals preserves the
+intrinsic metric. Uniqueness of its convex realization therefore forces
+all five diagonals to stay flat.
+\end{minipage}
+\end{center}
+
+\textbf{Identified rim.} Of 3,638 nontrivial rim partitions passing the
+initial angle-sum and incidence restrictions, 56 survived the local vertex-star
+and curvature tests. Seventeen of these were planar and fifteen admitted
+positive shared lengths. Certified subdivision of the four remaining
+original fold cells to depth three excluded all fifteen.
+
+Removing this word leaves 461 words on 54 angular belts, with 4,298 original
+word--cell pairs. The reduced catalogue contains 6,191 known types, including
+1,418 with a $4455$ marking.
+\end{document}

@@ -1,0 +1,131 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{booktabs}
+\usepackage{microtype}
+\newcommand{\C}{\mathrm C}
+\begin{document}
+\title{Two anchored belts and the asymmetric rectangle caps in pass \(Z\)}
+\maketitle
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+Consider convex parquet polyhedra with a face of type \(Z=(6,6,3,3)\)
+on the face budget \(\C_3,\C_4,\C_5,A=(3,6,3,6),Z\), where
+\(\C_n=n^n\). Counts of bodies identify reflections and forget the choice
+of the marked face. A whole-face word specifies an oriented angle sequence
+at each position of a first layer. The tests below impose necessary
+conditions on a possible additional body, leaving edge lengths free. Counts
+of annuli refer to placements on an indexed rim.
+
+\section*{The two fixed disks}
+The remaining words on \(3345.26\) are \texttt{5803400} and
+\texttt{5802412}. Growth along edges with determined folds gives one
+unresolved disk for each word. At its pentagons the admissible collars
+are \(U29\) on the eleven-face disk and \(U22,U21,U22\) on the
+thirteen-face disk. Matching every placement of their marked pentagons
+in the common frame preserves exactly these disk exteriors. Growth from
+\(3455.23\) reaches the same two disks. An isomorphism of their face
+maps preserves all internal dihedral cosines. Convexity fixes the side
+of every hinge, so the isomorphism identifies the spatial edge directions.
+The original \(3345.26\) marking is interior in both disks. Thus
+every possible additional closure of \(3455.23\) occurs in this pair
+of exterior problems.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}\toprule
+& \texttt{5803400} & \texttt{5802412}\\\midrule
+Disk facets & 11 & 13\\
+Boundary edges & 6 & 8\\
+Exterior words compatible with the old markings & 1,811 & 121,160\\
+After the test at corners of degree at most four & 1,388 & 121,160\\
+After testing all new marks and positive shared lengths & 468 & 15,966\\
+After carrying the folds through the annulus and all visible marks & 21 & 18\\
+Possible additional closures after testing the next rim & 0 & 0\\
+Catalogue types bearing the original word & 33 & 47\\
+\bottomrule\end{tabular}
+\end{center}
+
+The 423 exclusions on the six-edge rim have just three anchored angular
+signatures. Propagating the spherical link round each rim encounters an
+empty link. On the remaining rims each original boundary vertex receives
+three \(60^\circ\) sectors. The two stations at the ends of alternate
+edges have reversed links. This leaves one common dihedral parameter
+\(q=\cos\theta\). A sector equation then determines the normals of the
+side panels and intervening wedges. At every marked \(Z\) the visible creases
+must fit one oriented whole-face word in one common fold interval.
+Outward-rounded intervals retain both endpoints. Both isometries between
+each pair of disks transport the entire set of indexed exterior words.
+An independent check recovered the physical rim stars of 114 disk
+embeddings in 53 previously realized bodies.
+
+\newpage
+\section*{The last fold intervals}
+For the eight-edge rim all 18 possibilities put triangular wedges
+at every corner and a triangle over edge zero. At its tip three known
+sectors total \(180^\circ\). There is room for at most two further
+sectors. Their total must be strictly less than \(180^\circ\), and the
+largest admissible total on this budget is \(108^\circ+60^\circ=168^\circ\).
+This also bounds the spherical distance between the exposed rays.
+In the four remaining intervals put \(q=-\cos\delta\), with
+\(0\le\delta\le 4\pi/16384\). The odd panels on either side give the
+two folds at the triangular tip directly. Across the entire interval the
+cosine of the gap is less than \(-997/1000<\cos 168^\circ\).
+This excludes all 62 surviving assignment--interval pairs.
+
+On the six-edge rim the 21 assignments concentrate near
+\[
+ q=-1 \qquad\text{or}\qquad q_0=-\frac{5+4\sqrt5}{15}.
+\]
+At \(-1\) an attaching fold is flat. At \(q_0\) two consecutive
+sectors of the old five-face star are coplanar. To test the adjacent
+open intervals, parameterize the angle by its tangent half-displacement
+from the endpoint. The transfer uses algebraic Taylor coefficients and an
+interval for the remainder. At a square root that vanishes, the even
+leading power of the parameter is removed first. The 11 assignments near
+\(-1\) each have an empty upper star. Of the 10 near \(q_0\), all fail
+strict convexity of the old star on one side. On the other side eight have
+an empty upper star and two have locally admissible stars whose edge folds
+cannot agree around the rim. A three-sector tip that returns to its
+starting ray is tested as a possible trivalent closure.
+The 33 and 47 catalogue sets share one type. Their union has 79 types,
+and the entire belt \(3345.26\) has 115. The full patterns \(3345\)
+and \(3455\) have 386 and zero, respectively.
+
+\section*{The far ends of the rectangle cap}
+The 47 skew rectangle words on the nine asymmetric belts admit two
+kinds of exterior. Either a singleton sector occurs in one of the two
+endpoint constructions, or both ends use two-sector constructions in both
+positions. Transporting the actual long-edge ray to both ends removes
+all 2,369 singleton possibilities counted per word. At the planar
+exception the previous complete planar catalogue supplies all 25 types,
+whose planar cuts have marking \(4455.33\).
+For the double ends, both acute rays must agree with the far directions
+and the adjacent whole panels. On \(4455.36\) the independent
+Gram equations leave only \(0\) and \((1-\sqrt5)/4\) for the intermediate
+direction cosine. Neither meets the original allowed fold cells.
+The three rectangle words on this belt are therefore excluded.
+Matching the cap parameter and far direction simultaneously leaves one
+word, \texttt{4000000453} on \(4455.42\). At the opposite edge of its
+second \(Z\), the existing sectors consume \(210^\circ\) and \(228^\circ\).
+Assigning the common panel leaves room for at most one further sector
+at either end. The 22 resulting Gram determinant branches force the
+direction cosine \(s=-(1+\sqrt5)/4\); the cap equation then forces the
+planar cut. There is also a shorter derivation of \(s\).
+The remaining pentagon must have belt \(U35\). Both orientations place
+the same trivalent \((5,6,6)\) star at the far end of its shared edge
+with \(Z\). Write \(c_j,s_j\) for the cosine and sine of the face angle.
+The trivalent end fixes the fold cosine
+\(\rho=(c_6-c_5c_6)/(s_5s_6)\); the other end gives
+\(s=c_5c_3+s_5s_3\rho=c_5-1/2\).
+Thus all 47 asymmetric rectangle words are exhausted. The two completed anchored
+patterns and the rectangle eliminations add no new catalogue types.
+\section*{What remains}
+After propagating these exclusions through every visible \(Z\) collar,
+the residual frontier has 5,207 marked first-layer words on 239 belts.
+The known unmarked catalogue has 6,169 types.
+For \(3355\) the 60 remaining marked disk occurrences have only eight
+distinct frames up to isometry. One five-face disk with a seven-edge rim
+accounts for 22 occurrences over 11 belts. Its pentagon must carry the
+\(U29\) collar in any additional type. The marked restrictions of the
+source belts are retained in this grouping.
+\end{document}

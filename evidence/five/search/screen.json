@@ -1,0 +1,15 @@
+{
+  "inputs": 8814,
+  "retained": {
+    "by_faces": {
+      "small with P": 260,
+      "small without P": 229
+    },
+    "total": 489
+  },
+  "screening": {
+    "flat": 7266,
+    "interval exclusion": 1059,
+    "screened": 489
+  }
+}

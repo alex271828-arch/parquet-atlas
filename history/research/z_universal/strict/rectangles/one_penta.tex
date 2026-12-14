@@ -1,0 +1,306 @@
+\section*{One marked side and a pentagon at the opposite corners}
+
+\noindent\textbf{Lemma.}
+Suppose an isolated rectangle has one marked side with both
+ends $4336$. If either opposite corner touches a pentagon,
+none of the three remaining collars can occur.
+
+\begin{proof}
+Write $XX'Z'Z$ for the rectangle, $XX'A'A$ for the marked
+trapezoid $M$, with short base $XX'$. Primes distinguish
+the two sides. At $X$ the sectors are $R,S,F,M$ in order,
+with $S$ across $XZ$. At $Z$ read from $R$ through $S$.
+The three pairs of words at $Z,Z'$ in this convention are
+\[
+        (4335,4335),\qquad (4353,4353),\qquad(4353,43333).
+\]
+The equal links at $X,X'$ give the following folds, using the
+transfer notation of the long-base lemma.
+\[
+\begin{array}{c|ccc}
+ & XZ&S\cap F&XA\\ \hline
+ &\lambda&\mu=Q_{4336}(\lambda)&\nu=Q_{4336}^{(2)}(\lambda)
+\end{array}
+\quad 0<\lambda<L=\arccos(1/\sqrt3).
+\]
+The two folds after $\lambda$ at $Z$ are $\tau,g$ for $4335$
+and $\alpha,g$ for $4353$, where
+\[
+ \tau=Q_{4335}(\lambda),\qquad
+ \alpha=Q_{4353}(\lambda),\qquad
+ g=Q_{4335}^{(2)}(\lambda)=Q_{4353}^{(2)}(\lambda).
+\]
+Here $\mu,\tau,\alpha$ decrease and $\nu,g$ increase.
+We use $Q^-_{5363}=t_C$, $Q_{5335}=q_E$ and $Q^-_{5335}=p_E$.
+The mixed fold at $556$ is $L_0=\arccos(-3b/(2s d_5))$.
+
+The numerical checks in \texttt{one\_penta.py} use only
+endpoint comparisons. For five-ray links we use the diagonal
+formula of the long-base lemma and test strict support of every
+reference link. In each comparison two successive increasing
+folds make both their neighbors decrease and the fifth increase
+by Cauchy's sign lemma. In particular at a triangle with both
+sides off pentagons its tip off $R$ is an apex, $G$ or $H$.
+For folds $a,t$ on the two sides the apex requires
+$K(a,t)>-1/2$, while $G,H$ require at least one of
+$W(a,t),W(t,a)$ to be at most $b$. We check lower bounds
+on $W$ on boxes by the four corners, since the sine
+coefficient in either variable is positive.
+
+\subsection*{A pentagon comparison}
+On a pentagon with an edge having both flanking sides mixed
+at folds above $41$, assume its three remaining vertices are
+ordinary. Then at least one flanking side ends at $D$.
+Indeed without $D$ the next edge at either end is mixed below
+$24.5$ or shared below $52$. Use $t_C(41),i^{-1}(41)<24.5$,
+$p_E(41)<52$, and $556$. At $G$ use
+$J(a,e)>1/2+z(e)$ on $[41,94]\times[24.5,Y]$, again by
+the four corners. Two mixed folds below $24.5$ cannot meet
+since $J(24.5,24.5)<-1/2$. Two shared folds below $63$
+cannot meet since $555$ has larger fold. With one shared edge
+it must repeat the same mixed fold at its other end.
+Indeed $556$ and $E$ cannot be opposite ends of one shared
+edge, by comparing a $120$ sector with two acute sectors.
+This proves the comparison.
+
+\subsection*{The pentagon on $ZZ'$}
+Suppose both opposite corners have word $4335$. Write
+$ZZ'B'CB$ for the pentagon, using $C$ here as a vertex
+name. Let $O$ be the face sharing $ZB$ with the pentagon.
+The face $S$ is the triangle $XZn$. Otherwise its long
+base $XZ$ would have two legs off pentagons, which would
+require equal folds as in the apex lemma, while $\mu<\tau$
+by comparison on the successive unit intervals in $\lambda$.
+At $n$ the two consecutive folds are $\tau,\mu$.
+
+First suppose $n$ is an apex. Then $\lambda<33$ by
+$K(\tau(33),\mu(33))<-1/2$. Both $F,O$ are acute at $n$.
+Write $j,p$ for the next folds there beyond $\mu,\tau$
+in $F,O$ respectively. Both increase with $\lambda$.
+Reference links at $16.25,20$ give
+\[
+ \begin{array}{c|ccc}
+ \lambda & j&p&g\\ \hline
+ 16.25 &>19.3&<2&<35\\
+ 20 &<27.6&>11&>36
+ \end{array}
+\]
+For $\lambda\le16.25$, $O$ has three acute corners $Z,n,B$
+since $g<Y$. At $B$ its fold $p$ off pentagons must be at
+least $k(g)>k(35)>2$, impossible.
+For $16.25\le\lambda\le20$, $39.17<\nu<41.3$.
+Now $F$ must be a triangle since a long base $Xn$ would
+give $\nu=j$. At $A$ the bounds on $\nu,j$ give
+$K<-1/2$ and both orders of $W$ above $b$, again impossible.
+
+This leaves $20<\lambda<33$. At both tips the links must be
+apices, since for $\lambda\le36$ one has $\mu>20,\tau>38$
+and both orders of $W$ exceed $b$ up to the ordinary bound
+$94$. We claim that $BC$ is mixed below $24.5$ or shared
+below $56$.
+If $O$ is triangular, $B$ has consecutive folds $g,p$ with
+$36<g<47$. This excludes $H$ since $p>11>k(36)$.
+At $E$ use $p_E(36)<56$, at type $5363$ use $t_C(36)<18$.
+At $G$ the link with folds $g(20),p(20)$ gives the other
+mixed fold below $18$, and this fold decreases as $g,p$
+increase.
+
+Otherwise $O$ has long base $Zn$, so $B$ has $566$ or $H$.
+The first gives $g=Y,p=X$ by the other end of the short base,
+impossible since $g(23)>Y$ and $p(23)<21$.
+At $H$ write $e=i^{-1}(g)$ for the fold on $BC$.
+The other short-base endpoint has both edges of $O$ off
+pentagons, so it is $5363$ at the common fold $h_0(e)<X$.
+Hence $p=\ell(e)$. This increasing function of $g$ exceeds
+the available $p$ whenever $e\ge24.5$, as shown by
+\[
+\begin{array}{c|cc}
+ \lambda &p&\ell(e)\\ \hline
+ \lambda\le23 &<21&\ge x_*>21\\
+ [23,24.5] &<26&>26\\
+ [24.5,25.5]&<29&>29 .
+\end{array}
+\]
+Here $x_*=\ell(Y)$, $g(23)>38.7$, $g(24.5)>39.7$ and
+$g(25.5)>i(24.5)$. This proves the claim. The two edges at
+the vertex $C$ are incompatible by the same last-edge tests
+as in the pentagon comparison.
+
+\subsection*{The ordinary tip in the first collar}
+Now $\lambda>36$, since the apex and ordinary alternatives
+above exhaust smaller values. Thus $48<g<66$. By the pentagon
+comparison we may choose $B$ of type $D$. The other side of
+$O$ there is mixed at $t=D(g)$ with $19<t<29$.
+Consequently $O$ is the triangle $ZnB$ since all three corners
+are acute. At $n$ the link $H$ would give
+$\mu=h_0(t)>h_0(19)>\mu(36)$. It follows that $n$ is $G$,
+with sectors $O,S,F,N,5$ and successive folds
+\[
+                     \tau,\mu,j,r,t
+       \quad\text{starting between } O,S .
+\]
+As $\lambda$ increases, $j,t$ increase and $r$ decreases.
+At $46.7$ the value of $t$ is below $D(g)$ and at $46.9$
+it is above. Hence
+\[
+   46.7<\lambda<46.9,\quad 19<j<21,\quad
+   27<r<29,\quad 62<\nu<63.
+\]
+Thus $F$ is the triangle $XnA$ since $\nu\ne j$. Both orders
+of $W$ on the pair $\nu,j$ exceed $b$, forcing an apex at
+$A$. In that link the next fold in $N$ after $j$ exceeds
+$58$ by comparison at $46.9$. Now $N$ has three acute
+corners, since $r<Y$, so is a triangle. Its third corner
+is off $R$ since the pentagon there differs from that on $ZZ'$.
+It receives a mixed fold $r$ next to a crease off pentagons
+above $58$. This contradicts $\ell(27),q_E(27)<40$.
+
+\subsection*{The two collars with $4353$}
+Here $Z$ has $4353$ and the folds on the two sides of its
+pentagon are $\alpha,g$. At $Z'$ they are either the same,
+or the folds on the two corresponding edges off $R$ are
+$\alpha-Y,g-Y$. Indeed the folds bounding the right sector
+at $Z,Z'$ agree. The intervening single sector $108$ at $Z$
+is replaced at $Z'$ by two sides of length $60$ in the link.
+The spherical triangle of sides $60,60,108$ adds base angle
+$Y$ at both ends and the new crease has fold $X$.
+
+We first show that $\lambda<45$. Otherwise $56<g<66$ and
+$\nu>61$. Consider the face $U$ on $ZZ'$. If it is a triangle,
+its tip receives either two mixed folds $g>Y$ or a mixed fold
+$g$ next to a fold $g-Y$ off pentagons. The first would require
+$D(g)=g$. The second is excluded by
+$g-Y>\ell(56)$ and $g>L_0$.
+
+So $U$ has long base $ZZ'$. Its short-base endpoint $t$
+next to $Z$ is $H$ since the $5|6$ fold $g$ exceeds $L_0$.
+Write $w=i^{-1}(g)<11.4$ for the next mixed fold there.
+The short-base fold is $h_0(w)<X$. If $Z'$ has $43333$,
+the other short-base endpoint must be $5363$ and the leg
+there has fold $\ell(w)>42$ whereas $g-Y<30$.
+Thus both upper links are $H$.
+The neighboring face $V$ across $tt'$ is acute at both ends
+with both flanks off pentagons at
+\[
+                       X<k(w)<56 .
+\]
+Consider the face $J$ next to $V$ on the $t$ side.
+At $t$ it is acute with its other edge on a pentagon at $w$.
+
+If $V$ is a triangle, its tip cannot lie on $R$, since
+$Z,Z'$ are already on $U$ and $\nu>61$ at $X,X'$.
+Both orders of $W$ at the equal folds $k(w)$ exceed $b$.
+The tip is therefore an apex. Its adjacent fold in $J$ is
+below $X$ by comparing the two folds above $X$ with a regular
+five-acute link. Yet $J$ has three acute corners since $w<Y$,
+so at its third corner it requires a fold at least $k(w)$,
+a contradiction. This corner is off $R$ by proper intersection
+of its pentagon with $R$ at $Z$.
+
+If $V$ has long base $tt'$, its obtuse corners are off $R$,
+again by $\nu>61$. They must be $5363$ since $k(w)>X$.
+Now $J$ is again triangular with its second flank mixed at
+a fold below $y$, by $\ell(y)=X$. At its third vertex two
+mixed sides below $Y$ cannot flank the triangle at $D$.
+This proves $\lambda<45$.
+
+\subsection*{The flank $S$}
+Throughout, $44<\alpha$ and $\alpha$ can reach an ordinary
+corner only as permitted by the stars there.
+If $S$ has long base $XZ$, its obtuse endpoint by $Z$ is
+$H$ or $556$. At $H$ the short-base fold is
+$h_0(i^{-1}(\alpha))<X$, so its other endpoint is $5363$
+with leg $\mu=\ell(i^{-1}(\alpha))$. But $\alpha(10)>94$,
+and on $[10,45]$ the right side exceeds $\mu$ by comparison
+on each unit interval. At $556$ one has $\alpha=L_0$ and
+the short base is mixed at $L_0$, forcing $H$ at its other
+end because that leg is off pentagons. This requires
+$\mu=h_0(i^{-1}(L_0))>17$ whereas $\alpha(39)>L_0$ and
+$\mu(39)<17$.
+
+Therefore $S=XZn$ is a triangle. At $n$ the successive folds
+$\alpha,\mu$ allow only $E$, $5363$ and $G$.
+The first would require $\mu=q_E(\alpha)$, impossible since
+these functions meet only between $47$ and $48$.
+At $5363$ we have $\mu=\ell(\alpha)$ and so
+$39.5<\lambda<39.55$. The face $F$ is obtuse at $n$.
+Write $nJ$ for its other side there, at fold
+$q=h_0(\alpha)\in(60,61)$. Across $nJ$ the next face
+has a side on the pentagon at $n$ of fold $t_C(\alpha)<9$.
+
+If $F$ has long base $XA$, the vertex $J$ is also $5363$
+since $q>X$. Across $nJ$ the two mixed flanks have the
+same fold below $9$. Both must end acute, giving a triangle
+whose tip cannot receive those equal folds. The only pentagon
+corners on $R$ have mixed folds $\alpha,g>44$ in this range.
+Otherwise $F$ is a parallelogram. At $A$ the fold $\nu>56$
+between a $6$ and a $3$ off pentagons forces $5363$.
+The edge $AJ$ has fold $r=Q^-_{6353}(\nu)\in(17,18)$.
+At $J$ the two orders of $W$ on $r,q$ exceed $b$, so $J$
+is an apex. By comparison with folds $17,60$ the next fold
+after $q$ is below $47$. Across $nJ$ the neighboring face
+is a triangle, again by the mixed side below $9$. Its third
+vertex needs a fold at least $k(9)>47$, impossible.
+
+\subsection*{The last five-ray link}
+At $G$ on $n$ write the sectors as $S,F,N,O,5$ with
+folds $\alpha,\mu,m,h,a$ immediately before them.
+We have $\lambda>39.5$ since $\mu<\ell(\alpha)$.
+As $\lambda$ increases, $m$ increases and $h$ decreases.
+At $\lambda=45$ the reference link gives $m<8$ and
+$K(\nu,m)<-1/2$, hence both bounds hold throughout.
+The face $F$ is triangular. Otherwise its long base $Xn$
+would give equal leg folds $\nu=m$.
+At $A$ the triangle has folds $\nu,m$ off pentagons, ruling
+out an apex. The link $H$ is excluded as $M$ is acute and
+the fold $m$ would have to exceed $h_0(0)>13$.
+Thus $A$ is $G$, with $\nu>56>X$ forcing the long base of
+$M$ onto a pentagon $P$. This pentagon cannot meet $R$,
+since it has an edge parallel to $XX'$ and a supporting
+plane containing a rectangle vertex would contain a whole
+edge parallel to it.
+
+Starting between $M,F$ the folds at $A$ read
+$\nu,m,j,p,r$ where $r$ lies on the long base.
+Since $\nu,m$ increase, $r,j$ decrease and $p$ increases.
+At $\lambda=41.7$ the links at $n,A$ give
+\[
+       m<3,\quad h>55,\quad r<8.12,\quad p<57 .
+\]
+The ordinary pentagon bound $r>8.12$ therefore forces
+$\lambda<41.7$. For the other comparison use
+$\nu=56,m=0$, the $5363$ link with a split obtuse sector.
+This limit gives $j<18$, $p>51$, $r<10$.
+The comparison holds by continuity since opening the zero fold
+slightly gives a strict link with all other folds positive.
+The entire link repeats at $A'$ by the two folds $r,\nu$.
+Indeed $k(r)<\nu<\ell(r)$ and $q_E(r)>94$ exclude the
+four-sector alternatives.
+
+Suppose $Z'$ has $43333$. Its flank $S'$ must be triangular,
+since both legs of a trapezoid would be off pentagons and
+$\alpha-Y>\mu$. This strict inequality follows from
+$h_R(\lambda,\alpha-Y)>-1/2=h_R(\lambda,\mu)$ as in the strip
+lemma. At its tip $n'$ the folds $\alpha-Y<18.5$ and
+$\mu<16.4$ exclude an apex by $K$. Also $F'$ is a triangle.
+Indeed it is acute at $X',A'$, and a long base $X'A'$ would
+give an obtuse corner with incident fold $m<3$ off pentagons,
+impossible by $h_0(0)>13$ and the ordinary transfers.
+Thus $n'$ has three consecutive folds $\alpha-Y,\mu,m$
+off pentagons, forcing $G$. Its mixed folds have $z$ values
+$K(\alpha-Y,\mu)<z(31)$ and $K(\mu,m)<z(14)$.
+This contradicts $J(14,31)<-1/2$.
+
+Finally let $Z'$ also have $4353$. The argument at $n$
+holds on both sides. By the pentagon comparison applied
+to $AA'$ on $P$, choose the side on which the edge at $p$
+ends at $D$. Write $V$ for the face across that edge
+from $P$. Its next edge from $D$ is mixed at
+$e=D(p)\in(23,28)$. Hence $V$ is a triangle with third
+corner $K_0$ off $R$ since the mixed folds at $Z,Z'$ are
+above $44$. Here $K_0A$ has fold $j<18$, excluding $E$ and
+$5363$ by $q_E(28),\ell(28)>18$. Thus $K_0$ is $H$ or $G$,
+and $N$ has three acute corners $A,n,K_0$. On the triangle
+$N$ the edge $nK_0$ must carry $h>55$ from $n$ but a fold
+at most $h_0(e)<X$ from $K_0$. This is the last contradiction.
+\end{proof}

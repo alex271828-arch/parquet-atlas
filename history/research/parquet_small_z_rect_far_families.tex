@@ -1,0 +1,127 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,booktabs}
+\newcommand{\co}[1]{c_{#1}}
+\newcommand{\si}[1]{s_{#1}}
+\newcommand{\Fq}{\mathbb F}
+\newtheorem{proposition}{Proposition}
+\title{Opposite-end matching on the $4455$ rectangle cap}
+\date{}
+\begin{document}
+\maketitle
+Write $\alpha_i=\pi(1-2/i)$, $c_i=\cos\alpha_i$ and $s_i=\sin\alpha_i$.
+At each end of the short rectangle, $V$ is the acute vertex of the marked
+trapezoid, $M$ is the common tip of the two equilateral triangles, and $U$
+is the far rectangle corner. We consider the frontier after the classification
+of the $120^\circ$ triangle tips. At both ends the face $W$ on $VM$ has the
+same angle $\alpha_\beta$ at $V$ and $M$. Here $\beta$ is 3, 4 or 5.
+The four exterior sectors at $V$, in order starting on the leg triangle,
+are $(3,\beta,\gamma,\lambda)$. All incident edges of the completed
+polyhedron have strictly convex dihedrals. The earlier vertex tests give
+degree at least four at $M$ and $U$.
+
+\begin{proposition}
+In the sixteen angular belts there are $8{,}107$ pairs of angular fans
+at the two $M,U$ ends compatible with the endpoint labels of the far face.
+Every pair except seventeen mirror pairs has a realizable angular parameter
+set of dimension at most one. The exceptions occur on belts
+$33,37,38,41,45,46,48$ of $4455$.
+\end{proposition}
+
+\begin{proof}
+A local choice is written $(g,m,u,h,j)$.
+The face on $MU$ carries labels $m,u$ at its ends. The far face carries $j$
+at $U$. A further sector between $W$ and the $MU$ face has label $g$ at
+$M$, with $g=0$ when these faces meet along an edge. Likewise $h$ is the
+sector between the $MU$ face and the far face at $U$, or zero when they meet
+along an edge. In this notation the exterior angles left to add at $M$ and
+$U$ are respectively $(g,m)$ and $(h,j)$, omitting zeros. A vertex has at most
+five sectors. Put $\alpha_0=0$. The angular tests are exactly
+\[
+  2\alpha_3+\alpha_\beta+\alpha_m+\alpha_g<2\pi,\qquad
+  \alpha_3+\alpha_4+\alpha_u+\alpha_h+\alpha_j<2\pi
+\]
+together with $(m,u)\in\mathcal A$, where
+$\mathcal A=\{(3,3),(3,6),(6,3),(6,6),(4,4),(5,5)\}$. Positive
+labels belong to $\{3,4,5,6\}$. The possibilities number $40,23,23$
+for $\beta=3,4,5$. Retain two local choices when their respective $j$'s
+form a pair in $\mathcal A$. This gives $706$ pairs per belt with two
+$\beta=3$ ends, $409$ with exactly one, and $237$ with none.
+These are angular incidences with the two ends distinguished. Several rooted
+face words can have the same pair of adjacent labels. Under reflection of the
+marked base the count is $6{,}228$. In each of the five symmetric belts with
+$\beta=3$ at both ends, reflection fixes the $40$ pairs of equal local choices,
+giving $(706+40)/2=373$ orbits. Each of the other two symmetric belts has
+$(237+23)/2=130$ orbits. The asymmetric belts require no additional quotient.
+
+Normalize a leg to length one. Translate the adjoining end of the short
+base to zero, put $e=(1,0,0)$ towards the opposite end, and use
+$U=(0,1,0)$. Reflection gives the corresponding frame at the other end.
+The cap vectors $v=V$, $M$, $w=M-v$ and $a=U-M$ all have length one.
+They are determined, up to finitely many branches, by the short-fold cosine $x$.
+Let $d$ be the ray in $W$ leaving $V$ away from $M$. The ray leaving $M$
+in $W$ away from $V$ is $d'=d-2c_\beta w$, by the two equal endpoint angles.
+If $D$ denotes the ray leaving $M$ on the $MU$ face away from $U$, its
+counterpart at $U$ is $z=D-(c_m+c_u)a$. Here $s_m=s_u$ for every
+pair in $\mathcal A$. Write $t$ for the ray leaving $U$ on the far face.
+For the remaining acute spoke $E$ and the long-fold cosine $y$,
+\[
+ E\cdot d=c_\gamma,\quad E\cdot e=c_\lambda,\qquad
+ y=\frac{(-v)\cdot E-c_3c_\lambda}{s_3s_\lambda}.
+\]
+If $g=0$, then $D=d'$. The conditions $d\cdot w=c_\beta$ and
+$d\cdot a=c_m+2c_\beta(w\cdot a)$ give at most two unit rays $d$.
+This fixes finitely many $y$ for each $x$. If $h=0$, then $z=t$.
+The equations $t\cdot(-a)=c_u$, $t\cdot e=c_j$ determine $t$ up to
+two choices. They determine $D$, then $d'$ either equals $D$ or satisfies
+$d'\cdot(-w)=c_\beta$, $d'\cdot D=c_g$. Each proper spherical link has
+distinct nonantipodal rays throughout these intersections. Thus again $x$
+determines finitely many values of $y$. For fixed $x,y$ the finite
+intersections may also be followed outward to determine the far direction.
+These arguments apply to $8{,}023$ pairs.
+
+It remains to take two additional sectors at both $M$ and $U$ at both
+ends. In this case $m=u=h=j=3$ at both ends, and $g$ belongs to
+$\{3,4,5\}$ when $\beta=3$ or equals 3 otherwise. The common far-face
+direction is parametrized by
+\[
+ t=(c_3,s_3 q,s_3\sqrt{1-q^2}),\qquad -1<q<1,
+\]
+in each local frame. Starting with $x,q$, first recover unit $z$ from
+$z\cdot(-a)=z\cdot t=c_3$. Put $D=z+a$, recover $d'$ from
+$d'\cdot(-w)=c_\beta$, $d'\cdot D=c_g$, then recover $E,y$ as above.
+There are at most eight choices of $y$ at each end. The two ends must return
+the same $y$. Identical fans and equal $g$ at mirror ends have identical
+return sets. This accounts for $17$ of the $84$ pairs.
+
+For every remaining pair the algebraic common-return test gives a proper
+locus in $(x,q)$. The same specialization certifies all $67$ cases. Take
+\begin{align*}
+ M&=(-3/4,1/2,\sqrt3/4),\qquad q=4/5,\\
+ v&=(-1/2,(1-\sqrt{15})/7,\sqrt3/14+2\sqrt5/7).
+\end{align*}
+These vectors give a physical cap and $w=M-v$, $a=U-M$. Reduce its
+coefficient ring modulo $p=50{,}101$, with residues
+$\sqrt5=16{,}147$, $\sqrt3=10{,}065$, $s_5=13{,}471$. For unit axes
+$b_1,b_2$ and prescribed scalar products $A,B$, put $c=b_1\cdot b_2$ and
+\[
+ b_0=\frac{A-cB}{1-c^2}b_1+\frac{B-cA}{1-c^2}b_2.
+\]
+The two intersections are
+$b_0\pm\sqrt{(1-b_0\cdot b_0)/(1-c^2)}\,(b_1\times b_2)$.
+The three successive quadratic steps lie in $\Fq_{p^8}$. For each pair
+the accompanying calculation checks every denominator and finds the two
+complete sets of residues of $y$ disjoint. Indeed the product, over all
+branch choices, of the pairwise differences between left and right return
+values lies in the field of the inputs. Taking the norm through the three
+successive quadratic steps removes their square roots.
+At the displayed specialization this product is nonzero modulo $p$.
+It therefore cannot vanish identically on the cap parameter surface.
+The propagated angle locus has dimension at most one.
+\end{proof}
+
+The accompanying finite-field certificate records both sets of residues
+for every nonmirror pair.
+The unrestricted mirror families can be tested directly in the original two
+fold cosines by reversing the foregoing construction. At an interior point,
+strict determinants at $M,U,V$ certify persistence in a neighborhood.
+\end{document}

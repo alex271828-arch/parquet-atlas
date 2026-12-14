@@ -1,0 +1,285 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=0.93in]{geometry}
+\usepackage{amssymb,booktabs,tikz}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\file}[1]{\nolinkurl{#1}}
+\title{The equiangular heptagon in the residual parquet classification}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+\raggedbottom
+Write \(\alpha_j=\pi-2\pi/j\), \(c_j=\cos\alpha_j\) and \(s_j=\sin\alpha_j\).
+We record the cyclic angle words of the maximal facets of a convex
+three-dimensional polyhedron. The residual menu allows all equiangular
+words and the three mixed words
+\[
+ B=(3,6,6,6,6),\qquad A=(3,6,3,6),\qquad Z=(3,3,6,6).
+\]
+\begin{theorem}
+The residual types containing a \(7^7\) facet are the heptagonal prism,
+the heptagonal antiprism and the singly clipped heptagonal antiprism
+retaining one original base. In particular \(7^7\) cannot occur in pass \(B\).
+\end{theorem}
+The argument applies to arbitrary side lengths. At eleven the relevant
+boundary blocks of weights one and two must alternate, forcing a multiple
+of three corners \cite{eleven}. At seven, one block of weight one and
+three of weight two can pass even the first outer-vertex tests.
+
+\section{The finite calculation at the base}
+Suppose a type outside the four infinite families has a face \(H\) of
+word \(7^7\). The previous exclusions \cite{large,eleven,nine} leave the
+sector labels
+\[
+ L=\{3,4,5,6,7,8,10,12,16,20\}.
+\]
+Set \(f=\alpha_7=900^\circ/7\). A corner list records the other sectors of
+a vertex of \(H\) in their order from one basal edge to the next.
+Strict convexity requires the largest sector to be less than the sum of
+the others and the whole link to have perimeter below \(2\pi\).
+There are 30 ordered pairs and seven ordered triples. The triples are
+\[
+ (3,3,3),\ (3,4,3),\ (3,5,3),\
+ (3,3,4),\ (4,3,3),\ (3,3,5),\ (5,3,3).
+\]
+Four further sectors would already exceed \(2\pi\).
+
+At a trivalent corner \((a,b)\) the interior dihedral on its \(a\)-side
+has cosine \((c_b-c_7c_a)/(s_7s_a)\). At a quadrivalent corner
+\((a,b,c)\) one incoming fold determines the outgoing one by the strictly
+convex spherical link. The two ends of a basal edge must have equal
+dihedrals, and their labels agree or are \(3,6\). Starting at each of
+the 30 ordered pairs, propagate through seven corners and require return
+to the starting pair and fold. Up to rotations and reflections the only
+rings with a trivalent corner are the uniform \((4,4)\) and \((5,5)\)
+rings. The calculation \file{parquet_seven_anchors.py} checks possible
+equalities in the real algebraic numbers.
+
+For all-quadrivalent rings put
+\[
+ M_j=(3,j,3)\quad(j=3,4,5),\qquad
+ D_j=(3,3,j)(j,3,3)\quad(j=4,5).
+\]
+Each occurrence of a \(4\) or \(5\) on a basal edge pairs with the same
+label at the other end. This gives a unique cyclic decomposition into
+these blocks. Reversal exchanges the two halves of a \(D_j\), so its two
+fold transfers are inverse. The exterior folds of a \(D_j\) therefore
+agree. There are 612 block words of total weight seven up to rotation and
+reversal. The following are successive counts in the enclosure test.
+\[
+\begin{array}{lr}
+\toprule
+\text{All-quadrivalent block words}&612\\
+\text{Admitting a compatible fold around all seven corners}&37\\
+\text{Retained after testing the outer ends of the joining panels}&3\\
+\bottomrule
+\end{array}
+\]
+The last three words are \(M_3^7,\ M_4D_4^3,\ M_5D_5^3\).
+The counts concern corner words. They do not enumerate metric polygons.
+
+Here are details of the certificate \file{parquet_seven_four.py}. If
+\(x\) is the incoming cosine on the \(a\)-side of \((a,b,c)\), put
+\[
+ t=c_7c_a+s_7s_ax,\quad l=(c_a-c_7t)/s_7,\quad
+ h=s_a\sqrt{1-x^2},\quad p=(c_b-tc_c)/s_c .
+\]
+Using the diagonal from the opposite basal ray to the first rising ray,
+the outgoing cosine is
+\[
+ z=\frac{lp-h\sqrt{1-t^2-p^2}}{1-t^2}.
+\]
+In the tangent frame of the opposite basal ray, the outgoing cosine and
+sine \((z,y)\) solve \(lz+hy=p\); strict convexity picks \(ly-hz>0\).
+Two further necessary bounds come from the diagonal being shorter than
+\(\alpha_b+\alpha_c\) and from extending the side \(\alpha_a\) by
+\(\alpha_b\), as in \cite[\S1]{eleven}:
+\[
+ \frac{\cos(\alpha_b+\alpha_c)-c_7c_a}{s_7s_a}
+ <x<
+ \frac{c_c-c_7\cos(\alpha_a+\alpha_b)}
+      {s_7\sin(\alpha_a+\alpha_b)} .
+\]
+The script encloses the entire starting interval \([-1,1]\), propagates
+outward-rounded intervals, intersects the result with the starting
+interval to test for return, and bisects when necessary. An interval
+still undecided at the depth bound contributes a candidate. Thus no
+exclusion relies on sampling a fold or rounding away an endpoint.
+For each of the 37 retained words the script also checks a bracket
+on which all links are strictly convex and the continuous return
+function minus its input changes sign. This proves a compatible fold
+exists for every one of the 37 words.
+
+The panel on a \(3,3\) edge joining two blocks is an equilateral triangle
+or the trapezoid \(Z\). Let \(g\) be the cosine of the dihedral on an
+ascending edge of that panel, and \(k\) the sector in its neighbor at
+the far endpoint. For \(Z\) the angle between the free rays has cosine
+\(c_6c_k+s_6s_kg\). At the apex of a triangle the two free rays have
+coordinates
+\[
+ (s_3c_k+c_3s_kg,\ \pm(c_3c_k-s_3s_kg),\
+ s_k\sqrt{1-g^2})
+\]
+with opposite signs, using each side's own \(k,g\). Their dot product
+gives the gap cosine. An empty fan needs gap zero, a single sector must
+equal the gap, and a fan of two or more sectors must have sum greater
+than the gap. In each test the known sectors use at least \(180^\circ\);
+at most two additional sectors fit under the strict curvature bound.
+Every possible far label \(3\) or \(6\) of a mixed neighbor is retained
+in this test.
+
+\section{The two mixed block rings}
+For either word \(M_jD_j^3\) the three double blocks preserve the fold.
+The remaining \(M_j\) must therefore have equal incoming and outgoing
+folds. Its strictly convex link is symmetric. In coordinates the two
+basal rays have opposite transverse coordinates of magnitude
+\(\sin(f/2)\), and the two rising rays have opposite transverse
+coordinates of magnitude \(\sin(\alpha_j/2)\). Consequently the unique
+basal fold \(\theta_j\) on a joining panel satisfies
+\[
+ E_j=\tfrac12-\sqrt{(1-c_7)(1-c_j)},\qquad
+ \cos\theta_j=(E_j-c_7/2)/(s_7s_3).
+\]
+In both cases this fold gives strict links at the double blocks.
+
+\subsection*{A rectangle at the one-corner block}
+For \(j=4\) the middle facet is a rectangle \(R\). The gap at the far
+end of an adjoining \(Z\) is in \((140^\circ,141^\circ)\).
+The remaining sum is below \(150^\circ\); the largest possible pair
+has sum \(120^\circ\), and no admissible single angle lies in this
+interval. Both adjoining panels are therefore triangles. At such an
+apex, a far label \(6\) on the double-block side gives a gap in
+\((81^\circ,82^\circ)\) with less than \(90^\circ\) available.
+A far label \(3\) gives exactly \(\alpha_7\), with less than
+\(150^\circ\) available. Hence a single heptagonal sector is forced
+at both triangle apices. The exact gap and the strict enclosures for
+both \(j=4\) and \(j=5\) are checked in \file{parquet_seven_five.py}.
+
+These apices are the two neighbors in \(R\) of its original corner on
+\(H\). The forced heptagons therefore border the last two edges of
+\(R\). They are distinct, since two convex facets cannot share two
+noncollinear edges. At the fourth corner the sectors \(7,4,7\) use
+\(347\frac17^\circ\). A fourth sector cannot fit, so either new heptagon
+has a trivalent corner whose other two sectors are \(4,7\). Neither
+anchored ring in the census has this corner.
+
+\subsection*{A pentagon at the one-corner block}
+For \(j=5\) consider a panel \(T\) between two consecutive double
+blocks. The strict angle enclosures below follow from the preceding
+formulas at \(\theta_5\), using \file{parquet_seven_five.py}.
+\[
+\begin{array}{llcc}
+\toprule
+\text{panel}&\text{far neighbor sectors}&\text{gap, degrees}
+ &\text{remaining sum, degrees}\\ \midrule
+ Z&3 &(173,174)&<180\\
+ Z&6 &(119,120)&<120\\
+ \text{triangle}&3,3 &(166,167)&<180\\
+ \text{triangle}&3,6 &(118,119)&<120\\
+ \text{triangle}&6,6 &(59,60)&<60\\
+\bottomrule
+\end{array}
+\]
+The only possibility is a triangle \(T\) with far sectors \(3,3\) at
+its apex \(X\). The gap there requires exactly two sectors \(3,5\):
+the largest single angle in \(L\) is \(162^\circ\), and \(60^\circ+
+108^\circ\) is the only pair above the gap and below \(180^\circ\).
+Each of the two facets flanking \(T\) now has two adjacent \(3\)'s, so
+is a triangle or \(Z\). At its other ascending edge it borders the
+basal pentagon of its double block. The cosine of that hinge is
+\((E_5-c_3c_5)/(s_3s_5)\), by the spherical cosine rule at the link
+vertex between the \(3\)- and \(5\)-sectors. A \(Z\) would have a
+\((6,5)\) corner pair there with gap in \((130^\circ,131^\circ)\)
+and remaining sum below \(132^\circ\). No single angle fits, and a
+pair can total at most \(120^\circ\). Thus both flanking facets are
+genuine equilateral triangles.
+
+\begin{center}
+\begin{tikzpicture}[scale=.72]
+\coordinate (X) at (0,0); \coordinate (A) at (-1,1.65);
+\coordinate (B) at (1,1.65); \coordinate (W) at (-2,0);
+\coordinate (V) at (2,0);
+\draw[thick] (A)--(B)--(X)--cycle (A)--(W)--(X)--(V)--(B);
+\draw (A)--(-2.3,2.25) (W)--(-3,.7) (W)--(-2.65,-1.05)
+      (X)--(-.3,-1.25) (V)--(2.7,-.85);
+\node[above] at (A){\(A_0\)}; \node[above] at (B){\(A_1\)};
+\node[above] at (X){\(X\)}; \node[left] at (W){\(W\)};
+\node[right] at (V){\(V\)}; \node at (0,1.12){\(T\)};
+\node at (-1.98,1.4){\(5\)}; \node at (-1.33,-.67){\(5\)};
+\end{tikzpicture}
+\end{center}
+Choose \(W\) on the side of the forced upper pentagon at \(X\), as in
+the incidence diagram. At \(W\) the basal pentagon, flanking triangle
+and upper pentagon already use \(108^\circ+60^\circ+108^\circ\).
+Less than \(84^\circ\) remains. Closure requires the two free rays
+to coincide or to make exactly \(60^\circ\).
+
+For reproducibility, normalize the edge of \(T\) to one and place \(X\)
+at the origin. Set \(A_0=(s_3,c_3,0)\), \(A_1=(s_3,-c_3,0)\).
+The apex-ray formula above with \(k=3\) gives the positions \(w,v\)
+of \(W,V\). Put \(u=w-A_0\). The basal ray of the lower pentagon at
+\(A_0\) is
+\[
+ b=(-s_7\cos\theta_5,-c_7,s_7\sin\theta_5).
+\]
+Of its two possible signs in the last coordinate, the other gives a
+\((111^\circ,112^\circ)\) angle with \(u\), incompatible with the
+pentagon. Let \(h\) be the unit ray separating the upper pentagon
+and the upper \(3\)-sector at \(X\). It satisfies
+\(h\cdot w=c_5,\ h\cdot v=c_3\), giving two possible unit vectors.
+At \(W\) the outgoing rays in the two pentagons are \(b-2c_5u\)
+and \(h-2c_5w\), by equality of the successive pentagon angles.
+Their dot product gives a gap in \((56^\circ,57^\circ)\) for one
+choice of \(h\) and in \((66^\circ,67^\circ)\) for the other.
+The enclosing calculation is \file{parquet_seven_pentagon_junction.py}.
+Neither choice closes \(W\). The normalization uses only the three
+equilateral triangles in this patch.
+
+\section{The uniform rings}
+In the \((5,5)\) ring the same two pentagonal sectors occur at both
+ends of each rising edge, with the same fold. The gap at the far end
+equals \(f\). Less than \(144^\circ\) remains, so a pair totals at
+most \(120^\circ\) and a single \(7\)-sector is forced. At the fifth
+vertex of a side pentagon, the heptagons across its last two sides are
+distinct. The three sectors there total \(108^\circ+2f>360^\circ\).
+
+The \((4,4)\) ring consists of rectangles with parallel lateral edges.
+Their upper boundary is a translate of \(H\). If a single upper facet
+covers a corner there, it lies in the rim plane and its supporting plane
+caps the whole rim. Otherwise every upper fan has sum strictly between
+\(f\) and \(180^\circ\). The only possibilities are \(3,4\) and
+\(3,5\). The edges with a \(3\)-sector then give a perfect matching of
+a seven-cycle, since every \(4\) or \(5\) belongs to a constant face.
+Thus the sole closure is the prism.
+
+Finally \(M_3^7\) has the uniform symmetric antiprism fold. Indeed its
+single-corner transfer is an involution, and seven is odd. Cut parallel
+to \(H\) just above its vertices, retaining the part containing every
+original vertex off \(H\). The symmetry of each link bisects the
+basal turn, so the section has fourteen equal turns and every new vertex
+has trivalent star \((14,3,6)\). The edge panels retain their words.
+On a middle facet one \(3\) becomes \(6,6\), sending a triangle to
+\(Z\), either mixed quadrilateral to \(B\), or \(B\) to \(6^6\).
+The trivalent \(14\)-gon section result of \cite[\S5]{large} applies
+to this angle menu and places every opposite vertex on a parallel
+closing plane. Each original middle facet meets \(H\) in just one
+vertex and has all its other vertices on that plane; it is a triangle.
+Reversing the cut in the two possible section closures gives respectively
+the antiprism and the singly clipped antiprism retaining \(H\).
+All three stated family types occur and none contains \(B\).
+
+The nine remaining constant labels are \(3,4,5,6,8,10,12,16,20\).
+Together with \(A,B,Z\) they give twelve candidate face words for pass \(B\).
+
+\begin{thebibliography}{9}
+\bibitem{large} Project note, \emph{Divisibility by four for large
+equiangular facets in the residual parquet classification},
+\file{parquet_gj_residual.tex}, 6 December 2026.
+\bibitem{eleven} Project note, \emph{The equiangular hendecagon in the
+residual parquet classification}, \file{parquet_hendecagon.tex},
+6 December 2026.
+\bibitem{nine} Project note, \emph{The equiangular nonagon in the
+residual parquet classification}, \file{parquet_equiangular_nonagon.tex},
+6 December 2026.
+\end{thebibliography}
+\end{document}

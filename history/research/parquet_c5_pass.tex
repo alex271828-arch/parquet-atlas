@@ -1,0 +1,135 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=.85in]{geometry}
+\usepackage{booktabs,longtable,microtype,hyperref}
+\hypersetup{hidelinks}
+\setcounter{secnumdepth}{0}
+\raggedbottom\setlength\parindent{0pt}\setlength\parskip{4pt}
+\title{The pentagon pass for convex parquet polyhedra}
+\author{}\date{}
+\begin{document}
+\maketitle
+\section*{Census to date}
+There are \textbf{6,021 witnessed types}, of which \textbf{6,019} lie
+outside the four standard families. The two standard members are the
+pentagonal prism and antiprism. The complete angular census has 900
+belts. Of these, 86 occur in the present list of closed maps.
+The remaining closure problems can still increase both counts.
+
+Write $C_j=j^j$. The budget is $C_3,C_4,C_5$,
+$A=(3,6,3,6)$ and $Z=(3,3,6,6)$, with a $C_5$ required.
+Each label $j$ denotes a corner angle of $(1-2/j)\pi$.
+The enumeration allows arbitrary positive shared side lengths. A type
+specifies a sphere map with face angles. Canonicalization forgets the marked
+pentagon and identifies reflections.
+
+\begin{center}\begin{tabular}{lrrrr}
+\toprule
+Degrees on the pentagon & Angular & Witnessed & Unfinished & Types witnessed\\
+\midrule
+\input{classes.tex}
+\bottomrule\end{tabular}\end{center}
+A belt is unfinished when additional closures have yet to be excluded.
+It may already have witnesses. The last column counts a type once in each
+applicable row. Several marks in the same type can have different degree
+patterns. The appendix gives every witnessed belt individually.
+
+\section*{Closure arguments}
+With a trivalent corner and maximum degree four, 108 belts pass exact
+fold matching. Of these, 90 reach the whole-face stage with surviving
+assignments, giving 4,184 first layers up to symmetry. In the exceptional
+free rim five trapezoids form a pentagonal frustum. Their common leg length
+gives a parallel pentagonal section. Removing the frustum produces a
+parent pentagon. Strict seam checks give 88 attachments to 68 parents,
+together with the single and double frusta. This branch has 59 closing
+belts and 5,937 unmarked types.
+
+At five quadrivalent corners the composition of five decreasing spherical
+link transfers is strictly decreasing, so a surviving return fold is unique.
+Of 268 belts with such a fold, 42 have an admissible first layer, giving
+2,084 first layers. A pentagonal cupola and a pentagonal rotunda have
+equiangular decagonal section cycles. Cutting along these cycles reduces
+both to the earlier decagon catalogue. The attachments give 118 and 54
+types respectively, with seven in common. The sole unresolved layer is
+Q932.2. A pair of these marked layers fit together on a 16-face disk
+with a skew octagonal boundary and positive edge lengths. The other
+surviving marking at the second pentagon is H175.
+
+A degree-five corner on $C_5$ has four exterior angles of $60^\circ$
+and defect $12^\circ$. With a trivalent anchor there are 14 angular belts
+with every basal fold fixed and 42 with a continuous parameter. The 14
+fixed belts have no closures. For the 42, growing from the seed edges
+with determined dihedrals and testing the exposed rim gives the
+verdicts in the machine-readable census.
+\newpage
+\section*{A complete subcase from the conditional-edge classification}
+Precisely \textbf{72} of the closed types have no trapezoid $Z$.
+There are 37 with constant face words only (including the two standard
+members) and 35 with $A$ as the sole nonconstant word.
+
+To see why the classification applies to an arbitrary representative,
+orient each edge $e$ and let $u_e$ be its unit direction. On each
+equiangular face the unit directions sum to zero. On $A$ the opposite
+directions cancel. These vectors therefore integrate on the sphere
+map to vertex positions $q_v$. On the normal cone at $v$ set
+$h(y)=\langle q_v,y\rangle$. The pieces agree across common walls.
+Their gradient jumps are positive multiples of the original jumps,
+so restriction to a generic line proves convexity, with a strict bend
+across each wall. Thus $h$ gives a unit-edge convex polyhedron with the
+same normal fan. Each $A$ is now a unit rhombus whose short diagonal
+divides it into two equilateral triangles. This adds a flat edge and
+retains positive curvature at every vertex.
+
+Conversely, merging the coplanar triangles in such a unit representative
+recovers its maximal faces. Filtering the corrected list of 78
+conditional-edge polyhedra for at least one pentagon, at least one
+rhombus and only triangles, squares, pentagons and these rhombi gives
+35. All 35 resulting labelled maps were compared with the present
+census. This found one additional map, $P_{5,3}$, on which all ten
+pentagons have marking U21. A replay reaches its retained 15-face
+patch by 14 successive attachments. At this point all ten exposed edges
+lack a finite dihedral menu. Supplying the exact fold on the marked edge
+between its two degree-five corners (cosine approximately $-0.9315744823$)
+gives a path using the ordinary candidate rules to the complete 50-face
+map. All 42 vertices, the 50 supporting planes, and the matching closed
+map were verified algebraically. The replay supplies no uniqueness
+claim for that fold.
+See \href{https://doi.org/10.1090/S1061-0022-10-01105-2}{Timofeenko's classification},
+its \href{https://doi.org/10.1090/S1061-0022-2012-01217-3}{correction}
+and \href{https://tupelo-schneck.org/polyhedra/index.html}{Tupelo-Schneck's catalogue and face data}.
+
+\section*{Outstanding fold parameters}
+With at least one degree-five corner and no trivalent corner, 468 belts
+pass cyclic fold matching. Necessary whole-rim conditions exclude 241.
+In the remaining 227, two have closed witnesses. When just one corner
+has degree five, each of the eight off-base edges at quadrivalent
+corners must end at a vertex of degree at least four in any closure.
+
+The five-degree-five belt H82 has the snub dodecahedron as a witness.
+Before rim matching it has $2^5 4^{10}$ indexed first layers.
+Burnside's lemma gives $(2^5 4^{10}+4\cdot32+5\cdot8192)/10
+=3,359,552$ up to the pentagon's symmetries. The five fold parameters
+are independent on an open set of seed configurations. Initial interval
+tests allow whole parameter cells. They supply no exhaustion of H82.
+
+Every further type must contain $Z$. Re-rooting there bounds the
+number of continuous basal folds by two. Its two obtuse corners have
+degree at most four. A trivalent link fixes its incident folds and a
+quadrivalent link transfers one fold to the next. This gives a
+lower-dimensional route to the remaining closures.
+
+\newpage
+\section*{Pentagon belts with closed witnesses}
+Each group of digits lists the exterior sectors at one corner, in cyclic
+order around the pentagon. The additional face at every corner is the
+marked $C_5$. For example, $3333$ denotes four exterior angles of
+$60^\circ$ each. The incident faces may be mixed. The count includes
+any standard member. A complete row gives the final count for that
+belt. An open row gives a lower bound.
+\begin{longtable}{@{}l l r l@{}}
+\toprule Belt & Exterior sectors at the five corners & Types & Closure search\\
+\midrule\endfirsthead
+\toprule Belt & Exterior sectors at the five corners & Types & Closure search\\
+\midrule\endhead
+\input{incidence.tex}
+\bottomrule\end{longtable}
+\end{document}

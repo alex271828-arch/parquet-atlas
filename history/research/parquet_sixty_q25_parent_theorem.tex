@@ -1,0 +1,214 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ph}{\varphi}
+\title{Decagonal parents and the classification of belt Q25}
+\date{6 December 2026}
+\begin{document}
+\begin{abstract}
+In the residual pass for the face word $B=(3,6,6,6,6)$ there are
+5,792,299 unmarked parquet-polyhedron types admitting belt Q25.
+On its 21 rectangular pentagon rings the parent is obtained at the
+level of the spherical normal fan and belongs to the classified T22
+families. A direct removal of the bevel on a specified metric can
+fail. The three other rings force cupola configurations and contribute
+48 types outside the previous count, including six with two modified
+centers.
+\end{abstract}
+\maketitle
+
+\section{Conventions and the rectangular rings}
+Write $j$ for a face angle $\pi-2\pi/j$. The catalogue has nine
+constant and three mixed words,
+\[
+ j^j\ (j=3,4,5,6,8,10,12,16,20),\qquad
+ B=(3,6,6,6,6),\quad A=(3,6,3,6),\quad Z=(3,3,6,6).
+\]
+Faces are maximal facets. Maps retain the corner labels and allow reflection.
+The five side neighbors of the marked $B$ in Q25 are, in order,
+rectangle, decagon, rectangle, decagon, rectangle, starting at the
+acute vertex. An equiangular pentagon $P$ is opposite $B$ at that vertex.
+The preceding ring census gives 24 possible complete rings around $P$.
+Twenty-one have five rectangular side neighbors. In each other ring
+the side opposite the acute vertex touches a decagon ($D$), triangle
+($T$), or $Z$.
+
+On any representative of a rectangular ring, an arbitrarily small
+parallel inward cut of $P$ opens all five of its corners at once.
+The resulting face $P'$ is an equiangular decagon. The marked $B$
+becomes an equiangular hexagon $H$. Its opposite outgoing bevel $R$
+is the rectangle that formerly bordered the side of $B$ opposite its
+acute vertex. The unchanged decagons $D_1,D_2$ flank $R$. Along its
+last edge $R$ meets a facet $W$. Already on the seven-face first layer,
+the known $90^\circ,144^\circ$ sectors there leave a spherical gap of
+$120^\circ$ and budget strictly less than $126^\circ$. Two
+$60^\circ$ sectors cannot span this gap with a strict intervening
+fold. Each end is trivalent, and $W$ has two consecutive $120^\circ$
+corners. The rooted words are $(6,6,3,3)$, the three readings of $B$
+starting $6,6$, and $6^6$. The angle opposite $P$ elsewhere on its
+ring causes no change to the two corners in question.
+
+\begin{lemma}
+Let $w$ be the width $|H\cap R|$ and $l$ the length $|D_1\cap R|$;
+let $\ph=(1+\sqrt5)/2$. Moving only the support of $R$ outward
+removes it in favor of a positive $D_1D_2$ edge precisely when
+$l>\ph w$.
+\end{lemma}
+\begin{proof}
+At outward displacement $s$ the two dimensions of $R$ are
+$w-2\ph s$ and $l-2\ph^2s$, from the two trivalent folds at
+its corners. No other supporting plane can obstruct the move before
+the first collapse. Indeed, intersect the old halfspaces other than
+that of $R$. A point of a formerly disjoint facet plane on or beyond
+the old plane of $R$ would, by the segment to an old point of that
+facet, put the old facet in contact with $R$. The four simple corners
+give its full set of neighbors. At equality the two collapses coincide.
+For $l<\ph w$ the other pair of facets gains the edge.
+\end{proof}
+The distinction is present within individual types. For a single
+closed marked type there are exact strictly supported representatives
+with $w=1$ and $l=\ph-1,\ph,\ph+1$. The aspect certificates include
+all three signs on a witness for each rectangular ring.
+
+\section{A parent for every rectangular-ring type}
+\begin{theorem}
+Every realized Q25 type with a marked rectangular ring has a T22 parent
+as an angle-labelled map, and is one of the previously constructed
+decorated-dodecahedral types. Each such marked type has a representative
+on which the parent can be realized.
+\end{theorem}
+\begin{proof}
+Consider the complete spherical normal fan of the opened polyhedron.
+Write $d_1,r,d_2$ for the unit normals of the two decagons and the
+rectangle. The longitudinal sides of the rectangle are parallel and
+have equal folds against the two decagons, on opposite sides.
+Consequently $r$ lies strictly inside the short great-circle arc
+$d_1d_2$ and is parallel to $d_1+d_2$. Its four incident spherical
+triangles have third vertex $n_H$ or $n_W$. Erase $r$: the two
+triangles on the $H$ side unite to the nondegenerate spherical triangle
+$(n_H,d_1,d_2)$, and likewise on the opposite side for $W$. Their
+interiors and union are preserved. In particular this is a complete
+spherical fan with strict convex vertex links for every sign of
+$l-\ph w$. Before the erasure the inequality of $R$ strictly
+separates the common line of the two decagon planes from the solid,
+so there was no earlier $D_1D_2$ edge.
+
+In the dual map $H$ and $W$ each replace $6,6$ by $3$; every other
+retained facet keeps its word. In particular $H$ becomes a trivalent
+$B$, with neighboring sizes $10,4,10,4,10$. Its acute vertex lies
+on the newly restored edge. This is precisely the T22 marking.
+This part of the argument uses angles and incidences throughout;
+it does not assume a positive physical length on that edge.
+
+The archived T22 census covers these spherical maps. Its arc and
+bridge tests use sectors, tangent directions and folds. During exterior
+attachment a genuine fan has the required cyclic links and strictly
+convex local supporting cones. Shared rays and facets agree, and each
+face has simple boundary. On 60,412 layers the raw angular leaf count
+equals the independently counted oriented family lower bound
+(138,894,068 leaves). On the other 79 the distinct marked angular maps
+equal the known marked maps (216,875 layer entries). The certificate
+audit checked all 60,491 layers on 1,258 rims, with zero metric
+exclusions and zero unresolved branches. Distinct oriented family maps
+require distinct leaves on the count-first layers. On the classical
+layers the comparison was directly between sets of marked maps.
+Hence the erased map, with its marking, occurs in a known T22 family.
+
+We now reverse both operations on that family, keeping the marking.
+In its dodecahedral description the T22 face is an old vertex face at
+which exactly two bevels are selected, with no incident collapsed or
+cupola panel. Its three neighboring decagons are original panels.
+A crown touches its own walls, and a diminished center touches
+pentagons and rectangles; neither supplies one of these decagons at
+the marked vertex. On the opposite panel $P'$ the common side with
+the marked $B$ is an old vertex chord. It fixes which parity of its
+ten sides corresponds to original dodecahedron edges. All five of
+these sides border rectangles in the Q25 opening. They are original
+edge bevels: an ordinary cupola on an adjacent original panel would
+place a triangle or a cut triangle $Z$ along that edge. The altered
+center of a modified family has only collapsed original neighbors.
+Thus all five perimeter bevels of $P'$ are selected and $P'$ has no
+adjacent cupola seat.
+
+Select the third edge at the old marked vertex and designate $P'$ a
+collapsed panel. The third edge is free since its two incident panels
+are the uncollapsed $D_1,D_2$ and neither hosts a cupola. These are
+permitted decoration data and the simultaneous construction realizes
+them. In a modified family the T22 marking is on the antipodal original
+face's vertices; the three panels at such a vertex avoid the removed
+center and its immediate neighbors. The marked operations preserve
+the modified cap. Reinstating the rectangle splits the restored edge
+and restores its original endpoints on $H,W$. The five designated
+chords of $P'$ then collapse, recovering exactly the marked Q25
+incidences. The small-bevel construction can take the outgoing bevel
+arbitrarily narrow while the old ridge has positive length. This
+gives a representative on which the desired metric inverse succeeds.
+\end{proof}
+
+\section{The exceptional rings and the unmarked count}
+On the $D$ ring the exceptional decagon has an alternating exterior
+collar of five pentagons and five rectangles. On the $T$ and $Z$
+rings the entire eleven-facet whole or cut gyrated cupola is forced,
+with the same exterior collar. In the latter two cases the ten basal
+tangents lie in one plane, with successive $36^\circ$ turns, in every
+realization. Removal of the cap gives the $D$ case. Conversely any
+such $D$ admits a sufficiently shallow cut cupola in either phase.
+The phase placing rectangles along its five pentagon sides makes
+the ring of the marked $P$ rectangular, with half-word $(Z_-,Z_+)$
+on both sides in the notation of the ring census. A whole cap at
+fixed basal metric also requires the five intended triangle bases to
+have equal lengths. The cap proof gives the inclinations, the strict
+convexity checks and the two local attachment traversals.
+
+For an independent count, exhaust the three entire exteriors
+with full face words and the exact spherical links. Each gives 817
+closed rooted occurrences and 246 unmarked angular maps; no free fold
+or pending boundary remains. Each terminal type has a realization
+certificate or equals a previously realized family map. Their union
+has 735 unmarked codes. Of these 687 belong to the previously counted
+single-center families, 229 in each phase. The remaining 48 have the
+following descriptions.
+
+\begin{itemize}
+\item One modified center and a whole or cut ordinary cupola at the
+antipodal face give 42 types. In the common underlying decoration
+the only remaining optional bevels form a five-cycle. Its nonempty
+edge subsets have seven orbits up to dihedral symmetry. There are
+three states at the modified center and two at the antipodal seat,
+giving $7\cdot3\cdot2=42$.
+\item Two modified centers at dual distance two give six types.
+Ten original panels are collapsed before the center modifications.
+The Q25 marking forces all thirty original edges to be beveled.
+The symmetries allow the two centers to be exchanged. The unordered
+pairs with repetition of the three states give six types. A pair of
+different states accounts for one map in two exceptional ring rows.
+\end{itemize}
+
+\begin{theorem}
+Exactly \textbf{5,792,299} distinct unmarked residual PP types admit
+the Q25 belt.
+\end{theorem}
+\begin{proof}
+The old family has $5{,}791{,}501$ ordinary types and 750 with one
+modified center, all realized. The parent theorem covers every
+rectangular ring by these families. The exceptional-ring union adds
+the 48 distinct maps above; exact recognition and the full
+angle-labelled map comparison separate them from the old family.
+Thus $5{,}791{,}501+750+42+6=5{,}792{,}299$. Several Q25 markings
+on one map contribute once. Independently the rectangular rings give
+$5{,}791{,}798$ types and the three exceptional rings give $735$.
+Reading all markings on the latter identifies $234$ common types.
+Thus the ring union also gives $5{,}791{,}798+735-234=5{,}792{,}299$.
+\end{proof}
+
+\noindent\small
+The final ledger is \nolinkurl{q25-classification.json} under
+\nolinkurl{output/parquet-sixty-single-quad/}. The aspect,
+T22 angular, and exceptional closure certificates in that directory
+are listed with their digests in the ledger. The individual ring
+table and proofs of the opening, inverse bevel, and cupola statements
+are in the companion Q25 papers.
+\end{document}

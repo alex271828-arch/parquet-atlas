@@ -1,0 +1,234 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,left=.92in,right=.92in,top=.83in,bottom=.76in]{geometry}
+\usepackage{booktabs,amssymb,microtype,tikz}
+\definecolor{ink}{HTML}{233A46}
+\definecolor{teal}{HTML}{006B61}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{empty}
+\begin{document}
+{\small\sffamily\bfseries\color{teal} PASS $Z$}\par
+{\LARGE\sffamily\bfseries\color{ink} Closures of degree pattern $4434$}\par
+\textbf{Four distinct closed PP types occur up to reflection.} All four
+come from belt 1 and already occur in the earlier pass-$Z$ catalogue. Belt 2 has
+no closure, so this degree pattern adds no new type.
+\begin{minipage}[c]{.27\linewidth}\centering
+\begin{tikzpicture}[scale=.85]
+\coordinate(a)at(0,0);\coordinate(b)at(1.6,0);
+\coordinate(c)at(2.1,-.866);\coordinate(d)at(-.5,-.866);
+\filldraw[draw=teal,fill=teal!8,thick](a)--(b)--(c)--(d)--cycle;
+\foreach \p in {a,b,d}\fill[teal](\p)circle(2.4pt);
+\filldraw[draw=ink,fill=white](c)circle(2.4pt);
+\node[above]at(a){$v_0$};\node[above]at(b){$v_1$};
+\node[below]at(c){$v_2$};\node[below]at(d){$v_3$};
+\node at(.8,-.43){$Z$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.68\linewidth}
+Of 1,150 edge-compatible angular rings, two match all four folds.
+Their fans in marked order are
+$((3,m,3),(3,m,3),(6,6),(3,3,3))$ with $m=4,5$.
+Each first layer assigns four edge neighbors and three faces that touch
+the seed only at a corner. Reflection identifies the $4443$ reading.
+\end{minipage}
+\begin{center}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Belt&Raw&Outer links&Positive lengths&Rim edges pass&Layers witnessed\\
+\midrule
+1 \ ($m=4$)&64&8&8&6&4\\
+2 \ ($m=5$)&64&4&4&2&0\\
+\midrule
+Total&128&12&12&8&4\\
+\bottomrule
+\end{tabular}
+\end{center}
+At each edge there are two rooted face words. At $v_0,v_1$ the
+corner-only faces must be $m^m$. The corner-only face at $v_3$ has four
+rooted choices, giving $2^4\cdot4=64$ assignments per belt. The outer
+link check identifies all spoke tips forced together by a triangle.
+The length check closes each of the eight faces with strictly positive
+lengths shared across every common edge. Repeating the enumeration in
+the reflected orientation gives the same twelve assignments.
+ 
+Write $T=3^3$, $Z=(3,3,6,6)$ for a trapezoid and $A=(3,6,3,6)$
+for a $60^\circ/120^\circ$ parallelogram. In all twelve survivors the $v_1v_2$ panel is a $Z$ with
+rooted word $(3,6,6,3)$, and the $v_3v_0$ panel is $T$. The remaining
+choices are tabulated below. Column headings give the long-base panel
+at $v_2v_3$ followed by the corner-only face at $v_3$. Their rooted
+$Z$ words are $(6,3,3,6)$ and $(3,3,6,6)$ respectively, and their
+rooted $A$ words are $(6,3,6,3)$ and $(3,6,3,6)$. A $Z$ on the short
+base has rooted word $(3,3,6,6)$.
+\begin{center}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Belt&Short-base panel&$(Z,Z)$&$(Z,A)$&$(A,Z)$&$(A,A)$\\
+\midrule
+1&$T$&$1.1^{*}$&$1.2^{*}$&$1.3^{\dagger}$&$1.4^{*}$\\
+1&$Z$&$1.5^{*}$&$1.6$&$1.7^{\dagger}$&$1.8$\\
+2&$Z$&$2.1$&$2.2$&$2.3^{\dagger}$&$2.4^{\dagger}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+A star marks a layer on a previously classified PP. Each of the four
+starred layers has one such type. A dagger marks a layer with an exposed
+edge whose endpoints admit no common fold and face word. The remaining
+four layers pass this check and have no earlier witness. Page 2 settles
+belt 2, and page 3 gives the exhaustive census for belt 1.
+ 
+\textbf{Why face types matter here.} Let $L$ be the seed's leg length.
+The triangular panel gives a spoke of length $L$ at $v_0$. The
+short-base panel has equal spokes $q$ at its two ends, whether it is
+$T$ or $Z$. The trapezoid across $v_1v_2$ has leg $L$ and short base
+$t>0$, so its long base gives a spoke $L+t$ at $v_1$. If both
+$m^m$ faces were regular, their adjacent sides would give
+$L=q=L+t$. At least one of the two must therefore be nonregular.
+\newpage
+{\small\sffamily\bfseries\color{teal} PASS $Z$ \quad DEGREE PATTERN $4434$}\par
+{\LARGE\sffamily\bfseries\color{ink} The pentagonal belt gives no closed type}\par
+Layers $2.1$ and $2.2$ have the same obstruction at the short base.
+Let $C$ be the trapezoid on that base. Its long base touches the marked
+face, and each of its legs touches a $5^5$ pentagon. At both leg edges
+the belt fixes the interior dihedral cosine to
+$h=-\sqrt{(5-2\sqrt5)/3}$. The following calculation keeps just these
+three faces and their angular data.
+
+\begin{center}
+\begin{minipage}[c]{.46\linewidth}\centering
+\begin{tikzpicture}[scale=.92,line join=round]
+\coordinate(v0)at(-1,0);\coordinate(v1)at(1,0);
+\coordinate(v2)at(.55,1);\coordinate(v3)at(-.55,1);
+\coordinate(v4)at(2,-.05);\coordinate(v5)at(2.35,.85);
+\coordinate(v6)at(1.65,1.55);\coordinate(v7)at(-1.65,1.55);
+\coordinate(v8)at(-2.35,.85);\coordinate(v9)at(-2,-.05);
+\draw[fill=teal!7](v2)--(v1)--(v4)--(v5)--(v6)--cycle;
+\draw[fill=teal!7](v0)--(v3)--(v7)--(v8)--(v9)--cycle;
+\draw[fill=teal!18](v0)--(v1)--(v2)--(v3)--cycle;
+\draw[teal,line width=1.4pt](v2)--(v3);
+\foreach \i in {0,1,4,9}\node[below,font=\scriptsize]at(v\i){\i};
+\foreach \i in {2,3,5,6,7,8}\node[above,font=\scriptsize]at(v\i){\i};
+\node at(0,.44){$C$};
+\node at(-1.5,.68){$5^5$};\node at(1.5,.68){$5^5$};
+\end{tikzpicture}\\
+{\footnotesize Incidence sketch. Edge $23$ is the exposed short base.}
+\end{minipage}\hfill
+\begin{minipage}[c]{.50\linewidth}\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+Faces added&Edge tested&Options\\
+\midrule
+None&$(2,3)$&$T$ or $Z$\\
+$T$&$(3,7)$&$T$ or $Z$\\
+$Z$ or $TT$&$(2,10)$&$T$ or $Z$\\
+\bottomrule
+\end{tabular}
+\smallskip
+
+{\footnotesize Here 10 is the new vertex adjacent to 2 in the first
+attachment. Every $Z$ in the tree presents its long base.}
+\end{minipage}
+\end{center}
+
+At each end of edge $23$, the $108^\circ$ and $120^\circ$ corners already
+use $228^\circ$. The fixed fold leaves a spherical gap between
+$101^\circ$ and $102^\circ$. No single allowed sector spans it.
+Two more sectors must both be $60^\circ$ to stay within the strict
+$132^\circ$ budget. Thus the new face has $60^\circ$ at both ends.
+The residual catalogue supplies precisely $T$ and $Z$ in this rooting.
+Repeating the endpoint calculation gives the table above. All five
+terminal branches have an impossible edge.
+
+\begin{itemize}
+\item $ZZ$ and $TTZ$ fail at $(5,6)$. At vertex 6 the remaining gap
+lies between $131^\circ$ and $132^\circ$. The two known sectors use
+$228^\circ$. Any affordable single sector, or any pair, spans at most
+$120^\circ$ in the residual alphabet.
+\item $TZ$ fails at $(2,10)$. The fold cosine required at vertex 2 is
+$(\sqrt5-4)/3>-0.6$. Every admissible value at vertex 10 is less
+than $-0.8$.
+\item $TTT$ and $ZT$ fail at $(6,10)$. The fold and face word at
+vertex 10 constrain the new sector at vertex 6. Its possible labels
+are $3,6$ in $TTT$ and $3,6,4,5$ in $ZT$. In that order the
+remaining gaps are in $(128,129)$, $(69,70)$, $(96,97)$, $(82,83)$
+degrees. The largest affordable angular spans at vertex 6 are
+$120^\circ,60^\circ,90^\circ,60^\circ$, respectively.
+\end{itemize}
+
+The exact angular data and face choices at all nine nodes also occur
+in the trapezoid-first proof for $3443/8.1$. The obstruction applies
+for arbitrary side lengths, including unequal sides on either pentagon.
+A second traversal of the full reflected layers examined 118 patches
+for $2.1$ and 39 for $2.2$ and exhausted both. With $2.3$ and $2.4$
+already excluded, this completes belt 2.
+\newpage
+{\small\sffamily\bfseries\color{teal} PASS $Z$ \quad DEGREE PATTERN $4434$}\par
+{\LARGE\sffamily\bfseries\color{ink} Four closures of the rectangular belt}\par
+In belt 1 the two corner-only faces at the short base are rectangles.
+The table records all angularly closed maps for each marked first layer.
+The five rightmost columns give the complete face inventory of the
+realized type, with $R=4^4$ and $H=6^6$. Each inventory includes the
+marked $Z$.
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lrrrcrrrrr@{}}
+\toprule
+&\multicolumn{1}{c}{Patches}&\multicolumn{1}{c}{Angular}&
+ \multicolumn{1}{c}{Realized}&&\multicolumn{5}{c}{Face inventory}\\
+\cmidrule(l){6-10}
+Layer&visited&closures&types&&$T$&$R$&$A$&$Z$&$H$\\
+\midrule
+$1.1$&33&3&1&&4&3&0&7&0\\
+$1.2$&23&1&1&&2&2&3&5&0\\
+$1.3$& 1&0&0&&\multicolumn{5}{c}{---}\\
+$1.4$& 8&1&1&&2&3&3&4&0\\
+$1.5$&29&2&1&&2&3&0&8&1\\
+$1.6$&11&0&0&&\multicolumn{5}{c}{---}\\
+$1.7$& 1&0&0&&\multicolumn{5}{c}{---}\\
+$1.8$& 6&0&0&&\multicolumn{5}{c}{---}\\
+\midrule
+Total&112&7&4\\
+\bottomrule
+\end{tabular}
+\end{center}
+At each step the search fixes an exposed edge and exhausts its
+compatible continuations, including identifications forced by an
+existing supporting plane. Layers $1.3$ and $1.7$ have an impossible
+edge immediately. The searches from $1.6$ and $1.8$ exhaust their
+continuations before a map closes. An independent traversal visited
+124 patches and recovered the same closed maps.
+
+\textbf{A forced zero edge in two angular maps.}
+Of the seven angular closures counted with their marked layers, three
+fail the side-length test. These give two unmarked maps, one occurring
+in $1.1$ and $1.5$ and the other only in $1.1$. Both contain a
+trapezoid $C$ whose long base and leg are connected by the same chain
+of length equalities. The table uses a numbering from layer $1.1$ for
+each map. Each entry $i,j$ denotes the edge joining vertices $i$ and $j$.
+\begin{center}
+\small
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+&Long base&&&&&&&Leg\\
+\midrule
+Both maps&$1,9$&$6,24$&$20,k$&$28,29$&$14,28$&$3,17$&$0,3$&$1,2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Consecutive entries have equal length by the faces
+$R,X,R,T,Z,T,Z$, in order. In the shared map $(X,k)=(Z,30)$ and
+in the other $(X,k)=(T,24)$. Each step uses opposite sides of a
+rectangle, the legs of a trapezoid, or two sides of an equilateral
+triangle. The base angles of $C$ are $60^\circ$, so its long base
+exceeds its short base by one leg. The chain makes the long base
+equal to one leg, forcing the short base $(2,10)$ to vanish.
+
+The witnesses for $1.1$ and $1.5$ occur at $3344/32.12$ and $3344/32.13$,
+respectively. Those for $1.2$ and $1.4$ occur at $3334/2.4$ and
+$3334/3.7$. Every edge of these four witnesses has length $1$, $2$, $3$,
+or $4$. Their rectangles tile by unit squares. On every other face the
+edge directions lie in the triangular lattice, and the integral sides
+give a tiling by unit equilateral triangles. The four inventories
+distinguish the types after the marking is forgotten and reflection
+is allowed.
+\end{document}

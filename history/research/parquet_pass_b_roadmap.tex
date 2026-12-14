@@ -1,0 +1,213 @@
+\documentclass[11pt]{amsart}
+\usepackage[a4paper,top=16mm,bottom=19mm,left=17mm,right=17mm]{geometry}
+\usepackage{amssymb,booktabs,array,tabularx,xcolor,tikz,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Enumerating pass B — classification roadmap},pdfsubject={Parquet polyhedra containing the pentagon (3,6,6,6,6)}}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{182B3A}
+\definecolor{muted}{HTML}{455C68}
+\definecolor{rulec}{HTML}{B8C7C9}
+\definecolor{teal}{HTML}{086855}
+\definecolor{mint}{HTML}{E9F5EF}
+\definecolor{amber}{HTML}{8B4C0E}
+\definecolor{sand}{HTML}{FFF4E2}
+\definecolor{blue}{HTML}{275C82}
+\definecolor{pale}{HTML}{EAF1F7}
+\definecolor{slate}{HTML}{F1F4F5}
+\color{ink}
+\pagestyle{fancy}\fancyhf{}
+\fancyfoot[L]{\sffamily\scriptsize\color{muted}\hyperlink{overview}{PARQUET POLYHEDRA \quad /\quad PASS B}}
+\fancyfoot[R]{\sffamily\scriptsize\color{muted}6 DECEMBER 2026 \quad / \quad \thepage}
+\renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}\raggedbottom
+\newcommand{\heading}[3]{\hypertarget{#1}{}\noindent{\sffamily\bfseries\small\color{blue}#2}\par
+  \vspace{2mm}{\sffamily\bfseries\fontsize{24}{27}\selectfont #3\par}\vspace{2mm}}
+\newcommand{\subh}[1]{\par\vspace{2.6mm}{\sffamily\bfseries\large #1\par}\vspace{0.8mm}}
+\newcommand{\done}[1]{\textcolor{teal}{\textsf{\textbf{#1}}}}
+\newcommand{\opened}[1]{\textcolor{amber}{\textsf{\textbf{#1}}}}
+\newcommand{\running}[1]{\textcolor{blue}{\textsf{\textbf{#1}}}}
+\newcommand{\src}[1]{\vfill{\color{rulec}\hrule}\vspace{1mm}{\raggedright\sffamily\footnotesize\color{muted}#1\par}}
+\newcommand{\atleast}[1]{\(\geq\)#1}
+\newcommand{\tabhead}[1]{\textsf{\textbf{#1}}}
+\newcommand{\railcard}[7]{%
+  \draw[rulec,thick,-{Stealth[length=2mm]}] (4,{#1+14}) -- (13,{#1+14});
+  \path[fill=#2,rounded corners=2pt] (14,#1) rectangle (175,{#1+28});
+  \fill[#3] (14,#1) rectangle (15.3,{#1+28});
+  \node[anchor=north west,inner sep=0pt,text=#3,font=\sffamily\bfseries\footnotesize] at (19,{#1+3}) {#4};
+  \node[anchor=north east,inner sep=0pt,text=#3,font=\sffamily\bfseries\footnotesize] at (171,{#1+3}) {#5};
+  \node[anchor=north west,inner sep=0pt,text width=150mm,align=left,font=\sffamily\bfseries\large] at (19,{#1+9}) {#6};
+  \node[anchor=north west,inner sep=0pt,text width=150mm,align=left,font=\small] at (19,{#1+17}) {#7};
+}
+\newcommand{\mref}[2]{\hyperlink{#1}{#2}}
+\begin{document}
+\thispagestyle{fancy}\heading{overview}{CLASSIFICATION ROADMAP}{Enumerating pass \(B\)}
+Mark a face of type \(B=(3,6,6,6,6)\). It has one \(60^\circ\) corner and four \(120^\circ\) corners.
+The branches below describe the \emph{five vertices of that marked face}. Upper layers may contain higher-degree vertices even when the seed is trivalent.
+
+\begin{tikzpicture}[x=1mm,y=-1mm]
+  \path[fill=ink,rounded corners=2pt] (0,0) rectangle (175,21);
+  \node[anchor=north west,text=white,inner sep=0pt,font=\sffamily\bfseries\large] at (5,3) {Choose a degree pattern on the marked pentagon};
+  \node[anchor=north west,text=white,inner sep=0pt,font=\small] at (5,12) {30 candidate patterns up to reflection. Two have been excluded entirely.};
+  \draw[rulec,thick] (4,21) -- (4,140);
+  \railcard{26}{mint}{teal}{COMPLETE}{\mref{tri}{2\enspace\(\rightarrow\)}}{All five seed vertices trivalent}{One pattern gives 23 angular belts and exactly \textbf{22,853,184} distinct closed types.}
+  \railcard{59}{sand}{amber}{PARTLY COMPLETE}{\mref{quad}{3--4\enspace\(\rightarrow\)}}{Exactly one quadrivalent seed vertex, all others trivalent}{Two placements give zero. At the acute corner, 24 of 27 belts are settled.\\At least \textbf{6,042,056} types admit this marking. Q9, Q25 and Q27 remain open.}
+  \railcard{92}{sand}{amber}{OPEN}{\mref{degrees}{5\enspace\(\rightarrow\)}}{Two to five quadrivalent seed vertices, all others trivalent}{16 open patterns. A control archive gives at least \textbf{3,947} distinct types\\spread across 10 of these patterns.}
+  \railcard{125}{sand}{amber}{OPEN}{\mref{degrees}{5\enspace\(\rightarrow\)}}{A degree-five acute vertex}{10 open patterns. A control archive gives at least \textbf{3,176} distinct types\\spread across five of these patterns.}
+\end{tikzpicture}
+
+\subh{How the enumeration proceeds}
+\(\text{Degree pattern}\ \longrightarrow\ \text{angular belt}\ \longrightarrow\ \text{first layer}
+\ \longrightarrow\ \text{caps or further layers}\ \longrightarrow\ \text{metric verdict}.\)
+For each closed map, check face closure with positive shared edge lengths, convexity, and the parquet condition. An undetermined rim fold requires its own closure argument. Count a map only once across all choices of \(B\).
+
+\subh{Distinct types across pass \(B\)}
+\textbf{At least 23,170,000 distinct types} are certified in the evidence counted here. The exact total is open. A single PP can enter several branches through different \(B\) faces.
+\src{The pass excludes 16 previously retired nonconstant face words. Neighbouring faces may have one of the three residual nonconstant words \(B,(3,3,6,6),(3,6,3,6)\), or an admissible constant word. Counts identify unmarked facet maps with their corner angles, up to reflection. Side lengths vary within a face type. Census as of 6 December 2026, 11:51 Dubai time.}
+\newpage
+\heading{tri}{COMPLETE \quad /\quad TRIVALENT SEED}{The 23 trivalent belts}
+The angle test gives 23 belts, denoted T1 through T23. Of 1,145 first-layer assignments up to reflection, 953 pass the outer vertex-link test and 691 admit positive shared side lengths. These 691 layers occur on 22 belts. Every continuation branch has been exhausted.
+
+\subh{Distinct closed types admitting each belt}
+{\small The first-layer column counts positive assignments up to reflection. A type can occur in several rows. Belt numbers restart in the single-quadrivalent census on page 3.}
+\par\vspace{1mm}
+\begin{minipage}[t]{.475\linewidth}
+\centering\small\renewcommand{\arraystretch}{1.27}
+\begin{tabular*}{\linewidth}[t]{@{\extracolsep{\fill}}lrr@{}}
+\toprule \tabhead{Belt} &\tabhead{First layers}&\tabhead{PP types}\\ \midrule
+T1&2&2\\T2&6&6\\T3&36&13\\T4&26&20\\T5&2&2\\T6&14&6\\
+T7&9&8\\T8&1&3\\T9&9&8\\T10&94&32\\T11&61&63\\T12 (\(n=5\))&1&1\\
+\bottomrule\end{tabular*}
+\end{minipage}\hfill
+\begin{minipage}[t]{.475\linewidth}
+\centering\small\renewcommand{\arraystretch}{1.27}
+\begin{tabular*}{\linewidth}[t]{@{\extracolsep{\fill}}lrr@{}}
+\toprule \tabhead{Belt} &\tabhead{First layers}&\tabhead{PP types}\\ \midrule
+T13&0&0\\T14&5&3,570\\T15&26&22\\T16&136&49\\T17&195&152\\
+T18&63&297\\T19 (\(n=7\))&1&0\\T20 (\(n=8\))&1&246\\T21 (\(n=9\))&1&0\\
+T22 (\(n=10\))&1&22,848,864\\T23 (\(n=11\))&1&0\\
+\bottomrule\end{tabular*}
+\end{minipage}
+
+\subh{Where the larger branches close}
+\textbf{T18.} Its 63 layers give 297 types in union. Layer 1 (\(\mathrm{ZRZRZ}\)) gives 26. Layer 63, with three equiangular hexagons and two rectangles, gives 19.
+
+\textbf{T20.} The 36 wholly trivalent \emph{exposed rims} give \(127+45=172\) types. The other 26 rims give 37 cut and 37 uncut types. The two sets are disjoint, giving \textbf{246}.
+
+\textbf{T22.} All 1,258 rims and 60,491 layer assignments were certified. The 22,848,324 ordinary family types and three families of 180 each give \textbf{22,848,864}. The exhaustive search found zero additional types.
+
+\subh{How the exact trivalent total was obtained}
+The 16 ordinary belts, including the controls, give 4,073 distinct maps after merging repeated markings. All trivalent \(B\) markings on those maps were checked against the six special belts. The \(n=5,8,10\) branches are mutually disjoint; \(n=7,9,11\) and T13 contribute zero. Thus
+\[
+  4,073+1+246+22,848,864=\boxed{22,853,184}.
+\]
+\src{See the trivalent sweep \texttt{remarkings.json}, cap controls, both rim-8 closure archives and the final merged rim-10 \texttt{report.json}. The disjoint-union check and per-belt source inventory are recorded in \texttt{trivalent.json} in the accompanying evidence directory.}
+\newpage
+\heading{quad}{PARTLY COMPLETE \quad /\quad SINGLE QUADRIVALENT SEED}{Which of the 27 belts remain?}
+Up to reflection, the unique quadrivalent corner lies at the acute vertex, an adjacent obtuse vertex, or a farther obtuse vertex. The acute belts are denoted Q1 through Q27. The two obtuse placements each yield \done{zero angular belts}. Only the acute placement reaches the table.
+
+\[
+  \boxed{27\ \text{angular belts}}
+  \ \longrightarrow\ 1,785\ \text{assignments}\ \longrightarrow\ 1,148\ \text{outer links}
+  \ \longrightarrow\ \boxed{988\ \text{positive first layers}}.
+\]
+
+{\small\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}lrrX@{}}
+\toprule \tabhead{Acute belt} & \tabhead{First layers} & \tabhead{PP types} & \tabhead{Closure status} \\\midrule
+Q1&40&19&\done{Exhausted}\\ Q2&176&42&\done{Exhausted}\\ Q3&298&141&\done{Exhausted}\\ Q4&115&205&\done{Exhausted}\\
+Q7&3&97&\done{Exhausted}\\
+Q9&75&\atleast{251,364}&\running{Active}. 24 layers in the independent sweep.\\
+Q12&27&1,617&\done{Exhausted}\\ Q22&115&224&\done{Exhausted}\\
+Q23&63&454&\done{Exhausted}, including its hexagonal rim.\\ Q24&1&78&\done{Exhausted}\\
+Q25&1&\atleast{5,792,251}&\opened{Open}. The known family is counted. Exhaustion remains open.\\
+Q26&4&2,071&\done{Exhausted}\\
+Q27&70&\atleast{6,789}&\opened{Open}. All 70 layers need exhaustion.\\
+\addlinespace
+14 other belts&0&0&\done{Excluded}. Q5, Q6, Q8, Q10, Q11 and Q13--Q21.\\ \bottomrule
+\end{tabularx}}
+
+\subh{Why Q23 is now complete}
+Layer 1 gave 111 types with trivalent upper belts, one flat closure and one additional type with a quadrivalent upper corner, for 113 in all. The other 62 layers gave 350. Nine types occur in both sets, so \(113+350-9=\mathbf{454}\).
+
+\subh{What passes to the next stage}
+The Q25 family and the 249,805 Q9 types with no corner label 10 anywhere already give \textbf{at least 6,042,056} distinct types with a single-quadrivalent marking.\par The initial and supplementary closure audits settle \textbf{893 of the 988} positive first layers. The \textbf{95} sent forward are Q9 (24), Q25 (1), and Q27 (70). \hyperlink{open}{Page 4 gives the checkpoint for the 24-layer run.} A completed root traversal alone does not settle the resulting metrics and free rims.
+\src{See \texttt{parquet-sixty-single-quad/first-layers.json}, \texttt{summary.json}, and \texttt{b23-quadrivalent-upper-summary.json}. Supplementary archives supersede the earlier open flags for Q23 layer 1 and Q9 layer 7. Bounds in the table are verified witnesses or counted families. Exact rows include all marked occurrences.}
+\newpage
+\heading{open}{WORK IN PROGRESS \quad /\quad THE THREE OPEN BELTS}{What closure work remains?}
+\subh{Q9 \quad 75 first layers}
+Fifty layers were settled in the first audit. Layer 7 then closed. Its 755 finite-fold realizations plus 32 hexagonal-rim types give \textbf{787}, with no overlap. The shared octagonal rim on layers 1, 4 and 10 gives \textbf{1,332} distinct types. It overlaps layer 7 in 33, giving \textbf{2,086} in the union of those two audited subbranches. Other continuations of layers 1, 4 and 10 still enter the sweep.
+
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=-1mm]
+\path[fill=pale,rounded corners=2pt] (0,0) rectangle (171,12);
+\node[anchor=west,font=\sffamily\bfseries,inner sep=0pt] at (4,6) {24 first layers enter the two-order angular and metric search};
+\draw[rulec,thick,-{Stealth[length=2mm]}] (40,12)--(40,20);
+\draw[rulec,thick,-{Stealth[length=2mm]}] (130,12)--(130,20);
+\path[fill=slate,rounded corners=2pt] (0,20) rectangle (83,47);
+\path[fill=slate,rounded corners=2pt] (88,20) rectangle (171,47);
+\node[anchor=north west,text width=75mm,align=left,inner sep=0pt] at (4,23) {\textsf{\textbf{Air \(\cdot\) 6 layers \(\cdot\) 10 workers}}\\158/158 initial subtrees complete\\53,842 realized, 4,801 infeasible\\58,643 of 561,663 metric verdicts};
+\node[anchor=north west,text width=75mm,align=left,inner sep=0pt] at (92,23) {\textsf{\textbf{Droplet 01 \(\cdot\) 18 layers \(\cdot\) 32 workers}}\\336/462 initial subtrees complete\\196,524 realized, 8,935 infeasible\\205,459 of 1,410,819 metric verdicts};
+\end{tikzpicture}
+\end{center}
+The metric denominators count distinct maps discovered on each machine at the checkpoint and can grow while the angular search proceeds. The Air has layers 1, 4, 10, 13, 16 and 73. The Droplet has layers 19 through 70 in steps of three. At 11:51 Dubai time their realized sets shared 54 maps, giving \textbf{250,312} distinct realized types in the live sweep. Of these, 1,034 occur in the earlier union of 2,086, so the two sources together certify \textbf{251,364}. 
+
+\textbf{To close Q9,} exhaust the remaining angular subtrees, finish every metric verdict, verify agreement of forward and reverse traversals, and classify each unmatched free-fold rim.
+
+\subh{Q25 \quad one first layer}
+The decorated dodecahedron construction gives \(5,791,501+750=\mathbf{5,792,251}\) types. Of these, 5,724,448 also admit T22. Exhaustion requires deciding whether this layer has any closures outside that construction.
+
+\subh{Q27 \quad 70 first layers}
+Secondary \(B\) markings and direct witnesses already give \textbf{at least 6,789} types, including the 64-type icosahedral construction. None of the 70 layers has a complete continuation census.
+
+\src{Checkpoints taken on 6 December 2026 at 11:51:31 (Air) and 11:51:35 (Droplet), Dubai time. Positive counts use certified, distinct unmarked map codes. Live verdicts also include infeasible maps. See \texttt{b9-layer7-and-octagon.json}, \texttt{belt25-family.json}, \texttt{belt27-family.json}, prior certificates and the two dated checkpoint extracts.}
+\newpage
+\heading{degrees}{OPEN \quad /\quad MULTIPLE QUADRIVALENT OR DEGREE-FIVE CORNERS}{The 26 unexhausted degree patterns}
+Read a word around \(B\) starting at its acute corner and use the smaller reading under reflection. Every incident face angle is at least \(60^\circ\), and their sum at a vertex is strictly below \(360^\circ\). Thus a \(120^\circ\) seed corner permits degree at most four and the \(60^\circ\) corner permits degree at most five. This gives the entire seed-degree tree.
+\par\smallskip
+\begin{minipage}[t]{.49\linewidth}
+{\sffamily\bfseries Two or more degree-four corners}\\[-1mm]
+{\footnotesize No degree-five corner.}\\[.5mm]
+\begin{tabular*}{\linewidth}[t]{@{\extracolsep{\fill}}lrr@{}}
+\toprule \tabhead{Pattern}&\tabhead{Witnesses}&\tabhead{Status}\\ \midrule
+33344 & 70 & \opened{Open}\\
+33434 & --- & \opened{Open}\\
+33443 & 80 & \opened{Open}\\
+34334 & --- & \opened{Open}\\
+43334 & 1,011 & \opened{Open}\\
+43343 & 1,318 & \opened{Open}\\
+33444 & --- & \opened{Open}\\
+34344 & --- & \opened{Open}\\
+43344 & 266 & \opened{Open}\\
+43434 & --- & \opened{Open}\\
+43443 & 752 & \opened{Open}\\
+44334 & 1,298 & \opened{Open}\\
+34444 & --- & \opened{Open}\\
+43444 & 209 & \opened{Open}\\
+44344 & 4 & \opened{Open}\\
+44444 & 131 & \opened{Open}\\
+\bottomrule\end{tabular*}
+\end{minipage}\hfill
+\begin{minipage}[t]{.46\linewidth}
+{\sffamily\bfseries Degree five at the acute corner}\\[-1mm]
+{\footnotesize Zero to four degree-four obtuse corners.}\\[.5mm]
+\begin{tabular*}{\linewidth}[t]{@{\extracolsep{\fill}}lrr@{}}
+\toprule \tabhead{Pattern}&\tabhead{Witnesses}&\tabhead{Status}\\ \midrule
+53333 & 2,848 & \opened{Open}\\
+53334 & --- & \opened{Open}\\
+53343 & --- & \opened{Open}\\
+53344 & 850 & \opened{Open}\\
+53434 & --- & \opened{Open}\\
+53443 & --- & \opened{Open}\\
+54334 & 64 & \opened{Open}\\
+53444 & --- & \opened{Open}\\
+54344 & 24 & \opened{Open}\\
+54444 & 44 & \opened{Open}\\
+\bottomrule\end{tabular*}\par\vspace{3mm}
+{\footnotesize\textbf{How to read the table.} Each number is a lower bound obtained by checking all \(B\) markings on 10,398 realized maps in one fixed archive. A dash means that this archive supplied no witness. All 26 rows remain open. One PP can appear on several rows. The left column of patterns accounts for 3,947 distinct types and the right for 3,176. Exactly 1,610 occur on both sides through different markings, giving 5,513 in union.}
+\end{minipage}
+\subh{What has to be done for these patterns}
+Enumerate compatible belts for each degree word, enforce the first-layer links and positive shared lengths, then exhaust the continuations and resolve any free-fold families. The bounds already proved for a completable belt are 29 for labels at a \(B\)-edge and 14 for labels on faces that touch \(B\) only at a vertex. Their scope is the first layer. The patterns \(44444\) and \(54444\) have no trivalent seed corner to fix an initial fold.
+\subh{A lower bound on the full pass}
+Every T22 type and every type in the counted Q25 family has an equiangular decagon. Their union has \(22,848,864+5,792,251-5,724,448=22,916,667\) members. The two Q9 checkpoints contain 249,805 distinct realized types with no corner label 10 anywhere. Archived certificates give 6,040 more witnesses with that property, including 2,512 also in the checkpoints. The resulting \(249,805+6,040-2,512=253,333\) types are disjoint from the decagon union. Together these certify \(\boxed{23,170,000}\) distinct types across pass \(B\).
+\src{The accompanying evidence directory contains \texttt{patterns.json} and \texttt{pass-b-decagon-disjoint-audit.json}. Degree-pattern witnesses come from \texttt{b9-batch-prior.json.gz}. The first-layer label bounds are in \texttt{research/parquet\_sixty\_label\_bounds.py}.}
+\end{document}

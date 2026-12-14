@@ -1,0 +1,109 @@
+\section*{An apex incident to a trapezoid}
+
+\begin{lemma}
+If a trapezoid contains an apex, both ends of its long base are
+regular apices.
+\end{lemma}
+
+\begin{proof}
+Suppose $F$ has a nonregular apex $U$. Its long base joins $U$
+to an apex $V$ and both legs have fold $X$. Write the fold list
+at $U$ as
+\[
+                      X,\ a,\ b,\ c,\ d
+\]
+with the first two on the leg and the long base of $F$, respectively.
+Cutting the link at the $X$ crease leaves a convex quadrilateral
+with folds $a+Y,b,c,d+Y$. One fold determines the list. In particular
+$V$ has the identical list read from its leg toward $UV$, and is
+nonregular since $a\ne X$. Comparing with the regular link shows
+that $a-X,b-X,c-X,d-X$ have alternating strict signs. Across $UV$
+the other face must be a triangle $UVW$, since another trapezoid
+would give $b=X$. Neither apex touches a parallelogram by the
+preceding result.
+
+\smallskip
+\noindent\textbf{Short base on a pentagon.}
+Both ends of the short base are $B$. Across the leg from $U$ the
+neighbor has a $60^\circ$ sector at $U$ and a $120^\circ$ sector
+at the other end. It is therefore another trapezoid, and its
+short base lies on the next side of the same pentagon.
+Its long-base fold is $d$, on the other side of $X$ from $a$.
+The new trapezoid again has nonregular apices. Continuing forces
+long-base folds alternately above and below $X$ around a five-cycle,
+a contradiction.
+
+\smallskip
+\noindent\textbf{Short base on a triangle or long base.}
+These are the remaining possibilities. Let $J$ be the end of the
+leg $UJ$ opposite $U$. At $J$ the star is $C$. The neighbor on $UJ$
+has acute angles at both ends and thus must be a triangle $UJO$,
+since $J$ is ordinary and a trapezoid long base from $U$ must
+end at an apex. Its side $JO$ borders a pentagon at fold $y$.
+The spoke $UO$ has fold $d$. At $O$ the possible stars are $C,E,G$.
+The reference list at $C$ would give $d=X$.
+
+Suppose $O$ is $E$. Then $d=q_E(y)$, the $3|3$ fold of $E$ at
+mixed fold $y$. The three-sector identity at $U$ gives
+\[
+              Z_3(b)=K(d,X),\qquad Z_3(t)=\tfrac14-\tfrac34\cos t .
+\]
+Here $72<d<73$ and $0<K(d,X)<1/4$ by direct substitution
+(\texttt{z\_check.py}). Thus $0<\cos b<1/3$.
+At $W$ both $WU,WV$ have fold $b$.
+If ordinary, $W$ is $G$ since the sector of $UVW$ has two
+nonpentagonal neighbors. One of these creases is middle and has
+fold below $X$, impossible. If $W$ is an apex, the
+three-sector endpoint inequality gives $K(b,b)<1/2+Z_3(b)$.
+Indeed, for five consecutive unit rays $r_0,\ldots,r_4$ with
+folds $b,b$ at $r_1,r_2$, continuing the arc $r_2r_3$ by
+$60^\circ$ gives $r_3-r_2$. At $r_3$ strict convexity puts
+the direction to $r_0$ between those to $r_2,r_4$, so
+$r_0\cdot(r_3-r_2)<r_0\cdot r_4=1/2$.
+But
+\[
+              K(b,b)-1/2-Z_3(b)=(1-9\cos^2 b)/8>0 .
+\]
+This excludes $E$.
+
+We are left with $O$ of type $G$, where $d<X$ by the strict
+outer-crease comparison at $y$. Hence $c>X$.
+The face across $UO$ is acute at both ends, so it is a triangle
+$UOI$. The side $OI$ faces a nonpentagon. At $O$ the list therefore
+starts with $y,d,t$, where $t$ on $OI$ is the middle crease.
+The remaining face at $U$ between $UI$ and $UW$ is a triangle
+$UIW$. A trapezoid there would have a leg at $U$, whereas
+$b,c\ne X$. The identical list at $V$ gives the same conclusion at the
+other end. The counterpart of $O$ must also be $G$, and the
+corresponding triangle at $V$ is $VI'W$.
+
+If $W$ were ordinary it would be $G$, since neither neighbor
+of $UVW$ there is a pentagon. Exactly one of $UIW,VI'W$ would
+then border a pentagon on its other side at $W$, say $UIW$ on
+$IW$. At $I$ the triangles $UOI,UIW$ meet at fold $c>X$,
+with $OI$ off a pentagon and $IW$ on one. Thus $I$ is $G$ and
+$c$ is an outer crease. The pentagon fold $m$ on $IW$ is
+below $y$. But at $W$, starting at this pentagon and passing
+through $UIW,UVW$, the first three folds are $m,b,b$.
+The outer crease must exceed $30.9$ and the middle one be
+below $22$, a contradiction.
+
+Thus $W$ is an apex. Now $I$ must also be an apex. If ordinary
+it would again be $G$, this time with $c$ middle since neither
+$OI$ nor $IW$ borders a pentagon. This contradicts $c>X$.
+
+Finally $K(b,b)>-1/2$ at $W$ implies $b>30$ since
+$K(30,30)<-1/2$. We already have $30.9<d<X$. The following
+two bounds use only the two consecutive folds $X,d$ at $U$
+and $y,d$ at $O$.
+\[
+\begin{array}{c|c}
+ 30.9\le d\le34 & b<28\\
+ 34\le d\le42 & c<57,\quad t<11
+\end{array}
+\]
+The first line is impossible. On the second, $I$ has consecutive
+folds $t,c$ with $K(t,c)<K(11,57)<-1/2$. This is the last
+contradiction. The two lines are checked by the five-ray
+formula below in \texttt{z\_check.py}.
+\end{proof}

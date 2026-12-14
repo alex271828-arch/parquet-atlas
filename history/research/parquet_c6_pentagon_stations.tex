@@ -1,0 +1,151 @@
+\paragraph{Three pentagons on the hexagon.}
+Belt \(Q128\) occurs in
+exactly \textbf{20} unmarked closed types, allowing reflection.
+Its cyclic external fans are \((335,533)^3\), where a digit is the index
+of a face angle. The three edge panels with two \(5\)'s must be
+pentagons. Write \(x\) for the basal fold cosine on an intermediate
+edge panel and \(y=D(x)\) for the fold cosine on a pentagon, where
+\(D\) is the convex four-link transfer for the hexagon at \((3,3,5)\).
+The reverse fan has transfer \(D^{-1}\). The basal folds are therefore
+\((y,x)^3\) over the physical open interval \((x_-,x_+)\).
+Let \(c_j=\cos(\pi-2\pi/j)\) and \(s_j=\sin(\pi-2\pi/j)\).
+The two spoke cosines, next to the intermediate panel and the pentagon
+respectively, are
+\[
+ h=\frac{c_6c_5+s_6s_5 y-c_3^2}{s_3^2},\qquad
+ p=\frac{c_6c_3+s_6s_3 x-c_5c_3}{s_5s_3}.
+\]
+
+\paragraph{Corner panels.}
+Each of the six corner-only faces bears angle \(3\) on the seed. It can
+be a triangle or a mixed quadrilateral. If the latter presents a \(6\)
+at the end on the pentagonal panel, the prescribed \((5,6)\) sector pair
+has gap cosine \(c_5c_6+s_5s_6p\). This reaches \(-1/2\) only at
+\(x_+\) and is smaller in the open interval. The missing sectors can
+span at most \(120^\circ\), a contradiction. Hence any such mixed
+quadrilateral presents \(6\) at the end on the intermediate panel.
+If that panel is \(Z\), its far end has a \((6,6)\) pair of gap cosine
+\((1+3h)/4\). If it is triangular and one neighboring corner panel has
+a far \(6\), the outer gap cosine is \((5-9h^2)/8\); with two such
+neighbors it is \(1-(1+3h)^2/8\). Respectively the angle budget
+allows just one sector of label \(3,4,5\), one such sector, or
+coinciding end rays. Filtering these equations to the strict link domain
+leaves three possible spoke cosines. At those folds the whole-face
+and rim searches, with arbitrary positive shared side lengths, give no
+additional closed type beyond the trapezoid rerootings.
+
+\paragraph{Triangular corner panels.}
+The three intermediate edge panels are now independently \(T\) or \(Z\).
+A station consists of one such panel and its two corner triangles.
+At its top a \(T\)-station has known sectors \((3,3,3)\) with folds
+\((h,h)\), and a \(Z\)-station has two reflected \((3,6)\) ends of
+fold \(h\). A single missing sector \(j\) at a \(T\)-station imposes
+\[
+          1-2\bigl((1-3h)/4\bigr)^2=c_j.
+\]
+There are only four possible labels; the corresponding fixed-fold
+searches have no outstanding boundary. A single missing sector at a
+\(Z\)-end makes that obtuse end trivalent. The two acute ends are
+already quadrivalent on the hexagon and its other obtuse end cannot
+exceed degree four. Such a trapezoid is in the previously exhausted
+trapezoid subset.
+
+More generally, complete the outer fan at each station tip. Its chosen
+faces give their labels and folds on the left and right pentagon flanks.
+At a flank the known fan is \((5,3,b)\), with the other station
+supplying the same data at the far end of the pentagon. Completing
+these two fans gives a sector on either side of the far pentagon apex.
+Require that the resulting fan \((a,5,b')\) can close, simultaneously
+on all three pentagons. The four station words up to symmetry are
+\(TTT,TTZ,TZZ,ZZZ\).
+
+Put \(t=(x-x_-)/(x_+-x_-)\). The interval evaluation uses closed
+dyadic cells with outward-rounded arithmetic. For each permitted fan
+it encloses its possible end folds and keeps every solution of the
+edge-fold and face-word tests. With the previous corner-panel branch
+removed, the following are all surviving cells
+\([i/2^{20},(i+1)/2^{20}]\).
+\[
+\begin{array}{c|l}
+\text{Station word}&i\\ \hline
+TTT&9781,\quad 101814\text{--}101872\\
+TTZ&9781,\quad 101814\text{--}101835\\
+TZZ&9781,\quad 101811\text{--}101835\\
+ZZZ&9779\text{--}9782,\quad101806\text{--}101835,\quad
+277538\text{--}277813,\\[-2pt]
+&323362\text{--}324477,\quad341760\text{--}341780
+\end{array}
+\]
+
+\paragraph{The first four cells.}
+A triangular tip can continue here only by its single \(3\)-sector,
+which fixes \(h=-1/3\). At a split trapezoidal tip matching the two
+ends of its short upper base forces \(3+3\). The gap cosine there is
+\(g=-1/4+3h/4\); the maximal missing span of \(120^\circ\) gives
+\(h\ge -1/3\). For \(u=\sqrt{h+1/3}\), the fold from the corner triangle to
+the new flank face is
+\[
+ f=\frac{c_6-c_3g}{2s_3^2(1+g)}
+    -\frac{\sqrt{1-h^2}\,u}{1+g}
+                      \sqrt{\frac{s_3s_6}{1-g}} .
+\]
+Indeed the convex exterior intersection of the two \(60^\circ\)
+circles is obtained from the unit end rays \(v,w\) by adding a
+positive multiple of \(v\times w\) to \((v+w)/(2(1+g))\).
+For the resulting \((5,3,3)\) fan at the flank, let \(G(u)\) be
+the cosine of the gap between its end rays. Direct multiplication gives
+\[
+ G=c_5c_3^2+s_3(c_5s_3 f+s_5c_3p)
+   +s_5s_3\bigl(\sqrt{1-p^2}\sqrt{1-f^2}-c_3pf\bigr).
+\]
+Here \(p\) is recovered from \(h\) by the basal link transfer above.
+Exactly \(G(0)=-1/2\). The four cells give \(0\le u<1/160\);
+evaluation of the derivative on the 32 equal subintervals gives
+\(G'(u)<0\) throughout. The missing sectors at this flank can span
+at most \(120^\circ\), so \(u>0\) is impossible. The unique fold is
+the root of \(9x^4-6x^3-7x^2+6x-1\) nearest \(-0.9687598667\).
+
+\paragraph{The other four clusters.}
+For cells \(101806\)--\(101872\), carry each proposed face along a
+pentagon edge past its flank and past the apex. The two resulting faces
+must each admit the indicated fans at their other ends. For a triangle
+these ends coincide; for a quadrilateral the intervening edge must have
+one common fold. This simultaneous test eliminates every retained
+station word throughout that cluster.
+
+In the three remaining clusters all intermediate panels are \(Z\).
+When their tip has sectors \(3+5\) with \(5\) on its short base, the new
+face on that base is a pentagon. Suppose its flank face also presents
+\(3\) at the old pentagon flank. This face is a triangle or a \(Z\)
+with its two acute corners on the shared edge. In the triangle case,
+the neighbor beyond its apex contributes an already known fold and
+label at the next corner of the new pentagon. In the trapezoid case
+that corner inherits an obtuse sector. Thus for each choice one can
+transport both end fans to the far apex of the new pentagon. At any
+place where the label assumptions fail, keep the alternate branch.
+Cycle consistency at all six original and new pentagons removes the first
+two of these clusters and leaves only
+\(21873305\le i\le21873326\) at denominator \(2^{26}\).
+
+In those cells excluding the exceptional \(6\) on an old flank makes
+the cycle test empty. With this \(6\), the known \((5,3,6)\) flank
+requires a single \(3\). The two ends of the edge shared by the corner
+triangle and exceptional flank face must consequently satisfy
+\[
+   \mathcal T_{3;(6,5,3)}(h)=\mathcal T_{3;(5,3,6)}(p).
+\]
+Each \(\mathcal T\) is strictly decreasing on its physical interval.
+As \(x\) increases, \(h\) decreases and \(p\) increases, hence the
+equality has at most one solution. Substitution in the unsquared
+link equations verifies the root of \(45x^4-60x^3-74x^2+20x+5\)
+nearest \(-0.8973620564\). Only the all-\(Z\) edge assignment remains
+there. Fixed-fold growth from both ends gives neither a closed map
+nor a free continuation.
+
+\paragraph{Unmarked count.}
+There are 19 distinct archived maps with this belt. The unique
+additional type has one \(C_6\), three \(C_5\), thirteen triangles,
+and three \(Z\)-faces, at the fold \(-0.9687598667\ldots\).
+Canonical comparison of the whole closed maps identifies this type
+in both the single-sector and the four-cell calculations. All 20
+lie outside the four standard families.

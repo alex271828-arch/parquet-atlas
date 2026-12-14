@@ -1,0 +1,125 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\newcommand{\dg}{^{\circ}}
+\newcommand{\A}{\alpha}
+\title{Closing the two trivalent belts of the symmetric parquet decagon}
+\date{}
+\begin{document}
+\maketitle
+
+Let \(D=(6,12^4,6,12^4)\), with label \(n\) denoting the face angle
+\(\A_n=180\dg-360\dg/n\). We exclude the five mixed words containing \(30\),
+the eleven-gon \((6,12^{10})\), and the octagon \((6^2,12^2)^2\).
+A type records unmarked facet incidences and their cyclic angle labels, up to reflection.
+
+\medskip
+\noindent\textbf{Result.} The \((4,4)\) belt gives one type, the right prism over \(D\).
+The \((5,5)\) belt gives none. The first-layer census gives one surviving assignment
+for each belt. Their continuations follow from the angles alone.
+
+\section{Ten rectangles}
+At each seed vertex the common edge of the two rectangles is perpendicular to
+both incident seed edges. All ten such edges therefore rise normally to the
+seed plane. Opposite sides of each rectangle are equal, so their common
+height is constant. The upper rim is a translate of \(D\). The vertical
+supporting planes constrain the entire polyhedron to the vertical prism over \(D\).
+
+Suppose the polyhedron extends above the rim. Every rim vertex must then have
+at least two upper facets. A single upper facet there would contain both rim
+edges and make the rim plane supporting. The two rectangular sectors already
+consume \(180\dg\), so positive defect permits at most two upper facets.
+If their sectors have labels \(a,b\) and the rim angle is \(\A_f\), strict
+convexity of the cap gives
+\[
+              \A_f<\A_a+\A_b<180\dg .
+\]
+This leaves \((3,4),(3,5)\) and their reversals at a \(120\dg\) corner,
+and only \((3,5)\) and its reversal at a \(150\dg\) corner.
+
+Write \(c_j=\cos\A_j,\ s_j=\sin\A_j\). The spherical cosine law in the
+upper part gives the cosine of the dihedral between the horizontal section
+and the upper face along the incident rim edge,
+\[
+                  C(f,a,b)=\frac{c_b-c_fc_a}{s_fs_a}.
+\]
+Along a rim edge of endpoint labels \(6,12\) this must agree at the two
+ends. The following disjoint open intervals enclose the possible values of
+\(1000C\), by direct substitution.
+\[
+\begin{array}{c@{\qquad}l}
+f=6  &(-79,-78),\quad(333,334),\quad(419,420),\quad(577,578)\\
+f=12 &(286,287),\quad(488,489)
+\end{array}
+\]
+Thus no upper continuation exists. The cap in the rim plane is the whole
+translated decagon, by convexity. For an explicit parquet realization, take
+the previously certified unit-sided \(D\) tiled by eight unit equilateral
+triangles and four unit squares (the lower face of \(\mathtt{TTTTTT}\)).
+At height one every wall is a unit square. The prism has \(20\) vertices,
+\(30\) edges and \(12\) facets.
+
+\newpage
+\section{Six pentagons and four rectangles}
+The panels in cyclic order are \(P,R,P,R,P,P,R,P,R,P\), starting at a
+\(120\dg\) corner. Here \(P\) is an equiangular pentagon and \(R\) a rectangle.
+Choose a pentagon between two rectangles. Each of its seed corners is a
+\(150\dg\) corner of \(D\).
+
+At the far end of either pentagon--rectangle spoke, the two sectors
+are again \(108\dg,90\dg\). Their common dihedral is constant along the spoke,
+so the spherical distance between their free rays is again \(150\dg\).
+The angle budget for new sectors is strictly less than \(162\dg\).
+Two sectors of distinct facets would have to sum to strictly more than
+\(150\dg\), and no pair has sum in \((150\dg,162\dg)\). Thus one facet of
+angle \(150\dg\) is forced at each spoke end. The fold cosine along each
+of the two edges leading to the pentagon apex is \(x=C(5,12,4)\).
+
+At the apex let \(a,b\) label the sectors flanking the pentagon in these
+two facets. Each label neighbours \(12\) in a parquet face word, so each
+is in \(\{3,4,6,12\}\). Let \(g\) denote the spherical distance between
+the two outer rays of the chain \((a,5,b)\). Folding both flanks about
+the pentagon gives
+\[
+ \cos g=c_5c_ac_b+s_5(s_ac_b+c_as_b)x+s_as_b\bigl(1-(1+c_5)x^2\bigr).
+\]
+The table lists every unordered pair with positive budget
+\(B=360\dg-\A_a-108\dg-\A_b\). Gap bounds are in degrees.
+\begin{center}
+\begin{tabular}{@{}crr@{\qquad\qquad}crr@{}}
+\toprule
+\((a,b)\)&\(B\)&\(g\)&\((a,b)\)&\(B\)&\(g\)\\
+\midrule
+\((3,3)\)&132&\((87,88)\)&\((4,4)\)&72&\((38,39)\)\\
+\((3,4)\)&102&\((65,66)\)&\((4,6)\)&42&\((19,20)\)\\
+\((3,6)\)&72&\((48,49)\)&\((4,12)\)&12&\((31,32)\)\\
+\((3,12)\)&42&\((42,43)\)&\((6,6)\)&12&\((13,14)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+No single sector spans any listed gap. Only \((3,3)\) leaves room for
+two sectors, which must both be \(60\dg\). Write \(u,v\) for the two
+pentagon rays, \(w,z\) for the outer rays flanking \(u,v\), and \(k\) for
+the new ray between \(w,z\). In a convex spherical link \(u,v,z,k,w\)
+the diagonal \(wz\) divides the interior angle at \(w\) into \(A=\angle uwz\)
+and \(E=\angle zwk\). With \(G=w\cdot z=(5\sqrt5-11)/4\),
+\(U=u\cdot z=(1-\sqrt5)/2\), and \(h=s_3\sqrt{1-G^2}>0\),
+the spherical cosine law gives
+\[
+ h(\cos A+\cos E)= U-G/2+(1-G)/2=(15-7\sqrt5)/4<0 .
+\]
+Hence \(A+E>180\dg\), contradicting convexity. The obstruction holds for
+every choice of positive pentagon side lengths.
+
+\medskip
+\noindent\textit{Completeness and count.} At any seed corner a fifth sector
+would give at least \(120\dg+4\cdot60\dg=360\dg\). In each run of four
+\(150\dg\) corners, the local fold test permits 17 alternating trivalent
+patterns and one all-quadrivalent pattern. Matching two such runs at a
+\(120\dg\) corner gives precisely five joins. Each joins identical runs and
+forces the same corner state at the other \(120\dg\) corner. These finite
+tests are reproduced by \texttt{parquet\_decagon\_belts.py}.
+The \((3,3,3)\) belt previously gave six unmarked types with \(14\) or \(20\)
+facets. The \((3,4,3)\) and \((3,5,3)\) belts gave none.
+The prism therefore gives exactly seven distinct types under the stated exclusions.
+\end{document}

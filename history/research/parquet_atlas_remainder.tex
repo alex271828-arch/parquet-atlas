@@ -1,0 +1,176 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,tabularx,tikz,microtype}
+\usepackage[left=.71in,right=.71in,top=.64in,bottom=.60in]{geometry}
+\usepackage[hidelinks,pdftitle={Parquet Atlas: the 56,142 remaining types}]{hyperref}
+\definecolor{ink}{HTML}{142E43}
+\definecolor{sea}{HTML}{006960}
+\definecolor{slate}{HTML}{425D70}
+\definecolor{gold}{HTML}{AC4F20}
+\definecolor{faint}{HTML}{CDDFE4}
+\color{ink}\pagestyle{empty}\raggedbottom
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.20}
+\newcommand{\banner}[3]{{\small\sffamily\bfseries\color{sea}PARQUET ATLAS\quad / \quad #2\hfill #1 OF 3\par}
+{\sffamily\bfseries\fontsize{22}{25}\selectfont #3\par}\vspace{1pt}}
+\newcommand{\sub}[1]{\par\medskip{\sffamily\bfseries\large\color{sea}#1\par}\nobreak}
+\newcommand{\ac}[1]{{\bfseries\color{sea}#1}}
+\newcommand{\source}[1]{{\small\color{slate}#1\par}}
+\newcommand{\sketch}[1]{\begin{tikzpicture}[x=1mm,y=1mm,baseline=-.9mm]
+\path[use as bounding box](-13,-4.15)rectangle(13,4.15);#1\end{tikzpicture}}
+\begin{document}\thispagestyle{empty}
+\banner{1}{CENSUS BY CONSTRUCTION}{The 56,142 types still outside the Atlas}
+The five Atlas families cover 53,263,576 of the 53,319,718 types outside the four standard infinite families.
+The largest two groups below account for \ac{47,708} of the remainder, or 84.98\%.
+They reduce to just \ac{76} angle-labelled templates.
+
+\begin{center}
+\begin{minipage}{.312\linewidth}\centering
+\begin{tikzpicture}[x=1mm,y=1mm]
+\path[use as bounding box] (-18,-10)rectangle(18,10);
+\foreach \i in {0,...,4}\coordinate (a\i) at ({-36+72*\i}:8.5);
+\draw[slate,thick](a0)--(a1)--(a2)--(a3)--(a4)--cycle;
+\foreach \i in {0,...,4}\draw[slate,thick](a\i)--(0,0);
+\foreach \i in {0,...,4}\fill[sea](a\i)circle(1.2mm);
+\fill[sea](0,0)circle(1.2mm);
+\end{tikzpicture}\\
+\sffamily\small Pentagonal wheel\\\ac{30,827 types}
+\end{minipage}\hfill
+\begin{minipage}{.34\linewidth}\centering
+\begin{tikzpicture}[x=1mm,y=1mm]
+\path[use as bounding box] (-15,-10)rectangle(21,10);
+\foreach \i in {0,...,4}\coordinate (a\i) at ({-36+72*\i}:8.5);
+\draw[slate,thick](a0)--(a1)--(a2)--(a3)--(a4)--cycle;
+\foreach \i in {0,...,4}\draw[slate,thick](a\i)--(0,0);
+\draw[gold,thick](a0)--(14.7,0)--(a1);
+\fill[gold](14.7,0)circle(1.2mm);
+\foreach \i in {0,...,4}\fill[sea](a\i)circle(1.2mm);
+\fill[sea](0,0)circle(1.2mm);
+\end{tikzpicture}\\
+\sffamily\small Wheel with an extra triangle\\\ac{3,497 types}
+\end{minipage}\hfill
+\begin{minipage}{.312\linewidth}\centering
+\begin{tikzpicture}[x=1mm,y=1mm]
+\path[use as bounding box] (-21,-10)rectangle(21,10);
+\foreach \x in {-10,10}{
+\begin{scope}[shift={(\x,0)}]
+\draw[slate,thick](-7.5,0)--(0,5)--(7.5,0)--(0,-5)--cycle (0,-5)--(0,5);
+\foreach \a/\b in {-7.5/0,0/5,7.5/0,0/-5}\fill[sea](\a,\b)circle(1.2mm);
+\end{scope}}
+\end{tikzpicture}\\
+\sffamily\small Two disjoint diamonds\\\ac{13,384 types}
+\end{minipage}
+\end{center}
+\sub{A partition by the contact graph after completion}
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Completed graph & Shapes & Templates & Cores & Types\\\midrule
+Wheel, with or without an extra triangle &2&65&532&\textbf{34,324}\\
+Two disjoint diamonds &1&11&156&\textbf{13,384}\\
+One diamond with possible additions &4&74&446&4,185\\
+One or two paths &6&202&684&1,566\\
+Triangle with possible tails &4&10&38&218\\
+Four-cycle or eight-cycle &2&9&38&38\\
+Prism or antiprism graphs &3&3&15&15\\
+No contacts after completion &1&650&2,257&2,257\\\midrule
+\textbf{All completed graphs}&\textbf{23}&\textbf{1,024}&\textbf{4,166}&\textbf{55,987}\\
+Early prisms and slabs & --- & --- & --- & 155\\\midrule
+\textbf{All remaining types}&&&&\textbf{56,142}\\\bottomrule
+\end{tabular*}
+\end{center}
+\sub{How to read a row}
+\textbf{Core.} Close all ordinary openings of a type. Each contraction reunites two equiangular pentagons at a vertex with cyclic angles
+\(60^\circ,108^\circ,60^\circ,108^\circ\). Different feasible openings on one core can give different types.
+
+\textbf{Completed graph.} Cut every remaining fivefold tip surrounded by five \(60^\circ\) angles. Close any newly formed ordinary openings. Draw a vertex for each equiangular pentagon involved in a contact and an edge for each contact. Omit isolated pentagons. The graph is read at this stage, so it can include pentagons absent on the starting body.
+
+\textbf{Template.} To group cores further, start again at the core. Clip all tips surrounded solely by \(60^\circ\) angles, including those of degree three and four. Contract every edge between two trivalent ends where it separates \(120^\circ\) sectors at both ends. Repeat to stability. At most two rounds suffice in this register.
+The template is the resulting full angle-labelled map. Each step was reversed and checked, and the template gives exactly the same graph as the fivefold rule above.
+
+\source{A template is a construction record. It need not itself have a convex realization. The counts use certified types up to reflection. Different templates with the same graph can have different symmetries and opening rules.}
+\newpage
+\banner{2}{GRAPH INDEX}{The 22 nonempty contact graphs}
+Each dot represents an active equiangular pentagon. A \emph{wheel} has a five-cycle and a central hub joined to all five vertices. A \emph{diamond} consists of two triangles sharing an edge. A leaf meets just one other vertex.
+\begin{center}
+{\small\renewcommand{\arraystretch}{1.02}\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rclrrr@{}}
+\toprule
+No. & Contacts & Graph shape & Templates & Cores & Types\\\midrule
+
+1 & \sketch{\coordinate (v0) at (2.791,-2.028);\coordinate (v1) at (2.791,2.028);\coordinate (v2) at (-1.066,3.281);\coordinate (v3) at (-3.450,0.000);\coordinate (v4) at (-1.066,-3.281);\coordinate (v5) at (0.000,0.000);\draw[slate,line width=.75pt] (v0)--(v1);\draw[slate,line width=.75pt] (v1)--(v2);\draw[slate,line width=.75pt] (v2)--(v3);\draw[slate,line width=.75pt] (v3)--(v4);\draw[slate,line width=.75pt] (v4)--(v0);\draw[slate,line width=.75pt] (v0)--(v5);\draw[slate,line width=.75pt] (v1)--(v5);\draw[slate,line width=.75pt] (v2)--(v5);\draw[slate,line width=.75pt] (v3)--(v5);\draw[slate,line width=.75pt] (v4)--(v5);\fill[sea] (v0) circle (.61mm);\fill[sea] (v1) circle (.61mm);\fill[sea] (v2) circle (.61mm);\fill[sea] (v3) circle (.61mm);\fill[sea] (v4) circle (.61mm);\fill[sea] (v5) circle (.61mm);} & Pentagonal wheel & 64 & 510 & \ac{30,827}\\
+2 & \sketch{\coordinate (v0) at (2.791,-2.028);\coordinate (v1) at (2.791,2.028);\coordinate (v2) at (-1.066,3.281);\coordinate (v3) at (-3.450,0.000);\coordinate (v4) at (-1.066,-3.281);\coordinate (v5) at (0.000,0.000);\coordinate (v6) at (5.800,0.000);\draw[slate,line width=.75pt] (v0)--(v1);\draw[slate,line width=.75pt] (v1)--(v2);\draw[slate,line width=.75pt] (v2)--(v3);\draw[slate,line width=.75pt] (v3)--(v4);\draw[slate,line width=.75pt] (v4)--(v0);\draw[slate,line width=.75pt] (v0)--(v5);\draw[slate,line width=.75pt] (v1)--(v5);\draw[slate,line width=.75pt] (v2)--(v5);\draw[slate,line width=.75pt] (v3)--(v5);\draw[slate,line width=.75pt] (v4)--(v5);\draw[slate,line width=.75pt] (v0)--(v6);\draw[slate,line width=.75pt] (v1)--(v6);\fill[sea] (v0) circle (.61mm);\fill[sea] (v1) circle (.61mm);\fill[sea] (v2) circle (.61mm);\fill[sea] (v3) circle (.61mm);\fill[sea] (v4) circle (.61mm);\fill[sea] (v5) circle (.61mm);\fill[sea] (v6) circle (.61mm);} & Wheel with an extra triangle on a rim edge & 1 & 22 & \ac{3,497}\\
+\cmidrule(lr){1-6}
+3 & \sketch{\coordinate (v0) at (-9.700,0.000);\coordinate (v1) at (-1.700,0.000);\coordinate (v2) at (-5.700,2.800);\coordinate (v3) at (-5.700,-2.800);\coordinate (v4) at (1.700,0.000);\coordinate (v5) at (9.700,0.000);\coordinate (v6) at (5.700,2.800);\coordinate (v7) at (5.700,-2.800);\draw[slate,line width=.75pt] (v0)--(v2);\draw[slate,line width=.75pt] (v0)--(v3);\draw[slate,line width=.75pt] (v1)--(v2);\draw[slate,line width=.75pt] (v1)--(v3);\draw[slate,line width=.75pt] (v2)--(v3);\draw[slate,line width=.75pt] (v4)--(v6);\draw[slate,line width=.75pt] (v4)--(v7);\draw[slate,line width=.75pt] (v5)--(v6);\draw[slate,line width=.75pt] (v5)--(v7);\draw[slate,line width=.75pt] (v6)--(v7);\fill[sea] (v0) circle (.61mm);\fill[sea] (v1) circle (.61mm);\fill[sea] (v2) circle (.61mm);\fill[sea] (v3) circle (.61mm);\fill[sea] (v4) circle (.61mm);\fill[sea] (v5) circle (.61mm);\fill[sea] (v6) circle (.61mm);\fill[sea] (v7) circle (.61mm);} & Two disjoint diamonds & 11 & 156 & \ac{13,384}\\
+\cmidrule(lr){1-6}
+4 & \sketch{\coordinate (v0) at (-4.000,0.000);\coordinate (v1) at (4.000,0.000);\coordinate (v2) at (0.000,2.800);\coordinate (v3) at (0.000,-2.800);\draw[slate,line width=.75pt] (v0)--(v2);\draw[slate,line width=.75pt] (v0)--(v3);\draw[slate,line width=.75pt] (v1)--(v2);\draw[slate,line width=.75pt] (v1)--(v3);\draw[slate,line width=.75pt] (v2)--(v3);\fill[sea] (v0) circle (.61mm);\fill[sea] (v1) circle (.61mm);\fill[sea] (v2) circle (.61mm);\fill[sea] (v3) circle (.61mm);} & Diamond & 55 & 277 & \ac{2,029}\\
+5 & \sketch{\coordinate (v0) at (-7.500,0.000);\coordinate (v1) at (0.500,0.000);\coordinate (v2) at (-3.500,2.800);\coordinate (v3) at (-3.500,-2.800);\coordinate (v4) at (4.000,0.000);\coordinate (v5) at (8.000,0.000);\draw[slate,line width=.75pt] (v0)--(v2);\draw[slate,line width=.75pt] (v0)--(v3);\draw[slate,line width=.75pt] (v1)--(v2);\draw[slate,line width=.75pt] (v1)--(v3);\draw[slate,line width=.75pt] (v2)--(v3);\draw[slate,line width=.75pt] (v4)--(v5);\fill[sea] (v0) circle (.61mm);\fill[sea] (v1) circle (.61mm);\fill[sea] (v2) circle (.61mm);\fill[sea] (v3) circle (.61mm);\fill[sea] (v4) circle (.61mm);\fill[sea] (v5) circle (.61mm);} & Diamond and a separate edge & 12 & 69 & \ac{1,320}\\
+6 & \sketch{\coordinate (v0) at (-4.000,0.000);\coordinate (v1) at (4.000,0.000);\coordinate (v2) at (0.000,2.800);\coordinate (v3) at (0.000,-2.800);\coordinate (v4) at (-8.000,0.000);\coordinate (v5) at (8.000,0.000);\draw[slate,line width=.75pt] (v0)--(v2);\draw[slate,line width=.75pt] (v0)--(v3);\draw[slate,line width=.75pt] (v1)--(v2);\draw[slate,line width=.75pt] (v1)--(v3);\draw[slate,line width=.75pt] (v2)--(v3);\draw[slate,line width=.75pt] (v0)--(v4);\draw[slate,line width=.75pt] (v1)--(v5);\fill[sea] (v0) circle (.61mm);\fill[sea] (v1) circle (.61mm);\fill[sea] (v2) circle (.61mm);\fill[sea] (v3) circle (.61mm);\fill[sea] (v4) circle (.61mm);\fill[sea] (v5) circle (.61mm);} & Diamond with a leaf on each tip & 6 & 93 & \ac{742}\\
+7 & \sketch{\coordinate (v0) at (-2.000,0.000);\coordinate (v1) at (6.000,0.000);\coordinate (v2) at (2.000,2.800);\coordinate (v3) at (2.000,-2.800);\coordinate (v4) at (-6.000,0.000);\draw[slate,line width=.75pt] (v0)--(v2);\draw[slate,line width=.75pt] (v0)--(v3);\draw[slate,line width=.75pt] (v1)--(v2);\draw[slate,line width=.75pt] (v1)--(v3);\draw[slate,line width=.75pt] (v2)--(v3);\draw[slate,line width=.75pt] (v0)--(v4);\fill[sea] (v0) circle (.61mm);\fill[sea] (v1) circle (.61mm);\fill[sea] (v2) circle (.61mm);\fill[sea] (v3) circle (.61mm);\fill[sea] (v4) circle (.61mm);} & Diamond with a leaf on one tip & 1 & 7 & \ac{94}\\
+\cmidrule(lr){1-6}
+8 & \sketch{\coordinate (v0) at (-6.000,0.000);\coordinate (v1) at (-2.000,0.000);\coordinate (v2) at (2.000,0.000);\coordinate (v3) at (6.000,0.000);\draw[slate,line width=.75pt] (v0)--(v1);\draw[slate,line width=.75pt] (v1)--(v2);\draw[slate,line width=.75pt] (v2)--(v3);\fill[sea] (v0) circle (.61mm);\fill[sea] (v1) circle (.61mm);\fill[sea] (v2) circle (.61mm);\fill[sea] (v3) circle (.61mm);} & Path on four vertices & 61 & 250 & \ac{819}\\
+9 & \sketch{\coordinate (v0) at (-2.000,0.000);\coordinate (v1) at (2.000,0.000);\draw[slate,line width=.75pt] (v0)--(v1);\fill[sea] (v0) circle (.61mm);\fill[sea] (v1) circle (.61mm);} & Single edge & 89 & 273 & \ac{376}\\
+10 & \sketch{\coordinate (v0) at (-7.500,0.000);\coordinate (v1) at (-3.500,0.000);\coordinate (v2) at (3.500,0.000);\coordinate (v3) at (7.500,0.000);\draw[slate,line width=.75pt] (v0)--(v1);\draw[slate,line width=.75pt] (v2)--(v3);\fill[sea] (v0) circle (.61mm);\fill[sea] (v1) circle (.61mm);\fill[sea] (v2) circle (.61mm);\fill[sea] (v3) circle (.61mm);} & Two disjoint edges & 31 & 113 & \ac{230}\\
+11 & \sketch{\coordinate (v0) at (-4.000,0.000);\coordinate (v1) at (0.000,0.000);\coordinate (v2) at (4.000,0.000);\draw[slate,line width=.75pt] (v0)--(v1);\draw[slate,line width=.75pt] (v1)--(v2);\fill[sea] (v0) circle (.61mm);\fill[sea] (v1) circle (.61mm);\fill[sea] (v2) circle (.61mm);} & Path on three vertices & 14 & 29 & \ac{77}\\
+12 & \sketch{\coordinate (v0) at (-8.000,0.000);\coordinate (v1) at (-4.000,0.000);\coordinate (v2) at (0.000,0.000);\coordinate (v3) at (4.000,0.000);\coordinate (v4) at (8.000,0.000);\draw[slate,line width=.75pt] (v0)--(v1);\draw[slate,line width=.75pt] (v1)--(v2);\draw[slate,line width=.75pt] (v2)--(v3);\draw[slate,line width=.75pt] (v3)--(v4);\fill[sea] (v0) circle (.61mm);\fill[sea] (v1) circle (.61mm);\fill[sea] (v2) circle (.61mm);\fill[sea] (v3) circle (.61mm);\fill[sea] (v4) circle (.61mm);} & Path on five vertices & 1 & 7 & \ac{40}\\
+13 & \sketch{\coordinate (v0) at (-8.750,0.000);\coordinate (v1) at (-4.750,0.000);\coordinate (v2) at (0.750,0.000);\coordinate (v3) at (4.750,0.000);\coordinate (v4) at (8.750,0.000);\draw[slate,line width=.75pt] (v0)--(v1);\draw[slate,line width=.75pt] (v2)--(v3);\draw[slate,line width=.75pt] (v3)--(v4);\fill[sea] (v0) circle (.61mm);\fill[sea] (v1) circle (.61mm);\fill[sea] (v2) circle (.61mm);\fill[sea] (v3) circle (.61mm);\fill[sea] (v4) circle (.61mm);} & Separate edge and three-vertex path & 6 & 12 & \ac{24}\\
+\cmidrule(lr){1-6}
+14 & \sketch{\coordinate (v0) at (-0.900,-2.000);\coordinate (v1) at (4.100,-2.000);\coordinate (v2) at (1.600,2.450);\coordinate (v3) at (-5.100,-2.000);\draw[slate,line width=.75pt] (v0)--(v1);\draw[slate,line width=.75pt] (v1)--(v2);\draw[slate,line width=.75pt] (v2)--(v0);\draw[slate,line width=.75pt] (v0)--(v3);\fill[sea] (v0) circle (.61mm);\fill[sea] (v1) circle (.61mm);\fill[sea] (v2) circle (.61mm);\fill[sea] (v3) circle (.61mm);} & Triangle with a leaf & 5 & 22 & \ac{112}\\
+15 & \sketch{\coordinate (v0) at (-2.500,-2.000);\coordinate (v1) at (2.500,-2.000);\coordinate (v2) at (0.000,2.450);\coordinate (v3) at (-6.500,-2.000);\coordinate (v4) at (6.500,-2.000);\draw[slate,line width=.75pt] (v0)--(v1);\draw[slate,line width=.75pt] (v1)--(v2);\draw[slate,line width=.75pt] (v2)--(v0);\draw[slate,line width=.75pt] (v0)--(v3);\draw[slate,line width=.75pt] (v1)--(v4);\fill[sea] (v0) circle (.61mm);\fill[sea] (v1) circle (.61mm);\fill[sea] (v2) circle (.61mm);\fill[sea] (v3) circle (.61mm);\fill[sea] (v4) circle (.61mm);} & Triangle with leaves at two vertices & 1 & 10 & \ac{46}\\
+16 & \sketch{\coordinate (v0) at (1.100,-2.000);\coordinate (v1) at (6.100,-2.000);\coordinate (v2) at (3.600,2.450);\coordinate (v3) at (-2.900,-2.000);\coordinate (v4) at (-6.900,-2.000);\draw[slate,line width=.75pt] (v0)--(v1);\draw[slate,line width=.75pt] (v1)--(v2);\draw[slate,line width=.75pt] (v2)--(v0);\draw[slate,line width=.75pt] (v0)--(v3);\draw[slate,line width=.75pt] (v3)--(v4);\fill[sea] (v0) circle (.61mm);\fill[sea] (v1) circle (.61mm);\fill[sea] (v2) circle (.61mm);\fill[sea] (v3) circle (.61mm);\fill[sea] (v4) circle (.61mm);} & Triangle with a two-edge tail & 1 & 3 & \ac{44}\\
+17 & \sketch{\coordinate (v0) at (-2.500,-2.000);\coordinate (v1) at (2.500,-2.000);\coordinate (v2) at (0.000,2.450);\draw[slate,line width=.75pt] (v0)--(v1);\draw[slate,line width=.75pt] (v1)--(v2);\draw[slate,line width=.75pt] (v2)--(v0);\fill[sea] (v0) circle (.61mm);\fill[sea] (v1) circle (.61mm);\fill[sea] (v2) circle (.61mm);} & Triangle & 3 & 3 & \ac{16}\\
+\cmidrule(lr){1-6}
+18 & \sketch{\coordinate (v0) at (2.616,2.616);\coordinate (v1) at (-2.616,2.616);\coordinate (v2) at (-2.616,-2.616);\coordinate (v3) at (2.616,-2.616);\draw[slate,line width=.75pt] (v0)--(v1);\draw[slate,line width=.75pt] (v1)--(v2);\draw[slate,line width=.75pt] (v2)--(v3);\draw[slate,line width=.75pt] (v3)--(v0);\fill[sea] (v0) circle (.61mm);\fill[sea] (v1) circle (.61mm);\fill[sea] (v2) circle (.61mm);\fill[sea] (v3) circle (.61mm);} & Four-cycle & 8 & 37 & \ac{37}\\
+19 & \sketch{\coordinate (v0) at (3.234,1.339);\coordinate (v1) at (1.339,3.234);\coordinate (v2) at (-1.339,3.234);\coordinate (v3) at (-3.234,1.339);\coordinate (v4) at (-3.234,-1.339);\coordinate (v5) at (-1.339,-3.234);\coordinate (v6) at (1.339,-3.234);\coordinate (v7) at (3.234,-1.339);\draw[slate,line width=.75pt] (v0)--(v1);\draw[slate,line width=.75pt] (v1)--(v2);\draw[slate,line width=.75pt] (v2)--(v3);\draw[slate,line width=.75pt] (v3)--(v4);\draw[slate,line width=.75pt] (v4)--(v5);\draw[slate,line width=.75pt] (v5)--(v6);\draw[slate,line width=.75pt] (v6)--(v7);\draw[slate,line width=.75pt] (v7)--(v0);\fill[sea] (v0) circle (.61mm);\fill[sea] (v1) circle (.61mm);\fill[sea] (v2) circle (.61mm);\fill[sea] (v3) circle (.61mm);\fill[sea] (v4) circle (.61mm);\fill[sea] (v5) circle (.61mm);\fill[sea] (v6) circle (.61mm);\fill[sea] (v7) circle (.61mm);} & Eight-cycle & 1 & 1 & \ac{1}\\
+\cmidrule(lr){1-6}
+20 & \sketch{\coordinate (v0) at (-5.000,-2.800);\coordinate (v1) at (5.000,-2.800);\coordinate (v2) at (0.000,3.450);\coordinate (v3) at (-1.900,-1.400);\coordinate (v4) at (1.900,-1.400);\coordinate (v5) at (0.000,1.200);\draw[slate,line width=.75pt] (v0)--(v1);\draw[slate,line width=.75pt] (v1)--(v2);\draw[slate,line width=.75pt] (v2)--(v0);\draw[slate,line width=.75pt] (v3)--(v4);\draw[slate,line width=.75pt] (v4)--(v5);\draw[slate,line width=.75pt] (v5)--(v3);\draw[slate,line width=.75pt] (v0)--(v3);\draw[slate,line width=.75pt] (v1)--(v4);\draw[slate,line width=.75pt] (v2)--(v5);\fill[sea] (v0) circle (.61mm);\fill[sea] (v1) circle (.61mm);\fill[sea] (v2) circle (.61mm);\fill[sea] (v3) circle (.61mm);\fill[sea] (v4) circle (.61mm);\fill[sea] (v5) circle (.61mm);} & Triangular prism & 1 & 10 & \ac{10}\\
+21 & \sketch{\coordinate (v0) at (-5.000,-2.800);\coordinate (v1) at (5.000,-2.800);\coordinate (v2) at (0.000,3.450);\coordinate (v3) at (-1.900,-1.400);\coordinate (v4) at (1.900,-1.400);\coordinate (v5) at (0.000,1.200);\draw[slate,line width=.75pt] (v0)--(v1);\draw[slate,line width=.75pt] (v1)--(v2);\draw[slate,line width=.75pt] (v2)--(v0);\draw[slate,line width=.75pt] (v3)--(v4);\draw[slate,line width=.75pt] (v4)--(v5);\draw[slate,line width=.75pt] (v5)--(v3);\draw[slate,line width=.75pt] (v0)--(v3);\draw[slate,line width=.75pt] (v1)--(v4);\fill[sea] (v0) circle (.61mm);\fill[sea] (v1) circle (.61mm);\fill[sea] (v2) circle (.61mm);\fill[sea] (v3) circle (.61mm);\fill[sea] (v4) circle (.61mm);\fill[sea] (v5) circle (.61mm);} & Triangular prism minus one lateral edge & 1 & 2 & \ac{2}\\
+22 & \sketch{\coordinate (v0) at (4.865,3.041);\coordinate (v1) at (-4.865,3.041);\coordinate (v2) at (-4.865,-3.041);\coordinate (v3) at (4.865,-3.041);\coordinate (v4) at (3.040,0.000);\coordinate (v5) at (0.000,1.900);\coordinate (v6) at (-3.040,0.000);\coordinate (v7) at (-0.000,-1.900);\draw[slate,line width=.75pt] (v0)--(v1);\draw[slate,line width=.75pt] (v1)--(v2);\draw[slate,line width=.75pt] (v2)--(v3);\draw[slate,line width=.75pt] (v3)--(v0);\draw[slate,line width=.75pt] (v4)--(v5);\draw[slate,line width=.75pt] (v5)--(v6);\draw[slate,line width=.75pt] (v6)--(v7);\draw[slate,line width=.75pt] (v7)--(v4);\draw[slate,line width=.75pt] (v0)--(v4);\draw[slate,line width=.75pt] (v1)--(v5);\draw[slate,line width=.75pt] (v2)--(v6);\draw[slate,line width=.75pt] (v3)--(v7);\draw[slate,line width=.75pt] (v0)--(v5);\draw[slate,line width=.75pt] (v1)--(v6);\draw[slate,line width=.75pt] (v2)--(v7);\draw[slate,line width=.75pt] (v3)--(v4);\fill[sea] (v0) circle (.61mm);\fill[sea] (v1) circle (.61mm);\fill[sea] (v2) circle (.61mm);\fill[sea] (v3) circle (.61mm);\fill[sea] (v4) circle (.61mm);\fill[sea] (v5) circle (.61mm);\fill[sea] (v6) circle (.61mm);\fill[sea] (v7) circle (.61mm);} & Square antiprism & 1 & 3 & \ac{3}\\
+\midrule
+& &\textbf{All nonempty graphs}&\textbf{374}&\textbf{1,909}&\textbf{53,730}\\\bottomrule
+\end{tabular*}}
+\end{center}
+\newpage
+\banner{3}{FURTHER CONSTRUCTIONS}{The other 2,412 types}
+\sub{No contacts after completion \hfill 2,257}
+Each core here gives one type. The following assignments use the first applicable construction in the table. An equiangular pentagon may be present without touching another one.
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr@{}}
+\toprule
+Construction or distinguishing feature & Types\\\midrule
+Box with diagonal corner cuts & 693\\
+Two cubic frames related by reflection & 694\\
+The same frames with equatorial plane directions & 36\\
+Cut cupolas (5 triangular, 96 square, 47 pentagonal) & 148\\
+Cube decorations with an optional whole square cupola & 288\\
+Other detachable caps and collars on small faces & 200\\
+Roofed prisms on a \(B\) face & 15\\
+Other small faces, with an equiangular pentagon & 94\\
+Other small faces, without an equiangular pentagon & 61\\
+Flat decagonal bases & 10\\
+Other octagonal belts & 7\\
+Other decagonal belts & 6\\
+Other large collars and roofs & 5\\\midrule
+\textbf{Total} & \textbf{2,257}\\\bottomrule
+\end{tabular*}
+\end{center}
+For the first three rows the supporting planes have verified integer data. Use coordinate and body-diagonal directions of a cube, then also their reflections across \(x+y+z=0\), then also the permutations of \(\pm(1,1,-2)\). These three sets account for \ac{1,423} types. Small faces have at most six sides. The word \(B\) denotes one \(60^\circ\) and four \(120^\circ\) angles in a pentagon.
+\sub{Prisms and slabs from the sixteen early passes \hfill 155}
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr@{}}
+\toprule
+Construction & Types\\\midrule
+Right prisms with attachments on their walls & 106\\
+Triangular and trapezoidal slabs & 33\\
+Bare right prisms, one per initial face word & 16\\\midrule
+\textbf{Total} & \textbf{155}\\\bottomrule
+\end{tabular*}
+\end{center}
+\sub{Reconciliation with the earlier classification}
+The remaining 3,239 cores represented in pass \(B\) give 53,722 types in that pass and 1,299 later types. A further 927 cores supply 966 types. These two collections share 109 templates. Counting each template once gives \(703+430-109=1,024\).
+The earlier list of 983 includes eight \(C_6\) and nine \(Z\) types that now belong to the beveled icosahedral cuts. Removing these 17 leaves 966.
+\[
+  (53,722+1,299)+(983-8-9)+155=\mathbf{56,142}.
+\]
+\end{document}
+

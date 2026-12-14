@@ -1,0 +1,151 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=.92in]{geometry}
+\usepackage{amssymb,booktabs}
+\newtheorem*{theorem}{Theorem}
+\title{Exhaustion of the second trivalent belt around \(B=(3,6,6,6,6)\)}
+\date{}
+\begin{document}
+\maketitle
+Index the edges counterclockwise starting at the acute corner of \(B\).
+The complementary sector pairs of belt \(\#2\) are
+\((3,3),(3,4),(4,3),(6,3),(3,6)\). Use all equiangular words and the
+three remaining mixed words \(B\), \(Z=(3,3,6,6)\) and
+\(A=(3,6,3,6)\). Write \(R\) for a rectangle and \(T\) for an
+equilateral triangle; \(Z\) is a \(60^\circ\) isosceles trapezoid
+and \(A\) a \(60^\circ\)--\(120^\circ\) parallelogram.
+
+\begin{theorem}
+Each of the six first layers of belt \(\#2\) has exactly one closed
+unmarked type. The six types are distinct, and each admits every
+prescribed metric of the marked \(B\).
+\end{theorem}
+
+\begin{center}
+\begin{tabular}{llcc}
+\toprule
+Layer&Faces added beyond the layer&\((V,E,F)\)&Belts at its \(B\) facets\\
+\midrule
+\(TRZTB\)&None (rim edges coincide)&\((8,12,6)\)&\(2,2\)\\
+\(ZRATA\)&\(Z\)&\((9,14,7)\)&\(2\)\\
+\(ZRAZA\)&\(B\)&\((10,15,7)\)&\(2,17\)\\
+\(ZRZZB\)&Horizontal \(A\) and tilted \(R\)&\((11,17,8)\)&\(2,4\)\\
+\(ZRBTB\)&Horizontal \(Z\)&\((10,15,7)\)&\(2,3,10\)\\
+\(ZRBZB\)&Horizontal \(B\) and tilted \(R\)&\((12,18,8)\)&\(2,4,11,18\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{The two spoke lengths in the four remaining layers}
+The seed side lengths are \((w+v,u,w,v,w+u)\), where \(u,v,w>0\);
+\(u,v\) are the corner cuts of the restored equilateral triangle.
+The two layers \(ZRAZA\) and \(ZRATA\) have a single spoke length
+and were exhausted in the preceding calculation. Consider now
+\(TRZTB,ZRZZB,ZRBTB,ZRBZB\). Write \(p_i\) for a seed vertex and
+\(q_i\) for the far end of its spoke. Equal legs on the first two
+panels give spoke length \(a\) at \(p_0,p_1,p_2\); the fourth panel
+gives length \(b\) at \(p_3,p_4\). Put \(\delta=a-b\).
+
+Let \(e_i\) be the horizontal unit seed direction at angle \(i\pi/3\)
+to the \(x\)-axis. The unit spoke directions at \(p_0,p_4\) and at
+\(p_1,p_2,p_3\), respectively, are
+\[
+  D_+=(1/2,1/(2\sqrt3),\sqrt{2/3}),\qquad
+  D_-=(-1/2,1/(2\sqrt3),\sqrt{2/3}).
+\]
+Indeed the two incident seed rays fix the horizontal component by
+their scalar products with the spoke. Convexity fixes the upward sign.
+The upper widths of the first and fourth panels are \(w+v-a\) and
+\(v-b\); equality to zero makes the corresponding panel a triangle.
+
+In the third panel the two spokes are parallel to \(D_-\), making
+a \(60^\circ\) angle with \(e_2\). If the panel is a \(B\), its upper
+path from \(q_2\) goes first along \(e_2\) to a corner \(X\), and then
+down to \(q_3\). The side directions of \(B\) give the identity
+\[
+       X=q_2+(w-\delta)e_2=q_3+\delta D,\qquad
+       D=D_--e_2=D_++e_4=(0,-1/\sqrt3,\sqrt{2/3}).
+\]
+This is the unique decomposition in the two independent directions.
+The third panel is therefore \(B\) for \(0<\delta<w\), and is \(Z\)
+with \(X=q_2\) for \(\delta=w\). In the fifth panel, which is always
+\(B\) in these four rows, the corresponding corner is
+\[
+       Y=q_0-(w+u-\delta)e_4=q_4+\delta D.
+\]
+Thus the full range is \(0<b\le v,\ 0<\delta\le w\). Put
+\(c=v-b\) and \(k=w-\delta\). Both can vanish independently.
+
+\newpage
+\section*{The two possible cap faces}
+The high horizontal chain in cyclic order is
+\(q_0,q_1,q_2,X,Y\), with widths
+\[
+                      (c+k,\ u,\ k,\ c,\ u+k).
+\]
+The other opening is \(q_3,q_4,Y,X\): its two directions \(e_3,D\)
+are perpendicular and its side lengths are \(c,\delta\).
+
+If \(c+k>0\), the first panel is a \(Z\); at \(q_0\) this panel and
+the fifth panel each supply \(120^\circ\). Positive curvature and the
+minimum sector angle \(60^\circ\) allow exactly one more sector.
+Its two bounding edges are horizontal and nonparallel, so the
+horizontal support plane is forced. If \(c>0\), the third and fourth
+panels likewise contribute \(120^\circ\) each at \(q_3\). The rays
+along \(q_3q_4\) and \(q_3X\) force the second support plane.
+They meet at a right angle, and a rectangle adjoining these two full
+edges ends precisely at \(Y\). The two supporting facets intersect
+along \(XY\), with endpoints extreme since they are already corners
+of belt facets. This fixes every edge of the horizontal face.
+
+\begin{itemize}
+\item If \(c,k>0\), the horizontal cap is \(B\) and the tilted cap
+is \(R\), giving \(ZRBZB\).
+\item If \(c>0,\ k=0\), then \(X=q_2\). The horizontal cap is the
+parallelogram \(A\), with adjacent side lengths \(c,u\); the rectangle
+still has positive area. This gives \(ZRZZB\).
+\item If \(c=0,\ k>0\), then \(q_3=q_4\) and \(X=Y\); their joining
+segment is shared by the two lateral pentagons. Only the horizontal
+trapezoid \(Z\) remains to close the rim, giving \(ZRBTB\).
+\item If \(c=k=0\), also \(q_0=q_1\) and \(X=Y=q_2\).
+The horizontal edges from \(q_0=q_1\) to \(q_2\) coincide, and so do
+the tilted edges from \(q_2\) to \(q_3=q_4\). These identifications
+pair every remaining edge of \(TRZTB\); its six facets close directly.
+\end{itemize}
+
+\section*{Existence for arbitrary seed metrics}
+At height \(t\sqrt{2/3}\) for \(0\le t\le b\), take the section of the
+five side planes with widths \((w+v-t,u,w,v-t,w+u)\). For
+\(b\le t\le b+\delta\), take the section of widths
+\[
+                (w+v-t,\ u,\ w-(t-b),\ v-b,\ w+u-(t-b)).
+\]
+These sections use the same directions \(e_i\). Above \(t=b\) the
+points reached along the two low spokes advance in direction \(D\).
+The horizontal support lines for edges \(0,1,2,4\) keep their affine
+offsets. The outward offset for edge \(3\) (the positive \(y\)
+direction) changes slope from \(1/(2\sqrt3)\) to \(-1/\sqrt3\) as
+a function of \(t\); it is the minimum of the two affine extensions.
+Consequently the sections form a convex intersection of half-spaces.
+The displayed widths give exactly the degeneracies listed above,
+including the terminal segment for \(c=k=0\). All positive-area
+mixed facets have only \(60^\circ\) and \(120^\circ\) angles and
+admit a dissection by trimming small equilateral triangles from
+their acute corners. This also proves existence throughout the
+claimed domain.
+
+Allowing \(\delta=0\) also recovers the two previously treated
+layers: the tilted rectangle has zero height and the third and fifth
+panels become parallelograms. For a prescribed indexed \(B\), the
+whole of belt \(\#2\) is therefore described by one parameter rectangle:
+\[
+\begin{array}{c|ccc}
+ &\delta=0&0<\delta<w&\delta=w\\ \hline
+0<b<v&ZRAZA&ZRBZB&ZRZZB\\
+b=v&ZRATA&ZRBTB&TRZTB
+\end{array}
+\]
+The disk search in \texttt{parquet\_sixty\_belt2.py} independently
+reconstructs the closures and verifies six distinct canonical maps
+after forgetting the marking and allowing reflection. In \(TRZTB\)
+the two \(B\) markings give the same unmarked type.
+\end{document}

@@ -1,0 +1,123 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,tabularx,array,geometry,xcolor,hyperref}
+\geometry{left=0.95in,right=0.95in,top=0.85in,bottom=0.82in}
+\definecolor{accent}{HTML}{234D60}
+\hypersetup{colorlinks=true,urlcolor=accent,pdftitle={The parquet polyhedron census}}
+\pagestyle{plain}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\newcommand{\heading}[1]{\par\medskip{\large\bfseries\color{accent}#1}\par\smallskip}
+\newcommand{\rowspace}{\addlinespace[3pt]}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries The parquet polyhedron census}\\[5pt]
+{\large Counts by first face type, up to reflection}
+\end{center}
+
+The completed project passes give \textbf{53,319,718 types} outside the four
+standard infinite families. A type records the unmarked incidence map of
+the maximal facets and the angle at each face corner. A map and its mirror
+image count once. Edge lengths can vary within a type.
+
+\heading{The sixteen early passes and pass \(B\)}
+Read the tables in order. Each polyhedron belongs to the first row whose
+face word it contains. In a cyclic word, \(k\) stands for the angle
+\(\pi-2\pi/k\), an exponent denotes repetition, and either direction of
+reading gives the same word.
+
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}lXr@{}}
+\toprule
+Pass & Face word & Unmarked types\\
+\midrule
+\(F\) & \((5,30,6^2,30^2,6^2,30)\) & 15\\
+Heptagon with two \(3\)'s & \((5,30,3,30^2,3,30)\) & 1\\
+\(O\) & \((3,30^2,6^2,30,5,30)\) & 5\\
+\(H\) & \((3,30,5^3,30)\) & 5\\
+\(H_p\) & \((6^2,30,5^3,30)\) & 25\\
+\rowspace
+Hendecagon & \((6,12^{10})\) & 8\\
+Symmetric octagon & \((6^2,12^2)^2\) & 23\\
+Symmetric decagon \(D\) & \((6,12^4)^2\) & 7\\
+Unequal-run decagon \(E\) & \((6,12^2,6,12^6)\) & 7\\
+Nonagon \(N\) & \((6,12^2)^3\) & 7\\
+Octagon with two right angles & \((4,12^2,4,12^4)\) & 1\\
+\rowspace
+\(P\) & \((3,12,4^2,12)\) & 11\\
+\(K\) & \((6^2,12,4^2,12)\) & 33\\
+\(G\) & \((4,12^2,4,12,6,12)\) & 1\\
+\(S\) & \((3,12^2)^2\) & 1\\
+\(W\) & \((3,12^2,6^2,12^2)\) & 5\\
+\midrule
+\multicolumn{2}{@{}l}{Sixteen early passes} & \textbf{155}\\
+\(B\) & \((3,6^4)\) & \textbf{53,252,615}\\
+\midrule
+\multicolumn{2}{@{}l}{Cumulative count through \(B\)} & \textbf{53,252,770}\\
+\bottomrule
+\end{tabularx}
+
+\smallskip
+The four standard families are the types of the regular-faced prisms and
+antiprisms, together with the end and middle pieces cut from these antiprisms
+by planes parallel to the bases. Their only nonconstant face word is
+\(Z=(3,3,6,6)\). Every row on this page therefore survives the family exclusion.
+\hfill\href{https://www.mathnet.ru/eng/znsl2750}{Pryakhin (1974), \S\S\,2--3.}
+
+\newpage
+\heading{The descending equiangular passes and the final budget}
+After \(B\), the two remaining mixed face words are \(Z=(3,3,6,6)\)
+and \(A=(3,6,3,6)\). Outside the standard families, the equiangular
+face sizes still possible are \(3,4,5,6,8,10,12,16,20\).
+Write \(C_n=n^n\). The six descending passes count each type at its
+largest equiangular facet. At the smaller sizes, \(Z\) takes priority.
+
+\begin{tabularx}{\linewidth}{@{}lXr@{}}
+\toprule
+Pass & First face type in the remaining budget & Unmarked types\\
+\midrule
+20 & \(C_{20}\) & 27\\
+16 & \(C_{16}\) & 2\\
+12 & \(C_{12}\) & 3\\
+10 & \(C_{10}\) & 49,235\\
+8 & \(C_8\) & 117\\
+6 & \(C_6\) & 11,245\\
+\midrule
+\multicolumn{2}{@{}l}{Six descending passes} & \textbf{60,629}\\
+\midrule
+\(Z\) & \((3,3,6,6)\) & 6,202\\
+5 & \(C_5\) & 70\\
+\(A\) & \((3,6,3,6)\) & 13\\
+4 & \(C_4\) & 27\\
+3 & \(C_3\) only & 7\\
+\midrule
+\multicolumn{2}{@{}l}{Final budget \(\{Z,A,C_3,C_4,C_5\}\)} & \textbf{6,319}\\
+\bottomrule
+\end{tabularx}
+
+\heading{Why the older pentagon count cannot be added}
+The older register contains 6,021 pentagon-bearing types on the final
+budget. Of these, 5,949 also contain \(Z\) and belong to its pass.
+The other \(6,021-5,949=72\) include the pentagonal prism and
+antiprism, leaving 70 in pass 5. There are 51 further types with
+neither \(Z\) nor a pentagon. Four are standard prisms or antiprisms
+of orders three and four, leaving \(51-4=47=13+27+7\).
+Thus all six standard members on the \(Z\)-free budget are accounted for.
+
+\heading{Grand total}
+\[
+  \underbrace{155}_{\text{early passes}}+
+  \underbrace{53{,}252{,}615}_{B}+
+  \underbrace{60{,}629}_{20\ \text{through}\ 6}+
+  \underbrace{6{,}319}_{\text{final budget}}
+  =\boxed{53{,}319{,}718}.
+\]
+This is a reconciliation of the project's completed enumerations.
+Geometric exhaustion in each pass rests on its individual proofs and
+certificates. The reconciliation verifies the ownership rule, overlaps and
+arithmetic using those results.
+
+{\small The numerical ledger is \path{output/parquet-grand-reconciliation.json}.
+To reproduce it, run \path{research/parquet_grand_reconciliation.py}
+with Python from the project root.}
+\end{document}

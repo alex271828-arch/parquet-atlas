@@ -1,0 +1,56 @@
+\newpage
+\section*{Growing the last belt}
+The last ring repeats $(3,3,4)(4,3,3)$ four times. There are four
+rectangles across alternating seed edges. Call the face across each
+intervening edge a station panel. It is a triangle $T$ or a trapezoid
+$Z$. If some corner-only panel is trapezoidal, its far $120^\circ$
+corner leaves at most a single sector. Exact gap equations give just
+two possible rising folds. At one, 15 layer orbits reduce to the
+auxiliary $Z$ catalogue, which contains no occurrence of this ring.
+At the other there is no compatible exceptional station.
+Hence assume all eight corner-only panels are triangular.
+
+The two ends of a station must agree on the face across each adjacent
+rectangle top. Transport its possible face angles to the next vertex
+and require all four such choices to fit cyclically. The combined
+growth tests exclude 522 closed subintervals in the normalized fold
+parameter and treat the remaining eight individually. These intervals
+form a verified partition, including its endpoints. Two isolated folds
+give empty searches of eight and three partial disks respectively.
+In the last six subintervals a single $120^\circ$ sector at a rectangle
+end forces one common fold; two $60^\circ$ sectors at every such end
+make the next triangular apex impossible. The basal fold cosine on a
+station panel is $x=-0.8235388277869\ldots$.
+
+For the algebraic check, put $p=s_3x$, $b=s_8y$ where $y$ is the
+rectangle's basal fold cosine. The lower triangular frame gives
+\[
+ (3/4-p^2)(1-2b^2)=(1/2-(1/2+p)b)^2 .
+\]
+The triangular and trapezoidal station words give the same outgoing
+unit ray $w$: in station coordinates $w_x=0$ and $w\cdot(L-H)=1/2$,
+where $H$ is the tip of the station panel and $L$ the rectangle corner.
+Reflection gives the first identity for a triangle and the upper
+right angle gives it for a trapezoid. The required $120^\circ$ at $L$
+gives $w_y=1/2-p-1/\sqrt2$. Writing $u_x=b-1/2$, $u_y=b-p$, the
+unit ray then requires
+\[
+ (1/2-u_y w_y)^2=(1-u_x^2-u_y^2)(1-w_y^2).
+\]
+The resultant and real-root isolation give a unique $p$ in the
+six remaining intervals. The strict spherical branch satisfies both
+identities. No initial edge lengths enter this calculation.
+
+At this fold, growth forces eight triangular flanks and a trapezoid
+above each of the four rectangles. Each basal $T$ requires a single
+$90^\circ$ corner in the closing face. Each basal $Z$ requires two
+successive $135^\circ$ corners there. Since exactly one sector
+completes each rim vertex, the closing face is the same all around.
+The mixed words $TTTZ,TTZZ,TZTZ,TZZZ$ cannot close. $TTTT$ accepts
+one rectangle and $ZZZZ$ one octagon. Exact coordinates and strict
+supports verify both closures; on the mixed words an independent
+growth calculation obtains the same exclusions with either edge order.
+
+\begin{center}
+\includegraphics[width=.93\linewidth,height=.24\textheight,keepaspectratio]{../output/parquet-c8-dimer-closures.pdf}
+\end{center}

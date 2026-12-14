@@ -1,0 +1,90 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[margin=.88in]{geometry}
+\usepackage{amssymb,booktabs,tikz}
+\newtheorem*{theorem}{Theorem}
+\title{The first edge collapse of \(ZRAZA\) in belt \(\#2\)}
+\date{}
+\begin{document}
+\maketitle
+Number the edges of \(B=(3,6,6,6,6)\) counterclockwise from its
+acute corner, starting with \(e_0\). The complementary pairs in
+belt \(\#2\) are \((3,3),(3,4),(4,3),(6,3),(3,6)\).
+Write \(Z=(3,3,6,6)\) for a trapezoid, \(A=(3,6,3,6)\) for a
+parallelogram, \(R\) for a rectangle and \(T\) for an equilateral
+triangle. Both trapezoids in \(ZRAZA\) have their acute angles on
+the marked seed.
+
+\begin{theorem}
+For every indexed representative of \(B\), the \(ZRAZA\) layer has
+one unmarked closure type, capped by a second \(B\). At the first
+collapse only the fourth side panel becomes a triangle. The resulting
+\(ZRATA\) layer has one unmarked closure type, capped by \(Z\).
+\end{theorem}
+
+\begin{proof}
+Let \(u,v>0\) be the sizes of the tips cut from the restored equilateral
+triangle of side \(u+v+w\), with \(w>0\) left between them. The five
+seed lengths are \((w+v,u,w,v,w+u)\). Every side panel has equal
+legs from its basal vertices, so sharing them gives one spoke length
+\(s\). In the three parallelogram panels, including \(R\), the upper
+width equals the lower width. In each \(Z\) the two \(60^\circ\) basal
+angles give a loss of width \(2s\cos60^\circ=s\). Thus the successive
+upper widths are
+\[
+                w+v-s,\qquad u,\qquad w,\qquad v-s,\qquad w+u .
+\]
+The rim is horizontal since every opposite edge is parallel to its
+seed edge. For \(0<s<v\) it has word \(B\), with tip sizes \(u,v-s\)
+and middle edge \(w\). At \(s=v\) the edge above \(e_3\) disappears,
+while the edge above \(e_0\) still has width \(w>0\). The terminal
+rim has long base \(w+u\), short base \(u\), and two legs of length
+\(w\); its word from the original acute corner is \((3,6,6,3)\).
+
+Why must these rims close? At the upper vertex above the acute corner,
+the \(Z\) on \(e_0\) and the \(A\) on \(e_4\) each contribute
+\(120^\circ\), also at the collapse. Strictly positive curvature leaves
+less than \(120^\circ\) for further sectors. Each parquet sector is at
+least \(60^\circ\), so exactly one fills the gap. Its two incident edges
+are nonparallel and horizontal, forcing a horizontal supporting facet.
+All upper vertices lie on it and the side planes bound the displayed
+rim there. Hence the one facet fills the entire rim.
+
+For existence take the unit seed directions at multiples \(0,1,2,3,4\)
+of \(60^\circ\) in \(z=0\). At vertices \(0,4\) use unit spoke
+\((1/2,1/(2\sqrt3),\sqrt{2/3})\); at \(1,2,3\) change its first
+component to \(-1/2\). Their scalar products with the two incident
+seed rays give the prescribed sector angles; the upper choice is
+unique. At distance \(t\) along these spokes the section is at height
+\(t\sqrt{2/3}\), with the widths above evaluated at \(t\). Its support
+lines have fixed directions and vary affinely in \(t\). Their five
+half-spaces between heights \(0\) and \(s\sqrt{2/3}\) therefore give a
+convex realization throughout the stated range. Each mixed face has
+only \(60^\circ,120^\circ\) angles; clipping small equilateral triangles
+from the acute corners leaves an equiangular hexagon.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=.66cm,y=.66cm,line join=round,font=\footnotesize]
+  % Rims brought to the same starting vertex, with u=1, v=1.5, w=1.25.
+  \foreach \shift/\s/\name in {0/0/{seed},5/.75/{before collapse},10/1.5/{first collapse}}{
+    \begin{scope}[shift={(\shift,0)}]
+      \coordinate (a) at (0,0);
+      \coordinate (b) at ({2.75-\s},0);
+      \coordinate (c) at ({3.25-\s},{sqrt(3)/2});
+      \coordinate (d) at ({2.625-\s},{1.125*sqrt(3)});
+      \coordinate (e) at (1.125,{1.125*sqrt(3)});
+      \draw (a)--(b)--(c)--(d)--(e)--cycle;
+      \draw[blue!60!black,line width=1.6pt] (d)--(e);
+      \fill[blue!60!black] (e) circle (1.4pt);
+      \node at (1.45,-.47) {\name};
+    \end{scope}
+  }
+\end{tikzpicture}
+\end{center}
+
+The interior and endpoint have respectively \((V,E,F)=(10,15,7)\)
+and \((9,14,7)\). Reading the upper \(B\) of the interior type from
+its acute vertex in the reverse direction gives belt \(\#17\),
+\((6,6),(3,6),(6,3),(6,4),(4,6)\). At the endpoint the marked seed
+is the only \(B\). Four other first layers of belt \(\#2\) remain.
+\end{document}

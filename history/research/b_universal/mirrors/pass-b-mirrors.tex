@@ -1,0 +1,369 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,top=.94in,bottom=.90in,left=1.01in,right=1.01in,headheight=14pt,headsep=17pt]{geometry}
+\usepackage{amssymb,booktabs,xcolor,tikz,hyperref}
+\definecolor{ink}{HTML}{173950}
+\definecolor{sea}{HTML}{006958}
+\definecolor{ochre}{HTML}{AC5015}
+\colorlet{INK}{ink}
+\pdfstringdefDisableCommands{\def\color#1{}}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Two icosahedral mirror systems in pass B}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\secpage}[1]{\newpage\section{\color{ink}#1}}
+\newcommand{\head}[1]{\par\medskip\noindent{\bfseries\color{sea}#1.}\enspace}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\strong}[1]{\textbf{\color{ink}#1}}
+\newcommand{\M}{\mathcal M}
+\newcommand{\D}{\mathcal D}
+\title[Two icosahedral mirror systems in pass $B$]{\color{ink}Two icosahedral mirror systems in pass $B$}
+\date{}
+\begin{document}
+\begin{abstract}
+The symmetry planes of an icosahedron and its reflection in a plane
+perpendicular to a fivefold axis determine $25$ great circles. We exhaust the
+angular bases of pass $B$ supported on these circles. A separate construction
+from fifteen five-word types recovers all remaining recorded bases with
+a $B$ or $H$ and largest label six. We isolate the missing implication
+for completeness outside the mirror arrangement.
+\end{abstract}
+\maketitle
+\raggedbottom
+\setlength{\parskip}{1.5pt}
+\setlength{\emergencystretch}{1.6em}
+\section{\color{ink}The reduction question}
+The corner label $k$ denotes the angle $\pi-2\pi/k$. Put
+\[
+ T=333,\quad R=4444,\quad P=55555,\quad A=3636,\quad Z=3366,
+ \qquad B=36666,\quad H=666666.
+\]
+A type records the map of maximal faces with its corner labels, up to
+either orientation. The five-word list consists of the $6\,202$ types of pass
+$Z$ and the $123$ types without $Z$ on the first five words. In particular,
+it includes the regular icosahedron. The lengths in a face of given type
+are free subject to closure and positivity.
+
+We use the ordinary contraction and reductions I--III of
+\emph{Angular reduction of the ordinary cores of pass $B$}. On the
+normal sphere, faces give points, edges give arcs and vertices give cells
+with angles $2\pi/k$. Ordinary contraction erases each common arc of two
+$566$ triangles between their $6$ corners. The further reductions merge
+the analogous pairs for $366$ and $466$, remove complete pentagonal
+wheels and suppress rectangular bevels between pentagons. Denote the
+resulting labelled map by $D$. A base \emph{contributes} if at least one
+ordinary core of a realized pass $B$ type reduces to it. We consider
+bases containing $B$ or $H$ on the seven words above.
+
+\begin{thm}\label{mirror}
+Let $\M$ consist of the mirror circles of a regular icosahedron and their
+reflections in the equatorial plane of a fivefold axis. Precisely
+\strong{269} contributing bases admit a normal fan with every arc in
+$\M$. They account for \strong{1,870} ordinary cores, including reflection
+in the equivalence.
+\end{thm}
+
+\head{What this proves for the original question}
+Of the $22$ recorded bases with $H$ and no $B$, ten occur in
+Theorem~\ref{mirror}. Of the other twelve, eleven reduce to members
+of the five-word list by erasure and one does so after a square
+is inserted. These two parts account for $52+62=114$ ordinary cores.
+The theorem exhausts the part on $\M$. The final section specifies
+the status of the other part.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Base contains & On $\M$ & Other recorded & Total recorded & Cores\\\midrule
+$H$, no $B$ & 10 & 12 & 22 &114\\
+$B$, no $H$ & 239 &88 &327 &2,316\\
+Both &20 &1 &21 &57\\\midrule
+All three classes &\strong{269}&\strong{101}&\strong{370}&\strong{2,487}\\\bottomrule
+\end{tabular}
+\end{center}
+The last column counts ordinary cores before their possible openings.
+The presence of $B$ in a realized polyhedron does not force $B$ in
+its base. For instance, two cuts on a triangular face can give $B$.
+
+\secpage{The geometry of one lune}
+Write $\phi=(1+\sqrt5)/2$. Use the twelve cyclic permutations of
+$(0,\pm1,\pm\phi)$, with the signs independent, as icosahedron vertices.
+For adjacent vertices $v,w$ take the plane through the origin perpendicular
+to $v+w$. Opposite edges give the same plane. Reflect these fifteen
+planes across $p^\perp$, where $p$ is a unit vector towards a vertex.
+The two systems share the five planes through $p$ and have twenty
+other planes. Their shared meridians divide the sphere into ten
+congruent lunes of angle $36^\circ$.
+
+\begin{lem}\label{rows}
+Index the ten interior points of each bounding half-meridian from
+north to south. Write $(i,j)$ for an arc joining row $i$ on the left to
+row $j$ on the right. The transverse arcs
+of $\M$ in a lune are
+\[
+ (2,1),(2,4),(3,4),(5,4),(5,6),(7,4),(7,6),(7,8),(7,9),(10,9)
+\]
+and the ten reversed pairs. In a fan, every transverse arc is either taken
+in full or omitted. The only simultaneous interior crossings allowed are
+$\{(5,6),(7,4)\}$ or its reversal, each giving a right-angled cross.
+\end{lem}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.405cm,font=\footnotesize]
+\foreach \shift/\clr/\titletext in {0/sea/First system,5/ochre/Reflected system,10/ink/One legal crossing}{
+\begin{scope}[xshift=\shift cm]
+\node[font=\small\bfseries,text=ink] at (1.5,1.15){\titletext};
+\foreach \x in {0,3}{\draw[ink!45] (\x,0)--(\x,-10.6);}
+\ifnum\shift=0
+\foreach \a/\b in {2/1,2/4,3/4,5/4,5/6,7/4,7/6,7/8,7/9,10/9}
+  \draw[sea,thick] (0,-\a)--(3,-\b);
+\else
+\ifnum\shift=5
+\foreach \a/\b in {2/1,2/4,3/4,5/4,5/6,7/4,7/6,7/8,7/9,10/9}
+  \draw[ochre,thick] (0,-\b)--(3,-\a);
+\else
+\foreach \a/\b in {2/1,3/4,5/6,7/4,7/9,10/9}
+  \draw[sea,line width=1pt] (0,-\a)--(3,-\b);
+\fill[ochre] (1.5,-5.5) circle(2.3pt);
+\fi\fi
+\foreach \k in {1,...,10}{
+ \fill[ink](0,-\k)circle(1.3pt)node[left=2pt]{\k};
+ \fill[ink](3,-\k)circle(1.3pt)node[right=2pt]{\k};}
+\end{scope}}
+\end{tikzpicture}
+
+\small The two lists, then an allowed selection. Row spacing is schematic.
+\end{center}
+\begin{proof}
+Orient a nonmeridional plane normal $g$ towards $p$. For a meridian
+normal $m$, the point on the chosen half is the unit vector along
+$m\times g$. Sort by decreasing dot product with $p$ on each of
+two successive meridians. The program \code{geometry.py} checks the list
+and the angular gaps by exact algebraic arithmetic. The numbers of
+available rays in order are $4,6,4,10,6,6,10,4,6,4$, equally spaced
+at each point. Reflection across a meridian reproduces the next lune.
+
+Inside a lune, circles from different systems have absolute normal dot
+product outside $\{0,1/2,(\phi-1)/2,1\}$. Thus no two consecutive rays
+of a genuine normal can come from different systems there. Within one
+system the only interior meeting is the listed perpendicular pair.
+Any proper use of three of its four rays leaves a straight angle.
+Consequently each occupied direction continues straight through the
+lune, including at a cross.
+\end{proof}
+
+\secpage{The independent calculation}
+\begin{proof}[Proof of Theorem~\ref{mirror}]
+Use one bit per transverse arc and one per interval on a meridian.
+At each intersection allow no rays, two opposite rays, or the cyclic
+gaps of a permitted face. With four available rays this last choice
+forces the full cross. With ten it forces five alternating rays.
+With six it permits any selection with successive gaps of one or two
+steps. Indeed a step is $60^\circ$ here, and the possible lists of
+gaps are exactly $T,A,Z,B,H$ in polar notation.
+
+By Lemma~\ref{rows} there are $18\,963$ selections of transverse
+arcs in one lune before the endpoint tests. For each selection on the
+left of a meridian, choose the first meridian bit, then go down the
+ten rows. At each row try all allowed sets of rays agreeing with the
+incoming arcs and the bit above. This determines the bit below and
+the arcs to the right. Retain a partial list on the right if some lune
+selection begins with it. This defines a finite transition table.
+
+Take all closed walks of length ten in this table, requiring that each
+pole receive an allowed set of rays. There are eight choices per pole,
+including five straight diameters. Require a $B$ or $H$ somewhere.
+An arc flanked at both ends by $6$ sectors on both sides is forbidden
+by reduction I. We reject such arcs as soon as recognized, and repeat
+the test after suppressing straight points. Rotations, reversal of
+longitude and exchange of the poles preserve the arrangement. For
+each orbit it suffices to consider one assignment. Every desired fan
+appears, since its restrictions to consecutive lunes give just such
+a closed walk.
+
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Stage & Count\\\midrule
+Assignments tested up to the preceding symmetries & 132,020\\
+Assignments passing the remaining reduction tests &1,109\\
+Distinct reduced maps up to either orientation &368\\
+Inverse choices before identifying equal cores &3,278\\
+Distinct candidate cores &2,844\\
+No possible $B$ after ordinary openings &55\\
+Excluded by closure, including the marked face test &919\\
+Certified ordinary cores &\strong{1,870}\\
+Distinct contributing bases after reducing back &\strong{269}\\\bottomrule
+\end{tabular}
+\end{center}
+
+For each of the $368$ maps we verify an actual placement on $\M$,
+including oriented turns and strict supporting inequalities for every
+cell. Apply the inverse of I--III from the angular reduction paper.
+Try the possible bevels, opposite-sector splits and pentagonal wheels.
+Contract ordinary edges. For each alternating $3535$ site permit an
+equilateral cut of nonnegative width, adding that width to both
+adjacent sides in each affected sector's closure equation. Require
+positive permanent lengths and an actual $B$ on some face. Every
+survivor has an exact strict link certificate and passes the length
+test again with geometrically inadmissible openings forbidden.
+Reduction back gives the stated bases. The calculation uses no catalogue as input.
+\end{proof}
+
+
+\head{Certificate check}
+At each site the recorded unit edge rays have the required Gram
+matrix, rank three and strict cyclic orientation. Adjacent cells give
+equal fold cosines. A proposed ordinary cut must also have the model
+diagonal of two $566$ triangles. The final integer kernel test uses a
+strictly positive length on each permanent edge. No numerical proposal
+is accepted without exact verification.
+
+\secpage{What can be inherited from pass $Z$}
+A separate comparison uses the recorded bases. The following operation
+allows the five-word classification to be used even when the angular
+base itself has no positive lengths.
+
+\begin{lem}[Erasure]
+Erase a subset of the arcs of a strict spherical fan. At every old
+normal require zero rays, two opposite rays, or gaps of a five-word
+face. Suppress the first two kinds of points. If at least four genuine
+normals remain, the result is a strict spherical fan. If its uncorrected
+closure equations have a strictly positive solution, it occurs in
+the five-word list.
+\end{lem}
+
+\begin{proof}
+Consider a complementary region in its intrinsic completion, keeping
+separate boundary incidences separate. It is a finite gluing of
+spherical polygons. Every boundary angle is at most $\pi$. A shortest
+path between interior points stays in the interior. At a strict corner
+one could shorten it, and at a straight boundary point a minimizing
+path touching the boundary would have to follow it. Thus the path is
+a great-circle arc of length at most $\pi$. A longer arc can be shortened
+within any open neighbourhood of it by varying a semicircle between
+antipodes and rounding the resulting corners.
+
+It follows that the closed cone over the region is convex, by taking
+limits of shorter arcs between nonantipodal interior points. If it
+contains a line, the region is a hemisphere or a lune. In the latter
+case the two antipodes lie on both boundary sides. Across either side
+the neighbouring region contains the same antipodes, so the whole
+partition consists of lunes with only two genuine normals. A
+hemispherical boundary likewise propagates across its unbroken great
+circle. These possibilities contradict the hypothesis. Thus all cells
+are pointed, with the prescribed strict corners. Positive face closure
+now gives a polyhedron by integrating edge vectors, as in the angular
+reduction paper.
+\end{proof}
+
+\head{Why erasure alone fails}
+At each $T$ or $P$ all incident arcs have the same status. At $A$ or
+$R$ opposite arcs have equal status. At $Z$ the two legs have equal
+status. These assertions follow by adding adjacent turns. In the
+recorded base \code{b846e635}, with inventory $A^3HP^3R^3T^7$,
+these equivalences put all $33$ arcs in a single class. Keeping everything
+leaves $H$, and deleting everything leaves no fan. This example occurs
+on the mirror arrangement.
+
+\head{The extra local operation}
+In a regular spherical $3333$ cell with side cosine $1/3$, join the
+centre to all four vertices. The four new triangles have angles
+$90^\circ,60^\circ,60^\circ$. Thus each old $3$ becomes $66$ and the
+new normal has type $R$. The centre may now be suppressed by erasure.
+The side test is essential. The four corner labels by themselves do
+not imply regularity.
+
+\begin{center}
+\begin{tikzpicture}[scale=.94,draw=ink,thick,font=\small]
+\foreach \x in {0,4.3,8.6}{
+\begin{scope}[xshift=\x cm]
+\draw[fill=sea!6] (0,1)--(1,0)--(0,-1)--(-1,0)--cycle;
+\foreach \a in {0,90,180,270}{\fill[ink](\a:1)circle(1.25pt);}
+\end{scope}}
+\draw[->,ink!60] (1.38,0)--(2.92,0);
+\draw[->,ink!60] (5.68,0)--(7.22,0);
+\begin{scope}[xshift=4.3cm]
+\draw[ochre,very thick](-1,0)--(1,0)(0,-1)--(0,1);
+\fill[ochre](0,0)circle(1.75pt);
+\end{scope}
+\draw[ochre,very thick] (7.6,0)--(9.6,0);
+\node at (0,-1.38){Regular $3333$};
+\node at (4.3,-1.38){Insert $R$};
+\node at (8.6,-1.38){One possible erasure};
+\end{tikzpicture}
+\end{center}
+The picture displays the change inside one cell. Other erasures can occur
+at the same time. Of the $22$ original bases, $17$ admit a positive
+parent by direct erasure. The square operation
+repairs one more. The remaining four are all covered by the mirror theorem.
+
+\head{A second check on the same $22$}
+Replacing mirror arcs while fixing the retained normals gives individual
+five-word parents even for these four. Exact common-normal checks and
+membership in the five-word list verify the following pairs.
+\[
+\begin{array}{rcl@{\qquad}rcl}
+\code{6bf048e2}&\to&\code{2b274eba}&\code{381c26a3}&\to&\code{02300537}\\
+\code{72b3e14e}&\to&\code{93599763}&\code{b846e635}&\to&\code{b603821d}
+\end{array}
+\]
+
+
+\secpage{Sixteen starting types and the remaining question}
+The icosahedron supplies the mirror arrangement. Start from its symmetry
+planes, reflect them across the equator and apply the lune calculation.
+The other fifteen starting types are members of the five-word list.
+Four contain $Z$ and eleven belong to its boundary. The following is
+one assignment of the remaining recorded bases to these parents. The
+identifiers are abbreviated checksums. Two rows of equal inventory
+can represent different maps.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Parent & Face inventory & Assigned bases & Ordinary cores\\\midrule
+\code{5ac2d48a} & $RT^4$ &11&193\\
+\code{417814c6} & $A^2RT^2$ &22&128\\
+\code{43fa2eff} & $A^2T^2Z^2$ &12&79\\
+\code{7f1f7ed0} & $T^6$ &7&71\\
+\code{372f60b4} & $T^{14}$ &6&26\\
+\code{96972e11} & $P^2T^{10}$ &8&24\\
+\code{fa7db1ca} & $A^2R^2T^8$ &6&20\\
+\code{b96e5b07} & $T^4$ &7&18\\
+\code{5a288296} & $A^2R^2T^8$ &4&12\\
+\code{9210a13b} & $RT^{10}$ &4&12\\
+\code{d024fe72} & $P^3T^7Z^2$ &3&10\\
+\code{1d376a8f} & $A^4P^4RT^{10}Z^6$ &2&8\\
+\code{1c5821bf} & $R^2T^6$ &3&7\\
+\code{b48e8d83} & $A^2R^4$ &4&5\\
+\code{dcb48859} & $A^3P^5RT^9Z^7$ &2&4\\\midrule
+Recorded edits & &\strong{101}&\strong{617}\\
+Independent mirror calculation & &\strong{269}&\strong{1,870}\\\midrule
+Union & &\strong{370}&\strong{2,487}\\\bottomrule
+\end{tabular}
+\end{center}
+
+For $96$ of the $101$, the forward reduction is erasure preserving
+all $P$ faces. For the last five, insert the square centre first.
+The file \code{other/edits.json} encodes the reverse changes to the
+cyclic orders. Replaying them from the fifteen parents, then applying
+the ordinary inverse calculation, gives equality of full canonical
+codes with the remaining archive. No minimality of the parent list
+is claimed.
+
+\head{The open implication}
+The edits were obtained from the archive. We still need to prove that
+every contributing base off $\M$ admits such a reduction, or bound
+the exceptions independently. Even given existence of a parent,
+we must enumerate all admissible inverse subdivisions. The fifteen
+rows give examples for that search. They cannot serve as an input
+restriction in a proof of completeness.
+
+\head{Reproduction}
+The directory \code{research/b_universal/mirrors} contains the programs.
+Use \code{run.py two} for the independent theorem, \code{run.py other}
+for the construction records and \code{compare.py} for the comparison.
+The single-system check gives $71$ bases and $455$ cores, already
+included in the two-system counts.
+\end{document}

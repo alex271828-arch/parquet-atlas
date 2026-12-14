@@ -1,0 +1,1101 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,top=0.96in,bottom=0.91in,left=1.04in,right=1.04in,headheight=14pt,headsep=18pt]{geometry}
+\usepackage{amssymb,booktabs,array,graphicx,xcolor,tikz}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{193D54}
+\colorlet{INK}{ink}
+\definecolor{sea}{HTML}{006C68}
+\definecolor{ochre}{HTML}{AE5719}
+\definecolor{pale}{HTML}{E8F2F1}
+\hypersetup{colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=ink,
+ pdftitle={Enumeration by contraction of convex parquet polyhedra in pass Z},
+ pdfsubject={A computer-assisted classification of 6202 angle-labelled types}}
+\pdfstringdefDisableCommands{\def\color#1{}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{computation}[theorem]{Computation}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\ang}[1]{#1^{\circ}}
+\newcommand{\sector}[1]{\par\medskip\noindent{\color{sea}\bfseries #1.}\enspace}
+\newcommand{\partpage}[2]{\newpage\section{\color{ink}#1}\label{#2}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\cnt}[1]{\textbf{\color{ink}#1}}
+\DeclareMathOperator{\cone}{cone}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\supp}{supp}
+\title[Enumeration of pass $Z$]{\color{ink}Enumeration by contraction of convex parquet\\polyhedra in pass $Z$}
+\date{}
+\begin{document}
+\begin{abstract}
+We enumerate convex polyhedra with prescribed corner angles and freely
+varying edge lengths on a five-word alphabet. At least one facet must be
+an isosceles trapezoid with base angles of $60^\circ$. We reduce a type by
+letting edges vanish while all pentagons survive. The search for irreducible
+types gives $242$ possibilities. An inverse step replaces each vertex by
+at most six vertices. Starting with the irreducible types and the classified
+types without a trapezoid, this operation gives $6\,202$ types up to
+reflection. We give the reduction, prove the bounds used in both finite
+searches, and describe the computations and their verification.
+\end{abstract}
+\maketitle
+\raggedbottom
+\setlength{\parskip}{1.7pt}
+\setlength{\emergencystretch}{1.3em}
+
+\section{\color{ink}The enumeration theorem}\label{sec:statement}
+We consider bounded convex polyhedra with nonempty interior in $\R^3$.
+Faces are maximal facets. Vertices are extreme points. A \emph{type}
+is the cellular map on the sphere with an angle at each face corner,
+up to isomorphism of either orientation. The symbol $k$ denotes the
+angle $\pi-2\pi/k$. Face words are cyclic and may be reversed.
+
+\begin{center}
+\small
+\begin{tabular}{cll}
+\toprule
+Letter & Word & Geometry of a facet\\
+\midrule
+$T$ & $333$ & Equilateral triangle\\
+$R$ & $4444$ & Rectangle\\
+$P$ & $55555$ & Equiangular pentagon\\
+$A$ & $3636$ & Parallelogram with angles $60^\circ,120^\circ$\\
+$Z$ & $3366$ & Trapezoid with angles $60^\circ,60^\circ,120^\circ,120^\circ$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Let $\cZ$ consist of the realizable types on this alphabet containing
+$Z$, and $\cB$ of those without $Z$. No face is marked. In particular a
+type with several trapezoids is counted once.
+
+\begin{theorem}[Pass $Z$]\label{thm:main}
+There are exactly $\mathbf{6\,202}$ types in $\cZ$. Of these, $5\,949$
+contain a pentagon and $253$ do not.
+\end{theorem}
+
+These are parquet polyhedra in the sense of Pryakhin \cite{Pry}.
+Indeed, any equiangular facet is already a tile. On $A$ or $Z$ cut off
+the two acute tips by sufficiently small disjoint equilateral triangles.
+All old sides remain, and the residual hexagon is equiangular.
+Thus every positive choice of side lengths closing such a face is
+allowed. In particular, the pentagons need not be regular.
+
+The key choice is to preserve \emph{all} pentagons during contraction.
+A trapezoid losing its short base becomes an equilateral triangle,
+whereas a pentagon losing a single side would acquire an angle outside
+the alphabet. Protecting the pentagons also bounds the number of
+vertices that can merge and forces every elementary opening to add
+just one dimension to the length space.
+
+The proof uses the classification of convex regular-faced polyhedra,
+including the corrected classification with conditional edges, only to
+obtain $\cB$ in Section~\ref{sec:boundary}. No known member of $\cZ$
+is an input. The proof of Theorem~\ref{thm:main} concludes in
+Section~\ref{sec:count}.
+
+\partpage{Lengths, normal fans and limits}{sec:fan}
+For a type $X$ write $E(X)$ for its edges. In each face $F$ take the
+successive oriented unit directions $u_{Fe}$ in a copy of $\R^2$.
+The prescribed turns determine them up to an orthogonal change of
+coordinates. Put
+\begin{equation}\label{eq:length}
+ \cL_X=\left\{x\in\R^{E(X)}:
+     \sum_{e\subset\partial F} x_e u_{Fe}=0\ \text{for every }F\right\},
+ \qquad \cC_X=\cL_X\cap\R_{\ge0}^{E(X)}.
+\end{equation}
+There is one variable per shared edge. On a triangle the three lengths
+agree. On $A,R$ opposite lengths agree. On $Z$ the two legs have a
+common length $a$, and the long and short bases satisfy
+\begin{equation}\label{eq:trap}
+                         L=s+a.
+\end{equation}
+These identities follow by projection onto the base and its perpendicular.
+The two equations on $P$ are retained in full.
+
+There is a useful immediate exclusion. A member of $\cZ$ contains
+at least two trapezoids. Sum the oriented spatial unit edge vectors
+over all face boundaries. Shared edges cancel. Each face contributes
+zero except a $Z$, whose contribution by \eqref{eq:trap} is the
+negative of its long-base unit vector. One such vector cannot sum
+to zero.
+
+The positive part of the next lemma is the length theorem of Biedl,
+Lubiw and Spriggs \cite[Theorem~3]{BLS}. We give the proof for closed
+cones because the lower-dimensional limits are essential here.
+
+\begin{lemma}[Integration]\label{lem:fan}
+Fix one realization of $X$. Each $x\in\cC_X$ gives, up to translation,
+a convex polytope $K(x)$ whose normal fan coarsens the original fan.
+Across the wall corresponding to $e$ the bend vanishes exactly when
+$x_e=0$. Positive $x$ gives the original fan. Moreover
+$K(x+y)=K(x)+K(y)$ up to translation, with Minkowski addition.
+\end{lemma}
+\begin{proof}
+Orient each edge and use its spatial unit direction in the fixed body.
+The vectors of lengths $x_e$ sum to zero on each oriented face by
+\eqref{eq:length}. Face boundaries generate the cycles of a sphere,
+so integration from one vertex assigns positions $q_v$ consistently.
+On the normal cone at $v$ put $H_x(\xi)=\langle q_v,\xi\rangle$.
+The pieces agree across common walls. Their gradient jumps are the
+original jumps multiplied by $x_e/\ell_e$, where $\ell_e>0$ is the
+original length. Restriction to a line transverse to the walls therefore
+has nondecreasing slope. Approximation gives convexity on every line.
+Thus $H_x$ is the support function of the hull of the $q_v$. Its maximal
+linearity cones give the asserted fan. Integration is linear, so support
+functions add.
+\end{proof}
+
+\begin{lemma}[Reading the limit]\label{lem:limit}
+Suppose all pentagon sides stay positive. If $K(x)$ is solid, its map
+is obtained by contracting the zero edges, dropping point and segment
+faces, and replacing a $Z$ with $s=0<a$ by $T$. The limit is solid
+exactly when at least four old faces retain area.
+\end{lemma}
+\begin{proof}
+The old vertex cones inside a single maximal linearity cone are connected
+across walls of zero bend, by a generic segment in that cone. A face
+exposed at any direction is the convex hull of the images of the old
+vertices exposed there, as is seen by approaching that direction through
+the old cones. Thus every new facet normal was an old facet normal.
+The possibilities on each old face follow from \eqref{eq:trap} and the
+length equalities. A planar polygon has only two directions exposing
+area, a segment or point has none, and a solid has at least four facets.
+\end{proof}
+
+\partpage{Descent and the boundary without trapezoids}{sec:boundary}
+\begin{definition}
+A \emph{contraction} of a realized type $X$ is given by $x\in\cC_X$
+with nonempty zero set $D=\{e:x_e=0\}$, all pentagon sides positive, and $K(x)$
+solid. Write $Y$ for the resulting parent. A contraction is
+\emph{elementary} if no contraction of $X$ has a nonempty zero set
+strictly contained in $D$. Its inverse is an \emph{opening}. A
+\emph{core} is a member of $\cZ$ admitting no contraction.
+\end{definition}
+These definitions concern the whole length cone. No length on a
+pentagon is held fixed. Lemma~\ref{lem:limit} makes the parent map
+and the test for solidity independent of the chosen realization.
+
+\begin{prop}[Descent]\label{prop:descent}
+Every $X\in\cZ$ can be obtained from a core or a member of $\cB$
+by a finite sequence of elementary openings with children in $\cZ$.
+\end{prop}
+\begin{proof}
+If a contraction exists, choose a minimal zero set from the finitely
+many possibilities. At least two vertices coalesce. Repeat while a
+trapezoid remains and a contraction is possible, then reverse the steps.
+By Lemma~\ref{lem:limit} the alphabet is preserved throughout.
+\end{proof}
+
+\begin{prop}[Boundary list]\label{prop:boundary}
+The list $\cB$ has $123$ members. Of these, $75$ have only
+equiangular facets and $48$ have at least one $A$.
+\end{prop}
+\begin{proof}
+The all-ones vector solves \eqref{eq:length} without $Z$. By
+Lemma~\ref{lem:fan} it gives a unit-edge realization of the same type.
+Split every unit rhombus $A$ on its short diagonal. The resulting
+equilateral triangles introduce a flat edge and no new vertex.
+Conversely, merging coplanar pairs recovers the maximal faces.
+The short diagonal is unique. The unit polygons determine the body
+up to congruence by Cauchy's rigidity theorem, applied to the
+maximal faces.
+
+Filter the ordinary list \cite{Zal} by facet sizes $3,4,5$, including
+prisms and antiprisms of orders $3,4,5$ and identifying duplicates.
+Filter the corrected conditional-edge list \cite{Tim,Cor,Data} by
+the same ordinary facets and only rhombi as compound facets.
+The counts with and without $P$ are respectively $37+38$ in the
+first list and $35+13$ in the second. Section~\ref{sec:files} gives
+the extraction procedure.
+\end{proof}
+
+\begin{example}\label{ex:roof}
+On an $a$ by $a+b$ rectangle put a centered ridge of length $b$
+parallel to the long sides at height $a/\sqrt2$. The four sloping
+edges have length $a$. Face closure gives just the two parameters
+$a,b>0$. Vanishing $a$ gives a segment. Vanishing $b$ gives a square
+pyramid, the only solid parent.
+\end{example}
+\begin{center}
+\begin{tikzpicture}[scale=.77,line join=round,line cap=round,font=\small]
+\foreach \x/\b in {0/0,7/2}{
+\begin{scope}[xshift=\x cm]
+\coordinate (A) at (0,0);\coordinate (B) at (2+\b,0);
+\coordinate (C) at (3.2+\b,.94);\coordinate (D) at (1.2,.94);
+\coordinate (E) at (1.6,2.05);\coordinate (F) at (1.6+\b,2.05);
+\draw[fill=sea!15,draw=ink,thick] (A)--(B)--(F)--(E)--cycle;
+\draw[fill=ochre!18,draw=ink,thick] (B)--(C)--(F)--cycle;
+\draw[ink!70,dashed] (A)--(D)--(C) (D)--(E);
+\end{scope}}
+\draw[very thick,ochre] (8.6,2.05)--node[above] {$b$}(10.6,2.05);
+\draw[->,thick,sea] (4,1.25)--node[above]{open}(6.3,1.25);
+\draw[<-,thick,ink] (4,.76)--node[below]{$b\to0$}(6.3,.76);
+\node at (1.55,-.43) {$RT^4$}; \node at (9.6,-.43) {$RT^2 Z^2$};
+\end{tikzpicture}
+\end{center}
+
+\partpage{Recognizing cores}{sec:core}
+Write $M$ for the set of edges on pentagons and $x_e$ also for
+the corresponding coordinate functional on $\cL_X$. A limit is
+\emph{flat} if it has dimension at most two. In this section $X$ is
+realized and contains $Z$. The criterion is used to prune a candidate
+only conditionally on its being realizable.
+
+\begin{theorem}[Core criterion]\label{thm:cone}
+Suppose $M\ne\varnothing$. Set $S=M$ unless a flat limit retains all
+pentagon sides. In that case there are exactly two disjoint pentagons,
+and we take $S=M\cup\{g\}$ for a leg $g$ of any trapezoid. Then
+\begin{equation}\label{eq:cone}
+ X\text{ is a core}\quad\Longleftrightarrow\quad
+ x_e\in\cone\{x_m:m\in S\}\ \text{in }\cL_X^*
+                   \quad(e\in E(X)).
+\end{equation}
+If $M=\varnothing$, $X$ is a core precisely when $\dim\cL_X=1$,
+or $\dim\cL_X=2$ and both extreme rays give flat limits. In the
+second case every vertex has degree at most four.
+\end{theorem}
+\begin{proof}
+A flat limit retaining a pentagon must be that planar pentagon.
+Both opposite plane normals expose its whole area. By the exposed-face
+argument of Lemma~\ref{lem:limit} both must have exposed pentagons
+originally, since a smaller face cannot supply five vertices. They
+were disjoint, and a third retained pentagon is impossible. In this
+limit every $Z$ loses area and hence every leg vanishes.
+
+If \eqref{eq:cone} fails on the right, separation gives $v\in\cL_X$
+nonnegative on $S$ and negative at some edge. From a positive vector
+move toward $v$ until the first zero. All coordinates in $S$ are
+still positive, so this is a solid contraction. Conversely, every
+coordinate functional is nonzero since $X$ is realized. Under the
+cone condition all edges stay positive whenever those of $S$ do.
+
+It remains to check a contraction candidate with $x_g=0$ in the
+exceptional case. Evaluate the cone expressions at a flat witness
+$f$ retaining $M$. Each coordinate zero at $f$ must be a multiple of
+$x_g$. Hence $\supp x\subseteq\supp f$. For small $\epsilon>0$ we
+have $f-\epsilon x\in\cC_X$. Thus $K(\epsilon x)$ is a Minkowski
+summand of a planar set and is flat.
+
+Now suppose $M=\varnothing$. Slice $\cC_X$ by $\sum x_e=1$.
+Its dimension is $\dim\cL_X-1$ since some point is strictly positive.
+For a core its relative boundary consists entirely of flat bodies.
+Suppose the slice has dimension at least two. Some vertex gives a
+polygon, since a sum of segments has only centrally symmetric facets
+and cannot have a $Z$. The midpoint of each edge from that vertex
+is on the boundary. By additivity its other endpoint gives a body
+parallel to the plane of the polygon. The incident edge directions
+span the slice, so every integrated vertex difference lies in that
+plane throughout the slice, a contradiction.
+
+For a point or a segment the stated boundary conditions are now
+necessary and sufficient. In the segment case the original solid
+is a sum of two flat bodies. At each vertex its normal cone is the
+intersection of their two vertex cones. A polygon contributes two
+supporting inequalities and a segment one. There are at most four
+walls, as claimed.
+\end{proof}
+
+\partpage{Two bounds for the search}{sec:bounds}
+A \emph{star} records the cyclic sequence of face angles at a vertex.
+Write $n_i$ for the number of sectors labelled $i$, $j=n_5$, and
+$a_v=1$ for the star $33333$ and $0$ otherwise. We measure angular
+defects in degrees. Define $h$ by
+\begin{equation}\label{eq:def}
+ \delta_v=360-\sum\alpha=12j+30h,\qquad
+ h=12-2n_3-3n_4-4n_5-4n_6 .
+\end{equation}
+
+\begin{lemma}[Curvature]\label{lem:budget}
+Let $p$ be the number of pentagons, $u=\sum_v a_v$, and $d=12-p-u$.
+Then $0\le d\le12$, $|V(X)|\le24+3p\le60$, and
+\begin{equation}\label{eq:bud}
+ \sum j=5p,\qquad \sum(h-2a_v)=2d,\qquad
+ \sum(2j+5h)=120,\qquad \sum(j+5a_v)=5(12-d).
+\end{equation}
+Each summand is nonnegative. At each vertex $1\le h+j\le6$.
+\end{lemma}
+\begin{proof}
+Positive defect gives $j\le3$. For $j\le2$ it forces $h\ge0$ by
+integrality. For $j=3$ there are no other sectors and $h=0$.
+The star $33333$ has $h=2$. This proves nonnegativity, and summing
+\eqref{eq:def} gives \eqref{eq:bud} since total defect is $720$.
+Positivity implies $h+j\ge1$. In $12-h-j$ each of at least three
+sectors contributes at least two. Finally $\sum(h+j)=24+3p$.
+\end{proof}
+
+\begin{cor}[A partial rank obstruction]\label{cor:rank}
+Suppose $3\le d\le9$. Except for a possible pair of disjoint
+pentagons when $p=2$, a core admits no nonzero signed length
+variation fixing all pentagon sides, apart from scaling when $p=0$.
+\end{cor}
+\begin{proof}
+For $p>0$ apply Theorem~\ref{thm:cone}. With no pentagon the
+two-dimensional alternative would imply $u=0$, hence $d=12$.
+\end{proof}
+
+\sector{Application before a map closes}
+Identify equal edge lengths forced by the completed faces. Freeze
+classes on pentagons and all sides touching unfinished face paths,
+including their end half-edges. On the remaining classes form the
+matrix with row $\Delta L-\Delta s-\Delta a$ for each completed $Z$.
+A null vector extends by zero to every completion, since no other
+equation contains a varying edge. On a proper patch scaling cannot
+fix a positive boundary edge. Thus the columns must be independent,
+with one dimension allowed on a closed map without pentagons.
+The exceptional pairs are covered by a separate search omitting
+this test. No other range of $d$ uses the rank obstruction.
+
+\sector{Arithmetic}
+Each row has squared norm at most five, even when columns coincide.
+Hadamard's bound for a minor of order $r$ is $5^{r/2}$. The program
+tests rank successively modulo $2^{31}-1$, $1\,000\,000\,007$ and
+$1\,000\,000\,009$. The products through the first, second and
+third primes exceed this bound through orders $26,52,75$ respectively.
+There are at most $5\cdot60/4=75$ trapezoid rows. Hence failure
+over all primes required for the target order proves rank deficiency
+over $\Q$.
+
+\partpage{Exact tests on the length cone}{sec:lengthtest}
+For a candidate sphere map we first test $\cL_X\cap\R_{>0}^{E(X)}$
+for nonemptiness. This is a necessary condition. The geometry of
+the links is decided separately in Section~\ref{sec:geometry}.
+
+\begin{lemma}[Strict feasibility]\label{lem:arith}
+Solvability of \eqref{eq:length}, with prescribed zeros and strict
+positivity on specified coordinates, reduces to rational linear
+feasibility. All other coordinates may be signed.
+\end{lemma}
+\begin{proof}
+Let $t=(\sqrt5-1)/2$. On a pentagon use $1,\omega$ as a real
+basis of the plane with $\omega=\exp(2\pi i/5)$. The edge directions
+are the five successive powers of $\omega$, where $\omega^2=t\omega-1$.
+The remaining faces use integer coefficients. By row reduction the
+kernel with prescribed zeros has a basis over $\Q(t)$. Approximation
+within this kernel therefore gives a solution over $\Q(t)$ whenever
+there is a real one satisfying the strict inequalities.
+
+Write each coordinate as $r+st$ with $r,s\in\Q$. Multiply the
+solution by $(1+t)^N$. Each required positive coordinate tends to
+$+\infty$, whereas its conjugate tends to zero since the conjugate
+of $1+t$ is $-t$. Solving for the new $r,s$ shows that both are
+positive for large $N$, simultaneously on the specified coordinates.
+Conversely, $r,s>0$ implies $r+st>0$. Equating coefficients using
+$t^2=1-t$ now gives a rational system.
+\end{proof}
+
+\begin{lemma}[Forced zeros]\label{lem:forced}
+For any $D\subset E(X)$ there is a least feasible zero set containing
+$D$ in $\cC_X$. It can be computed by linear separation. On a realized
+map, testing these sets for singleton $D$ finds every elementary
+contraction.
+\end{lemma}
+\begin{proof}
+The union of any two supports is the support of the sum. Thus a
+largest support avoiding $D$ exists. Seek strict positivity on every
+remaining coordinate using Lemma~\ref{lem:arith}. If the reduced
+system $Mz=0$, $z>0$, fails, the theorem of alternatives gives a
+row $yM\ge0$ with a positive entry. Every such entry forces a zero
+coefficient. Its edge must vanish, since a nonnegative solution with
+that edge positive could be rescaled as in Lemma~\ref{lem:arith}
+on its own support. Repeat until successful or no variable remains.
+
+If $D_0$ is an elementary zero set and $e\in D_0$, the least feasible
+set containing $e$ is contained in $D_0$. It keeps all pentagons and
+at least the same area faces, so it gives a contraction by
+Lemma~\ref{lem:limit}. Minimality forces equality.
+\end{proof}
+
+\sector{Implementation}
+Distinguish equal lengths from equal zero status. All sides of a
+protected pentagon have the same zero status because none may vanish.
+If a trial forces one to vanish, discard the trial. For $Z$, a zero $L$ forces
+both $s,a$ to vanish, and their simultaneous vanishing forces $L=0$.
+Draw arrows from $L$ to each input. Merge directed cycles, and
+merge $L$ with its inputs whenever the inputs have the same status.
+Repeat to stability. Every nonempty zero set contains a sink of
+the resulting acyclic graph, so testing those sinks suffices. A candidate with a solid parent
+\emph{if realized} can be omitted from the core search. No existence
+claim is made for that candidate.
+
+\partpage{Realization and the exclusion of flat folds}{sec:geometry}
+At a vertex, intersect the tangent cone with a unit sphere. The
+successive unit edge rays are the vertices of a convex spherical
+polygon, the \emph{link}. Its side lengths are the incident face
+angles. Its interior angle at an edge $e$ is $\pi-g_e$, where
+$g_e$ is the angle between the outward normals of the two facets.
+Thus the same $g_e$ occurs at both ends of $e$.
+
+\begin{lemma}[Realization]\label{lem:real}
+A polyhedral sphere map on the stated alphabet with positive defects
+is realizable if and only if it has a strictly positive solution of
+\eqref{eq:length} and strictly convex spherical links in open
+hemispheres with the prescribed sides and matching $0<g_e<\pi$.
+\end{lemma}
+\begin{proof}
+Necessity follows from a realization. For sufficiency take the spherical
+polars of the links. Their sides have lengths $g_e$, and their angles
+are the supplements of the face sectors. Glue corresponding sides
+according to the dual map, reversing boundary orientation. Angles
+around each face normal sum to $2\pi$ by the turning of that face.
+This is a spherical metric on a topological sphere with no singularities.
+Development is single-valued by simple connectivity, and is a local
+isometry. Compactness makes it a covering of the unit sphere, hence
+an isometry.
+
+Coning the tiles gives a complete fan. Across each wall the two
+incident cones specify the directed unit edge orthogonal to it, with
+the positive direction pointing into the cone at the head. Around
+each face normal the successive directions in its perpendicular
+plane turn by the prescribed exterior angles. The given lengths
+therefore integrate and give strictly positive bends by the proof of
+Lemma~\ref{lem:fan}. The resulting polytope has exactly this fan.
+\end{proof}
+
+\begin{lemma}[Weak witnesses]\label{lem:weak}
+Suppose matching convex links exist with at least one $g_e=0$.
+Allow only isolated straight corners whose two incident sides sum
+to less than $\pi$, with all other corners strict. If each link has
+area and lies in an open hemisphere, no strict solution exists.
+\end{lemma}
+\begin{proof}
+Compare such a system to a strict one and mark each edge by the
+sign of the difference of its folds. For two strict links with equal
+corresponding sides, Cauchy's spherical sign lemma
+\cite[Lemma~2.2]{BBP} gives agreement or at least four cyclic sign
+changes after zeros are erased.
+
+Here is the extension needed for degrees at most five. If there is
+no equality, delete the straight corners. Shorten the joined sides
+slightly, keeping the other sides and the diagonals of a triangulation
+fixed. The reduced polygon is strict, so its spherical triangles
+persist by the strict triangle inequalities. Restore the deleted
+corners by shallow outward triangles with the two original side
+lengths. This gives strict polygons converging to the weak one
+without changing the comparison signs. If two corresponding angles
+agree, cut off their congruent corner triangles. Subtracting equal
+angles at the neighbors preserves all differences. At most four
+corners remain. A triangle is determined by its sides, and one equal
+angle in a quadrilateral fixes its diagonal and both triangles.
+A degenerate triangle cannot match its strict counterpart.
+
+In a nonempty connected component of the nonzero edges every vertex
+would have at least four changes. Each face walk of length $k\ge3$
+has at most $2k-4$, by parity for $k=3$ and the bound $k$ otherwise.
+Euler's formula bounds the total by $4E-4F=4V-8$, contradicting
+$4V$. A flat edge necessarily carried a nonzero sign.
+\end{proof}
+
+\partpage{Local certificates and angular bounds}{sec:cert}
+\sector{Algebraic witnesses}
+Let $r_1,\ldots,r_n$ be the cyclic rays of a link, and let
+$\alpha_i$ be the angle from $r_i$ to $r_{i+1}$. Set
+$c_i=2\cos\alpha_i$ and
+$y_{e_i}=\sin\alpha_{i-1}\sin\alpha_i\cos g_{e_i}$.
+Each incident face contributes the same sine at the two ends of
+an edge. Hence $y_e$ is a single shared variable. The spherical
+cosine law gives the entries of $G=(r_i\cdot r_j)$,
+\begin{equation}\label{eq:gram}
+  4G_{ii}=4,\quad 4G_{i,i+1}=2c_i,\quad
+  4G_{i-1,i+1}=c_{i-1}c_i-4y_{e_i}.
+\end{equation}
+For $n\le5$ this gives every entry, with agreement required on
+repetitions. A positive definite consecutive triple and zero Schur
+complement give unit vectors in $\R^3$. The verifier checks that the
+cyclic determinants of all triples are positive, except exactly the
+consecutive triples centered at the allowed straight corners. Thus
+each oriented side supports the other rays. The sum of the inward
+side normals has positive scalar product with every ray, giving a
+common open hemisphere. Central projection in that hemisphere
+verifies convexity. At a straight corner $y_e>0$ and
+$c_{i-1}+c_i>0$ ensure zero exterior fold and combined length below
+$\pi$.
+
+All $y_e$ and, when needed, $2\cos108^\circ$ are represented by
+rational polynomials in one real algebraic number. A sign change
+and a derivative of fixed strict sign isolate its root. Polynomial
+remainders verify equalities and rational enclosures certify signs.
+Numerical iteration only proposes witnesses. Lemmas~\ref{lem:real}
+and~\ref{lem:weak} decide their consequences.
+
+\sector{Interval exclusion}
+Start with all fold cosines in $[-1,1]$. A triangular link is fixed.
+For four or five rays, respectively one or two consecutive folds
+give a chain with a single remaining ray $m$. If $x,y$ are its two
+neighbors, solve for its projection $q\in\operatorname{span}(x,y)$
+from the known products $m\cdot x,m\cdot y$. Then
+\[
+          m=q\ \pm\ \sqrt{\frac{1-\|q\|^2}{1-(x\cdot y)^2}}\,(x\times y).
+\]
+Convexity puts $m$ opposite the other vertices across the diagonal.
+This encloses the other folds. Intersect shared ranges and repeat
+cyclically. Where needed bisect a range and test both closed halves.
+Dyadic interval bounds are rounded outwards. An indeterminate
+division yields no exclusion. A map is rejected by this test only
+if all branches are empty.
+
+\sector{Finite decisions}
+On a complete map each outcome is one of an empty interval search,
+a weak witness, or a strict witness. A subdivision limit merely
+transfers the problem to algebraic recognition. An inconclusive
+recognition leaves the computation unfinished. Only a proved exclusion supplies a negative verdict. The same
+enclosures on incomplete maps may be stopped after any number of
+iterations, since a real assignment survives every intersection.
+
+\partpage{A finite list of angular collars}{sec:collars}
+A \emph{collar} of a face lists, in boundary order, the entire
+cyclic star at each of its corners, starting each star at that face.
+It specifies no lengths. The spherical link has perimeter below
+$2\pi$ and every side is shorter than the sum of the others. Since
+all sectors are at least $\pi/3$, there are three to five sectors.
+Generate all ordered words on $60,90,108,120$ satisfying these
+strict inequalities. There are $148$ before cyclic identification.
+For successive stars on a face require that the two corners across
+their common edge can occur consecutively in some allowed face.
+
+\begin{lemma}[Bounds at a marked corner]\label{lem:hinge}
+For a strictly convex spherical link with four or five given sides,
+a marked interior angle lies strictly between the extreme values
+allowed by weak convexity. To bound it one may use the angles of
+triangles obtained by grouping consecutive sides, together with
+the possible straight or collinear degeneracies.
+\end{lemma}
+\begin{proof}
+All weak limits lie in open hemispheres. Indeed, for a closed unit-speed
+curve of length $b<2\pi$ on the sphere, the integral of its position
+vector has scalar product at least $2\sin(b/2)>0$ with every point
+of the curve. Integrate the cosine of the shorter arclength distance
+from that point. This argument applies also in the limit.
+
+Consider an extremum in the compact closure with fixed side lengths.
+If the limit has area, suppress unmarked straight corners, adding the
+successive side lengths. The joined arc is shorter than $\pi$. With
+at least four strict corners remaining, triangulate using the diagonal
+opposite the marked corner. Vary that diagonal slightly in either
+direction with all other triangle data fixed. The spherical cosine law
+varies the angle strictly and strict convexity persists. Restoring
+the subdivided sides gives weak competitors. They are limits of strict
+ones by the same shortening and outward bending argument as in
+Lemma~\ref{lem:weak}. Straight corners are isolated since three
+successive sides already total at least $\pi$. Thus an extremum is
+attained on a triangle
+or with the marked corner straight. In a collinear limit the chain
+traverses a segment once in each direction, as follows by central
+projection of the convex boundary. The two runs have equal length.
+The marked angle is zero at a reversal and $\pi$ elsewhere.
+\end{proof}
+
+\sector{Implementation of the bounds}
+For five sides enumerate the three consecutive blocks, starting at the
+mark. Include a straight angle if the two sides there can merge,
+and check both locations of the mark in an equal-half-perimeter
+split. For four sides one can instead use the diagonal directly.
+Both triangles must satisfy their side inequalities, and at each
+endpoint the sum of their angles must be less than $\pi$. Equivalently
+the sum of their cosines is positive. Clearing the positive sine
+factors makes this linear in the cosine of the diagonal. These
+comparisons use $\Q(2\cos 6^\circ)$. The angle of a triangular
+link is fixed and may be an endpoint of its singleton range.
+
+A common edge must admit the same angle at both ends. The resulting
+$12\,234$ collar candidates are further tested on $128$ closed
+cosine intervals. Keep each interval only if supported around the
+whole cycle and across the edge in a neighboring collar. Repeat to
+stability, using the link enclosures of Section~\ref{sec:cert}.
+The true folds of a realization supply all supports simultaneously.
+This leaves $4\,983$ collar rows. During growth the same cells are
+also tested jointly on each star. A triangular link gives one box. For longer links subdivide
+the one or two free cosines and enclose all the other cosines jointly. Negate the interval when switching between interior
+dihedral and exterior fold cosines.
+
+\partpage{Exhaustive growth by vertex stars}{sec:growth}
+A state is a connected embedded graph with complete stars at its
+vertices. Each unpaired half-edge specifies a position in a star.
+A known face is either a closed cycle or a path with two open ends.
+The path must extend to a retained collar. All rotations and both
+orientations are available.
+
+\begin{lemma}[Complementary disk]\label{lem:diskbudget}
+In one open complementary disk let $k$ be the number of free
+half-edges directed into it. Let $\alpha$ run over the known
+face-path corners there, counted with multiplicity. The total defect
+of the vertices still to be inserted in this disk is
+\begin{equation}\label{eq:hole}
+                  K=360+180k-\sum(180-\alpha)
+\end{equation}
+in degrees.
+\end{lemma}
+\begin{proof}
+Let a filling add $v$ vertices, $e$ edges and $f$ faces, including
+faces extending known paths. Euler's formula gives $v-e+f=1$.
+There are $2e-k$ corners at new vertices. The total exterior turn
+on all the faces is $360f$, of which the new corners contribute
+$180(2e-k)-360v+K$. Rearrangement proves \eqref{eq:hole}.
+\end{proof}
+
+Thus $K$ belongs to $12\mathbb Z_{\ge0}+30\mathbb Z_{\ge0}$.
+If $K=0$ all free ends must pair within the disk, so $k$ is even.
+If $K>0$ at least three different old vertices must supply the ends.
+Otherwise deleting at most two vertices disconnects the filling from
+a remaining vertex of the root cycle, contrary to three-connectivity.
+The same tests apply to the two disks produced by a proposed chord.
+
+\begin{prop}[Core search]\label{prop:growth}
+The following recursion visits every core in each of the ranges
+in Table~\ref{tab:sources}.
+\end{prop}
+\begin{proof}
+Fix an order on eligible collars. Start with each possible least
+one as a facial cycle and forbid smaller eligible collars. Without
+$R$ use a $Z$ collar. With $R$ use a rectangle collar, except that
+for $d=8,9$ in the main search one starts at a pentagon or a face
+incident to $33333$. This exists by $p+u=12-d>0$. The supplementary
+search for two disjoint pentagons uses rectangle roots throughout.
+
+Choose a free half-edge with few remaining options. Try every partner
+in its disk and every possible star at a new opposite endpoint.
+In a completion exactly one of these alternatives occurs. The two
+ends of a face path must close together, lead to one further corner,
+or lead to two distinct corners. Removing an option lacking any
+such continuation preserves the completion. Likewise retain only
+simple facial cycles with no chord, with two different faces
+intersecting in at most a vertex or a common edge. Check the surface
+rotation, \eqref{eq:bud}, \eqref{eq:hole}, the angular supports and
+the necessary length tests. Corollary~\ref{cor:rank} covers the only
+rank pruning, with the stated supplementary search.
+
+Every test retains the path of an actual core. At closure require
+a polyhedral sphere with the specified faces and deficit. Each step
+pairs at least one previously free half-edge and there are at most
+$300$ half-edges by Lemma~\ref{lem:budget}. The recursion terminates.
+\end{proof}
+
+\partpage{The core census}{sec:census}
+\sector{Length tests during growth}
+In addition to compulsory length equalities, the search uses
+\eqref{eq:trap} as soon as the corresponding edges are known. Equal
+adjacent labels $33,44,66$ force the two flanking sides to agree in
+any permitted completion of that face. For four consecutive sides
+$x_0,\ldots,x_3$ of a pentagon, projection perpendicular to the
+remaining side gives
+\[
+                  x_3-x_0-tx_1+tx_2=0 .
+\]
+A nonzero row of one sign obtained by elimination excludes strict
+positivity. The bounded integer implementation abandons this preliminary
+test if its arithmetic bound is reached. At closure the exact procedure
+of Section~\ref{sec:lengthtest} applies.
+
+\sector{Identification}
+Number the faces in breadth-first order from a face and a directed
+edge of that face, with the order of traversal fixed. For each face
+record its size and, in cyclic order from the entering edge, its
+corner labels and neighboring face numbers. This recovers the map
+because two faces meet in at most one edge. Minimize over starting
+flags and both orientations. Restricting the starts to an isomorphism-invariant
+nonempty subset, such as the long bases viewed from $Z$, gives the
+same equality test. Thus markings and reflections do not multiply
+the answer.
+
+\begin{computation}\label{comp:cores}
+The complete search of Proposition~\ref{prop:growth} gives
+$\mathbf{242}$ cores in $\cZ$.
+\end{computation}
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+Range & Maps & Positive & Parent & Empty & Weak & Strict\\
+\midrule
+No $R$, all $d$ &704\,866&136\,039&100\,337&303&35\,251&148\\
+With $R$, $d=0$ &2\,618&360&360&0&0&0\\
+$d=1,2$ &52\,168&14\,016&13\,072&49&895&0\\
+$d=3,\ldots,7$ &4\,667&3\,048&1\,870&61&1\,047&70\\
+$d=8$ &122&113&68&9&28&8\\
+$d=9$ &109&98&70&0&21&7\\
+$d=10,11,12$ &613&554&505&8&32&9\\
+\midrule
+Pair check, $d=3,\ldots,9$ &174&163&148&6&8&1\\
+\bottomrule
+\end{tabular}
+\par\smallskip\refstepcounter{table}\label{tab:sources}
+{\footnotesize\textsc{Table \thetable.} Core search. All rows after the first require $R$.}
+\end{center}
+
+\noindent
+Each row counts distinct completed angular maps within that search.
+The positive column counts maps passing the length test. It is the
+sum of the four columns to its right. The parent column counts maps
+reducible if realized. Empty intervals and weak links are the two
+exclusions in Sections~\ref{sec:geometry}--\ref{sec:cert}. Every
+strict survivor has both a length solution and a strict fold certificate.
+
+The last row repeats the search for exactly two disjoint pentagons
+without the rank test. Its sole core already occurs at $d=5$. The
+union therefore has $148+70+8+7+9=242$ members. Testing
+\eqref{eq:cone} independently gives $236$ ordinary pentagon cases
+and two requiring the extra coordinate. Of the four pentagon-free
+cores, two have a one-dimensional length space and two have two
+flat extreme rays. All $6\,626$ root jobs finished, with
+$920\,076\,165$ states visited and no undecided cases.
+
+\partpage{The inverse of an elementary contraction}{sec:opening}
+Let $Y$ be the parent and $X$ the proposed child. Consider first an
+actual contraction with vanishing edges $D$. A child face may persist
+with area, collapse to an edge (a \emph{strip}), or collapse to a
+vertex. A strip is a quadrilateral with two opposite surviving sides,
+called its \emph{banks}. The copies of each old edge are ordered
+along its arc in the spherical normal fan.
+
+\begin{lemma}[Local size]\label{lem:size}
+Let $m$ be the number of child vertices over a parent vertex $v$.
+The vanishing edges over $v$ form a connected plane graph with $m$
+vertices. If its outer walk has length $b$, counting bridges twice,
+and it has $f_i$ bounded faces of size $i$, then
+\begin{equation}\label{eq:size}
+      m\le h_v+j_v\le6,\qquad
+      b+f_3+2f_4=2(m-1)\le10 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The spherical normal polygon at $v$ is tiled by the normal polygons
+of its preimages. The area of each is the vertex defect in radians,
+by spherical excess. Hence defects add. Pentagon corners add as
+well, because every pentagon survives with all its sides. By
+\eqref{eq:def} the integers $h$ add. The bound on $m$ follows
+from $1\le h+j\le6$ at each vertex.
+
+Take the plane dual of this subdivision inside the old polygon,
+with one vertex for each tile and one edge across each interior
+tile edge. It is connected and consists exactly of the vanishing
+edges. Its bounded faces correspond to facets collapsing to $v$,
+necessarily triangles or quadrilaterals. With $e$ edges, Euler's
+formula gives $e=m-1+f_3+f_4$, and counting sides gives
+$2e=b+3f_3+4f_4$. Elimination gives \eqref{eq:size}.
+\end{proof}
+
+\begin{lemma}[One dimension]\label{lem:line}
+For an elementary contraction the image of $\cL_X$ on the coordinates
+$D$ is a line containing a strictly positive vector. Its kernel
+identifies with $\cL_Y$. Conversely, for a realizable child with the
+indicated collapse pattern, these conditions and a positive parent
+metric suffice for an elementary contraction.
+\end{lemma}
+\begin{proof}
+Setting $D$ to zero makes both banks of each strip equal, restores
+every cut triangle by \eqref{eq:trap}, and leaves no equation on a
+point face. Thus each signed parent length vector has a unique lift
+with $D=0$, proving the kernel assertion.
+
+The child gives a positive image vector. If the image had dimension
+at least two, move from this vector in an independent direction
+until the first zero. Choose the sign to reach the boundary. Some
+coordinate stays positive. Lift the resulting vector and add a small
+positive multiple to the lift of a positive parent. All old sides
+remain positive and all parent area faces persist. This contradicts
+minimality. Conversely a line containing a positive vector cannot
+vanish on a nonempty proper subset of $D$. The lifted parent gives
+the contraction by Lemma~\ref{lem:limit}.
+\end{proof}
+
+\noindent
+In particular, all edges in $D$ open in fixed ratios, although
+different positive parent metrics may be used. The linear test
+for a proposed opening is therefore
+\[
+  \boxed{\dim\cL_X-\dim\cL_Y=1,\qquad
+         \exists\,z\in\cL_X\quad z_e>0\quad(e\in D).}
+\]
+The signs of the remaining increments are unrestricted.
+
+\partpage{Enumerating all openings of a parent}{sec:disks}
+\begin{prop}[Inverse enumeration]\label{prop:open}
+For any realized parent $Y$ in $\cZ\cup\cB$, the following finite
+construction gives precisely its elementary children in $\cZ$.
+\end{prop}
+\begin{proof}
+We first describe the boundary of the graph in Lemma~\ref{lem:size}.
+Read the rays and intervening sectors at each vertex in cyclic order.
+The unchanged vertex is allowed. Otherwise perform the following
+choices, recording a separate temporary vertex for each occurrence
+in the outer walk.
+
+\smallskip
+\noindent\textit{Rays.}
+Along a parent edge $vw$ insert an ordered sequence of strips.
+Each strip end gives a boundary step with endpoint labels $44$,
+$36$ or $63$, according to its two angles there. If there are $q$
+strips, there are $q+1$ parallel copies of the edge. Two such copies
+cannot start at the same child vertex, since they would have the
+same outgoing direction. Thus
+$q+1\le\min(h_v+j_v,h_w+j_w)$. Take all such choices.
+
+\smallskip
+\noindent\textit{Sectors.}
+Keep each parent face corner unchanged, except that one corner of
+a triangle may be replaced by two $120^\circ$ corners joined by a
+new short base. This contributes one step $66$. At most one such
+change is possible per triangle. These are all choices by
+Lemma~\ref{lem:limit}. In the dual subdivision the outer walk
+therefore records exactly the strip ends and the new short bases.
+
+\smallskip
+\noindent\textit{Filling.}
+Select a side of the current walk. Either its reverse is already on
+that walk, or it belongs to a still unexposed bounded face. In the
+first case pair the sides oppositely and fill the two remaining walks,
+allowing a walk to reduce to one vertex. In the second case attach
+a whole $T,R,A$ or $Z$ in every position along the chosen side.
+Expose the other sides with temporary vertices. Identifications
+are made on pairing sides. Following these choices in any genuine
+filling is exactly cutting it open one step at a time. In particular
+bridges, repeated boundary vertices and interior vertices are included.
+Equation~\eqref{eq:size} bounds the total number of face attachments
+and side pairings.
+
+\smallskip
+\noindent\textit{Joining.}
+Read the strips at the two ends of each old edge in corresponding
+order. Match the words of each resulting quadrilateral and the
+cyclic stars along every surviving face. Keep only supported options
+in the collar list and branch on every remaining choice at a selected
+vertex. A genuine child supplies all its own supports. Require a
+polyhedral sphere, at least one $Z$, and the prescribed quotient $Y$.
+
+Finally test $\dim\cL_X=\dim\cL_Y+1$ and the existence of a signed
+solution strictly positive on $D$. A sufficiently small positive
+multiple added to a lifted parent makes \emph{all} sides positive.
+Check the links by Sections~\ref{sec:geometry}--\ref{sec:cert}.
+Lemma~\ref{lem:line} proves necessity and sufficiency. Nothing in the
+construction requires different parts of $D$ to be opened separately.
+\end{proof}
+
+\sector{A pruning rule inside a filling}
+For a remaining walk of length $B$ with exposed blocks of angles,
+the available sum of $h$ is $12+6B-\sum c$, where the costs of
+$3,4,5,6$ are respectively $2,3,4,4$. Indeed each added face of
+size $i$ costs $6(i-2)$ by its angle sum. Use Euler's identity
+\eqref{eq:size} to eliminate those faces. Two blocks costing more
+than six each must belong to distinct vertices, so the minima of
+$h$ required to complete such blocks can be added.
+
+\partpage{Counting the descendants}{sec:count}
+Initialize a list with the union of the two starting sets in
+Proposition~\ref{prop:descent}. Expand every type once. For each
+distinct proposed child satisfying the length and dimension tests,
+decide its geometry once. Retain its parent incidences even if the
+child has already occurred. Only new strict types enter the next
+round. By Lemma~\ref{lem:budget} there are finitely many labelled
+maps, and every edge of the generation graph increases vertex count.
+
+\begin{computation}\label{comp:open}
+Starting with $242$ cores and $123$ boundary types, the opening
+procedure gives $5\,960$ further types in $\cZ$.
+\end{computation}
+
+\begin{center}
+\small
+\begin{tabular}{rrrr}
+\toprule
+Round & Parents expanded & First proposals & New strict types\\
+\midrule
+1&365&1\,056&839\\
+2&839&1\,525&1\,315\\
+3&1\,315&1\,713&1\,574\\
+4&1\,574&1\,413&1\,364\\
+5&1\,364&697&683\\
+6&683&172&171\\
+7&171&14&14\\
+8&14&0&0\\
+\midrule
+Total&6\,325&6\,590&5\,960\\
+\bottomrule
+\end{tabular}
+\par\smallskip\refstepcounter{table}\label{tab:waves}
+{\footnotesize\textsc{Table \thetable.} A proposal is counted in the round of its first occurrence.}
+\end{center}
+
+\noindent
+Of the $630$ excluded proposals, $368$ have empty fold ranges and
+$262$ have exact weak witnesses. There were no inconclusive decisions.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Every type counted is realized by Lemma~\ref{lem:real}. Conversely,
+if a member of $\cZ$ were missing, choose one with the fewest
+vertices. By Computation~\ref{comp:cores} it cannot be a core.
+Its elementary parent either belongs to $\cB$ and was included by
+Proposition~\ref{prop:boundary}, or belongs to $\cZ$ and was included
+by minimality. Proposition~\ref{prop:open} ensures that expanding
+this parent gives the missing child. Computation~\ref{comp:open}
+exhausted every parent, a contradiction. Unique identification gives
+$242+5\,960=6\,202$ after removing the boundary inputs. Filtering
+the resulting face words gives $5\,254+695=5\,949$ types with $P$
+and $56+197=253$ without, taking those with $A$ first in each sum.
+\end{proof}
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{3.9pt}
+\begin{tabular}{lrrrrrrrrrrrrrr}
+\toprule
+$d$ &0&1&2&3&4&5&6&7&8&9&10&11&12&Total\\
+\midrule
+Cores &129&0&0&0&35&31&10&7&11&8&8&1&2&242\\
+All types &5\,216&0&103&1&141&119&98&47&152&58&96&5&166&6\,202\\
+\bottomrule
+\end{tabular}
+\par\smallskip\refstepcounter{table}
+{\footnotesize\textsc{Table \thetable.} Counts by $d=12-p-u$. The second row includes the cores.}
+\end{center}
+
+\partpage{Checks and a second notion of irreducibility}{sec:audit}
+\sector{Forward replay}
+The production queue uses digests as short names for canonical
+maps. We regenerated every expansion of all $6\,325$ parents
+using the entire canonical serialization for equality, including
+for a proposal that might later fail a fold test. No cached
+expansion was used. There were $6\,955=365+6\,590$ different
+codes. The replay gave $18\,688$ distinct parent--proposal pairs
+and reproduced each row of the saved relation exactly. Distinct
+codes in this comparison always had distinct names.
+
+\sector{Reverse computation}
+On every accepted type compute the inclusion-minimal vanishing sets
+by Lemma~\ref{lem:forced}. Contract each and identify the parent by
+its labelled map. The $19\,110$ vanishing sets give $17\,976$
+different parent--child pairs, exactly the pairs obtained in the
+forward direction after geometrically inadmissible children are
+removed. Distinct vanishing sets can yield isomorphic parents.
+The maps with no contraction agree precisely with the core census.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Largest number of copies at a vertex & 2 & 3 & 4 & Total\\
+\midrule
+All elementary vanishing sets &18\,923&153&34&19\,110\\
+Minimum over parents, per child &5\,933&24&3&5\,960\\
+\bottomrule
+\end{tabular}
+\par\smallskip\refstepcounter{table}
+{\footnotesize\textsc{Table \thetable.} Local sizes in the reverse computation.}
+\end{center}
+
+\noindent
+The a priori bound used throughout was six. The observed maximum
+of four is a consequence of exhaustion. Agreement in the two directions
+checks the relation on the generated maps. Completeness of the starting
+list comes from Section~\ref{sec:census}.
+
+\begin{cor}\label{cor:476}
+If a parent must itself contain a trapezoid, exactly $476$ starting
+types are necessary and sufficient to generate $\cZ$ by elementary
+openings. If a contraction may leave $\cZ$, the $242$ cores by
+themselves reach $2\,586$ types.
+\end{cor}
+\begin{proof}
+A surviving $Z$ has positive short base and legs. Consequently, if
+a feasible zero set preserves some $Z$, every smaller feasible zero
+set does also. The elementary arrows for the restrictive convention
+are precisely the original arrows with both ends in $\cZ$.
+Their directed graph is acyclic by vertex count. Each vertex with
+no incoming arrow is necessary, and together these vertices suffice
+by induction. The reverse computation finds $234$ additional such
+vertices, giving $242+234=476$.
+
+For the second count, give the cores and the boundary maps two
+distinct labels. In order of increasing vertex count give each
+remaining type the union of its parents' labels. The counts are
+$2\,524$ from cores alone, $62$ from both, and $3\,616$ from the
+boundary alone. Thus $2\,524+62=2\,586$ are reachable from cores.
+\end{proof}
+
+\partpage{Programs and reproducibility}{sec:files}
+The entry point is \code{research/z_universal/strict/growth/sources/}%
+\code{universal.py}. The accompanying \code{README.md} lists the
+dependencies and data files. Run from the project root with two
+fresh directories for output and scratch space.
+
+\begin{small}
+\begin{verbatim}
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+Q=research/z_universal/strict/growth/sources
+O=output/z-universal/new-pass
+W=tmp/z-universal/new-pass
+python3.10 "$Q/universal.py" run "$O" --work "$W" --workers 32
+\end{verbatim}
+\end{small}
+
+\noindent
+\emph{Growth.} \code{census.py} and \code{plain.py} assemble the
+C++ vertex search from \code{vertex_growth.cpp}. Each root range
+must finish. The Python routines \code{propagation.py} and
+\code{criterion.py} test contractions and the cone criterion.
+\code{folds.py} and \code{finish_terminals.py} use interval exclusion
+and the algebraic verifier in \code{pentagon_links.py}.
+The output list of cores is \code{cores.jsonl}.
+
+\smallskip
+\noindent
+\emph{Boundary and openings.} \code{seed_small.py} reads the ordinary
+face lists \cite{McC} and builds the Platonic, prism and antiprism maps.
+It selects the eligible entries of the corrected list \cite{Data}.
+Numerical normals suggest which triangle pairs to merge. The exact
+link test verifies the mergers, and splitting each rhombus recovers
+the supplied triangular subdivision. \code{general_disks.py} and
+\code{general_join.py} enumerate local fillings and match them.
+\code{open_all.py} iterates the operation, writing
+\code{generation/types.jsonl}. Each face is recorded by parallel
+lists of vertices and corner labels.
+
+\smallskip
+\noindent
+\emph{Verification.} The first command below replays the saved
+decisions, with \code{inverses.py} checking contractions and
+\code{ancestry.py} computing Corollary~\ref{cor:476}. The second
+regenerates the forward relation with full map codes. Repeating the
+initial growth search requires a fresh \code{run}.
+
+\begin{small}
+\begin{verbatim}
+python3.10 "$Q/universal.py" verify "$O" --work "$W" --workers 32
+python3.10 "$Q/full_keys.py" "$O" --table "$W/shared" --workers 32
+\end{verbatim}
+\end{small}
+
+\begin{thebibliography}{9}
+\bibitem{BLS} T. Biedl, A. Lubiw and M. Spriggs,
+\href{https://cs.uwaterloo.ca/~alubiw/papers/cauchy.pdf}{Cauchy's theorem and edge lengths of convex polyhedra},
+WADS 2007, Lecture Notes in Comput. Sci. \textbf{4619} (2007), Sect.~4.1.
+\bibitem{BBP} J. C. Bowers, P. L. Bowers and K. Pratt,
+\href{https://www.math.fsu.edu/~aluffi/archive/paper518.pdf}{Rigidity of circle polyhedra in the $2$-sphere and of hyperideal polyhedra in hyperbolic $3$-space},
+preprint, Sect.~2.1.
+\bibitem{McC} D. I. McCooey, \href{https://dmccooey.com/polyhedra/Archimedean.html}{Archimedean solids}
+and \href{https://dmccooey.com/polyhedra/Johnson.html}{Johnson solids}, electronic face lists.
+\bibitem{Pry} Yu. A. Pryakhin,
+\href{https://www.mathnet.ru/eng/znsl2750}{Convex polyhedra with faces having equal angles or constructed of these ones},
+Zap. Nauchn. Sem. LOMI \textbf{45} (1974), 111--112.
+\bibitem{Tim} A. V. Timofeenko,
+\href{https://doi.org/10.1090/S1061-0022-10-01105-2}{Junction of noncomposite polyhedra},
+St. Petersburg Math. J. \textbf{21} (2010), 483--512.
+\bibitem{Cor} A. V. Timofeenko,
+\href{https://doi.org/10.1090/S1061-0022-2012-01217-3}{Corrections to \emph{Junction of noncomposite polyhedra}},
+St. Petersburg Math. J. \textbf{23} (2012), 779--780.
+\bibitem{Data} R. R. Tupelo-Schneck,
+\href{https://tupelo-schneck.org/polyhedra/index.html}{Convex regular-faced polyhedra with conditional edges},
+catalogue of 78 entries and associated face data.
+\bibitem{Zal} V. A. Zalgaller, \href{https://link.springer.com/book/9781489956712}{\emph{Convex Polyhedra with Regular Faces}},
+Seminars in Mathematics, vol.~2, Consultants Bureau, New York, 1969.
+\end{thebibliography}
+\end{document}

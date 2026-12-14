@@ -1,0 +1,145 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=.78in]{geometry}
+\usepackage{booktabs,tikz}
+\definecolor{edgeblue}{RGB}{33,91,145}
+\newcommand{\Rface}{(3,6,3,6)}
+\title{The two-trapezoid layer of the icosahedral \(53333\) belt}
+\date{}
+\begin{document}
+\maketitle
+Fix \(B=(3,6,6,6,6)\) with exterior sectors
+\(((3,3,3,3),(6,5),(5,6),(6,5),(5,6))\).
+Write \(P=5^5\) and \(Z=(3,3,6,6)\). The successive edge
+neighbors are \(Z,P,B',P,Z\), the two other faces at the acute tip \(A\)
+are equilateral triangles, and the shared edge \(e\) is opposite the
+acute vertex of each of \(B,B'\). A label \(k\) represents
+\(\pi-2\pi/k\). The residual palette consists of the three mixed words
+\(B,Z,\Rface\) and the equiangular \(k\)-gons for
+\(k=3,4,5,6,8,10,12,16,20\).
+
+\textbf{Result.} This layer occurs on 2,075 distinct closed types,
+counting unmarked angle-labelled maps up to reflection. Among them,
+1,637 also carry a \(B\) with only trivalent and quadrivalent corners.
+The other 438 are new beyond that sector of pass \(B\).
+
+\section*{Contracting one edge}
+At each endpoint of \(e\) the sectors in cyclic order are \(5,6,6\).
+The two \(6\)'s belong to \(B,B'\). Contracting \(e\) combines their
+successive obtuse corners to a \(60^\circ\) corner in each face.
+The two pentagons meet the two resulting parallelograms in cyclic
+order \((3,5,3,5)\) at the new vertex \(Q\).
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,scale=.86,line join=round,
+every node/.style={font=\small},thick]
+\draw[fill=blue!5] (0,1.73)--(-.73,.47)--(-.46,0)--(.46,0)--(.73,.47)--cycle;
+\draw[fill=blue!5] (0,-1.73)--(-.73,-.47)--(-.46,0)--(.46,0)--(.73,-.47)--cycle;
+\draw[edgeblue,very thick] (-.46,0)--(.46,0) node[midway,above] {$e$};
+\node at (0,.86) {$B$};\node at (0,-.85) {$B'$};\node[above] at (0,1.73) {$A$};
+\draw[->] (1.35,0)--(2.65,0) node[midway,above] {$w\to0$};
+\begin{scope}[shift={(3.75,0)}]
+\draw[fill=blue!5] (0,1.56)--(-.45,.78)--(0,0)--(.45,.78)--cycle;
+\draw[fill=blue!5] (0,-1.56)--(-.45,-.78)--(0,0)--(.45,-.78)--cycle;
+\fill[edgeblue] (0,0) circle (.045);\node[right] at (.03,0) {$Q$};
+\node at (0,.78) {$R$};\node at (0,-.78) {$R'$};
+\end{scope}
+\end{tikzpicture}
+
+\small The two marked faces unfolded about \(e\). The drawing uses
+symmetric side lengths for illustration.
+\end{center}
+
+For every representative of the eight-face disk one can carry this
+edge to zero first. Put \(w=|e|\). The successive side lengths of
+\(B\), starting at \(A\), are
+\((w+v,u,w,v,w+u)\), where \(u,v>0\) are its two edges on pentagons.
+This follows by restoring the two clipped corners of its equilateral
+triangle. Write \(u',v'\) for the corresponding lengths on \(B'\).
+The two equilateral triangles at \(A\) have the same side \(s\).
+Each \(Z\) is an equilateral triangle of side \(s\) with one corner
+cut off, and its side along \(B\) is \(w+v\) or \(w+u\).
+Hence \(s>\max(w+v,w+u)\).
+
+Decrease \(w\) and \(s\) by the same \(t\), with \(0\le t\le w\),
+and hold the two pentagons fixed in shape. On the \(Z\)'s the cut
+lengths \(s-w-v\) and \(s-w-u\) are constant. The face-closure equations
+therefore still hold, and at \(t=w\) only \(e\) vanishes.
+Strict support throughout follows from a finite direction check.
+From each facet to each vertex outside it there is a path whose
+first edge strictly decreases height along its normal, and whose
+remaining edges never increase it. Such paths are recorded for both
+endpoint disks. Positivity makes the inequalities strict for every
+choice of representative. This deformation concerns the marked disk;
+global length compatibility is tested on every completed opening.
+
+\newpage
+\section*{Exhaustion of the decagonal rim}
+The trivalent links fix the folds at both ends of the spherical
+pentagon at \(A\), with cosine \(-\sqrt5/3\). These folds place four
+rays; the last makes \(60^\circ\) with both its neighbors, and strict
+convexity chooses the side of their plane. The regular icosahedral cone
+realizes this unique fan. The other four marked links are trivalent.
+This fixes the eight face frames while leaving their lengths free.
+
+In a full polyhedron, simultaneously contract the ordinary edges
+between two \(6\)-sectors at their two \((5,6,6)\) endpoints, retaining
+the directions of all surviving edges. Exactly one such edge is visible
+in the disk. Of the 105 pairs of named vertices, 46 are distinct on a
+strict facet, 30 cannot be identified within the curvature budget,
+and 29 would put an incident ray above a supporting facet. Nor can
+an unseen ordinary edge identify the two outer vertices that belong
+only to pentagons: their required directions are not opposite.
+The resulting marked disk has one ten-edge boundary.
+
+Two orders of gluing the admissible whole face words on this boundary
+visited 19,914 and 21,893 states. Each finished every branch and gave
+the same 655 closed marked placements, representing 320 unmarked
+angular cores. A separate check recovers exactly those 320 core maps
+from the Q27 catalogue. Clip \(A\) at equal distances on its five rays.
+The new facet is a regular pentagon and the seed becomes an equiangular
+hexagon with three alternating pentagon neighbors. Its three intervening
+edges are ordinary. Upon contraction the hexagon becomes a triangle
+with three \((3,5,3,5)\) corners. The faces opposite that triangle at
+the three corners are all parallelograms: one comes from \(B'\) and the
+other two from the clipped \(Z\)'s. These are precisely the local data
+called \(AAA\) in Q27. For the inverse check, try each incident pentagon
+as the added cap, reopen its two contacts with the triangle, remove
+the cap, and test the original marked eight-face incidence. The accepted
+inverse choices come from 254 distinct Q27 angular cores.
+
+For each closed frame, reopen the marked site and choose a subset of the
+other angularly admissible ordinary-edge openings. Identify the subsets
+under the full angle-preserving automorphism group. For each resulting
+map require common positive edge lengths closing every face in its own
+plane. The oriented displacements then integrate on the sphere;
+positive lengths on the matched normal fan give strict convex support.
+Among 2,273 angular opening orbits, 198 fail the length equations and
+2,075 pass, on 186 distinct cores. Independent tests on the expanded
+maps agree with the family count and recover the full marked disk.
+The earlier catalogues account for precisely the same 1,637 types
+as reading the degree words of all \(B\) faces.
+
+\section*{Geometry of the closures}
+Take the fixed regular icosahedral vertex figure at \(A\) as the reference.
+On 2,067 types the outward normals are in the directions of face centers,
+vertices, or edge midpoints of this icosahedron. The remaining eight have
+a four-sided roof with four further normals. Their roofs are pointed
+in two cases, ridged in four, and flat-topped in two. All eight already
+occur in earlier degree patterns.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Directions and number of rectangles & Realized cores & Types & New\\
+\midrule
+Icosahedral, no rectangles &21&477&215\\
+Icosahedral, one rectangle &55&1,122&190\\
+Icosahedral, two rectangles &76&416&32\\
+Icosahedral, three rectangles &29&51&1\\
+Icosahedral, four rectangles &1&1&0\\
+Four further roof normals &4&8&0\\
+\midrule
+Total&186&2,075&438\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{document}

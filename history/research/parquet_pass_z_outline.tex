@@ -1,0 +1,58 @@
+\documentclass[12pt,letterpaper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\newcommand{\step}[1]{\par\medskip\textbf{#1}\par\nobreak}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries How pass \(Z\) was resolved}
+\end{center}
+
+Start with an empty catalogue. The five allowed faces are
+the trapezoid \(Z=(3,3,6,6)\), the parallelogram \(A=(3,6,3,6)\),
+the equilateral triangle, the rectangle and the equiangular pentagon.
+Every body sought must contain a \(Z\).
+
+\step{1. Generate the neighborhoods that every answer must contain.}
+Mark the short base of a \(Z\). List the cyclic arrangements of face
+angles that can meet at its four corners with positive curvature. Match
+the two ends of each edge and assign complete face words to the
+neighbors. Keep the lengths and any undetermined folds variable.
+The five-face census indexed 1,039 angular belts.
+
+\step{2. Grow the belts into bodies.}
+At an exposed edge that every completion must cover, try each
+compatible neighboring face or identification with an existing edge.
+For example, four rectangular walls of equal height on a \(Z\) leave
+a translated \(Z\) as their upper rim. Capping it gives the right prism.
+The belts with all four marked corners trivalent give 32 distinct types.
+
+\step{3. Generate large families together.}
+Many branches lead to the same smaller angle-labelled map after
+contracting certain edges. Enumerate these cores and reverse the
+contraction at compatible sets of sites. For example, a contact with
+cyclic labels \((3,5,3,5)\) can open into two vertices joined by an
+edge. The recorded \(Q27\) openings alone give 5,432 pass-\(Z\) types.
+Direct growth, cap attachments and core openings can reach the same
+body. Enter each convex realization by its complete angle-labelled map,
+forgetting the mark and identifying reflections.
+
+\step{4. Prove the list complete.}
+For each unsettled rim, check its possible identifications and the
+disks that could fill the remaining boundary. Curvature bounds the whole
+body to 60 vertices and 12 pentagons. Ordering the possible \(Z\)
+markings assigns each completion to a case. In the hardest case,
+\(4455\), pairs of trapezoids sharing a long base and the vector balance
+of unpaired bases further constrain the disk. Exact geometry decides
+which closed maps have a convex realization with the prescribed facets.
+The final sweep added seven pentagon-free bodies to the 6,195 already
+generated. The full count is
+\[
+    \boxed{6{,}202\text{ types}}\;=\;
+    5{,}949\text{ with pentagons}+253\text{ without.}
+\]
+\end{document}

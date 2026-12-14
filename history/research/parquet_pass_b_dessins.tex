@@ -1,0 +1,194 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,margin=.78in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs,tikz,microtype}
+\usepackage[colorlinks=true,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{183642}
+\definecolor{teal}{HTML}{00635F}
+\definecolor{warm}{HTML}{F2D49A}
+\definecolor{pale}{HTML}{D2E9E6}
+\color{ink}\pagestyle{plain}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\newcommand{\topline}[2]{{\sffamily\bfseries\small\color{teal}PASS B\quad /\quad DESSINS D'ENFANTS\hfill #1 of 3}\par
+{\sffamily\bfseries\fontsize{21}{25}\selectfont #2}\par\smallskip}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{teal}#1}\par}
+\newcommand{\Q}{\mathbb Q}
+\tikzset{edge/.style={line width=1pt,draw=ink},pt/.style={circle,fill=ink,inner sep=2.25pt}}
+\newcommand{\tailmap}[1]{\begin{tikzpicture}[xscale=#1,yscale=1,baseline=-.3cm]
+ \path[use as bounding box] (-1.67,-.57) rectangle (1.67,1.16);
+ \coordinate (a) at (0,-.51); \coordinate (n) at (-.52,.38);
+ \coordinate (b) at (.52,.38); \coordinate (d) at (-.87,.72);
+ \coordinate (e) at (-1.31,1.01); \coordinate (f) at (.99,.77);
+ \draw[edge,fill=pale] (a)--(b)--(n)--cycle;
+ \draw[edge] (n)--(d)--(e) (b)--(f);
+ \foreach \p in {a,b,n,d,e,f}{\node[pt] at (\p) {};}
+\end{tikzpicture}}
+\newcommand{\forkmap}{\begin{tikzpicture}[baseline=-.3cm]
+ \path[use as bounding box] (-1.38,-.57) rectangle (1.38,1.16);
+ \coordinate (a) at (-.56,-.51); \coordinate (b) at (.56,-.51);
+ \coordinate (c) at (0,.34); \coordinate (d) at (0,.72);
+ \coordinate (e) at (-.47,1.06); \coordinate (f) at (.47,1.06);
+ \draw[edge,fill=warm] (a)--(b)--(c)--cycle;
+ \draw[edge] (c)--(d)--(e) (d)--(f);
+ \foreach \p in {a,b,c,d,e,f}{\node[pt] at (\p) {};}
+\end{tikzpicture}}
+\begin{document}
+\topline{1}{A cubic Galois orbit through the catalogue}
+Embed the connected contact graph in an oriented icosahedron and insert one
+white vertex on every edge. This gives a \emph{clean dessin}. Its Belyi map
+has critical values among $0,1,\infty$. The black vertex valencies, white
+vertex valencies and face boundary lengths of the original graph give the
+ramification partitions over these values, respectively. Galois conjugation
+preserves these partitions and the degree of the map.
+\href{https://doi.org/10.5802/pmb.5}{Sijsling--Voight, \S1.}
+
+\sub{Three drawings in the same absolute-Galois orbit}
+The atlas entry \texttt{NABDbd} is a triangle with tails of lengths one and
+two at different vertices. Its two orientations are distinct dessins.
+At the real embedding of the same cubic field the two branches attach at one
+vertex of the triangle. White edge subdivisions are suppressed below.
+\begin{center}\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}ccc@{}}
+\tailmap{1}&\forkmap&\tailmap{-1}\\
+\texttt{NABDbd}&Real conjugate&Mirror of \texttt{NABDbd}\\
+\end{tabular*}\end{center}
+
+All three have degree 12 and ramification partitions
+$(3^2 2^2 1^2,\;2^6,\;9\,3)$. These exhaust the oriented passport.
+After suppressing the white vertices the graph has six edges and six vertices,
+so it has one cycle. The face of degree three forces a triangle. A loop
+would leave only one half-edge to carry all the remaining tree on one side.
+All branches therefore lie outside the triangular face. The two degree-three
+vertices either both lie on the triangle, giving the two mirror drawings,
+or exactly one lies on it, giving the fork.
+
+\sub{An exact arithmetic certificate}
+Let $u^3=3$ and put
+\[
+ c=u-1,\qquad b=(2-9u-7u^2)/20,\qquad d=(12-9u+3u^2)/20.
+\]
+Expand
+\[
+ h(y)=(y^2+y+b)^3(y^2+cy+d)^2(y^2-(3+2c)y-3b)
+      =P(y^2)+ky^3.
+\]
+All other odd coefficients vanish and $k\ne0$. Then
+$\beta_u(x)=1-P(x)^2/(k^2x^3)$ has the displayed passport.
+Indeed $\beta_u(y^2)=-h(y)h(-y)/(k^2y^6)$, and the distinct roots and their
+multiplicities can be checked in $\Q[u]/(u^3-3)$.
+Normalize the unique poles of orders 3 and 9 to $0$ and $\infty$.
+The ratio of the linear coefficients of the monic quadratics on the double
+and triple zeros is invariant under the remaining scaling. It equals
+\[
+ (7u^2-11u-2)/(7u^2+9u+8)
+\]
+and generates $\Q(u)$. Thus the three embeddings give inequivalent dessins
+with these exact fields of moduli and definition. The Galois group of the
+normal closure is $S_3$. Its transposition induced by complex conjugation
+interchanges the two catalogue drawings and fixes the fork.
+
+\newpage
+\topline{2}{The icosahedral group on a full core}
+Let $I$ be the icosahedron. Its rotations form $A_5$, acting on the Riemann
+sphere by Möbius transformations. The quotient is Klein's degree-60 map.
+Normalize it as a clean Belyi map $b$ with the 12 vertices over $0$, the 30
+edge midpoints over $1$ and the 20 face centres over $\infty$. Its ramification
+partitions are $(5^{12},2^{30},3^{20})$. Its deck and geometric monodromy
+groups are both $A_5$. In particular
+$\overline{\Q}(z)/\overline{\Q}(b(z))$ is an actual Galois extension with
+group $A_5$.
+\href{https://www.math.ucla.edu/~wdduke/preprints/bams4.pdf#page=10}{Duke, \S5.}
+
+\sub{A rational operation realized in pass B}
+Cut all twelve vertices to the edge midpoints. The result is the
+icosidodecahedron, the sole ordinary core with the full icosahedral contact
+graph \texttt{NABCDEabcdeS}. Its clean Belyi map is
+\[
+             b_{\mathrm{rect}}(z)=-\frac{(b(z)-1)^2}{4b(z)} .
+\]
+This construction is the medial graph operation. Old edge midpoints have
+black valency four. Old vertices and face centres become the pentagonal and
+triangular faces. The formula is rational over $\Q$, so performing this
+operation on conjugate dessins produces conjugate results.
+\href{https://doi.org/10.1016/S0012-365X(99)00266-6}{Magot--Zvonkin, \S4.4.}
+
+\begin{center}\begin{tabular}{@{}lrrl@{}}\toprule
+Dessin & Degree & Deck order & Geometric monodromy\\\midrule
+Icosahedron &60&60&$A_5$\\
+Icosidodecahedral core &120&60&$(A_5\times A_5)\rtimes C_2$\\\bottomrule
+\end{tabular}\end{center}
+The degree-120 passport is $(4^{30},2^{60},3^{20}5^{12})$.
+The deck transformations are the symmetries of the oriented dessin. The
+geometric monodromy permutations arise by following the sheets around branch
+values. For the core their group has order 7,200.
+
+\sub{Exact census on the underlying core maps}
+For each of the 6,373 ordinary cores, forget the angular labels, choose an
+orientation and split every edge by a white midpoint. The existing dart
+permutations give both groups directly. The icosidodecahedron is the unique
+core whose deck group contains $A_5$. All 60 rotations also preserve its
+corner labels. None of the 6,373 has geometric monodromy group equal to $A_5$.
+These statements concern the ordinary-core census outside the decorated
+dodecahedral family.
+
+\sub{The reversible cuts and the 143 pairs}
+An individual five-contact cut replaces five quadrilaterals by five triangles
+and one pentagon. It preserves the number of edges and changes the
+ramification partition over $\infty$. The two full-core dessins in each of
+the 143 pairs consequently lie in distinct absolute-Galois orbits. The
+other five-contact pairs have the same obstruction. The three- and
+four-contact cuts in the table of seventeen also change the degree.
+This argument tests whether the two ends of a cut are Galois conjugate.
+Commutation of an operation with the Galois action is a separate property.
+
+\newpage
+\topline{3}{Conjugating the marked vertices}
+There is an arithmetic action on the twelve vertices of the \emph{fixed}
+Klein dessin. With $r=(\sqrt5-1)/2$, $s=-(\sqrt5+1)/2$ and
+$\zeta=e^{2\pi i/5}$, these are $0$, $\infty$, and
+\[
+           r\zeta^j,\quad s\zeta^j\qquad(0\leq j<5).
+\]
+The ten nonpolar vertices satisfy $z^{10}+11z^5-1=0$. Their splitting field
+is $\Q(\zeta)$. The generator $\zeta\mapsto\zeta^2$ interchanges $r,s$ and
+exchanges distance one and distance two in the icosahedral graph. It
+preserves antipodes. Its square is complex conjugation.
+\href{https://www.math.ucla.edu/~wdduke/preprints/bams4.pdf#page=10}{Duke, \S5.}
+
+\sub{Two conjugate markings occurring in the graph table}
+Mark the zeros of the divisor polynomial $x(x^5-r^5)(x-s)$ on the fixed
+sphere. Applying $\sqrt5\mapsto-\sqrt5$ changes this polynomial to
+$x(x^5-s^5)(x-r)$. Both markings have seven points. In the first, 12 pairs
+of points are adjacent. In the second, eight are adjacent. Hence their
+marked Belyi pairs are inequivalent and have field of moduli and definition
+$\Q(\sqrt5)$. Their induced contact graphs have atlas names
+\texttt{NABCDEa} and \texttt{NABDbce}, with ten and four cores, respectively.
+
+This example tests selective midpoint cutting directly. For $m$ selected
+vertices with $e$ edges between them, the clipped icosahedron has
+$12+4m-e$ vertices and $20+m$ faces. Euler's formula gives $30+5m-e$
+edges. Cutting the two conjugate markings therefore produces core dessins
+of degrees 106 and 114. They cannot be conjugate. Selective midpoint
+cutting on marked icosahedra fails to commute with absolute-Galois
+conjugation, even in this example with both outputs in the catalogue.
+
+\sub{What the graph census detects}
+For the dessins made directly from the 56 embedded contact-graph types,
+all 56 ramification passports differ. Forty-nine graph names give one
+orientation class each and seven give a pair of complex conjugates.
+The resulting 63 oriented dessins include the pair on page 1. For the
+original five-cycle and wheel, rational clean models in $t=z^5$ are
+\[
+  -\frac{(t-1)^2}{4t}\quad\text{and}\quad
+  \frac{t(t+8)^3}{64(t-1)^3},
+\]
+of degrees 10 and 20. Each is individually fixed by Galois.
+
+For marked subsets of the host up to full icosahedral symmetry, there are
+59 connected placements of the 56 abstract graph types. Eleven placements
+are fixed by the arithmetic involution, 36 form 18 pairs, and twelve
+have a disconnected conjugate. Among those 18 pairs of families, only
+\texttt{NABCcdS} and \texttt{NABCcde} give candidate full core dessins with
+matching passports. Eleven individual pairs pass that test, of degrees
+112, 118 and 124, all with full symmetric monodromy. Their Galois orbits
+remain undetermined.
+\end{document}

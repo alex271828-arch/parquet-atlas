@@ -1,0 +1,367 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=.87in,headheight=13pt,headsep=16pt]{geometry}
+\usepackage{amssymb,booktabs,array,xcolor,tikz,hyperref}
+\hypersetup{hidelinks,pdftitle={Midpoint cuts of the icosahedron}}
+\definecolor{navy}{HTML}{143E58}
+\definecolor{teal}{HTML}{007868}
+\definecolor{rust}{HTML}{AD4D12}
+\newcommand{\subh}[1]{\par\medskip\noindent{\color{navy}\bfseries #1}\par\nobreak\smallskip\noindent}
+\newcommand{\ico}{\mathcal I}
+\newcommand{\verts}{\mathcal V}
+\newcommand{\edges}{\mathcal E}
+\newcommand{\faces}{\mathcal F}
+\newcommand{\ph}{\varphi}
+\newcommand{\ttf}[1]{\texttt{#1}}
+\newcommand{\cc}[1]{\textcolor{navy}{\textbf{#1}}}
+
+\setlength{\parindent}{1em}
+\pagestyle{headings}
+\raggedbottom
+\title[Midpoint cuts of the icosahedron]{Midpoint cuts of the icosahedron}
+
+\date{}
+\begin{document}
+\maketitle
+\noindent\textbf{The parametrization.}
+Let \(\ico=(\verts,\edges,\faces)\) be the regular icosahedron, and let
+\(G=\operatorname{Aut}(\ico)\) be its full group of order 120. A type records
+the map of maximal facets and their corner angles, with reflections allowed.
+Choose a set \(S\) of vertices and a set \(O\) of edges of the induced graph
+\(\ico[S]\). Write \(E_S=\{uv\in\edges:u,v\in S\}\). The branch is
+\[
+ \boxed{\displaystyle
+ \big\{(S,O): S\subseteq\verts,\ O\subseteq E_S,\ O\text{ admissible for }S\big\}/G
+ \quad\text{with }10{,}378{,}824\text{ types}.}
+\]
+\noindent
+The action is simultaneous, \(g(S,O)=(gS,gO)\). For a list without
+repetition first take one \(S\) per orbit. For that \(S\), take one admissible
+\(O\) per orbit of the setwise stabilizer \(G_S\). Make both choices
+by minimizing the binary mask in the labelling on page 2.
+
+\subh{From a pair to a polyhedron}
+At each \(u\in S\) cut through the midpoints of the five incident edges.
+This gives an equiangular pentagon \(P_u\). The twenty original triangles
+leave twenty facets, called remnants. The pentagons \(P_u,P_v\) meet at
+one point precisely for \(uv\in E_S\). These are the available contacts.
+
+For \(uv\in O\), split the contact into two vertices, one on each pentagon.
+Join them by an edge shared by the two remnants incident to \(uv\).
+In each remnant one \(60^\circ\) corner becomes two \(120^\circ\) corners.
+All other contacts stay closed. The midpoint construction specifies the
+initial map. During opening the supporting planes can move in parallel.
+The parameters record no lengths.
+
+Put \(k=|S|,\ m=|E_S|,\ r=|O|\). There are \(12-k\) old vertices,
+\(5k-2m\) cut endpoints on edges with just one cut end, \(m-r\) closed
+contacts and \(2r\) endpoints of openings. Hence
+\[
+ (f_0,f_1,f_2)=(12+4k-m+r,\ 30+5k-m+r,\ 20+k).
+\]
+
+\noindent
+For an old triangle let \(c\) count its cut vertices and \(s\) its opened
+edges. Before identifying closed contacts the remnant has \(3+c\)
+sides. Its final size is \(d=3+c-\binom c2+s\). In cyclic angle words,
+write \(3\) for \(60^\circ\) and \(6\) for \(120^\circ\). The possibilities are
+\[
+\begin{array}{c|cccccccc}
+(c,s)&(0,0)&(1,0)&(2,0)&(2,1)&(3,0)&(3,1)&(3,2)&(3,3)\\
+\hline
+\text{word}&333&3366&3636&36666&333&3366&36666&666666
+\end{array}
+\]
+
+\subh{The three admissibility rules}
+\begin{center}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Rule for \(O\) & Cut patterns & Types\\
+\midrule
+Free. Every subset of \(E_S\) is allowed & 64 & 166,773\\
+Balance. Meet both specified edge sets or neither & 17 & 4,041,327\\
+Cycles. Every selected arc lies on a directed cycle & 1 & 6,170,724\\
+\midrule
+\textbf{Total} & \textbf{82} & \textbf{10,378,824}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+Every rule permits \(O=\varnothing\) and \(O=E_S\). In five cut patterns
+\(E_S\) itself is empty. These are the empty set, a singleton, two vertices
+at distance two or three, and an independent triple.
+
+\subh{Why the pair is recoverable}
+The equiangular pentagons identify the cut sites. The vertices of degree
+five identify the uncut sites. For every edge between remnants, read its
+two endpoints as sites, using the incident pentagon at each cut end.
+This recovers the surviving old edges. Those with two cut ends are exactly
+\(O\). Add one old edge for each pair of pentagons touching at a vertex.
+This reconstructs \(\ico,S,O\) intrinsically. Thus isomorphic outputs differ
+only by a symmetry of the marked icosahedron, and each such symmetry
+preserves the resulting angle-labelled map up to isomorphism.
+
+\newpage
+\subh{A complete test on the two sets}
+Let \(\ph=(1+\sqrt5)/2\). In each row the three labels denote the vector
+shown and its two successive left cyclic shifts, all divided by two.
+Adjacent vertices are at distance one.
+\begin{center}
+\begin{tabular}{@{}lll@{\qquad}lll@{}}
+\ttf{0 1 2}&\(\longleftrightarrow\)&\((0,1,\ph)\)&
+\ttf{3 4 5}&\(\longleftrightarrow\)&\((0,1,-\ph)\)\\
+\ttf{6 7 8}&\(\longleftrightarrow\)&\((0,-1,\ph)\)&
+\ttf{9 A B}&\(\longleftrightarrow\)&\((0,-1,-\ph)\)
+\end{tabular}
+\end{center}
+\noindent
+Use the symmetry minimizing \(\sum_{i\in S}2^i\), with \(\ttf{A}=10,\ttf{B}=11\).
+Carry \(O\) along by the same symmetry. For the second mask number the 30
+edges lexicographically from 0. To select a unique representative minimize
+its value among the remaining symmetries. An edge such as \ttf{26} is unordered.
+
+\subh{Partial cuts}
+If \(k<12\) and the representative \(S\) is absent below, every opening
+set works. For a listed \(S\) use the single test
+\[
+         O\cap P\ne\varnothing\quad\Longleftrightarrow\quad
+         O\cap N\ne\varnothing .
+\]
+The edges outside \(P\cup N\) are free. The numbers of hits on the two
+sides need not agree. The last column counts orbits of admissible openings.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}>{\ttfamily}l>{\ttfamily}l>{\ttfamily}lr@{}}
+\toprule
+\(S\)&\(\textcolor{teal}{P}\)&\(\textcolor{rust}{N}\)&Types\\
+\midrule
+0126 & 01 26 & 06 12 & 10 \\
+01236 & 01 26 & 06 12 & 28 \\
+02346 & 02 46 & 06 24 & 14 \\
+012456 & 01 24 56 & 05 12 46 & 84 \\
+023569 & 02 56 & 05 26 & 20 \\
+034567 & 06 57 & 07 56 & 34 \\
+345678 & 37 48 56 & 38 46 57 & 10 \\
+0123467 & 01 06 24 37 & 02 07 13 46 & 936 \\
+0123567 & 01 05 26 37 & 02 07 13 56 & 1,872 \\
+01234678 & 06 17 24 38 & 07 13 26 48 & 7,464 \\
+01345678 & 05 17 18 37 38 46 & 06 07 13 48 56 57 & 4,034 \\
+03456789 & 06 38 49 57 & 07 39 48 56 & 549 \\
+012345678 & 06 17 28 38 46 57 & 07 18 26 37 48 56 & 42,872 \\
+0123456789 & 01 06 28 38 49 57 & 02 07 18 39 48 56 & 510,608 \\
+012345679A & 01 02 13 24 56 57 6A 9A & 05 07 12 26 37 46 49 5A & 262,092 \\
+013456789A & 05 17 38 49 6A & 07 13 4A 56 89 & 50,220 \\
+0123456789A & 05 17 38 49 6A & 07 13 4A 56 89 & 3,160,480 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent\begin{minipage}[c]{.25\linewidth}
+\centering
+\begin{tikzpicture}[scale=.86, every node/.style={font=\small\ttfamily}]
+\coordinate (a) at (0,0); \coordinate (b) at (0,1.52);
+\coordinate (c) at (-1.316,.76); \coordinate (d) at (1.316,.76);
+\draw[navy,line width=.95pt] (a)--(b);
+\draw[teal,line width=1.9pt] (a)--(c) (b)--(d);
+\draw[rust,dashed,line width=1.9pt] (b)--(c) (a)--(d);
+\foreach \p/\t/\l in {a/0/below,b/2/above,c/1/left,d/6/right}
+{\fill[navy] (\p) circle (2pt) node[\l] {\t};}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.73\linewidth}
+\cc{The first restriction.} Cut the two adjacent triangles
+\ttf{012} and \ttf{026} at all four of their vertices. The common edge
+\ttf{02} is free. To open any solid green side, open at least one dashed
+orange side, and conversely. Thus \(\{\ttf{01}\}\) fails while
+\(\{\ttf{01},\ttf{12}\}\) works. Of the 32 labelled choices,
+\(2(1+3\cdot3)=20\) work, in ten orbits.
+\end{minipage}
+
+\subh{All twelve cuts}
+\noindent\begin{minipage}[c]{.47\linewidth}
+\centering\small
+\renewcommand{\arraystretch}{1.1}
+\setlength{\tabcolsep}{5.8pt}
+\begin{tabular}{@{}c|cccccc@{}}
+\(\to\)&0&1&2&3&4&5\\\hline
+0 & -- & 7B & 13 & 28 & 5A & 46 \\
+1 & 24 & -- & 89 & 57 & 06 & 3B \\
+2 & 6A & 05 & -- & 49 & 38 & 17 \\
+3 & 5B & 48 & 07 & -- & 12 & 9A \\
+4 & 18 & 39 & 56 & AB & -- & 02 \\
+5 & 37 & 26 & 4A & 01 & 9B & --
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[c]{.51\linewidth}
+The six nodes represent antipodal vertex pairs, indexed by their smaller
+label. Each entry is a contact. Direct it from its row to its column.
+Keep exactly the arcs for \(O\). Every selected arc must have a directed
+return path using selected arcs. For instance \ttf{01} and \ttf{9A} make
+a two-cycle. A single opening never works. Use the 120 host symmetries
+for equivalence.
+\end{minipage}
+
+\newpage
+\subh{Proof of the admissibility test}
+Write \(p_u\) for the coordinates on page 2. Use \(p_u\) itself as the
+outward normal to the cut at \(u\). For \(f=uvw\) use
+\[
+ n_f=(p_u+p_v+p_w)/(1+\ph).
+\]
+At any old edge \(uv=f\cap g\) one has \(p_u+p_v=n_f+n_g\).
+Indeed, the two opposite corners \(w,w'\) of the adjacent triangles
+satisfy \(p_w+p_{w'}=(\ph-1)(p_u+p_v)\), by the displayed coordinates
+and edge transitivity.
+
+\subh{The support equations}
+In halfspaces \(n\cdot x\le h\), vary the right sides from their
+midpoint values by \(a_u\) on the cut planes and \(b_f\) on the original
+triangle planes. At each uncut \(u\) impose concurrence of its five planes.
+At each contact prescribe the sign of its opening variable. The system is
+\begin{align*}
+ b_f&=n_f\cdot q_u &&(u\notin S,\ f\ni u),\\
+ z_{uv}&=a_u+a_v-b_f-b_g
+ &&(uv\in E_S,\ uv=f\cap g),\\
+ z_e&>0 &&(e\in O),\qquad z_e=0\quad(e\in E_S\setminus O).
+\end{align*}
+Here the \(q_u\) are arbitrary displacement vectors. The variables \(a,b\)
+are real and unrestricted in sign.
+
+\smallskip\noindent
+\cc{Sufficiency.}
+Scale a solution by a small positive factor. On the intersection line
+of planes \(f,g\), the two cut-plane slacks sum to the scaled \(z_{uv}\).
+Their slopes are nonzero and opposite. The allowed interval is a point
+for zero and a positive segment for positive \(z_{uv}\). The new edge is
+parallel to \(uv\). The uncut vertices persist by concurrence and the
+old simple vertices persist by independence of their three normals.
+All other supporting inequalities are strict at these old vertices.
+An independent triple meeting outside the old solid still violates some
+inequality for a small perturbation. These local resolutions therefore
+exhaust the changes. Each remnant has only \(60^\circ\) and \(120^\circ\)
+corners. Clipping a small equilateral triangle at each acute corner
+leaves an equiangular hexagon, so every remnant admits a parquet dissection.
+
+\smallskip\noindent
+\cc{Necessity.}
+Take any convex realization of the proposed angle-labelled map. Give
+each oriented edge its length in that realization and its unit direction
+in the reference midpoint construction. For a split use the direction
+from \(p_u\) to \(p_v\) when going from the \(u\)-cap to the \(v\)-cap.
+In each facet these directions have the prescribed successive turns,
+so the vectors sum to zero just as in the given realization. Facial
+boundaries generate the cycle space of the sphere. The vectors therefore
+integrate to positions on the expanded map. Every facet has constant
+height in its reference normal. Subtract the reference heights to get
+\(a,b\), and subtract the old uncut positions to get \(q_u\).
+At a closed contact the four planes concur. On a split edge the two
+endpoints have positive separation directed away from their respective
+cut planes, giving \(z_e>0\). This proves necessity even if the original
+witness had different normals.
+
+\subh{Eliminating the real parameters}
+Around an uncut vertex, number the five incident faces cyclically.
+Their normals form a regular pentagon. Thus the five \(b_i\) are in the
+span of \(1,\cos(2\pi i/5),\sin(2\pi i/5)\). Equivalently they satisfy
+\[
+ b_{j+3}-\ph b_{j+2}+\ph b_{j+1}-b_j=0\qquad(j=0,1).
+\]
+Indeed the three sequences solve this recurrence and are independent.
+Eliminate \(a,b\) by row reduction over \(\mathbb Q(\sqrt5)\), ordering
+their columns before the \(z\)-columns. The remaining rows give exactly
+the equations on \(z\). Their ranks for the 82 representatives are
+\(0\) in 64 cases, \(1\) in 17 cases and \(5\) in the full case.
+For rank one let \(P,N\) be the positive and negative coefficient sets.
+A vector positive exactly on \(O\), zero elsewhere, solves the equation
+if it misses both sets or if it meets both, since in the latter case
+the two positive weighted sums can be scaled to agree.
+
+
+\subh{What the balance measures}
+For the first row on page 2, elimination gives
+\(z_{01}+z_{26}=z_{06}+z_{12}\), with \(z_{02}\) unrestricted.
+These \(z_e\) are proportional to the lengths of the new edges, with the
+same positive scale at every contact by edge transitivity. A single
+positive term on one side can therefore balance several on the other
+side. The table retains just the signs of the coefficients, which suffice
+for deciding the support of a solution to any one equation.
+
+\newpage
+\subh{Why six nodes suffice for the full cut}
+For an edge \(uv\) read the neighbors of \(u\) in cyclic order as
+\(v,v_1,v_2,v_3,v_4\), using a consistent orientation of the sphere.
+Assign the arc \([v_2]\to[v_3]\), where brackets mean the antipodal
+pair. This is the side opposite \(v\) in the neighbor pentagon.
+The table on page 2 records the resulting bijection. The other endpoint
+gives the same arc, and reversing the surface orientation reverses
+all arcs simultaneously.
+
+Write \(D\) for the \(6\times30\) directed incidence matrix of the arcs.
+The five arcs incident in the original graph to any one vertex form a
+directed pentagon. The three arcs of any old triangle form a directed
+triangle. Both statements can be checked directly in the table.
+Consequently \(Dz=0\) for every choice of the supports \(a,b\), since
+the coefficient of each \(a_u\) and each \(b_f\) cancels separately.
+The incidence matrix of a connected graph on six nodes has rank five.
+The projected system also has rank five, so these equations suffice.
+
+In a nonnegative circulation every positive arc has a directed return
+path. Otherwise the vertices reachable from its head would have positive
+inflow and zero outflow. Conversely if each arc lies on a directed cycle
+of selected arcs, add the unit flows of one such cycle per arc. The sum
+is conserved and positive precisely on the required support.
+
+\subh{Counting the parameters}
+For each representative \(S\), let \(H=G_S\). A fixed opening set for
+\(g\in H\) is a union of cycles of \(g\) on \(E_S\). Define
+\[
+ M_g(A;t)=\prod_{\substack{C\text{ cycle on }E_S\\ C\cap A=\varnothing}}
+                 (1+t^{|C|}).
+\]
+For a free pattern the polynomial of fixed sets is \(M_g(\varnothing;t)\).
+For a balance pattern subtract the sets missing exactly one side to get
+\[
+ M_g(\varnothing;t)-M_g(P;t)-M_g(N;t)+2M_g(P\cup N;t).
+\]
+For the full cut test the fixed sets for directed return paths. For the
+identity use set partitions of the six nodes, with one strongly connected
+digraph per block and no arcs between blocks. The checker computes the
+strongly connected counts by subtracting digraphs with several strong
+components, using inclusion--exclusion over sinks of their acyclic
+condensation. In every case average over \(H\) by Burnside's lemma.
+The coefficient of \(t^r\) counts types with exactly \(r\) openings.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.06}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+Cuts \(k\)& Contacts \(m\)& Free & Balance & Cycles & Cores & Types \\
+\midrule
+0&0&1&0&0&1&1\\
+1&0&1&0&0&1&1\\
+2&0--1&3&0&0&3&4\\
+3&0--3&5&0&0&5&12\\
+4&1--5&9&1&0&10&54\\
+5&3--7&10&2&0&12&236\\
+6&5--10&14&4&0&18&1,345\\
+7&8--12&10&2&0&12&6,688\\
+8&11--15&7&3&0&10&35,663\\
+9&15--18&4&1&0&5&180,696\\
+10&20--21&0&3&0&3&822,920\\
+11&25&0&1&0&1&3,160,480\\
+12&30&0&0&1&1&6,170,724\\
+\midrule
+Total&&64&17&1&82&\textbf{10,378,824}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent\small
+\cc{Reproduction.} Run \path{research/parquet_icosahedron_midpoint.py}
+with Python 3.10 or later, NetworkX and SymPy. The optional argument
+\path{--json output/parquet-icosahedron-midpoint.json} writes the group,
+the contact lists, the tests and counts by opening number for every core.
+No census totals enter the calculation.
+\end{document}
+

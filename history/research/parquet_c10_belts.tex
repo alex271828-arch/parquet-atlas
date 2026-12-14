@@ -1,0 +1,152 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,left=.95in,right=.95in,top=.82in,bottom=.85in]{geometry}
+\usepackage{amssymb,booktabs,microtype,xcolor}
+\definecolor{head}{HTML}{254A59}
+\setlength\parindent{0pt}\setlength\parskip{5pt}
+\newcommand{\heading}[1]{{\small\sffamily\bfseries\color{head} PASS 10\quad AFTER PASSES 20, 16 AND 12}\par
+{\Large\sffamily\bfseries\color{head}#1}\par}
+\newcommand{\subhead}[1]{\par\smallskip{\sffamily\bfseries\color{head}#1}\par}
+\newcommand{\C}[1]{C_{#1}}
+\begin{document}
+\heading{The belts around an equiangular decagon}
+Write \(C_n=n^n\), with angle \(\alpha_n=\pi-2\pi/n\). Mark a facet of
+type \(C_{10}\). Allow \(C_3,C_4,C_5,C_6,C_8,C_{10}\) and the mixed
+quadrilaterals \(Z=(3,3,6,6)\) and \(A=(3,6,3,6)\).
+The seed may have unequal sides. Throughout, faces are maximal,
+curvatures at vertices are positive, and rings differing by a rotation or reflection
+of the marked face are identified.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Degrees on the decagon & Cyclic folds & Nonfamily closures exist & Excluded\\\midrule
+All three & 20 & 19 & 1\\
+Both three and four & 56 & 16 & 40\\
+All four & 15 & 1 & 14\\\midrule
+Total & 91 & 36 & 55\\\bottomrule
+\end{tabular}
+\end{center}
+
+\subhead{An explicit list of the 36 closing belts}
+A parenthesized tuple is the list of sectors outside the seed at one
+vertex. Juxtaposition advances around the marked decagon. A two-corner
+block covers two consecutive vertices. In a five-position word the
+positions are cyclic. Identify rotations and reversals.
+\begin{enumerate}
+\item Four belts repeat the same fan up to reversal: \((3,4)\), \((4,4)\),
+\((4,5)\), or \((3,3,3)\). At an unequal pair the two orientations alternate.
+\item Choose any five blocks from
+\[
+ (3,5)(5,3),\qquad (6,3)(3,6).
+\]
+All eight binary bracelets occur.
+\item Choose five blocks from
+\[
+ X=(3,10)(10,3),\qquad Y=(6,4)(4,6),\qquad S=(3,4,3)(3,4,3).
+\]
+Require that no two \(S\)'s be adjacent, including across the origin.
+With zero, one, or two occurrences of \(S\), this gives respectively
+eight, ten, or six belts. Every one has a closed witness.
+\end{enumerate}
+The marked-face list counts belts. Already the single \((4,5)\) belt
+has forty distinct unmarked closed types. Eight have only equiangular
+faces, with regular-faced representatives J76 through J83. The other
+32 have mixed faces. Other complete subcounts are two types over
+\((3,4)\), twenty-five over \((3,5)\), and twenty-seven outside the
+standard families over \((4,4)\). The last belt consists of ten rectangles.
+Its opposite rim is a translated decagon: it closes by a single face
+or accepts one of the two \((3,4)\) caps or twenty-five \((3,5)\) caps.
+All 27 caps have strict dihedral angles at the seam. The four complete
+subcounts together give 94 distinct unmarked types.
+
+The witness catalogue records a closed face-labelled map and a marked
+face for each of the 36 belts. For example, J24 and J25 both witness
+\((3,3,3)\). For a mixed-degree example, the metabiaugmented truncated
+dodecahedron J70 has a decagonal belt with two separated \(S\) blocks.
+
+\newpage
+\heading{Enumerating all angular belts}
+The sum of the exterior sectors at a seed vertex lies strictly between
+\(144^\circ\) and \(216^\circ\) by the strict polygon inequality in
+the spherical link and positive curvature. Each sector has at least
+\(60^\circ\), so no vertex has degree five. There are 19 ordered fans.
+Across an edge the two endpoint labels agree or form the pair \(3,6\).
+The trace of the length-ten adjacency matrix counts the rooted oriented
+cycles; Burnside's formula includes the ten rotations and both kinds
+of reflection. The endpoint test leaves 5,586,176 rings. Intersecting the
+strict fold domains at both ends of each edge leaves 143.
+    
+Set \(c_j=\cos\alpha_j,\ s_j=\sin\alpha_j\). A trivalent corner
+\((a,b)\) has incoming interior fold cosine
+\[
+ d(a,b)=(c_b-c_{10}c_a)/(s_{10}s_a).
+\]
+At a quadrivalent corner the incoming fold and the three exterior angles
+determine the outgoing fold. Intersect the two spherical circles for the
+last ray and take the branch with the strict convex orientation.
+A reversed corner inverts this transfer. Starting at any trivalent
+corner, one full circuit gives an exact algebraic equality test.
+
+\subhead{A block rule for the 91 angular survivors}
+The four trivalent uniform belts \((3,4),(3,8),(4,4),(4,5)\), the eight
+binary bracelets of item 2 on page 1, and the uniform \((3,3,3)\) belt
+form the first group. For the rest, use \(X,Y\) as on page 1 and
+\[
+ M=(3,4,3),\qquad D=(3,3,4)(4,3,3).
+\]
+Take cyclic words of total length ten. If there is an \(X\) or \(Y\),
+start just after such a block. Between any two successive \(X,Y\)
+blocks, there must be an even number of \(M\)'s, and a \(D\) may occur
+only after an odd number of \(M\)'s in that gap. If there is no
+\(X\) or \(Y\), all cyclic tilings by \(M,D\) are admissible.
+
+Indeed \(X,Y\) both pin the same cosine \(x_0=d(3,10)=d(6,4)\).
+The transfer \(J\) of \(M\) is an involution, with \(J(x_0)\ne x_0\).
+The two transfers within \(D\) cancel. Its open domain contains
+\(J(x_0)\) and excludes \(x_0\). The common fixed fold of \(M\) is
+available to both \(M\) and \(D\), proving angular existence for the
+unanchored tilings. These block rules reproduce all 91 canonical rings
+obtained by independently walking the exact fold transitions.
+
+\subhead{Whole faces and the first exposed edges}
+At a fixed fold choose the entire cyclic word for each neighboring face.
+Check the known rays in every exposed vertex link. Where the angle
+already used is at least \(180^\circ\), at most two missing sectors fit;
+their candidate rays follow from the spherical cosine law. Reject a
+shared rim edge if the two endpoints have disjoint menus of corner
+labels and dihedral cosines. Among the 41 excluded belts with a trivalent
+corner, 27 have no first layer passing the vertex test. The other 14
+admit 44 layers between them. Every one of those 44 has an incompatible
+shared edge. No representative side lengths enter either exclusion.
+
+\newpage
+\heading{Four-valent belts and the rectangle obstruction}
+\input{parquet_c10_quad.tex}
+\newpage
+\heading{Testing the whole fold interval for five rectangles}
+\input{parquet_c10_dimer_cycle.tex}
+
+\subhead{Covering every value of the fold}
+Normalize the exact open interval of the incoming fold cosine to
+\((0,1)\). The recorded cover consists of 1,652 closed dyadic
+subintervals. Their rational endpoints meet exactly and their union
+is \([0,1]\). On each subinterval the monotone convex-link transfer
+bounds both endpoint folds. Outward-rounded interval arithmetic
+retains every unresolved equality or circle intersection. A box is
+discarded when the graph of possible panels and endpoint folds has
+no closed walk of length five. This includes the last alternative
+of two incompatible trapezoidal stations proved on the next page.
+Thus the all-\(D\) ring admits no closure at any interior fold.
+\newpage
+\heading{A pentagon at the exposed rim}
+\input{parquet_c10_quad_pentagon.tex}
+
+\subhead{Checking the catalogue}
+The companion files record each angular ring as all ten ordered fans,
+a witness for every positive answer, and the obstruction for every
+negative answer. The witness check walks around the actual marked
+decagon in both orientations. Of the 33 models used to witness the
+36 rings, nine are regular-faced catalogue models; the other 24 have
+exact coordinate, face-angle and strict supporting-plane checks.
+Run \texttt{python3.10 research/parquet\_c10\_pass.py} to reconcile
+the angular, witness and exclusion certificates.
+\end{document}

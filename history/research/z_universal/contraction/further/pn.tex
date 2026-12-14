@@ -1,0 +1,119 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.9in]{geometry}
+\newtheorem{lemma}{Lemma}
+\title{The five triangles in the order $PNPPN$}
+\date{}
+\begin{document}
+\ifdefined\startpage\setcounter{page}{\startpage}\fi
+\raggedbottom
+\maketitle
+Let $U=33333$ be exceptional, surrounded by triangles. Mark each
+triangle $P$ or $N$ according as the face on its base is pentagonal
+or nonpentagonal. We use $5|3>8.12$ and the exclusion of $D,E$
+at mixed folds below $y$.
+\begin{lemma}
+The order $PNPPN$ cannot have fold $m<y$ on the isolated $P$ base
+with both endpoints of type $G$.
+\end{lemma}
+
+\section*{A symmetry forced by the links}
+The spoke between consecutive $P$ triangles ends at $E$, so their
+bases have the same fold $a\ge y$. On either side of the isolated
+triangle $T_0$ the two corners on the base of the neighboring $N$
+triangle have orders
+\[
+ P_0,T_0,N,J_0,X_1\quad\hbox{and}\quad P_2,T_2,N,J_0,Y_1,
+\]
+where $P_0,P_2$ are the pentagons at $m,a$. The first link has folds
+$(m,q,t,l,e)$ starting at $P_0|T_0$. Its central fold $t$ is below $x$.
+Indeed $J(m,e)<1/2+z(m)$ in the notation of the short-base argument,
+so $(1-3\cos t)/4<1/2+z(y)=(1-3\cos x)/4$.
+The second link is also $G$. An obtuse $J_0$ would require
+$H$ with $6|3=t<x$, hence $a<y$.
+Write $(a,p,t,h,v)$ for this second list.
+
+The folds at $U$ in cyclic order are $q_1,p_1,w,p_2,q_2$.
+If $q_1>q_2$ then $p_1<p_2$ by cutting off the pair about $w$
+and comparing the quadrilateral with its reflection. Cutting off
+the pair about $m$ in the first two $G$ links gives $t_1<t_2$,
+whereas cutting about $a$ in the second two gives $t_1>t_2$.
+Here the folds at the ends of each cut gain fixed angles, so we
+can use the decreasing adjacent transfers in quadrilaterals with
+equal corresponding sides. Thus $q_1=q_2$ and $p_1=p_2$.
+Both sets of local data agree.
+
+\section*{One parameter}
+Vary $30\le q\le64$. The lower bound comes from $m<y$.
+For the upper bound on any flank use
+$h(B,64)>1/2+z(B)$ for $8.12\le B\le80$ by the endpoint test.
+The letter $h$ with arguments denotes the three-sector dot product
+of the local criterion. Obtain $p,w$ by solving $U$ with two equal
+folds $q$. Determine $a$ from $q_E(a)=w$ ($w\le q_E(y)<79$).
+Solve $G$ with $a,p$ for $v,t,h$, then $G$ with $q,t$ for
+$m,l,e$. Use the five-ray calculation of the lower-bound proof.
+At $G$ mixed folds are below $64$ by the exceptional-apex bound,
+and the middle fold is below $X$ by the diagonal inequality with
+the smaller mixed fold below $Y$.
+
+The checks below are combined in \texttt{pn\_check.py}. On feasible
+intervals $h<28$, $l<21$, $e>40.4$. The face $J_0$ has two acute
+ends on its side at fold $t$. If it presents a long base, its two
+legs off pentagons have equal folds from their common short base.
+But $l=h$ would force the two $G$ lists to agree by their consecutive
+folds $t,l$, contradicting $m<a$. Thus $J_0$ is triangular.
+
+At its third corner the sectors $X_1,J_0,Y_1$ are nonpentagonal.
+Use $K(l,h)$ for the dot product across three acute sectors and
+$Z_3(B)=(1-3\cos B)/4$. This vertex cannot be $U$ by proper
+intersection with $N$. An obtuse sector of $X_1$ would require
+$K(l,h)-Z_3(h)=\cos108$, which fails. Neither $X_1$ nor $Y_1$
+can be a parallelogram. It would have to contain $U$ as well
+as a corner of $T_0$ or $T_2$ without sharing the edge between them.
+
+Thus $X_1$ is triangular or presents a leg to $P_0$.
+In the latter case the far end on $P_0$ would be $H$,
+giving an outgoing mixed fold below $24.5$ by $e>40.4$.
+This cannot occur twice. Choose a side with $X_1$ triangular.
+An obtuse $Y_1$ would force $H$ with
+$K(l,h)-Z_3(l)=\cos108$ and the mixed fold on $X_1$ equal to
+$D(e)$ by its two pentagon neighbors. The further condition is
+$z(D(e))=-1/4-3\cos h/4$. These equations are incompatible.
+
+The remaining corner of $J_0$ is therefore $G$.
+If the pentagon borders $Y_1$, use
+$(w_2,h,l,v_2,e_2)$. A triangle $Y_1$ requires $w_2=D(v)$.
+A long base requires $v,w_2\ge Y$. Both alternatives conflict
+with the test $\mathcal T(e,v_2)$ at the last corner of $X_1$.
+For $C,H,G,E$ we use
+\[
+ \mathcal T(e,v_2)\,\Longleftrightarrow\,
+ -1/2\le h(e,v_2)\le1/2+z(e)\quad\hbox{or}\quad v_2=q_E(e).
+\]
+Thus the pentagon borders $X_1$
+and the list $(w_1,l,h,v_1,e_1)$ requires $w_1=D(e)$.
+
+\section*{The two last edges of the original pentagon}
+The last equality forces $e>47$ and $u_1=D(e)<30$.
+If the other $X_1$ were a trapezoid, its outgoing mixed fold
+would now be below $18$ by $H$ at the far end of its pentagon leg.
+This cannot meet $u_1$ since $J(30,18)<-1/2$.
+Thus both copies of $X_1$ are triangles with the same data.
+The folds $u_1,u_1$ meet at $G$, since $J(u_1,u_1)>-1/2$
+and $u_1<Y$. Let $a_0,k_0$ be its flanking and middle folds,
+computed by splitting along the diagonal of cosine $J(u_1,u_1)$.
+
+We get $a_0<13$. Each of the last two faces along $P_0$
+is triangular. Indeed it has two acute ends on $P_0$ and a leg
+of fold below $13$ is impossible at its obtuse end.
+At its other corner the pentagon fold is $e$ by $D$ and the
+other fold $a_0$. This pair excludes $C,E,H$ by the quadrilateral
+transfers, leaving $G$. The following central fold $c_1$
+is also below $13$. Thus the two faces across the $a_0$ edges
+are themselves triangular, since they have two acute ends and
+cannot have legs of fold $c_1$. They share the $k_0$ edge.
+At its far end the adjacent folds are $c_1,c_1$ against
+nonpentagons. The check $K(k_0,c_1)<-1/2$ excludes $U$.
+Hence $G$ must have central fold $k_0$ and both flanks equal
+to $c_1$. The link with consecutive folds $c_1,k_0$ fails this
+last comparison. The verifier closes every interval by bisection.
+\end{document}

@@ -1,0 +1,345 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,margin=.9in]{geometry}
+\usepackage{amssymb,booktabs,xcolor,tikz,hyperref}
+\definecolor{ink}{HTML}{163B55}
+\colorlet{INK}{ink}
+\definecolor{teal}{HTML}{006E69}
+\hypersetup{colorlinks=true,allcolors=ink,pdftitle={Terminal maps and the last three deficits in pass Z}}
+\title[Terminal maps in pass $Z$]{\color{ink}Terminal maps and the last three deficits in pass $Z$}
+\date{}
+\newcommand{\head}[1]{\par\medskip\noindent{\bfseries\color{teal}#1.}\enspace}
+\newcommand{\pg}[1]{\newpage\section*{\color{ink}#1}}
+\newcommand{\rank}{\operatorname{rank}}
+\begin{document}
+\maketitle
+\raggedbottom
+\noindent
+\textbf{Result.} With both a trapezoid and a rectangle present,
+there are exactly \textbf{five} types for $d=11$ and
+\textbf{ninety-three} for $d=10$, up to reflection. This calculation
+starts from the allowed angle words. The structural theorem on the next
+page applies at every deficit and to every realization.
+
+\head{Setting}
+The maximal facets have words
+$T=333$, $A=3636$, $R=4444$, $Z=3366$, $P=55555$.
+The letters $3,4,5,6$ stand for $60,90,108,120$ degrees.
+A type specifies the sphere map and the angle at each corner.
+Write $d=12-p-u$ where $p$ counts pentagons and $u$ counts vertices
+with five acute sectors. No side lengths are prescribed.
+
+\begin{center}
+\small
+\begin{tabular}{rrrrrrr}
+\toprule
+$d$ & States & Maps & Positive & Interval & Flat & Strict\\
+\midrule
+12&287\,240&579&470&114&197&159\\
+11&7\,349\,505&79&27&19&3&5\\
+10&254\,936\,128&2\,151&761&584&84&93\\
+\midrule
+$9^*$&630\,568\,578&992&188&72&81&35\\
+\bottomrule
+\end{tabular}\\[4pt]
+$^*$ Partial sample only. Of 437 rectangle roots, 116 remained open.
+\end{center}
+
+\head{Generation}
+Use the procedure of \emph{Simultaneous contractions in pass $Z$},
+pp.~4--5. Root a map at its least rectangle collar in the generated
+order. At a free half-edge try all permissible old partners and new
+vertex stars. At each vertex with $j$ pentagon sectors write its
+defect as $12j+30h$ degrees and set $a=1$ for $33333$ and zero otherwise.
+The nonnegative charges $h-2a,2j+5h,j+5a$ total
+$2d,120,5(12-d)$. The workers share disjoint subtrees. Canonical
+traversal removes repeat roots and reflections. The positive column
+counts maps admitting strictly positive shared lengths satisfying
+every face equation.
+
+\head{Folds}
+The extension to $P$ uses $c_5=2\cos108^\circ=(1-\sqrt5)/2$.
+For exterior fold $g$ between sectors $\alpha,\beta$, the same variable
+$y=\sin\alpha\sin\beta\cos g$ works at both ends of an edge.
+Across that ray, the entry of four times the link Gram matrix is
+$c_\alpha c_\beta-4y$, where $c_\alpha=2\cos\alpha$.
+Interval exclusion or an exact algebraic certificate decides each case.
+A flat certificate excludes strict folding by the spherical Cauchy
+comparison. Strict links give the normal fan, and positive lengths
+integrate on it. All certificates were replayed. The five types at
+$d=11$ have $(p,u)=(1,0)$. At $d=10$ the rows $(2,0),(1,1),(0,2)$
+give $48,5,40$. A separate check matched every canonical map to
+the old list in both completed runs.
+
+\head{Computation}
+With 32 workers, the growth stage took $4.61$ seconds for $d=11$
+and $154.04$ seconds for $d=10$. A serial replay of $d=11$
+visited the same number of states and returned the same positive
+maps. At $d=9$ the time limit was $300$ seconds. Counts per root
+vary greatly, so the fraction of completed roots gives no reliable
+estimate of time remaining.
+
+\head{Scope of the independent proof}
+Adding the previous counts gives
+\[
+  \underbrace{5\,216}_{d=0}
+ +\underbrace{50}_{d>0,\ R\text{ absent}}
+ +\underbrace{0+103}_{R,\ d=1,2}
+ +\underbrace{93+5+159}_{R,\ d=10,11,12}
+ =\boxed{5\,626}.
+\]
+The still open strata with rectangles, $3\le d\le9$, account for
+$576$ entries of the old catalogue. This figure is a comparison
+target. It supplies no upper bound.
+
+\pg{Rigidity when the pentagons keep their shapes}
+\noindent
+Fix the edge directions of a convex realization $X$ containing $R$ and $Z$.
+A \emph{proper contraction} is a nonnegative solution of the face
+equations with some edge zero, giving a three-dimensional limit
+on the same alphabet. A parent may lose all faces of any kind.
+A map is \emph{terminal} if no such contraction exists.
+
+Write $l_e$ for the lengths of $X$.
+Let $C$ consist of all nonnegative solutions of the face closure equations
+with each pentagon restricted to a homothetic copy of itself,
+possibly a point. Different pentagons may use different factors.
+Equivalently, writing the new lengths as $l_e\alpha_e$, impose equality
+of the $\alpha$'s on each $T$ or $P$, on opposite edges of each $A$ or
+$R$, and on the legs of each $Z$. Each $Z$ also gives
+\[
+  L\alpha_L=s\alpha_s+a\alpha_a,
+   \qquad L=s+a,
+\]
+where $L,s,a$ are its original long base, short base and leg lengths.
+
+\head{Theorem}
+If $X$ is terminal then $\dim C=1$, except for the sum of two
+noncoplanar equilateral triangles with parallel bases, whose two
+parallelogram faces are rectangles. This exception has a single
+angle-labelled map, with faces $R^2T^2Z^2$, and $\dim C=2$.
+
+
+\begin{proof}
+Integrate the closed edge vectors on the sphere. On each original
+vertex cone the new vertex defines a linear support function.
+These pieces agree on walls and their bends are the nonnegative
+edge lengths, so the function is convex. Addition in $C$ thus gives
+Minkowski addition up to translation. The new fan coarsens the old
+one, so each exposed face is the image of the old face with that
+normal. Area faces can change word only by $Z\to T$. Every relative
+boundary point loses an edge, hence by terminality its body is flat.
+A plane polygon is itself the image of a facet at a plane normal.
+
+Suppose $\dim C\ge2$. Every extreme ray gives a segment, $T$ or $P$.
+Indeed $A$ and $R$ split into two segments and $Z$ into an equilateral
+triangle and a base-parallel segment. The fans of these summands
+coarsen the fan of the sum, so their lengths pull back to the old fan.
+Every original pentagon maps to a point in these three cases, hence
+also in both summands. This puts both summands in $C$ and rules out
+extremality. At least one ray gives a polygon because a sum of segments
+has centrally symmetric facets and cannot have a $Z$.
+
+Intersect $C$ with $\sum_e l_e\alpha_e=1$. If the slice has dimension
+at least two, take a vertex giving a polygon. The midpoint of each
+incident edge lies in the boundary of the slice. Its body is flat,
+so each neighbor lies in the plane of that polygon up to translation.
+The neighbors span the slice affinely with the vertex, since incident
+edges generate its tangent cone. Linearity would make $X$ flat.
+
+The slice is a segment, so $X$ is a positive sum of its two endpoint
+bodies. A segment summand gives a flat body or a prism with triangular or pentagonal bases, impossible. Two edges give at most a parallelogram. A $Z$ must therefore be a
+triangle plus a segment parallel to one of its sides. In particular both
+polygons have a side along the intersection direction of their planes.
+A pentagon would then acquire a segment at one of its two normals,
+giving at least six sides since it has no opposite edge directions.
+
+Only two triangles remain. Each gives a $Z$ at one normal and a $T$ at
+the opposite normal. Write $x$ for the common unit base direction and
+$y_1,y_2$ for the unit perpendicular directions towards the apices.
+An exposed pair of nonparallel edges must use two left legs or two
+right legs, since a supporting functional must have the same sign on
+$x$ in both planes. Each pairing occurs by taking the corresponding
+planar supporting functionals, rescaling to agree on $x$, and extending
+linearly. Hence there are two parallelograms. The dot products of their
+unit edge vectors directed towards the apices both equal
+$(1+3y_1\cdot y_2)/4$. As a rectangle is present both are rectangles.
+This fixes the relative angle and the incidence pattern. The two
+triangle sizes vary independently, and all other lengths are forced by
+these two through the rectangles and $Z$'s. A boundary value makes one
+triangle disappear and leaves a flat body. There are no pentagons,
+so $C$ already includes all contractions.
+\end{proof}
+
+\pg{A rank test that works before a map is closed}
+\noindent
+\textbf{Corollary.} Consider any proper patch with at least one boundary
+edge, in a search for a terminal type with both $R$ and $Z$.
+Apart from the two-triangle exception, the following integer matrix
+must have independent columns.
+\begin{enumerate}
+\item Identify the three lengths of each $T$, opposite lengths of
+each $A$ or $R$, and the legs of each $Z$.
+\item Freeze every resulting class meeting the boundary or a pentagon.
+Use one column per remaining class.
+\item For each $Z$ enter one row
+$\delta L-\delta s-\delta a=0$.
+Add coefficients in the same column and omit frozen terms.
+\end{enumerate}
+Indeed, extend a kernel vector by zero outside the patch. Both signs
+of a small perturbation preserve positivity and keep every pentagon
+unchanged. A boundary edge stays fixed, so a nonzero variation would
+be independent of scaling. This contradicts the theorem. The same
+proof works on a complete map with a pentagon. With no pentagons on
+a complete map, one must allow the scaling vector itself.
+
+\head{A local bound}
+Take any set $J$ of the free columns and the set $S$ of rows touching
+them. Orient all faces coherently. Let $b_z$ be the oriented unit
+vector along the long base of $z$. Then
+\[
+ \boxed{\quad |J|+\dim\operatorname{span}\{b_z:z\in S\}\ \le\ |S|.\quad}
+\]
+For arbitrary increments in $J$, the only possibly unclosed face
+vectors are $b_z(\delta L_z-\delta s_z-\delta a_z)$. They sum to zero
+because every varied edge occurs twice with opposite orientations.
+The three coordinate rows of the matrix of the $b_z$ are thus left
+relations. Independent columns give the asserted bound.
+In particular, any nonempty $J$ needs at least $|J|+1$ incident
+trapezoids. One free class meeting exactly two forces parallel bases.
+
+\head{How much does the test see?}
+On the completed and sampled searches of p.~1, the following counts
+are computed before using the geometric verdicts. The last column
+uses those verdicts to count actual types among the retained maps.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$d$ & Positive & Cannot be terminal & Retained & Strict among retained\\
+\midrule
+12 &470&428&42&1\\
+11 &27&15&12&1\\
+10 &761&549&212&16\\
+$9^*$ &188&79&109&19\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $d=10$ only five of those sixteen are terminal. The rank test
+is necessary. It leaves room for contractions that change pentagon
+shapes. During a census of all bodies, discarding reducible types
+requires a separate proof that inverse operations recover them.
+
+\head{How early can it apply?}
+In $346$ of the $833$ recorded types with $R,Z$ and $d\ge3$, at most
+six faces suffice to prove reducibility. The smallest such witnesses
+have $3,4,5,6$ faces in $5,43,178,120$ cases respectively. To check this,
+try unions of the faces incident to each varied length class. Every
+variation needs all these faces. The bound concerns the size of a
+witness, independent of when a particular search finds it.
+
+\head{The one exceptional type}
+The diagram shows the Minkowski sum in the proof. Both triangles
+have a horizontal base. The two unit vectors along their respective altitudes,
+each directed from the base to the apex, have dot product $-1/3$.
+\begin{center}
+\begin{tikzpicture}[scale=.97,line join=round,thick,draw=ink,font=\small]
+\filldraw[fill=teal!19] (0,0)--(2.2,0)--(1.533,1.905)--cycle;
+\node at (1.23,.59) {$T_1$};
+\node at (2.61,.84) {$+$};
+\filldraw[fill=orange!24] (3,0)--(4.76,0)--(4.767,.762)--cycle;
+\node at (4.19,.25) {$T_2$};
+\node at (5.26,.84) {$=$};
+\begin{scope}[shift={(5.85,0)}]
+\coordinate (A) at (0,0); \coordinate(B) at (3.96,0);
+\coordinate(C) at (1.533,1.905); \coordinate(D) at (3.293,1.905);
+\coordinate(E) at (1.767,.762); \coordinate(F) at (3.967,.762);
+\coordinate(G) at (3.30,2.667);
+\filldraw[fill=orange!24] (A)--(B)--(F)--(E)--cycle;
+\filldraw[fill=teal!19] (E)--(F)--(G)--cycle;
+\filldraw[fill=blue!9] (A)--(C)--(G)--(E)--cycle;
+\draw[thin,dashed,ink!65] (C)--(D)--(G) (D)--(B);
+\node at (2.23,.36) {$Z$}; \node at (1.5,1.22) {$R$};
+\node at (2.87,1.45) {$T$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\pg{An exact terminality test for a realizable map}
+\noindent
+Here we allow each pentagon to change shape. We ask whether
+\emph{any} proper contraction exists. The argument needs no list of
+parents and avoids searching through subsets of edges.
+
+\head{Minimal zero sets}
+Give each edge a bit for positive length. Identify the bits on a
+triangle, on a pentagon, on each opposite pair of $R$ or $A$, and on
+the two legs of $Z$. A pentagon cannot collapse to a segment, as it
+has no opposite directions. A partial collapse leaving area would
+combine two $72^\circ$ exterior turns to give a forbidden
+$36^\circ$ corner. Combining three turns is impossible.
+The remaining conditions are
+\[
+           b_L=b_s\lor b_a\qquad\text{on each } Z.
+\]
+Draw arrows $L\to s$ and $L\to a$ between the classes. Merge every
+strongly connected component. Whenever $s$ and $a$ are identified,
+merge $L$ with them. Repeat to stability and discard loops.
+
+\smallskip
+\noindent
+\textbf{Lemma.} The inclusion-minimal nonempty binary zero sets are
+exactly the individual sink classes of this directed acyclic graph.
+\begin{proof}
+Each merger is forced. A zero propagates along arrows, so every
+nonempty zero set contains a sink. Conversely turn off just one sink.
+Every long base in it has both inputs in it. No other long base can
+have both inputs there, by the last merger rule.
+\end{proof}
+
+\head{One linear feasibility loop per sink}
+Turn off the sink and propagate the bit consequences. Seek strictly
+positive lengths on \emph{all} remaining edges, zero elsewhere, subject
+to face closure. On failure take a separating row for the system
+$Mx=0$, $x>0$. Thus $yM\ge0$ and some entries are positive.
+Since $(yM)x=0$, those entries must vanish in every nonnegative
+solution. Turn off their entire bit classes and repeat. Each failure
+deletes at least one variable. A success gives the largest possible
+support for that sink.
+
+The test uses exact rational arithmetic. For
+$t=(\sqrt5-1)/2$, expand each length in the basis $1,t$ and use
+$t^2=1-t$. Any feasible real support has a solution over
+$\mathbb Q(t)$ by approximation in the kernel with the zeros fixed.
+Multiply by $(1+t)^N$ for large $N$. All positive coordinates grow
+while their conjugates tend to zero. Hence both rational coefficients
+of each surviving length become positive simultaneously. A forced zero
+coefficient therefore excludes that edge in every feasible support.
+
+\head{Decision}
+Count faces with at least three surviving sides. A planar limit has at
+most two area faces, while a three-dimensional one has at least four.
+The count can only decrease on smaller supports. Thus a proper parent
+exists exactly when some sink gives at least four. All steps after
+the graph reduction require at most a linear number of exact linear
+programs per sink.
+
+\head{Check on the recorded maps}
+Of the $833$ inputs with $R,Z$ and $d\ge3$, the test gives $761$
+proper contractions and $72$ terminal maps. The signed rank test
+alone detects $463$ of the reducible maps. Of the $72$, six already
+have one bit class, $62$ reach it in one merger round and one
+needs two rounds. The two-triangle sum gives only flat limits.
+
+The two remaining maps (roots $46$ and $58$) have the same obstruction.
+Their only nonconstant bit pattern kills a shared short length $s$.
+Two pairs of trapezoids give $a+b=s+e$ and $a+c=s+e$,
+hence $b=c$. In root $58$ one first equates two leg lengths $e,f$
+using a pentagon $(e,f,f,f,e)$. Subtracting the equal-sided solution
+of length $f$ gives $(e-f)$ times a nonzero sum of two unit vectors.
+In both maps a pentagon now reads $(b,a,b,e,e)$. Project its closure
+onto the $a$ direction and put $\phi=(1+\sqrt5)/2$. This gives
+\[
+ a+b/\phi=\phi e,\qquad
+ s=a+b-e=a/\phi^2+b/\phi>0.
+\]
+Thus neither proposed zero set is metrically possible.
+\end{document}

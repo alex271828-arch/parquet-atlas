@@ -1,0 +1,167 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=.86in]{geometry}
+\usepackage{amssymb,booktabs,microtype,graphicx}
+\newcommand{\C}[1]{C_{#1}}
+\newcommand{\R}{\mathbb R}
+\setlength\parindent{0pt}\setlength\parskip{4pt}
+\title{The octagon pass for convex parquet polyhedra}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+Write $C_n=n^n$ and $\alpha_n=\pi-2\pi/n$. Mark a maximal face of type
+$C_8$. Following pass 10 the admissible face words are
+$C_3,C_4,C_5,C_6,C_8$, $Z=(3,3,6,6)$ and $A=(3,6,3,6)$.
+The marked octagon is any convex equiangular octagon. Vertex defects are
+positive. A type records the entire face incidence map and the angle at
+every face corner, up to reflection. No mark is retained in the count.
+
+\section*{Result}
+There are \textbf{117 types outside the four standard families}, or
+\textbf{121 including their four members}. The latter are the octagonal
+prism, octagonal antiprism, and singly or doubly clipped square antiprism.
+Of the 117, exactly 7 have only equiangular faces, 99 have $Z$ as their
+only mixed word, 3 have $A$ as their only mixed word, and 8 have both.
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+Degrees on marked octagon & Exact belts & Belts with & Types with such\\
+ & & nonfamily closures & a marking\\\midrule
+All three & 12 & 9 & 107\\
+Three and four & 32 & 9 & 48\\
+All four & 9 & 2 & 4\\\bottomrule
+\end{tabular}
+\end{center}
+A type can occur in several rows. In order of the number of octagons
+$1,\ldots,6$ the numbers of unmarked nonfamily types are
+$29,15,2,10,24,37$. The seven regular-faced controls are the truncated
+cube, truncated cuboctahedron, and J4, J19, J23, J66 and J67.
+
+Two constructions account for 107 of the 117. There are 80 types obtained
+from the cube by compatible truncations, edge bevels, and square cupola
+operations, and 59 with the removable cut square cupola of layer 43.1.
+Exactly 32 occur in both. All ten remaining maps are listed separately
+by canonical identifier in the count certificate. Every record in the
+map catalogue gives every facet as its vertex cycle and parallel list of
+angle labels.
+\begin{center}\small
+\begin{tabular}{lrrrrrrrrrr}\toprule
+Belt &19&25&26&27&28&29&30&31&32&33\\
+Nonfamily types&2&9&12&16&14&10&6&9&8&4\\\midrule
+Belt &35&36&37&38&39&40&41&43&45&46\\
+Nonfamily types&8&25&20&12&12&7&2&62&2&2\\\bottomrule
+\end{tabular}
+\end{center}
+These are all the belts with nonfamily closures. Belt numbers follow
+the machine-readable table: the 44 belts with a trivalent corner first,
+then the nine all-quadrivalent belts in lexicographic order of their
+canonical fan strings.
+
+\newpage
+\section*{Angular and anchored enumeration}
+The exterior fan at an octagonal corner has angle sum strictly between
+$135^\circ$ and $225^\circ$. Thus it has two or three sectors. A degree-five
+corner would already require four exterior sectors of at least $60^\circ$.
+At consecutive vertices the two labels belonging to the same basal panel
+are either equal or $3,6$ in either order. Enumerating cyclic strings of
+eight such fans gives $161\,580$ rings modulo the dihedral group.
+Intersecting the two strict spherical fold domains on each edge leaves
+69. At a trivalent corner the spherical cosine law gives the initial
+dihedral; propagate around the octagon and demand its exact return.
+This leaves 44 of the 60 anchored rings. All nine remaining rings
+pass cyclic angular matching.
+
+For the anchored rings enumerate entire edge and corner face words with
+their marked incidences. Check the upper vertex links, identify the
+symmetries of the marked ring, and retain 614 assignments. During
+continuation, a finite menu at one exposed edge is enough: in a closed
+body that edge has a second facet. At either endpoint with at most two
+missing sectors, calculate each possible last ray in its spherical link
+and match the two endpoints. Extend by a whole rotated face word, merging
+all forced equal rays and equal facet normals. A strict supporting-plane
+obstruction or exhausting the menu rejects a state. Completed maps in the
+direct branch pass a common positive edge-length test, cycle closure and
+strict facet support in exact algebraic coordinates. On a $Z$ or $A$ the
+small acute-corner triangles can be removed to leave an equiangular
+hexagon, giving the parquet dissection. All starting side lengths remain
+free.
+
+Two reductions shorten this walk. If some $Z$ must have a trivalent corner
+and its remaining corner degrees are at most four, its complete catalogue
+is already available as a lemma. Restricting those maps to the pass-8 words
+and requiring an octagon recovers 99 nonfamily types. The auxiliary
+catalogue only discharges the indicated rooted branches. If an edge
+shared by two octagons has a genuine triangular facet at each endpoint,
+bevel the edge shallowly. Those endpoint stars are
+trivalent since $135+135+60=330$ degrees. On each incident octagon
+translate the old common edge a small equal distance inward. The
+triangle tips become $Z$'s and the bevel is rectangular, since the
+two new endpoints at either end have the same projection along the old
+edge. Each of these $Z$'s has a trivalent corner and all its corners
+have degree at most four. Apply the previous reduction and undo every
+compatible rectangle in the catalogue. Four additional candidates are
+verified by exact cube constructions.
+
+Both edge orders give the same direct terminals, with just one free rim,
+43.1. The union of the 99 auxiliary types, the 80 cube constructions,
+the positive direct terminals, the uniform three-triangle belt, the
+cut-cupola attachments and the four-dimer belt is formed by canonical comparison of whole maps.
+In that order these sources contribute $99+8+4+2+2+2=117$.
+\newpage
+\section*{Continuing the all-quadrivalent belts}
+In the uniform belt every outside fan is $(3,3,3)$. The other eight
+are cyclic strings of $M=(3,4,3)$ and the two-corner block
+$D=(3,3,4)(4,3,3)$. The strict transfer around the eight corners
+has a one-parameter solution in each case. In each of the seven rings
+containing $M$, use the smaller basal dihedral at an $M$.
+The adjoining basal face must be triangular. The opposite end either
+pins the fold by a pentagonal apex or forces the fold to its symmetric
+value. Testing both parities and all panel words at the resulting three
+pins allows just two indexed first layers across the seven rings;
+neither completes.
+
+In the uniform $(3,3,3)$ ring the basal cosine alternates between two
+values $x,y$. Write $c_n=\cos\alpha_n$, $s_n=\sin\alpha_n$ and
+$u=(1-c_8)/2-s_8s_3x$, with $v$ defined from $y$ likewise.
+The rising fold cosines are $(1-4u)/3,(1-4v)/3$.
+The four-ray Gram determinant at the base has its six off-diagonal
+entries $(1/2,1/2-v,c_8,1/2,1/2-u,1/2)$. For a single missing
+outer sector impose its angle directly. For a pair use, at both ends
+of the middle edge, the four-ray determinant with entries
+$(1/2,z,c_b,t,k,c_a)$, where $(a,b)$ is the missing ordered pair,
+$k$ is the shared fold variable, and $(z,t)=(1-2u^2,1/2-u)$ for a
+basal triangle or $(-u,-1/2)$ for a basal $Z$. The opposite end uses
+$v$. Taking resultants and field norms and restoring the strict spherical
+branch yields 122 physical root isolants before the end tests, 19 after.
+Of these, 14 asymmetric roots with no outer $6$ fail the growing rim test.
+Two others can supply at most four required $6$ labels at eight corners.
+At two more every basal panel of one parity must be a $Z$ with trivalent
+far corners and quadrivalent basal corners, and the auxiliary catalogue
+contains no such marking. The remaining fold is
+$-\tan(\pi/16)/\sqrt3$, with all corner faces triangles and all basal
+panels of the same kind.
+
+With triangular basal panels there are three positive closures, including
+the standard octagonal antiprism. With trapezoidal basal panels the
+sixteen directed rim edges are horizontal and turn consistently through
+$22.5^\circ$. Any positive closed circuit of these directions bounds a
+convex $C_{16}$ section. The upper side is either a single excluded
+$C_{16}$ or, after excision, a cap with an exterior fan of angle sum
+strictly between $157.5^\circ$ and $180^\circ$ at each station.
+Only $(3,5)$ fits. This was excluded in pass 16, including for such a
+planar section. Thus this branch gives no types.
+
+\input{parquet_c8_dimer_summary.tex}
+\newpage
+\section*{The removable cupola}
+\input{parquet_c8_cut_cupola.tex}
+\newpage
+\section*{Exact representatives of the two four-dimer closures}
+\input{parquet_c8_dimer_witnesses.tex}
+
+The file \texttt{parquet-pass-8-maps.jsonl.gz} has one line per unmarked
+type, including the four standard members. Each line records the cyclic
+vertex indices and angle labels of every maximal facet, and identifies
+every octagonal marking. The accompanying \texttt{parquet-pass-8.json}
+indexes the types by all 53 belts. The reconciliation compares the full
+canonical angle-labelled maps whenever two sources supply the same key.
+\end{document}

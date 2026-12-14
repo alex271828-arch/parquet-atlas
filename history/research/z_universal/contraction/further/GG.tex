@@ -1,0 +1,183 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.88in]{geometry}
+\usepackage{amssymb}
+\newtheorem{lemma}{Lemma}
+\title{The five triangles at the exceptional vertex}
+\date{}
+\begin{document}
+\ifdefined\startpage\setcounter{page}{\startpage}\fi
+\raggedbottom
+\maketitle
+Suppose $U=33333$ is the only exceptional vertex. Use the
+ordinary stars except $556$, including $H=5633$.
+We use the preceding results that a $5|3$ fold below $y$ can
+occur only on a triangle with apex $U$, and that both endpoints
+of its base have type $G$. No trapezoid touches $U$.
+All $5|3$ folds exceed $8.12$. In a $G$ both mixed folds are below
+$64$, and $6|5<64$ at $H$, by the trapezoid exclusion.
+
+\section*{A property of the link at $U$}
+Write
+\[
+ Z_3(a)=1/4-3\cos a/4,\qquad
+ K(a,b')=1/8-3(\cos a+\cos b'+\cos a\cos b')/8+
+ 3\sin a\sin b'/4.
+\]
+For two consecutive spoke folds $a,b'$ at $U$, $K(a,b')=Z_3(c)$
+where $c$ is the unique spoke adjacent to neither.
+Three consecutive folds cannot all be $\le X$ with one strict.
+Indeed the dot product across four acute sectors of successive
+folds $a,b',c$ is
+\[
+ (1+\cos c)K(a,b')/2-\cos c\,Z_3(a)+\sin c\,K_2(a,b'),
+\]
+where the subscript denotes differentiation with angles in radians.
+This follows by the three-sector continuation formula, or by
+extending the chain one more side of $60$. Its required value
+is $1/2$, attained at $X,X,X$.
+It increases strictly in each variable on $(0,X]^3$.
+For the middle variable use $K_2,K_{22}>0$, the latter since
+$2\tan(X/2)\tan X<1$. For the last variable the derivative is
+\[
+ \sin c\,[Z_3(a)-K(a,b')/2]+\cos c\,K_2(a,b').
+\]
+The bracket is at least
+$-3[(1+\cos a)(1-\cos b')+2\sin a\sin b']/16$,
+so positivity follows from $X<45$.
+Reversing the chain treats the first variable.
+
+\section*{The two possible words}
+Suppose a triangle on a pentagon has base fold $m<y$.
+Take $m$ least among these. Its two neighbors around $U$ are
+triangles by the $G$ links and trapezoid exclusion.
+Their bases meet nonpentagons. Neither of the two remaining
+sectors can be a parallelogram. To see this, let $A$ be such a
+parallelogram, next to one of those triangles. At the far end of
+their common spoke the triangle has two nonpentagonal neighbors,
+one obtuse. Thus the star is $H$ and the next side of $A$ is on a
+pentagon at fold $t>Y$. The other obtuse end of $A$ must be $C$.
+Indeed $B,H$ would force both sides at the acute corner opposite
+$U$ onto pentagons at folds $t$ and at least $Y$, contradicting $D$.
+Hence at that acute corner the fold on the side off the pentagon
+is below $x$, by $C,E,G$ at input $t>Y$.
+At the other obtuse end the $C$ link thus gives the spoke above $X$.
+Its neighbor is acute at both ends of the spoke, hence a triangle,
+and has base on a pentagon at a fold below $y$ by $C$. This contradicts
+the exclusion of $C$ at such an endpoint.
+
+Record $P$ for a triangular sector at $U$ whose base meets a
+pentagon and $N$ otherwise. The chosen triangle is flanked by
+$N$ on each side. Two consecutive $N$ sectors have a common
+spoke whose far end must be $G$ with that spoke in the middle,
+so its fold is below $X$. The strict bound follows from
+$J(a,e)<1/2+z(\min(a,e))\le 1/2+z(Y)=\cos108$
+for the two pentagon folds of $G$.
+Thus $PNNNN$ would give three consecutive folds below $X$.
+Up to reflection the possibilities are $PNPPN$ and $PNPNN$.
+
+\section*{The word $PNPNN$}
+Write the five rim labels as
+$P(m),N(c),P(a),N(c'),N(c'')$ with base folds in parentheses.
+Write the spoke folds between consecutive letters as $q,p,w,s_0,r$,
+starting between the first and second.
+At the $q$ end the $G$ folds in order are $(m,q,c,j,e)$,
+starting at the pentagon. In particular $e>Y$, $j<x$, and $c<x$.
+Indeed $h(e,j)<1/2+z(e)$ and $e>Y$ force $j<x$ by the reference
+$C$ transfer. Then
+$K(c,j)=z(m)<z(y)=K(x,0)$ implies $c<x$, by increase in
+each variable for $c<X,j<x$.
+
+The far end of $p$ has type $G$ too. An $H$ would give
+$3|6=c<x$, hence $a<y$ and the already excluded $H$.
+Its folds therefore read $(a,p,c,k,e')$.
+Since $m\le a$ we have $q\ge p$. To see this, cut off the two
+acute sectors spanning the common middle crease $c$ at both links.
+The same angles are added to $q,j$ or to $p,k$.
+Adjacent transfer in the remaining quadrilateral gives the claim.
+At $U$ this gives $w\ge r$. In fact split along the diagonal across
+the three sectors with folds $q,p$. The two contributions on the
+remaining side of the diagonal are equal. On the three-sector side
+the angle at the $w$ end faces the shorter diagonal of cosine
+$Z_3(q)$, so is smaller or equal. The notation here refers to the
+two subdiagonals, of cosines $Z_3(p),Z_3(q)$.
+
+If $w\le X$, then $r\le X$ as well and these, together
+with $s_0<X$, give three consecutive small spokes.
+Thus $w>X$. Its far end has type $G$ or $H$.
+The upper bound $h(a,w)\le1/2+z(a)$ gives $a<y$ by the
+reference $C$ transfer. Consequently both endpoints at $P(a)$
+are $G$ as well. We have $k<x$ and $e'>Y$.
+
+\section*{The face across the intervening base}
+Let $J$ be the face across the base of fold $c$.
+Its ends are acute and the adjacent folds $j,k<x$ are on
+nonpentagons, say $L,L'$ respectively. The face $J$ is a triangle.
+Otherwise it presents a long base. If its short base meets a
+pentagon, the two upper stars must be $H$ since $j,k<x$.
+The pentagon then has two mixed neighbors below $y$ by transfer,
+impossible. If its short base meets a nonpentagon, both upper
+ends are $C$. The face on that short base is a triangle or
+presents a long base, and both its other sides lead to pentagons
+at equal folds, necessarily at least $Y$. Thus the legs of $J$
+have fold at least $X$, again impossible.
+
+At the third corner of $J$ the two folds $j,k<x$ force $G$.
+An $H$ is impossible because $3|6\le x$ would force $3|3>30$.
+Relabel the two sides, now without requiring $m\le a$, so that
+$L$ borders the new pentagon at this corner. Its $G$ list is
+$(f,j,k,g,z_0)$. The new pentagon is distinct from both rim
+pentagons. Indeed it meets $L,L'$ at a vertex outside their respective
+edges on the rim pentagons, and two convex faces intersect in a
+single face. Thus $z_0\ge y$, since a smaller value requires one
+of the two rim pentagons at $U$.
+
+The face $L$ has two acute ends on $J$ and its two other incident sides
+are on pentagons at folds $e,f$. If $L$ presents a long base, its
+upper corners are both $H$ since $e>Y$ and their common short base
+has fold below $X$. Hence $e=f$. But these equal folds followed by
+$j$ determine identical $G$ links and would give $z_0=m<y$.
+Thus $L$ is triangular with $f=D(e)$ by the opposite vertex.
+
+For $L'$ there are two possibilities.
+\begin{enumerate}
+\item If it presents a long base, the leg on a pentagon at $e'>Y$
+gives $H$ at the upper end. The other leg is off a pentagon there,
+with upper type $C$. Hence $g=R(e')$, the increasing composition
+of these two decreasing transfers from the trapezoid proof.
+\item If it is triangular, its third corner has a mixed fold
+$e'>Y$ and a nonpentagonal crease $g$. It must be $G$.
+A $C$ gives a second fold below $y$ on the same rim pentagon,
+an $H$ cannot have this $5|3$ fold, and $E$ would force a $5|5$
+edge with fold below $54$. Its opposite endpoint would be $E$
+as well, repeating $e'$ on this pentagon and forcing two mixed
+folds above $Y$ to meet. The remaining mixed fold at this $G$
+must be at least $y$.
+\end{enumerate}
+
+\section*{Interval check}
+The check in \texttt{GG\_check.py} now has two variables $j,k$
+in $[0,22]$. At each step two consecutive folds determine a link
+by splitting along the diagonal spanning the three sectors.
+For precision, let $\mathcal L_{PQR}(x_1,x_2)$ give the first,
+fourth and fifth folds of the list $(u_1,x_1,x_2,u_4,u_5)$
+at a link with successive sides $P,60,60,Q,R$, beginning with
+$u_1$ between $R,P$. Use the following order.
+\[
+\begin{aligned}
+ (f,g,z_0)&=\mathcal L_{60,60,108}(j,k),\qquad e=D(f),\\
+ (m,c,q)&=\mathcal L_{108,60,60}(e,j),\\
+ (e',p,a)&=\mathcal L_{60,60,108}(k,c),\\
+ (r,w,s_0)&=\mathcal L_{60,60,60}(q,p).
+\end{aligned}
+\]
+All quantities in the code are cosines. We use $20<f<Y$ by
+$e<64$ and $30.9<q,p<61$ by
+$8.12<m,a<y$ and the three-sector bounds. In particular
+$h(t,61)>1/2+z(t)$ at $t=8.12,16$.
+If $g<R(e')$ is certified, the triangle alternative for $L'$
+requires the $G$ link of input $e',g$ with first fold at least
+$y$. Finally test $s_0<X$ and
+$-1/2<h(m,r)<1/2+z(m)$ and the corresponding bounds on $h(a,w)$.
+Quadrisection of the initial square gives $24\,760$ terminal boxes
+and none left undecided.
+\end{document}

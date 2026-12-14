@@ -1,0 +1,43 @@
+\begin{center}
+\begin{tikzpicture}[scale=.96,line join=round,every node/.style={font=\small}]
+\foreach \i in {1,2,3}{
+\begin{scope}[xshift=5cm*\i]
+\coordinate (A) at (-1.35,-1.02);
+\coordinate (B) at (1.35,-1.02);
+\coordinate (J) at (-1.35,1.02);
+\coordinate (K) at (1.35,1.02);
+\ifnum\i=1
+  \coordinate(U) at (0,0);\coordinate(V) at (0,0);
+  \node[above=3pt] at (U) {$U$};
+  \node at (0,-1.86) {tip $3333$};
+\else
+  \ifnum\i=2
+    \coordinate(U) at (0,-.42);\coordinate(V) at (0,.42);
+    \node[left=1pt] at (U) {$U$};\node[left=1pt] at (V) {$V$};
+    \node at (0,-1.86) {tip $366$};
+  \else
+    \coordinate(U) at (-.60,0);\coordinate(V) at (.60,0);
+    \node[left=1pt] at (U) {$U$};\node[right=1pt] at (V) {$V$};
+    \node at (0,-1.86) {upper pair $366,366$};
+  \fi
+  \draw[very thick,WARM] (U)--(V);
+  \fill[WARM] (V) circle (1.9pt);
+\fi
+\draw[INK,very thick] (A)--node[below]{$m_0$}(B) (J)--node[above]{$m_0$}(K);
+\draw[thick] (A)--node[left]{$h$}(J) (B)--node[right]{$h$}(K);
+\ifnum\i=3
+  \draw[TEAL,thick] (A)--(U)--(J) (B)--(V)--(K);
+\else
+  \draw[TEAL,thick] (A)--(U)--(B) (J)--(V)--(K);
+\fi
+\fill[WARM] (U) circle (1.9pt);
+\foreach \pt/\lab/\dir in {A/A/below,B/B/below,J/J/above,K/J'/above}
+  \fill[INK] (\pt) circle (1.5pt) node[\dir=1pt] {$\lab$};
+\end{scope}}
+\end{tikzpicture}
+
+\small The three patches after forcing the second pentagon.
+Each {\color{TEAL}teal} edge has fold $\alpha$.
+The {\color{WARM}red} segment, when present, has fold $\beta$.
+The drawings show incidences only.
+\end{center}

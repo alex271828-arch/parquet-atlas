@@ -1,0 +1,110 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\title{Deciding strict convex realizability of a marked five-face sphere}
+\author{}
+\date{}
+\newtheorem{proposition}{Proposition}
+\begin{document}
+\maketitle
+A finite input consists of the cyclic vertices, face type and cyclic corner
+angles of each face. The types are the equiangular triangle, rectangle,
+alternating $60^\circ,120^\circ$ parallelogram, $60^\circ,60^\circ,
+120^\circ,120^\circ$ trapezoid and equiangular pentagon. All side lengths
+are positive and a priori variable. The incidence checks require two faces
+per edge, proper intersections of faces, a cyclic link at every vertex,
+connectedness and Euler characteristic two. In particular the verified
+closed surface is a sphere. An input obtained by reversing the cyclic
+order of some face boundaries describes the same data.
+
+\begin{proposition}
+Strict realizability is decidable over the real closed field of algebraic real
+numbers by a formula using vertex coordinates, edge lengths and face normals.
+\end{proposition}
+\begin{proof}
+Use vectors $x_v,n_F\in\mathbb R^3$ and positive scalars $l_{uv}$. Require
+$l_{uv}^2=\|x_u-x_v\|^2$ on each edge. A corner $(u,v,w)$ of angle
+$\alpha$ imposes
+\[
+ (x_u-x_v)\cdot(x_w-x_v)=l_{uv}l_{vw}\cos\alpha.
+\]
+For each $F$ choose a vertex $a$ on it and impose
+$n_F\cdot(x_v-x_a)=0$ for $v\in F$ and $n_F\cdot(x_v-x_a)<0$
+for all remaining vertices. Orient all face boundaries consistently starting
+at the first face. For each directed side $ab$ and every other on-facet vertex
+$c$, require $n_F\cdot((x_b-x_a)\times(x_c-x_a))>0$. These inequalities
+impose strict convexity in the supplied cyclic order even before checking
+the rest of the hull. The coefficients are real algebraic.
+A realization can be translated, scaled and, if necessary, reflected to
+put the first face at height zero with its supporting normal $(0,0,1)$,
+its first edge on the positive $x$-axis with length one, and its third
+vertex in the half-plane $y>0$.
+
+For the converse take the convex hull of the $x_v$. Every supplied face
+lies in a supporting plane and has dimension two, by the lengths and
+prescribed angles. Its incident vertices make an exposed facet, and no
+other input vertex lies on that facet. The other supporting facet across
+each edge cuts its supporting plane in a line containing that edge's
+two vertices and no other vertices of the first facet, by the proper
+intersection check. Consequently every supplied side is an exposed edge
+of the facet polygon. Distinct input vertices have distinct coordinates:
+equality would force the same set of incident facets by strict support,
+whereas two distinct vertices cannot belong to the same three facets of
+a proper map. The two incident input edges at each corner therefore trace
+the actual polygon boundary in the supplied cyclic order. At an edge the
+two supplied facets exhaust its two sides in the hull. The dual graph of
+a convex polytope is connected, so the face list exhausts its boundary.
+\end{proof}
+
+\paragraph{Fast route through matched vertex links.}
+At a vertex the outgoing unit edge rays form a strictly convex spherical
+polygon. Its side lengths are the face angles. The angle at each spherical
+corner is the interior dihedral at that edge; it is shared with the opposite
+endpoint. The sides are at least $60^\circ$, so every strictly convex star
+has degree three, four or five. The strict polygon inequalities and positive
+angle deficit are necessary. In degrees four and five the consecutive
+and two-step ray inner products comprise the entire Gram matrix.
+The rank-three Schur complements, a positive basis minor, and positive
+oriented minors of a consecutive pair with every other ray express
+a strict convex link. Reversing a cyclic star changes its frame
+orientation, preserving its admissible dihedrals. Algebraic
+trilateration of forced stars and matching opposite chords in a
+four-star give necessary equations. A symmetry-restricted negative hinge
+answer is rechecked without the symmetry restriction.
+
+The existence of positive lengths is a separate linear problem over
+$\mathbb{Q}(\sqrt{5})$. For fixed strict links and any one such vector,
+orient the sphere's face boundaries consistently. Starting with one
+placed oriented face, carry its frame to a neighbor across edge with
+unit tangent $t$ using the rotation through $\pi-\delta$ about $t$,
+where $\delta$ is the common interior dihedral. Transport around the
+faces of a vertex returns to its original frame because that oriented
+vertex link closes. These cycles generate all loops of the face dual
+with its dual 2-cells attached, which is a sphere. Face lengths and planar
+closure put all copies of a vertex at the same point. This gives a local
+convex polyhedral immersion, including strict pointed stars at all
+vertices. The implementation additionally verifies the global embedding
+directly. It checks exact planarity, cyclic convexity, each angle, and
+one strict common support sign against every exterior vertex of every
+marked face. The returned algebraic coordinates replay all these tests
+without a realization search.
+
+The optional global unit-tangent obstruction is intrinsic to the face
+shapes. Around every oriented nontrapezoid face the unit side directions
+sum to zero. Around each trapezoid they sum to the negative of the
+unit long-base direction. Opposite directed occurrences of every edge
+cancel on the oriented closed surface. Thus all oriented long-base unit
+directions sum to zero. These screens and the full coordinate formulation
+use no vertex count, pentagon count or preclassified body.
+
+\paragraph{Scope of decisions.}
+A violated spherical polygon inequality, impossible forced dihedral,
+incompatible unrestricted shared-link system, rational obstruction to
+positive lengths, or contradiction to the unit-tangent identity excludes
+the marked map. An unsatisfiable unrestricted real-algebraic coordinate
+formula gives a second, complete decision criterion. An algebraic solver
+backend is required. A finite wall-clock limit, an unavailable backend or
+a failure to verify a purported witness yields an unresolved result if no
+other stage reaches a verified decision. A list of unresolved maps prevents
+certification of its stratum. Every reported positive includes the checked
+coordinates.
+\end{document}

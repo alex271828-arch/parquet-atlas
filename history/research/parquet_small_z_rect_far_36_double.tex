@@ -1,0 +1,122 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\newcommand{\half}{\tfrac12}
+\newcommand{\dotp}[2]{\langle #1,#2\rangle}
+\begin{document}
+\title{Matching the two doubly open ends of the rectangular cap on belt 4455.36}
+\maketitle
+The following exclusion applies to the three remaining whole-face assignments
+\texttt{4000000240}, \texttt{4000000340} and \texttt{4010000040}.
+It requires only their angle words and convexity. All vector directions below have unit length.
+Write $c_n=\cos(\pi-2\pi/n)$ for the cosine of a corner with label $n$,
+and $c_0=1$ for an edge identification.
+
+\paragraph{A common frame.}
+Reflect the two ends of the rectangle into the same coordinates. At a short-end
+basal vertex, take the adjacent short-edge and rectangle-edge directions to be
+$e=(1,0,0)$ and $u=(0,1,0)$. With the leg triangles of unit side, write
+$V=(-1/2,p,q)$ for the acute basal corner and $M=(k,1/2,m)$ for its triangle tip.
+Set $w=M-V$, $a=u-M$. The two original $W$ faces at the acute ends
+are triangles, each on the edge $VM$. The unit edge $E$ of the long panel
+leaving $V$ is common in the two reflected frames because the long
+panel has equal angles at both ends of the long edge.
+
+At each of $M$ and $U=u$, assume two more sectors are inserted. The degree
+bound forces the two sectors at $U$ to have angle $60^\circ$ each,
+and the panel on $UM$ has $60^\circ$ at both ends. Its outgoing ray
+at $M$ is denoted $A$. The far panel has equal angles on the opposite
+rectangle edge, so its two outgoing rays at $U$ coincide in the common frame.
+A strictly convex spherical link determines the intermediate ray between two
+given nonopposite rays as soon as both arc lengths and the side of the diagonal
+are prescribed. Applying this at $U$ gives the same ray at both ends, and
+transferring it across the panel on $UM$ gives the same $A$. In particular
+$\dotp a A=1/2$. The strict convexity here is that of the spherical tangent
+polygon at a vertex of a convex polyhedron with its maximal faces.
+
+\paragraph{A variable independent of the basal shape.}
+Set $s=\dotp w E$. Write $d_i$ for the ray on the second edge of the $i$th
+$W$ at $V$, and $D_i=d_i-w$ for its parallel-frame ray at $M$.
+On the left ($i=0$) and right ($i=1$), respectively,
+\[
+ \dotp E{d_i}=\gamma_i,\qquad (\gamma_0,\gamma_1)=(0,1/2).
+\]
+Also $\dotp w{D_i}=-1/2$.
+If the additional face on $MY_i$ (where $Y_i=V+d_i$) has
+labels $g_i,b_i$ at $M,Y_i$, respectively, then $\dotp A{D_i}=c_{g_i}$.
+If $g_0=g_1$, the same fixed rays $-w,A$ and two equal prescribed arc
+lengths determine the same $D_i$ by convexity of the link at $M$.
+The two distinct $\gamma_i$ exclude this case.
+
+Write $t=\dotp{D_0}{D_1}$. The Gram determinant of $w,E,D_0,D_1$ yields
+\[
+ \det\begin{pmatrix}1&s&-1/2&-1/2\\s&1&-s&1/2-s\\
+ -1/2&-s&1&t\\-1/2&1/2-s&t&1\end{pmatrix}=0.
+\]
+At tip $Y_i$, the outgoing ray of the new face is
+$h_i=A-(c_{g_i}+c_{b_i})D_i$.
+The outgoing ray of the old face is $J_i=E-(\gamma_i+c_{\beta_i})d_i$.
+Here $\beta_0=4$ for all three words, while $\beta_1=6,6,3$, respectively.
+The ray transfer follows by resolving in the common edge and its inward
+perpendicular. For the available words, both angles have the same sine.
+
+If one more sector with label $j$ fits at $Y_i$, then
+$\dotp{J_i}{h_i}=c_j$; the same equation with $j=0$ accounts for an
+edge identification. Writing $z_k=\dotp{J_i}{D_k}$, each $z_k$ is an
+explicit affine function of $s,t$. Thus
+\[
+ \det\begin{pmatrix}
+ 1&t&z_0&c_{g_0}\\t&1&z_1&c_{g_1}\\
+ z_0&z_1&1&c_j+(c_{g_i}+c_{b_i})z_i\\
+ c_{g_0}&c_{g_1}&c_j+(c_{g_i}+c_{b_i})z_i&1
+ \end{pmatrix}=0.
+\]
+Eliminating $t$ gives an exact polynomial in $s$ over $\mathbb Q(\sqrt5)$.
+All real roots of its rational norm in the physical range are isolated,
+including all multiple roots. If two more sectors can fit, their combined
+gap is bounded by their spherical triangle inequalities. For two configurations
+of the third word both tips permit two more sectors. Testing $[-1,1]$ on
+2,048 equal closed intervals discards all of these configurations. No inference
+of root absence is made from samples.
+
+\paragraph{Choice of circle branch.}
+Take $w=(0,0,1)$ and $E=(\sqrt{1-s^2},0,s)$. With
+$X_i=(\gamma_i-s/2)/\sqrt{1-s^2}$,
+\[
+ D_i=(X_i,-\sqrt{3/4-X_i^2},-1/2).
+\]
+The sign is prescribed by convexity at $V$. Indeed in the original frame
+$\det(-V,e,w)=pm-q/2<0$ on all three sets of input cells. At $M$ the
+opposite orientation follows from $\det(-w,-M,a)>0$ on the short-cap
+branch. For fixed $D_0,D_1$ the two dot products determine at most two
+choices of $A$ on the sphere. The axes are independent since
+$-1/2\le t\le7/8$; the upper bound follows from
+$\dotp E{D_1-D_0}=1/2$. All circle tangencies are retained in the tests.
+Angular budgets and the ordering of the four known rays
+$-d_i,-D_i,h_i,J_i$ at each new tip exclude every possibility except
+\[
+ (g_0,g_1,s,A)=(4,3,0,E),\qquad
+ (5,4,c_5,w-2c_5E).
+\]
+The second case is available only to the third word. Each stated $A$ satisfies
+the defining circle equations identically at its indicated $s$. The other
+circle intersection is separated by disjoint interval coordinates and fails
+the tip tests.
+
+\paragraph{Return to the actual cap.}
+The two cases give $t_E=\dotp a E=1/2$ and
+$t_E=(1/2+p)/(-2c_5)$ respectively, since $\dotp a w=-p$.
+The short cap has the Gram equation
+\[
+ \det\begin{pmatrix}1&k&0&-1/2\\k&1&1/2&1/2\\
+ 0&1/2&1&p\\-1/2&1/2&p&1\end{pmatrix}=0.
+\]
+There is a second Gram equation from $a,w,e,E$, with upper triangular
+off-diagonal entries $-p,-k,t_E,k+1/2,s,1/2$ in row order. We eliminate
+$p$, isolate all physical $k\in(-\sqrt3/2,0)$ and recover the possible
+original cosines $x=2p/\sqrt3$, $y=4(\dotp{-V}E-1/4)/3$.
+The first case gives $(-0.35682209,-0.44721360)$; the second gives
+$(-0.35682209,-0.74535599)$ and $(-0.19988128,-0.69422198)$.
+The interval enclosures miss the permitted fold cells of their respective
+assignments in all three cases. Thus no doubly open pair at both ends
+contributes a closure of these three words.
+\end{document}

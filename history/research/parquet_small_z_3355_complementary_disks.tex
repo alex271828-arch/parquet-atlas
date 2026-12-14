@@ -1,0 +1,176 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[margin=.70in]{geometry}
+\usepackage{booktabs,microtype}
+\newcommand{\word}[1]{\texttt{#1}}
+\title{Complementary disks for the last seven words of pattern \(3355\)}
+\date{}
+\begin{document}
+\maketitle
+On the reduced budget \(3^3,4^4,5^5,(3,6,3,6),Z=(6,6,3,3)\), the twin-rectangle case
+\(3355.19/0\) has no closure. This exhausts all 94 of its first-layer words.
+Two words of \(3355.22/0\) can still contribute additional bodies. Among the
+2,261 previously registered types with a \(3355\) marking, four have the first
+of those words. The counts below identify mirror images.
+
+\section*{What the disk count covers}
+Mark the two trapezoids sharing a short base and their complete first layers.
+There are eight residual rectangle pairings and three pentagon pairings.
+In each case the marked patch has 14 faces. To justify looking for one
+complementary disk, we also tested possible coincidences on its boundary.
+Among 25,285 nonidentity incidence quotients, 31 admit the required vertex
+links and 21 admit positive shared lengths. All 21 fail the spatial tests on
+the two wings. A shared edge must have one direction in both readings, and
+the supporting plane of a face through a shared vertex must support every
+incident edge. The interval calculation covers the admissible folds, including
+the ends of the parameter intervals. Consequently every additional body gives
+an embedded patch with a simple rim.
+
+For such a rim we choose an exposed directed edge. Its other incident face
+meets the boundary in cyclically ordered vertices. Between successive
+contacts it can introduce new vertices, and each remaining gap bounds another
+disk. Peeling this face leaves smaller problems. A given filling dictates a
+unique step each time the recursion selects an edge. We keep the whole cyclic
+angle word of every face. The final equivalence allows every symmetry of the
+labeled patch, including exchange of the two marked trapezoids and reflection
+whenever it preserves their labels. The least possible positive vertex
+defect on this budget is \(12^\circ\). The incidence bounds below also account
+for the available pentagon stars and for the angles already spent on the rim.
+
+\section*{The eight rectangle pairs}
+The disk-orbit column counts topologically complete, labeled complements
+passing the initial collar, edge-fold and elementary length tests. The
+next column imposes the full shared-length equations over \(\mathbb Q(\sqrt5)\).
+These allow separate positive edge lengths subject to the planar vector
+closure of every face.
+\begin{center}
+\small
+\begin{tabular}{cllrrrr}
+\toprule
+& \multicolumn{2}{c}{Wing words}& Max. new vertices & Disk orbits & Positive lengths & Closed PPs\\
+\midrule
+1&\word{84040000}&\word{84040310}&28&0&0&0\\
+2&\word{84040000}&\word{84140000}&33&24&2&0\\
+3&\word{84040000}&\word{84141003}&31&0&0&0\\
+4&\word{84040310}&\word{84040310}&23&2&2&0\\
+5&\word{84040310}&\word{84140000}&27&712&704&0\\
+6&\word{84041003}&\word{84140000}&31&0&0&0\\
+7&\word{84140000}&\word{84140000}&32&2,978&2,668&0\\
+8&\word{84140000}&\word{84141003}&30&1&0&0\\
+\midrule
+&\multicolumn{2}{l}{Total}&&3,717&3,376&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The two largest rows illustrate the difference between closing a map and
+realizing it. A second exhaustive sieve enforcing simultaneous spherical-link
+constraints leaves 63 maps in row 5 and 222 in row 7. Projecting the direction
+equations onto the two marked folds leaves 24 and 96. Spatial propagation
+leaves 5 and 25. The parameter intervals on the separate wings must also
+agree with those on the joint patch. This eliminates all five in row 5
+and leaves 20 in row 7. The linear relations among transported unit edge
+directions eliminate 17 of these. For the remaining three, exhaustive dyadic
+subdivision to resolution \(1/1024\) leaves no parameter cell.
+These direction constraints use the face angles and strict convexity.
+They apply to every parquet representative of the specified face words.
+
+Removing the five last \(3355.19\) words and propagating the neighboring
+\(Z\)-marking constraints also removes 92 first-layer words at \(4455\)
+markings. There remain 2,757 first-layer words in the full reduced search
+for additional bodies, of which two belong to \(3355\).
+
+\section*{The three pentagon pairs}
+Write \(A=\word{85050000}\) and \(C=\word{85150000}\) for the two wing words
+in this paragraph. These letters denote markings. The three pending pairs
+are \(AA,AC,CC\). Their bounds on the number of cap-interior vertices are
+44, 43 and 42 respectively. Their corresponding facet bounds are 76, 75
+and 74. The following bounded census uses the stronger spherical-link
+and seed-direction tests before counting disk orbits.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+At most ten cap-interior vertices&\(AA\)&\(AC\)&\(CC\)\\
+\midrule
+Disk orbits&36&6&7\\
+Positive shared lengths&12&1&6\\
+Closed PP types&0&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The six positive marked \(CC\) disks give five unmarked maps. In each column
+the sector sequence and the actual face along every exposed edge must be
+compatible around both wings. Testing these whole-wing equations leaves
+no map. Independently, caps using only equilateral triangles and
+\((3,6,3,6)\) parallelograms are exhausted at all sizes. Each parallelogram
+can be split combinatorially across its obtuse vertices into two triangles
+with three \(60^\circ\) sectors apiece. The inverse merges and the original
+metric and spatial tests exclude every candidate.
+
+A second exhaustive run reached twelve cap-interior vertices. It imposed
+whole-face pentagon collars and correlated sectors around each wing during
+growth. This stronger test left two \(AA\) maps, both at exactly twelve
+new vertices, and no \(AC\) or \(CC\) maps. The linear Gram equations
+exclude one \(AA\) map. Spatial propagation excludes every
+fold cell of the other. Thus an additional body on any of the three pairs
+requires at least thirteen cap-interior vertices.
+
+Both \(AA\) pentagons can carry \(U4\) collars simultaneously. An exact
+24-face disk has 26 vertices and a simple 16-edge rim. Its certificate
+verifies all vertex closures and 542 strict face--vertex support inequalities.
+
+At the full incidence bounds we then revisited the outstanding growth
+branches, allowing 120,000 steps per branch after the stricter collar and
+fold tests. The sweep visited 36,617,301 nodes. It left 240 branches open
+for \(AA\), 29 for \(AC\) and 18 for \(CC\). These counts describe
+partial complementary disks. A single such branch can contain several
+complete disks or none.
+
+All 322 distinct unmarked complete maps with positive shared lengths were
+excluded (219 \(AA\), four \(AC\), 99 \(CC\)). The runs imposing the
+stronger local tests during growth produced 111 of these (27, four and 80).
+The last two \(AA\) checks use intrinsic symmetries. One metric is unique up
+to scale and forces a half-turn. A 128-interval distance certificate excludes
+every fold, including the flat endpoint. The other map allows two independent
+length parameters counting scale. Both intrinsic reflections preserve
+every edge-length form for all parameters. Reflecting the seed across the
+second mirror supplies 28 face frames. Their edge directions disagree on
+each of the four intervals covering the possible common fold.
+
+\section*{A family of larger complementary disks}
+One \(CC\) branch gave 58 angular maps sharing the same first 33 facets.
+For each the intrinsic length equations have dimension one, counting scale.
+The length equations on each full map give a normalization in which the
+triangles and pentagons of the common patch are unit regular and each of
+its four trapezoids has lengths \(1,1,2,1\) in cyclic order. Two of these trapezoids meet along a long base. In the
+intrinsic metric their union can be recelled as a unit regular hexagon.
+Likewise a unit \(60^\circ\)-\(120^\circ\) parallelogram can be recelled as
+two equilateral triangles. These operations preserve all intrinsic distances.
+They make no assumption about the dihedral angle on a seam.
+
+The recellings give three intrinsic spheres with multiplicities 52, 2 and 4,
+distinguished by their vertex defects. By Alexandrov's uniqueness theorem
+their intrinsic half-turns act on any convex realization. All 58 contain
+the same metric disk invariant under the half-turn. It consists of four
+pentagons, four trapezoids and 26 triangles, with a single 12-edge rim. The half-turn
+exchanges the wings, forcing the same fold on both. This fold lies in
+\([60/256,76/256]\). The disk's chord lengths and weak supporting-plane
+inequalities rule out every placement on 117,247 dyadic intervals covering
+this range. An independent 240-bit replay verified every interval. The
+weak inequalities allow a pair of triangles to be coplanar. Thus the
+obstruction also covers the three maps in which a reflected triangle
+occupies half a parallelogram.
+
+Fourteen further \(CC\) maps containing unit squares have a fourth common
+metric. Intrinsic symmetry eliminates eleven markings. Replayed Gram
+certificates eliminate two more, and reflection in the perpendicular
+bisector plane of the marked edge eliminates the last. The squared chord
+lengths, including the square diagonals, rule out every placement on
+3,078 rectangles covering its two-parameter fold domain.
+
+\section*{The four controls}
+The four bodies previously attributed to \(AA\) carry the single wing \(A\).
+All 25 opposite markings have word \word{855531} in belt \(3344.213\).
+The corrected disks recover all four bodies. None of the 6,182 registered
+bodies contains any of the eleven residual paired disks.
+\end{document}

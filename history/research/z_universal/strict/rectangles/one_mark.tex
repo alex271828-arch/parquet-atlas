@@ -1,0 +1,152 @@
+\section*{A single short base on an isolated rectangle}
+\phantomsection\label{onemark}
+\noindent\textbf{One-mark lemma.}
+At $d=2$ the only rectangle cannot have exactly one side
+on the short base of a trapezoid.
+
+\begin{proof}
+Write the rectangle as $MUU'M'$ with mark $MM'$. Read each
+corner from the rectangle through its flank $MU$ or $M'U'$.
+The two links at the mark agree by the marked-side comparison.
+In particular the folds on the two flanks have a common value
+$\lambda$. Thus the two folds bordering the right angle are
+also equal in corresponding positions at $U,U'$. Write $\rho$
+for the fold on $UU'$.
+
+Here are all nine rows from the preceding table. The numbering
+is retained from the $46$ collars. The last column counts the
+terminal boxes of the interval proof below. A point counts as
+one box.
+\[
+\begin{array}{rcccl r}
+ \text{Row}&M,M'&U&U'&\text{Parameters}&\text{Boxes}\\ \hline
+ 4&4336&4335&4335&\lambda&321\\
+ 5&4336&4353&4353&\lambda&79\\
+ 6&4336&4363&4363&\lambda&67\\
+ 8&466&4353&4353&\text{fixed}&1\\
+ 15&4336&4336&43333&\text{zero fold}&\text{--}\\
+ 25&4336&4353&43333&\lambda&68\\
+ 31&4336&4363&43333&\text{zero fold}&\text{--}\\
+ 34&466&43333&43333&t&61\\
+ 41&4336&43333&43333&m,r&49\,178
+\end{array}
+\]
+In rows 15 and 31 split the $6$ at $U$ into two acute sectors
+with a zero fold. The resulting link has the same five sectors
+as at $U'$ and the two folds bordering the right sector agree.
+These fix four rays. The last ray is determined by two scalar
+products and the side of the diagonal, including the case in
+which it lies on that diagonal. Thus the zero fold would also
+occur in the strict link at $U'$, a contradiction.
+
+\subsection*{Parameter domains}
+The other seven rows use a single local test.
+At $466$ we have $\lambda=L=\arccos(1/\sqrt3)$ and
+at $4336$ we have $0<\lambda<L$. A quadrilateral link at $U$
+then fixes $\rho$, so in row 25 the remaining five-ray link
+is fixed too. At $43333$ write the folds in cyclic order as
+$\lambda,t,m,r,\rho$, starting between $4$ and the first $3$.
+For row 34 take $\cos t$ throughout $[-1,1]$.
+For row 41, the three successive acute sectors with internal
+folds $m,r$ have outer-ray product
+\[
+                       K(m,r)=-\sin60\cos\lambda<-1/2.
+\]
+Both folds are below $90$, since if either cosine is nonpositive
+the formula for $K$ gives at least $-1/4$. Conversely a trial
+pair $m,r$ determines the entire link and hence $\lambda$.
+We use $\tan(a/2)\in[0,1]$ for each free $a=\lambda,m,r$,
+allowing the full interval. All parameter bounds here are
+independent of the coarse cells in the collar census.
+
+\subsection*{The local test}
+Given two full stars at the ends of a directed edge, test
+one incident face. At the two ends the face sectors and the
+folds on the two adjoining sides of the face are already known
+within intervals. Incompatible sectors fail immediately.
+For $44,55,66$ grant success without any extension. In all
+other cases the list of possible words starting along that edge
+is particularly short, allowing reversal of the edge.
+\[
+ \begin{array}{c|c}
+ \text{First two sectors}&\text{Whole word}\\\hline
+ 33&333,\ 3366\\
+ 36&3636,\ 3663
+ \end{array}
+\]
+For a triangle the third corner receives two consecutive
+folds. For a quadrangle at least one new corner has sector
+$6$ and thus at most four rays. Start there. Its one known
+fold suffices, giving the fold on the side opposite the
+starting edge. Now the other new corner has two consecutive
+folds as well.
+
+Try all rotations of the following ordinary stars and apex,
+with the sector on the new face specified.
+\[
+ 555,\ 556,\ 566,\ 5336,\ 5633,\ 5363,\ 5353,\ 5533,\
+ 53333,\ 33333 .
+\]
+The list includes both orientations. When testing a face across
+a rectangle edge, proper intersection puts all its new corners
+off the rectangle. At every later step allow also every rotation
+and reversal of each of the four rectangle stars with its fold
+bounds. Across a side the sectors in the other incident face
+must also be compatible. Intersect the two bounds on every
+prescribed fold of the new star with its link calculation.
+An empty intersection discards that choice.
+
+Continue across each of the other sides of the face, testing the
+three or two continuations independently. A choice passes if
+all its continuations pass. Grant success at depth zero.
+This is a necessary test by induction on depth. An actual body
+supplies the whole face and its corner links at each step, even
+when a vertex or face has already been encountered along a
+different path. Independent choices can only enlarge the
+answer. In particular there is no simplicity assumption on a
+boundary and no symmetry assumption on the continuation.
+
+\subsection*{Verification}
+The program \texttt{one\_mark.cpp} starts with depth six at
+$MU,M'U'$ and $UU'$, omitting a repeated flank test when
+the data coincide. It stops exploring a box as soon as one
+test fails. Otherwise it bisects a parameter interval,
+alternating the parameters in row 41. The table records
+$49\,775$ terminal boxes, all rejected. The maximum number of
+bisections along one path was $29$. The same test accepts
+the two-mark control with all corners $4336$ and
+$\lambda=X/2$.
+
+Here are details of the arithmetic for checking the program.
+It propagates pairs of intervals for the cosine and sine of
+each fold. For consecutive sectors $a,b$ with fold $g$ the
+diagonal cosine is $D_{ab}=\cos a\cos b-\sin a\sin b\cos g$.
+For a third sector $c$ with intervening fold $h$ it is
+\[
+ D=D_{ab}\cos c-
+ (\cos a\sin b+\sin a\cos g\cos b)\sin c\cos h
+ +\sin a\sin c\sin g\sin h.
+\]
+The complementary two sectors close a spherical triangle,
+so the diagonal cosine gives their fold directly.
+At either endpoint of the diagonal the required fold is the
+supplement of the sum of the two angles against the diagonal.
+For example, on the three-sector side at the end of $c$,
+the cosine and sine of the angle, both multiplied by
+$\sqrt{1-D^2}$, are
+\[
+ \frac{D_{ab}-D\cos c}{\sin c},\qquad
+ (\cos a\sin b+\sin a\cos g\cos b)\sin h+\sin a\sin g\cos h .
+\]
+These follow by taking the scalar and oriented triple products
+of the endpoint rays. Reverse the chain for the other endpoint.
+This is the calculation in \texttt{solve} and \texttt{endangle}.
+
+All bounds have denominator $2^{44}$, with outward integer
+rounding and widened products. Integer square roots are
+corrected by exact comparisons in both directions. When a
+denominator may vanish the corresponding normalized quantity
+is allowed the entire interval $[-1,1]$. An unresolved box
+stops the program with an error. No lengths, saved maps or
+external fold values are needed.
+\end{proof}

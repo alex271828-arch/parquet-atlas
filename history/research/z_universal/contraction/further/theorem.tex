@@ -1,0 +1,165 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amssymb,booktabs}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{INK}{HTML}{173D57}
+\newtheorem{theorem}{Theorem}
+\title{\color{INK}The contraction theorem for pass $Z$\\
+Eleven and twelve pentagons}
+\date{}
+\begin{document}
+\ifdefined\startpage\setcounter{page}{\startpage}\fi
+\raggedbottom
+\maketitle
+\noindent
+Let $Q$ be a convex three-dimensional polytope with maximal facets.
+Write $3,4,5,6$ for $60,90,108,120$ degrees. The face words are
+\[
+ T=333,\qquad R=4444,\qquad P=55555,\qquad A=3636,\qquad Z=3366.
+\]
+Assume there is a trapezoid $Z$ and the number $p$ of pentagons is
+eleven or twelve. Side lengths are unrestricted. In particular the
+pentagons are equiangular and can have unequal sides.
+
+\begin{theorem}
+There is a consistent assignment of auxiliary edge lengths zero and one.
+The following rule gives the assignment.
+\begin{enumerate}
+\item Keep all sides of $P,T,A$ and every long base at one.
+\item If the short base of a $Z$ meets another short base or a leg,
+collapse the short base. Otherwise collapse both legs.
+\item The rectangles, if present, form a belt of ten.
+Collapse the sides shared by consecutive rectangles.
+\end{enumerate}
+Give every other side length one. The zero edges form a matching.
+With the original edge directions, the assignment gives a convex
+three-dimensional limit with only regular unit pentagons, unit
+equilateral triangles and unit rhombi of type $A$ as facets.
+\end{theorem}
+
+\noindent
+The proof is computer assisted. The finite checks take the face angles
+as data. No catalogue of bodies, parents or belts is an input.
+The theorem concerns contraction. To enumerate from the limit one
+must separately classify parents, list possible splittings and test
+which admit positive lengths.
+
+\section*{Proof in outline}
+When rectangles occur, the rectangle calculation at the end proves
+the assertion directly. In both caps every trapezoid is paired on
+its short base. Henceforth there are no rectangles.
+
+At a vertex incident to $j$ pentagons the defect is $12j+60k$
+degrees, with $k$ a nonnegative integer by positivity and $j\le3$.
+Consequently $\sum k=12-p$. The ordinary stars ($k=0$), allowing
+cyclic permutations and reversal, are
+\[
+ 555,\ 556,\ B=566,\ C=6353,\ D=5353,\ E=5533,\ G=53333,\ H=5633.
+\]
+For $p=11$ one vertex is exceptional. The possibilities are
+$553,536,5333,366,3336,33333$.
+The parity and pentagon arguments exclude $553,536,556$.
+The two local contraction criteria on pages 7 and 10 prove the assertion
+as soon as the only possible exception is $33333$ and $H$ is excluded.
+They also introduce the constants
+\[
+ X\simeq41.8103,\quad Y\simeq37.3774,\quad x\simeq21.6246,\quad
+ y\simeq15.7527
+\]
+used throughout the new argument. Folds are exterior dihedral angles.
+
+\smallskip
+\noindent\textbf{The lower bound.}
+The first part of the pentagon argument in \emph{A lower bound for
+folds on pentagon edges} is local to a pentagon whose corners are
+ordinary. Together with \emph{Three exceptional vertices} it excludes
+the three further exceptions. The remainder of the lower-bound
+argument, including the two propagation lemmas, applies to each
+edge separately. Any $5|3$ fold below $y$ must be on the base
+of a triangle with apex $33333$. This already proves the bound
+for $p=12$.
+
+For $p=11$ the vertex $33333$ carries no trapezoid. At the base of
+such a triangle the endpoint types $C,H$ are excluded by propagation
+about the apex. The last possibility $G,G$ forces all five faces
+there to be triangles. Read their five opposite sides in order,
+marking $P$ when a pentagon lies across the side, $N$ otherwise.
+Two words require interval checks, $PNPNN$ and $PNPPN$.
+Both fail. Thus the same lower bound holds for $p=11$.
+
+\smallskip
+\noindent\textbf{Where an $H$ could occur.}
+A parallelogram cannot carry its obtuse sector. For trapezoids use the
+short-base and larger-fold proofs in the following order.
+\begin{enumerate}
+\item The first two short-base lemmas exclude $CH$ on a short base
+facing a triangle or long base and $HH$ on one facing a triangle.
+\item The first lemma of \emph{A short base on a pentagon with two
+$H$ endpoints} gives the bound on its $3|3$ fold and the two
+neighboring faces. At this step it needs only the $CH$ exclusion.
+Return to the third short-base lemma to exclude $HH$ opposite a long
+base.
+\item A short base on another short base has two $B$ ends.
+One on a leg has fold $X$ by its $B$ end and cannot have $H$
+at the other end. Thus every $H$ has its obtuse sector on
+a trapezoid whose short base lies on a pentagon. The common fold
+there exceeds $Y$, so both ends are $H$.
+\end{enumerate}
+In particular a $C$ link on a trapezoid always has the reference
+folds. If the short base meets a leg this follows from $X$.
+If it meets a triangle or long base, the two $C$ links force equal
+mixed folds on the neighboring face. They are $Y$ by $D$ for a
+triangle, and by the lower bound $Y$ at an obtuse end and the upper
+bound $Y$ at $C$ for a long base. The parallelogram lemma gives
+the same reference folds for a $C$ on a parallelogram.
+
+\smallskip
+\noindent\textbf{The final contradiction.}
+Suppose $F$ is a trapezoid with such an $HH$ pair.
+The lemma on two pentagonal neighbors excludes a pentagon on its
+long base. The rest of the larger-fold proof then forces
+\emph{both} legs of $F$ to meet reversed legs of other trapezoids
+of this kind. At each end of the long base of $F$ the reversed
+neighbor supplies the obtuse sector of $H$. In order around this
+vertex we see
+\[
+          \text{reversed neighbor},\quad P,\quad N,\quad F,
+\]
+where $N$ is the triangle on the long base of $F$.
+So the two remaining sides of $N$ both border pentagons at
+folds strictly below $Y$. Its apex would have to be $D$, whose
+two folds at a triangle straddle $Y$ or are both $Y$.
+This is impossible. In particular the rectangle-free stratum
+contains no cyclic $3356$ in either orientation.
+
+The local criteria now give agreement and the matching. The
+length interpolation below gives the asserted limit, completing
+the argument.
+
+\section*{Reading the checks}
+Each section uses local letters for its faces and folds.
+In particular $H$ with no arguments denotes the star, while a
+function such as $H(a,e)$ is defined locally. The dot product of
+the rays bracketing three successive acute sectors with folds $a,c$
+is denoted by $K(a,c)$ or its local equivalent.
+The checkers bisect intervals of angles or of their cosines.
+All comparisons used for exclusion are made on enclosures.
+An interval giving an inconclusive test must pass to another
+necessary condition or be subdivided. The programs fail if
+a branch remains unresolved at the stated precision limit.
+The rectangular part uses a separate finite check.
+\[
+\begin{array}{lr}
+\toprule
+\text{Part of the argument}&\text{Pages}\\
+\midrule
+\text{Length interpolation, parity and local contraction}&3\text{--}11\\
+\text{Parallelograms and bounds on pentagon edges}&12\text{--}18\\
+\text{The exceptional vertex with eleven pentagons}&19\text{--}30\\
+\text{Which faces can carry }H&31\text{--}35\\
+\text{The two ends of a short base on a pentagon}&36\text{--}45\\
+\text{The rectangle belt and caps}&46\text{--}51\\
+\bottomrule
+\end{array}
+\]
+\end{document}

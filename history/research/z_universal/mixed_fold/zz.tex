@@ -1,0 +1,82 @@
+\section*{Two trapezoids between the flanks}
+Use the preceding labels $UAB,UAS,UBR,UQ$. Suppose both
+remaining faces are trapezoids with common long base $UQ$.
+The two short bases lie on pentagons with $H,H$ ends by the
+same argument at $S$ and $R$. At $A$ start with the $G$ list
+$(m,q,c,j,e)$ as before, with $c$ on $AS$. Use primes on the
+other side and write $p,p'$ on $US,UR$. At $S$ the remaining
+two sectors next to the trapezoid are a pentagon $P^*$ and
+an acute face $J$ across $AS$. Thus for a mixed fold $a$
+on $J$ one has
+\[
+                 p=h_0(a),\qquad c=k(a).
+\]
+In particular $25<p<X$ since $c<x<22$,
+$k(20)>22$ and $h_0(20)>25$.
+
+\head{Symmetry}
+For fixed $m$ an increase of $q$ decreases $c$ by cutting
+the sectors about $m$ at $G$. Thus $q>q'$ would give
+$c<c'$ and $p>p'$. But cutting the pair about $UQ$ at $U$
+and comparing the quadrilateral with its reflection gives
+$p<p'$ in that case. Hence $q=q'$ and $p=p'$. We have
+$q>X$ by the three consecutive folds $p,q,q$. Both apex links
+agree from the common long-base fold and equal leg folds.
+
+Write $S'$ here for the end of the short base opposite $S$.
+Across $QS'$ there is a triangle $QS'A'$ by the two-apex rule.
+At $A'$ the creases $QA',S'A'$ carry $q,c$. They exclude an
+apex since $K(q,c)=z(e)<-1/2$. Its sector in $QS'A'$ has no
+pentagon neighbor. The star is $G$ or $H$. The fold $q>X$
+cannot be middle in $G$ or a $6|3$ in $H$. Thus it is outer.
+At $H$ we would have $c=h_0(m')$ on $S'A'$ for a pentagon
+fold $m'$ at $A'$, contradicting $c<h_0(m)$ and minimality.
+Consequently $A'$ is $G$ with the same list as $A$, by $q,c$.
+
+\head{The fifth corner of $P^*$}
+The face $J$ has acute ends along $AS$, and its pentagon
+flank at $a<Y$ forces it to be a triangle $ASD$.
+The counterpart at $S'$ is also triangular. At their respective
+third corners the first two folds are $a,j$ starting on $P^*$,
+with $j<x$. The cases $C,E$ would give $j>x$.
+If one is $H$, both are, since $h(a,j)=-1/2$ distinguishes
+$H$ from $G$. The two remaining edges of $P^*$ would then
+have folds above $Y$ and meet at its fifth corner. Thus both
+are $G$ with identical lists $(a,j,n,*,v)$.
+The two folds at the fifth corner are $v,v$, hence
+\[
+             v\le Y,\qquad J(v,v)\ge-1/2 .
+\]
+Here $J(v,v)$ denotes the dot product for $3,5,3$.
+The inequality follows from the complementary path, which
+has length at most $120$. We also have $j\ge c$ by the
+$H$ lower comparison at $a$.
+
+The face across $AD$ has acute ends with a pentagon flank at
+$e>Y$ and a nonpentagonal flank at $n$. If it is a triangle,
+its third corner requires
+\[
+ -1/2\le h(e,n)\le1/2+z(e)\qquad\text{or}\qquad n=q_E(e).
+\]
+If it presents a long base, the upper end on the pentagon
+is $H$ and the other end $C$. Thus $n=R(e)$, obtained by
+passing from $5|6$ to $6|3$ in $H$, then from $6|3$ to the
+other $6|3$ in $C$. The composition is increasing.
+
+\head{One variable}
+The remaining quantities come from $q\in[41,61]$ by
+\[
+\begin{aligned}
+(p,p,w)&=\mathcal L_{60,60,60}(q,q),&
+ a&=h_0^{-1}(p),\quad c=k(a),\\
+(m,j,e)&=\mathcal L_{60,60,108}(q,c),&
+ (v,n,*)&=\mathcal L_{108,60,60}(a,j).
+\end{aligned}
+\]
+The script \texttt{zz\_check.py} uses these formulas with
+$25\le p\le X$, $0\le c,j\le22$, $8.12\le m\le15.753$,
+$Y\le e\le64$, $h(a,j)\ge-1/2$, $j\ge c$, $n\le X$
+and the fifth-corner bounds. It allows a trapezoid whenever
+$n$ could reach the lower bound for $R(e)$. Otherwise it
+requires the triangular alternative. All $1\,624$ intervals
+are rejected.

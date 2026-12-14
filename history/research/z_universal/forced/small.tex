@@ -1,0 +1,64 @@
+\section*{The critical small fold}
+At $H$, in the order $5,6,3,3$, the folds on $5|6,6|3,3|3,3|5$
+at input $M$ are
+\[
+                     M,\ h,\ \alpha,\ m_0,\qquad
+ 14.35<h<14.36,\quad 3.5469<m_0<3.5470.
+\]
+Indeed the diagonal across $M$ has cosine $-b/2-ds\cos M=0$.
+For a mixed fold $m\le m_0$, the next fold on its acute sector
+against a nonpentagon is at least $\alpha$ at $H,C,G$.
+Equality requires $m=m_0$ and $H$, by decreasing transfer and
+the endpoint comparison with $H$. It is below $94$.
+
+\begin{lemma}\label{numeric}
+At $C,H,G$, if one mixed fold $a$ is at least $57$, its partner
+$t$ is below $13$. If $a\ge\nu$ then $t<7.69$. If $a\ge M$
+then $t\le m_0$, with equality only at $H$ and $a=M$.
+\end{lemma}
+\begin{proof}
+Recall that $C,H,G$ have two mixed folds on their pentagon, say $a,t$.
+For $a\ge57$ we have $t<38$ and
+$-1/2\le J(a,t)\le1/2+z(t)$.
+Indeed for $G$ use the strict endpoint estimates on pp.~5--6, 14
+of the contraction proof, including $\min(a,t)<Y$.
+At $C$ the lower bound is equality and its two mixed folds
+vary oppositely, becoming equal at a value below $25$.
+At $H$ the $5|3$ fold $t<Y$ and the upper bound is equality,
+by splitting the obtuse sector into two acute ones.
+The difference $J(a,t)-1/2-z(t)$ is strictly positive on each of
+\[
+ [\nu,180]\times[7.69,38],\qquad
+ [M,180]\times(m_0,38],\qquad [57,180]\times[13,38].
+\]
+Test the four corners of each closed box. The sole zero is at
+$(M,m_0)$ by $H$.
+Indeed $J(M,m_0)=1/2+z(m_0)$ by splitting the $6$ at that
+link. At $G$ the inequality must be strict and at $C$ we
+have $J=-1/2$. There is no interior minimum separately in
+either variable since the sine coefficient is positive (at $a=180$
+the dependence on $\cos t$ is affine). The strict estimates and
+the equality condition follow. See \texttt{high.py} for the corners.
+\end{proof}
+
+\smallskip\noindent
+\textbf{Large folds off pentagons.}
+We recall elementary link bounds. In $3336$ both $6|3$ folds
+belong to $(\alpha,\beta)$ and both $3|3$ folds to $(0,\alpha)$
+by the straight limits. At $366$ they are $\alpha,\alpha,\beta$
+with $\beta$ on $6|6$. At $3333$ opposite folds agree, and when
+one is $\alpha$ all are $\alpha$. At $33333$ each fold is strictly
+below $\beta$. This follows from the five-acute lemma.
+
+\smallskip\noindent
+\textbf{Small folds cannot meet $E$.}
+Suppose $m\le m_0$ ends at $E$. Its $3|3$ fold exceeds $148$
+by the decreasing transfer. Its other end is $E$ or $3333$,
+by the preceding bounds and the remaining lists. If $E$, the
+common $3|3$ edge has a face with two acute ends and both flanks
+on pentagons at $m$, impossible as in the two-$D$ argument.
+If $3333$, the adjacent fold there is below $17$ by the rhombus
+transfer. The face on the $m$ side must be triangular since it
+has two acute ends and a flank at $m<Y$. At its third corner the
+fold $m$ is next to a nonpentagonal crease below $17$, impossible
+at $C,H,G$ or $E$. Thus both ends of every such $m$ are $C,H,G$.

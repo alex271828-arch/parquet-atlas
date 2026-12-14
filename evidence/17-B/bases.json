@@ -1,0 +1,21 @@
+{
+  "after": {
+    "10": 119,
+    "12": 1,
+    "20": 1,
+    "8": 11,
+    "at most six": 593,
+    "paired decagons": 173
+  },
+  "bases": 898,
+  "before": {
+    "10": 195,
+    "12": 1,
+    "16": 2,
+    "20": 3,
+    "8": 28,
+    "at most six": 644,
+    "paired decagons": 173
+  },
+  "candidates": 1046
+}

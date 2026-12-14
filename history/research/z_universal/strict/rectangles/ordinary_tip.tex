@@ -1,0 +1,236 @@
+\section*{The two flanks of an ordinary triangle tip}
+\phantomsection\label{ordtip}
+
+\noindent\textbf{Lemma.}
+The remaining alternative, a terminal triangle $ee't$ with
+both ends $43333$ and $t$ ordinary, is impossible.
+
+\begin{proof}
+Keep the notation of the apex lemma, writing $W,W'$ for the
+faces called $W_*$ there. Here primes distinguish the two rims
+at the \emph{same} end of the strip. The links at $e,e'$ fix the
+same folds
+\[
+ \begin{array}{c|ccccc}
+  \text{edge}&eo&en&eV&et&ee'\\ \hline
+  \text{fold}&\lambda&q&m&r&\rho .
+ \end{array}
+\]
+In particular
+\[
+       Z_3(r)=h_R(\lambda,q),\qquad K(m,r)=-s\cos\lambda.
+ \tag{3}
+\]
+We use the functions $k,\ell,h_0,i$ from the long-base lemma.
+No vertex is $556$. Indeed the two middle pentagons have no
+shared edge and all other pentagons have five ordinary vertices.
+Use \emph{The short pentagon arguments} for the latter.
+
+\subsection*{The link at $t$}
+If $t$ is $H$, interchange rims if necessary so that the obtuse
+sector belongs to $W'$, and split it at a zero fold. The sector
+and fold lists at $t$ now read
+\[
+ \begin{array}{c|ccccc}
+ \text{sector}&W&ee't&\text{first of }W'&\text{fourth acute}&P_t\\
+ \text{angle}&60&60&60&60&108\\
+ \text{fold before}&j&r&r&v&u_t
+ \end{array}
+\]
+where $v=0$ precisely at $H$. Thus $K(r,r)=z(u_t)>\cos168$,
+and by the apex lemma $6.9<r<24.4$. At $H$, $W(r,r)=b$
+in the notation for the scalar-product difference. This gives
+$r>24$ and $j<20$ since $k(j)=r$ and $k(20)<24$.
+
+At $G$ both $j$ and $v$ decrease as $r$ increases. We will
+use this comparison several times. By Cauchy's spherical
+sign lemma, for two pentagons with equal corresponding side lengths the
+differences of folds must change sign at least four times
+cyclically unless the links agree. Two consecutive strict
+increases therefore force both neighboring folds to decrease.
+For numerical evaluation put $D=\arccos K(r,r)$ and
+\[
+ \phi(a,D,c)=\arccos\frac{\cos c-\cos a\cos D}{\sin a\sin D},
+ \qquad \psi=\phi(60,D,\arccos Z_3(r)).
+\]
+The three acute sectors have equal end angles against their
+diagonal. Completing with the other two sides gives
+\[
+ j=180-\psi-\phi(108,D,60),\qquad
+ v=180-\psi-\phi(60,D,108).
+\]
+In particular $26.7<j(16)<Y$ and $0<v(16)<16$.
+
+\subsection*{The links at $n,n'$}
+At $n$ start with the pentagon of the middle rectangle and
+continue through $oen$ and $U$. Write $a$ for the fold immediately
+after $U$, so the three folds in order are $\theta,q,a$.
+The same list holds at $n'$. Indeed $k(\theta)\le q\le\ell(\theta)$,
+with the two equalities characterizing $H$ and $C$ respectively.
+In between, $\theta,q$ determine the link $G$. At $H,C$ we have
+$a=h_0(\theta)$, and at $G$ the middle crease $a$ is smaller.
+
+We need the following bounds.
+\[
+\begin{aligned}
+ &m>23,\qquad  r\le16\ \Longrightarrow\ m>29,\\
+ n=H,G:\quad &a<m,\qquad K(m,a)<-1/2,\\
+ n=C:\quad &\lambda<29.52,\quad m<41<X,\quad
+ g=Q^-_{5363}(\theta)<Y .
+\end{aligned}\tag{4}
+\]
+Here $g$ is on the next side $nz$ of the middle pentagon.
+We give the details so the sizes of the comparisons are explicit.
+All numerical inequalities here and below are certified by
+\texttt{ordinary\_tip.py}, including strict support at each
+reference link used in a Cauchy comparison.
+
+Both arguments in (3) for $K$ are below $90$ and $K$ increases
+in each. Use $K(29,16)<-s\cos26$ and
+$K(23,24.4)<-s\cos29.5$. Below $\lambda=29.5$, on each
+tenth-degree interval $[l,h]$ from $26$ to $29.5$, put
+$M=h_R(h,\ell(\theta(h)))$ with $\theta(h)=Q_{4354}(h)$.
+This bounds $Z_3(r)$ from above, and either $M<-1/2$ or
+$K(23,Z_3^{-1}(M))<-s\cos l$. At $C$ the upper expression
+for $Z_3(r)$ is exact and increasing. It exceeds $Z_3(24.4)$
+at $29.52$. The bounds on $g,m$ follow by transfer at $29.52$
+and $K(41,6.9)>-s\cos29.52$.
+
+For $H,G$ and $\lambda\le31$ we have $\theta>18.66$ and
+$q>Q_{4336}(\lambda)\ge Q_{4336}(31)>26.93$ by the strict
+lower bound on $h_R$. This excludes $H$ since
+$k(\theta(31))<26.93$. At $G$ compare with the link
+$(\theta,q)=(18.66,26.93)$ to obtain $a<16$.
+Now $m<42.1$ and $K(42.1,16)<-1/2$.
+For $\lambda$ from $31$ to $36.4$ use the six intervals $[l,h]$
+cut by the integers. Set $a_+=h_0(\theta(l))$ and
+$K(m_+,6.9)=-s\cos h$. These are upper bounds on $a,m$ and
+\[
+ K(a_+,24.4)<-s\cos l,\qquad K(m_+,a_+)<-1/2 .
+\]
+This proves (4).
+
+\subsection*{If $n$ is $C$}
+Here $U$ is obtuse at $n$. We claim it is a parallelogram.
+Otherwise it has long base $eV$ and short base $nJ$. The face
+across $nJ$ has an acute corner at $n$, and also at $z$ since
+$g<Y$. If it has long base $nz$, two obtuse sectors at $J$
+force $B$ and $a=X$, whereas $a=h_0(\theta)<27$.
+Thus it is the triangle $nJz$. At $J$ we have $C$ or $H$.
+At $C$ the other edge $Jz$ of the triangle lies on a pentagon
+at the same fold $g$ by the transfer from $a$. This forces $D$
+at $z$ with two equal adjacent folds, requiring $g=Y$.
+At $H$ the edge $JV$ is mixed with fold $i(\theta)>41$.
+The acute sector of $U$ at $V$ would then have an adjacent
+crease off pentagons at $m>23$. This is impossible at $H$,
+and $C,E,G$ all require $m<22$ by the bounds at $Y$.
+
+Thus both $U,U'$ are parallelograms. The face $W$ is acute at
+$e,t$ and cannot have long base $et$ since that would force
+$B$ at $V$ with $m=X$. Hence it is the triangle $eVt$, with
+$Vt$ on $P_t$. The sectors $5,3,6$ in that order at $V$
+force $C$. In particular
+\[
+                         m=\ell(j).
+\]
+Now $q=\ell(\theta)$ increases with $\lambda$. Thus $r$
+increases by (3), while $m$ decreases by the sign lemma at
+$e$. Since $j$ decreases, $\ell(j)$ increases. The two
+reference links give
+\[
+\begin{array}{r|ccc}
+ \lambda&r&m&\ell(j)\\ \hline
+ 27.95&(16.76,16.77)&(29.64,29.65)&(29.09,29.10)\\
+ 28&(17.05,17.06)&(29.38,29.39)&(29.45,29.46)
+\end{array}
+\]
+Hence $27.95<\lambda<28$. This comparison also excludes $H$ at
+$t$, since then $r>24$ and $j<20$.
+It follows that $16<r<18$, $m<30$ and $t$ is $G$.
+On the other rim $W'$ is again triangular since $m<X$.
+Now $V't$ is off pentagons, so $V'$ has link $H$ with the
+triangle between the two nonpentagonal sides. This requires
+$m=Q_{3365}(v)>30$ by the value at $\lambda=27.95$ and the
+decrease of $v$, a contradiction.
+
+\subsection*{If $n$ is $H$ or $G$}
+The sector of $U$ at $n$ is acute. A trapezoid with long
+base $en$ would have two legs off pentagons, of folds $m,a$.
+The equal-leg-fold argument of the apex lemma applies, contrary
+to (4). Thus $U,U'$ are the triangles $enV,e'n'V'$.
+At $V$ the triangle has two sides off pentagons. This forces
+$H$ or $G$, since an apex is excluded by $K(m,a)<-1/2$.
+The same holds at $V'$.
+
+The face $W$ must be the triangle $eVt$. Indeed a long base $et$
+would force $H$ at $V$ with the short base on a pentagon.
+The leg from $t$ is also on a pentagon, forcing $556$ at
+their common endpoint. Consequently $Vt$ is on $P_t$ at $j$.
+This implies $r>16$. Otherwise $j>26.7$ and $m>29$.
+At $V$ the adjacent fold $m$ is at most $\ell(j)<29$ for
+$j<Y$, and below $x_*<22$ for $j\ge Y$.
+Thus at $G$ on the tip $t$ we have $v<16<m$.
+
+Start at $V$ with $W,U$ and one more acute sector, splitting
+a $6$ if needed. The three acute sectors have folds $j,m,a$
+immediately before them, and their complement has the pentagon
+at the starting end and a $60$ sector at the other.
+We now show that at $V'$ there is a corresponding chain with
+folds $\delta,m,a$, but with the two complementary sectors
+interchanged.
+\begin{itemize}
+\item At $G$ on the tip $t$, the face $W'$ cannot have long
+base $e't$, since its two legs off pentagons would have
+different folds $m,v$. Thus it is the triangle $e'V't$.
+At $V'$ the three creases $v,m,a$ are all off pentagons,
+giving $G$ with $\delta=v$.
+\item At $H$ on the tip $t$, the face $W'$ is obtuse at
+$t$. If it is a parallelogram it is obtuse at $V'$ as well.
+The link $H$ at $V'$ has the two acute sectors following
+this obtuse one. Use its last half as the first sector of
+the chain, giving $\delta=0=v$.
+\item Otherwise $W'$ has long base $e'V'$ and short base
+$tL$ on $P_t$. The mixed fold $u_t>Y$ forces $H$ at $L$
+since $556$ is excluded. The leg $LV'$ therefore has the
+same fold $r$ as $te'$. At $V'$ the three creases $r,m,a$
+off pentagons give $G$ with $\delta=r$.
+\end{itemize}
+
+\subsection*{Interchanging the two complementary sectors}
+The two chains are congruent since the internal folds are
+$m,a$ in both. Write $D'=\arccos K(m,a)$ for their common
+diagonal length. In the complementary spherical triangle
+with sides $60,108,D'$ denote the opposite angles by
+$\alpha,\beta,\gamma$. Compare the angles at the starting
+ray of the chain. Its angle against the diagonal is the same
+in both links, so
+\[
+              j-\delta=\beta-\alpha>0.
+\]
+This immediately excludes the last case, where $j<20<r=\delta$.
+In the other two cases $\delta=v$. At $t$ the chain with
+internal folds $r,r$ has equal angles against its diagonal
+at its two ends. Thus $j-v$ gives the same angle difference
+for the triangle with sides $60,108,D$. This difference
+determines the diagonal uniquely, by Napier's formula
+\[
+       \tan\frac{\beta-\alpha}{2}
+          =\frac{\sin24}{\sin84}\cot\frac{\gamma}{2}
+\]
+and the spherical cosine law. Hence $D'=D$.
+Moreover the starting fold $j$ agrees at $V$ and $t$, as
+does the complementary triangle. The equal starting angle
+against the diagonal fixes the first side of the chain.
+The remaining two sides of length $60$ then have only one
+completion on the convex side of their chord. Thus $m=a=r$,
+contradicting (4). This calculation permits an inserted zero
+fold, since the two internal folds of each chain are strict.
+\end{proof}
+
+\medskip\noindent\textbf{Conclusion for the strip.}
+A terminal side with two five-valent corners admits neither
+a trapezoid nor a triangle. The terminal-face and pentagon
+lemmas therefore force both terminal sides of every
+three-rectangle strip to be short bases of trapezoids. This
+argument used no hypothesis on a second end being marked and
+no assumption of a symmetry of the polytope.

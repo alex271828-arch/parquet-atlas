@@ -1,0 +1,165 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=.9in]{geometry}
+\usepackage{amssymb,booktabs,microtype}
+\setcounter{secnumdepth}{0}\raggedbottom\setlength\emergencystretch{1em}
+\setlength\parindent{0pt}\setlength\parskip{4pt}
+\title{The hexagon pass for convex parquet polyhedra}
+\author{}\date{}
+\begin{document}
+\maketitle
+\section*{Result}
+There are \textbf{11,245 unmarked types outside the four standard families}
+containing an equiangular hexagon after pass 8. Including the four
+standard members gives \textbf{11,249}. The face budget is
+$C_3,C_4,C_5,C_6,Z=(3,3,6,6),A=(3,6,3,6)$, where $C_n=n^n$.
+A type specifies the sphere map and the cyclic angle word of each maximal
+face. Reflection is identified. Side lengths are free, including the six
+lengths of the marked hexagon. A type with several hexagons is counted once.
+
+\begin{center}
+\begin{tabular}{crrr}
+\toprule
+Degree-four corners & Angular belts & Belts occurring & Nonfamily types\\
+on the hexagon & & in closed bodies & with such a hexagon\\
+\midrule
+0 & 13 & 11 & 8,648\\
+2 & 19 & 11 & 5,001\\
+4 & 49 & 8 & 591\\
+6 & 41 & 5 & 215\\
+\bottomrule
+\end{tabular}
+\end{center}
+Of 122 angular belts, exactly 35 occur. The last column counts each
+type once within its row. A type can have hexagons in different rows.
+Of the nonfamily types, 12 have only constant face words, 5,746 have
+$Z$ as their only nonconstant word, 7 have only $A$, and 5,480 have both.
+
+The four standard members are the hexagonal prism, the hexagonal
+antiprism, and the singly and doubly clipped triangular antiprisms.
+The 12 nonfamily types with only constant words are the truncated
+tetrahedron, truncated octahedron, truncated icosahedron, and the Johnson
+solids J3, J18, J22, J54--J57, J65 and J92.
+
+A single family accounts for 8,555 types. Its marked hexagon has
+three pentagons alternating with $C_6$ or $Z$ neighbors and trivalent
+corners. Contracting three alternating edges returns a triangle
+in a Q27 core. The six-word budget and strict positivity select
+297 cores and their allowable openings. The detailed contraction and
+the number of types on each of the four first layers are given below.
+
+\section*{Reconciliation}
+The starting collection contains 11,208 unmarked maps obtained from
+the exhaustive auxiliary trapezoid cases on this budget. Adding the
+regular-faced controls and the four standard members gives 11,222 distinct
+maps. In this order, direct anchored growth adds 16, the core openings
+add 4, the uniform three-triangle belt adds 1, the cut triangular cupola
+adds 2, and the two wholly quadrivalent belts with alternating rectangles
+or pentagons add 3 and 1. Thus the reconciled total is
+\[
+ 11\,222+16+4+1+2+3+1=11\,249 .
+\]
+The reconciliation compares the full canonical angle-labelled maps
+whenever two sources supply the same key. It then reads every
+hexagonal marking independently from the final faces. The per-belt
+index is \texttt{parquet-pass-6.json}. The compressed catalogue
+\texttt{parquet-pass-6-maps.jsonl.gz} contains one incidence map per line.
+
+\section*{Cyclic fold matching and continuations}
+\input{parquet_c6_anchored.tex}
+\input{parquet_c6_cut_cupola.tex}
+
+\section*{The uniform three-triangle belt}
+At every vertex the outside sectors are $(3,3,3)$. The two alternating
+basal fold cosines are $x,y$. Set $c_j=\cos(\pi-2\pi/j)$,
+$s_j=\sin(\pi-2\pi/j)$ and $u=(1-c_6)/2-s_6s_3x$, with $v$ defined
+from $y$. The rising spoke cosines are $(1-4u)/3$ and $(1-4v)/3$.
+For four unit rays, the determinant of the Gram matrix vanishes.
+At a basal vertex the six off-diagonal entries in row order are
+$(1/2,1/2-v,-1/2,1/2,1/2-u,1/2)$. At the outer ends of a common
+edge, use the corresponding Gram equations with the same unknown
+edge fold; for a single remaining sector impose its angle directly.
+Eliminating the other fold and restoring the strict spherical branch
+gives 107 physical isolants among 81 polynomial factors. The end tests
+retain 31. At four of them, incidences with an outer $120^\circ$ angle
+are forced. Two supply too few such incidences, and two force
+trapezoids with previously exhausted vertex links. The growing rim
+excludes 26 of the other 27. The remaining fold is
+$x=y=-\tan(\pi/12)/\sqrt{3}$.
+
+Here each corner-only facet is a triangle; each basal neighbor is a
+triangle $T$ or a trapezoid $Z$. Their upper edges are horizontal and
+make a consistent sequence of turns totaling $2\pi$. For positive side
+lengths the closed circuit therefore bounds a convex section.
+A $T$ contributes one $120^\circ$ station, a $Z$ two $150^\circ$
+stations. In a proper upper cap the sum of the upper sectors at a
+station exceeds the section angle and is strictly below $180^\circ$,
+since the lower sectors already total $180^\circ$. On the six-word
+budget the only possibilities at $120^\circ$ are $(3,4)$ and $(3,5)$;
+at $150^\circ$ the only one is $(3,5)$. Across unlike adjacent stations
+the spherical cosine law produces different folds on their shared
+edge in every admissible order. This eliminates all mixed bracelets.
+For $Z^6$ the section has type $C_{12}$, and the only prospective
+proper cap has the $(3,5)$ trivalent belt already excluded in pass 12.
+For $T^6$, direct growth and exact metric checks give three types
+including the hexagonal antiprism.
+
+\section*{The remaining wholly quadrivalent belts}
+The $Q$ indices in the catalogue number the 157 four-valent rings
+passing the adjacent-edge test. The 81 anchored belts are indexed
+separately by $A1,\ldots,A81$. The five entirely quadrivalent
+belts occurring in a body are as follows. Put $D_k=(3,3,k)(k,3,3)$
+and $M_k=(3,k,3)$, and read products cyclically.
+\begin{center}
+\begin{tabular}{lcr}
+\toprule
+Belt & Cyclic exterior fans & Nonfamily types\\
+\midrule
+$Q1$ & $(3,3,3)^6$ & 2\\
+$Q102$ & $D_4^3$ & 49\\
+$Q104$ & $D_4^2 M_4^2$ & 1\\
+$Q106$ & $D_4^2 M_5^2$ & 143\\
+$Q128$ & $D_5^3$ & 20\\
+\bottomrule
+\end{tabular}
+\end{center}
+\input{parquet_c6_quad.tex}
+
+\paragraph{Rings $Q112$ and $Q141$.}
+These have the respective words $(D_k M_k)^2$ for $k=4,5$.
+Only one first layer survives in each. Around the seed its edge
+panels are $C_k,T,T,C_k,T,T$ and its corner-only panels are
+$T,T,C_k,T,T,C_k$. At two opposite triangle tips the known
+labels $3,3,k$ allow an exterior gap of at most $120^\circ$.
+Across the retained interval one gap increases and the other
+decreases, and both equal $120^\circ$ at
+\[
+          x=1-4\cos(\pi/k)/\sqrt{3}.
+\]
+At that unique possible fold, the two directed searches visit 3 and
+3 states for $k=4$, and 164 and 31 for $k=5$. Both exhaust their
+disks without a closed map.
+
+\subsection{Two adjacent $M$ corners after two $D_4$ pairs}
+For $Q104,Q106$ mark every basal trapezoid in a new assignment.
+Its two acute seed corners have degree four and its two obtuse
+corners have degree at most four by positive curvature. The case
+with a trivalent far corner therefore reduces to the exhaustive
+trapezoid list. Requiring two missing sectors at each far corner
+leaves one cell at denominator $32768$ for $Q104$ and two adjacent
+cells at denominator $4096$ for $Q106$.
+
+Each remaining whole-face assignment has an exposed fan $(6,3,k)$
+where $k=4,5$ respectively. Its angle budget permits just one additional
+sector $3$, or a direct ray identification. The dot product of its end
+rays is strictly below one in both covers, so it must equal $1/2$.
+Interval differentiation of that dot product on the entire retained
+interval gives a strictly signed derivative. Both equations hold at
+$x=-\sqrt{5}/3$. At this fold, testing the 3 or 6 remaining layers
+in both growth orders, respectively, gives one intrinsically infeasible
+terminal for $Q104$. For $Q106$ there are four direct terminals, two
+with positive common lengths. Both already occur in the reconciled
+catalogue. Reading the markings gives the entries in the table.
+
+\input{parquet_c6_pentagon_stations.tex}
+\input{parquet_c6_square_triangle_stations.tex}
+\end{document}

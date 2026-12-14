@@ -1,0 +1,86 @@
+\subsection{The three triangular stations of square belt 102}
+The first layer has three rectangles alternating with three triangles
+along $C_6$, and one triangle at each of its six corners. Write $x$ for
+the interior-dihedral cosine on a triangle-adjacent seed edge. Each
+apex $U$ of a basal triangle has three incident $60^\circ$ sectors
+already present. If one additional face completes its link, that
+sector can be $3,4,5$ or $6$. The four single-sector fold certificates
+test the resulting four values of $x$ exactly. If the known chain at
+$U$ closes by an identification, its end rays coincide. The gap
+cosine there is $1-2((1-3h)/4)^2$, where $h$ is the common
+triangle-side spoke cosine. The strict physical interval has $-1<h<1-2/\sqrt3<0$,
+so the gap is nonzero.
+Alternatively, the interval program retains every box permitting
+coincidence. For the other folds the link must have two additional
+sectors at each of the three apexes.
+
+Let $B_l,B_r$ be the rectangle endpoints adjacent to $U$. A choice
+of two missing sector labels at $U$ determines the outgoing ray to a
+vertex $W$ by intersection of two small circles on the unit sphere.
+Enumerate both whole face words on that ray. Each word fixes the
+sector and dihedral arriving along $UB_l$ or $UB_r$. At either $B$,
+the resulting chain has labels $(4,3,p)$ and leaves at most two more
+sectors. Complete it and choose the entire face along the new panel's
+outer side. Whenever the panel $BUW$ is triangular, the complementary
+sector recorded at $B$ reaches $W$ along that same side with its
+determined dihedral. Impose the resulting link at $W$. When both
+panels are triangular, the two outer faces can be a single face:
+the link at $W$ must then be a strict spherical triangle with the
+corresponding two prescribed hinges. This possibility is explicitly
+included.
+
+Next match two stations across the remote edge of their common
+rectangle. Insist on the same hinge and the same full word for the
+upper face, reversed between the two ends. If the upper face is a
+triangle, both flank conditions act at the same apex. If it is a
+quadrilateral, they act on the two ends of its opposite edge and
+must give matching labels and hinges along that edge. A triangle
+on the connection from $W$ to one of these far vertices transports
+the sector and hinge required at $W$ to that far vertex. At an upper
+triangle apex the three known sectors can already close, or the two
+arriving outer sectors can coincide. Both possibilities are retained.
+A pair of distinct maximal facets of a convex polyhedron cannot
+share two edges, which excludes further coincidences among the faces
+in each such partial fan. Take the cyclic join of the three stations
+without imposing symmetry on their completions.
+
+Interval evaluation on the whole strict physical fold domain leaves
+only cells 653260 through 653265 in the normalized subdivision of
+denominator $2^{22}$. On their union, forbid single-sector
+completions at the rectangle flanks and repeat the same test: no
+continuation remains. Only two local equalities could have been
+removed. With two $3$ sectors added at $U$, the chain $(4,3,3)$ at
+$B$ requires a single $6$. With $4,3$ added at $U$ and the $4$
+adjacent to that $B$, the chain $(4,3,4)$ requires a single $5$.
+
+For completeness, the scalar checks use the following expressions.
+Write $c_j=\cos(\pi-2\pi/j)$ and $s_j=\sin(\pi-2\pi/j)$.
+Let $u,v$ be the initial and terminal unit rays of the three-sector
+chain at $U$, let $r$ be its second ray, and put $g=u\cdot v$.
+For missing labels $(a,3)$, $a=3$ or $4$, the new ray is
+\[
+ m=\frac{c_a-gc_3}{1-g^2}u+\frac{c_3-gc_a}{1-g^2}v,\qquad
+ z=m+\sqrt{\frac{1-m\cdot m}{1-g^2}}(u\times v).
+\]
+Thus $(r\cdot z-c_3c_a)/(s_3s_a)$ is the incoming hinge cosine
+from the apex. It provides the second hinge of the chain $(4,3,a)$
+at $B$; the first is the old rectangle spoke. Its endpoint dot
+product must be $c_6$ for $a=3$ and $c_5$ for $a=4$.
+Both equalities hold exactly at $x=-\sqrt5/3$. On the union of the
+six cells the two derivatives with respect to $x$ are enclosed by
+$[7.09,7.11]$ and $[2.42,2.44]$. Thus both equations have only
+that root there. It is already among the four independently
+exhausted single-sector folds.
+
+The interval calculation and the two exact transverse-root checks
+are implemented separately in the two programs
+\begin{center}\small\ttfamily
+parquet\_c6\_square\_triangle\_stations.py\\
+parquet\_c6\_square\_triangle\_pin.py
+\end{center}
+Combining these
+with the mixed basal bracelets and the nontriangular corner cases
+gives 49 unmarked types on belt 102, all outside the four standard
+families. The auxiliary trapezoid catalogue accounts for 43 and
+the two regular controls $J_{57},J_{92}$ supply two further types.
+The other four occur at $x=-\sqrt5/3$.

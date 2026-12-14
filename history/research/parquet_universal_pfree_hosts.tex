@@ -1,0 +1,181 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amssymb}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\dg}{^\circ}
+\title{A finite host list for pentagon-free parquet polyhedra}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+
+A pentagon-free five-face parquet polyhedron has triangular facets with
+angles $60\dg$, rectangular facets, and quadrangular facets with two
+$60\dg$ and two $120\dg$ corners. We work with strictly convex facet maps.
+The core convention assigns selected rectangles and singleton vertices
+their own sites. At each shared corner, one selected face owns the corner
+and the remaining incidences go from its site to the other sites at that
+corner. The original edges on selected perimeters are recorded in the site
+decorations. All other original edges are retained between their endpoint
+owners. Parallel edges are merged in the underlying simple graph.
+
+\begin{theorem}
+Every such polyhedron has a decorated core on at most eleven sites, or a
+twelve-site core whose underlying graph is simple and has a spherical
+embedding with the following corner labels. Every face is a triangle
+with three $60\dg$ labels or a quadrangle with two $60\dg$ and two
+$120\dg$ labels. The labels at every site sum to $300\dg$.
+\end{theorem}
+\begin{proof}
+Choose a minimum set of rectangles covering all vertices incident to any
+rectangle. Denote its size by $m$, the number of rectangle vertices by
+$n$, and the number of remaining vertices by $u$. Select these $u$
+vertices individually. Each chosen rectangle has a private corner
+belonging to no other chosen rectangle. Choosing one such corner per
+rectangle gives $m$ distinct corners with multiplicity one. Every other
+rectangle corner belongs to at most three chosen rectangles, so
+$4m\le m+3(n-m)$, or $2m\le n$.
+
+Write the angular defect of a vertex as $30\dg s_v$. At every rectangle
+vertex $s_v\ge1$, and at every other vertex $s_v$ is a positive even
+integer. Consequently
+\[
+   2(m+u)\le n+2u\le\sum_v s_v=24.
+\]
+Suppose $m+u=12$. Then every rectangle vertex has defect $30\dg$ and
+each remaining vertex has defect $60\dg$. Exactly one corner of each
+selected rectangle is private and the other three have multiplicity
+three. At a triple vertex the three rectangles leave a $60\dg$ sector.
+An unselected rectangle could therefore have only private vertices.
+Its four private vertices belong to four different selected rectangles.
+Removing two of those rectangles and adding the unselected rectangle
+would still cover every rectangle vertex, since a triple vertex loses
+at most two rectangles. This contradicts minimality. Thus all rectangles
+were selected, and every private corner is incident to just one rectangle.
+
+If $m=0$, the original facet map already has the required labels.
+Otherwise consider a rectangle with private corner $y$. Neither side
+incident to $y$ is shared with another rectangle. At each of its
+neighbors on the rectangle boundary, the triple star implies that at
+least one of the two incident sides is shared. These two forced shared
+sides meet opposite $y$. Their neighboring rectangles are distinct
+because two facets of a convex polyhedron meet in at most an edge.
+Thus rectangle adjacency by edges is a disjoint union of cycles.
+On one cycle index its rectangles $R_i$ cyclically and call the corner
+of $R_i$ opposite its private corner $y_i$ the vertex $x_i$.
+At $x_i$ the middle rectangle in the triple star is $R_i$, so the $x_i$
+are distinct. The four corners of $R_i$ are its private corner $y_i$ and the three
+shared corners $x_{i-1},x_i,x_{i+1}$.
+Indeed the common edge of $R_i$ and $R_{i+1}$ contains both $x_i$ and
+$x_{i+1}$. A cycle of length three would make two rectangles share
+three vertices. For length four, $R_i$ and $R_{i+2}$ would share the two
+vertices $x_{i-1},x_{i+1}$, opposite in $R_i$. Both cases are impossible.
+
+Assign $x_i$ to $R_i$ at every triple. The two unowned incidences
+between each adjacent pair $R_i,R_{i+1}$ are now parallel edges. They
+bound a bigon obtained from the two triangles between their shared side
+and the inserted rectangle centers. Delete one edge of this bigon.
+Each side of a selected rectangle with a single neighboring rectangle
+contributes precisely this bigon, and the remaining regions correspond to
+the original nonrectangular facets. More explicitly, expand each rectangle
+to the four triangles from its center, erase old perimeter edges, and
+contract the spokes to owned vertices. At $x_i$ the sole nonrectangular
+corner is $60\dg$, between $R_{i-1}$ and $R_{i+1}$. It gives one corner
+at site $R_i$. The remaining nonrectangular corners of $R_i$ come from
+$y_i$ in their original cyclic order. Thus the new face walks preserve all
+the original nonrectangular face lengths and labels. At a rectangle site
+the surviving labels now total
+\[
+      60\dg+(330\dg-90\dg)=300\dg.
+\]
+At a singleton they total $300\dg$ by the defect equality.
+
+For simplicity, every surviving original edge has endpoints among the
+$y_i$ and the singleton vertices. Each is the only vertex of its kind
+in its site, so distinct such edges stay distinct and none becomes a
+loop. The only possible coincidence with the remaining shared-corner
+edges would be an original edge $y_iy_{i+1}$. Since a rectangle is a
+parallelogram,
+\[
+   y_i=x_{i-1}+x_{i+1}-x_i,\qquad
+   y_{i+1}=x_i+x_{i+2}-x_{i+1}.
+\]
+If a linear functional exposed the edge $y_iy_{i+1}$, it would take
+strictly smaller values at both $x_{i-1}$ and $x_{i+2}$. But
+$x_{i-1}=y_i-(x_{i+1}-x_i)$ and
+$x_{i+2}=y_{i+1}+(x_{i+1}-x_i)$, a contradiction.
+Finally an original nonrectangular facet cannot contain both $x_i$
+and $y_i$, since those are opposite corners of $R_i$.
+Hence its vertices remain distinct. This proves the theorem.
+\end{proof}
+
+\begin{theorem}
+The file \texttt{pentagon-free-hosts.g6} lists 553 twelve-vertex
+triangulations containing a core of every pentagon-free five-face
+parquet polyhedron. For cores from the twelve-site equality construction,
+the sublist \texttt{pentagon-free-tight-hosts.g6} has 87 members.
+\end{theorem}
+\begin{proof}[Finite enumeration]
+Complete each quadrangular face by one simple diagonal. At each step,
+if one diagonal is present outside the face, the other is absent,
+because the two diagonals alternate along a simple four-cycle.
+Among all such completions of the exhibited embedding, take the
+triangulation $T$ of smallest rank. The rank is the descending list
+of degrees followed by the canonical graph6 string from nauty's
+\texttt{labelg}. The added diagonals form a matching between pairs of
+triangles in the face dual of $T$. A flippable edge whose flip strictly
+lowers the rank cannot be an added diagonal. For each host on the list
+of 7,595 spherical triangulations of order twelve, consider those dual
+matchings $D$ that avoid these edges. The degree $d(v)$ after deletion
+must be between three and five. Each diagonal in $D$ produces a quadrangle
+to which two distinct obtuse corners must be assigned. Exactly $5-d(v)$
+such assignments must meet each site $v$.
+
+The accompanying program carries out these finite tests. When a vertex
+has provisional degree $d>5$, it branches on every compatible set of
+$d-5$ further incident deletions. Once all degrees are at most five,
+it tests the angles and continues with all compatible additional
+deletions if needed. It accepts 87 triangulations. To cover the smaller
+cores, first triangulate and extend to eleven vertices, then insert a
+degree-three vertex in any triangle. Enumerating degree-three deletion
+cards of the order-twelve hosts gives all 1,249 eleven-vertex triangulations.
+Greedy set cover, with ties in graph6 order, augments the 87 by 466 hosts
+until every card is represented. This last step uses no assumption about
+which smaller cores are realizable.
+\end{proof}
+
+\begin{theorem}
+Sixteen twelve-vertex triangulations suffice for all twelve-site cores
+in the first theorem. A list of 483 suffices for all pentagon-free cases.
+\end{theorem}
+\begin{proof}[Finite enumeration]
+Revisit the 87 candidate hosts and enumerate all matchings of admissible
+diagonals. Delete the matched diagonals, verify the corner labels and
+canonicalize the resulting graphs. The union has 7,135 bare graphs.
+For each graph, a subgraph-embedding backtrack tests possible images of
+each vertex in sixteen supplied hosts. Every graph has an embedding.
+The compressed certificate gives the graph6 words of the target and
+host followed by the permutation of the twelve vertices encoded as
+letters A through L. A separate standard-library verifier checks every
+listed edge under all 7,135 permutations.
+The twelve hosts from the archive cover 4,373 of these 7,135 angular
+candidates. The remaining 2,762 are not certified as realizable maps.
+
+Adjoining the precomputed 470-host cover for order eleven and removing
+redundant hosts while keeping the sixteen gives the 483 listed in
+\texttt{pentagon-free-reduced-hosts.g6}. All 1,249 deletion cards
+are checked afresh in the resulting set. The choice of the sixteen
+requires no minimality claim.
+\end{proof}
+
+\smallskip
+\noindent\textit{Replay.} From the project's \texttt{research} directory, run
+\begin{quote}\small\ttfamily
+python parquet\_universal\_pfree\_hosts.py\\
+python parquet\_universal\_pfree\_shadows.py\\
+python parquet\_verify\_pfree\_embeddings.py
+\end{quote}
+The programs use NetworkX, a C++17 compiler and \texttt{labelg}.
+Their graph6 lists are written under \texttt{output/parquet-universal-hosts/}.
+\end{document}

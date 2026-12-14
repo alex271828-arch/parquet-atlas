@@ -1,0 +1,101 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,margin=.88in]{geometry}
+\usepackage{amssymb,booktabs,tikz}
+\usepackage{hyperref}
+\definecolor{INK}{HTML}{174B65}
+\definecolor{WARM}{HTML}{A34520}
+\hypersetup{colorlinks=true,allcolors=INK,pdftitle={Excluding the cyclic star 3356 in the equality case of pass Z}}
+\newtheorem{lemma}{Lemma}
+\newtheorem*{theorem}{Exclusion theorem}
+\newtheorem*{corollary}{Reduction theorem}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{\color{INK}#1.}\quad}
+\title[The exclusion of $3356$ in pass $Z$]{\color{INK}Excluding the cyclic star $3356$ in pass $Z$\\
+\large The equality case with any number of apices}
+\date{}
+\begin{document}
+\maketitle
+\raggedbottom
+\emergencystretch=1.25em
+\noindent
+Let $Q$ be a convex three-dimensional polytope with maximal facets
+of the following cyclic angle words, including at least one $Z$.
+The letters $3,4,5,6$ denote angles of $60,90,108,120$ degrees.
+\[
+ T=333,\qquad R=4444,\qquad P=55555,\qquad A=3636,\qquad Z=3366 .
+\]
+Write $p$ for the number of pentagons and $u$ for the number of
+vertices of type $33333$, called \emph{apices}. The original lengths
+are arbitrary subject to realizability.
+\begin{theorem}
+If $p+u=12$, no vertex has type $3356$ in either cyclic orientation.
+The type $556$ is also absent. If rectangles occur they form a single
+belt of ten and $p$ is eleven or twelve.
+\end{theorem}
+\noindent
+At a vertex incident to $j$ pentagons the defect is $12j+30h$
+degrees with $h\ge0$ integral, by congruence, positivity and
+$j\le3$ (three pentagons leave no room for another angle).
+An apex costs $h=2$. Summing gives
+\[
+  12-p-u=\tfrac12\sum_{v\ {\rm not\ an\ apex}}h_v .
+\]
+Hence every other vertex is \emph{ordinary}, with $h=0$, and lies on
+a pentagon. This is where the equality enters the proof.
+
+\head{The new configuration}
+Write $H=6533$ up to reversal. The mixed fold lemma \cite{mixed}
+allows us to use the local bounds of the eleven- and twelve-pentagon
+proof \cite{companion}. Its main restriction was that a trapezoid
+could never reach an apex. Now its long base can join two of them.
+\begin{center}
+\begin{tikzpicture}[scale=.865,line join=round,every node/.style={font=\small}]
+\coordinate (U) at (-1,0); \coordinate (V) at (1,0);
+\coordinate (R) at (-1.9,-1.67); \coordinate (Q) at (1.9,-1.67);
+\coordinate (D) at (-1.6,1.43); \coordinate (E) at (1.6,1.43);
+\coordinate (S) at (-3.22,.14); \coordinate (O) at (3.22,.14);
+\coordinate (L) at (0,2.37);
+\fill[INK!10] (D)--(U)--(V)--(E)--(L)--cycle;
+\fill[WARM!14] (U)--(V)--(Q)--(R)--cycle;
+\draw[thick,INK] (L)--(D)--(U)--(R)--(Q)--(V)--(E)--cycle;
+\draw[very thick,WARM] (U)--(V) (R)--(Q);
+\draw[thick,INK] (R)--(S)--(D) (S)--(U) (Q)--(O)--(E) (V)--(O);
+\foreach \p/\lab/\dir in {U/U/above right,V/U'/above left,R/R/below,Q/R'/below,D/D/above left,E/D'/above right,S/S/left,O/S'/right,L/L/above}
+ {\fill[INK] (\p) circle (1.9pt) node[\dir=1pt] {$\lab$};}
+\node at (0,1.06) {$P$}; \node at (0,-.87) {$F$};
+\node at (-2,-.56) {$M$};\node at (-1.99,.57) {$N$};
+\node[anchor=west,align=left,text width=7.1cm] at (4.1,.23)
+{The case of two apices $R,R'$ on the long base, with $H$ at $U,U'$.
+The equal leg folds and the common long-base fold determine identical
+links at $R,R'$. We must still prove which vertices at $S,S'$ can
+be apices and which faces are triangles. The drawing shows the
+triangular case.};
+\end{tikzpicture}
+\end{center}
+\noindent
+The proof uses this symmetry only for angular data.
+It assumes neither a reflection of the body nor equal sides of $P$.
+The rectangle case is separate. The calculations below and the
+older lemmas they invoke require no catalogue of pass $Z$ bodies.
+
+\head{The gain}
+Once $H$ is excluded, the apex rigidity theorem \cite{apex} applies.
+For the entire equality case we can contract to a polyhedron whose
+apices can all be cut away, leaving just four possible unit sources.
+This is Conjecture~II of the project.
+\newpage
+\input{links}
+\newpage
+\input{locations}
+\newpage
+\input{tips}
+\newpage
+\input{paired}
+\newpage
+\input{identities}
+\newpage
+\input{bound}
+\newpage
+\input{ordinary}
+\newpage
+\input{end}
+\end{document}

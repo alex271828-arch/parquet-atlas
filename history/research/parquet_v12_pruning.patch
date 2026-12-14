@@ -1,0 +1,213 @@
+--- a/pp_delayed.hpp
++++ b/pp_delayed.hpp
+@@ -1,5 +1,10 @@
+ #pragma once
++#ifndef SURF
++#define SURF 14
++#endif
+ // Included by pp_search.cpp after the concrete sphere-map predicates.
++#include <map>
++#include "pp_fold_bound.hpp"
+ namespace delayed {
+ using Mask = uint8_t;
+ using Domains = array<Mask, MF>;
+@@ -142,6 +147,24 @@
+                     mx = max(mx, a);
+                 }
+             }
++            if(n>=3){
++                if(split>=0) {
++                    int place=1<<(3*(n-1-split));
++                    for(int a=1;a<=4;a*=2)if(m[split]&a) {
++                        int sub=k-(m[split]-a)*place;
++                        for(int j=0;j<n;++j){
++                            auto& out=folded::ranges[k][j]; auto in=folded::ranges[sub][j];
++                            out.lo=min(out.lo,in.lo);out.hi=max(out.hi,in.hi);
++                        }
++                    }
++                } else if(total<360 && 2*mx<total) {
++                    for(int j=0;j<n;++j){
++                        int side[5];
++                        for(int i=0;i<n;++i)side[i]=degrees[__builtin_ctz(m[(j+1+i)%n])];
++                        folded::ranges[k][j]=folded::from_sides(side,n);
++                    }
++                }
++            }
+             for (int closed = 0; closed < 2; ++closed) {
+                 Entry &e = stars[closed][k];
+                 if (split >= 0) {
+@@ -264,6 +287,7 @@
+         int tokens = 0;
+         uint64_t edge_fold[MD]{};
+         int triple_key[MD];
++        int edge_range[MD]{};
+         for (int i = 0; i < p.n; ++i) {
+             const Vertex &v = p.v[i];
+             if (v.d == 0)
+@@ -276,6 +300,14 @@
+                 return false;
+             if (!v.closed)
+                 continue;
++            if (SURF & 8) for(int j=0;j<v.d;++j){
++                int dart=v.seq[j], twin=s.twin[dart], other=edge_range[twin];
++                if(other){
++                    auto a=folded::ranges[k][j], b=folded::ranges[other>>3][other&7];
++                    if(a.hi<b.lo || b.hi<a.lo) return false;
++                }
++                edge_range[dart]=(k<<3)|j;
++            }
+             int ps = 0;
+             for (int j = 0; j < v.d; ++j)
+                 ps += s.ft[s.dface[v.seq[j]]] == 'P';
+@@ -354,15 +386,94 @@
+     }
+     return true;
+ }
++static int code_prefix(const St& s, int start, bool mirror, int* ref,int cap, bool insert) {
++    short num[MD],q[MD];fill(num,num+s.nd,-1);
++    int n=1,at=0;q[0]=start;num[start]=0;
++    for(int i=0;i<n && at<cap;i++) {
++        int d=q[i], adj[2]={mirror?s.dprev[d]:s.dnext[d],s.twin[d]};
++        for(int e:adj) {
++            if(e<0 || at==cap)return insert?at:0;
++            if(num[e]<0){num[e]=n;q[n++]=e;}
++            if(insert) ref[at]=num[e];
++            else if(ref[at]!=num[e])return num[e]<ref[at]?-1:1;
++            at++;
++        }
++    }
++    return insert?at:0;
++}
++static bool prefix_ok(const St& s,const Patch& p) {
++    const Vertex* root=nullptr;
++    for(int i=0;i<p.n;i++)if(p.v[i].key==s.vcl[s.root])root=&p.v[i];
++    if(!root->closed)return true;
++    int n=root->d,r=signature(s,s.root,n,false);
++    int ref[2*MD];int k=code_prefix(s,s.root,false,ref,2*s.nd,true);
++    for(int i=0;i<p.n;++i){const Vertex& v=p.v[i];if(!v.closed||v.d!=n)continue;
++        for(int j=0;j<n;++j)for(int rev=0;rev<2;++rev){
++            int c=v.seq[j],d=rev?s.dprev[c]:c;
++            if(d==s.root&&!rev)continue;
++            if(signature(s,c,n,rev)==r && code_prefix(s,d,rev,ref,k,false)<0)return false;
++        }
++    }
++    return true;
++}
++static thread_local uint64_t forced_moves=0, genus_cuts=0, no_extension=0;
++static bool planar(const St& s,int nv){
++    unsigned char seen[MD]{};
++    int boundary_edges=0, cycles=0;
++    for(int d=0;d<s.nd;++d) if(s.twin[d]<0) {
++        ++boundary_edges;
++        if(seen[d]) continue;
++        ++cycles;
++        int e=d;
++        do {
++            seen[e]=1;
++            e=s.dnext[e];
++            while(s.twin[e]>=0) e=s.dnext[s.twin[e]];
++        } while(e!=d);
++    }
++    int edges=(s.nd+boundary_edges)/2;
++    return nv-edges+s.nf+cycles==2;
++}
+ static bool settle_patch(St &s) {
+-    int members[MD][5], mc[MD];
+-    if (!settle_topology(s, members, mc))
+-        return false;
+-    Patch p(s, members, mc);
+-    for (int i = 0; i < p.n; ++i)
+-        if (!p.v[i].d)
+-            return false;
+-    return root_ok(s, p) && propagate(s, p, s.domains);
++    for(;;){
++        int members[MD][5], mc[MD];
++        if (!settle_topology(s, members, mc)) return false;
++        Patch p(s,members,mc);
++        for(int i=0;i<p.n;i++) if(!p.v[i].d) return false;
++        if(!root_ok(s,p) || !propagate(s,p,s.domains)) return false;
++        if((SURF&4) && !prefix_ok(s,p))return false;
++        if(SURF&1) if(!planar(s,p.n)){++genus_cuts;return false;}
++        if(!(SURF&2)) return true;
++        int maxd=5;
++        for(int i=0;i<p.n;i++) if(p.v[i].key==s.vcl[s.root] && p.v[i].closed) maxd=p.v[i].d;
++        bool again=false;
++        for(int i=0;i<p.n;i++) {
++            const Vertex& v=p.v[i];
++            if(v.closed)continue;
++            if(v.d<maxd){
++                int sum=0;
++                for(int j=0;j<v.d;++j){
++                    int d=v.seq[j],f=s.dface[d],typ=s.ft[f];
++                    if(typ=='Q'){
++                        int mask=corner_angles[d-p.base[f]][s.domains[f]];
++                        sum+=(mask&1)?60:(mask&2)?90:120;
++                    } else sum+=s.dang[d];
++                }
++                if(sum+60<360) continue;
++            }
++            if(v.d<3){++no_extension;return false;}
++            int a=-1,b=-1;
++            for(int j=0;j<v.d;++j){
++                int d=v.seq[j];
++                if(s.twin[d]<0) a=d;
++                if(s.twin[s.dprev[d]]<0) b=s.dprev[d];
++            }
++            if(a<0 || b<0)throw runtime_error("not a link path");
++            if(a==b||s.dface[a]==s.dface[b]||!glue(s,a,b)){++no_extension;return false;}
++            ++forced_moves;again=true;break;
++        }
++        if(!again)return true;
++    }
+ }
+ 
+ template <class F> static bool expand(const St &s, St &scratch, F &&visit) {
+--- /dev/null
++++ b/pp_fold_bound.hpp
+@@ -0,0 +1,46 @@
++#pragma once
++namespace folded {
++constexpr int scale=1000000;
++struct Range {int lo=scale+1, hi=-scale-1;};
++inline Range triangle(int a, int b, int c) {
++    constexpr int bits = 96;
++    arb_t pi, ca, sb, cc, sa, cosb, work;
++    arb_init(pi); arb_init(ca); arb_init(sb); arb_init(cc);
++    arb_init(sa); arb_init(cosb); arb_init(work);
++    arb_const_pi(pi,bits); arb_div_si(pi,pi,180,bits);
++    arb_mul_si(work,pi,a,bits); arb_sin_cos(sa,ca,work,bits);
++    arb_mul_si(work,pi,c,bits); arb_sin_cos(sb,cc,work,bits);
++    arb_mul_si(work,pi,b,bits); arb_cos(cosb,work,bits);
++    arb_mul(work,ca,cc,bits); arb_sub(work,cosb,work,bits);
++    arb_mul(sa,sa,sb,bits); arb_div(work,work,sa,bits);
++    arb_mul_si(work,work,scale,bits);
++    arf_t l,h; arf_init(l); arf_init(h);
++    arb_get_interval_arf(l,h,work,bits);
++    Range r{int(arf_get_si(l,ARF_RND_FLOOR)),int(arf_get_si(h,ARF_RND_CEIL))};
++    arf_clear(l); arf_clear(h); arb_clear(pi); arb_clear(ca); arb_clear(sb);
++    arb_clear(cc); arb_clear(sa); arb_clear(cosb); arb_clear(work);
++    return r;
++}
++
++// Incircle radius independent: this is an angular constraint on the tangent cone.
++inline Range from_sides(const int* sides,int n) {
++    static map<array<int,3>,Range> cache;
++    int p[6]{};
++    for(int i=0;i<n;i++) p[i+1]=p[i]+sides[i];
++    int total=p[n]; Range out{};
++    if(n>3 && 2*(sides[0]+sides[n-1])<=total) out.lo=-scale;
++    for(int i=1;i<n;i++){
++        if(2*p[i]==total) out.hi=scale;
++        for(int j=i+1;j<n;j++){
++            int a=p[i],b=p[j]-p[i],c=total-p[j];
++            if(2*max({a,b,c})>=total)continue;
++            array<int,3> key{min(a,c),b,max(a,c)};
++            auto it=cache.find(key);
++            if(it==cache.end()) it=cache.emplace(key,triangle(a,b,c)).first;
++            out.lo=min(out.lo,it->second.lo); out.hi=max(out.hi,it->second.hi);
++        }
++    }
++    return out;
++}
++static Range ranges[65536][5], open_ranges[65536][5];
++}

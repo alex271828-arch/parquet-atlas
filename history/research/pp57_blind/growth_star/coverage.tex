@@ -1,0 +1,63 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\newtheorem{proposition}{Proposition}
+\title[Alternating-star disk growth]{Coverage of disk growth from an alternating four-face star}
+\author{}\date{}
+\begin{document}\maketitle
+Write $P$ for an equiangular pentagon. In the $57$-vertex branch with twelve
+pentagons there are three double-pentagon vertices of angle sum $336^\circ$.
+Their $120^\circ$ residual angle is either a single $120^\circ$ sector or a
+pair of $60^\circ$ sectors. If the pentagons are neighbors at the vertex,
+they share an edge whose other endpoint is also a double vertex. No third
+pentagon can occur at either endpoint. Thus the number of edge-type double
+vertices is even. There are one or three isolated point contacts. At any
+such contact the star is $P,F,P,G$, with both $F,G$ acute at the contact.
+
+\begin{proposition}Every convex five-face type in this branch has an ordering
+of its faces in which the four faces of a chosen isolated point contact are
+the initial disk and all subsequent faces attach across rim arcs, with the
+last face capping the whole rim.\end{proposition}
+\begin{proof}
+Let $v$ be the chosen vertex and $p$ an interior point. At
+$q=v+\varepsilon(v-p)$ all supporting planes of facets incident to $v$
+strictly separate $q$ from the polyhedron. For sufficiently small positive
+$\varepsilon$ all other facet planes have $q$ on their interior side, since
+$v$ is strictly on that side. Perturb $q$ and the line through an interior
+point within this open visibility chamber to general position. The line
+shelling theorem for convex polytope boundaries gives a shelling whose
+initial facets are exactly the visible facets from $q$. Their union is the
+closed vertex star. Distinct facets at $v$ can meet elsewhere only along an
+incident edge, so its only vertex identifications are the common apex and
+the shared spokes of consecutive facets. In dimension three the subsequent
+shelling intersections are arcs of edges on the boundary of the disk, with
+the entire boundary at the last facet. This is exactly the disk extension
+operation used here.
+\end{proof}
+
+Four choices are possible for each acute gap: a triangle, a parallelogram at
+its acute corner, or a trapezoid in either rooted orientation. Swapping the
+two pentagons interchanges the gaps. Mirror reflection reverses both rooted
+gap words. The resulting seven orbits contain all sixteen ordered possibilities.
+
+Fix a rooted oriented dart from the apex in the first pentagon. This fixes
+the apex, hence identifies the protected four-face star intrinsically in
+every subsequent disk. A breadth-first traversal of oriented face successors
+and twins defines an invariant order on its facets. For a disk admitting a
+shelling down to its protected star, take the first removable non-seed facet
+in this order whose deletion admits such a shelling. Test the latter condition
+by finite recursion decreasing the face count. The only successful base is
+the protected star. Precisely this parent is allowed as a forward extension.
+The face just attached already has a witness through its actual construction.
+For a closed map any exterior non-seed facet can be the first deletion, with
+the same recursive test. Thus canonical deletion retains a rooted path for
+every covered sphere. Closed keys subsequently discard both the rooting and
+orientation and identify multiple choices of contact or seed.
+
+For the mixed branch the chosen point uses the entire isolated-contact allowance.
+Other double vertices must be the ends of the same shared pentagon edge. The
+separated branch allows all three contact points and forbids shared pentagon edges.
+Both conditions are necessary and checked during growth. When a sphere closes,
+the engine checks every long trapezoid base and retains the sphere precisely if
+some such base is unpaired. The statement concerns generation of combinatorial
+candidates. Strict convex realizability is a further condition.
+\end{document}

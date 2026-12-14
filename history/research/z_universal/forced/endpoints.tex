@@ -1,0 +1,52 @@
+\newpage\section*{Which corners can receive a high mixed fold?}
+For this and the next section write $T=5333$, $U=553$ for vertex types.
+A \emph{high} edge is a mixed
+edge with fold at least $\nu=65.19889\ldots$.
+\begin{lemma}
+Every end of a high edge has type $T,U$ or $D$.
+\end{lemma}
+\begin{proof}
+Suppose now the high edge with fold $a$ ends at $C,H$ or $G$.
+The five edges of this pentagon have folds
+\[
+                     m,\ a,\ c,\ e,\ v
+\]
+in order, with $m<7.69$, $a<M$ by Lemmas~\ref{numeric}
+and~\ref{minimum}. Whenever a mixed edge of fold
+below $7.69$ has a mixed neighbor, that neighbor must lie
+strictly between $57$ and $M$. Its corner is $C,H$ or $G$, and
+the lower bound follows from $J(7.69,57)<-1/2$ and monotonicity.
+
+If the last edge is shared with another pentagon, it starts at
+$E$ and its fold exceeds the $5|5$ fold at $U$ by substitution
+at $7.69$. Thus its far end too is $E$, giving $e=m$.
+The edge of fold $c$ must be mixed, since a $5|5$ neighbor of
+$a$ would require $U$ or $E$, whereas $\nu\le a<M$.
+Thus $57<c<M$. But two mixed folds between $57$ and $M$ cannot
+meet. The only possible corner would be $T$, at which the two
+folds straddle $M$ or both equal it.
+
+Consequently $v$ is mixed and $57<v<M$. By the corner tests at
+the far ends of $a$ and $v$, the folds $c,e$ are both mixed,
+each either above $M$ at $T$, or below $24.5$ at $C,H,G,D$
+(use $D(57)<24.5$). They cannot both be small by
+$J(24.5,24.5)<-1/2$, nor both above $M$. Up to reversal
+let $c>M$. The argument only uses $a,v\in(57,M)$ here.
+Its far end is $D$ and $e=D(c)$. The next corner $e,v$ is
+$C,H$ or $G$, since $D$ would give $v=c$. Hence $e<13$.
+
+This is impossible for an edge of fold $c>M$ joining $T$ to $D$.
+Indeed $D(90)>13$, so $c>90$. The face on this pentagon side
+has two acute ends. It cannot present a long base because the
+flank at $D$ is on a pentagon at $e<13$. It is therefore a triangle.
+Its remaining side has fold $q<27$ by adjacent transfer at $T$
+from $90$. That side is off pentagons. At the third vertex the
+triangle therefore has folds $e,q$, forcing
+\[
+ -1/2\le h(e,q)=b(1-3\cos q)/4-ds\cos e(1+\cos q)/2
+                          +ds\sin e\sin q .
+\]
+The lower bound holds at $H,G,C,E$ by the complementary sectors,
+splitting a $6$ at $C$ if needed. Yet $h$ increases in both
+arguments on this rectangle and $h(14,27)<-1/2$.
+\end{proof}

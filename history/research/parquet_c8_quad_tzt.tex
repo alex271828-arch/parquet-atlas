@@ -1,0 +1,104 @@
+Consider the all-dimer belt with triangular corner-only faces. Suppose one
+station has a basal trapezoid with an upper face of type \(k^k\), where
+\(k=4\) or \(5\), and a \(60^\circ\) face sector on either flank.
+The following necessary condition applies independently on each flank.
+It uses only the face words and therefore also applies to a nonregular
+representative of the upper face.
+
+Write \(c_j=\cos\alpha_j\), \(s_j=\sin\alpha_j\), and let
+\(x,y\) be the basal dihedral cosines on the trapezoid and rectangle.
+Use the unit edge of the corner-only triangle as the unit of length.
+With its basal corner at the origin the other two vertices are
+\[
+ H=(1/2,s_3x,s_3\sqrt{1-x^2}),\qquad
+ L=(s_8y,-c_8y,\sqrt{1-y^2}).
+\]
+The trapezoid's upper edge leaves \(H\) in direction \(e=(1,0,0)\);
+the rectangle's upper edge leaves \(L\) in direction \(r=(c_8,s_8,0)\).
+Set \(u=L-H\). Write \(F\) for the face on \(HL\), \(a\) for
+its angle label at \(L\), and \(b\) for its angle label at the next
+corner \(Q\) of the upper \(k\)-gon along the common edge with \(F\).
+The outgoing unit ray \(w\) from \(H\) along \(HQ\) satisfies
+\(w\cdot e=c_k\) and \(w\cdot u=1/2\). Test both sphere intersections.
+Every face plane supports the solid, so rays on opposite sides of either
+proposed face plane exclude that solution.
+
+At \(Q\) the outgoing ray of the upper face is \(t=e-2c_kw\) and the
+outgoing ray of \(F\) is \(v=u-(1/2+c_b)w\). At \(L\) the outgoing
+ray of \(F\) is \(p=w-(1/2+c_a)u\). Both identities for \(F\) use
+\(s_3=s_6\), as \(F\) has a \(3\) at \(H\). In any link containing
+the known consecutive sectors \(j_1,\ldots,j_d\), the spherical gap
+between its exterior rays cannot exceed the greatest sum of available
+sectors strictly below \(2\pi-\sum_i\alpha_{j_i}\). The empty sum is
+included. Apply this bound at \(Q\) to \(t,v\) with known sectors \(k,b\).
+
+Suppose the horizontal-edge choice is \(m\). For a single sector at
+\(L\) require \(p\cdot r=c_m\) and set \(z=r, n=m\).
+For a split, take both unit solutions of \(z\cdot r=c_m\),
+\(z\cdot p=c_n\), testing all labels \(n\) consistent with positive
+curvature and both supporting planes. The face \(X\) between \(z,p\)
+has label \(n\) here. If it has label \(j\) at the other end \(U\)
+of the free edge of \(F\) out of \(L\), its outgoing unit ray at \(U\) is
+\[
+ t_X=-c_jp+(s_j/s_n)(z-c_np).
+\]
+For triangular \(F\), \(U=Q\), and we test the gap between \(t,t_X\)
+with sectors \(k,3,j\). For quadrilateral \(F\), enumerate its complete
+word \((3,a,d,b)\). Its outgoing ray at \(U\) is
+\(t_F=-c_dp+(s_d/s_a)(-u-c_ap)\). Test the gap between \(t_F,t_X\)
+with sectors \(d,j\). All ray calculations admit arbitrary positive
+side lengths for subsequent faces. The interval implementation retains
+a branch whenever a necessary inequality or a supporting-plane test
+cannot be decided against it.
+
+There is a further restriction at a rectangle separating two such stations.
+It applies when \(a=6\), the horizontal choice is a single \(3\), and the
+gap bound at \(Q\) excludes \(b=6\). Then \(F=(3,6,6,3)\),
+\(p=w\), and \(r\cdot w=1/2\). Write \(G\) for the face on the
+rectangle's upper edge. If \(G\) contributes a \(6\) at \(U\),
+its other ray is \(r\), while the other ray of \(F\) there is \(w-u\).
+Their gap cosine is
+\[
+ d=r\cdot(w-u)=\tfrac12+\tfrac12c_8+s_8s_3x.
+\]
+The two known sectors are \(6,6\). Positive curvature admits at most
+one more sector and its label is \(3,4\) or \(5\). Thus
+\(d\in\{1,c_3,c_4,c_5\}\) is necessary. If the entire interval for \(d\)
+misses this set, \(G\) must contribute \(3\) at \(U\).
+When both ends of the rectangle carry this restriction, \(G\) is a triangle:
+it has three consecutive \(3\)'s. At its apex the known sectors are
+\(6,3,6\), leaving no room for a fourth. The outer rays of the two
+trapezoids must therefore agree. Their projections on a common
+horizontal axis are \(d\) and \(-d\), so they cannot coincide if
+the interval for \(d\) excludes zero.
+
+At the remaining common opening the triangular station has two upper
+\(3\)-sectors, and the trapezoidal station has upper sectors \((3,4)\)
+and \((4,3)\) with a rectangle across its short edge. They have the same
+possible outgoing ray \(w\) at \(H\). Indeed, at the triangle, reflection
+interchanges the two exterior rays with which \(w\) makes \(60^\circ\);
+therefore \(w\cdot e=0\). At the trapezoid, this follows from the right
+angle of the upper rectangle. Both require \(w\cdot u=1/2\).
+At the adjoining rectangle end, \(p=w-u\). Splitting its upper gap
+into \(3,3\) gives the fold cosine
+\[
+ t=(p\cdot r-1/4)/(3/4).
+\]
+Near the isolated \(120^\circ\) gap, \(t\) is close to \(-1\).
+
+Suppose both ends of a single horizontal rectangle edge are split.
+At either end, the two faces sharing the splitting edge have labels
+\(3,3\) there. Their labels \(a,b\) at its other endpoint can each
+be \(3\) or \(6\). Their gap cosine there is
+\(c_a c_b+s_a s_b t\). For the possibilities \((3,6),(6,3),(6,6)\)
+the gap exceeds the greatest permitted sum of additional sectors.
+Consequently both faces have a \(3\) there. The face \(G\) running along
+the horizontal edge now has three consecutive \(3\)'s and is a triangle.
+At its third vertex it meets two distinct neighboring faces with a
+\(3\) each; they cannot coincide since two convex facets have at most
+one common edge. The link thus has three consecutive \(3\)'s, with
+both folds enclosed by the near-flat split intervals. Its two exterior
+rays have gap greater than \(168^\circ\), while the strict budget below
+\(180^\circ\) allows at most \(168^\circ\). This excludes the double
+split. The dot-product bounds were checked on every closed box
+\([i,i+1]/524288\) for \(26916\leq i\leq26921\).

@@ -1,0 +1,14 @@
+number	family	controls	evidence	previous_count
+1	Decorated dodecahedra	Independent seats, collapsed panels, modified centers, cupola states and bevels. Burnside over 120 symmetries plus bare host.	evidence/families/01.jsonl.gz	22965305
+2	Paired pentagonal rotundas	Five joins, including 22 partial seams, tip states and openings. Regenerate cuts and compute fixed sets.	evidence/families/02.jsonl.gz	17463561
+3	Midpoint cuts of the icosahedron	82 midpoint-cut patterns. Free, balanced and circulation supports with stabilizer counts.	evidence/families/03.jsonl.gz	10378824
+4	Beveled paired rotundas	A matching on restored tips and compatible openings on 1,292 cores.	evidence/families/04.jsonl.gz	1361433
+5	Beveled icosahedral cuts	Midpoint cuts and disjoint edge bevels on 1,003 cores.	evidence/families/05.jsonl.gz	1094453
+6	Pentagonal wheel and its extension	Wheels and the extension, 65 templates and 532 cores.	evidence/families/06.jsonl.gz	34324
+7	Two disjoint diamonds	Two diamonds, ten ternary joins and the rectangular join.	evidence/families/07.jsonl.gz	13384
+8	One diamond and its extensions	One diamond with four completed graphs and 74 templates.	evidence/families/08.jsonl.gz	4185
+9	No pentagon contacts	Empty graph with isolated pentagons allowed. Seven ordered construction rows.	evidence/families/09.jsonl.gz	2257
+10	Paths and disjoint paths	Six paths and disjoint path graphs. Full-map stabilizer, including path reversal only when it extends.	evidence/families/10.jsonl.gz	1566
+11	Triangles and their extensions	Triangle, leaves and tail. Inverse tips and feasible openings.	evidence/families/11.jsonl.gz	218
+12	Prisms and slabs	Bare prisms, wall attachments and slabs, reading word names from the input alphabet.	evidence/families/12.jsonl.gz	155
+13	Cycles, prisms and antiprisms	Five cycle or prism graphs, with the rectangle, point and ridge controls.	evidence/families/13.jsonl.gz	53

@@ -1,0 +1,10 @@
+{
+  "parameter": "integer n >= 3",
+  "notation": "C(n) is the n-gon with constant label n. Z has cyclic labels 3 3 6 6.",
+  "families": [
+    {"id": "prism", "ends": ["C(n)", "C(n)"], "construction": "Join corresponding sides by n rectangles.", "VEF": ["2n", "3n", "n+2"]},
+    {"id": "antiprism", "ends": ["C(n)", "C(n)"], "construction": "Stagger two regular ends by half a step and join by 2n alternating triangles.", "VEF": ["2n", "4n", "2n+2"]},
+    {"id": "end", "ends": ["C(n)", "C(2n)"], "construction": "Section the antiprism parallel to its ends across all oblique edges and keep one end. Alternate n triangles with n copies of Z.", "VEF": ["3n", "5n", "2n+2"]},
+    {"id": "middle", "ends": ["C(2n)", "C(2n)"], "construction": "Keep the strip between two distinct interior sections parallel to the ends of the antiprism. Alternate the long bases of 2n copies of Z.", "VEF": ["4n", "6n", "2n+2"]}
+  ]
+}

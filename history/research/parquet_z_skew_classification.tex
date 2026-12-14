@@ -1,0 +1,334 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,left=.86in,right=.86in,top=.72in,bottom=.70in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,xcolor,microtype,tikz}
+\definecolor{ink}{HTML}{193746}
+\definecolor{teal}{HTML}{00675F}
+\color{ink}\setlength{\parindent}{0pt}\setlength{\parskip}{4.8pt}
+\newcommand{\banner}[1]{{\small\color{teal}\sffamily\bfseries PASS Z\quad /\quad #1}\par}
+\newcommand{\titleline}[1]{{\sffamily\bfseries\fontsize{21}{24}\selectfont #1}\par}
+\newcommand{\head}[1]{\par\smallskip{\color{teal}\sffamily\bfseries\large #1}\par}
+\newcommand{\degree}{^\circ}
+\begin{document}
+\banner{TRIVALENT BELTS}
+\titleline{Closures of the remaining 36 skew rims}
+Of the 36 first layers, 23 admit a closed convex parquet polyhedron.
+Together they give \textbf{48,468 distinct unmarked types} up to reflection.
+A mark is a face $Z=(3,3,6,6)$ whose four vertices are trivalent.
+Vertices elsewhere may have any admissible degree. A row $b.j$ specifies
+the $j$th first-layer assignment of belt $b$, read from the short base.
+A type occurs once in a row even if several of its faces supply that mark.
+
+\begin{center}\renewcommand{\arraystretch}{1.07}
+\begin{tabular}{@{}lr@{\hspace{.48in}}lr@{\hspace{.48in}}lr@{}}\toprule
+Rim & Types & Rim & Types & Rim & Types\\\midrule
+3.1 & 0 & 6.11 & 2 & 23.5 & 1\\
+3.2 & 0 & 15.1 & 0 & 25.2 & 0\\
+3.3 & 0 & 17.2 & 2 & 25.3 & 2\\
+5.3 & 0 & 17.3 & 0 & 25.4 & 1\\
+6.2 & 0 & 17.4 & 2 & 25.5 & 1\\
+6.3 & 0 & 18.1 & 1 & 25.6 & 8\\
+6.5 & 2 & 19.1 & 1 & 26.1 & 1\\
+6.6 & 0 & 20.1 & 1 & 27.1 & 60\\
+6.7 & 0 & 21.1 & 56 & 27.2 & 34\\
+6.8 & 1 & 21.2 & 24 & 27.3 & 14\\
+6.9 & 1 & 23.2 & 1 & 28.1 & 42\\
+6.10 & 0 & 23.4 & 0 & \textbf{30.1} & \textbf{48,274}\\\bottomrule
+\end{tabular}\end{center}
+
+\head{The 35 smaller searches}
+Fix a frame on $Z$. Its four trivalent links fix the folds of the four
+neighboring faces and hence the directions of their edges. At an exposed
+edge with a finite list of continuations, take every admissible fold and
+whole directed face word. A neighbor with an existing outward normal must
+be the existing maximal facet. Matching edge rays then forces endpoint
+identifications. An edge with a continuous range of folds can wait while
+another edge has a finite list. Each step follows an edge that every
+completion must cover. On these 35 inputs every branch terminates without
+a free fold or a depth cutoff.
+
+Reversing the priority of tied edges gave the same unmarked maps on every
+row (4,613 and 4,199 partial surfaces). All 194 terminal types admit
+strictly positive shared lengths closing every face, with exact algebraic
+coordinates verifying convex support. Reading every trivalent $Z$ from the
+closed maps accounts for 258 row memberships and 194 distinct types.
+No such type carries $30.1$. The search uses only the face angles until
+the length test. The allowed mixed words are $Z$ and $A=(3,6,3,6)$.
+The equiangular words in the finite census are $C_m=m^m$ for
+$m=3,4,5,6,8,10,12,16,20$.
+
+\head{Two smaller constructions}
+Belts 21 and 27 together give 128 types. Undoing clips at eligible
+pentagonal faces groups them under 30 parent maps. The eight closures on
+$25.6$ have a separate description. Four come from cutting a truncated
+tetrahedron. The other four attach a triangular cupola to the hexagonal
+rim of the smallest of those four, with zero, one or three crown corners
+opened. The single-corner opening has two inequivalent positions.
+
+\newpage\banner{THE DECAGONAL RIM}
+\titleline{Why every closure of 30.1 has a T22 parent}
+The first layer has a rectangle along the short base of $Z$ and an
+equiangular decagon along each of the other three edges. Choose either
+acute vertex $p$. The two decagons there meet along an edge $e=pq$
+departing from $Z$. At $q$ their sectors use $288\degree$, leaving
+strictly less than $72\degree$ for the remaining sectors. Exactly one
+further facet meets $q$. Its angle is $60\degree$, so it is a triangle,
+a $Z$, or an $A$.
+
+\head{A rectangular bevel works at both ends}
+Take a plane parallel to $e$, perpendicular to the interior bisector of
+the two decagonal planes in a section normal to $e$. Move it just inside
+the solid. It replaces $e$ by a facet. At either endpoint the two rays
+of the tip facet adjoining $e$ make the same angle $144\degree$ with
+the outgoing direction along $e$. In each decagonal plane the cut line
+is parallel to $e$. The equal perpendicular setbacks of these lines from
+$e$ therefore produce equal distances along the two rays. The segment
+joining the cut points is perpendicular to $e$, since the two rays have
+the same axial component. This holds at both $p$ and $q$. The new facet
+is a rectangle, and each tip loses a small equilateral triangle.
+
+For a sufficiently shallow cut all other incidences persist. Both decagons
+keep the same edge directions and remain equiangular. At $p$, $Z$ becomes
+$B=(3,6,6,6,6)$, with two rectangular and three decagonal neighbors, and
+all five corners are trivalent. This is precisely pass-B belt T22. At $q$
+the triangle becomes a $Z$, or the $A$ or $Z$ becomes a $B$. These are
+allowed pass-B words. The new mixed facets are parquet for arbitrary
+positive side lengths. Clipping sufficiently small equilateral triangles
+at their remaining acute corners leaves an equiangular hexagon.
+The argument starts with an arbitrary realization of $30.1$.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,line join=round,line cap=round,baseline=(current bounding box.center)]
+\path[use as bounding box] (-3,-1.95) rectangle (3,1.95);
+\definecolor{zbevelshade}{RGB}{242,167,65}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.50pt] (-1.2074,0.1030) -- (-1.1126,-0.0613) -- (-0.7328,-0.0613) -- (-1.0171,0.4314) -- cycle;
+\definecolor{zbevelshade}{RGB}{161,157,142}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.32pt] (0.6700,0.0719) -- (0.8569,0.1438) -- (0.6747,0.5921) -- cycle;
+\definecolor{zbevelshade}{RGB}{213,208,188}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.32pt] (-1.8503,1.4781) -- (-2.0155,1.5499) -- (-2.3074,1.2010) -- cycle;
+\definecolor{zbevelshade}{RGB}{150,146,133}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.32pt] (-1.8121,-1.4061) -- (-1.8015,-1.6387) -- (-1.3474,-1.6831) -- cycle;
+\definecolor{zbevelshade}{RGB}{202,197,179}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.32pt] (-2.0188,-0.3889) -- (-1.9241,-0.5531) -- (-2.0373,-0.8520) -- (-2.3216,-0.3593) -- cycle;
+\definecolor{zbevelshade}{RGB}{180,175,159}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.32pt] (-0.1584,-0.4037) -- (0.3092,-0.3593) -- (0.0238,-0.8520) -- cycle;
+\definecolor{zbevelshade}{RGB}{229,223,202}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.32pt] (-1.0113,1.0743) -- (-1.2890,1.4232) -- (-0.7193,1.4232) -- cycle;
+\definecolor{zbevelshade}{RGB}{197,192,174}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.32pt] (-2.6601,0.5921) -- (-2.8300,0.1438) -- (-2.6649,0.0719) -- cycle;
+\definecolor{zbevelshade}{RGB}{150,146,133}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.32pt] (-0.6432,-1.6831) -- (-0.1756,-1.6387) -- (-0.1862,-1.4061) -- cycle;
+\definecolor{zbevelshade}{RGB}{191,186,169}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.32pt] (0.3233,1.2010) -- (0.0456,1.5499) -- (-0.1413,1.4781) -- cycle;
+\definecolor{zbevelshade}{RGB}{136,154,163}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.32pt] (-0.7328,-0.0613) -- (-1.1126,-0.0613) -- (-1.9241,-0.5531) -- (-2.0373,-0.8520) -- (-1.8121,-1.4061) -- (-1.3474,-1.6831) -- (-0.6432,-1.6831) -- (-0.1862,-1.4061) -- (0.0238,-0.8520) -- (-0.1584,-0.4037) -- cycle;
+\definecolor{zbevelshade}{RGB}{169,191,202}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.32pt] (-1.0171,0.4314) -- (-1.2074,0.1030) -- (-2.0188,-0.3889) -- (-2.3216,-0.3593) -- (-2.6649,0.0719) -- (-2.6601,0.5921) -- (-2.3074,1.2010) -- (-1.8503,1.4781) -- (-1.2890,1.4232) -- (-1.0113,1.0743) -- cycle;
+\definecolor{zbevelshade}{RGB}{154,174,184}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.32pt] (-1.0171,0.4314) -- (-0.7328,-0.0613) -- (-0.1584,-0.4037) -- (0.3092,-0.3593) -- (0.6700,0.0719) -- (0.6747,0.5921) -- (0.3233,1.2010) -- (-0.1413,1.4781) -- (-0.7193,1.4232) -- (-1.0113,1.0743) -- cycle;
+\definecolor{zbevelshade}{RGB}{111,125,133}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.32pt] (0.8569,0.1438) -- (0.6700,0.0719) -- (0.3092,-0.3593) -- (0.0238,-0.8520) -- (-0.1862,-1.4061) -- (-0.1756,-1.6387) -- (0.0555,-1.5499) -- (0.3474,-1.2010) -- (0.7001,-0.5921) -- (0.8700,-0.1438) -- cycle;
+\definecolor{zbevelshade}{RGB}{148,167,177}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.32pt] (-2.0155,1.5499) -- (-1.8503,1.4781) -- (-1.2890,1.4232) -- (-0.7193,1.4232) -- (-0.1413,1.4781) -- (0.0456,1.5499) -- (-0.1585,1.6387) -- (-0.6126,1.6831) -- (-1.3168,1.6831) -- (-1.7844,1.6387) -- cycle;
+\definecolor{zbevelshade}{RGB}{120,135,143}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.32pt] (-1.8015,-1.6387) -- (-1.8121,-1.4061) -- (-2.0373,-0.8520) -- (-2.3216,-0.3593) -- (-2.6649,0.0719) -- (-2.8300,0.1438) -- (-2.8169,-0.1438) -- (-2.6347,-0.5921) -- (-2.2833,-1.2010) -- (-2.0056,-1.5499) -- cycle;
+\definecolor{zbevelshade}{RGB}{74,170,155}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.50pt] (-1.1126,-0.0613) -- (-1.9241,-0.5531) -- (-2.0188,-0.3889) -- (-1.2074,0.1030) -- cycle;
+\draw[draw=black!45,line width=.4pt] (-0.9701,0.1851) -- (1.0800,0.1600);
+\begin{scope}\clip[rounded corners=2pt] (1.0900,-0.6200) rectangle (2.9100,0.9400);
+\definecolor{zbevelshade}{RGB}{242,167,65}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.50pt] (1.4116,-0.0436) -- (1.6466,-0.4509) -- (2.5884,-0.4509) -- (1.8834,0.7709) -- cycle;
+\definecolor{zbevelshade}{RGB}{161,157,142}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.32pt] (6.0674,-0.1206) -- (6.5311,0.0576) -- (6.0792,1.1693) -- cycle;
+\definecolor{zbevelshade}{RGB}{213,208,188}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.32pt] (-0.1830,3.3667) -- (-0.5925,3.5449) -- (-1.3165,2.6796) -- cycle;
+\definecolor{zbevelshade}{RGB}{150,146,133}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.32pt] (-0.0880,-3.7861) -- (-0.0618,-4.3631) -- (1.0644,-4.4732) -- cycle;
+\definecolor{zbevelshade}{RGB}{202,197,179}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.32pt] (-0.6008,-1.2635) -- (-0.3658,-1.6708) -- (-0.6466,-2.4119) -- (-1.3516,-1.1901) -- cycle;
+\definecolor{zbevelshade}{RGB}{180,175,159}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.32pt] (4.0129,-1.3002) -- (5.1726,-1.1901) -- (4.4648,-2.4119) -- cycle;
+\definecolor{zbevelshade}{RGB}{229,223,202}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.32pt] (1.8979,2.3653) -- (1.2091,3.2306) -- (2.6219,3.2306) -- cycle;
+\definecolor{zbevelshade}{RGB}{197,192,174}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.32pt] (-2.1913,1.1693) -- (-2.6126,0.0576) -- (-2.2030,-0.1206) -- cycle;
+\definecolor{zbevelshade}{RGB}{150,146,133}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.32pt] (2.8107,-4.4732) -- (3.9703,-4.3631) -- (3.9441,-3.7861) -- cycle;
+\definecolor{zbevelshade}{RGB}{191,186,169}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.32pt] (5.2077,2.6796) -- (4.5189,3.5449) -- (4.0553,3.3667) -- cycle;
+\definecolor{zbevelshade}{RGB}{136,154,163}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.32pt] (2.5884,-0.4509) -- (1.6466,-0.4509) -- (-0.3658,-1.6708) -- (-0.6466,-2.4119) -- (-0.0880,-3.7861) -- (1.0644,-4.4732) -- (2.8107,-4.4732) -- (3.9441,-3.7861) -- (4.4648,-2.4119) -- (4.0129,-1.3002) -- cycle;
+\definecolor{zbevelshade}{RGB}{169,191,202}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.32pt] (1.8834,0.7709) -- (1.4116,-0.0436) -- (-0.6008,-1.2635) -- (-1.3516,-1.1901) -- (-2.2030,-0.1206) -- (-2.1913,1.1693) -- (-1.3165,2.6796) -- (-0.1830,3.3667) -- (1.2091,3.2306) -- (1.8979,2.3653) -- cycle;
+\definecolor{zbevelshade}{RGB}{154,174,184}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.32pt] (1.8834,0.7709) -- (2.5884,-0.4509) -- (4.0129,-1.3002) -- (5.1726,-1.1901) -- (6.0674,-0.1206) -- (6.0792,1.1693) -- (5.2077,2.6796) -- (4.0553,3.3667) -- (2.6219,3.2306) -- (1.8979,2.3653) -- cycle;
+\definecolor{zbevelshade}{RGB}{111,125,133}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.32pt] (6.5311,0.0576) -- (6.0674,-0.1206) -- (5.1726,-1.1901) -- (4.4648,-2.4119) -- (3.9441,-3.7861) -- (3.9703,-4.3631) -- (4.5434,-4.1428) -- (5.2674,-3.2776) -- (6.1422,-1.7673) -- (6.5634,-0.6556) -- cycle;
+\definecolor{zbevelshade}{RGB}{148,167,177}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.32pt] (-0.5925,3.5449) -- (-0.1830,3.3667) -- (1.2091,3.2306) -- (2.6219,3.2306) -- (4.0553,3.3667) -- (4.5189,3.5449) -- (4.0127,3.7651) -- (2.8865,3.8752) -- (1.1402,3.8752) -- (-0.0194,3.7651) -- cycle;
+\definecolor{zbevelshade}{RGB}{120,135,143}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.32pt] (-0.0618,-4.3631) -- (-0.0880,-3.7861) -- (-0.6466,-2.4119) -- (-1.3516,-1.1901) -- (-2.2030,-0.1206) -- (-2.6126,0.0576) -- (-2.5802,-0.6556) -- (-2.1283,-1.7673) -- (-1.2568,-3.2776) -- (-0.5680,-4.1428) -- cycle;
+\definecolor{zbevelshade}{RGB}{74,170,155}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.50pt] (1.6466,-0.4509) -- (-0.3658,-1.6708) -- (-0.6008,-1.2635) -- (1.4116,-0.0436) -- cycle;
+\end{scope}
+\draw[draw=black!60,line width=.45pt,rounded corners=2pt] (1.0900,-0.6200) rectangle (2.9100,0.9400);
+\node[inner sep=0pt,font=\small\bfseries] at (2.0000,0.1600) {$Z$};
+\end{tikzpicture}%
+\hspace{.22cm}%
+\begin{tikzpicture}[x=1cm,y=1cm,line join=round,line cap=round,baseline=(current bounding box.center)]
+\path[use as bounding box] (-3,-1.95) rectangle (3,1.95);
+\definecolor{zbevelshade}{RGB}{242,167,65}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.50pt] (-1.2074,0.1030) -- (-1.1126,-0.0613) -- (-0.9227,-0.0613) -- (-0.8276,0.1030) -- (-1.0171,0.4314) -- cycle;
+\definecolor{zbevelshade}{RGB}{161,157,142}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.32pt] (0.6700,0.0719) -- (0.8569,0.1438) -- (0.6747,0.5921) -- cycle;
+\definecolor{zbevelshade}{RGB}{213,208,188}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.32pt] (-1.8503,1.4781) -- (-2.0155,1.5499) -- (-2.3074,1.2010) -- cycle;
+\definecolor{zbevelshade}{RGB}{150,146,133}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.32pt] (-1.8121,-1.4061) -- (-1.8015,-1.6387) -- (-1.3474,-1.6831) -- cycle;
+\definecolor{zbevelshade}{RGB}{202,197,179}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.32pt] (-2.0188,-0.3889) -- (-1.9241,-0.5531) -- (-2.0373,-0.8520) -- (-2.3216,-0.3593) -- cycle;
+\definecolor{zbevelshade}{RGB}{180,175,159}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.32pt] (-0.0977,-0.5531) -- (-0.0026,-0.3889) -- (0.3092,-0.3593) -- (0.0238,-0.8520) -- cycle;
+\definecolor{zbevelshade}{RGB}{229,223,202}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.32pt] (-1.0113,1.0743) -- (-1.2890,1.4232) -- (-0.7193,1.4232) -- cycle;
+\definecolor{zbevelshade}{RGB}{197,192,174}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.32pt] (-2.6601,0.5921) -- (-2.8300,0.1438) -- (-2.6649,0.0719) -- cycle;
+\definecolor{zbevelshade}{RGB}{150,146,133}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.32pt] (-0.6432,-1.6831) -- (-0.1756,-1.6387) -- (-0.1862,-1.4061) -- cycle;
+\definecolor{zbevelshade}{RGB}{191,186,169}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.32pt] (0.3233,1.2010) -- (0.0456,1.5499) -- (-0.1413,1.4781) -- cycle;
+\definecolor{zbevelshade}{RGB}{136,154,163}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.32pt] (-0.9227,-0.0613) -- (-1.1126,-0.0613) -- (-1.9241,-0.5531) -- (-2.0373,-0.8520) -- (-1.8121,-1.4061) -- (-1.3474,-1.6831) -- (-0.6432,-1.6831) -- (-0.1862,-1.4061) -- (0.0238,-0.8520) -- (-0.0977,-0.5531) -- cycle;
+\definecolor{zbevelshade}{RGB}{169,191,202}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.32pt] (-1.0171,0.4314) -- (-1.2074,0.1030) -- (-2.0188,-0.3889) -- (-2.3216,-0.3593) -- (-2.6649,0.0719) -- (-2.6601,0.5921) -- (-2.3074,1.2010) -- (-1.8503,1.4781) -- (-1.2890,1.4232) -- (-1.0113,1.0743) -- cycle;
+\definecolor{zbevelshade}{RGB}{154,174,184}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.32pt] (-1.0171,0.4314) -- (-0.8276,0.1030) -- (-0.0026,-0.3889) -- (0.3092,-0.3593) -- (0.6700,0.0719) -- (0.6747,0.5921) -- (0.3233,1.2010) -- (-0.1413,1.4781) -- (-0.7193,1.4232) -- (-1.0113,1.0743) -- cycle;
+\definecolor{zbevelshade}{RGB}{111,125,133}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.32pt] (0.8569,0.1438) -- (0.6700,0.0719) -- (0.3092,-0.3593) -- (0.0238,-0.8520) -- (-0.1862,-1.4061) -- (-0.1756,-1.6387) -- (0.0555,-1.5499) -- (0.3474,-1.2010) -- (0.7001,-0.5921) -- (0.8700,-0.1438) -- cycle;
+\definecolor{zbevelshade}{RGB}{148,167,177}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.32pt] (-2.0155,1.5499) -- (-1.8503,1.4781) -- (-1.2890,1.4232) -- (-0.7193,1.4232) -- (-0.1413,1.4781) -- (0.0456,1.5499) -- (-0.1585,1.6387) -- (-0.6126,1.6831) -- (-1.3168,1.6831) -- (-1.7844,1.6387) -- cycle;
+\definecolor{zbevelshade}{RGB}{120,135,143}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.32pt] (-1.8015,-1.6387) -- (-1.8121,-1.4061) -- (-2.0373,-0.8520) -- (-2.3216,-0.3593) -- (-2.6649,0.0719) -- (-2.8300,0.1438) -- (-2.8169,-0.1438) -- (-2.6347,-0.5921) -- (-2.2833,-1.2010) -- (-2.0056,-1.5499) -- cycle;
+\definecolor{zbevelshade}{RGB}{74,170,155}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.50pt] (-1.1126,-0.0613) -- (-1.9241,-0.5531) -- (-2.0188,-0.3889) -- (-1.2074,0.1030) -- cycle;
+\definecolor{zbevelshade}{RGB}{70,161,147}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.50pt] (-0.9227,-0.0613) -- (-0.0977,-0.5531) -- (-0.0026,-0.3889) -- (-0.8276,0.1030) -- cycle;
+\draw[draw=black!45,line width=.4pt] (-1.0175,0.1851) -- (1.0800,0.1600);
+\begin{scope}\clip[rounded corners=2pt] (1.0900,-0.6200) rectangle (2.9100,0.9400);
+\definecolor{zbevelshade}{RGB}{242,167,65}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.50pt] (1.5291,-0.0436) -- (1.7641,-0.4509) -- (2.2350,-0.4509) -- (2.4709,-0.0436) -- (2.0009,0.7709) -- cycle;
+\definecolor{zbevelshade}{RGB}{161,157,142}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.32pt] (6.1849,-0.1206) -- (6.6486,0.0576) -- (6.1967,1.1693) -- cycle;
+\definecolor{zbevelshade}{RGB}{213,208,188}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.32pt] (-0.0655,3.3667) -- (-0.4750,3.5449) -- (-1.1990,2.6796) -- cycle;
+\definecolor{zbevelshade}{RGB}{150,146,133}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.32pt] (0.0295,-3.7861) -- (0.0557,-4.3631) -- (1.1819,-4.4732) -- cycle;
+\definecolor{zbevelshade}{RGB}{202,197,179}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.32pt] (-0.4833,-1.2635) -- (-0.2483,-1.6708) -- (-0.5291,-2.4119) -- (-1.2341,-1.1901) -- cycle;
+\definecolor{zbevelshade}{RGB}{180,175,159}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.32pt] (4.2810,-1.6708) -- (4.5170,-1.2635) -- (5.2901,-1.1901) -- (4.5823,-2.4119) -- cycle;
+\definecolor{zbevelshade}{RGB}{229,223,202}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.32pt] (2.0154,2.3653) -- (1.3266,3.2306) -- (2.7394,3.2306) -- cycle;
+\definecolor{zbevelshade}{RGB}{197,192,174}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.32pt] (-2.0738,1.1693) -- (-2.4951,0.0576) -- (-2.0855,-0.1206) -- cycle;
+\definecolor{zbevelshade}{RGB}{150,146,133}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.32pt] (2.9282,-4.4732) -- (4.0878,-4.3631) -- (4.0616,-3.7861) -- cycle;
+\definecolor{zbevelshade}{RGB}{191,186,169}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.32pt] (5.3252,2.6796) -- (4.6364,3.5449) -- (4.1728,3.3667) -- cycle;
+\definecolor{zbevelshade}{RGB}{136,154,163}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.32pt] (2.2350,-0.4509) -- (1.7641,-0.4509) -- (-0.2483,-1.6708) -- (-0.5291,-2.4119) -- (0.0295,-3.7861) -- (1.1819,-4.4732) -- (2.9282,-4.4732) -- (4.0616,-3.7861) -- (4.5823,-2.4119) -- (4.2810,-1.6708) -- cycle;
+\definecolor{zbevelshade}{RGB}{169,191,202}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.32pt] (2.0009,0.7709) -- (1.5291,-0.0436) -- (-0.4833,-1.2635) -- (-1.2341,-1.1901) -- (-2.0855,-0.1206) -- (-2.0738,1.1693) -- (-1.1990,2.6796) -- (-0.0655,3.3667) -- (1.3266,3.2306) -- (2.0154,2.3653) -- cycle;
+\definecolor{zbevelshade}{RGB}{154,174,184}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.32pt] (2.0009,0.7709) -- (2.4709,-0.0436) -- (4.5170,-1.2635) -- (5.2901,-1.1901) -- (6.1849,-0.1206) -- (6.1967,1.1693) -- (5.3252,2.6796) -- (4.1728,3.3667) -- (2.7394,3.2306) -- (2.0154,2.3653) -- cycle;
+\definecolor{zbevelshade}{RGB}{111,125,133}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.32pt] (6.6486,0.0576) -- (6.1849,-0.1206) -- (5.2901,-1.1901) -- (4.5823,-2.4119) -- (4.0616,-3.7861) -- (4.0878,-4.3631) -- (4.6609,-4.1428) -- (5.3849,-3.2776) -- (6.2597,-1.7673) -- (6.6809,-0.6556) -- cycle;
+\definecolor{zbevelshade}{RGB}{148,167,177}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.32pt] (-0.4750,3.5449) -- (-0.0655,3.3667) -- (1.3266,3.2306) -- (2.7394,3.2306) -- (4.1728,3.3667) -- (4.6364,3.5449) -- (4.1302,3.7651) -- (3.0040,3.8752) -- (1.2577,3.8752) -- (0.0981,3.7651) -- cycle;
+\definecolor{zbevelshade}{RGB}{120,135,143}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.32pt] (0.0557,-4.3631) -- (0.0295,-3.7861) -- (-0.5291,-2.4119) -- (-1.2341,-1.1901) -- (-2.0855,-0.1206) -- (-2.4951,0.0576) -- (-2.4627,-0.6556) -- (-2.0108,-1.7673) -- (-1.1393,-3.2776) -- (-0.4505,-4.1428) -- cycle;
+\definecolor{zbevelshade}{RGB}{74,170,155}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.50pt] (1.7641,-0.4509) -- (-0.2483,-1.6708) -- (-0.4833,-1.2635) -- (1.5291,-0.0436) -- cycle;
+\definecolor{zbevelshade}{RGB}{70,161,147}
+\filldraw[fill=zbevelshade,draw=black!73,line width=.50pt] (2.2350,-0.4509) -- (4.2810,-1.6708) -- (4.5170,-1.2635) -- (2.4709,-0.0436) -- cycle;
+\end{scope}
+\draw[draw=black!60,line width=.45pt,rounded corners=2pt] (1.0900,-0.6200) rectangle (2.9100,0.9400);
+\node[inner sep=0pt,font=\small\bfseries] at (2.0000,0.1600) {$B$};
+\end{tikzpicture}%
+\end{center}
+\begin{center}\small A $30.1$ closure (left) and its T22 parent (right). Gold marks the face and teal the bevels.\end{center}
+
+Thus the existing exhaustion of T22 supplies a finite set of possible
+parents. Inverting the distinguished rectangular bevel is combinatorially
+unique. Its two short edges shrink, undoing the two tip clips, and its two
+long edges become the shared decagon edge again. Each retained inverse
+needs a positive convex realization. The ordinary construction on the
+next page supplies this for an entire family. The twelve other inverses
+have individual exact witnesses.
+
+\newpage\banner{FAMILIES AND TOTALS}
+\titleline{Counting the inverses without enumerating T22}
+On the ordinary dodecahedral host choose pairwise nonadjacent faces $U$
+as cupola seats, and designate each cupola as whole or cut. Choose faces
+$D$ to collapse from decagons to pentagons. They may meet each other but
+must avoid every seat and its edge neighbors. Choose host edges $S$ to
+bevel. They include every perimeter edge of $D$ and exclude every
+perimeter edge of $U$.
+
+At an old vertex $v$, let $k(v)$ be the number of incident selected edges
+and $d(v)$ the number of incident collapsed faces. Its truncation facet
+has $3+k(v)-d(v)$ sides. Keep precisely the choices satisfying
+\[
+  k(v)-d(v)\ne 2\quad\text{at every vertex},\qquad
+  k(v)=1\quad\text{at some vertex outside the faces of }U\cup D.
+\]
+The first condition excludes every $B$. The second exhibits $30.1$.
+Indeed the three original panels adjoining this vertex are ordinary
+decagons, and one clipped tip gives the rectangle. Conversely, on a T22
+parent the distinguished rectangle runs between two uncollapsed decagons.
+Its host edge is optional. Undoing its bevel changes just this one
+selection. A $Z$ in a cut cupola has rectangular leg neighbors and cannot
+supply $30.1$.
+
+The simultaneous support construction for T22 (affine edge and vertex
+cuts of the dodecahedron, then cupola attachment) works for every
+selection satisfying these conditions. The unmarked map recovers the
+choices. Recognize cupola walls by their opposite neighbors, restore
+the seats, open the five corner chords of each collapsed pentagon, and
+read each selected edge from its rectangle. Thus take orbits under all
+120 dodecahedral symmetries. Burnside counting and an independent list
+of representative edge sets agree in each of 34 nonempty strata. On the
+smaller cube the same construction recovers exactly the 42 unmarked maps
+from the direct search on $28.1$.
+
+\begin{center}
+\begin{tabular}{lr@{\hspace{.35in}}lr}\toprule
+Cupola seats & Ordinary & Modified center & Additional\\\midrule
+0 & 4,970 & Uncapped diminution & 4\\
+1 & 17,912 & Whole rotated cupola & 4\\
+2 & 20,388 & Cut rotated cupola & 4\\
+3 & 4,992 & & \\\midrule
+Total & 48,262 & Total & 12\\\bottomrule
+\end{tabular}\end{center}
+
+Of 768 modified-center parents in the pass-B chapter, 540 carry T22.
+Their 2,106 choices of marked $B$ and incident rectangular bevel have
+48 inverses free of $B$, giving 12 distinct unmarked maps. Each was
+reconstructed with fresh support offsets and checked for exact convex
+support and face angles. The special central cap or diminution distinguishes
+them from the ordinary constructions. The 48 other exceptional parents
+in the chapter have no T22 marking.
+
+\head{The complete trivalent count}
+Adding the earlier three immediate closures, five antiprism closures,
+and 27 planar closures gives $194+48{,}274+35=48{,}503$ distinct types
+on the finite alphabet. Reading all trivalent $Z$ marks on every completed map
+and comparing all 48,503 unmarked map codes confirms the count. On the ordinary dodecahedral maps the number of
+such marks ranges from one to twenty, all on $30.1$. Exactly 53 of the
+66 assignments close, on 26 of the 30 angular belts. Six types are doubly clipped
+antiprisms with cap sizes $6,8,10,12,16,20$. With unrestricted labels the
+answer is \textbf{48,497 types outside the four standard infinite families}
+together with \textbf{the doubly clipped $n$-antiprism for every $n\ge3$}.
+The next part of pass $Z$ concerns types for which every $Z$ face has
+at least one corner of degree four or five.
+\end{document}

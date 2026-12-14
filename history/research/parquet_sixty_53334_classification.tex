@@ -1,0 +1,69 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=.86in]{geometry}
+\usepackage{booktabs}
+\title{An obstruction at the rim for degree pattern $53334$}
+\date{}
+\begin{document}
+\maketitle
+\noindent\textbf{Result.}
+No closed parquet polyhedron in the residual pass-$B$ palette contains
+a face $B=(3,6,6,6,6)$ with vertex degrees $(5,3,3,3,4)$ in cyclic
+order. The same holds for the reverse reading. A label $k$ denotes the angle
+$\pi-2\pi/k$. The palette includes the mixed words $B$, $(3,3,6,6)$
+and $(3,6,3,6)$, together with the equiangular words $k^k$ for
+$k=3,4,5,6,8,10,12,16,20$.
+
+\section*{The three angular belts}
+Number the vertices $v_0,\dots,v_4$ from the acute vertex, with the
+quadrivalent vertex last. This choice fixes the reading up to reflection.
+At each vertex record the incident face sectors exterior to $B$, in
+order from the incoming to the outgoing seed edge. Positive curvature
+and the possible neighboring face words leave 2,460 candidates.
+The three trivalent links fix the folds on the four seed edges incident
+to them. In 164 candidates the values agree on the two edges with a
+trivalent vertex at both ends.
+
+At $v_4$ one of the two seed-edge folds is therefore known. The spherical
+quadrilateral of its link determines the other fold because the unknown
+exterior ray must meet two prescribed angular distances on the side of
+the diagonal selected by convexity. This succeeds in 45 cases and fixes the fold on
+$v_4v_0$. Both seed-edge folds at $v_0$ are now known. Its last exterior
+ray is again given by two prescribed angular distances and strict
+convexity. Exactly three cases survive. All three have exterior sectors
+$(3,3,3,4)$ at $v_0$.
+
+\begin{center}
+\begin{tabular}{clrrr}
+\toprule
+ & Exterior sectors at $v_1,v_2,v_3,v_4$ &
+Assignments & Pass links and lengths & Pass rim\\
+\midrule
+1 & $(4,5),(5,4),(4,5),(5,3,3)$ &250&9&0\\
+2 & $(4,6),(3,6),(6,3),(3,5,3)$ &1,500&36&0\\
+3 & $(4,6),(6,4),(4,6),(3,5,3)$ &750&20&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Why the rim cannot close}
+An assignment specifies the five whole edge neighbors, two further
+faces at $v_0$, and one at $v_4$. Only 65 assignments pass the outer
+vertex-link test. All 65 admit positive shared lengths on this first
+layer. To extend it, an exposed edge must admit a neighboring face whose
+corner angles are compatible at its two ends, with the \emph{same}
+dihedral angle along that edge.
+
+For every one of the 56 assignments in belts 2 and 3, examine the
+exposed edge of the face across $v_4v_0$ with endpoint sectors $(5,6)$
+and $(6,3)$. The first end has a single possible dihedral cosine,
+approximately $-0.961004$. The second has two, approximately $-0.849858$
+and $-0.751621$. The exact algebraic values differ. For belt 1, testing
+the nine surviving assignments gives an empty list of neighboring faces
+at an exposed edge in each case. The recorded certificate specifies the
+edge, both endpoint fans, and their fold constraints for each assignment.
+
+A second check walks the intrinsic boundary directly for each of the
+2,500 raw assignments. It finds a blocked edge in every one, using only
+angular conditions. Consequently the obstruction holds for every parquet
+representative of the specified face words.
+\end{document}

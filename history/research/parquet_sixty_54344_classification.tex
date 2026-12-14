@@ -1,0 +1,124 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.84in]{geometry}
+\usepackage{booktabs}
+\title{The 144 types of degree pattern $54344$ in pass $B$}
+\date{}
+\begin{document}
+\maketitle
+\noindent
+Exactly 144 distinct closed parquet polyhedron types in the residual
+pass contain a face $B=(3,6,6,6,6)$ of degree pattern $54344$.
+Every one also has a $B$ of pattern $43444$, on belt~12 of that
+earlier census. The present pattern adds zero types to the catalogue.
+
+\section*{From the marked face to the rim}
+Read the degrees from the acute corner $v_0$ in the direction placing
+the unique trivalent corner at $v_2$. This selects one reading up to
+reflection. The face label $k$ denotes the angle $\pi-2\pi/k$. The
+residual mixed words are $B$, $(3,3,6,6)$ and $(3,6,3,6)$, and the
+constant words are $k^k$ for $k=3,4,5,6,8,10,12,16,20$.
+
+Positive curvature, the spherical polygon inequalities, and the
+requirement that adjacent corner sectors belong to a whole face word
+give 950 candidate rings. The trihedron at $v_2$ fixes both adjacent
+seed-edge folds. Transfer backward through $v_1$ and forward through
+$v_3,v_4$. These successive strict quadrivalent link tests retain 312,
+68 and 35 candidates. At $v_0$ both incident seed-edge folds are now
+fixed. The two seed rays and the two neighboring spokes are known.
+Intersecting two small circles determines the fifth ray on the
+exterior side of the diagonal, if it exists. Strict convexity leaves
+12 angular belts. A second calculation in the reflected reading
+recovers the same belt list and all 120 spoke cosines.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Belt & Assignments & Outer links & Positive lengths & Pass rim & Layers closing & Types\\
+\midrule
+1 & 5,000 & 207 & 207 & 5 & 0 & 0\\
+3 & 1,000 & 6 & 6 & 0 & 0 & 0\\
+8 & 1,000 & 36 & 36 & 8 & 4 & 144\\
+12 & 12,500 & 369 & 329 & 0 & 0 & 0\\
+Other eight & 8,000 & 0 & 0 & 0 & 0 & 0\\
+\midrule
+Total & 27,500 & 618 & 578 & 13 & 4 & 144\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each assignment specifies the oriented cyclic words of the five edge
+neighbors and the five faces meeting $B$ only at one corner. Test the
+spherical links at the outer ends of the spokes, identifying the two
+ends belonging to a triangular edge neighbor. To test lengths, use a
+single variable $\ell_e>0$ for each shared edge and impose
+$\sum_{e\in\partial F}\ell_e u_{F,e}=0$ in each face's directed edge
+frame. Thus every possible shape with the prescribed word enters the
+test. For the mixed residual words, disjoint small equilateral cuts at
+the acute tips leave an equiangular hexagon. Every such convex face is
+therefore parquet.
+
+For every exposed edge, the new face must have permissible sectors at
+both endpoints and the same dihedral there. These tests and the
+existing face planes leave 13 layers to continue. A separate test
+starting from all 27,500 assignments uses outward-rounded endpoint
+fold intervals. It excludes all but 20 assignments on belt~1 and 24
+on belt~8 before any length test and retains every one of the 13 rims.
+
+\newpage
+\section*{Closures of belt 8}
+At $v_i$, read the sectors outside $B$ from the entering seed edge to
+the leaving one. The only belt with a closure is
+\[
+ \bigl((3,4,3,3),\ (3,3,5),\ (5,4),\ (4,3,3),\ (3,5,3)\bigr).
+\]
+On each surviving rim choose an exposed edge with the fewest finite
+continuations and try every admissible whole face word and fold.
+An existing face with the required normal must also have the required
+oriented edge directions and cyclic word. This allows an attachment
+to identify exposed edges already in the patch. Repeating the search
+with opposite tie orders visits 1,904 and 1,685 states respectively.
+Both orders exhaust all 13 queues, leave no free boundary, and agree
+on the terminal maps of each layer. Positive shared lengths yield
+spatial coordinates by integrating the edge vectors. Every terminal
+passes the exact cycle, planarity and strict supporting-plane tests.
+
+Write $T=(3,3,3)$ and $Z=(3,3,6,6)$. The four closing first layers
+have seven incident face words in common. Two choices describe the
+remaining three. The panel on $v_0v_1$ is $T$ or $Z$. Among the
+corner-only faces, the second one at $v_0$ and the one at $v_1$
+are either both $T$ or both $Z$. In the latter case they are rooted
+as $(3,3,6,6)$ and $(3,6,6,3)$ respectively.
+\begin{center}
+\small
+\begin{tabular}{rccrr}
+\toprule
+Layer & $v_0v_1$ panel & Corner-only pair & Core family sizes & Types\\
+\midrule
+7  & $T$ & $(T,T)$ & $32+4$ & 36\\
+10 & $T$ & $(Z,Z)$ & $32+4$ & 36\\
+25 & $Z$ & $(T,T)$ & $32+4$ & 36\\
+34 & $Z$ & $(Z,Z)$ & $32+4$ & 36\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Contract every ordinary edge, namely one separating two $120^\circ$
+corners at each of two $(5,6,6)$ endpoints. Its inverse opens a
+$(3,5,3,5)$ vertex. The four layers have eight distinct maximal
+cores. For each layer one core has five available opening sites and
+the other has two. Expanding every subset recovers exactly the
+certified terminal maps in that layer; contracting again returns the
+original core. All eight cores have trivial automorphism group,
+including orientation-reversing maps. Every subset gives a distinct
+type. The four layers are disjoint after forgetting the mark, yielding
+$4(2^5+2^2)=144$ unmarked types up to reflection.
+
+\section*{Catalogue check}
+Rereading every physical $B$ on every closed map finds a $43444$ belt~12
+mark in all 144. Of these types, 108 also have a $43333$ marking,
+12 have a $53333$ marking, and 24 have neither additional marking.
+The earlier $43444$ family catalogue independently records 144 types
+carrying $54344$. Expanding its eight contributing cores recovers the same 144 unmarked maps,
+72 on each of the earlier first layers 1 and 10.
+\end{document}

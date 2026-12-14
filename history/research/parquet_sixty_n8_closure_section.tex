@@ -1,0 +1,78 @@
+\subsection{Extending the remaining twenty rims}
+Number the oriented four-vertex paths in the order of the arc census,
+starting at one. Exactly two paths have four quadrivalent vertices.
+Here a string such as \(343\) lists the complementary sectors in their
+order about a vertex of the octagon.
+\[
+\begin{array}{c|c|r|r|r|r}
+ &\text{path}&\text{word choices}&\text{vertex links}
+ &\text{adjacent finite links}&\text{propagated fold}\\ \hline
+1&(343,334,433,343)&100&4&1&0\\
+2&(343,343,343,343)&8&0&0&0
+\end{array}
+\]
+Among the twenty previously unwitnessed rims, eight contain only path
+1 of this pair, eight contain only path 2, and four contain both.
+Seven facets along a path suffice for the test: three on the edges
+between successive vertices and four meeting the octagon only at one
+of its corners. These facets are distinct in any convex realization.
+Indeed, the intersection of two distinct facets is a single face of
+each. A corner-only facet meeting the octagon a second time would
+therefore have to share an octagon edge with it.
+
+The residual catalogue gives \(2,1,2\) choices on the edges of path 1
+and \(1,5,5,1\) at its corners. Path 2 has two choices per edge and one
+per corner. Transport each spoke fold from its octagon endpoint to its
+outer tip. The known sectors there form a consecutive spherical chain,
+including when a triangular edge facet identifies two tips. Distant
+identifications preserve this chain. A single missing sector must equal
+the angular distance between the end rays. Two sectors must have total
+angle at least that distance. When at most \(180^\circ\) remains, the
+verifier tests every single sector and every strictly convex two-sector
+completion by the spherical cosine rule.
+
+On path 2 the middle edge facet is either a triangle or a
+\((3,3,6,6)\) trapezoid. In the triangular case the exposed chain
+\((4,3,4)\) has gap cosine \((1-2\sqrt2)/4\). Its gap is strictly
+between \(108^\circ\) and \(120^\circ\), with less than \(120^\circ\)
+available. In the trapezoidal case a \((4,6)\) chain has gap cosine
+\(-(2+\sqrt2)/4\). Its gap lies strictly between
+\(\alpha_{11}\) and \(150^\circ\), with less than \(150^\circ\)
+available. Two \(60^\circ\) sectors are too short. These contradictions
+are independent of the other two edge facets.
+
+On path 1, four assignments pass the individual vertex tests.
+Matching the fold and the exterior face labels on each edge whose
+endpoints both have finite link lists leaves just one. Its three
+edge facets are a triangle, a rectangle and a triangle. Its corner
+facets are a rectangle, two triangles and a rectangle. At the
+exposed chain \((4,3,3)\) the only completion forces outgoing label
+3 and dihedral cosine \(-2\sqrt2/3\). At the other end of that edge
+the exterior label must therefore be 3 or 6. With label 3 the chain
+\((3,3,4)\) has gap cosine \(-(2+3\sqrt2)/8\), between the cosines
+of \(144^\circ\) and \(140^\circ\). No single sector spans it, and
+the only possible pair, two \(60^\circ\) sectors, is too short.
+With label 6 the chain \((6,3,4)\) has gap cosine \((2-\sqrt2)/8\).
+Its gap is strictly between \(60^\circ\) and \(90^\circ\) with less
+than \(90^\circ\) available. This eliminates the last assignment.
+
+Thus none of the twenty rims admits another layer, for any choice
+of lengths. Exactly \(36+26=62\) of the 520 rims occur in closed polyhedra.
+
+\subsection{Recovery of the control maps}
+For each of the 26 control rims, undo the prescribed bevels and develop
+unit regular polygons in the prescribed directions. The 17 resulting
+facets supply all 28 parent vertices. Their hull adds three triangles
+and two squares. Verify its support planes and face angles, then solve
+for the bevels giving the input rim. Both choices on the single
+unobserved edge work. Reading back the full faces, including repeated
+incidences, recovers the original 37 maps and all 52 rim--type pairs.
+
+Count the marked pentagon as layer zero and adjoin all whole facets
+sharing a vertex with the preceding patch at each step. Layer two
+includes the whole faces assigned to the input rim. Adding layer three
+closes 48 of the 52 control pairs. For each of \((4,10,8)\) and
+\((8,4,10)\), its two control maps leave an equilateral triangle and
+a \((3,3,6,6)\) trapezoid respectively. Each is closed by that single
+remaining facet in layer four. The unit specialization here establishes
+existence. The exclusions above use only angles and incidences.

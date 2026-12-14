@@ -1,0 +1,54 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{booktabs,hyperref}
+\newtheorem*{prop}{Disk extension}
+\title{Growing a parquet sphere through disks}
+\author{}
+\date{9 December 2026}
+\begin{document}
+\maketitle
+\begin{prop}
+Let $P$ be a convex three-dimensional polyhedron with its original polygonal facets. Given any first facet, the facets can be ordered $F_1,\ldots,F_m$ so that every proper prefix $D_i=F_1\cup\cdots\cup F_i$ is a closed topological disk. For $1<i<m$, the full intersection $D_{i-1}\cap F_i$ is one nonempty proper path of consecutive edges on both boundaries. The last facet attaches along the whole boundary circle.
+\end{prop}
+\begin{proof}
+Put the origin in the interior of $P$ and take its polar. Order the vertices of the polar by a generic linear height, chosen to have its minimum at the vertex dual to the prescribed first facet. At every intermediate vertex there are both lower and higher neighbors. On a small convex polygonal vertex figure, the sign of the change in height selects the vertices on one side of a line. Thus the lower incident edges form one consecutive block. Dually, the edges along which the incoming facet meets earlier facets form one nonempty proper boundary path.
+
+There is no extra isolated vertex of intersection. Such a contact would give a polygon of the polar through the current vertex containing an earlier vertex but neither neighboring vertex on that polygon lower. On a convex polygon a local minimum of a generic linear function is its global minimum. Gluing along the indicated path preserves a disk. At the maximum every adjacent vertex is lower, and the last facet caps the disk.
+\end{proof}
+This is the three-dimensional line-shelling argument. Its smooth analogue is a Morse function on the sphere with just two critical points. The polyhedral argument retains whole original faces throughout. For a general reference see M.~M.~Bayer and C.~W.~Lee, \href{https://www.math.ucdavis.edu/~deloera/MISC/LA-BIBLIO/trunk/LeeCarl/CLee9.pdf}{\emph{Convex Polytopes}}, Theorem~2.1 (Bruggesser--Mani).
+
+\medskip
+\noindent\textbf{The search invariant.}
+An unfinished patch is a connected orientable surface with one simple boundary cycle and $V-E+F=1$. The incident corners at an interior vertex form a circle, and at a boundary vertex they form one interval. A growth step glues the incoming polygon along the prescribed path and introduces fresh vertices along its remaining arc. All incidences with the earlier patch are imposed in that step. Closure requires an entire boundary match and gives $V-E+F=2$. Strict curvature, allowable markings, and the usual polyhedral incidence conditions are additional checks.
+
+If the rim has $b$ edges and the incoming $k$-gon attaches along $r$ consecutive edges, its new length is $b+k-2r$. At each ordinary step $1\le r<\min(b,k)$; the closing step has $r=b=k$. These face attachments suffice on their own. In a single-edge implementation one can start at one end of the shared path, pair the first edge, and then pair the remaining $r-1$ in succession. Each next pair is neighboring on the current rim. The tetrahedron illustrates why intermediate arcs of length greater than one matter: its successive rim lengths are $3,4,3,0$. The third triangle uses two rim edges before the last triangle caps the hole.
+
+A handle is an unconditional obstruction for the existing gluing engine: a positive-genus subsurface in the interior survives all later boundary operations. An annulus can still be completed to a sphere. For example, the front, bottom and back faces of a cube form a disk. Adding the top gives an annulus because it meets this disk along two opposite edges. Adding the left face before the top instead preserves the disk, and the right face closes the sphere. To enumerate by disks, the generator must cover the admissible facial arcs, or prove that its choice of arc retains at least one shelling of every target. A fixed next dart can select the annular order.
+
+\newpage
+\section*{A checked example from the five-face search}
+The first difference in the exhaustive comparison through 13 faces was a marked map with four triangles, three rectangles, four $Z$ faces, and two pentagons. It has 14 vertices and 25 edges. It can be realized by adding outward ridges to two nonadjacent rectangular sides of a right regular pentagonal prism. The companion exact coordinate checker verifies all 50 angles and all 132 strict supporting-plane inequalities. Stock v1.6 returned 205 marked candidates through 13 faces. A guard rejecting every settled open patch with more than one boundary circle or positive genus returned 204. The sole missing key is that of the archived 13-face example. All four eligible rooted paths under the stock picker reach an 11-face patch with two boundary cycles at step 14. In the actual polyhedron, the two unplaced faces are vertex-disjoint triangles. The remaining surface is a sphere with the interiors of two triangular disks removed.
+
+Using the one-based face numbering in the companion \texttt{shelling-example.json}, an explicit shelling of the same map is
+\[
+3,1,2,4,5,6,7,8,9,10,11,12,13.
+\]
+The respective numbers of boundary edges are
+\[
+3,5,5,8,7,7,7,6,4,6,5,3,0.
+\]
+The full intersection at each intermediate step was checked for connected edges and for isolated common vertices. The 75 triangle/rectangle/pentagon reference tests and the comparison through 12 faces all passed even with the restrictive fixed-picker guard.
+
+\section*{What the live queue revealed}
+Three read-only samples of the v1.6 ready queue on \texttt{parquet-compute-02} each selected three positions from each of 32 waiting stacks. The samples contain 288 observations of 230 distinct encoded patches. They are snapshots of pending work, and some positions recur. On \texttt{parquet-compute-01}, stock v1.6 exhausted the continuations from all 288 positions through three additional faces in 35,730 topology visits. No marked candidate was found. Prohibiting a handle and forcing a boundary fan to close when it cannot respect the canonical root reduced this to 15,457 visits.
+
+A separate curvature bound explains much of this sample. Write $T,Q,P$ for the final numbers of triangles, quadrilaterals of all three allowed species, and pentagons. For a vertex $v$, let $p_v$ count incident pentagons and write its defect in degrees as $12p_v+30k_v$. Then $k_v\ge0$, and $k_v\ge1$ if $p_v=0$; rounding the pentagon corners up to $120^\circ$ gives this directly for the allowed strictly convex stars. Total curvature and Euler's formula give
+\[
+ \sum_v k_v=24-2P,\qquad 4V=8+2T+4Q+6P,
+\]
+and hence
+\[
+ 2T+4Q+\sum_v(7k_v+4p_v-4)=160.
+\]
+Every summand is nonnegative. Count the triangles and quadrilaterals already placed and add the least possible summand at each closed vertex. A total exceeding 160 certifies exclusion. The bound alone rejected 47, 42, and 45 of the 96 positions on entry in the three samples. It reduced the same complete bounded continuations to 4,975 visits. This comparison does not project a completion time for the full enumeration.
+\end{document}

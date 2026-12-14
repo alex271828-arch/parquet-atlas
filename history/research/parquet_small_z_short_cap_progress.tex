@@ -1,0 +1,249 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{booktabs}
+\usepackage{microtype}
+\newcommand{\PP}{\mathrm{PP}}
+\begin{document}
+\title{Short-edge openings in the small-budget pass \(Z\)}
+\maketitle
+\raggedbottom
+Our objects are unmarked convex parquet polyhedra with facet words drawn
+from \(C_3,C_4,C_5,A=(3,6,3,6),Z=(6,6,3,3)\) and at least one \(Z\).
+We identify reflections. The marked seed has degrees \((4,4,5,5)\), with
+the first two vertices on the short base of \(Z\). Across its short base
+there is either a rectangle or an equiangular pentagon. Equilateral
+triangles occupy the other four positions at the short endpoints. A word
+in this report prescribes the whole first layer. All length and angle
+parameters allowed by that word are retained until an obstruction is proved.
+
+\section*{The planar rectangular opening}
+Delete the two short endpoints and keep the marked six-vertex rim of the
+remaining body. If the rim is planar, its supporting polygon has angle
+word \((10,10,5,5,5,5)\). The cosine of the original short-edge interior
+dihedral is then \((1-\sqrt5)/(2\sqrt3)\). The marked rim determines the
+original cap. The supporting hexagon serves as an auxiliary face in the
+enumeration.
+
+There are eleven possible upper angular rings with a trivalent vertex
+after fold matching. An unpruned exterior walk over the eleven rings
+visits 3,625 states. It reaches 79 distinct terminal angle maps.
+Exact shared-length obstructions exclude 54. The other 25 have verified
+positive coordinates and strictly supporting facets. For an entirely
+quadrivalent upper ring the whole-face and fold checks give six assignments.
+Four fail positive shared lengths. Each of the other two requires a pentagonal
+sector whose closure forces a dihedral to an excluded endpoint of a strict
+spherical link. Thus all 25 closures occur on the first branch.
+
+The 25 types occupy 14 of the original 820 words, all on ring 4455.33.
+An independent check on the saved coordinates gives 12,070 strict
+vertex--facet inequalities and recovers all 50 physical markings by reopening.
+Twenty-four types occur in the input catalogue. The remaining planar type
+has four equivalent marked \(Z\)-faces.
+
+\section*{Isolated folds of the skew rectangular opening}
+At a middle tip of the six-rim, two known triangles can meet a
+\(120^\circ\) sector of the exterior. If one sector completes the star at
+the adjacent rectangle corner, the spherical equations there restrict the
+short fold to a finite list of algebraic values. A second fan of two
+\(60^\circ\) sectors is retained whenever possible. This distinction is
+necessary for counting isolated branches without losing continuous ones.
+
+The surviving isolated cases of this test give three further maps, with
+short- and long-base interior dihedral cosines approximately
+\(-0.5174870692433\) and \(-0.9308759307928\). The two orientations yield
+the same three unmarked maps. In every remaining rectangular word the outside
+angle already present at each middle tip is strictly less than $120^\circ$.
+
+As a test of further skew growth, consider the three remaining words on
+4455.36. For each word choose an exposed edge with the smallest average
+number of possible whole panels, then test both new corner links and
+shared lengths. All three words survive, retaining 7 of 7, 38 of 52,
+and 2 of 3 original fold cells respectively. The 2,419 combinations of
+end family, word and cell fall to 959 under the refined rim match and
+to 876 upon attachment of the chosen panel.
+
+\newpage
+\section*{Three crowns and a bevel}
+A different construction supplies six more types. In a closed belt of
+rectangles and $Z$-walls whose bases are parallel vertical edges, the
+midpoints of those edges lie at a common height. Three crowns admit
+the construction: a four-triangle crown and two five-triangle crowns.
+The two five-triangle crowns have respectively two and three high rim
+vertices. Reflect a crown in the midpoint plane and join the corresponding
+rim vertices. The marked vertical edge admits a bevel in each of the three
+cases. The resulting three pairs have respectively 15 and 16, 18 and 19,
+and 18 and 19 facets. A separate seven-wall candidate fails: the geometry
+of its upper crown either violates a unit-distance equation or makes
+two incident vertical wall planes coincide.
+
+Omitting the extension gives three direct closures on 4444.55. The
+$3\times3$ array thus adds six maps to the rectangle target and three
+to the wider pass. For each crown the bevelled type persists throughout
+$0<a<1$. The edges keep their directions and positive lengths. Each
+off-facet support inequality is affine in $a$, weak at both ends and
+strict at the midpoint.
+
+\begin{center}\begin{tabular}{llrrrrrrr}\toprule
+Rim & Map ID prefix & \(V\)&\(F\)&\(C_3\)&\(C_4\)&\(A\)&\(Z\)&\(C_5\)\\\midrule
+planar & \texttt{bcaed46721} & 16 & 22 & 16 & 2 & 0 & 4 & 0 \\
+direct crown & \texttt{2213b6d320} & 10 & 12 & 8 & 2 & 0 & 2 & 0 \\
+bevel family & \texttt{70b986bb28} & 12 & 15 & 10 & 1 & 0 & 4 & 0 \\
+direct crown & \texttt{932e1fe5a3} & 12 & 15 & 10 & 3 & 0 & 2 & 0 \\
+direct crown & \texttt{6badf290cb} & 12 & 15 & 10 & 3 & 0 & 2 & 0 \\
+bevel family & \texttt{b663c7a99c} & 14 & 16 & 8 & 2 & 0 & 6 & 0 \\
+bevel family & \texttt{14e7351fc3} & 14 & 18 & 12 & 2 & 0 & 4 & 0 \\
+bevel family & \texttt{a42834e498} & 14 & 18 & 12 & 2 & 0 & 4 & 0 \\
+bevel family & \texttt{820289961a} & 16 & 19 & 10 & 3 & 0 & 6 & 0 \\
+bevel family & \texttt{3e6b81e261} & 16 & 19 & 10 & 3 & 0 & 6 & 0 \\
+isolated skew & \texttt{b1729b5840} & 17 & 21 & 12 & 5 & 0 & 4 & 0 \\
+isolated skew & \texttt{f4a5a85df8} & 18 & 21 & 10 & 5 & 0 & 6 & 0 \\
+isolated skew & \texttt{5104193bc0} & 20 & 22 & 8 & 6 & 0 & 8 & 0 \\
+\bottomrule\end{tabular}\end{center}
+\section*{The pentagonal opening}
+Write \(s\) for the length of the short edge of \(Z\) and \(h\) for its
+leg. The triangles force the adjacent pentagon sides to have length \(h\).
+Orient the short side along the real axis. In a consistently traversed
+equiangular pentagon the remaining sides have directions
+\(\zeta,\zeta^2,\zeta^3,\zeta^4\), with \(\zeta=e^{2\pi i/5}\).
+The imaginary part of closure forces the lengths at \(\zeta^2\) and
+\(\zeta^3\) to agree. The real part then gives the cyclic sides
+\[
+ (s,h,k,k,h),\qquad k=s/\varphi+h/\varphi^2,
+ \qquad \varphi=(1+\sqrt5)/2.
+\]
+After deleting the short endpoints, three surviving consecutive pentagon
+vertices determine its plane. The \(72^\circ\) turns and the length \(h\),
+read off the remaining equilateral-triangle edges, restore both endpoints.
+The seven-vertex rim is skew since a surviving vertex of \(Z\) lies
+strictly off the pentagon plane. This argument applies to every positive
+representative of the marked cap.
+
+When the short-edge pentagon has layer 2 of ring Q932, matching both
+tips leaves one isolated fold on each of 4455.49, 4455.54, and 4455.57.
+On the first and third the exterior links fail at the root. On 4455.54
+outward-rounded growth visits 53 states from the 16-face patch in each
+orientation, with no closed maps or unresolved identifications. The
+exact control walk on Q362 recovers all four known types.
+
+\newpage
+\section*{Remaining search}
+The frozen input contained 11,959 first-layer words over all \(Z\)-rings.
+The current frontier has 5,302 words on 242 angular rings. Each
+remaining word supplies necessary local data for a possible additional
+type. An exact closure, a whole-branch exclusion, or a transfer to a
+closed catalogue is required to settle it. Counts in the next table
+refer exclusively to the two marked short-edge caps in \(4455\).
+
+\begin{center}\begin{tabular}{lrrrr}\toprule
+Short-edge face & Initial words & Remaining words & Up to reflection & Types witnessed\\\midrule
+Rectangle & 820 & 119 & 96 & 34\\
+Pentagon  & 807 & 309 & 225 & 4\\\bottomrule
+\end{tabular}\end{center}
+\begin{center}\begin{tabular}{lr@{\qquad\qquad}lr}\toprule
+Rectangle ring & Words & Pentagon ring & Words \\\midrule
+4455.33 & 9 & 4455.49 & 67 \\
+4455.34 & 6 & 4455.50 & 14 \\
+4455.35 & 5 & 4455.51 & 18 \\
+4455.36 & 3 & 4455.52 & 0 \\
+4455.37 & 13 & 4455.53 & 58 \\
+4455.38 & 25 & 4455.54 & 44 \\
+4455.39 & 4 & 4455.55 & 11 \\
+4455.40 & 5 & 4455.56 & 8 \\
+4455.41 & 2 & 4455.57 & 9 \\
+4455.42 & 3 & 4455.58 & 7 \\
+4455.43 & 5 & 4455.59 & 7 \\
+4455.44 & 8 & 4455.60 & 16 \\
+4455.45 & 5 & 4455.61 & 15 \\
+4455.46 & 9 & 4455.62 & 11 \\
+4455.47 & 8 & 4455.63 & 9 \\
+4455.48 & 9 & 4455.64 & 15 \\
+\bottomrule\end{tabular}\end{center}
+
+The census contains 6,169 witnessed unmarked types, including 5,949
+with a pentagonal facet and 220 without one. Both cap searches retain
+continuous-fold branches. The ledger records all new coordinates and
+the surviving words and fold cells.
+
+For the rectangular exterior, a checkpointed trial on 184 indexed words
+first reached the end of 59 queues after 917,780 visited states,
+including reused work. Continuing the same queues to 2,908,977 states
+completed six more. Across the 65 completed words there are 308
+distinct terminal angle maps, including maps with impossible lengths
+and incompatible folds. All 308 have verdicts. The remaining 119
+rectangular words account for the 8,391 pending states of that trial.
+Their full subtrees can be resumed from the archived checkpoints.
+
+The circle-intersection equations at the two ends of the far rectangular
+edge give a smaller family problem. Of the 119 words, 47 belong to nine
+rings with at most a one-parameter set of matched angular data. The
+other seven rings admit mirror-symmetric end configurations. Across the
+16 rings, the end-fan census gives 8,107 angular pairs. A
+single-sector end removes one degree of freedom for 8,023 pairs.
+For 67 of the other 84, specializing the two algebraic constructions
+at one cap and far direction modulo the split prime 50,101 gives
+disjoint lists of long folds even after both signs of each circle
+intersection are included. Their matching equation is therefore
+nonidentical. The remaining 17 angular pairs have mirrored ends. Local
+two-parameter matching still requires global closure. Identifying
+reflection leaves 6,228 angular pairs, including the 17 mirror cases.
+The transfer recovered the two known folds on all 84 oriented control
+ends tested. Requiring each individual word to admit the same end choices
+around the entire rim reduces 145,270 combinations of word, fold cell and
+end families to 123,124. This narrows the family lists for 100 words.
+All 119 words retain a continuation at this local test.
+
+\newpage
+\section*{An exclusion valid for every metric}
+The last seven-wall candidate has identifier \texttt{3382dafa28}. Its
+vertical wall edges, in cyclic order, have upper endpoints
+\(A,B,C,D,G,F,E\). Write \(U\) for the fifth vertex on the rim
+of the unit equilateral crown \(A,B,C,D,U\) with apex \(P\).
+Choose the vertical axis along the seven parallel edges and the unit
+of length equal to a crown edge. The centres of all seven vertical edges
+have the same height by the symmetry of each wall. The heights of \(A,D\)
+therefore agree, and \(B,C\) are half a unit lower.
+The vertical walls project to a strictly convex heptagon containing
+the projected apex strictly inside. Projected \(A,D\) lie on a circle
+about the projected apex, as do \(B,C\) on a second circle.
+The equal projected chords \(AB,CD\) subtend equal positive angles
+there. Thus reflection in the perpendicular bisector of \(BC\) exchanges
+\(A,D\). Both \(U\) and \(P\) are equidistant from \(A,D\). We may write
+\[
+ \begin{aligned}
+ A&=(-a,0,0),& D&=(a,0,0),& U&=(0,v,w),\\
+ B&=(-1/2,l,-1/2),& C&=(1/2,l,-1/2),& P&=(0,m,n).
+ \end{aligned}
+\]
+The outside rectangle on \(AU\) and trapezoid on \(DU\) have a common
+unit edge direction \(u\). Thus \(E=A+bu\), \(G=D+(b+1)u\), and
+the fourth rectangle vertex is \(U+bu\), with \(b>0\).
+We have \((U-A)\cdot u=0\), \((U-D)\cdot u=1/2\), and
+\(u=(-1/(4a),s,-1/2)\). We can take \(s>0\), since \(s=0\)
+would put \(D\) on the supporting wall through \(A,E\).
+
+Put \(K=a^2\), \(S=s^2=(12K-1)/(16K)\), and \(V=vs\), so
+\(w=2V-1/2\). Write \(F-E=(d_x,d_y,-1/2)\),
+\(J=ad_x\), \(L=sd_y\). The unit edge \(FG\) gives
+\(L=2K-1/4-(2-1/(4K))J\). Unit lengths on the two triangles at
+\(U+bu\), together with \(AU=1\), give
+\[
+ K+V^2/S+w^2=1,\qquad J^2/K+L^2/S=3/4,\qquad
+ J+V(L/S-1)=1/4.
+\]
+Eliminating \(J,V\) from their cleared numerators gives, up to a
+nonzero factor,
+\[
+ K^2(12K-1)^4(16K^2-12K+1)^3(16K^2+20K+1)=0.
+\]
+Only \(K=(3\pm\sqrt5)/8\) can occur. Each gives two choices for
+\(V\) and two for \(l=\pm\sqrt{1/2-K+a}\).
+In two of the eight cases, \((a-1/2)s+l/(4a)=0\), putting
+\(E\) on the vertical wall through \(A,B\). In the other six, set
+\(d=-l^2+K-1/2\). Equidistance of \(P\) from \(A,B,U\) gives
+\(m=(1/2-K-dw)/(v+2lw)\) and \(n=2lm+d\).
+In each case exact substitution gives \(m^2+n^2+K\ne1\), contrary
+to \(PA=1\). The eight algebraic substitutions are recorded in the
+seven-wall certificate. The free wall length and the common vertical
+offset disappear from these equations.
+\end{document}

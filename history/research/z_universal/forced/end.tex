@@ -1,0 +1,59 @@
+\section*{Consequences and checks}
+\head{Where this leaves pass $Z$}
+For a rectangle-free body, the number of apices is now forced in
+all five rows.
+\[
+\begin{array}{c|ccccc}
+ p&8&9&10&11&12\\ \hline
+ u&4&3&2&1&0
+\end{array}
+\]
+Apply the equality theorem \cite{reduction} to these rows.
+In particular the cyclic star $3356$ is absent. The contraction
+and simultaneous removal of the $u$ pentagonal pyramids lead
+to one of the dodecahedron, the icosidodecahedron, $J_{34}$
+and $J_{48}$. This is a necessary reduction. An enumeration
+by the inverse operations still has to decide which openings
+are possible and identify duplicates. Neither the equality nor
+the reduction here makes a claim for bodies with rectangles
+solely from their pentagon count.
+
+\head{Dependency on earlier work}
+The appendix includes the pentagon arguments of \cite{companion}
+in the form used here. Its page references in the main text serve
+to locate the original arguments. All applications are local.
+In particular, no restriction on the number of exceptional vertices
+from an earlier paper is imported. The reduction in
+\cite{reduction} is used only after proving the equality.
+
+\head{Verification}
+From the project root run
+\begin{center}
+\texttt{python3.10 research/z\_universal/forced/verify.py}
+\end{center}
+The verifier uses Python, \texttt{python-flint} and SymPy. It reads no pass
+$Z$ catalogue. The interval tests enclose angles with Arb balls.
+A strict inequality passes only on strict separation. The two
+subdivision tests bisect a longer side and stop with an error
+if an undecided box reaches the limit.
+\begin{itemize}
+\item \texttt{reference.py} checks the exact identity $D(M)=y$.
+\item \texttt{pent\_checks.py} and \texttt{high.py} check the
+single-link bounds and endpoints used in the pentagon arguments.
+\item \texttt{cycles.py} tests the high cycles, including the
+continuous family without a $553$ vertex.
+\item \texttt{pure\_check.py} checks the free-vertex estimates
+and the five-ray calculation at the parallelogram.
+\item \texttt{sharp.py} checks the seven-pentagon example exactly.
+\end{itemize}
+The incidence arguments and equality cases are given in the text.
+The computation verifies their numerical tests.
+
+\begin{thebibliography}{2}
+\bibitem{companion} Project notes, \emph{The contraction theorem for
+pass $Z$, eleven and twelve pentagons}.
+\newline\texttt{pass-z-contraction-theorem.pdf}.
+\bibitem{reduction} Project notes, \emph{Excluding the cyclic star
+$3356$ in pass $Z$}.
+\newline\texttt{pass-z-no-h.pdf}.
+\end{thebibliography}

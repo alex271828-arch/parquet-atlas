@@ -1,0 +1,301 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=.94in]{geometry}
+\usepackage{booktabs,tikz,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue!55!black,linkcolor=black,citecolor=black}
+\newcommand{\dg}{^{\circ}}
+\newcommand{\Hp}{H_{\mathrm p}}
+\newcommand{\al}{\alpha}
+\newtheorem*{theorem}{Theorem}
+\title[Polyhedra containing the heptagon \(H_{\mathrm p}\)]{Convex parquet polyhedra containing the heptagonal face
+\(\boldsymbol{(6,6,30,5,5,5,30)}\)}
+\date{}
+\begin{document}
+\maketitle
+\begin{theorem}
+There are nineteen locally compatible corner belts about
+\(\Hp=(6,6,30,5,5,5,30)\), up to its reflection. Four occur in closed
+convex parquet polyhedra. Their one-layer extensions give exactly
+twenty-five closed types. These types remain distinct on forgetting the marked face.
+\end{theorem}
+We use Pryakhin's equiangular tiles and his face-word list \cite{P}.
+A label \(n\) stands for \(\al_n=\pi-2\pi/n\). A type records the
+incidences of the maximal facets and their corner angles. A belt records the
+cyclic stars on the marked facet, admitting the same dihedral and a
+common adjacent face word at both ends of each edge. A one-layer
+extension specifies all facets meeting the marked face at any vertex.
+
+Write \(e_i=v_iv_{i+1}\), with indices modulo seven in the displayed order.
+The reflection interchanges \(e_3,e_4\) and fixes \(e_0\). The realizable
+belts have interior dihedral \(D=\arccos(-\sqrt{2/3})\) at the indicated
+edges and \(90\dg\) elsewhere.
+\begin{center}
+\begin{tabular}{@{}lcrr@{}}\toprule
+Tilted edges & Quadrivalent vertices on \(\Hp\) & One-layer types&Closed types\\
+\midrule
+None & 0 &1&1\\
+\(e_0\) & 2 &4&4\\
+\(e_3\) or \(e_4\) & 2 &4&4\\
+\(e_0,e_3\) or \(e_0,e_4\) & 4 &16&16\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[x=2.08cm,y=2.08cm]
+\coordinate (v0) at (-.25,1.121);\coordinate (v1) at (.25,1.121);
+\coordinate (v2) at (.5,.688);\coordinate (v3) at (.809,-.263);
+\coordinate (v4) at (0,-.851);\coordinate (v5) at (-.809,-.263);
+\coordinate (v6) at (-.5,.688);
+\fill[black!5] (v2)--(v3)--(v4)--(v5)--(v6)--cycle;
+\draw[thick] (v0)--(v1)--(v2)--(v3)--(v4)--(v5)--(v6)--cycle;
+\draw[dashed,black!50] (v6)--(v2);
+\draw[very thick,blue!65!black] (v0)--(v1) node[midway,above] {$e_0$};
+\draw[very thick,blue!65!black] (v3)--(v4) node[midway,below right] {$e_3$};
+\draw[very thick,blue!65!black] (v4)--(v5) node[midway,below left] {$e_4$};
+\foreach \i/\a/\n in {0/155/6,1/25/6,2/8/30,3/4/5,4/-90/5,5/176/5,6/172/30}
+ \fill (v\i) circle (.8pt) node[label={\a:\(\n\)}] {};
+\end{tikzpicture}
+\caption{A parquet representative. The \(6\)--\(6\) side and either one of the
+two \(5\)--\(5\) sides can carry caps. The dashed line bounds the strip
+added to an equiangular pentagon.}
+\end{figure}
+
+\newpage
+\section{Enumerating the nineteen local belts}
+A corner state lists the other sectors between the two edges of \(\Hp\).
+Read each \(5,30,6\) arm inward from the outer \(5\) toward the \(6\)--\(6\)
+edge. At the \(30\) the surviving states are
+\[
+ A=(3,6),\qquad B=(6,3),\qquad U=(4,4),\qquad Q=(3,3,3).
+\]
+For a trivalent star the spherical cosine law fixes both edge folds.
+For a quadrivalent star let \(u,v\) be the marked unit rays and \(w,z\)
+the next rays across them. For fixed side lengths the relation
+\(w\cdot z=\cos\al_m\), where \(m\) is the middle label, defines the
+outgoing fold as a strictly decreasing function of the incoming fold
+on its open convexity interval. Turning \(w\) about \(u\) and
+\(z\) about \(v\) gives partial derivatives of the same sign because the two
+hinge axes rotate in opposite senses and \(u,v\) lie on the same side of
+the great circle through \(w,z\). Exchanging the ends gives the inverse.
+
+Matching the two arms at the central edge gives twelve pairs. Closing
+the three remaining \(5\)-corners gives the following counts. The last
+column includes only belts occurring on a closed polyhedron.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+States at the two \(30\)'s & Matched arm pairs & Local belts & Extendible belts\\
+\midrule
+\(A,A\)&3&3&0\\
+\(B,B\)&3&3&0\\
+\(U,Q\) up to interchange&1&1&0\\
+\(Q,Q\)&3&6&0\\
+\(U,U\)&2&6&4\\
+\midrule Total&12&19&4\\ \bottomrule
+\end{tabular}
+\end{center}
+
+Degree five is possible only at a marked \(5\), with remaining sectors
+\((3,3,3,3)\). At the middle \(5\) its link is checked by intersecting the
+unit sphere with the two planes that prescribe a \(60\dg\) distance to
+its neighboring rays. Strict supporting determinants select the convex
+solution. The same test on the outer two \(5\)'s excludes pentavalence
+there. In the \(Q,Q\) row there are three choices \((3,j,3)\),
+\(j=3,4,5\), at the \(6\)'s. For each choice one all-quadrivalent belt has
+a unique fold, fixed by the middle \(5\)'s state \((3,7,3)\). A second
+belt has a pentavalent middle \(5\). The two \(30\)--\(5\) edges
+then have the same dihedral cosine \(x\), and every
+\( |x|<\tan(\pi/30)/\sqrt3 \) occurs locally.
+Each such family contributes one angle word. With fixed
+indexing there are twenty-two local words. Grouping the nineteen classes
+by maximum marked degree gives one with maximum three, six with maximum
+four, and twelve with maximum five.
+
+For completeness the finite local search covers unbounded labels. At
+a \(5\) or \(30\), a sector label above 60 violates either positive defect
+or the strict spherical polygon inequality. At a \(6\) it would require a
+trivalent \((6,3,n)\) and an equiangular \(n\)-face on the \(6\)--\(6\) edge.
+The neighboring \(6\)--\(30\) fold cosine would be
+\((1-4\cos(2\pi/n))/3\), below the allowed \(30\)-intervals.
+Degree six violates strict positive defect even at the minimum sector size.
+
+\newpage
+\section{Testing the next vertices}
+For an edge face that begins with the two known sectors, try every
+complete rooted face word. At the far end of a spoke let \(d\) be the
+spherical distance between the ends of the known chain of sectors.
+For a two-sector chain with interior fold \(\delta\),
+\[
+ \cos d=\cos\al_a\cos\al_b+\sin\al_a\sin\al_b\cos\delta.
+\]
+For a three-sector chain one obtains the analogous dot product by fixing
+the middle sector in a coordinate plane. When the known sectors consume
+at least \(\pi\), a three-sector chain may already close if \(d=0\).
+A single missing sector requires \(2\pi/(\pi-d)\) to be
+an integer. Two missing sectors must come from \(3,4,5\), span \(d\), and
+leave strictly positive defect. Angles inferred at the same corner from
+adjacent edge faces must agree.
+
+The \(A,A\) cases fail on a \(30\)--\(5\) edge. For \(B,B\), the
+\(6\)--\(30\) edge excludes two of the three states at the \(6\). The third
+requires label 3 on the neighboring face at the far end of the spoke
+from the \(30\). Testing that neighboring \(30\)--\(5\) face forces the
+trapezoid \((6,3,3,6)\) and label 6 at the same vertex.
+The \(U,Q\) case and the three fixed-fold \(Q,Q\) cases fail the
+\(30\)--\(5\) test on a \(Q\) side.
+
+The three continuous \(Q,Q\) cases require an interval test.
+The \(30\)--\(5\) triangle can survive in three small fold windows, in
+which the missing single sector at its tip has label \(9,10,11\),
+respectively. None of these labels occurs in a mixed word. Hence this
+angle propagates along an edge of the same equiangular face.
+At a \(6\) with middle sector 4 or 5, the \(6\)--\(30\) outer-link
+test already excludes the windows. With middle sector 3 it forces a
+triangle at the corner-only face of the \(30\); the propagated sector
+reaches the \(6\)--\(30\) face. The required angles of that sector
+are \(140\dg,144\dg,147.27\ldots\dg\). For a triangular
+\(6\)--\(30\) face the corresponding end-ray gaps are near
+\(162.73\dg,151.99\dg,145.79\dg\); the remaining trapezoid case
+gives a gap near \(178.93\dg\) in the first window. The certificate uses
+outward-rounded interval comparisons over each window.
+
+There remain the six \(U,U\) belts. They independently tilt or leave
+upright the \(6\)--\(6\) edge, and tilt zero, one, or both
+\(5\)--\(5\) edges. We show next that the top is a translate of the
+base in any closure of these six belts. When both \(5\)--\(5\) edges
+tilt, this yields exactly the local obstruction already proved for the
+hexagon \(H=(3,30,5,5,5,30)\) \cite{H}. The lower and upper tilted
+panels on one \(5\)--\(5\) edge and the panel on the outer vertical
+are forced equilateral triangles with a common tip. There the two
+panels coming from the middle \(5\)'s must share an edge. Its two
+prescribed unit rays have opposite nonzero vertical components,
+\(\pm0.0272871\ldots\). The calculation uses only that \(5,5,5\)
+chain and its upper translate. This excludes two further belts,
+independently of the tilt on the \(6\)--\(6\) edge.
+
+\newpage
+\section{The opposite facet and the two cap sites}
+Put the base \(B\) in \(z=0\). Each upright wall belongs to an adjacent
+upright pair at a trivalent marked vertex. The wall words beginning with
+\(4,4\) have upper sectors either both \(90\dg\) (a rectangle) or both
+\(150\dg\). At the common vertical of an upright pair, two \(150\dg\)
+sectors leave no room for a third. With one of each, a single missing
+sector must have cosine \(\frac12\cos\al_n\), which gives none of the
+admissible angles \(60\dg,90\dg,108\dg\) for \(n=5,6,30\).
+All upright walls are therefore rectangles.
+
+Each run of rectangles contains a \(30\). At the top of that vertical
+two horizontal rays are \(168\dg\) apart. The missing sectors total
+strictly less than \(180\dg\); the largest admissible two-sector sum
+is \(168\dg\). Equality would put their joint on the shortest great-circle
+arc and merge their planes. Thus there is one horizontal supporting
+facet, and all runs have its height \(h\). Every \(q_i=v_i+h\mathbf e_z\)
+on an upright wall is an extreme point of this facet. This includes
+\(q_0,q_1,q_2,q_3,q_5,q_6\), and also \(q_4\) unless both \(5\)--\(5\)
+edges tilt. The top corners at \(q_2,q_6\) both have label 30.
+
+The two boundary arcs between them each contain at least two other
+known vertices, by convexity and cyclic order. This excludes the hexagon
+\(H\), which has just one vertex on its shorter arc. The other mixed
+words containing 30, apart from \(\Hp\), are
+\[
+\begin{aligned}
+F&=(5,30,6,6,30,30,6,6,30),\\
+G&=(5,30,3,30,30,3,30),\\
+O&=(3,30,30,6,6,30,5,30).
+\end{aligned}
+\]
+Each of \(F,G,O\) has four
+\(30\)'s, all trivalent and upright in its extendible belts \cite{F}.
+The same rectangle and shortest-arc argument applied downward would
+give four distinct \(30\)'s in \(B\), which has only two.
+A constant 30-word is impossible as well. With every wall upright,
+the known corners already include other labels. If an edge tilts,
+at a transition to an upright wall the two vertical face planes meet at
+\(\al_n+\theta\), \(n=5\) or 6, where \(\theta=\arctan\sqrt2\) is the
+outward angle of the horizontal projection of the tilted spoke. With a
+rectangle and an upper \(30\), the star would have to be \((30,4,4)\)
+and these planes would instead meet at \(168\dg\).
+Thus the opposite facet has word \(\Hp\).
+
+The upper \(30\)'s are upright. The upper belt is therefore one of the six
+\(U,U\) belts. At each vertical with a lower tilt on one side, the rectangle
+excludes an upper pentavalent corner. An upright upper star would give a
+horizontal angle in \(\{108\dg,120\dg,168\dg\}\), whereas \(\al_n+\theta\)
+belongs to none of these. A tilted upper star gives \(\al_{n'}+\theta\),
+so \(n'=n\) and its outgoing upper edge is parallel to the lower one.
+Together with the rectangles this identifies both upper edge directions at
+each known vertex. When \(q_4\) is missing, the remaining lines from
+\(q_3,q_5\) meet at \(q_4\). The top is exactly \(B+h\mathbf e_z\), with the
+same tilt positions. In particular the whole right prism belongs to the body.
+
+\newpage
+\section{Counting and realizing the one-layer extensions}
+Once the adjacent double tilt has been eliminated, each tilted edge
+lies between two upright walls. Its vertical plane cuts out precisely
+the rectangle \([0,s]\times[0,h]\), \(s=|e|\). The four cut edges bound a
+single cap. If there are two caps, each cut rectangle lies in the prism.
+A point beyond both cutting planes would give a segment to the relative
+interior of the first rectangle crossing the second plane outside the
+prism, an impossibility. Thus the two cap interiors are disjoint.
+
+At each cut corner, the outward ray of the cap makes \(60\dg\) with
+both adjacent cut edges. Each side panel is an equilateral triangle
+\(T\) or a \(60\dg\)--\(120\dg\) trapezoid \(Z\). The two rays of a panel
+terminate at equal normal depth, so the four rays end at a common depth
+\(t\). The end is a rectangle of dimensions
+\[
+ (s-\sqrt2\,t)\ \times\ (h-\sqrt2\,t),\qquad
+ 0<t\le\min(s,h)/\sqrt2.
+\]
+At a noncollapsed end, each corner already has two \(120\dg\) sectors,
+so the end rectangle closes it. At a collapsed end the side supports
+forbid any further extension \cite{F}. The two listed panels can already
+be read in the first layer at the marked face.
+\begin{center}
+\begin{tabular}{@{}llcc@{}}\toprule
+End & Condition & Across the marked edge & On the vertical edge\\
+\midrule
+Rectangle & \(\sqrt2t<\min(s,h)\) & \(Z\) & \(Z\)\\
+Point & \(\sqrt2t=s=h\) & \(T\) & \(T\)\\
+Vertical ridge & \(\sqrt2t=s<h\) & \(T\) & \(Z\)\\
+Horizontal ridge & \(\sqrt2t=h<s\) & \(Z\) & \(T\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These formulas apply to any actual parquet representative of \(\Hp\).
+The seam angles are \(90\dg+\theta\) on horizontal edges and
+\(\al_n+\theta<180\dg\) on vertical ones. Gluing across these rectangles
+therefore preserves convexity. Every trapezoid \(Z\) is parquet. Cutting
+small equilateral triangles from its two acute corners leaves an equiangular
+hexagon. The side lengths of a fixed base and the common height determine
+which collapsed ends can be used simultaneously.
+
+To realize all ordered choices, take \(h=10\). Prescribe the two wall
+widths \(s_6,s_5\) independently as 9, 10 or 11. An equiangular pentagon
+with cyclic side lengths \(L,b,S,S,b\), where
+\[
+ L=s_6+1,\qquad S=s_5,\qquad
+ b=\frac{2S\cos36\dg-L}{2\cos72\dg}>0,
+\]
+closes by its reflection symmetry and the displayed horizontal component
+equation. Attach one triangular-lattice row on side \(L\); its outer
+side has width \(s_6\), and either original \(S\)-side has width \(s_5\).
+This gives the required parquet heptagon. Each distinguished site has
+five choices including absence. Since their angle pairs differ, they
+give \(5\cdot5=25\) types. Reflection in the midplane exchanges the two
+heptagons. The witness catalogue also verifies distinct canonical unmarked
+angle-labelled maps, exact facet geometry, and strict supporting planes.
+Running \texttt{research/parquet\_hp\_belts.py} with Python~3.10 and
+\texttt{python-flint} reproduces the census and its witness checks.
+
+\begin{thebibliography}{9}\small
+\bibitem{P} Yu.~A. Pryakhin, Convex polyhedra with faces having equal angles or
+constructed of these ones, \emph{Zap. Nauchn. Sem. LOMI} \textbf{45} (1974),
+111--112. \href{https://www.mathnet.ru/eng/znsl2750}{MathNet record}.
+\bibitem{F} Project classification of polyhedra containing the nine-gon \(F\);
+companion belt certificates for the heptagon \(G\) and octagon \(O\).
+\bibitem{H} Project note, \emph{Belts around the parquet hexagon
+\((3,30,5,5,5,30)\)}, especially the shared-tip obstruction.
+\end{thebibliography}
+\end{document}

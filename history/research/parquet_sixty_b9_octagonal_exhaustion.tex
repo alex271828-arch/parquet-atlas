@@ -1,0 +1,126 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.92in]{geometry}
+\usepackage{amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{The thirteen remaining octagonal rims of belt Q9}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+Use the residual pass for \(B=(3,6,6,6,6)\), with all equiangular faces
+and the remaining mixed face words \(B,(3,3,6,6),(3,6,3,6)\).
+A letter \(k\) denotes a face angle \(\pi-2\pi/k\).
+A type records maximal-facet incidences and corner labels, up to reflection.
+The final count forgets the choice of the seed face.
+
+\begin{theorem}
+The thirteen outstanding rim occurrences of Q9 give one angular upper-cap
+problem and eleven lower-disk fitting problems up to symmetry. Their caps
+realize 4,432 distinct closed types. Of these, 2,308 enter the Q9 census for
+the first time. The total over all 75 first layers of Q9 is 1,824,306.
+\end{theorem}
+
+\begin{proof}
+\textit{The section.}
+In either traversal of each lower disk, the eight boundary edge directions
+lie in a plane and turn strictly once around it. Number them starting
+along the unique \(5\)--\(5\) edge. The section word is
+\((5,5,10,10,10,10,10,10)\). This holds for every positive realization.
+The convex hull of its eight vertices lies in the solid. Each lower
+facet carrying a boundary edge imposes the supporting half-plane of that
+side in the section plane. Their intersection is precisely the octagon,
+so it is the entire planar section. A facet crossing that plane would
+contain part of a section side in its relative interior, whereas every
+such side is a genuine polyhedron edge. Thus the cap attaches along
+these eight edges and no true facet is split.
+
+Both traversals recover the same lower vertex sectors, ordered folds,
+tangents and carrying normals as the previously classified octagonal
+cap interface. The \(5\)--\(5\) edge leaves two possible boundary
+identifications. With vertex indices modulo eight these are \(i\mapsto i\)
+and \(i\mapsto1-i\). Both preserve the complete angular data.
+Consequently the angular search can be shared. To retain the two possible
+placements on an asymmetric lower disk, we keep the section indexed
+throughout gluing.
+
+\textit{The lower metrics.}
+For a face with successive unit edge directions \(d_e\), impose
+\(\sum_{e}\ell_e d_e=0\) with a single positive variable \(\ell_e\)
+on each undirected edge. Within a fixed lower frame these equations
+integrate to vertex coordinates on the disk. Strict support is preserved:
+for each facet normal every off-facet vertex has an incident edge
+ascending towards its supporting plane; the signs along edges are fixed
+by their directions. This criterion and a positive witness were checked
+on each lower piece closed by the auxiliary octagon.
+
+Eliminating interior lengths projects the positive solution set onto its
+eight boundary lengths. Planar closure leaves six independent coordinates.
+Exact elimination of strict linear inequalities and the two boundary
+identifications give eleven distinct projected cones. The same eleven
+classes arise by comparing the full lower disks after forgetting the
+seed. The two reflected pairs are \((1.4,4.3)\) and \((10.4,13.3)\),
+where \(i.j\) is the \(j\)-th rim in the saved list of layer \(i\),
+including its earlier control if present. Retaining the marked seed
+distinguishes all thirteen lower disks.
+
+\newpage
+\noindent\textit{The upper caps.}
+A single upper sector at a rim vertex would put both of its incident
+section edges on one supporting facet in the section plane, giving a
+direct cap. The section word is inadmissible. At each vertex the two lower
+sectors use \(150^\circ\) or \(168^\circ\). Positive curvature therefore
+allows at most three upper sectors, and a triple must be
+\((60^\circ,60^\circ,60^\circ)\).
+If at least one corner has two upper sectors, the corresponding trivalent
+vertex of the upper piece (with the section as auxiliary face) fixes
+its two incident folds. Propagation and matching of folds around the
+section give the earlier 19 indexed belts. Testing their rooted face
+assignments leaves 21,561 after the outer-link checks. Each was grown
+in both traversal orders. The orders produced exactly the same
+516 indexed upper caps, with no surviving free boundary. The boundary
+reflection fixes 72 and exchanges the others in 222 pairs. This gives
+294 caps up to reflection. When all eight
+corners have three upper sectors, the earlier one-parameter obstruction
+uses only the common section data. Its 1,547 closed interval boxes and
+both endpoint tails were checked again, excluding every such cap.
+
+For each indexed cap, remove the auxiliary face, attach the true lower
+disk, and impose shared positive lengths on the entire closed surface.
+Certify each realization by strict supporting planes, or infeasibility
+by an intrinsic dual obstruction. This permits the lengths of both
+pieces to vary. The three controls reproduced their full previous type
+sets, of sizes 413, 516 and 413. The table gives the number of distinct
+realizable unmarked types at each remaining rim. The last column takes
+the union over the entire first layer, including earlier closures.
+\begin{center}
+\begin{tabular}{rccccr}
+\toprule
+Layer & Rim 1 & Rim 2 & Rim 3 & Rim 4 & Entire layer\\
+\midrule
+1  & control & 413 & 294 & 516 & 3,743\\
+4  & control & 516 & 516 & 294 & 4,126\\
+10 & control & 413 & 294 & 516 & 3,751\\
+13 & 516     & 516 & 516 & 294 & 4,142\\
+\bottomrule
+\end{tabular}
+\end{center}
+Taking the union by full unmarked type gives 4,432 types for these
+thirteen rims. Exactly 2,124 already belong to the earlier Q9 union.
+The completed census is therefore
+\[
+1,821,998+4,432-2,124=1,824,306.\qedhere
+\]
+\end{proof}
+
+\smallskip
+{\small\raggedright\noindent\textit{Computational evidence.}
+Relative to \nolinkurl{output/parquet-sixty-single-quad/}, the directory
+\nolinkurl{b9-remaining-rims/} contains the replayed boundary symmetries,
+the irredundant width inequalities with separating width witnesses,
+the all-quadrivalent certificate and the reflection permutation on the
+516 indexed caps. The two-order search, the glued maps and their
+metric certificates are in \nolinkurl{b9-final/octagonal-caps/anchored/}.
+The full-code overlap check and the identifiers of the 2,308 additions
+are recorded in \nolinkurl{b9-final/octagonal-caps/final-verdict.json}.\par}
+\end{document}

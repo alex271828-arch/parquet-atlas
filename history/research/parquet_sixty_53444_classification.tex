@@ -1,0 +1,90 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=.78in]{geometry}
+\usepackage{booktabs}
+\title{Exclusion of the degree pattern $53444$ in pass $B$}
+\date{}
+\begin{document}
+\maketitle
+\noindent
+No closed convex parquet polyhedron in the residual pass contains a face
+$B=(3,6,6,6,6)$ with vertex degrees $(5,3,4,4,4)$. The exclusion uses
+only the face words and the necessary dihedrals. It holds for every
+parquet representative. The allowed nonconstant words are $B$,
+$(3,3,6,6)$ and $(3,6,3,6)$. The allowed constant words are $k^k$ for
+$k=3,4,5,6,8,10,12,16,20$. Label $k$ denotes the angle $\pi-2\pi/k$.
+
+\section*{Five angular belts}
+Let $v_0$ be the acute corner and read toward the unique trivalent
+corner $v_1$. This selects one orientation up to reflection. Write $s_i$
+for the sequence of exterior face sectors at $v_i$, from the entering to
+the leaving edge of $B$. Positive curvature, the spherical polygon
+inequalities and the requirement that the two end sectors on each seed edge
+occur consecutively in an allowed face word leave 878 rings.
+The trihedral link at $v_1$ fixes the folds on both its seed edges.
+Transfer the fold successively through the quadrivalent links at
+$v_2,v_3,v_4$. At each step the fourth unit ray has two prescribed
+scalar products. Strict convexity selects the exterior intersection
+of the corresponding small circles. The three tests retain 246, 136
+and 91 rings. At $v_0$ the two seed rays and their two neighboring
+spokes are now fixed. Imposing the two remaining sectors and strict
+convexity leaves the five belts in the table. An exact real-algebraic
+replay gives the same five belts.
+
+\begin{center}
+\small
+\begin{tabular}{crrrr rrr}
+\toprule
+& \multicolumn{4}{c}{Exterior sectors after $s_0=(3,3,3,4)$}
+& Whole-face & Positive & Local rim\\
+Belt & $s_1$ & $s_2$ & $s_3$ & $s_4$ & assignments & layers & configurations\\
+\midrule
+1 & $(4,5)$ & $(5,3,3)$ & $(3,3,5)$ & $(5,3,3)$ & 12,500 & 54 & 20\\
+2 & $(4,5)$ & $(5,3,3)$ & $(3,5,3)$ & $(3,5,3)$ & 1,000 & 0 & 6\\
+3 & $(4,6)$ & $(3,4,3)$ & $(3,4,3)$ & $(3,5,3)$ & 600 & 0 & 4\\
+4 & $(4,6)$ & $(3,5,3)$ & $(3,3,5)$ & $(5,3,3)$ & 7,500 & 8 & 10\\
+5 & $(4,6)$ & $(3,5,3)$ & $(3,5,3)$ & $(3,5,3)$ & 600 & 0 & 4\\
+\midrule
+ & & & & Total & 22,200 & 62 & 44\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Local exclusion on the rim}
+The five edge neighbors and the five faces meeting $B$ only at a
+corner give the whole-face assignments in the table. Testing the outer
+vertex links retains 54 assignments on belt~1 and eight on belt~4.
+All 62 have positive shared side lengths. Each has an exposed edge
+whose endpoints admit no common neighboring face and dihedral.
+
+One can see the obstruction before testing lengths. For belts 2--5,
+retain just the exposed edges of the face meeting $B$ only at $v_3$.
+For belt~1, retain those of the neighbor on $v_4v_0$ and the face
+meeting $B$ only at $v_4$. Two assignments give the same local
+configuration when these edges have the same ordered sectors and
+indices of intervening spokes at both ends. These indices fix the folds.
+The last column counts the
+distinct configurations separately for each belt.
+
+At each retained edge, the sector angles and folds reconstruct the
+known unit edge rays at its endpoints. A completion by one sector
+must span the gap between the two end rays. A completion by two sectors
+adds a unit ray with prescribed scalar products against both end rays.
+When the known sectors use at least $\pi$, positive curvature allows at
+most two missing sectors. Compare the resulting endpoint labels and
+dihedral cosines, requiring consecutive labels in one residual face word
+and the same dihedral at both ends. If one end allows further sectors,
+impose each candidate from the other end and test the enlarged spherical
+link there. An undecided comparison, including a possible prior closure
+of a fan, leaves the edge admissible in this check. Using outward-rounded
+bounds for these comparisons yields a blocked edge in each of the 44
+configurations. Consequently all 22,200 assignments are excluded.
+
+For example, all eight positive layers of belt~4 share an exposed edge
+with endpoint fans $(5,6)$ and $(6,3)$. At the first end the new sector
+must have label 3, with fold cosine in $(-0.96101,-0.96100)$.
+At the second end the choices with a compatible label have cosines in
+$(-0.74298,-0.74297)$ and $(-0.96173,-0.96172)$. Both intervals are
+disjoint from the first. The remaining choice has label 4, and no residual
+face has consecutive labels 3 and 4.
+
+\end{document}

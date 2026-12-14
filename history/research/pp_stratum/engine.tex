@@ -1,0 +1,88 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\newtheorem{proposition}{Proposition}
+\title{Connected search for five-face polyhedra with a prescribed number of pentagons}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+Let $T,Q,P$ be the numbers of triangular, quadrangular and pentagonal
+facets of a strictly convex parquet sphere. Its Euler equation gives
+$T+2Q=2V-4-3P$. The angular word of a quadrilateral has seven possibilities
+once its first corner and boundary orientation are fixed: one for a
+rectangle, two for the alternating parallelogram and four for a trapezoid.
+
+\begin{proposition}
+The connected topology generator visits every strictly convex marked sphere
+with $4\le V\le60$ and the prescribed $P$, up to its choice of root.
+\end{proposition}
+\begin{proof}
+Root an intended sphere at a pentagon if $P>0$. If $P=0$, a triangle and a
+representative of each quadrilateral angular type are available as roots.
+Cyclically number its corners so that its marking agrees with the chosen
+representative. The uncovered side of its boundary is a disk.
+
+At every step the generator selects a particular oriented edge of a
+remaining disk. The target has a unique missing facet on that side. Its
+interior lies in that disk, and its old vertices occur in their cyclic
+order along the boundary, since its interior and its boundary arcs cannot
+cross in the disk. Between consecutive contacts, that facet follows a rim
+edge, uses a chord, or has a chain of fresh vertices. The generator tries
+each of these alternatives. It permits several disjoint contacts in the
+same attachment. Inserting the facet leaves one disk for each nontrivial
+gap between successive contacts, or closes the hole. These boundary
+cycles can share old vertices. Their interiors stay disjoint. A digon
+would require parallel edges or a repeated face edge, which are impossible
+in the target. Proper intersection of convex facets permits one vertex or
+one entire edge as the intersection of any pair of distinct facets.
+All chosen attachments therefore appear among the children.
+The number of filled faces increases by one at every step. Induction
+reaches the closed target, whatever exposed edge was chosen.
+
+The symbolic state retains all seven non-root quadrilateral choices. At a
+closed sphere the solver branches on any domain with multiple markings.
+Convex vertex, angular consistency, shared-dihedral and curvature tests
+are necessary tests. The real target assignment survives each. The final
+key takes the minimum encoding over the choices of initial dart and both
+surface orientations, preserving the face type and every marked corner.
+\end{proof}
+
+At a vertex put $a,r,c,o$ for the counts of $60,90,108,120$ degree angles.
+The degree is between three and five, the angle sum is less than $360$,
+and its largest angle is less than the sum of the others. The deficit has
+the form $12c+30h$ where $h\ge0$, and $h\ge1$ if $c=0$. The fifteen
+possible pairs $(c,h)$ have $h=1,\ldots,6$ for $c=0$,
+$h=0,\ldots,4$ for $c=1$, $h=0,1,2$ for $c=2$, and $h=0$ for $c=3$.
+Their global sums are $\sum c=5P$ and $\sum h=24-2P$. In particular
+$P\le12$ and $V\le24+3P$. At a partial map each visible vertex has an
+admissible subset of those pairs; each unseen vertex starts unrestricted.
+The dynamic program successively adds one admissible pair at every vertex.
+Its table has $5P+1$ rows, with bit $h$ set when that sum is attainable.
+It rejects precisely when this relaxation cannot meet both targets.
+The program enforces the exact face count $P$ on the partial and terminal
+topologies in addition to this angular condition.
+
+The optional face inventory lists triples $(T,R,U)$, with $U=A+Z$, for
+each possible pentagon contact profile. Its profile key comprises the
+numbers of vertices meeting $0,1,2,3$ pentagons and the number of shared
+pentagon edges. Once the last pentagon has been attached, every one of
+these counts is fixed; all subsequently added vertices belong to the
+first class. Before that point the implementation uses the union of all
+profiles. For a partial map with $t$ triangles, $q$ quadrilaterals,
+$r$ forced rectangles and $u$ forced oblique quadrilaterals, one remaining
+inventory row must satisfy
+\[
+       T\ge t,\qquad R+U\ge q,\qquad R\ge r,\qquad U\ge u.
+\]
+The finite menu is indexed by $R+U$ and a bit for $R$. These inequalities
+are checked again when individual corner markings become determined.
+The checkpoint stores the exact inventory supplied at initialization.
+
+Terminal validation checks paired darts, the single cyclic link at every
+vertex, Euler characteristic two and three-connectivity. Length equalities
+and strict inequalities can exclude a marked map. Coherently oriented unit
+boundary tangents also exclude exactly one trapezoid: their total cancels
+over the edges, while a lone trapezoid contributes the negative of its
+oriented long-base tangent. The separate geometric solver decides the
+remaining marked maps.
+\end{document}

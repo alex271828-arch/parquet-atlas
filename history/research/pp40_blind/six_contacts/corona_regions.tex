@@ -1,0 +1,98 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Regional curvature constraints for partially assembled parquet spheres}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+Let an oriented polyhedral sphere with forty vertices have exactly six
+equiangular pentagons and let its remaining facets be triangles with angles
+$60^\circ$, rectangles, or quadrilaterals with two $60^\circ$ and two
+$120^\circ$ angles. All six pentagons are present in the partial assembly.
+Every vertex of the completed sphere has positive angle defect. Denote
+the number of its pentagons by $p_v$ and its angle defect by $\delta_v$.
+Then the nonnegative integer
+\[
+ e_v=\frac{\delta_v-12^\circ p_v}{30^\circ}-{\bf 1}_{p_v=0}
+\]
+is its excess. Integrality follows on replacing the pentagonal angle of
+$108^\circ$ by $120^\circ$. Nonnegativity at a covered vertex uses $p_v\le2$
+in the present stratum. Writing $C$ for the number of repeated pentagonal
+incidences, the sphere has $10+C$ ordinary vertices and
+$\sum_v e_v=2-C$.
+
+\begin{theorem}
+Consider one connected component of the current assembly. A complementary
+region of this component has a boundary walk of length $L$. At each
+boundary visit $j$, let $g_j$ be the sum of the missing angles in that
+sector in units of $30^\circ$. If the region contains $I$ fresh vertices
+and the old components indexed by $J$, then
+\[
+ \sum_{j=1}^L g_j-6L+12
+   = I+\sum_{t\in J}(2P_t+O_t)+\sum_{v\ \mathrm{interior}}e_v .
+\]
+Here $P_t$ is the number of pentagons in component $t$ and $O_t$ is the
+number of its ordinary old vertices.
+\end{theorem}
+\begin{proof}
+In a completion, split each repeated boundary vertex into its separate
+visits along this component. The lifted complementary region is a disk.
+Every other connected old component has its vertices and faces in one
+such disk. The edges of its boundary are intrinsic geodesic segments.
+The angle defect formula for a triangulated disk is
+\[
+ \sum_{j=1}^L(180^\circ-30^\circ g_j)+
+ \sum_{v\ \mathrm{interior}}\delta_v=360^\circ.
+\]
+It also follows by summing the angle sums of all the interior faces
+and applying Euler's formula. Every fresh vertex is ordinary.
+Every component inside contains all five incidences of each of its
+pentagons. The pentagonal part of the interior defect, measured in units
+of $30^\circ$, is therefore $12\cdot5P_t/30=2P_t$. The other summands
+follow from the definition of $e_v$.
+\end{proof}
+
+For a particular hole the possible values of $g_j$ follow from the
+admissible completed star at that vertex and the known markings of old
+facets. Independent convolution across visits allows a superset of the
+exact sector sums. For a chosen sum one may charge the minimum excess
+at a vertex with exactly one open sector. Two separate visits to a vertex
+must not independently charge the excess at that vertex. Across the holes
+of a fixed connected component the unused vertices and the remaining
+components must each be assigned exactly once. Their interior excess
+together with the charged rim excess is at most $2-C$.
+
+\begin{corollary}
+A region has zero normalized interior curvature if and only if its
+interior contains no vertex. In that event its boundary visits admit a
+dissection by the remaining triangular and quadrilateral facets.
+\end{corollary}
+\begin{proof}
+Every interior vertex has strictly positive defect. In the absence of
+interior vertices all the diagonals of the disk join boundary visits.
+Exposing the face at the first boundary edge divides the rest into
+two or three smaller boundary intervals. Recursion over these intervals
+enumerates all possible dissections, with the original identity of each
+boundary visit retained when testing contacts with old facets.
+\end{proof}
+
+There is a second way to bound the sector sum in a region. If all
+the missing sectors of a boundary vertex $v$ lie in the given region,
+their total is exactly
+\[
+ 12-4p_v-{\bf1}_{p_v=0}-e_v-2T_v
+       -\sum_{Q\ni v}\frac{\theta_{Q,v}}{30^\circ}.
+\]
+Here $T_v$ counts known triangles and the last sum uses the known
+quadrilaterals. Sum this contribution over all such vertices and add
+the separate sector bounds for split vertices. A fixed old quadrilateral
+contributes one of seven entire angle words to the sum, so the possible
+contributions of its selected corners can be enumerated jointly. This
+yields an independent lower bound for the minimum excess on the rim.
+When using both rim estimates, their maximum is a valid charge.
+
+\end{document}

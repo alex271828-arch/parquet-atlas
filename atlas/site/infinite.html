@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" data-chapter="14">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f9fb">
+  <script src="theme.js"></script>
+  <title>Infinite · Parquet Atlas</title>
+  <link rel="stylesheet" href="explorer.css?v=infinite1">
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="face-inspector.css?v=tiles1">
+  <script defer src="face-inspector.js?v=infinite1"></script>
+  <script defer src="views.js?v=infinite1"></script>
+  <script defer src="face-index.js"></script>
+  <script defer src="face-filters.js?v=infinite1"></script>
+  <script defer src="atlas-ui.js?v=infinite1"></script>
+  <script defer src="infinite-geometry.js"></script>
+  <script defer src="infinite-common.js"></script>
+  <script defer src="face-start.js" data-src="infinite.js"></script>
+  <link rel="stylesheet" href="face-filters.css?v=infinite1">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="infinite.css">
+</head>
+<body class="infinite">
+<header>
+  <a class="brand atlas-index" href="classification.html" title="Open the classification and infinite families">
+    <img width="36" height="38" src="mark.svg" alt="">
+    <span>Parquet Atlas<span class="index-label"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><rect x="1.5" y="2" width="13" height="12" rx="1.6"/><path d="M2 6h12M2 10h12M6 6v8"/></svg>Classification</span></span>
+  </a>
+  <nav aria-label="Construction family">
+    <a href="./">Dodecahedra</a>
+    <a href="rotundas.html">Paired rotundas</a>
+    <a href="icosahedron.html">Icosahedral cuts</a>
+    <a href="beveled.html">Beveled rotundas</a>
+    <a href="beveled-cuts.html">Beveled cuts</a>
+    <a href="wheels.html">Pentagonal wheels</a>
+    <a href="diamonds.html" aria-label="Two disjoint diamonds">Two<span class="disjoint"> disjoint</span> diamonds</a>
+    <a href="one-diamond.html" aria-label="One diamond and its extensions">One diamond</a>
+    <a href="no-contacts.html" aria-label="No pentagon contacts">No<span class="pentagon"> pentagon</span> contacts</a>
+    <a href="paths.html" aria-label="Paths and disjoint paths">Paths</a>
+    <a href="triangles.html" aria-label="Triangles and their extensions">Triangles</a>
+    <a href="prisms.html" aria-label="Prisms and slabs">Prisms and slabs</a>
+    <a href="cycles.html" aria-label="Cycles, prisms and antiprisms" title="Cycles, prisms and antiprisms">Cycles, prisms &amp; antiprisms</a>
+    <a href="infinite.html" aria-current="page">Infinite</a>
+  </nav>
+  <div class="actions">
+    <button id="guide" class="plain"><i data-icon="book"></i>Guide</button>
+    <button id="copy" class="bordered" aria-label="Copy link to this type"><i data-icon="link"></i><span>Copy link</span></button>
+  </div>
+</header>
+<main aria-label="Infinite families">
+  <div id="chooser">
+    <section id="families">
+      <div class="heading"><h2>Infinite</h2><span class="muted">4 families</span></div>
+      <div id="inf-kinds" role="group" aria-label="Choose a family"></div>
+    </section>
+    <section id="construction">
+      <div class="heading"><h2>Construction</h2><button class="plain" id="reset"><i data-icon="reset"></i>Reset</button></div>
+      <form id="choose-n" novalidate>
+        <label for="n"><i>n</i> <span id="parameter">Base sides</span></label>
+        <div id="inf-step">
+          <button type="button" class="square" id="down" aria-label="Decrease n"><i data-icon="minus"></i></button>
+          <input type="text" id="n" inputmode="numeric" spellcheck="false" autocomplete="off" aria-describedby="n-note" required>
+          <button type="button" class="square" id="up" aria-label="Increase n"><i data-icon="plus"></i></button>
+        </div>
+        <button type="submit" id="show-n">Show</button>
+      </form>
+      <p id="n-note" class="muted"></p>
+      <div id="allowed-n" role="group" aria-label="Matching values of n" hidden></div>
+      <p id="inf-error" role="alert" hidden></p>
+      <p id="inf-how"></p>
+      <div id="inf-inventory"></div>
+      <p id="inf-help" class="muted"></p>
+    </section>
+  </div>
+  <section id="workspace" aria-label="Selected type">
+    <div class="toolbar">
+      <div class="segment" role="group" aria-label="Visualization">
+        <button id="model" aria-label="3D model" aria-pressed="true"><i data-icon="cube"></i><span>3D<span class="modelWord"> model</span></span></button>
+        <button id="tiles" aria-pressed="false" title="Show one tiling of each face">Tiles</button>
+        <button id="map" aria-pressed="false"><i data-icon="map"></i>Belt</button>
+      </div>
+      <div class="actions">
+        <button id="labels" aria-pressed="false" class="bordered" aria-label="Construction labels" title="Label the base and lateral faces"><i data-icon="label"></i><span>Labels</span></button>
+        <button id="expand" class="square bordered" title="Expand viewer" aria-label="Expand viewer"><i data-icon="expand"></i></button>
+      </div>
+    </div>
+    <div id="stage">
+      <div id="overview" hidden>Sampled rims · exact counts</div>
+      <div id="viewport" aria-label="Drag to rotate. Use the arrow keys to turn, plus and minus to zoom, or Home to reset." tabindex="0">
+        <canvas id="solid" role="img" aria-label="Rotatable polyhedron"></canvas>
+      </div>
+      <div id="mapbox" hidden>
+        <div id="belt"></div>
+        <p id="mapHint"></p>
+      </div>
+      <div id="inspectHint" role="status" hidden>Select a face to inspect</div>
+      <div class="toolstack">
+        <button class="square" id="inspect" aria-pressed="false" aria-label="Inspect a face" title="Inspect a face · Control-click or right-click a face">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M1.8 8.4 9.5 3l7.8 5.4-3 9.1H4.8Z" fill="#d6ecfa"/><circle cx="15.3" cy="13.7" r="5.1" fill="white"/><path d="m19 17.4 3.3 3.3"/></svg>
+        </button>
+        <button id="plus" class="square" title="Zoom in" aria-label="Zoom in"><i data-icon="plus"></i></button>
+        <button id="minus" class="square" title="Zoom out" aria-label="Zoom out"><i data-icon="minus"></i></button>
+        <button id="turn" class="square" title="Rotate 30°" aria-label="Rotate 30 degrees"><i data-icon="turn"></i></button>
+        <button id="home" class="square" title="Reset view" aria-label="Reset view"><i data-icon="home"></i></button>
+      </div>
+      <div id="tip" hidden></div>
+    </div>
+    <div id="legend" aria-label="Construction colors"></div>
+    <div id="inspection">
+      <div id="status" role="status" hidden></div>
+      <div id="stats"></div>
+      <span id="gesture"><i data-icon="drag"></i>Drag to rotate · Scroll to zoom</span>
+      <button class="plain" id="details"><i data-icon="data"></i>Type data</button>
+    </div>
+    <div id="pager">
+      <button class="square bordered" id="prev" title="Previous type" aria-label="Previous type"><i data-icon="left"></i></button>
+      <div id="type-input" aria-live="polite"></div>
+      <button class="square bordered" id="next" title="Next type" aria-label="Next type"><i data-icon="right"></i></button>
+      <button id="random" hidden class="plain" title="Random matching type"><i data-icon="shuffle"></i><span>Random</span></button>
+    </div>
+  </section>
+</main>
+<dialog id="dialog" aria-labelledby="dialog-title">
+  <div class="modal-title"><h2 id="dialog-title"></h2><button class="square" id="close" aria-label="Close"><i data-icon="close"></i></button></div>
+  <div id="content"></div>
+</dialog>
+<template id="help">
+  <h3>Choose a family and a base size</h3>
+  <p>Every integer <i>n</i> ≥ 3 gives one type in each family. The prism has square sides. The antiprism has triangular sides and an upper base turned by half a step, or 180°/<i>n</i>. The cube is the prism with <i>n</i> = 4. The octahedron is the antiprism with <i>n</i> = 3.</p>
+  <p>The two pieces come from a regular antiprism. The end piece keeps the lower half. The middle piece keeps the central third. Each horizontal cut crosses all 2<i>n</i> sloping edges, giving a 2<i>n</i>-gon. The chosen heights make each trapezoid a union of three equilateral triangles.</p>
+  <h3>Browse the results</h3>
+  <p>When every face is set to Any, the arrows change <i>n</i> by one. With any filter active, every face of the solid must belong to the list in Faces. For example, a 13-gonal prism has unlisted bases, so it appears only with all faces set to Any. The buttons show all matching values of <i>n</i> for this family. The viewer arrows step through the matches in all four families.</p>
+  <p>Reset opens the triangular prism or the first match. Copy link preserves the family, <i>n</i> and filters. The finite census of 53,319,718 types is counted separately.</p>
+  <h3>Explore the geometry</h3>
+  <p>Drag to rotate, scroll or pinch to zoom, and click a face to look straight at it. Control-click or right-click a face to inspect it. Tiles shows the dissection. Belt unfolds a repeating part of the lateral surface and shows where the cuts pass.</p>
+  <p>For <i>n</i> above 4,096 the rotatable overview samples the rims at screen resolution. Belt still shows the exact repeating panels. Type data gives exact counts at every size and includes vertices and face cycles for fully drawn models.</p>
+</template>
+<noscript>This interactive catalogue requires JavaScript.</noscript>
+</body>
+</html>

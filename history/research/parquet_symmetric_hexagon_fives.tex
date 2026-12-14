@@ -1,0 +1,67 @@
+\section{Degree five at an acute corner}
+Positive curvature restricts degree five to the two \(60^\circ\)
+corners. At either one, write \((a,b,c,e)\) for the remaining labels
+in order. The nine possibilities are \((3,3,3,3)\) and the replacements
+of exactly one entry by 4 or 5.
+
+Take a single such corner, together with its neighboring \(150^\circ\)
+vertex on each side. On either arm the two successive \(150^\circ\)
+vertices have the reversed trivalent states \((i,j),(j,i)\), read
+from the acute corner outwards, or both have the quadrivalent state
+\(Q=(3,3,3)\). The seventeen trivalent possibilities give a fixed fold
+cosine on the edge entering the acute corner. For a \(Q\)-arm this
+cosine varies in the open interval with endpoints
+\(\pm(2/\sqrt3-1)\). We treat the cosines \(x,y\) of the two arms
+independently, allowing the full interval at each free arm.
+
+Put \(c_j=\cos\alpha_j\), \(s_j=\sin\alpha_j\), and take the two
+seed rays to be \(u=(1,0,0)\), \(v=(c_3,s_3,0)\).
+The next rays in the first and last sectors are
+\[
+ w=(c_a,s_a x,s_a\sqrt{1-x^2}),\qquad
+ z=(c_e c_3+s_e y s_3,\ c_e s_3-s_e y c_3,\ s_e\sqrt{1-y^2}).
+\]
+The middle ray \(m\) must satisfy \(w\cdot m=c_b\),
+\(z\cdot m=c_c\). Writing \(d=w\cdot z\), put
+\[
+ p=\frac{c_b-dc_c}{1-d^2},\qquad q=\frac{c_c-dc_b}{1-d^2},
+ \qquad
+ m=pw+qz+\sqrt{\frac{1-pc_b-qc_c}{1-d^2}}\,(w\times z).
+\]
+The sign follows from the strict orientation of \(w,m,z\) in the
+spherical pentagon \((u,w,m,z,v)\). The algorithm checks all the
+supporting oriented-edge inequalities and uses the spherical cosine law
+at each of \(w,m,z\) to enclose the three spoke folds.
+
+It suffices to examine the exposed spoke tips between the two panels
+on the \(12\)--\(12\) edges. At the leftmost panel start with its
+angle at the spoke-tip toward the chosen acute corner. Continue
+through every incident panel up to the rightmost such tip. An edge
+panel with rooted word \((j_0,j_1,\ldots,j_{k-1})\) contributes the
+outer arc \((j_{k-1},\ldots,j_2)\); a corner-only panel contributes
+\((j_1,\ldots,j_{k-1})\). The single angle contributed by a triangular
+edge panel belongs to the same tip as its two neighbors. At a longer
+arc its first angle completes one known chain and its last starts
+the next. The algorithm tests whether each resulting chain and its
+specified folds can belong to a strictly convex link with the allowed
+sector angles. It enumerates the whole residual words of the panels.
+No side length or state at the opposite acute corner is prescribed.
+
+The following is the closed-interval certificate. The free cosines are
+covered by \([-5/32,5/32]\), with undecided boxes retained or bisected.
+The local cases use an unordered pair of arms, and every orientation
+of the acute state is included.
+\[
+\begin{array}{c|rrr}
+\text{Free arms}&\text{Local cases}&\text{Terminal boxes}&
+ \text{Possible first rims}\\\hline
+0&212&212&0\\
+1&44&127&0\\
+2&5&97&0
+\end{array}
+\]
+All comparisons use outward-rounded intervals. The largest bisection
+depths are seven for one free arm and eight for two. The enumeration
+and a convex icosahedral link control are in
+\texttt{parquet\_symmetric\_hexagon\_fives.py}. Thus a degree-five
+corner cannot occur on the marked face of a closed polyhedron.

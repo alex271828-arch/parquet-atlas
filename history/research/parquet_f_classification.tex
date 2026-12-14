@@ -1,0 +1,291 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=0.95in]{geometry}
+\usepackage{booktabs,array,tikz,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue!55!black,linkcolor=black,citecolor=black}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\dd}{^{\circ}}
+\newcommand{\T}{\mathrm{T}}
+\newcommand{\Z}{\mathrm{Z}}
+\setlength{\parindent}{1.2em}
+\title[Parquet polyhedra containing a prescribed nine-gon]{Convex parquet polyhedra containing a prescribed nine-sided face}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the closed polyhedron types and their metric realizations for
+the face word \(F=(5,30,6,6,30,30,6,6,30)\), using the certified local
+belt census at this face. Every realization is a right prism over a parquet
+representative of \(F\), with possible attachments on two distinguished
+rectangular walls. Four possible cap types give fifteen types of polyhedra.
+\end{abstract}
+
+\section{Statement and local inputs}
+We use Pryakhin's convention \cite{P}. A face is a maximal convex facet
+that is equiangular or admits a finite dissection into equiangular polygons.
+A type specifies the spherical face map and the angle at each corner, up
+to isomorphism including reflection. Label \(n\) denotes the angle
+\(\alpha_n=\pi-2\pi/n\). A one-layer extension at a marked facet records
+all other facets meeting it at an edge or vertex, with their full words
+and incidences. Cutting faces into tiles does not add vertices to this map.
+
+\begin{theorem}
+There are exactly fifteen types of convex parquet polyhedra containing
+a facet of type \(F\). Each admissible one-layer extension at \(F\)
+determines a unique closed type. The same count holds on forgetting the mark.
+\end{theorem}
+
+\begin{center}
+\begin{tabular}{@{}lrrl@{}}\toprule
+Belt&One-layer types&Closed types&Construction\\ \midrule
+\(F_0\)&1&1&Right prism\\
+\(F_2\)&4&4&One cap on a \(6\)--\(6\) side\\
+\(F_4\)&10&10&Two caps, up to interchange\\
+\(F_6\)&0&0&Outer vertex cannot close\\ \bottomrule
+\end{tabular}
+\end{center}
+
+Number the corners \(v_0,\ldots,v_8\) starting at label 5, and put
+\(e_i=v_iv_{i+1}\) with cyclic indices. The subscript of \(F_k\) counts
+the quadrivalent corners on the marked face. At each trivalent corner in
+the surviving belts the other two sectors are right angles.
+In \(F_2\) the wall on \(e_2\), or its mirror \(e_6\), tilts outward, and its
+two endpoints have remaining sectors \(90\dd,60\dd,60\dd\), with the right
+angle belonging to the upright wall. In \(F_4\) both \(e_2,e_6\) have this
+configuration. The six-quadrivalent case is excluded by the outer-link test
+on \(e_3\), and the \(30,5,30\) window excludes degree five
+\cite{cert}. These computations concern the marked corners only.
+
+The local cutoff \(n\le60\) in the raw census suffices here even without a
+global cutoff. For \(n>60\), the strict spherical polygon inequality and
+positive defect leave only \((3,6,n)\) at a corner of \(F\).
+Such an \(n\)-face is equiangular by Pryakhin's list, so it must occupy
+a \(6\)--\(6\) edge. On the adjacent \(6\)--\(30\) edge its \(6\)-endpoint
+predicts the dihedral cosine \((1-4\cos(2\pi/n))/3\), hence a fold
+greater than \(170\dd\). The \(30\)-endpoint allows at most \(138.30\dd\)
+by its link \cite{cert}. This excludes the extra label.
+
+\newpage
+\section{Forcing the prism}
+Call the marked face \(B\), and put it in \(z=0\) with the body above it.
+An upright wall is a neighbor at dihedral \(90\dd\). On every upright
+wall both bottom corners are \(90\dd\), and the edges leaving those
+corners are vertical. Pryakhin's list gives just three rooted words
+beginning with this pair:
+\[
+ (4,4,4,4),\qquad (4,4,12,3,12),\qquad (4,4,12,6,6,12).
+\]
+At the upper end of each vertical edge the wall angle is \(90\dd\) for
+the rectangle and \(150\dd\) for either other word.
+
+\begin{lemma}
+Whenever two consecutive walls are upright at a trivalent marked corner,
+both are rectangles.
+\end{lemma}
+\begin{proof}
+Their common vertical edge ends at a single vertex. Two \(150\dd\)
+sectors leave no room for a third angle with positive defect. One
+\(90\dd\) and one \(150\dd\) leave strictly less than \(120\dd\);
+there must be exactly one further sector of \(60\dd,90\dd\), or
+\(108\dd\). In the spherical link, its required length \(d\) satisfies
+\[
+ \cos d=\cos90\dd\cos150\dd+\sin90\dd\sin150\dd\cos\alpha
+       =\tfrac12\cos\alpha ,
+\]
+where \(\alpha\) is the planar base angle. At the base labels \(5,6,30\)
+the corresponding gaps are approximately \(98.89\dd\), \(104.48\dd\) and
+\(119.28\dd\). None is admissible. The comparisons are checked with
+outward-rounded enclosures in the witness program.
+\end{proof}
+
+Every upright wall in the three surviving belts belongs to such a pair.
+Its two vertical edges thus have equal heights, and this equality propagates
+along each run of upright walls. Every run contains a trivalent
+\(168\dd\) corner. In \(F_4\) the runs are \(e_7,e_8,e_0,e_1\) and
+\(e_3,e_4,e_5\). At the upper end of the vertical at a \(168\dd\) corner,
+the two rectangles consume \(180\dd\) and leave two horizontal edge rays
+\(168\dd\) apart. Three further sectors violate positive defect; two have
+total at most \(60\dd+108\dd=168\dd\). In the equality case both lie on
+the unique shortest great-circle arc between the horizontal rays, hence in
+one plane. Maximal facets therefore give a single horizontal top facet.
+Its plane is an upper support plane. All runs consequently have the same
+height \(h>0\).
+
+Every \(q_i=v_i+h\mathbf e_z\) is a vertex of a rectangular wall and
+hence an extreme point of the whole polyhedron. All nine belong to its top
+facet, whose corner at \(q_0\) has label 5. An equiangular face with this
+label has five sides. Of the nonconstant words containing 5, just one has
+at least nine sides, and it is \(F\) with exactly nine. The top facet is
+therefore precisely \(B+h\mathbf e_z\). Convexity supplies the complete
+prism \(B\times[0,h]\) inside the body. In \(F_0\) the supporting planes
+of its nine walls and the two bases also contain the body between them,
+proving equality.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=.46, every node/.style={font=\small}]
+\foreach \i/\x/\y in {0/0/0,1/4/0,2/5.956/-.416,3/6.574/-2.318,
+ 4/5.236/-3.804,5/2/-6.155,6/.173/-6.969,7/-1.445/-5.793,8/-1.236/-3.804}
+  \coordinate (v\i) at (\x,\y);
+\fill[black!5] (v0)--(v1)--(v4)--(v5)--(v8)--cycle;
+\draw[thick] (v0)--(v1)--(v2)--(v3)--(v4)--(v5)--(v6)--(v7)--(v8)--cycle;
+\draw[densely dashed,black!55] (v1)--(v4) (v5)--(v8);
+\draw[very thick,blue!60!black] (v2)--(v3) node[midway,right=1pt] {\(e_2\)}
+  (v6)--(v7) node[midway,below left=1pt] {\(e_6\)};
+\foreach \i/\a/\n in {0/125/5,1/82/30,2/49/6,3/0/6,4/-25/30,
+ 5/-60/30,6/-90/6,7/180/6,8/165/30}
+  \fill (v\i) circle (1.7pt) node[label={\a:\(\n\)}] {};
+\end{tikzpicture}
+\caption{A representative of \(F\). The two highlighted sides can carry
+caps. The dashed segments bound the strips added to a regular pentagon
+in the explicit witnesses.}
+\end{figure}
+
+\newpage
+\section{A rectangular cut and its two possible side words}
+For each tilted edge \(e\) let \(W\) be its vertical plane. The two upright
+walls next to \(e\) cut its base line down to exactly \(e\). Together with
+the two horizontal supports they give \(P\cap W=S=e\times[0,h]\).
+The relative interior of \(S\) is inside \(P\), and its boundary is a cycle
+of four original edges. Cutting there produces a cap whose other facets are
+whole original faces. All material outside the prism lies beyond a tilted
+wall plane. For two such cuts, their excess regions have disjoint interiors:
+if a point were beyond both planes, the segment from it to the midpoint of
+the first rectangle would cross the second plane while still beyond the
+first. Its crossing would have to lie in the second rectangle, a subset
+of the prism. Thus the two caps may be analyzed separately.
+
+At a bottom corner of \(S\), the cap sectors are \(90\dd,60\dd,60\dd\).
+At the corresponding top corner, the top face and an upright rectangle
+already supply \(120\dd+90\dd\) in the full polyhedron. One remaining
+face would contain both the vertical edge and the top edge of \(S\),
+placing a supporting facet in the cut plane \(W\). This contradicts the
+protrusion. The remaining budget is strictly less than \(150\dd\), so
+two sectors are necessary and both are \(60\dd\). The cap therefore has
+the same trivalent star at all four corners of \(S\).
+
+Write \(s=|e|\), with coordinates in \(S=[0,s]\times[0,h]\) and outward
+normal coordinate \(t\). At the lower left corner its outgoing unit ray
+makes \(60\dd\) with both positive coordinate axes, so its components are
+\((1/2,1/2,1/\sqrt2)\). The signs of the first two components change
+at the other corners. Every side face across an edge of \(S\) must supply
+two consecutive \(60\dd\) corners. Its only possible words are the
+equilateral triangle \(\T=(3^3)\) and the isosceles trapezoid
+\(\Z=(3^2,6^2)\). A triangle identifies the tips of its two rays. In a
+trapezoid the segment joining their tips is parallel to its base.
+In either case their normal coordinates are equal. All four rays thus end
+at one depth \(t>0\), on a rectangle of dimensions
+\begin{equation}
+ s-\sqrt2\,t\quad\text{and}\quad h-\sqrt2\,t,\qquad
+ t\le \min(s,h)/\sqrt2. \tag{1}
+\end{equation}
+
+At strict inequality, two \(120\dd\) side sectors meet at each tip.
+They allow only one further face. Its two boundary rays along the end
+rectangle determine its plane, so the end rectangle closes the cap.
+At equality a dimension vanishes. The four side supporting planes
+bound the cap at every depth by
+\[
+ t/\sqrt2\le x\le s-t/\sqrt2,\qquad t/\sqrt2\le z\le h-t/\sqrt2 .
+\]
+They forbid any material beyond the collapsed section. This proves that
+every possible cap is obtained by stopping this taper at the depth in (1).
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+% Oblique view from outside the cap. At the end each wall coordinate
+% is inset by g/2 and the outward displacement projects to (.2g,-.12g).
+\foreach \off/\s/\h/\g/\name in
+ {0/2.6/1.9/.85/Rectangle,3.55/1.9/1.9/1.9/Point,
+  6.7/1.5/2.4/1.5/Vertical ridge,10.0/2.6/1.45/1.45/Horizontal ridge}{
+  \begin{scope}[shift={(\off,0)}]
+  \coordinate (A) at ({-\s/2},{-\h/2}); \coordinate (B) at ({\s/2},{-\h/2});
+  \coordinate (C) at ({\s/2},{\h/2}); \coordinate (D) at ({-\s/2},{\h/2});
+  \coordinate (a) at ({-\s/2+.7*\g},{-\h/2+.38*\g});
+  \coordinate (b) at ({\s/2-.3*\g},{-\h/2+.38*\g});
+  \coordinate (c) at ({\s/2-.3*\g},{\h/2-.62*\g});
+  \coordinate (d) at ({-\s/2+.7*\g},{\h/2-.62*\g});
+  \fill[black!7] (A)--(B)--(b)--(a)--cycle;
+  \fill[black!2] (B)--(C)--(c)--(b)--cycle;
+  \fill[black!14] (C)--(D)--(d)--(c)--cycle;
+  \fill[black!10] (D)--(A)--(a)--(d)--cycle;
+  \fill[blue!12] (a)--(b)--(c)--(d)--cycle;
+  \draw[thick] (A)--(B)--(C)--(D)--cycle;
+  \draw (A)--(a) (B)--(b) (C)--(c) (D)--(d);
+  \draw[very thick,blue!60!black] (a)--(b)--(c)--(d)--cycle;
+  \ifdim\s pt=\g pt\ifdim\h pt=\g pt
+    \fill[blue!60!black] (a) circle (1.7pt);
+  \fi\fi
+  \node[font=\small] at (0,-1.55) {\name};
+  \end{scope}}
+\end{tikzpicture}
+\caption{The four possible ends of a cap, seen from outside. Each outer
+rectangle is the wall on which the cap sits. Its bottom side belongs to
+the marked face.}
+\end{figure}
+
+\newpage
+\section{The four caps and the catalogue}
+The two columns of side words distinguish the caps already in the first
+layer. The first word is read across \(e\) in \(B\); the second occurs
+on a vertical edge of the cut and meets \(B\) only at its endpoint.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}\toprule
+Cap &Condition&Across \(e\)&On a vertical cut edge\\ \midrule
+Rectangular end&\(\sqrt2\,t<\min(s,h)\)&\(\Z\)&\(\Z\)\\
+Square pyramid&\(\sqrt2\,t=s=h\)&\(\T\)&\(\T\)\\
+Vertical terminal ridge&\(\sqrt2\,t=s<h\)&\(\T\)&\(\Z\)\\
+Horizontal terminal ridge&\(\sqrt2\,t=h<s\)&\(\Z\)&\(\T\)\\ \bottomrule
+\end{tabular}
+\end{center}
+Conversely, take any parquet representative \(B\) of \(F\), any \(h>0\),
+and zero, one, or two eligible walls. Choose the cap depth independently
+on each selected wall subject to (1). Each \(60\dd\)--\(120\dd\) trapezoid
+has a parquet dissection: cut a small equilateral triangle from each acute
+corner to leave an equiangular hexagon. Rectangles and equilateral triangles
+are themselves equiangular.
+
+The cap dihedral at its rectangular base is
+\(\theta=\arccos(1/\sqrt3)=54.7356\dd\) along all four edges.
+The angles after attachment are \(90\dd+\theta\) on horizontal seams
+and \(120\dd+\theta\) on vertical ones, all strictly below \(180\dd\).
+For two convex polytopes glued across a common facet, this seam condition
+ensures convexity: at each rim edge the two supporting wedges admit a common
+support plane whose trace on the gluing plane is the rim line. A segment
+joining the polytopes crosses the gluing plane on the inner side of each
+such line, and thus in their common facet. The two selected walls share no
+vertex, so the second attachment satisfies the same seam test.
+
+All four choices occur independently at the two sites. Start with a regular
+pentagon of side \(4\). On two nonadjacent sides attach triangular-lattice
+strips with inner base \(4\), outer base \(s_j\in\{1,2,3\}\), and
+\(4-s_j\) rows of unit equilateral triangles. The resulting convex nine-gon
+has word \(F\) and independently prescribed \(6\)--\(6\) lengths \(s_1,s_2\).
+With \(h=2\), choose \(s=1,2,3\) for the vertical ridge, pyramid and
+horizontal ridge, respectively. A rectangular end uses \(s=2\) and \(\sqrt2 t=1\).
+
+The word of \(F\) has just one nonidentity symmetry, a reflection exchanging
+the two sites. This gives one empty choice, four single choices, and
+\(\binom{5}{2}=10\) unordered pairs. The two copies of \(B\) are the only
+nine-sided facets and reflection in \(z=h/2\) exchanges them. Consequently
+forgetting the mark leaves all fifteen types distinct.
+
+\smallskip
+\noindent\textit{Computational checks.} The catalogue gives complete labelled
+facet cycles and the incident one-layer facets for every type.
+The witnesses use exact coplanarity and face angles in
+\(\mathbb Q(\zeta_{120})\), certified signs for all strict supporting planes,
+and canonical angle-labelled maps with reflection allowed.
+
+\begin{thebibliography}{9}\small
+\bibitem{P} Yu. A. Pryakhin, Convex polyhedra with faces having equal angles
+or constructed of these ones, \emph{Zap. Nauchn. Sem. LOMI} \textbf{45}
+(1974), 111--112. \href{https://www.mathnet.ru/eng/znsl2750}{MathNet record}.
+\bibitem{cert} Project certificates in the \texttt{research/} directory.
+The degree-three and degree-four census is in \texttt{parquet\_mixed\_ring.py}.
+The degree-five and \(F_6\) obstructions are in
+\texttt{parquet\_five\_window.py} and \texttt{parquet\_f6\_layers.py}.
+The catalogue is reproduced by \texttt{parquet\_f\_cap\_witnesses.py}.
+\end{thebibliography}
+\end{document}

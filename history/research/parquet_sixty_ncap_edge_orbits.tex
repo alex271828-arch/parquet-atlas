@@ -1,0 +1,58 @@
+\subsection{Independent rectangular bevels on the cube and dodecahedron}
+Let \(G\) be the edge graph of the regular cube or dodecahedron and let its
+facets have \(m=4\) or \(5\) sides. Truncate each original vertex a
+quarter of the way along all its incident edges. Each old vertex gives an
+equilateral triangle. Each old face becomes an equiangular \(n\)-gon,
+\(n=2m\), since every exterior turn \(2\pi/m\) has split into two equal
+turns. The remnants of the old edges are mutually disjoint closed
+segments between pairs of \(n\)-gons.
+
+Choose any subset \(S\subset E(G)\). Along each selected remnant introduce
+a shallow bevel parallel to the remnant and symmetric in its two incident
+panels. The reflection in the plane through the old edge and the center
+exchanges these panels, so at each end the bevel meets the triangular
+facet along a chord perpendicular to this plane. The reflection in the
+perpendicular bisector plane of the original edge exchanges the two end
+chords. Thus the new facet is a rectangle. The two adjacent \(n\)-gons
+retain their edge directions. The cuts may all be chosen sufficiently
+shallow to have disjoint removed neighborhoods. At a vertex-triangle
+incident with \(0,1,2,3\) selected edges one obtains respectively
+\(3^3,\ (3,3,6,6),\ B,\ 6^6\). Each new nonconstant face is parquet,
+since trimming the remaining acute corners by small equilateral
+triangles gives an equiangular hexagon. Hence the exact condition for
+a marked \(B\) in this construction is a vertex of selected degree two.
+At every such marking the belt is the specified \(n\)-belt.
+
+The unmarked labelled face map recovers \(S\) up to automorphism of \(G\).
+The surviving vertex-triangles, with their possible trimmings, are
+recognized by their words \(3^3,(3,3,6,6),B,6^6\). They give the vertices
+of \(G\). Each rectangle connects the two such facets on its opposite
+ends and gives a selected edge. Each edge between two \(n\)-gons joins
+two vertex-facets at its ends and gives an unselected edge. Conversely
+every graph automorphism of either regular solid is induced by a spatial
+symmetry. This proves that the closed types of the construction are in
+bijection with the eligible edge-subset orbits.
+
+For each symmetry with \(k\) edge cycles, assign one bit \(b_i\) per
+cycle. There are \(2^k\) fixed subsets. For the three indices of incident
+edge cycles at every vertex \(v\), with repetitions retained, impose
+\(\sum_{e\ni v}b_{[e]}\ne2\). The sum over all bit assignments of the
+product of these indicators counts exactly the ineligible fixed subsets.
+The verifier eliminates the bits one at a time by integer summation.
+As an independent identity check, fix the subset \(D\) of vertices of
+selected degree three. Every edge at \(D\) is selected. If an outside
+vertex touches two or more vertices of \(D\), this choice is impossible.
+Otherwise the remaining selected edges can be any matching on
+\(G\setminus (D\cup N(D))\).
+\[
+\begin{array}{l|r|r|r|r}
+G& |E|&|\operatorname{Aut}(G)|&
+     \text{eligible indexed subsets}& \text{unmarked types}\\\hline
+\text{cube} &12&48&3\,921&127\\
+\text{dodecahedron}&30&120&1\,073\,357\,449&8\,969\,234
+\end{array}
+\]
+The last column uses Burnside's lemma with reflections included.
+It counts this construction for each belt. The first nontrivial examples,
+with just two adjacent original edges selected, have
+\((V,E,F)=(28,42,16)\) and \((64,96,34)\), respectively.

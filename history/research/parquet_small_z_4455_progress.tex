@@ -1,0 +1,115 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=0.82in]{geometry}
+\usepackage{graphicx,booktabs,array,microtype,xcolor}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\definecolor{ink}{HTML}{193847}
+\newcommand{\Z}{\mathsf Z}
+\newcommand{\belt}[1]{\mathrm{4455}.#1}
+\input{parquet_small_z_4455_report_counts.tex}
+\title{Pass $Z$\,: two quadrivalent and two pentavalent corners}
+\date{9 December 2026}
+\begin{document}
+\maketitle
+\textbf{Result.} Belt $\belt{37}$ contributes one new type of convex parquet polyhedron up to reflection.
+All four trapezoidal faces of the new body have the same marked first layer.
+The reduced catalogue now contains $6{,}191$ types, of which $1{,}418$ contain a $4455$ marking. These are lower bounds for the final counts.
+Of the 103 previously open angular belts, \SettledNow{} are exhausted and \OpenBelts{} remain.
+Every $4455$ body on this budget contains a rectangle or a $5^5$ face.
+
+\begin{center}
+\includegraphics[width=0.91\linewidth]{../output/parquet-small-z-4455-belt-37.png}
+\end{center}
+
+The dashed lines in the assembled view mark the tile boundaries inside a facet. Each end consists of a central trapezoid, two rectangles and eight triangles. Its exposed rim has eight edges. Six rectangles and two more trapezoids join the two rims. The resulting body has 24 vertices, 52 edges and 30 faces. Every vertex has angular defect $30^\circ$. An exact representative has sixteen unit equilateral triangles, four unit squares, six $1\times 2$ rectangles and four trapezoids with bases $1,2$ and unit legs. Each trapezoid is a union of three unit equilateral triangles. The full tiling uses 28 triangles and 16 squares.
+
+The face budget throughout is $3^3,4^4,5^5,A=(3,6,3,6),\Z=(6,6,3,3)$. A label $n$ denotes the angle of the regular $n$-gon. In the $4455$ marking the two $120^\circ$ corners of $\Z$ have degree four and the two $60^\circ$ corners have degree five. The census uses cyclic face words and positive shared lengths. The chosen lengths above certify existence of the new type.
+
+The seven realized $4455$ belt numbers and their counts of distinct types are $33$ (180), $37$ (1), $49$ (7), $57$ (24), $74$ (19), $120$ (1,272) and $137$ (24). These counts overlap when two trapezoids in a body carry different belt numbers.
+
+Beyond the closure families classified here, a complement can contain a pentagon, a branching arrangement of faces, or identifications along the original rim. The accompanying ledger retains every open word and its original fold cells.
+
+\newpage
+\section*{An exact representative of belt 37}
+
+One algebraic parameter suffices. Let $t$ be the root near $0.76713111$ of
+\begin{align*}
+0={}&256t^{12}-512t^{11}-1664t^{10}+3712t^9+1552t^8-6592t^7\\
+   &+1248t^6+4352t^5-2024t^4-944t^3+672t^2-24t-23 .
+\end{align*}
+Put
+\begin{align*}
+s&=\sqrt{1-t^2}, & b&=t+\tfrac12, & v&=-\tfrac12\sqrt{1-2(t-\tfrac12)^2},\\
+w&=s-v, & u&=\frac{1-2t^2}{2s}-v, & a&=1+\frac{\sqrt{3-4t^2}}{2s}.
+\end{align*}
+The vertices are the orbits of the three points
+\[
+ (\tfrac12,u,a),\qquad (1,v,b),\qquad (\tfrac12,w,1)
+\]
+under independent changes of sign of $x$ and $z$ and the isometry $(x,y,z)\mapsto(z,-y,x)$. Taking their convex hull gives the displayed realization. Reflecting the entire model to choose the outward orientation gives the same unmarked type.
+
+These eight isometries act transitively on the four trapezoids. They give three vertex orbits of size eight. Enumerating the automorphisms of the underlying spherical map also gives eight, so every combinatorial symmetry is visible in this representative.
+
+To see where the polynomial comes from, impose the unit edges in the two triangular fans. The five independent length identities in this frame are
+\begin{align*}
+(v-u)^2+(b-a)^2&=\tfrac34, & (w-u)^2+(a-1)^2&=1,\\
+(b-\tfrac12)^2+(u+v)^2+(a-1)^2&=1, &
+(b-\tfrac12)^2+(v+w)^2&=1,\\
+2(b-1)^2+4v^2&=1. &&
+\end{align*}
+Setting $t=b-\tfrac12$ in the last four equations gives the displayed radicals on the specified branch. The first equation gives the polynomial after eliminating square roots. Substitution in the original equations verifies the selected root with its signs.
+
+The example attains the maximum vertex count on the pentagon-free budget. All angles there are multiples of $30^\circ$, so a strictly convex vertex has defect at least $30^\circ$. Total curvature $720^\circ$ gives $V\le24$. At equality every vertex must have an odd number of rectangular corners, since $330^\circ\equiv30^\circ\pmod{60^\circ}$. In particular, cutting off any single vertex of this example creates a pentagon with three right angles, outside the face budget.
+
+The algebraic certificate checks every face for planarity, every directed side and corner for length and angle, and all 616 incidences between a facet and a vertex outside it for strict support. A second certificate constructs the model from nine rational polynomial equations with an interval Newton enclosure. Both give the same reflection-invariant map code. Reading all four physical trapezoids in both directions gives $\belt{37}$, word \texttt{4040000000}, in original fold cell 388.
+
+\textbf{Why a failed intrinsic metric excludes a whole type.} Suppose a convex realization existed. Keep its oriented edge directions and substitute any positive solution of the face-closure equations. The edge vectors integrate on the sphere because their sum is zero on every facial cycle. For the supporting normal of each old facet, every outside vertex has an edge path strictly increasing toward that facet. Positivity preserves all those increases, hence strict support. This would give a convex realization at the chosen lengths. By uniqueness of the convex realization of the intrinsic metric, a certified fold across a prescribed face, or a certified loss of strict support, contradicts the supposition.
+
+\newpage
+\section*{Which closures by collars are exhausted?}
+
+Start with any of the original 1,469 open $4455$ first-layer words and allow the opposite complete collar to be among those words or the seven remaining $4444$ words. Assume the two disks have disjoint interiors and simple rims.
+
+\textbf{Directly matched rims.} For equal perimeters we tried every cyclic shift and both orientations, identifying equivalent unmarked bodies. Among $4{,}358{,}320$ alignments, 56 pass all marked $Z$ and pentagon tests, representing 21 maps. Nineteen fail the positive length equations. One has a prescribed trapezoid folded in the unique convex realization of a positive intrinsic metric. The sole closure is a previously catalogued belt-33 type.
+
+\textbf{One intervening band of any circumference.} Allow a triangle based on an edge of either rim or a quadrilateral $4^4,A,\Z$ based on one edge of each. Each lower rim edge has one assigned panel. Between consecutive such panels there is a run of triangles based on the upper rim. This encodes every band once the lower rim, a starting edge and an orientation are fixed. We tested both senses and every shift of each upper collar. There were 220,619 alignments passing the two rim-star tests. Checking complete $\Z$ and pentagon markings left 13,581 alignments, giving 4,096 distinct closed angular maps. Just six have positive shared lengths. Three fail exact Gram or spherical-link tests and two fold a prescribed facet. The sole closure is the new belt-37 body.
+
+\textbf{Two or more intervening bands, even with changing rim sizes.} Allow a triangle to take one edge on either rim, or a quadrilateral to take one on each. If the rims have $n,m$ edges and there are $T$ triangles and $Q$ quadrilaterals, Euler's formula on the annulus gives $T+2Q=n+m$. Thus its angles total $180(n+m)$ degrees. Define an end's excess $E$ as its sum of band angles minus $180^\circ$ per rim vertex. The two excesses of any band are opposites. Summing over bands, the total curvature on all intermediate rims is exactly $E_1+E_2$ from the two collar ends.
+
+An intermediate $m$-cycle costs at least $30m$ degrees, since all its corners come from triangles and quadrilaterals. Maximizing the two terminal excesses independently over every permitted cyclic panel sequence gives the following margins, in degrees, for a stack with just one intermediate cycle.
+\begin{center}
+\begin{tabular}{lrrrrrrrc}\toprule
+$m$&3&4&5&6&7&8&9&$10\le m\le23$\\\midrule
+$\max(E_1+E_2)-30m$&$-330$&$-240$&$-150$&$-120$&$-90$&$-120$&$-30$&$240-30m$\\\bottomrule
+\end{tabular}
+\end{center}
+Larger $m$ cannot occur next to these collars. With two distinct intermediate rims of sizes $m_1,m_2$, even allowing their sizes to be chosen independently gives $\max(E_1-30m_1)+\max(E_2-30m_2)=-270^\circ$. Further rims require still more curvature. This excludes every such stack of height at least two.
+
+\textbf{Caps with one common apex.} On each of the 1,469 original $4455$ words we also took a single collar and required every complementary facet to contain a common extra vertex. Triangles, quadrilaterals and pentagons cover one, two and three consecutive rim edges, respectively. There are 15 unmarked admissible maps. Thirteen fail shared lengths, one folds a prescribed trapezoid, and the last gives a regular hexagonal antiprism with both hexagons divided along a flat diagonal. Thus this family gives no additional type.
+
+\textbf{Caps using only the existing rim vertices.} The face on a chosen rim edge splits the remaining boundary into ordered intervals. Filling these recursively enumerates every noncrossing dissection. Of 2,259 unmarked maps, 2,252 have no positive lengths, four fail Gram or spherical-link tests, and three violate planarity or strict support of a prescribed face.
+
+\textbf{Compulsory rim contacts.} For 35 open words curvature forces a rim identification. Of 256,311 candidate partitions of their rim vertices, 53 marked patches survive the incidence, length, Gram, fold and planarity tests. For 29 words the identification is unique, four words admit two, one admits three and one admits thirteen. All 35 still require closure tests. For the other 468 words, the present upper bounds on the number of interior vertices of a simple complementary disk range from 22 to 46.
+
+\newpage
+\section*{The open angular belts}
+
+Belts on entry carried 1,469 words on 28,522 indexed word--cell pairs. A cell bounds the cosines of the folds at the short and long bases simultaneously. We tested both ends of the outer panels, shared folds in neighboring $Z$ and pentagon collars, and all compulsory neighboring markings after each intersection. The outstanding search has \OpenWords{} words in \OpenCells{} original word--cell pairs. The count of cells measures the remaining cover of continuous fold parameters. The same PP can occupy several markings.
+
+\begin{center}\small
+\begin{tabular}{rrr@{\hskip 1.8em}rrr@{\hskip 1.8em}rrr}
+\toprule
+Belt&Words&Cells&Belt&Words&Cells&Belt&Words&Cells\\\midrule
+\RemainingRows
+\bottomrule\end{tabular}
+\end{center}
+The other \SettledAll{} of the 139 angular belt numbers are exhausted for additional types. The catalogue, including the new example, contains \KnownMarks{} distinct marked-belt numbers with realized bodies. Its unmarked counts identify mirror images and count a polyhedron once across all of its trapezoids.
+
+For example, the neighboring $\belt{137}$ collar required by $4444.103$ can have only two words, \texttt{1404000310} and \texttt{1414000000}. At the paired-collar stage each admits positive shared lengths even with the pentagon equations imposed. Its long base must be strictly longer than the long base of the marked $4444.103$ trapezoid. The other neighboring trapezoids can have that larger base length too, so this local inequality supplies no infinite descent.
+
+If all faces belong to $3^3,A,\Z$, every defect is a positive multiple of $60^\circ$, hence $V\le12$. Matching every $\Z$ to that same face budget leaves just 14 words, all on $\belt{1}$. An embedded first-layer disk has four interior vertices and $n$ distinct rim vertices, so its complement can add at most $8-n$. Only \texttt{0010000000} has $n=7$, and every other word has $n\ge8$. For the seven-edge word the complete one-interior-vertex test gives two angular candidates on this budget. Both flatten to a hexagonal antiprism. Together with the zero-interior test, this excludes every embedded collar in this subcase.
+
+If the boundary meets itself, partition its vertex labels according to the physical vertices they represent. Of 1,041 nontrivial partitions passing the elementary incidence and angle tests, 14 permit consistent vertex stars within the curvature budget. Six already use 11 vertices and eight use 12. On each quotient we choose one exposed edge and try every allowed face covering it, using at most one new vertex. This takes 84 steps across all quotients. The four closed angular maps all force a nonpositive edge. The catalogue contains no earlier $4455$ type on $3^3,A,\Z$ either. Thus every $4455$ body has a $4^4$ or $5^5$ face somewhere.
+
+\end{document}

@@ -1,0 +1,266 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=0.93in]{geometry}
+\usepackage{array,booktabs,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Ico}{I}
+\newcommand{\Z}{Z}
+\begin{document}
+\title{Decoding the icosahedral host for five-face parquet polyhedra}
+\date{11 December 2026}
+\maketitle
+
+A PP type records the spherical map of maximal facets and its cyclic corner
+angles, up to isomorphism and reflection. The alphabet consists of an
+equilateral triangle, a rectangle, an equiangular pentagon, and the two
+quadrilaterals with two angles of $60^\circ$ and two of $120^\circ$.
+Write $A$ for the parallelogram and $Z$ for the trapezoid.
+Let $\Ico$ be the graph of the icosahedron.
+
+\section*{Census for one host}
+The icosahedron encodes at least \textbf{4,268} witnessed PP types.
+Among the 6,021 pentagon-bearing maps in the original archive, 4,163 fit.
+Among the 304 pentagon-free maps, 105 fit. Each positive has a witness
+specifying the chosen facets, their placement and the owner of each
+vertex. An independent search exhausted the rectangle and owner choices
+for all 2,057 negative entries. These counts settle the entire archive.
+The remaining global enumeration concerns types outside it.
+
+\begin{center}
+\small
+\begin{tabular}{rrrrrrrrrrrr}
+\toprule
+Original vertices &4&5&6&7&8&9&10&11&12&13&14\\
+PP types &0&1&5&3&13&7&16&4&27&9&13\\
+\bottomrule
+\end{tabular}
+\end{center}
+These 98 types exhaust the icosahedral host through 14 original vertices. Every listed type was already witnessed. At the opposite end,
+the project's earlier exhaustive classifications give zero at 58 and 59
+vertices and six at 60. All six have the icosahedral core. They are the
+snub dodecahedron, the rhombicosidodecahedron, and J72--J75.
+The 60-vertex production rules and terminal geometric certificates were
+replayed during this audit. The earlier broad combinatorial run supplies
+the high-order classification.
+
+\section*{A finite algorithm for any triangulation}
+Let $H$ be a triangulation on $h\le12$ sites. Choose all pentagon facets,
+some rectangle facets, and one singleton for each original vertex still
+uncovered. Assign a multiply covered corner to one of its incident chosen
+facets. Its site must be adjacent in $H$ to the sites of the other incident
+chosen facets. Delete the edges on chosen facet boundaries. Each remaining
+edge must join distinct adjacent owners in $H$. The site map is injective.
+Unused host edges and sites are allowed.
+
+A type admitting such an encoding has at most $5h$ original vertices.
+Their graph is simple, planar and 3-connected. Its degrees lie between
+three and five by strict convexity and the $60^\circ$ minimum corner angle.
+For each order up to $5h$, generate every such graph with all face sizes
+between three and five. Its spherical embedding is unique up to reflection.
+Assign all permitted face words. Try every rectangle subset, owner
+assignment and injective site placement, with checked early exclusions.
+Every encoding supplies a branch of this search. Conversely, accepting a
+branch requires both the host witness and a strict realization of the
+prescribed facets. Positive edge closure, spherical link tests and
+canonical map codes reduce the work. General real polynomial feasibility
+in vertex coordinates, with coplanarity, face angles and strict supporting
+planes, decides any remaining candidate in principle.
+
+\newpage
+\section*{Two complete reductions}
+\begin{lemma}
+If an angular facet map has a convex realization, every strictly positive
+choice of edge lengths closing its prescribed planar faces has a convex
+realization with the same maximal facets.
+\end{lemma}
+\begin{proof}
+Keep each oriented spatial edge direction and replace its length. Each
+facial boundary closes since its ordered directions and its planar turns
+are unchanged. On a sphere the edge vectors therefore integrate to vertex
+positions. Fix an old facet normal. From each vertex off that facet there
+is a path of strictly height-increasing edges ending on it. Indeed a
+vertex with no height-increasing incident edge maximizes the height
+on the whole polyhedron. All strict increases persist under
+positive rescaling. The integrated facet remains in its own supporting
+plane, with every nonincident vertex strictly below. Its boundary
+directions make one positive turn and give a convex polygon.
+These supporting facets give the required convex hull.
+\end{proof}
+
+Without a trapezoid, unit lengths close every face. Each $A$ then splits
+on its short diagonal into two equilateral triangles. All original
+vertices retain positive curvature. The resulting unit tiling occurs in
+the ordinary regular-faced classification or the corrected classification
+with conditional edges (flat subdivision edges). Filtering by the maximal
+face inventory gives 75 ordinary and 48 conditional types.
+The program compares the full unit tile incidence map, including reflection,
+with the published models. For each eligible row it finds an existing
+realized maximal map producing that tiling. Uniqueness of a convex
+realization of an intrinsic metric implies that these account for every
+maximal map. Exact host placement gives $56+34=\mathbf{90}$ trapezoid-free
+types in $\Ico$. This holds at every original vertex count.
+
+For a type containing $Z$, use the project's exhaustive branches at a
+marked trapezoid. Their explicitly registered 6,195 map IDs are contained
+in the archive. Separately retain the 16 completions saved before a
+geometry decision. Four of the 16 fit $\Ico$, at orders 20, 21, 22 and 23. For each, an independently replayed interval certificate gives a positive face-closing metric whose convex hull bends a prescribed quadrilateral. The lemma and Alexandrov uniqueness exclude all four.
+For every further type, \emph{every} trapezoid must have one of the 147
+remaining complete first layers across 41 angular belts. A first layer
+records the neighboring faces around all four corners. Either orientation
+of any one trapezoid may give the matching reading. This necessary test
+applies to types outside the archive. The completeness of this acceleration
+uses the earlier rooted exclusions. The graph generator and the
+unrestricted angular decoder can also run without them.
+
+At order 13 the graph generator examined 80,495,824 graphs. The first
+host and angle tests retained 470,439 labelled markings. Of these, 365
+trapezoid-bearing markings passed the first-layer tests at every $Z$.
+Consistency of forced spherical dihedrals removed 358. The seven remaining
+types were geometrically excluded. Independently, all nine known positive
+types at that order were recovered from the generated stream. At order 14
+the graph generator visited 1,207,499,748 graphs and retained 1,794,043
+labelled markings. The rooted tests and the local dihedrals left 29 markings. Their 25 distinct maps were all geometrically excluded. All 13 archive positives were independently recovered in the stream. The current run leaves the orders 15 through 57 open as a range.
+
+\newpage
+\section*{Why expanding every decoration is prohibitive}
+Start with the snub dodecahedron and contract its twelve disjoint
+pentagons. Its host is $\Ico$. Of the 150 original edges, 90 separate
+two triangles. Choose a matching in the adjacency graph of the 80
+triangles. Erasing each chosen edge merges its incident triangles into
+a unit rhombus in the intrinsic metric. Give its two old edge endpoints
+angles of $120^\circ$ and its other corners angles of $60^\circ$.
+The remaining edges join the same owner pairs in the host. The program
+checks the possible cell intersections in this local construction. Every
+matching yields a polyhedral sphere map with positive curvature and a
+positive, face-closing metric.
+
+The marked rhombus determines the erased diagonal, so isomorphism types
+are precisely the matching orbits of the snub map automorphism group.
+For the identity, the 15 involutions, the 20 elements of order three and
+the 24 elements of order five, the respective numbers of fixed matchings are
+\[
+292110355402276864,\qquad 1044749184,\qquad 335632,\qquad 2904.
+\]
+To count fixed matchings, take entire edge orbits and enforce vertex
+disjointness. An independent vertex-deletion recurrence checks the identity
+count. Burnside's lemma gives \textbf{4,868,506,184,671,616} different
+host-compatible angular types in this single family.
+
+Only the empty matching realizes a PP. By the lemma, any genuinely
+realizable choice would also work with unit lengths. Splitting its unit
+rhombi recovers the intrinsic metric of the snub dodecahedron. By
+Alexandrov uniqueness its convex hull is that same snub dodecahedron,
+whose original triangle edges are all strict ridges. A nonempty matching
+requires at least one of these edges to be flat.
+
+The current graph-first generator has an independent obstruction even at
+order 40. Stacking $m=37$ interior vertices inside an ordered outer
+triangle gives $\binom{3m}{m}/(2m+1)$ rooted plane triangulations, by the
+ordered ternary-tree decomposition. The first vertex adjacent to all
+three boundary vertices determines the three rooted subproblems uniquely.
+Forgetting the ordered outer face identifies at most $6(2\cdot40-4)$
+choices. Thus this one order presents the current generator with at least
+$1.13\cdot 10^{25}$ distinct graphs before its output-degree filter.
+This is a lower bound for that implementation. Both calculations explain
+the need to reject families in a single step.
+
+\section*{A general inverse on the host}
+Draw a center and spokes inside each chosen polygon. Keep the original
+edges outside their rims, delete the rim edges and contract each covered
+vertex's spoke to its owner. The remaining spokes represent shared
+corners. This gives a connected plane multigraph. Its simple support is
+a subgraph of the given host. Around a polygon of size $k$, the incident
+edge ends come in $k$ consecutive groups, one per corner. A corner owned
+elsewhere has one outgoing contact. At an owned corner let $d\le5$ be
+its original valence and $c$ the number of selected polygons. If $c<d$,
+at least $c+1$ of its original edges are on selected rims, so at most
+$d-2\le3$ ends remain after adding its $c-1$ incoming contacts. If $c=d$,
+there are $c-1\le2$ ends. Thus each polygon has at most $3k$ ends,
+and the whole multigraph has at most 90 edges.
+
+One can therefore enumerate the plane multigraphs on active host sites,
+choose these cyclic groups, identify contact slots through their owners,
+restore the rims, and check the resulting facet map. Every encoding
+supplies such data by the contraction just described. The implemented ribbon search starts from all rotations of spanning trees
+and inserts each additional edge into a common face. This allows different
+rotations of the same support and parallel edges with other sites between
+them. On two active sites, one pentagon and one singleton, it recovers the
+pentagonal pyramid directly. The following command runs that complete case.
+\begin{verbatim}
+python3.10 research/parquet_decode_host.py icosahedron \
+  --strategy ribbons --site-types PV----------
+\end{verbatim}
+
+\newpage
+\section*{What the host eliminates before reconstruction}
+
+Suppose all twelve sites are active, all selected pentagons are disjoint,
+all other sites are singleton vertices, and each of the thirty host edges
+carries one original edge. Then there are exactly five PP types.
+Indeed the five corners of a pentagon need the five external edges at
+its site. The rotation of the simple icosahedral quotient is unique.
+A triangle of the quotient with $k$ pentagon sites on its boundary
+expands to a face with $3+k$ sides. All remaining faces have at most four
+sides. Thus the pentagons form an independent set of host vertices.
+
+Every expanded quadrilateral has two singleton corners. Neither can be
+obtuse at degree five. Each nonrectangular quadrilateral is therefore a
+trapezoid with both obtuse angles on its pentagon side. At each end of
+that side the vertex is trivalent. The face angles adjacent to the side
+are equal at its two ends, so equality of the dihedral and the spherical
+cosine law force the opposite angles to agree. It follows that the types
+of the five quadrilaterals around a pentagon repeat with period two.
+They are all alike. Five rectangles would give a neighboring singleton
+two right angles and total angle at least $360^\circ$. All five must be
+trapezoids. Consequently the independent set determines the full marked map.
+
+The independent sets have one orbit each at sizes zero, one and three,
+and two orbits at size two. For a pair, the host distance is either two
+or three. These five orbits have sizes $1,12,20,30,6$ respectively when
+ordered by the preceding descriptions. Parallel cuts at the chosen
+vertices of the regular icosahedron realize every case. The script
+checks exact coordinates and strict support for each type, on
+$12,16,20,20,24$ vertices in increasing order.
+
+There are other sectors where the host directly supplies the topology.
+With singleton sites only, an unused vertex would lie inside a
+three- or four-sided face of the original graph. Another vertex must
+lie outside its boundary, since a 3-connected graph with at least four
+vertices cannot be outerplanar. That boundary would disconnect the
+icosahedron by at most four vertices. Hence every site is used, and
+every quadrilateral merges exactly two of the host triangles. The
+111,376 matchings of the dual dodecahedron give all such mergers.
+The 1,070 orbits under host symmetry give 1,064 abstract primal graphs.
+Their direct angular enumeration and the completed order-12 geometry
+leave ten PP types.
+
+At 60 vertices the host also reduces the search before reconstruction.
+In the regular-face branch, 14 allowed cyclic neighborhoods per site
+and the constraints across the icosahedral triangles reduce to 127
+search nodes, 71 terminal assignments and six types. The proof for the
+whole 60-vertex stratum additionally excludes the trapezoid branches.
+For the unrestricted host, unused sites, corner identifications and
+parallel connections must all be enumerated. A good running time for
+that general inverse construction remains open.
+
+\section*{Replay and sources}
+From the project root, with its scientific Python and a C++17 compiler,
+run the following command for one order. Results include canonical type
+IDs, the undecided cases, and a completion flag for the requested range.
+\begin{verbatim}
+python3.10 research/parquet_host_census.py icosahedron \
+  --first 14 --last 14 --work tmp/ico-replay --shards 9 --workers 3
+\end{verbatim}
+The archive and matching checks can be replayed separately.
+\begin{verbatim}
+python3.10 research/parquet_icosa_archive.py --verify
+python3.10 research/parquet_icosa_rhombus_family.py
+\end{verbatim}
+The high-order reports are in the project folders for orders 58--60.
+\raggedright
+External sources include
+\href{https://users.cecs.anu.edu.au/~bdm/plantri/}{Brinkmann--McKay's plantri},
+\href{https://mathworld.wolfram.com/JohnsonSolid.html}{the Johnson--Zalgaller classification},
+\href{https://tupelo-schneck.org/polyhedra/index.html}{the corrected conditional-edge catalogue and its face data},
+and \href{https://www.numdam.org/item/AIF_2008__58_2_447_0/}{Bobenko--Izmestiev on Alexandrov uniqueness}.
+\end{document}

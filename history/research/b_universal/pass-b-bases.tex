@@ -1,0 +1,415 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,top=.91in,bottom=.89in,left=1in,right=1in,headheight=14pt,headsep=17pt]{geometry}
+\usepackage{amssymb,booktabs,array,xcolor,tikz}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{173950}
+\colorlet{INK}{ink}\pdfstringdefDisableCommands{\def\color#1{}}
+\definecolor{sea}{HTML}{006958}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Angular reduction of the ordinary cores of pass B}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\sect}[1]{\newpage\section{\color{ink}#1}}
+\newcommand{\head}[1]{\par\medskip\noindent{\bfseries\color{sea}#1.}\enspace}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\ang}[1]{#1^{\circ}}
+\newcommand{\zz}{\mathcal Z_0}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\bases}{\mathcal D}
+\newcommand{\fwd}{\longrightarrow}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\counts}[1]{\textbf{\color{ink}#1}}
+\title[Angular reduction of pass $B$]{\color{ink}Angular reduction of the ordinary cores of pass $B$}
+\date{}
+\begin{document}
+\begin{abstract}
+Three local operations on the sphere reduce the known ordinary cores outside
+the decorated dodecahedral family to $725$ maps. We prove a converse
+enumeration rule and exhaust one class independently, starting with the
+five-word classification of pass $Z$ and its boundary. That class gives
+$2\,155$ ordinary cores. A further three come from the largest faces.
+We specify the outstanding completeness question.
+\end{abstract}
+\maketitle
+\raggedbottom
+\setlength{\parskip}{1.6pt}
+\setlength{\emergencystretch}{1.4em}
+\section{\color{ink}What is counted}
+A type is the sphere map of a solid convex polyhedron with maximal facets,
+labelled by the angles at the corners, up to isomorphism of either
+orientation. The letter $k$ denotes $\alpha_k=\pi-2\pi/k$ and $C_k=k^k$.
+We use the residual alphabet established in the project after the earlier
+mixed words and large odd labels have been excluded,
+\[
+  C_k\quad(k=3,4,5,6,8,10,12,16,20),\qquad
+  A=3636,\quad Z=3366,\quad B=36666.
+\]
+Write $T=C_3$, $R=C_4$, $P=C_5$ and $H=C_6$. In pass $B$ at least one
+face is $B$. The present question concerns the complement of the
+decorated dodecahedral chapter (the union of the T22 and Q25 markings).
+Every type in that chapter has a decagon.
+
+An \emph{ordinary edge} has two trivalent ends $566$ and separates the
+two $6$ sectors at both ends. Erase all ordinary edges in the spherical
+normal fan. This replaces each pair of triangles by one alternating
+$3535$ quadrilateral. The resulting labelled map is the \emph{ordinary
+core}. Different positive choices of side lengths or openings can have
+the same ordinary core.
+
+\begin{theorem}\label{thm:main}
+Let $D$ be the angular base obtained by the three operations of
+Sections~\ref{sec:reduction} and~\ref{sec:inverse}. Exactly \counts{2,155} ordinary cores in
+pass $B$ have a base admitting a convex realization with all its faces
+among $T,R,P,A,Z$. The calculation uses the five-word classification
+and reads no pass $B$ list.
+\end{theorem}
+
+\head{Scope}
+By a separate cap calculation the cases with largest label $12,16,20$
+give $1,0,2$ ordinary cores respectively. The two results are disjoint.
+For the full census we have a conditional upper bound. If the angular
+bases are exhausted by the $725$ recorded maps, the number of ordinary
+cores outside the decorated chapter is at most $6\,373$. The list of
+$725$ was extracted from the earlier census. Its completeness is open.
+
+\medskip
+\begin{center}
+\begin{tikzpicture}[scale=.93,draw=ink,line width=.8pt,every node/.style={font=\small},
+ fixed/.style={circle,fill=ink,draw=none,inner sep=1.65pt},
+ cut/.style={draw=orange!80!black,line width=1.35pt},
+ drop/.style={circle,fill=orange!80!black,draw=none,inner sep=2.1pt}]
+\begin{scope}[xshift=-48mm]
+\draw[fill=sea!7] (-1,0)--(0,1.03)--(1,0)--(0,-1.03)--cycle;
+\draw[cut](-1,0)--(1,0);
+\foreach \x/\y in {-1/0,1/0,0/1.03,0/-1.03}
+  \node[fixed] at (\x,\y){};
+\node at (0,-1.52){I. Paired cells};
+\end{scope}
+\draw[fill=sea!7](90:1.18)--(162:1.18)--(234:1.18)--(306:1.18)--(378:1.18)--cycle;
+\foreach \a in {90,162,234,306,378}{
+ \draw[cut](0,0)--(\a:1.18);
+ \node[fixed] at (\a:1.18){};}
+\node[drop] at (0,0){};
+\node at (0,-1.52){II. Pentagon};
+\begin{scope}[xshift=48mm]
+\draw[fill=sea!7](-1.22,0)--(0,.93)--(1.22,0)--(0,-.93)--cycle;
+\draw(-1.22,0)--(1.22,0);
+\draw[cut](0,-.93)--(0,.93);
+\foreach \x/\y in {-1.22/0,1.22/0,0/.93,0/-.93}
+  \node[fixed] at (\x,\y){};
+\node[drop] at (0,0){};
+\node at (0,-1.52){III. Bevel};
+\end{scope}
+\end{tikzpicture}
+
+\small Local diagrams on the sphere. Orange arcs and centres are erased.
+\end{center}
+\sect{Three operations on the normal fan}\label{sec:reduction}
+Draw the fan on the unit sphere. A vertex of the polyhedron gives a
+spherical cell. Its angles are $2\pi/k$ at the corresponding facet
+normals. Below we name the cells by the primal corner labels. We keep
+only incidences and these labels after each operation.
+
+\head{I. Merge all pairs across a $66$ edge}
+Erase every side between two $6$ normals having $6$ sectors on both
+sides at both normals. At either primal endpoint positive curvature
+forces the star $k66$, $k\in\{3,4,5\}$. Such pairs are disjoint. If
+$\delta$ is the length of the erased spherical side, the cosine law gives
+\[
+   \cos\delta=\frac{\cos(2\pi/k)+1/4}{3/4}.
+\]
+Consequently both third labels agree. The triangles are reflections in
+their common side and their union is a strict $3k3k$ cell. Indeed its
+angles are $120^\circ,360^\circ/k,120^\circ,360^\circ/k$, and the
+vertices lie in the hemisphere centred at the midpoint of the side.
+The $k=5$ mergers give ordinary contraction. The other two kinds can
+be performed on the ordinary core.
+
+\head{II. Remove complete pentagonal wheels}
+Select all $P$ with every corner either $566$ or alternating $3535$.
+\begin{lemma}
+Every selected $P$ can be erased on the sphere, leaving a regular
+spherical pentagon of type $33333$.
+\end{lemma}
+\begin{proof}
+In a $3535$ cell the opposite sides have equal lengths. This follows
+by taking the polar quadrilateral and cutting across a diagonal into
+two congruent triangles. One side length determines the next, since
+in the polar it fixes an included angle and hence that diagonal.
+The transfer between the two lengths is an involution.
+
+A $566$ triangle fixes the two sides incident to $P$ at the common
+length of the model in I. An adjoining $3535$ must then be the reflected
+pair of the model. Propagate around $P$. If all five cells are $3535$,
+five transfers give the identity on the starting value. The involution
+therefore fixes it. All four sides of each cell are equal. Its diagonal
+joining the $3$ normals bisects their angles by symmetry, again giving
+the two $566$ triangles.
+
+Draw the required diagonals temporarily. Each selected centre now
+has five congruent triangles at angular intervals of $72^\circ$.
+Their outer angles add in pairs to $120^\circ$. The boundary is a
+regular convex pentagon, since the neighbours are at a common distance
+less than $\pi/2$ from the centre. Delete the centre. Two selected
+centres share at most a boundary edge in this subdivision. If only
+one is removed, its former partner at a split contact keeps a $566$
+triangle. The argument uses no assumption on the five side lengths
+of a planar $P$.
+\end{proof}
+
+\sect{Bevels and the complete inverse rule}\label{sec:inverse}
+\head{III. Suppress a rectangular bevel}
+Suppose $R$ has four trivalent corners. Across two opposite sides lie
+$C_k$ facets for the same $k\in\{5,8,10\}$. Across the other two
+sides both end sectors are $6$. The four polar triangles around the
+rectangle normal have angles $90^\circ,60^\circ,360^\circ/k$.
+On either end of the bevel the two angles at the rectangle normal
+sum to $180^\circ$. The two $60^\circ$ angles at the end normal
+sum to $120^\circ$. The arc between the two $C_k$ normals has length
+\[
+  2\arccos\left(\frac{1}{2\sin(2\pi/k)}\right)<\pi.
+\]
+Remove the rectangle normal and keep this arc. Its adjacent triangles
+are both $3kk$. The four triangles used by distinct such rectangles
+are disjoint in their interiors, since each has just one $4$ corner.
+
+\begin{prop}[Reduction and recovery]\label{p:reverse}
+The three operations, taken in order and performed everywhere indicated,
+produce a canonical angular base $D$. Every original ordinary core occurs
+among the following choices on $D$.
+\begin{enumerate}
+\item At any subset of $C_k$--$C_k$ edges with two $3kk$ ends, restore
+the rectangular bevel of III.
+\item At any subset of the alternating $3434$ and $3333$ cells insert a
+diagonal splitting opposite $3$ sectors. At $3333$ try either diagonal.
+\item At any subset of the $33333$ cells insert a pentagonal wheel.
+Contract all ordinary edges. Forget the marking and identify reflections.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+I creates only quadrivalent cells. In II the new cells are pentagonal
+tips or residual $566$ triangles facing a tip. These triangles cannot
+form another pair of I. For any surviving $P$, a changed incident
+corner goes from $3535$ to $566$. Its eligibility is unchanged.
+III creates only $3kk$ cells, where a $5$ corner, if present, was and
+remains ineligible for II. No new eligible rectangle is created.
+Thus the result is reduced. At each step the selected regions are
+intrinsic to the labelled map.
+
+Read the steps backwards. The split cells of I with $k=3,4$ were
+unaffected by II and can be split before restoring the wheels. Every
+former $3535$ contact incident to a restored wheel is recovered by
+ordinary contraction. The other ordinary contacts remain as they
+were. This gives the required inverse even if some of the intermediate
+maps have no positive realization.
+\end{proof}
+\head{A useful distinction}
+At an actual $33333$ cell the angles alone need not force regularity.
+The inverse deliberately tries all tips, allowing extra candidates.
+The same convention applies to the diagonals in step 2.
+
+\head{A linear relaxation before choosing any inverse}
+Use a nonnegative length on every base edge. Allow each possible
+diagonal a nonnegative cutting length, each potential bevel a width
+and each possible wheel five nonnegative side lengths satisfying
+pentagon closure. In the old face equations, a cut at a $3$ adds its
+length to both adjacent sides. Use the width for each transverse end
+of a bevel, the relevant pentagon side for a wheel sector, and the
+diagonal length for either clipped sector of a split cell. Require a
+nonzero solution. These are necessary conditions. Indeed the two
+banks of a bevel have equal length, and every other correction restores
+an equilateral tip. A contact introduced by a wheel can be temporarily
+split with length zero. This is why base edges are allowed to vanish
+here. Mutually exclusive choices can coexist in this relaxation.
+The final tests below are made separately on the reconstructed cores.
+
+\sect{One test for all ordinary openings}\label{sec:tests}
+\head{Angular equations}
+Write $\beta_i$ for the successive sector angles. In the spherical link at a vertex let $u_i$ be the successive unit
+edge rays. Their successive dot products are $c_i=\cos\beta_i$.
+Write $\theta_i$ for the interior dihedral and put
+$y_i=\sin\beta_{i-1}\sin\beta_i\cos\theta_i$. These sine factors
+agree at both ends of an edge, since $3$ and $6$ have the same sine.
+Then
+\[
+    u_{i-1}\cdot u_{i+1}=c_{i-1}c_i+y_i .
+\]
+Trivalence fixes the left side. At degree four one given $y_i$ fixes
+a diagonal and both triangles, the opposite vertices lying on opposite
+sides. The code propagates these equalities in real algebraic numbers.
+For the final test with labels at most six the pass $Z$ link verifier
+also handles degree five. It uses the opposite sign convention,
+with exterior fold $g_i=\pi-\theta_i$.
+
+\head{One variable per contact}
+For an ordinary core $C$ let $x_e>0$ on each permanent edge and $z_v\ge0$
+at each alternating $3535$ cell. A positive $z_v$ opens the cell.
+This is allowed only when the fan admits the model diagonal of I.
+Equivalently the four exterior scaled cosines $-y_i$ there equal
+$(3+\sqrt5)/8$, by the $566$ cosine law. Otherwise set $z_v=0$.
+
+In a $3$ sector, cutting off an equilateral tip with base $z_v$ removes
+$z_v$ from each adjacent side. Thus in the ordinary face equation add
+$z_v$ to each of those two side lengths. For each face $F$ with
+oriented unit directions $u_{Fe}$ the equation is
+\[
+  \sum_{e\subset\partial F}
+   \left(x_e+\sum_{\substack{v\in e\text{ optional}\\
+                              F\text{ has label }3\text{ at }v}}z_v\right)
+    u_{Fe}=0 .
+\]
+To demand $B$, choose a face on letters $3,6$, leave exactly one $3$
+unsplit and require a positive split at every other $3$. Indeed
+$2n_3+n_6=6$. This prescribes at most three decisions at a time.
+
+\begin{lemma}\label{l:suff}
+For a strict spherical fan the preceding test is necessary and sufficient
+for a convex opening with a $B$ face.
+\end{lemma}
+\begin{proof}
+Necessity follows from the equilateral tip identity. Conversely insert
+the model diagonals at the positive variables. The displayed equations
+are ordinary closure on the resulting fan. Integrate the oriented edge
+vectors in space, which is possible since face boundaries generate the
+cycles of the sphere. Use the assigned position at each vertex as
+gradient on its cone. The linear pieces agree across common walls.
+Each jump has the convex sign and is strictly positive, by the oriented
+fan and the edge length. Restriction to lines gives convexity. The
+result is the support function of a solid polytope with exactly this
+fan. All residual faces are parquet. For a mixed word, cutting sufficiently
+small equilateral tips at all acute corners leaves an equiangular hexagon.
+\end{proof}
+
+\sect{An independent calculation from the five words}\label{sec:five}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The enumeration of pass $Z$ and its boundary gives precisely
+$6\,202+123=6\,325$ realizable types on $T,R,P,A,Z$. This is the sole
+classification input here. Retain the $379$ maps already reduced by
+I--III. Apply Proposition~\ref{p:reverse} to all of them. The program
+uses full dart tuples, each dart recording its angle, successor and
+opposite. It minimizes the traversal code over both orientations and
+all possible initial darts with least angle label.
+\begin{center}
+\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Stage & Remaining\\\midrule
+Choices before identifying equal maps & 26,579\\
+Distinct ordinary candidates & 5,204\\
+A face can acquire $B$ & 4,382\\
+After exact propagation at degrees three and four & 2,485\\
+Positive permanent lengths, with optional cuts allowed & 2,248\\
+Also admit the local requirements on a marked $B$ & 2,240\\
+Strict fan and positive opening with a $B$ & \counts{2,155}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first length tests allow even angularly unverified contacts to open.
+Their coefficients lie in $\Q(t)$ with $t=(\sqrt5-1)/2$. For a fixed
+support a real solution can be approximated inside the kernel by a
+solution over this field. Multiply by $(1+t)^N$ for sufficiently large
+$N$. Its positive embedding grows and its conjugate tends to zero.
+Both rational coefficients of each positive entry in the basis $1,t$
+then become positive. This justifies the two-column integer test even
+for nonnegative optional variables.
+
+For the active columns, either find an all-positive kernel vector or
+a separating row nonnegative on all columns and positive on some.
+The latter forces every variable hit by a positive coefficient to vanish,
+by the preceding scaling argument. Delete these variables or reject if
+one was compulsory. Integer multiplication checks every certificate.
+
+For the last step the outward-rounded link solver excludes $85$ maps
+on the full fold domain. For every other map the exact checker verifies
+common edge folds, Gram identities, rank three and strict orientation
+of the cyclic triples in every link. The polar polygons glue along
+equal sides. Around every normal the angles sum to $2\pi$, giving a
+local isometry of the sphere to the unit sphere by development. It is
+a one-sheeted covering. This supplies the required strict fan.
+Run the length test again with inadmissible splits forbidden.
+Lemma~\ref{l:suff} gives a realization in all $2\,155$ cases.
+Reducing their full codes returns $154$ of the input bases. No test
+returned an unresolved case. This proves both bounds.
+\end{proof}
+\noindent\small The driver is \code{from_z.py}. The files \code{proofs.jsonl.gz}
+and \code{certified.json.gz} retain the link certificates and full accepted
+codes. The separate program \code{replay.py} verifies the witnesses and
+reruns the interval exclusions without numerical recognition.
+
+\newpage
+\begingroup
+\small
+\input{c20.tex}
+\endgroup
+
+\sect{What remains to prove}\label{sec:open}
+Apply I--III to the archived ordinary cores in the residual chapter.
+The numbers of distinct maps are
+\[
+  6\,373 \ \xrightarrow{\rm I}\ 5\,135
+  \ \xrightarrow{\rm II}\ 1\,007
+  \ \xrightarrow{\rm III}\ \mathbf{725}.
+\]
+Discard every record of the choices. From the $725$ bare maps the
+inverse gives $23\,148$ choices, or $8\,870$ distinct candidate codes.
+Of these, $567$ cannot carry $B$, $255$ fail fold propagation, $1\,672$
+fail positive lengths and three more fail the marked face conditions.
+The surviving $6\,373$ tuples agree exactly with the archive. Here the
+necessary length filter omits the equations on $C_k$ for $k>6$, which
+can only enlarge the set tested. Separately, all $5\,544$ survivors
+with labels at most six passed the full strict fan and opening test.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Class of the angular base & Bases & Cores & Earlier PP count\\\midrule
+Five words, positive metric &154&2,155&27,885,317\\
+Five words, no positive metric &69&902&1,137,852\\
+$B$ or $H$, labels at most six, positive metric &253&1,532&955,638\\
+$B$ or $H$, labels at most six, no positive metric &117&955&339,841\\
+Largest label $8$ &11&282&282\\
+Largest label $10$ &119&544&16,850\\
+Largest label $12$ or more &2&3&120\\\midrule
+Total &\counts{725}&\counts{6,373}&\counts{30,335,900}\\
+\bottomrule
+\end{tabular}
+\end{center}
+In this table positive metric means strictly positive lengths on the
+base itself, all cuts switched off. The last column uses previously
+recorded opening multiplicities. The independent runs count ordinary
+cores, with a separate count of the large-face types.
+
+\begin{example}[Why an angular base is needed]
+In base \code{259b40a6}, number the vertex cycles by increasing least
+dart starting at zero. Two equilateral triangles $(0,1,2),(1,0,3)$ share a side
+of length $a$. The rectangles $(0,2,5,7)$ and $(3,0,7,9)$ give
+$\ell_{5,7}=\ell_{7,9}=a$. The equilateral triangle $(7,5,11)$ gives
+$\ell_{7,11}=a$. But the trapezoid $(9,7,11,13)$ has long base $(7,9)$ and
+leg $(7,11)$. Its short base would be zero. Splitting the two $3434$
+cells at vertices $8,9$ gives the strictly certified ordinary core
+\code{a521038dcec0fb}. Thus excluding this base by a length test would
+lose genuine solutions.
+\end{example}
+
+\head{The gap}
+The first and last lines above have independent enumerations. The
+middle five contain $569$ known bases and $4\,215$ known cores.
+It remains to bound the possible angular bases in these classes
+without taking them from the archive. Any additional ordinary core
+would require an additional angular base, by the inverse computation.
+
+\head{A finite next search}
+Enumerate all five-word angular maps with no positive metric and no
+region of I--III left to remove. The $69$ known examples serve as controls. Every
+vertex has positive defect, a multiple of $6^\circ$. With labels at most
+six, a defect of $6^\circ$ would need three $P$ sectors and $30^\circ$
+of other angles, an impossibility. Thus at most $60$ vertices occur.
+The relaxed equations of Section~3 may be tested as soon as
+the relevant faces close, allowing all restorations still possible. Imposing uncorrected positive lengths on the base would be
+unsound by Example~5.
+\end{document}
+

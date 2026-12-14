@@ -1,0 +1,228 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=.92in]{geometry}
+\usepackage{amssymb,booktabs,tikz}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{The equiangular nonagon in the residual parquet classification}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+\raggedbottom
+A letter \(j\) denotes \(\alpha_j=\pi-2\pi/j\). We consider maximal facets of
+convex three-dimensional polyhedra. The residual pass allows all constant
+face words and the three mixed words \(B=(3,6,6,6,6)\), \(A=(3,6,3,6)\)
+and \(Z=(3,3,6,6)\). Types record the face incidences and cyclic angle words.
+
+\begin{theorem}
+The residual types containing \(9^9\) are the nonagonal prism, the nonagonal
+antiprism and the singly clipped nonagonal antiprism retaining one original
+base. In particular \(9^9\) cannot occur in pass \(B\).
+\end{theorem}
+
+In the \(11^{{11}}\) proof, a string of alternating one- and two-corner
+blocks would require a multiple of three base corners \cite{eleven}.
+Nine satisfies that condition. Moreover, one angular inequality used to rule
+out adjacent two-corner blocks fails at nine. The decisive obstruction
+here is at the fourth corner of a rectangle. This extends the large-face
+method of Gr\"unbaum and Johnson \cite[Lemma~3]{gj} to the residual mixed
+face words, for arbitrary side lengths.
+
+\section{Census of the corner rings}
+Let \(N\) have word \(9^9\), and put \(f=\alpha_9=140^\circ\). It suffices
+to eliminate types outside the four infinite families. By
+\cite{large,eleven}, all their corner labels lie in
+\(\{3,4,5,6,7,8,9,10,12,16,20\}\). At a vertex of \(N\) the sum of the
+other sectors lies strictly between \(f\) and \(2\pi-f\). The possible
+lists, up to reversal, are the following:
+\[
+\begin{gathered}
+(3,k),\ k\in\{4,5,6,7,8,9,10,12,16\};\qquad
+(4,4),(4,5),(4,6),(4,7),(5,5);\\
+(3,3,3),\quad (3,4,3),\quad(3,3,4).
+\end{gathered}
+\]
+These give 26 ordered pairs and four ordered triples. Four outside sectors
+are impossible since \(140^\circ+4\cdot60^\circ>360^\circ\).
+
+For clarity, the finite fold test can be reproduced as follows. Write
+\(c_a=\cos\alpha_a\), \(s_a=\sin\alpha_a\).
+A trivalent pair \((a,b)\) fixes the cosine of the interior dihedral
+on the \(a\)-side at \(t(a,b)=(c_b-c_9c_a)/(s_9s_a)\).
+For a triple \((a,b,c)\) the cosine \(x\) on the \(a\)-side satisfies
+\[
+ \frac{\cos(\alpha_b+\alpha_c)-c_9c_a}{s_9s_a} < x <
+ \frac{c_c-c_9\cos(\alpha_a+\alpha_b)}{s_9\sin(\alpha_a+\alpha_b)} .
+\]
+These strict bounds follow by taking the diagonal and extending the first
+side in the spherical link, as in \cite[\S1]{eleven}. Across an edge the two folds
+agree, and the two basal labels agree or form the pair \(3,6\).
+Testing the 26 values gives exactly one equality for distinct compatible
+ordered pairs, \(t(3,9)=t(6,4)\). The nonempty pair-to-triple entries are
+\[
+\begin{array}{c|l}
+\text{triple, read from the shared side}&
+\text{pairs, read from the shared side}\\ \midrule
+(3,3,3)&(3,5)\\
+(3,4,3)&(3,8),\ (3,9),\ (6,4),\ (3,10)\\
+(3,3,4)&(3,10).
+\end{array}
+\]
+The \((3,3,3)\) fold interval is disjoint from all compatible ends of
+the other triples.
+
+For a fixed incoming fold, a strictly convex four-sided link has
+at most one outgoing fold: the fourth ray is determined by its two
+spherical distances and its side of the diagonal. Reversing the triple
+inverts this map. Thus a corner with symmetric triple, either
+\((3,3,3)\) or \(M=(3,4,3)\), acts by an involution on the folds.
+A corner \((3,3,4)\) pairs across its rectangular basal edge with
+\((4,3,3)\), since no trivalent input fits the \(4\)-end. This two-corner
+block \(D\) preserves its outer fold. Each of the trivalent entries
+in the table is also paired across the edge of its constant facet
+(\(5,8,9,10\), or \(4\) in the case of \((6,4)\)). Each such pair of
+corners preserves a prescribed outer fold, even at a change of basal
+label from 3 to 6.
+
+On a nine-cycle the number of one-corner blocks must be odd. Thus in
+either component the fold is fixed by that component's involution.
+For a symmetric triple \((3,b,3)\), reflection of its link gives the
+unique fixed fold \(\theta_b\) with
+\[
+ E_b=\tfrac12-\sqrt{(1-c_9)(1-c_b)},\qquad
+ \cos\theta_b=\frac{E_b-c_9/2}{s_9s_3}.
+\]
+Indeed the two middle rays of the reflected link have opposite
+transverse coordinates of magnitude \(\sin(\alpha_b/2)\); the
+base rays have corresponding coordinates \(\pm\sin(f/2)\).
+The fixed folds are \(95.843^\circ\) for \(b=3\) and \(143.228^\circ\)
+for \(b=4\), rounded. They differ from the respective trivalent
+inputs: \(82.360^\circ\) in the first component, and
+\(125.604^\circ,133.477^\circ,139.930^\circ\) in the second.
+Consequently no ring in either component contains a trivalent vertex.
+All isolated unequal trivalent pairs require an even cycle.
+
+There remain the two uniform pair rings \((4,4),(5,5)\), the uniform
+triple ring \((3,3,3)\), and the rings tiled by \(M,D\).
+Each \(D\) occupies an edge of a matching of the nine-cycle.
+For \(0,1,2,3,4\) such edges the numbers of matchings up to rotations
+and reflections are \(1,1,3,3,1\), respectively. The fixed \(M\)-fold
+is strictly admissible at both ends of \(D\). This gives nine \(M,D\)
+corner words and twelve corner rings in all, before the outer faces
+are required to close.
+
+\section{The opposite corner of the rectangle}
+Every \(M,D\) ring has at least one \(M\), because \(D\) covers two
+vertices. At an \(M\) the middle facet is a rectangle \(R\) meeting
+\(N\) just at the base vertex \(O\). The side panels of \(N\) on
+either side of \(O\) have two basal \(3\)'s. Each is a triangle or \(Z\).
+
+Here is the outer-vertex calculation at the fixed fold \(\theta_4\).
+At an \(M\) end the middle facet supplies a far sector \(4\), and at
+a \(D\) end its far sector can be \(3\) or \(6\). The rising-edge
+folds have values \(163.169^\circ\) at \(M\) and \(167.709^\circ\) at
+\(D\), rounded. In the table a gap is the angle between the free rays
+of the known sectors, and the last column bounds the sum of all
+additional sectors using strict positive curvature.
+\[
+\begin{array}{lccc}
+\text{panel}&\text{middle sectors}&\text{gap in degrees}&
+ \text{remaining sum}\\ \midrule
+ Z \text{ beside }M &4 &(145,146)&<150^\circ\\
+ \text{triangle} &M:4,\ M:4 &(111,112)&<120^\circ\\
+ \text{triangle} &M:4,\ D:6 &(86,87)&<90^\circ\\
+ \text{triangle} &M:4,\ D:3 &140\text{ exactly}&<150^\circ
+\end{array}
+\]
+For the computation, if \(g\) is the cosine of the rising-edge fold,
+the trapezoid gap has cosine \(c_6c_4+s_6s_4g\).
+At a triangle apex take the two unit rays toward its base to be
+\((s_3,\pm1/2,0)\). The next ray in a middle facet with far sector
+\(k\) is
+\[
+ (s_3c_k+s_kg/2,\ \pm(c_k/2-s_3s_kg),\ s_k\sqrt{1-g^2}).
+\]
+The dot product gives the tabulated gap. The fixed folds are obtained
+from the spherical links at \(\theta_4\) as in \cite[\S3]{eleven}.
+The accompanying check encloses all strict comparisons with
+outward-rounded arithmetic and verifies the \(140^\circ\) equality
+in the real algebraic numbers.
+
+In the first row the largest admissible sector sum below \(150^\circ\)
+is \(144^\circ\). In the next two rows the respective maxima are
+\(108^\circ\) and \(60^\circ\). Hence both panels incident with \(M\)
+are genuine triangles and \(M\) has \(D\) on either side. Removing
+all words with adjacent \(M\)'s leaves just \((MD)^3\) and \(MD^4\),
+up to symmetry. A direct transplant of the \(11\)-gon argument
+would already miss a possibility: at nine the triangle between two
+\(D\)'s with far sectors \(3,3\) has gap between \(158^\circ\)
+and \(159^\circ\), within reach of a two-sector fan of sum \(168^\circ\).
+
+The last row settles both words. At the apex of each triangle next
+to \(R\), two sectors of sum below \(150^\circ\) can total at most
+\(120^\circ\), too little to span the gap of \(140^\circ\).
+A single sector of \(140^\circ\) is therefore forced. Only a \(9^9\)
+facet can supply it. In the plane of \(R\) the incidences are as follows.
+\begin{center}
+\begin{tikzpicture}[scale=.74]
+ \draw[thick] (0,0) node[below left]{$O$} -- (2.4,0) node[below right]{$X$}
+ -- node[right=3pt]{$9^9$} (2.4,1.45) node[above right]{$E$}
+ -- node[above=3pt]{$9^9$} (0,1.45) node[above left]{$Y$} -- cycle;
+ \node at (1.2,.72) {$R$};
+\end{tikzpicture}
+\end{center}
+Here \(X,Y\) are the two triangle apices. The forced nonagons abut
+\(R\) along \(XE\) and \(YE\). They are distinct, since two distinct
+convex facets cannot share two noncollinear edges. Consequently the
+angle sum at \(E\) is at least \(140^\circ+90^\circ+140^\circ=370^\circ\).
+This rules out every \(M,D\) ring without prescribing side lengths.
+
+\section{The three uniform rings}
+In the \((5,5)\) ring, take a side pentagon. Along each of its two
+ascending edges the pair of pentagons still has sectors \(5,5\) at
+the far end and has the same fold, so the free gap there equals
+\(140^\circ\). The remaining sum is below \(144^\circ\), forcing a
+single nonagon at either end. The two edges leading to the fifth
+vertex of the side pentagon thus abut distinct nonagons. At that
+vertex the angles already total \(140^\circ+108^\circ+140^\circ=388^\circ\).
+
+In the \((4,4)\) ring the rectangles give a translated nonagonal rim
+in a parallel plane. A single cap sector closes it as a facet. A
+continuing cap needs a sum strictly between \(140^\circ\) and
+\(180^\circ\) at every vertex, so it has pair \((3,4)\) or \((3,5)\).
+Its \(3\)-edges would form a perfect matching on the odd cycle.
+The only closure is the prism.
+
+Finally, the odd \((3,3,3)\) ring has the symmetric antiprism fold.
+A sufficiently small parallel cut above \(N\), retaining every vertex
+off \(N\), inserts one edge across each middle \(60^\circ\) corner.
+Its reflection bisector gives equal turns of \(20^\circ\) in the
+section, and every new corner has trivalent star \((18,3,6)\).
+All other words remain admissible: a middle \(3\) becomes \(6,6\)
+and the side panels retain their words. The trivalent \(18^{18}\)
+section theorem \cite[\S5]{large} closes this solid at the opposite
+parallel supporting plane in one of the two clipped-antiprism types.
+Hence all original off-base vertices lie in that plane. The nine
+original middle faces, each meeting \(N\) at a single vertex, must
+have been triangles; after cutting, all nine are trapezoids.
+In the singly clipped closure the other nine side panels must be
+triangles, and in the doubly clipped closure they must be trapezoids.
+Before the cut the type was respectively the nonagonal antiprism or
+the singly clipped nonagonal antiprism. All three stated exceptional
+types exist and none contains \(B\).
+
+The surviving pass \(B\) palette consists of constant labels
+\(3,4,5,6,7,8,10,12,16,20\) and the three mixed words.
+The fold and outer-sector tests can be reproduced with
+\nolinkurl{parquet_nine_anchors.py} and \nolinkurl{parquet_nonagon_square.py}.
+\begin{thebibliography}{9}
+\bibitem{gj} B.~Gr\"unbaum and N.~W.~Johnson, \emph{The faces of a
+regular-faced polyhedron}, J. London Math. Soc. \textbf{40} (1965),
+577--586. \href{https://doi.org/10.1112/jlms/s1-40.1.577}{doi:10.1112/jlms/s1-40.1.577}.
+\bibitem{large} Project note, \emph{Divisibility by four for large
+equiangular facets in the residual parquet classification},
+\nolinkurl{parquet_gj_residual.tex}, 6 December 2026.
+\bibitem{eleven} Project note, \emph{The equiangular hendecagon in the
+residual parquet classification}, \nolinkurl{parquet_hendecagon.tex},
+6 December 2026.
+\end{thebibliography}
+\end{document}

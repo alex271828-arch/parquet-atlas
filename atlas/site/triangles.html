@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en" data-chapter="11">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f9fb">
+  <script src="theme.js"></script>
+  <title>Triangles and their extensions · Parquet Atlas</title>
+  <link rel="stylesheet" href="explorer.css?v=infinite1">
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="rotundas.css">
+  <link rel="stylesheet" href="wheels.css">
+  <link rel="stylesheet" href="diamond-common.css">
+  <link rel="stylesheet" href="one-diamond.css">
+  <link rel="stylesheet" href="triangles.css">
+  <link rel="stylesheet" href="face-inspector.css?v=tiles1">
+  <script defer src="face-inspector.js?v=infinite1"></script>
+  <script defer src="views.js?v=infinite1"></script>
+  <script defer src="face-index.js"></script>
+  <script defer src="face-filters.js?v=infinite1"></script>
+  <script defer src="atlas-ui.js?v=infinite1"></script>
+  <script defer src="triangles-data.js"></script>
+  <script defer src="wheel-index.js"></script>
+  <script defer src="form-diagram.js?v=faces1"></script>
+  <script defer src="contact-patterns.js?v=faces1"></script>
+  <script defer src="triangles-map.js?v=faces1"></script>
+  <script defer src="face-start.js" data-src="wheels.js?v=faces1"></script>
+  <link rel="stylesheet" href="face-filters.css?v=infinite1">
+  <link rel="stylesheet" href="theme.css">
+</head>
+<body class="wheels triangles">
+<header>
+  <a class="brand atlas-index" href="classification.html" title="Open the classification and infinite families">
+    <img width="36" height="38" src="mark.svg" alt="">
+    <span>Parquet Atlas<span class="index-label"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><rect x="1.5" y="2" width="13" height="12" rx="1.6"/><path d="M2 6h12M2 10h12M6 6v8"/></svg>Classification</span></span>
+  </a>
+  <nav aria-label="Construction family">
+    <a href="./">Dodecahedra</a>
+    <a href="rotundas.html">Paired rotundas</a>
+    <a href="icosahedron.html">Icosahedral cuts</a>
+    <a href="beveled.html">Beveled rotundas</a>
+    <a href="beveled-cuts.html">Beveled cuts</a>
+    <a href="wheels.html">Pentagonal wheels</a>
+    <a href="diamonds.html" aria-label="Two disjoint diamonds">Two<span class="disjoint"> disjoint</span> diamonds</a>
+    <a href="one-diamond.html" aria-label="One diamond and its extensions">One diamond</a>
+    <a href="no-contacts.html" aria-label="No pentagon contacts">No<span class="pentagon"> pentagon</span> contacts</a>
+    <a href="paths.html" aria-label="Paths and disjoint paths">Paths</a>
+    <a href="triangles.html" aria-current="page" aria-label="Triangles and their extensions">Triangles</a>
+    <a href="prisms.html" aria-label="Prisms and slabs">Prisms and slabs</a>
+    <a href="cycles.html" aria-label="Cycles, prisms and antiprisms" title="Cycles, prisms and antiprisms">Cycles, prisms &amp; antiprisms</a>
+    <a href="infinite.html">Infinite</a>
+  </nav>
+  <div class="actions">
+    <button id="guide" class="plain"><i data-icon="book"></i>Guide</button>
+    <button id="copy" class="bordered" aria-label="Copy link to this type"><i data-icon="link"></i><span>Copy link</span></button>
+  </div>
+</header>
+<main aria-label="Triangles and their extensions">
+  <div id="chooser">
+    <section id="families">
+      <div class="heading"><h2>Triangles and their extensions</h2><span class="muted">218 types</span></div>
+      <div class="familyTable" id="shapes" role="group" aria-label="Contact graphs">
+        <div class="columns" aria-hidden="true"><span>Contact graph</span><span>Forms</span><span>Cores</span><span>Types</span></div>
+      </div>
+    </section>
+    <section id="construction">
+      <div class="heading"><h2>Construction</h2><button id="reset" class="plain" title="Return to Type 1 of 218"><i data-icon="reset"></i>Reset</button></div>
+      <div id="selectors"></div>
+      <div id="overview">
+        <button id="core" class="plain" aria-haspopup="dialog"></button>
+        <button id="tipRules" class="plain" aria-haspopup="dialog">Tip rules</button>
+        <button id="rules" class="plain" aria-haspopup="dialog"></button>
+      </div>
+      <div id="sideDiagram">
+        <svg id="mini" class="drawing" viewBox="-35 -35 670 670" aria-label="Editable triangle contacts"></svg>
+      </div>
+      <p id="miniHint"></p>
+    </section>
+  </div>
+  <section id="workspace" aria-label="Selected type">
+    <div class="toolbar">
+      <div class="segment" role="group" aria-label="Visualization">
+        <button id="model" aria-label="3D model" aria-pressed="true"><i data-icon="cube"></i><span>3D<span class="modelWord"> model</span></span></button>
+        <button id="tiles" aria-pressed="false" title="Show one tiling of each face">Tiles</button>
+        <button id="map" aria-pressed="false"><i data-icon="map"></i>Form</button>
+        <button id="contacts" aria-pressed="false">Contacts</button>
+      </div>
+      <div class="actions">
+        <button id="findEdge" class="bordered" hidden aria-label="Find opening"><svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-width="1.6" d="M2 8V3H7M17 3H22V8M22 16V21H17M7 21H2V16"/><path stroke="#ed8723" stroke-linecap="round" stroke-width="4" d="M7 15L17 9"/></svg><span>Find opening</span></button>
+        <button id="labels" aria-pressed="false" class="bordered" aria-label="Triangle labels" title="Label pentagons and restored tips"><i data-icon="label"></i><span>Labels</span></button>
+        <button id="expand" class="square bordered" title="Expand viewer" aria-label="Expand viewer"><i data-icon="expand"></i></button>
+      </div>
+    </div>
+    <div id="stage">
+      <div id="tandem"><svg id="paired" class="drawing" viewBox="-35 -35 670 670" aria-label="Editable triangle contacts"></svg><p id="pairedHint"></p></div>
+      <div id="viewport" aria-label="Click an orange edge to close it. Drag to rotate. Use the arrow keys to turn, plus and minus to zoom, or Home to reset. Use the form for keyboard editing." tabindex="0">
+        <canvas id="solid" role="img" aria-label="Rotatable polyhedron"></canvas>
+      </div>
+      <div id="mapbox" hidden>
+        <svg id="graph" class="drawing" viewBox="-35 -35 670 670" aria-label="Editable triangle diagram"></svg>
+        <p id="mapHint" role="status"></p>
+      </div>
+      <div id="loading" role="status" hidden></div>
+      <div id="inspectHint" role="status" hidden>Select a face to inspect</div>
+      <div class="toolstack">
+        <button class="square" id="inspect" aria-pressed="false" aria-label="Inspect a face" title="Inspect a face · Control-click or right-click a face">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M1.8 8.4 9.5 3l7.8 5.4-3 9.1H4.8Z" fill="#d6ecfa"/><circle cx="15.3" cy="13.7" r="5.1" fill="white"/><path d="m19 17.4 3.3 3.3"/></svg>
+        </button>
+        <button id="plus" class="square" title="Zoom in" aria-label="Zoom in"><i data-icon="plus"></i></button>
+        <button id="minus" class="square" title="Zoom out" aria-label="Zoom out"><i data-icon="minus"></i></button>
+        <button id="turn" class="square" title="Rotate 30°" aria-label="Rotate 30 degrees"><i data-icon="turn"></i></button>
+        <button id="home" class="square" title="Reset view" aria-label="Reset view"><i data-icon="home"></i></button>
+      </div>
+      <div id="tip" hidden></div>
+    </div>
+    <div id="legend" aria-label="Construction colors"></div>
+    <div id="inspection">
+      <div id="status" role="status" hidden></div>
+      <div id="stats"></div>
+      <span id="gesture"><i data-icon="drag"></i>Drag to rotate · Scroll to zoom</span>
+      <button class="plain" id="details"><i data-icon="data"></i>Type data</button>
+    </div>
+    <div id="pager">
+      <button class="square bordered" id="prev" title="Previous type" aria-label="Previous type"><i data-icon="left"></i></button>
+      <div id="type-input"></div>
+      <button class="square bordered" id="next" title="Next type" aria-label="Next type"><i data-icon="right"></i></button>
+      <button id="random" class="plain" title="Random type across all triangle types"><i data-icon="shuffle"></i><span>Random</span></button>
+    </div>
+  </section>
+</main>
+<dialog id="dialog" aria-labelledby="dialog-title">
+  <div class="modal-title"><h2 id="dialog-title"></h2><button class="square" id="close" aria-label="Close"><i data-icon="close"></i></button></div>
+  <div id="content"></div>
+</dialog>
+<template id="help">
+  <h3>Start with the contact triangle</h3>
+  <p>A, B and C are three equiangular pentagons. Each pair meets at one vertex in the completed form. These three vertices bound the blue triangular face. The green dots in Contacts stand for pentagons, and the lines stand for their contacts.</p>
+  <p>Gold marks the extensions. One leaf adds AD. Two leaves add AD and BE. The two-edge tail adds AD and DE. The last row contains just the triangle ABC. Each type stays in its original row when you restore tips or open contacts.</p>
+  <h3>Choose a form</h3>
+  <p>The number menu lists forms in the selected row. The grid beside it compares all ten forms. The Form view shows the full surface before any edits, with your choices marked on it. Its outer border stands for one face. Dark dots on mixed faces mark the 60° corners. The other corners are 120°.</p>
+  <h3>Restore tips</h3>
+  <p>Select a ringed letter to shrink that pentagon to a point where five 60° corners meet. Select a coral tip to bring the pentagon back. A dashed line marks a contact lost in the process. Tip rules explains which letters you can combine.</p>
+  <p>Each tip pattern gives one core. Choose an exact count and use the grid next to it, or select Core to compare all tip patterns on the form.</p>
+  <h3>Open contacts</h3>
+  <p>Click a solid line in Contacts or a white dot in Form to split a shared vertex into an edge. Click an orange edge in any view to close it. You can also choose an exact count and then a pattern.</p>
+  <p>Matching double strokes mark contacts that open or close together. A padlock marks a required opening. Select Opening rules to see the length conditions. The Atlas asks before making additional changes and offers Undo after each edit.</p>
+  <h3>Follow the central face</h3>
+  <p>The blue face can have three to six sides in the model. Each opening among AB, BC and AC adds one side. Restoring one or more of A, B and C adds one more side in total. Openings on the gold extensions leave the side count unchanged.</p>
+  <p>For example, Form 8 has only two types. All three contacts are closed in Type 203 and open in Type 204. The central triangle becomes a hexagon. Click its name in the 3D legend to inspect its angles and side lengths.</p>
+  <h3>Read the model</h3>
+  <p>The 3D view gives one realization of the selected type. Drag to rotate, scroll or pinch to zoom, and use Labels to match the letters on the graph. Find opening turns each open edge toward you in succession.</p>
+  <h3>See the tiles</h3>
+  <p>Select Tiles to see one dissection of each face into equiangular polygons. Colors show tile shapes and the legend counts them across the whole body. A face with equal angles is already one tile. Dashed lines separate pieces of a face and leave the edge and face counts unchanged.</p>
+  <h3>Inspect a face in 3D</h3>
+  <p>Control-click or right-click a face, or select the magnifying glass and then a face. Press I in the viewer to inspect the most front-facing face. Use the face menu to inspect any other face. A plain click still turns a face toward you.</p>
+  <p>The angle label <i>k</i> means 180° − 360°/<i>k</i>. The numbers beside the drawing are vertex IDs. Each row gives the length of an edge and the angle at its first vertex. Select an edge or row to use that side as the unit. Ratios belong to the displayed realization and can vary in other realizations of the same type.</p>
+  <p>The face diagram starts with the same dissection as Tiles. Where a triangle size slider appears, it changes the cuts in the diagram only.</p>
+  <h3>Type numbers and data</h3>
+  <p>The ten forms coincide with the ten templates of the register. They give 38 cores and 218 types. The galleries count each pattern once up to symmetries of the entire form, including reflections. For opening patterns, the symmetry must also preserve the set of restored tips.</p>
+  <p>Type data gives the census ID, coordinates, face cycles and a JSON download. Copy link preserves your choice of labels. Reset returns to Type 1.</p>
+  <p><a href="triangles.csv" download>Download all 218 parameter triples with census IDs (CSV)</a></p>
+</template>
+<noscript>This interactive catalogue requires JavaScript.</noscript>
+</body>
+</html>

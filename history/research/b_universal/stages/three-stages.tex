@@ -1,0 +1,194 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,top=.9in,bottom=.9in,left=1in,right=1in,headheight=15pt,headsep=16pt]{geometry}
+\usepackage{amssymb,booktabs,xcolor,hyperref}
+\definecolor{ink}{HTML}{173950}
+\definecolor{sea}{HTML}{006958}
+\hypersetup{pdftitle={Pass B in three stages},colorlinks=true,linkcolor=sea}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{\color{sea}#1.}\enspace}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\title[Pass $B$ in three stages]{Pass $B$ in three stages}
+\date{}
+\begin{document}
+\maketitle
+\raggedbottom
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+For a face corner write $k$ for the angle $\pi-2\pi/k$, and $C_k$
+for the constant cyclic word of length $k$. Work with convex bodies
+having maximal faces and positive vertex defects. The alphabet is
+\[
+ C_k\quad(k=3,4,5,6,8,10,12,16,20),\qquad
+ A=3636,\quad Z=3366,\quad B=36666.
+\]
+Pass $B$ requires at least one $B$. A type is a spherical map with
+these corner labels, up to isomorphism allowing reflection.
+
+\begin{theorem}
+There are exactly $898$ contributing angular bases in pass $B$.
+Each determines a disjoint family of types. Together the families
+contain $53\,252\,615$ types.
+\end{theorem}
+
+\head{I. Generate the bases}
+Grow reduced angular maps. Test the possibility of one future $B$
+using only folds and a linear system on the map itself.
+The program \code{bases.py} writes $898$ bare labelled maps.
+
+\head{II. Develop each base}
+Restore rectangular bevels, split opposite acute sectors and insert
+pentagonal wheels. Contract ordinary edges and identify equivalent
+maps. The program \code{cores.py} gives $6\,373$ ordinary cores
+over $725$ bases. For the other $173$ bases it records whole families
+of independent bevels. Each member is its own core.
+
+\head{III. Open each core}
+Choose the alternating $3535$ contacts to split. Require the model
+fold, positive common lengths and a surviving $B$. Count the choices
+modulo all core symmetries. The program \code{develop.py} gives
+\[
+   30\,335\,900 + 22\,916\,715 = \boxed{53\,252\,615}.
+\]
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Largest label in the base & Candidates & Bases & Cores & Types\\
+\midrule
+At most six &644&593&5,544&30,318,648\\
+Eight &28&11&282&282\\
+Ten, no adjacent decagons &195&119&544&16,850\\
+Twelve, sixteen or twenty &6&2&3&120\\
+\midrule
+Ordinary subtotal &873&725&6,373&30,335,900\\
+Ten, adjacent decagons &173&173&22,916,715&22,916,715\\
+\midrule
+\textbf{Total} &\textbf{1,046}&\textbf{898}&\textbf{22,923,088}&\textbf{53,252,615}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\smallskip
+\noindent
+The first computation supplies an upper bound. The other two certify
+that every listed base contributes. No list of descendants enters the
+first computation. The following proof uses the reduction, fold and
+closure lemmas of \emph{Ordinary cores and openings in pass $B$},
+referred to below as the census paper.
+
+\newpage
+\input{support}
+\newpage
+\section*{Why the first search covers every base}
+By the canonical reduction in \S2 of the census paper, every type
+has one ordinary core and hence one reduced angular base. Work on
+the normal fan, where cells are vertex stars. Each reduction
+preserves a strict fan, even when the reduced map loses metric
+realizability. A label above six survives and no inverse introduces
+one. We can therefore search separately by the largest label.
+
+\head{At most six}
+Use the two exhaustive ranges of vertex stars in \S4, stopping
+before inversion. The $1\,196$ starts give $7\,476$ unrooted maps.
+The preliminary marking and link tests leave $644$. Allowing future
+corrections is essential here. The lemma eliminates $44$ by the
+length equations and $7$ more when a $B$ is required.
+
+\head{Decagons}
+Use the reduced fan search of \S7 up to the crown reattachments.
+There are $173$ paired and $195$ unpaired candidates. The lemma
+retains all the former and $119$ of the latter.
+
+\head{Octagons}
+A reduction at an octagon can only turn a $468$ end into a $388$
+end. Hence a wholly quadrivalent ring would already occur on the
+original body and is excluded by \S6. Starting at a trivalent corner,
+use the same finite angular walk, rejecting a completed reduction
+as soon as it occurs. It closes on $28$ reduced maps and leaves
+one open disk. The lemma retains $11$ maps. Direct construction
+identifies them with seven cube shells and four cupola variants
+using only the mandatory bevels in \S6. None contains $B$ or $C_5$.
+Their only inverse sites are edges between octagons.
+
+At the foot of each wall junction of the open crown the sectors are
+$3,4$. A $3434$ split would require scaled fold $-1/2$ on their
+edge, whereas the upper $468$ fixes $-\sqrt{2}/2$. Thus the crown
+persists in the original body. If a smallest missed body existed,
+every octagon in its base would have to be such a crown. Replace
+one by its octagonal section as in \S6. The smaller body still
+contains $B$, so its base belongs to the eleven. At least one
+bevel was inserted. None touches the new seat, since the $4,6$
+there and $3,4$ on reattachment would give zero defect. A bevel
+on two other octagons therefore persists. The seam contributes
+only $33$ or $44$ on the walls and creates no paired $66$ edges or
+wheels. Suppression gives adjacent octagons, contradicting the
+assumption that all octagons in the base carry the open crown.
+
+\head{Larger labels}
+Use the planar section of \S8. The seam stars $3333k$, $k=4,5$,
+and the collar survive reduction. Thus the same alternating
+bracelets start a search on the reduced cap. Omit the temporary
+section from reduction tests. Grow by the finite angular walk of
+\S8, rejecting any paired $66$ edges, wheel or removable bevel.
+Both edge orders close without an unresolved rim. Sizes $12,16,20$
+give $1,2,3$ candidates respectively. The lemma leaves one at
+$12$ and one at $20$.
+
+\newpage
+\section*{Why the two developments are exact}
+\begin{proof}[Proof of the theorem]
+The preceding argument and the lemma give at most $898$ bases.
+We establish equality by producing descendants for every row.
+
+\head{Cores}
+On each unpaired base try all subsets of eligible bevel edges,
+all choices of diagonals at $3333$ and $3434$ cells, and all
+subsets of $33333$ cells for wheel insertion. Each choice includes
+the option of doing nothing. Contract all ordinary edges, namely
+edges between the two $6$ sectors at both $566$ ends. Test for a
+possible $B$, consistent forced folds and necessary positive lengths.
+Retain only codes reducing to the input. These trials are exhaustive
+by the inverse proposition of \S2. The programs compare full labelled
+dart codes in both orientations. This gives the $6\,373$ codes on
+page one. Each has at least one opening in the following calculation.
+
+\head{Openings}
+Apply the exact link and closure tests of \S\S3 and 5. Here the
+only optional corrections are at $3535$ contacts with the prescribed
+diagonal. Positive variables specify exactly the open contacts.
+The uncut $3$ on one resulting face gives $B$. The shared-length
+criterion is sufficient by the support-function lemma of \S3.
+Counting by Burnside's lemma identifies precisely the equivalent
+openings, since an isomorphism contracts back to an automorphism
+of the core preserving the choice. The $30$-contact calculation
+uses the equivalent circulation count of \S5.
+
+For octagons, the disjoint $388$ ends permit simultaneous shallow
+bisector cuts, as at the decagons of \S9. No $3535$ is present.
+For $12$ and $20$, the two uncut cap fans have strict realizations.
+The normal scalar products verify the model diagonals directly.
+At the $33333$ apex of the latter, the normalized sum of its five
+normals gives the wheel centre and five model $566$ triangles.
+The unique large face closes automatically, since the other face
+boundaries sum to its negative in space. The three core counts
+are $1$, $112$ and $7$.
+
+\head{Paired bases}
+By the checks of \S9 all eligible edges are disjoint decagon
+pairs. Every subset admits simultaneous shallow bevels. Keep the
+subsets giving $B$ and divide by base symmetry. Each resulting
+core has exactly one opening, the empty choice. This accounts for
+the second summand on page one.
+
+Every base and every core contributes. Distinct parents have
+disjoint descendants by canonical reduction. This proves the count.
+\end{proof}
+
+\smallskip\noindent
+\textbf{Reproduction.} In \code{research/b_universal/stages}, run
+\code{bases.py}, \code{cores.py} and \code{develop.py} in that order
+with Python 3.10 and assertions enabled. The first handoff contains
+only triples of corner label, next dart and opposite dart. The second
+contains core maps and the compact paired families.
+\end{document}

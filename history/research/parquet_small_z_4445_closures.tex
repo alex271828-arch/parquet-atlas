@@ -1,0 +1,72 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=.9in]{geometry}
+\usepackage{booktabs,microtype}
+\title{The closures of pattern \(4445\) around a marked trapezoid}
+\date{}
+\begin{document}
+\maketitle
+
+On the reduced face alphabet \(T=3^3\), \(R=4^4\), \(P=5^5\),
+\(A=(3,6,3,6)\), and \(Z=(6,6,3,3)\), precisely \textbf{48} convex parquet
+polyhedron types up to reflection contain a \(Z\) with corner degrees
+\((4,4,4,5)\) in the project ordering. All 48 occur in the earlier catalogue.
+The 294 angular belts give the following complete incidence count.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Belt \(4445.i\), by \(i\) & 20 & 23 & 25 & 125 & 263 & 270 & Other 288\\
+Distinct PP types & 4 & 5 & 7 & 1 & 21 & 12 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The row sums to 50. Exactly two types each carry both belts 23 and 263.
+Counting each sphere once gives 48. The catalogue records 67 marked faces
+on these spheres.
+
+\section*{Exhausting the remaining first layers}
+The previous census left 27 belts, 71 whole-face assignments and 1,194
+assignment--fold cells open for additional types. Write \(x\) for the
+cosine of the interior dihedral angle on the short base of the marked
+\(Z\). Transport around its three quadrivalent links determines the basal
+folds as functions of \(x\). On each surviving interval, the incident
+panels therefore give bounds on spatial edge directions at every exposed
+vertex. All side lengths remain positive variables shared between the two
+faces at each edge.
+
+At an exposed vertex two missing sectors with angles \(\alpha,\beta\)
+and bounding unit rays \(u,v\) require a unit ray \(s\) satisfying
+\[
+  u\mathbin{\cdot}s=\cos\alpha,\qquad
+  v\mathbin{\cdot}s=\cos\beta.
+\]
+One can transport the candidate rays from both ends of a rim arc. The
+panel on each intervening edge must have the same cyclic angle word and
+fold at its two ends. Candidate rays must occur in convex cyclic order.
+Neighboring \(Z\)- and pentagon collars impose further shared-fold
+constraints. Interval exclusions apply to whole closed cells. A possible
+identification of rim vertices is retained unless incidence, curvature
+or a supporting plane rules it out.
+
+For isolated algebraic folds the search glues whole face types along a
+determined edge, including the possibility of meeting an existing facet.
+A closed sphere is then tested for positive shared lengths.
+For example, at \(x=-\sqrt{(3-\sqrt5)/6}\), assignment
+\texttt{407000403} of belt 23 has six closed candidate maps. Four fail
+the length equations and the remaining two give previously catalogued
+types. At the same fold its last assignment \texttt{407000400} has no
+closed map.
+
+\section*{The final assignment}
+Belt 55, word \texttt{506000553}, was the last open case. Bisection
+left only the two closed cells with indices \(9{,}604{,}293\) and
+\(9{,}604{,}294\) on the grid of denominator \(2^{26}\) in
+\(y=(1+x)/2\). On all four child cells at denominator \(2^{27}\), the
+two exterior fans fail to meet on the arc whose five existing angle chains
+are \((3,3,3),(3,5),(5),(5,3),(3,3,5)\). At the middle vertex no pair of
+incoming rays gives a convex link on the allowed alphabet. A separate
+three-vertex test forces \(x<-0.71376977397\), while the two remaining
+cells have \(x>-0.71376976371\). Thus belt 55 contributes zero. As a positive control, the same two-sided test
+retains the prescribed exterior sectors of all six archived test spheres.
+The final reconciliation leaves zero open belts, assignments or fold
+cells in pattern \(4445\).
+\end{document}

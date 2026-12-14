@@ -1,0 +1,108 @@
+\clearpage
+\section{The 36 entirely trivalent octagonal rims}
+The four oriented paths with only trivalent free vertices are numbered
+\(6,7,9,10\). Enumerating their triples modulo reflection gives 36 rims.
+The trivalence condition concerns the marked rim. All positive-defect
+spherical links from the residual catalogue are allowed at subsequent
+vertices.
+
+Apply the same whole-facet enumeration as for the quadrivalent rims,
+including every permitted bridge word and the forced identifications
+of equal rays and equal supporting normals. Each of the 3,615 resulting
+oriented assignments admits positive shared lengths in
+\(\mathbb Q(\sqrt2)\); they give 2,961 orbits under reflection of the
+marked pentagon. The exact fold and complete-face tests give
+\[
+\begin{array}{c|r|r|r|r|r|r}
+\text{Outward step}&\text{Disks}&\text{Whole-word walks}&
+\text{Facet assignments}&\text{Conflicts}&\text{Open}&\text{Closed}\\\hline
+1&3\,615&353&583&210&38&335\\
+2&38&18&18&0&0&18
+\end{array}
+\]
+Each of the 353 successful initial assignments gives one closed map.
+Taking reflection gives 332 marked assignments. Forgetting the choice
+of pentagon gives 331 distinct rim--type pairs; two assignments of rim
+\((10,7,10)\) occur on the same type. Finally, forgetting the rim gives
+172 distinct unmarked types. For each one, a separate length solution
+integrates around every cycle in the spatial edge directions. The
+certificate verifies face angles, strict support at every nonincident
+vertex, and all cyclic orders. Every nonconstant facet has its sides
+on a triangular grid and admits the equiangular dissection described above.
+
+\[
+\begin{array}{l|r|r|r}
+ \text{Cube-face panels} & \text{Quadrivalent vertices} &
+ \text{Rim--type pairs}& \text{Unmarked types}\\\hline
+ 6\ \text{octagons}&0&272&127\\
+ 5\ \text{octagons},\ 1\ \text{rectangle}&4&51&37\\
+ 4\ \text{octagons},\ 2\ \text{rectangles}&8&7&7\\
+ 3\ \text{octagons},\ 3\ \text{rectangles}&12&1&1
+\end{array}
+\]
+Here the six panels are identified by the six coordinate-axis outward
+normals. Rectangles introduced by beveling a cube edge have different
+normals. The three octagons at the marked pentagon always remain.
+Additional closures occur on 21 rims. For example, \((6,7,9)\) gives
+eight cube types and two further types with
+\((V,E,F)=(32,50,20),(34,53,21)\). Each has one rectangular coordinate
+panel with a quadrivalent vertex at each corner.
+
+There is a local geometric way to recover the cube type from any of
+the 45 additional types. At a corner of a rectangular coordinate panel,
+change coordinate signs and order so the four supporting planes have
+equations
+\[
+ x=h,\qquad x+y=a,\qquad x+z=b,\qquad x+y+z=c.
+\]
+The solid lies on the lesser side of each plane. Their common vertex
+gives \(h+c=a+b\). Move the first plane to \(x=h-\varepsilon\),
+keeping the other three fixed. On that plane the two bevels allow
+\(y+z\le a+b-2h+2\varepsilon\), while the corner plane imposes the
+smaller bound \(y+z\le c-h+\varepsilon\). The latter cuts a short
+diagonal edge. Each right angle of the panel splits into two
+\(135^\circ\) angles, and its four old sides persist. The former
+quadrivalent vertex splits into two trivalent vertices. The census
+verifies the four normals at every such vertex and that the rectangular
+panels have disjoint sets of corners. For sufficiently small positive
+\(\varepsilon\), strict slack at nonincident vertices preserves all
+other incidences. Opening the panels simultaneously and comparing the
+full resulting maps recovers 32 of the original 127 cube types.
+Thus the 45 types are realized at the collapse of four alternating
+sides on each affected octagon. Their resulting rectangles have
+strictly positive side lengths.
+
+The cube symmetries give an independent count of the three new rows.
+Fix a set \(D\) of one, two, or three mutually adjacent cube faces to
+be rectangular. Every edge bordering a face in \(D\) is beveled.
+Choose any subset of the other edges for beveling, subject to the
+existence of a cube vertex off \(D\) with exactly two selected edges.
+That vertex supplies the marked pentagon. For fixed \(D\) there are
+respectively \(209,19,3\) eligible subsets. The stabilizer of \(D\) in
+the full cube group has order \(8,4,6\), respectively. Direct enumeration
+of its orbits gives \(37,7,1\). The supporting planes read from the
+closed maps give every one of these orbits.
+
+For the comparison with the cube construction, enumerate the 3,921
+eligible indexed edge subsets under the 48 cube symmetries. The 127
+canonical labelled maps agree with the six-octagon row of the table.
+Read the five incident stars at every \(B\) before recording its rim;
+a polyhedron can carry another \(B\) with a different belt.
+Reading back all eligible markings, in both orientations, reproduces
+the complete interval words of the angular enumeration. None of the 172
+canonical maps occurs among the 74 cupola maps.
+
+One can also prescribe the metric of the marked \(B\). Normalize its
+restored triangle to side one, so its five edge lengths in cyclic order
+are \((1-u,u,1-u-v,v,1-v)\). In the fixed spatial edge directions solve
+the shared length equations at the three limit points
+\((u,v)=(0,0),(1,0),(0,1)\), now allowing zero edges. Exact
+substitution verifies nonnegative lengths and weak supporting
+inequalities in every case. A strictly supported positive solution
+exists by the realization check above. Each target in the open
+simplex is a convex combination of the three limiting metrics and
+this positive solution with a positive coefficient on the latter.
+After normalization, edge lengths and plane slacks are linear under
+this interpolation. All required strict inequalities therefore hold.
+The check covers all 602 pentagonal \(B\) facets in one representative
+of each of the 172 types, prescribing one marked facet at a time.

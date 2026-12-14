@@ -1,0 +1,14 @@
+number,family,cores_in_B,other_cores,early,B,later,types
+1,Decorated dodecahedra,,,0,22916715,48590,22965305
+2,Paired pentagonal rotundas,779,0,0,17451051,12510,17463561
+3,Midpoint cuts of the icosahedron,77,5,0,10376999,1825,10378824
+4,Beveled paired rotundas,1292,0,0,1360017,1416,1361433
+5,Beveled icosahedral cuts,986,17,0,1094111,342,1094453
+6,Pentagonal wheel and its extension,504,28,0,33364,960,34324
+7,Two disjoint diamonds,155,1,0,13253,131,13384
+8,One diamond and its extensions,425,21,0,4028,157,4185
+9,No pentagon contacts,1606,651,0,1606,651,2257
+10,Paths and disjoint paths,515,169,0,1269,297,1566
+11,Triangles and their extensions,34,4,0,202,16,218
+12,Prisms and slabs,,,155,0,0,155
+13,"Cycles, prisms and antiprisms",0,53,0,0,53,53

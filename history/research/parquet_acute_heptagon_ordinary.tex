@@ -1,0 +1,97 @@
+\section{The angular belts of degrees three and four}
+
+A state lists the other sectors at a marked vertex, in order
+from the incoming to the outgoing seed edge. Write \(Q=(3,3,3)\)
+for the quadrivalent state with three acute sectors.
+The seed has two arms, each consisting of its pair of consecutive
+\(150^\circ\) corners. They meet at the acute corner. At the other
+end of each arm lies a \(120^\circ\) shoulder. The shoulders share
+one edge of the seed, called the central edge.
+
+\subsection*{Bounds independent of the facet representatives}
+At a \(150^\circ\) corner there are 17 ordered trivalent states,
+all of whose labels are at most 11, and the unique quadrivalent state
+\(Q\). Their seed dihedrals lie strictly between \(18^\circ\) and
+\(162^\circ\), by the spherical cosine rule for the trivalent
+links and the convex four-link interval for \(Q\).
+The only residual faces with label \(n>12\) are equiangular. Thus on
+a seed edge such a sector can occur only along the central edge.
+Both shoulders must then be trivalent with third sector \(60^\circ\),
+by positive defect. Viewed from the shoulder, the dihedral cosine
+on the adjacent arm edge is
+\[
+ C(6,3,n)
+ =\frac{\cos\alpha_n-\cos120^\circ\cos60^\circ}
+        {\sin120^\circ\sin60^\circ}
+ =\frac{4\cos\alpha_n+1}{3}.
+\]
+For \(n\ge24\) this is at most
+\((4\cos165^\circ+1)/3<\cos162^\circ\), contradicting the arm bound.
+At a corner alone, a sector with label above 12 requires state
+\((3,n,3)\) at the acute corner. On its spherical link both rays
+bounding this sector have elevation component greater than
+\(\sin60^\circ\sin18^\circ>\sin15^\circ\) relative to the marked
+facet. Their separation is strictly less than \(150^\circ\).
+Thus a cutoff of 12 suffices at the acute corner and 23 suffices
+at the shoulders.
+
+\subsection*{Joining the arms and the shoulders}
+Across the common edge of an arm, the trivalent state \(a\) must
+be followed by its reversal. The two \(Q\) states must likewise
+occur together. This follows from matching both the face word and
+the common dihedral. A trivalent arm exposes the same end label
+and the same fixed dihedral cosine at either end. A \(Q\) arm
+also exposes equal end cosines, since successive transfers through
+the symmetric convex four-link are mutual inverses.
+
+The local sequence \((12,12,3,12,12)\) agrees with that for the
+opposite-acute hexagon \(S\). Repeating its acute-join test with
+\(S\) removed gives the first three columns below. Each shoulder
+state is read from its arm towards the central edge. For a trivalent
+shoulder, compare the prescribed incoming cosine with the spherical
+triangle formula. For a quadrivalent shoulder, transfer the incoming
+fold across the convex spherical quadrilateral. The fourth column
+counts the pairs of such shoulders that admit a common face word on
+the central edge. The last column additionally requires equality of
+the two outgoing cosines there. Reflection of the marked word is
+identified throughout.
+\[
+\begin{array}{ccc|rr}
+\text{First arm}&\text{Second arm}&\text{Acute state}&
+\text{Word}&\text{Word and fold}\\ \hline
+(4,4)&(4,4)&(4,4)&2&2\\
+(3,8)&Q&(3,3,3)&6&0\\
+(3,10)&Q&(3,3,6)&3&0\\
+(3,10)&Q&(3,3,12)&3&0\\
+(3,11)&Q&(3,3,6)&3&0\\
+(3,11)&Q&(3,3,12)&3&0\\
+(3,11)&Q&(3,4,3)&3&0
+\end{array}
+\]
+For every rejected shoulder pair in the table, outward interval
+arithmetic certifies an absolute difference of fold cosines greater
+than \(1/50\). The first row has both arm folds equal to \(90^\circ\).
+The two possible shoulder states there are \((4,4)\) and \((4,3,3)\).
+Only equal pairs of states can share a face on the central edge.
+Thus there is one all-trivalent belt, one belt with two quadrivalent
+shoulders, and no all-quadrivalent belt.
+
+\subsection*{First-layer choices}
+The all-trivalent belt forces a cyclic band of seven rectangles.
+For the other belt, the six edge panels off the central edge are
+rectangles. Write \(T=(3,3,3)\) and \(Z=(3,3,6,6)\).
+The central panel has consecutive acute corners and can be \(T\) or
+\(Z\). Enumerating the residual words at both corner-only positions
+gives 42 first-layer assignments up to reflection. Five permit
+convex spherical links at the outer spoke endpoints. In four of these,
+the shoulder panels are either both \(T\) or both \(Z\), and the choice
+is independent of the central panel. For a \(Z\) shoulder panel the
+long base is the shared edge of the neighboring upright rectangle.
+
+The fifth assignment has central panel \(Z\) and one shoulder panel
+of each kind. The six consecutive rectangles have a common height
+\(h\), while the two legs of the central trapezoid have equal length
+\(b\). At the triangular shoulder \(b=h\). At the trapezoidal shoulder
+the short base has length \(h-b>0\), a contradiction. The other four
+assignments pass the planar closure equations with positive lengths.
+These are choices of the first layer around the marked facet.

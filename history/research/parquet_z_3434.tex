@@ -1,0 +1,77 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,left=.9in,right=.9in,top=.78in,bottom=.72in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,xcolor,microtype,tikz}
+\definecolor{ink}{HTML}{193746}\definecolor{teal}{HTML}{00675F}
+\color{ink}\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\head}[1]{\par\smallskip{\color{teal}\sffamily\bfseries\large #1}\par}
+\begin{document}
+{\small\color{teal}\sffamily\bfseries PASS Z\quad /\quad OPPOSITE QUADRIVALENT CORNERS}\par
+{\sffamily\bfseries\fontsize{21}{24}\selectfont The degree pattern 3434 is empty}\par
+In the residual pass $Z$, no convex parquet polyhedron contains a marked
+trapezoid $Z$ with degrees $3,4,3,4$ in order from the short base.
+All candidates fail at the level of angles, for every choice of side lengths.
+
+\begin{center}
+\begin{minipage}[c]{.42\linewidth}\centering
+\begin{tikzpicture}[scale=.90,line join=round]
+\coordinate(a)at(0,0);\coordinate(b)at(2.0,0);
+\coordinate(c)at(2.75,-1.299);\coordinate(d)at(-.75,-1.299);
+\filldraw[fill=teal!8,draw=ink,line width=.85pt] (a)--(b)--(c)--(d)--cycle;
+\node[above left] at (a){$v_0$};\node[above right] at (b){$v_1$};
+\node[below right] at (c){$v_2$};\node[below left] at (d){$v_3$};
+\foreach \p in {a,c}{\filldraw[fill=white,draw=ink,line width=.8pt] (\p) circle (2.7pt);}
+\foreach \p in {b,d}{\fill[teal] (\p) circle (3.3pt);}
+\node at (1,-.65){$Z$};
+\end{tikzpicture}\par\small Filled vertices have degree four.
+\end{minipage}\hfill
+\begin{minipage}[c]{.54\linewidth}\small
+Each edge has exactly one trivalent endpoint. Its three face angles
+determine the dihedral along that edge by the spherical cosine law.
+Consequently the two trivalent stars prescribe all four folds, including
+both folds next to each quadrivalent corner.
+\end{minipage}
+\end{center}
+
+\head{The angular sieve}
+A label $m$ denotes the angle $\pi-2\pi/m$. The seed labels are $(6,6,3,3)$.
+Outside the four standard families the residual labels are
+$3,4,5,6,8,10,12,16,20$. On each seed edge the two neighboring face
+labels must agree or form the pair $\{3,6\}$. At each corner the angles
+must total less than $2\pi$, with the largest strictly smaller than
+the sum of the others. Among placements with an obtuse quadrivalent
+corner at $v_1$, these conditions leave 1,370 angular rings.
+Reflection gives the placement $4343$ and reproduces the same counts.
+\begin{center}\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Requirement & At $v_1$ alone & At $v_3$ alone & At both\\\midrule
+Prescribed angle between the two spokes &117&53&21\\
+Prescribed angle and strictly convex link &2&9&0\\\bottomrule
+\end{tabular}\end{center}
+
+\head{The last two candidates}
+List the exterior sectors at each corner from the incoming seed edge to
+the outgoing one. The only two rings passing the strict test at $v_1$ are
+\[
+\begin{aligned}
+ &((5,4),(4,3,3),(3,5),(5,3,5)),\\
+ &((5,6),(3,3,4),(4,5),(5,3,5)).
+\end{aligned}
+\]
+Both require a $60^\circ$ middle sector at the acute corner $v_3$.
+In the first ring the angle is indeed $60^\circ$, but the four consecutive
+triple determinants of its unit edge rays are
+\[
+ \tfrac12,\quad \tfrac{1+\sqrt5}{4},\quad
+ -\tfrac12,\quad -\tfrac{1+\sqrt5}{4}.
+\]
+Their mixed signs exclude a convex spherical link.
+In the second ring the angle has cosine $(1+\sqrt5)/4$ and equals
+$36^\circ$. Thus neither ring can bound a first layer.
+
+An independent computation split each quadrivalent link into two spherical
+triangles along a diagonal and reproduced the strict counts $2,9,0$.
+The standard families supply no exception. Prisms and antiprisms have no
+maximal $Z$ facet. On a singly clipped antiprism its quadrivalent corners
+are adjacent, and on a doubly clipped antiprism its corners are trivalent.
+\end{document}

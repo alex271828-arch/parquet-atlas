@@ -1,0 +1,207 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,left=.9in,right=.9in,top=.78in,bottom=.75in]{geometry}
+\usepackage{booktabs,amssymb,microtype,tikz}
+\definecolor{ink}{HTML}{233A46}
+\definecolor{teal}{HTML}{006B61}
+\definecolor{markZ}{HTML}{57B5A8}
+\definecolor{lozenge}{HTML}{E6AB55}
+\definecolor{otherFace}{HTML}{A3B8CF}
+\input{parquet_z_3443_examples}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt}
+\pagestyle{empty}
+\begin{document}
+{\small\sffamily\bfseries\color{teal} PASS $Z$ \quad FINAL CENSUS}\par
+{\LARGE\sffamily\bfseries\color{ink} The closed types of degree pattern $3443$}\par
+\smallskip
+There are \textbf{18 unmarked PP types up to reflection}. Fifteen
+occur in earlier pass-$Z$ patterns. The three additions have markings
+on layers $1.1$, $6.1$ and $7.1$. Of the 71 first layers,
+15 close. The 18 types have 35 physical $3443$ markings in total.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular}{@{}rrlrr@{}}
+\toprule
+Belt&First layers&Closing layers (types on each)&Distinct types&New\\
+\midrule
+1&7&$1.1,\ 1.3,\ 1.4,\ 1.7$ (one each)&4&1\\
+2&12&---&0&0\\
+3&7&$3.3,\ 3.7$ (one each)&2&0\\
+4&28&$4.20$ (one)&1&0\\
+5&2&$5.1,\ 5.2$ (one each)&2&0\\
+6&2&$6.1$ (three), $6.2$ (two)&4&1\\
+7&4&$7.1$ (one), $7.2$ (one), $7.4$ (two)&4&1\\
+8&1&---&0&0\\
+9&8&$9.5$ (one)&1&0\\
+10--12&0&---&0&0\\
+\midrule
+Total&71&15 closing layers&18&3\\
+\bottomrule
+\end{tabular}
+\end{center}
+One earlier type carries both $6.1$ and $6.2$. There are no
+overlaps between different belt numbers.
+
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\prismExample&\cupolaExample&\pyramidExample\\[-2pt]
+\textbf{$1.1$}\enspace 9 vertices&\textbf{$6.1$}\enspace 13 vertices&\textbf{$7.1$}\enspace 14 vertices
+\end{tabular}
+\end{center}
+The drawings show the three new types. Teal denotes a trapezoid $Z$,
+and ochre a $60^\circ/120^\circ$ rhombus. For $1.1$, take a right prism
+over a trapezoid with bases 1 and 2 and legs 1. With the prism height 1,
+attach a regular square pyramid to either square leg panel.
+
+For $6.1$, remove the two endpoints of a hexagon--hexagon edge of a
+unit-edge truncated tetrahedron and take the convex hull of the ten
+remaining vertices. The cut exposes a $2\times1$ rectangle. Attach
+a triangular cupola to one of the remaining hexagons, with one cupola
+square against the rectangle. Adding a regular square pyramid to that
+square gives $7.1$. Three pairs of coplanar triangles become rhombi.
+
+The traversal examined 635 partial surfaces. A reflected run with a
+different edge order examined 932 and reproduced all 71 layer verdicts.
+Four angular maps on belt 4 fail exact positive-length tests.
+All three new types have explicit representatives tiled by unit regular
+polygons. Side lengths were free throughout the enumeration.
+\newpage
+{\small\sffamily\bfseries\color{teal} PASS $Z$}\par
+{\LARGE\sffamily\bfseries\color{ink} The first layers of degree pattern $3443$}\par
+\smallskip
+\begin{minipage}[c]{.23\linewidth}\centering
+\begin{tikzpicture}[scale=.82]
+\coordinate(a)at(0,0);\coordinate(b)at(1.6,0);
+\coordinate(c)at(2.1,-.866);\coordinate(d)at(-.5,-.866);
+\filldraw[draw=teal,fill=teal!8,thick](a)--(b)--(c)--(d)--cycle;
+\foreach \p in {a,d}\filldraw[fill=white,draw=ink](\p)circle(2.2pt);
+\foreach \p in {b,c}\fill[teal](\p)circle(2.5pt);
+\node[above]at(a){$3$};\node[above]at(b){$4$};
+\node[below]at(c){$4$};\node[below]at(d){$3$};
+\node at(.8,-.43){$Z$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.73\linewidth}
+Read $Z=(6,6,3,3)$ from the trivalent end of its short base. Its
+quadrivalent vertices lie at the ends of one leg. Reflection gives the
+reading $4334$. Each assignment below specifies the four edge neighbors
+and the two faces that meet $Z$ only at a quadrivalent corner.
+\end{minipage}
+
+\medskip
+The angular census gives 12 belts. Of 2,151 edge-compatible rings,
+382 match on the leg with trivalent ends, 22 admit strict links at both
+quadrivalent corners, and 12 match on their common leg. The available
+face words are $Z$, $A=(3,6,3,6)$ and $j^j$ for
+$j\in\{3,4,5,6,8,10,12,16,20\}$. The four standard infinite families
+supply no additional $3443$ marking.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular}{@{}r rrr l r@{}}
+\toprule
+&\multicolumn{3}{c}{First layers up to reflection}
+&\multicolumn{2}{c}{Earlier catalogue}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-6}
+Belt&Raw&Outer links&Positive lengths&Witnessed layer IDs&PP types\\
+\midrule
+1&32&12&7&1.3, 1.4, 1.7&3\\
+2&32&12&12&---&0\\
+3&32&9&7&3.3, 3.7&2\\
+4&32&28&28&4.20&1\\
+5&64&6&2&5.1, 5.2&2\\
+6&8&2&2&6.1, 6.2&3\\
+7&32&4&4&7.2, 7.4&3\\
+8&8&1&1&---&0\\
+9&32&8&8&9.5&1\\
+10&4&0&0&---&0\\
+11&4&0&0&---&0\\
+12&16&0&0&---&0\\
+\midrule
+Total&296&82&71&13 layers&15\\
+\bottomrule\end{tabular}
+\end{center}
+
+The outer-link test includes all forced identifications of spoke
+endpoints. For each of its 82 survivors, the length test uses a variable
+for every shared edge and imposes vector closure on every face with
+all lengths strictly positive. Independent calculations on the glued
+seven-face patches reproduce all 82 link survivors and all 71 positive
+systems.
+
+Across the 66,383 earlier catalogue types, 15 have at least one marked
+$3443$ face. They furnish 29 physical markings on 13 layers. Of these
+15 types, two were already present before pattern $3344$ and thirteen
+entered on $3344$. Fifty-eight layers have no witness in that catalogue.
+A witnessed layer can also have further closures.
+
+Belt 8 gives a single unwitnessed layer. In order from the short base,
+its edge neighbors have words $3^3$, $(3,3,6,6)$, $4^4$, $6^6$.
+Both corner-only faces have word $5^5$.
+\newpage
+{\small\sffamily\bfseries\color{teal} PASS $Z$ \quad DEGREE PATTERN $3443$}\par
+{\LARGE\sffamily\bfseries\color{ink} Belt 8 has no closure}\par
+\smallskip
+Let $T=3^3$. The only first layer of belt 8 has a triangle, a second
+$Z$, a rectangle and an equiangular hexagon in edge order around the
+marked $Z$. A pentagon lies at each quadrivalent corner. The obstruction
+uses the corner pentagon $P$ that touches the triangle.
+
+Write $P=(p,a,b,c,d)$ in boundary order, where $p$ is the marked
+vertex and $a$ is the outer tip of the triangle. The hexagon meets
+the triangle at $a$. Let $u$ be the next vertex on the hexagon along
+its exposed edge from $a$. In the table, a letter records the whole
+face attached at the preceding step. A new $Z$ always presents its
+two acute corners to the chosen edge.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Faces added&Tested edge&Known sectors at its ends&Possible next faces\\
+\midrule
+None &$ua$ &$(6)\mid(6,3,5)$ &$T$, $Z$\\
+$T$  &$ub$ &$(6,3)\mid(3,5)$ &None\\
+$Z$  &$bc$ &$(6,5)\mid(5)$ &$T$, $Z$\\
+$ZT$, $ZZ$ &$cd$ &$(3,5)\mid(5,6)$ &None\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here the sector labels are in incident order and retain the folds
+inherited from the preceding patch. At each tested edge at least one
+end already uses $180^\circ$ or more. Positive curvature leaves room
+there for at most two additional sectors. One sector is fixed by the
+spherical distance between the bounding rays. For two sectors one
+intersects the two small circles with the prescribed angular radii
+and checks strict convexity. Each resulting fold and incident label
+must fit the far end of the same edge and belong to a common face word.
+
+For example, after either $ZT$ or $ZZ$, the link at $d$ forces a
+$60^\circ$ corner and fixes the fold along $cd$. The remaining face
+words permit a $60^\circ$ or $120^\circ$ corner at $c$. In the first
+case the remaining boundary rays at $c$ are between $130^\circ$ and
+$131^\circ$ apart, with less than $132^\circ$ available. Any affordable
+single sector or pair spans at most $120^\circ$ in the residual alphabet.
+In the second case the rays are between $71^\circ$ and $72^\circ$
+apart, with less than $72^\circ$ available. Only a single $60^\circ$
+sector fits the budget.
+
+In the $T$ branch the link at $u$ permits labels $3$ and $5$ on $ub$,
+each with a fixed fold. Label $3$ gives two possible angles at $b$.
+For $120^\circ$ the gap lies between $19^\circ$ and $20^\circ$ with room
+for only one $60^\circ$ sector. For $60^\circ$ the gap lies between
+$63^\circ$ and $64^\circ$. Two $60^\circ$ sectors would be the only
+possibility. Their exterior intermediate ray $w$ gives
+$-0.552<\det(r_0,r_1,w)<-0.551$, with $r_0,r_1$ the first two rays
+of the oriented link. Strict convexity requires a positive sign.
+Label $5$ at $u$ forces $108^\circ$ at $b$, leaving a gap between
+$22^\circ$ and $23^\circ$ with room only for one $60^\circ$ sector.
+
+Starting instead on the exposed short base of the neighboring $Z$
+gives a second exhaustion. Its five terminal branches are
+$TTT,TTZ,TZ,ZT,ZZ$ in that attachment order. Both exhaustions use
+only directions and face words, so the obstruction holds for every
+choice of positive lengths.
+\end{document}

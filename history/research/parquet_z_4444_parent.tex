@@ -1,0 +1,188 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amssymb,booktabs,microtype}
+\newcommand{\RR}{\mathbb R}
+\title{A reversible six-face cap at a quadrivalent parquet trapezoid}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+Let \(Z\) be a marked \(60^\circ\) isosceles trapezoid. Suppose both ends of
+its short base \(PQ\) have degree four. Across \(PQ\) lies a rectangle;
+at each end the other two facets are equilateral triangles. Suppose also
+the acute seed vertices are quadrivalent, as in pattern \(4444\).
+This condition holds on seven of the twenty whole first layers witnessed
+by the 35 control marks, including layer 5. The result concerns every
+strict convex realization of a closure satisfying the hypothesis.
+
+\medskip
+\noindent\textbf{Reduction.}
+Delete \(P,Q\), take the convex hull of all remaining vertices, and retain
+the cyclically marked boundary of the deleted cap. Exactly six facets
+are removed. The replacement is one planar hexagon, two isosceles
+trapezoids, or an isosceles trapezoid and two triangles. The fixed metric
+parent and marked rim admit at most one inverse. The new interface is
+auxiliary and may have face angles outside the residual pass.
+Thus this is a reduction to a smaller marked convex polyhedron even when
+the rim is skew.
+
+Write \(U_0,U_1\) for the far ends of the rectangle and \(V_0,V_1\) for
+the acute vertices of \(Z\), using subscript 0 on the \(P\) side.
+The two triangles at each end share a further vertex \(M_i\). The cap
+contains one rectangle, one \(Z\), and four triangles, and its rim in
+cyclic order is
+\[
+ U_0,\ U_1,\ M_1,\ V_1,\ V_0,\ M_0 .
+\]
+The common side \(h\) of the triangles is the leg of \(Z\) and the
+transverse side of the rectangle. With \(s=|PQ|\), the rim side lengths
+in this order are \(s,h,h,s+h,h,h\).
+
+\smallskip
+\noindent\textbf{Why the rim is simple.}
+Normalize \(h=1\). Put \(P=0\) and write \(e=(1,0,0)\) along \(PQ\).
+Choose axes so that
+\[
+ U_0=(0,1,0),\qquad V_0=(-1/2,p,q),\qquad
+ M_0=(k,1/2,m),\qquad q>0 .
+\]
+Then \(p^2+q^2=k^2+m^2=3/4\).
+The equalities \(M_0\cdot U_0=M_0\cdot V_0=1/2\) express the triangle angles.
+The rays occur cyclically as \(e,U_0,M_0,V_0\) at a strict convex vertex.
+The ray \(M_0\) lies strictly inside the two supporting halfspaces along
+\(PQ\), whence \(m>0\), and \(e,M_0\) lie on opposite sides of the plane
+of \(U_0,V_0\). Therefore
+\[
+ (U_0\times V_0)\cdot M_0=qk+m/2<0,\qquad k<0 .
+\]
+The two candidates for \(M_0\) given its unit length and its dot products
+with \(U_0,V_0\) are reflections in that plane. The strict side condition
+chooses one. Consequently the right triple is the reflection of the left
+triple in the perpendicular bisector plane of \(PQ\). The left triple has
+axial coordinates \(0,k,-1/2\); the right triple lies at axial coordinates
+\(s,s-k,s+1/2\). Each triple has three distinct points, so all six are
+distinct. All facets incident to the deleted vertices belong to the cap.
+The six facets form a disk: the four triangles adjoin the two ends of
+the seed/rectangle pair in exactly the order of the displayed rim.
+
+\newpage
+\noindent\textbf{What deletion does to the hull.}
+The two exterior facets at an acute seed vertex share an edge, lie in
+distinct planes, and survive intact. Their vertices alone span \(\RR^3\).
+All exterior facets stay strictly supported. At a vertex off the rim
+the entire original star of incident facets survives, so its normal cone
+already occupies exactly its former solid angle. No new facet can meet
+that vertex. The replacement is thus a disk filling the same six-cycle
+with facets using only the rim vertices.
+
+The triples \((U_i,M_i,V_i)\) project perpendicular to \(e\) to the same
+three points. If these projections are collinear the rim is planar.
+Its edges are original edges of a convex polyhedron. The cutting plane
+cannot support the whole polyhedron, since both sides of the six-cycle
+contain more than one facet. Its planar section is therefore exactly
+the convex rim, and the replacement is a single face. Otherwise the
+convex hull of the six points has the combinatorics of a triangular prism.
+Indeed, over the projected triangle it consists of the intervals between
+the affine interpolations of the three left and the three right axial
+coordinates, with strictly positive length throughout. A new support
+plane on the reduced hull is also a support plane of this prism.
+Its facets give precisely two disks with the prescribed rim. One consists
+of the two lateral trapezoids meeting in \(M_0M_1\); the complementary
+disk consists of the lateral trapezoid on \(U_0U_1,V_0V_1\) and the two
+triangular end faces. The original exterior determines which disk occurs.
+
+\smallskip
+\noindent\textbf{Inverse and boundary conditions.}
+Retain the ordered rim and exterior facets. Require the two directed
+axis edges \(U_0U_1,V_0V_1\) parallel with lengths \(s,s+h\), and all
+four remaining sides of length \(h>0\). Intersect the three radius-\(h\)
+spheres about \(U_0,M_0,V_0\). Their centers are noncollinear because
+\(0<|U_0V_0|<2h\), while the two adjacent sides equal \(h\). In a strict
+opening the two triangular facets have distinct planes, so the two
+sphere solutions are distinct. Require
+\[
+ (P-U_0)\cdot e=0,\qquad Q=P+U_1-U_0 .
+\]
+In the skew case the two solutions differ along a normal to the end
+triangle with nonzero axial component; at most one satisfies the first
+equation. In the planar case the solutions lie on opposite sides of
+the cutting plane; only the exterior side of the filling face can be used.
+For a candidate, insert the six specified polygons and check their plane
+supports strictly against every nonincident vertex, their cyclic angles,
+the shared lengths, and the strict support of the retained facets against
+\(P,Q\). These finite tests are necessary and sufficient: they exhibit
+the boundary sphere with exactly the prescribed maximal convex facets.
+The rectangle, equilateral triangles and \(Z\) are all parquet faces.
+This criterion allows arbitrary positive shared lengths and all folds
+of a designated layer.
+
+\smallskip
+\noindent\textbf{When the replacement is planar.}
+Let \(\delta\) be the interior dihedral along \(PQ\). Its cross-section
+gives \(\cos\delta=2p/\sqrt3\). Collinearity of the projections of
+\(U_0,M_0,V_0\) requires
+\[
+ m=\frac{q}{2(1-p)},\qquad k=p-1+2qm .
+\]
+The projected middle ray lies strictly between the other two rays. Under
+collinearity this puts \(M_0\)'s projection strictly on the segment, hence
+\(1/[2(1-p)]<1\) and \(p<1/2\).
+Substitution into \(k^2+m^2=3/4\) gives
+\((p-1)(2p-1)(4p^2-2p-1)=0\).
+The unique possible value is \(p=(1-\sqrt5)/4\). Conversely,
+for this value \(q=(1+\sqrt5)/4,\ m=-p,\ k=-q\) satisfy the link and
+its strict side condition. The hexagon then has angle word
+\((10,10,5,5,5,5)\) in the displayed rim order. Thus planarity is
+equivalent to
+\[
+ \cos\delta=\frac{1-\sqrt5}{2\sqrt3}.
+\]
+
+\newpage
+\noindent\textbf{A skew whole first layer.}
+To distinguish the planarity criterion from an assumption on the
+combinatorics, take layer 5. Its short-base panel is the rectangle, its
+leg panels are triangles, and its long-base panel is a hexagon. At the
+two obtuse and the two acute corners the additional faces are triangles
+and rectangles, respectively. There is a strictly supported nine-face
+disk of this entire layer with \(p=-1/3\) and \(s=h=1\), so that its rim
+is skew. Coordinates can be constructed without rounding as follows.
+In the above frame let
+\[
+ a=\frac{U_0+V_0}{2(1+p)},\qquad
+ M_0=a-\sqrt{1-|a|^2}\frac{U_0\times V_0}{|U_0\times V_0|}.
+\]
+For the direction \(d\) of the adjacent hexagon edge at \(V_0\), solve
+\(|d|=1\), \(d\cdot e=-1/2\), and \(d\cdot(M_0-V_0)=0\).
+Take the branch giving strict support. Attach a unit rectangle on
+\(V_0M_0\) in direction \(d\), and its mirror at the other end. With
+\(d'\) the reflection of the direction \(d\) perpendicular to \(e\),
+the hexagon sides follow the six directions
+\(e,d',d,-e,-d',-d\), with lengths \(2,1,1,2,1,1\).
+The certificate checks all face angles and strict support for each of the
+nine facets against every vertex, and records their exact coordinates.
+This is a local first-layer witness. The subsequent all-fold census
+for layer 5 shows that only its planar rim extends to a closed PP.
+
+\medskip
+\noindent\textbf{Closed control cases.}
+For the 35 sample markings, the short-base disk just described occurs on
+layers \(2,3,4,5,7,8,9\), on ten marked faces of eight distinct types.
+The recorded realizations of these ten markings, and of 29 more markings
+on 23 previously stored direct maps, have planar caps. In every case exact
+sphere intersection and the strict support test reconstruct the original
+coordinates from the reduced parent.
+
+The two original layer-5 examples admit another cut away from the marked
+seed. In the 19-face example remove a square pyramid of four equilateral
+triangles. In the 20-face example remove a pentagonal pyramid of five.
+Capping the interface by its original square or regular pentagon gives
+the same 16-face PP type, with identifier beginning \texttt{509ddb60}.
+For a regular interface of circumradius \(r\) and side \(a\), the restored
+tip is on the outward normal at height \(\sqrt{a^2-r^2}\) above the center.
+The convexity test on all supporting planes is exact. The prior catalogue
+already contains the 16-face parent carrying the same marked layer.
+The distant pyramids are optional, whereas removing the six-face
+short-base disk applies to every closure of the layer.
+
+\end{document}

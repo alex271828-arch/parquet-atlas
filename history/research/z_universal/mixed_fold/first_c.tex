@@ -1,0 +1,43 @@
+\section*{Which parallelogram at a $C$ endpoint?}
+Let $UJI$ be the triangle at the minimum. If $J$ has type $C$,
+the neighbor on $UJ$ is a parallelogram $U,J,W,L$ by the large-leg
+exclusion. Its other obtuse corner $L$ has type $B,C$ or $H$.
+Here we exclude $C$. The argument includes the possibility of an
+apex at $W$.
+
+\head{Two apices on the parallelogram}
+At both obtuse corners of type $C$, the faces across the two
+sides to $U$ have acute ends and are triangles by the two-apex
+rule for trapezoids. They border pentagons opposite $U$.
+If $W$ is also an apex this holds at all four sides. All four
+folds therefore exceed $x$, since all four base folds are below
+$Y$. The two folds at either obtuse corner vary oppositely and
+$x$ corresponds to $X$. Thus all four are below $X$, impossible
+for $\ell(m)>X$ at $UJ$.
+
+\head{An ordinary opposite corner}
+At $W$ neither side borders a pentagon, hence $W$ is $G$ or $H$.
+Of the two neighbors on $WJ,WL$ one is acute at $W$ and borders
+a pentagon there. Name its side $WJ_0$ and the neighbor $N$.
+Let the $C$ list at $J_0$ be $(a,\ell(a),h_0(a),t(a))$ with
+$a$ the base fold of the triangle on $UJ_0$. In particular $a<Y$.
+The face $N$ has two acute ends and two pentagon flanks,
+at $t(a)$ and $v$ respectively. A long base would force both
+folds at least $Y$, hence $G$ at $W$. Both upper ends would
+be $B,B$ or $H,H$ by the common short base, so $v=t(a)$.
+But $h(v,h_0(a))$ would attain the upper bound of $C$ at $G$.
+Thus $N$ is a triangle and $v=D(t(a))$.
+
+If $a\ge y$, then $t(a)\le Y$, $v\ge Y$ and $h_0(a)\ge x$,
+impossible by $G$ and $H$. Hence $a<y$.
+Now apply the two checks on page 22 of \cite{companion} to
+this side alone. The $H$ condition $h(v,h_0(a))=-1/2$ fails.
+At $G$ the next fold is on the other side to an obtuse $C$, so
+it exceeds $13$. The first test then requires $a<9.95$.
+For $8\le a\le9.95$ the two spokes on the triangle above $a$
+are $\ell(a)$ and a fold in $[k(a),\ell(a)]$. The second test
+forces the other fold at $U$ on this parallelogram below $21.5$,
+whereas it exceeds $x$. This uses the corrected input
+$D(t(a))$ of \texttt{apex\_check.py}, with the supplementary
+bounds in \texttt{a\_check.py}. All auxiliary vertices invoked
+in the comparison are on pentagons or have an obtuse sector.

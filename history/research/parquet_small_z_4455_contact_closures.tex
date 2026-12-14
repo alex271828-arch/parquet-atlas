@@ -1,0 +1,74 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{booktabs,amsmath,amssymb,microtype}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\title{Pass $Z$\\The 53 compulsory rim identifications in pattern $4455$}
+\date{9 December 2026}
+\begin{document}
+\maketitle
+\textbf{Result.} None of the 53 patches extends to a convex parquet polyhedron on
+the current face budget. This exhausts 35 of the 503 open first-layer words.
+The residual census has 468 words in 54 angular belts and 4,321 original fold
+cells. The catalogue contains 6,191 known types, including 1,418 with a
+$4455$ marking.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Rim identification & Words & Patches & Left at depth 8 & Left at depth 22\\
+\midrule
+Unique & 29 & 29 & 3 & 0\\
+Multiple & 6 & 24 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{How the identification fixes an edge direction.}
+In every patch the triangle on the long base has an apex incident with two
+$A$ parallelograms. The three face angles there are $60^\circ,120^\circ,120^\circ$.
+Let $a,b$ be the unit vectors from the apex toward the two base vertices,
+and let $n$ be the triangle's outward unit normal. The third unit edge ray
+$t$ at the apex satisfies
+\[
+ a\cdot b=\tfrac12,\qquad a\cdot t=b\cdot t=-\tfrac12,\qquad
+ t=-\tfrac13(a+b)-\sqrt{\tfrac23}\,n .
+\]
+The first two dot products with $t$ determine its projection into the triangle
+plane. Strict convexity selects its inward normal component. Opposite sides
+of each parallelogram are parallel, so the same direction must occur at both
+acute corners of the marked $Z$. This holds for every choice of positive
+side lengths. With these directions identified, interval bounds on the
+folds and the vertex and face equations along the exposed rim exclude every
+remaining fold cell. The direction formula also agrees with 22 physical
+links in three independently realized catalogue types.
+
+\textbf{What Gram filtering contributed.}
+The initial census admitted 245 angular rim identifications. Positive shared
+lengths excluded 23. Partial Gram excluded 55 of the remaining 222
+(36 forced ray separations, ten three-ray determinants, nine inconsistent
+linear systems). The 53 patches under study had already passed this test.
+Correlating the quadrilateral choices on their exposed rims excluded none.
+
+\textbf{Independent check on the last three patches.}
+Filling their complementary disks gave the following closed angular maps.
+The unmarked counts identify reflections and forget the choice of the marked
+$Z$. Each exclusion column counts unmarked maps.
+\begin{center}
+\small
+\begin{tabular}{llrrrrrr}
+\toprule
+Belt & First layer & Marked & Unmarked & Lengths & Links & Gram$^{*}$ & Planarity\\
+\midrule
+$4455.1$  & \texttt{0000000220} & 0 & 0 & 0 & 0 & 0 & 0\\
+$4455.33$ & \texttt{4000000220} & 9 & 8 & 0 & 7 & 0 & 1\\
+$4455.49$ & \texttt{5000000220} & 14 & 10 & 4 & 1 & 2 & 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent $^{*}$In this table the Gram column counts inconsistent linear Gram equations.
+The four planarity certificates force a fold in a prescribed quadrilateral
+of the unique convex realization of a positive intrinsic metric.
+Checking both orientations of the 2,054 catalogued physical $4455$ markings
+also finds zero occurrences of the 35 words.
+\end{document}

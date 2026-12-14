@@ -1,0 +1,20 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\newtheorem{proposition}{Proposition}
+\newcommand{\dg}{^\circ}
+\title{Two compulsory trapezoids beyond a rectangular adjacent-contact bridge}
+\author{}\date{}
+\begin{document}\maketitle
+Consider a convex parquet polyhedron with forty vertices, six pentagons, and the central-adjacent pentagon contact pattern. Use the notation of \emph{The second trapezoid along an adjacent-contact bridge}. Suppose a trapezoid $Z_1$ meets the two adjacent contact vertices $u,v$ along its long side. Write $a,b$ for the other two vertices. A second trapezoid $Z_2$ has long side $ab$ and short side $ww'$, with $w$ next to $a$. The facet $Y$ across $ww'$ is supposed to be a rectangle, and at least one flank neighboring the $Z_2$ legs $aw,bw'$ is obtuse at the endpoint on $Y$. The preceding bridge proposition proves in this case that \emph{both} flanks are trapezoids, obtuse at $w,w'$, with their long bases on the outer pentagons. In particular the unit direction $d$ of the long base from $a$ is perpendicular to $e$, the unit direction along $uv$. Denote by $r$ the unit direction along $aw$ and by $b_0$ the unit direction along $ua$, so $e\cdot r=e\cdot b_0=1/2$.
+
+Write $a_2,a_3$ for the two vertices after $u,a$, in that order, on the left outer pentagon; define $b_2,b_3$ similarly on the right. Write $y,y'$ for the vertices of $Y$ adjacent to $w,w'$, respectively, across its legs.
+\begin{proposition}The face across $yy'$ is a trapezoid with short base $yy'$ and long base $a_2 b_2$. The face across that long base is a trapezoid with short base $a_2 b_2$ and long base $a_3 b_3$.
+\end{proposition}
+\begin{proof}
+The left flank has corners $a,a_2,y,w$ in that order with angles $60,60,120,120$ degrees. Its sides $aa_2$ and $wy$ have unit direction $d$. The unit direction of $ya_2$ is $d-r$, as follows from $r\cdot d=1/2$ and the marked angles of the flank. Thus $e\cdot(d-r)=-1/2$ and the two remaining bounding rays at $y$ (toward $y'$ and $a_2$) make angle $120\dg$. The known sectors of the flank and rectangle at $y$ contribute $120\dg+90\dg$. A pentagon at $y$ is impossible: adding $108\dg$ leaves just $30\dg$ toward the single-pentagon total $348\dg$ (both pentagon contacts are occupied elsewhere). As the ordinary total is $330\dg$, the remaining spherical link arc from these two bounding rays has length exactly $120\dg$. Its length equals their spherical distance. If it contained an intermediate vertex, the two neighboring faces there would have equal supporting planes, contrary to strict convexity along that edge. There is exactly one additional sector and it is obtuse. Reflection of the directional data gives the same on the right. Therefore the face across $yy'$ has two adjacent $120\dg$ corners. The only such face is a trapezoid across its short base. Since the endpoint sectors are trivalent, its other two vertices must be the existing $a_2,b_2$.
+
+At $a_2$ the left outer pentagon, the flank, and this trapezoid contribute $108\dg+60\dg+60\dg$. The unit direction $h$ toward $a_3$ on the regular pentagon is $h=2\cos(72\dg)d-b_0$, so $e\cdot h=-1/2$. The long base of the new trapezoid has direction $e$. At $a_2$ the two bounding rays of the complementary arc thus make angle $120\dg$, exactly its length $348\dg-108\dg-60\dg-60\dg$. Again there is a single sector. Applying the reflected right-side computation gives the second prescribed trapezoid and its two opposite vertices.
+\end{proof}
+A partial map in this branch already contains the vertices of both promised faces. Even if those faces have not been inserted, they must meet other facets in the empty set, one vertex, or one full edge, and no edge may be used by three facets. Equivalently one may tentatively superimpose their full marked cyclic boundaries (and both forced flanks) when testing extendibility. If a coincident prescribed face is present, its existing marking domain must contain the prescribed marking. The convexity conclusions require maximal facets of the body and therefore apply to the PP enumeration with strict dihedral angles.
+\end{document}

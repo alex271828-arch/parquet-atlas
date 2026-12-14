@@ -1,0 +1,111 @@
+\section*{The remaining ends of a three-rectangle strip}
+
+\noindent\textbf{Terminal-face lemma.}
+In the absence of $E$ at the four remote triangle tips $n$,
+one has $26<\lambda<36.4$. At either end just
+two configurations remain possible.
+\begin{enumerate}
+\item Both terminal vertices have star $4336$, in the order
+rectangle followed by flank triangle. The terminal side is
+the short base of a trapezoid.
+\item Both have star $43333$. The terminal side borders a
+triangle or the long base of a trapezoid.
+\end{enumerate}
+
+\begin{proof}
+Use the notation of the pentagon lemma and put
+$z(a)=b/2-s d_5\cos a$. At $G$, adjoining mixed
+folds $a,r$ have $\min(a,r)<Y$ and
+\[
+       -1/2<J(a,r)<1/2+\min\{z(a),z(r)\}
+\]
+by \emph{Local tools}. On the two pentagons of the middle
+rectangle call the folds from $n,n'$ to the opposite vertex
+$g,g'$. Both are mixed since $E$ is absent. At $n$ the values
+of $g$ in the four-sector cases $C,H,D$ are respectively
+$Q^-_{5363}(\theta),Q^-_{5336}(\theta),Q_{5353}(\theta)$.
+
+We have $\lambda>26$ by the preceding proof, so $\theta<22$.
+It follows that $g,g'>27$ by the transfers and
+$J(22,27)<-1/2$. If $\lambda\ge36.4$ then $\theta<y$,
+where $y=15.752\ldots$ is defined by $J(y,Y)=-1/2$.
+All three transfers exceed $Y$, and at $G$ the lower bound
+on $J$ gives the same result. Here $J$ increases in both
+variables on $[0,Y]^2$. Two mixed folds above $Y$ cannot meet
+at an ordinary pentagon vertex, by the same transfers, the
+trivalent list and the $G$ bound. Thus $\lambda<36.4$.
+
+At $D$ the fold $g$ would exceed $61$. This forces $g'<27$
+at the opposite corner. Indeed the transfers for $5353,5363,5633$
+give this upper bound, and $566$ has both folds $Y$. At $G$ use
+$J(a,r)>1/2+z(r)$ on $[61,94]\times[27,Y]$.
+It suffices to check the four corners since in either variable
+the difference is constant plus a linear combination of sine
+and cosine with positive sine coefficient, with no interior
+minimum here. This eliminates $D$ and hence the terminal
+star $4353$, since the side $en$ would otherwise border a
+pentagon at both ends.
+
+The remaining links $C,H,G$ at $n$ give
+$q\le Q_{5363}(\theta)<42$ and the transfer at $H$ gives
+$q<32$. At $e$ the link $4363$ would give $q>48$.
+Only $4336,4335,43333$ remain. Of these only $4335$ puts a
+pentagon on the terminal side.
+
+\subsection*{A pentagon on the terminal side}
+Suppose $ee'$ is on a pentagon $S$. At both ends the star
+is $4335$, so $q=Q_{4335}(\lambda)$.
+At $\lambda=34.5$ this exceeds $Q_{5363}(\theta)$.
+The former decreases and the latter increases with $\lambda$.
+Thus $34.5<\lambda<36.4$. On the two sides of $S$ flanking
+$ee'$ the fold $a$ opposite $\lambda$ in $4335$ satisfies
+$47<a<49$. All three remaining vertices of $S$ are off
+rectangles. Indeed the plane of $S$ contains a generator and
+supports the projection perpendicular to the generators along
+a line. Any further rectangle vertex there would put its
+entire generator in $S$, giving two parallel pentagon sides.
+
+Follow $S$ from $e$ to its next corner $v$ away from $e'$.
+Write $U$ for the face containing $e,n,v$. It has an acute
+sector at $e$. The star at $v$ cannot be $D$. Otherwise the
+other side of $U$ there would be on a pentagon at fold
+$Q_{5353}(a)<30$. If $U$ is a triangle this puts a second
+pentagon at $n$, already excluded. Otherwise $ev$ is the long
+base of $U$ and the indicated side ends at an obtuse sector
+against a pentagon, requiring fold at least $Y$. This last
+endpoint is off rectangles since its star contains both $5,6$,
+impossible at an ordinary rectangle corner or at a remaining
+terminal star.
+
+At $v$ the trivalent $566,556$ have different mixed folds.
+The next side of $S$ therefore has either a mixed fold less
+than $23$ or a shared fold less than $50$. Use $Q^-_{5363}$
+and $Q^-_{5633}$ for the mixed case, and at $G$ the same
+four-corner test on $[47,49]\times[23,Y]$. For the shared
+case use $Q^-_{5335}$.
+
+At the opposite vertex of $S$ two such small mixed folds
+are impossible since $J(23,23)<-1/2$. Two shared folds
+would require $555$ and fold greater than $63$. Finally
+a shared edge from $E$ cannot end at $556$, since two acute
+sectors span strictly less than $120$. If it ends at $E$
+it repeats the mixed fold $a$ by uniqueness, contrary to the
+bound $23$. This eliminates $S$.
+
+\subsection*{Matching the two ends of a terminal edge}
+For $43333$ write $\rho$ for the fold on the terminal edge.
+In the notation $v_0,\ldots,v_4$ of the strip lemma,
+\[
+ v_2\cdot v_4=-s(\cos\lambda+\cos\rho)/2
+       +s^2\sin\lambda\sin\rho<1/2-x .
+\]
+Indeed $v_0+v_3-v_4$ is a positive multiple of the inward
+angle bisector at $v_4$ in its tangent plane, so its product
+with $v_2$ is positive. For $4336$ split the last sector
+into two acute ones. Then $v_0+v_3=v_4$ and equality holds
+at $\rho_0=Q^-_{4336}(\lambda)$. As a function of $\rho$
+the displayed expression has no interior minimum and is
+positive at $180$. Thus $\rho<\rho_0$ for $43333$. The two
+stars cannot share a terminal edge. This proves the alternatives.
+The interval checks are in \texttt{ends.py}.
+\end{proof}

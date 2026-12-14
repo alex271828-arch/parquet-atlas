@@ -1,0 +1,135 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amssymb,mathtools}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\title{Opening the pentagon opposite a Q25 face}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+A letter $j$ represents the interior angle $\pi-2\pi/j$. The residual
+catalogue consists of the equiangular words $j^j$ for
+$j=3,4,5,6,8,10,12,16,20$ and of
+\[
+ Z=(3,3,6,6),\qquad A=(3,6,3,6),\qquad B=(3,6,6,6,6).
+\]
+All faces are maximal facets of a convex three-dimensional polyhedron.
+In the Q25 first layer, let $P$ be the equiangular pentagon opposite
+the acute corner of the marked $B$. The two sides there have
+rectangular neighbors. We test the following inverse to a collapse
+in the known dodecahedral family. Retain the facet planes' directions
+and all positive incidences away from the five corners of $P$. At each
+corner insert one positive edge on $P$, between its two former edge
+neighbors, using existing facets. Require the resulting $P$ to be an
+equiangular decagon and every resulting word to belong to the residual
+catalogue. A support displacement can change the positions of several
+planes at once.
+
+\begin{lemma}\label{l:split}
+At a quadrivalent corner of $P$ let $p,q$ be the unit rays on $P$.
+Let $u,v$ be the two unit rays away from $P$, with $p,u$ in one
+side facet and $v,q$ in the other. Write $M$ for the facet containing
+$u,v$. A support displacement that opens this corner as specified
+requires
+\[
+                 \angle(u,v)=60^\circ,\qquad v-u\parallel q-p.
+\]
+Conversely under these conditions an arbitrarily small parallel inward
+cut of $P$ opens the corner in the required manner. The side sectors
+$\angle(p,u),\angle(q,v)$ and the two interior dihedral angles against
+$P$ agree.
+\end{lemma}
+\begin{proof}
+The new edge must be shared by $P$ and $M$. The latter meets $P$ at
+just this vertex: the intersection of two distinct facets of a convex
+polyhedron is a face of each. Thus only one corner of $M$ changes. If
+a planar corner of angle $\beta$ is cut into two corners of angles
+$\gamma,\gamma'$, then $\gamma+\gamma'=\pi+\beta$ by the angle sum.
+In the indicated catalogue the only possible such replacement in a
+single facet is $3\mapsto(6,6)$. Indeed a surviving letter outside
+$\{3,6\}$ forces the same constant word, which cannot increase its
+side count. A surviving letter in $\{3,6\}$ forces both new letters
+into that set, and the angle sum forces $60^\circ\mapsto
+(120^\circ,120^\circ)$.
+
+The unique direction inside the $M$ plane giving the two equal angles
+is parallel to $v-u$. The former boundary lines of $M$ remain parallel
+to $u,v$ under every support displacement, so this direction depends
+only on the four planes. By the same argument the two required
+$144^\circ$ angles in $P$ force the new side to be parallel to $q-p$.
+Equality of these lines is necessary. In this case reflection in the
+plane through the vertex perpendicular to $q-p$ exchanges $p,q$ and
+$u,v$: both pairs consist of unit vectors with difference perpendicular
+to the plane. The plane of reflection contains the inward normal of
+$P$. The side sectors and dihedrals therefore agree. The inward section
+is invariant locally under this reflection. Its two positive exterior
+turns at this corner are equal and add to $72^\circ$. In $M$ the cut
+clips the $60^\circ$ corner at equal distances on its rays, giving the
+two $120^\circ$ corners. All four possible old face words of $M$ allow
+this replacement: $3^3$ gives $Z$, either $Z$ or $A$ gives $B$, and
+$B$ gives $6^6$.
+\end{proof}
+
+\begin{theorem}\label{t:five}
+A realized Q25 ring admits the specified simultaneous opening if and
+only if every side neighbor of $P$ is a rectangle, all five interior
+dihedrals along $P$ are equal, and each corner has cyclic sectors
+$(5,4,3,4)$. In this case the inward cut of $P$ alone realizes the
+opening for every representative with these folds. This conclusion is
+independent of the five side lengths of $P$, the aspect ratios of the
+rectangles, and the exterior.
+\end{theorem}
+\begin{proof}
+Start at a side of $P$ known to carry a rectangle. A corner of this
+side has degree at most four since $108^\circ+90^\circ+3(60^\circ)>
+360^\circ$. A trivalent vertex persists under sufficiently small
+displacements of its three independent supporting planes. Every other
+facet inequality is strict there, so no positive new side can emerge.
+The corner must consequently have degree four. Lemma~\ref{l:split}
+forces a $3$ opposite $P$ and puts a $4$ on the next side, with equal
+dihedral along that side. Only a rectangle in the catalogue has a $4$.
+Induction around $P$ proves necessity.
+
+Conversely at a $(5,4,3,4)$ corner the unit spokes are perpendicular
+to the respective sides of $P$. With equal prescribed inclinations
+to $P$ they are exchanged by reflection in its vertical angle-bisector
+plane. Here the direction into each side facet and into the solid
+specifies the choice of inclined ray. The lemma applies. Use the same
+inward cut for all five vertices. Explicitly, let $h$ be the minimum
+height above the $P$ plane among original vertices outside $P$.
+For $0<t<h$, the new face at height $t$ meets exactly the ten edges
+leaving $P$, each in its relative interior. Every outside vertex
+persists. The translates of the five old side lines retain positive
+edges for sufficiently small $t$. Thus the new face is a strictly
+convex decagon with angle $144^\circ$ at every vertex. Each side
+rectangle stays a rectangle and the five opposite facets change as in
+the lemma. Every other facet retains its word. This supplies an actual
+three-dimensional convex polyhedron simultaneously realizing the
+claimed split. The $60^\circ,120^\circ$ faces are parquet: clipping
+disjoint small equilateral triangles at their acute corners leaves an
+equiangular hexagon or, when the old face itself is equiangular, a
+single tile suffices.
+\end{proof}
+
+One can recover the complete decagon lengths without knowing the
+exterior. If the sides of $P$ have lengths $a_i$, the new decagon has
+successive lengths
+\[
+ a_1,L,a_2,L,a_3,L,a_4,L,a_5,L,\qquad
+ L=t\sqrt{\frac{5+\sqrt5}{2}} .
+\]
+Indeed the two ends of each old side advance by the same vector in
+its rectangle. Put $s=n\cdot u=n\cdot v>0$, where $n$ is the inward
+unit normal to $P$. The horizontal components of $u,v$ point along
+the corresponding planar edge normals with the same sign and meet
+at $72^\circ$. Hence
+$1/2=s^2+(1-s^2)\cos72^\circ$, giving $s^2=(5-\sqrt5)/10$.
+At height $t$ the new edge vector is $t(v-u)/s$ up to sign, and
+$\lVert v-u\rVert=1$.
+
+This establishes the first geometric step of an inverse construction.
+Identifying an inverse bevel and recovering a marked trivalent
+decagonal-belt parent requires a further argument.
+\end{document}

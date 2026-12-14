@@ -1,0 +1,137 @@
+\documentclass[12pt]{amsart}
+\usepackage[letterpaper,margin=.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,tikz}
+\usepackage{microtype}
+\definecolor{ink}{HTML}{193440}
+\definecolor{teal}{HTML}{00645F}
+\definecolor{pale}{HTML}{DCEDEA}
+\definecolor{sand}{HTML}{F6E9CD}
+\color{ink}
+\pagestyle{plain}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\parthead}[1]{\par\medskip{\sffamily\bfseries\large\color{teal}#1}\par\smallskip}
+\newcommand{\head}[2]{{\sffamily\small\bfseries\color{teal}PASS B\enspace /\enspace CONTACT GRAPH 2.01\hfill #1}\par
+{\sffamily\bfseries\fontsize{21}{25}\selectfont #2}\par\smallskip}
+\begin{document}
+\head{1 of 2}{Where the single contact comes from}
+In the contracted map exactly two equiangular pentagons meet at an ordinary
+opening site. Its cyclic star is $(3,5,3,5)$, with angle labels
+$k$ standing for $\pi-2\pi/k$. Other pentagons may occur away from this site.
+We count unmarked angle-labelled maps up to reflection. Each core has two
+positions, with the contact contracted or opened. We count a position in pass B
+when it gives a polyhedron containing a face $B=(3,6,6,6,6)$.
+
+\parthead{One inverse operation on every core}
+Mark each $5^5$ face with five distinct neighbors for which the remaining
+sectors at each corner, in cyclic order starting just after its pentagonal
+sector, are $(6,6)$ or $(3,k,3)$ with $k\in\{3,4,5\}$. Restore all these faces
+to tips. Each restored tip carries five $60^\circ$ sectors. This gives a
+canonical parent for every one of the 511 cores and 291 different parents
+in all. A parent is an angle-labelled map and may be used as a formal
+intermediate in the construction.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}\toprule
+Origin of the contact in the forward direction & Cores & Pass-B types\\\midrule
+Two newly cut tips meet &349&628\\
+One cut reaches an old pentagon &105&166\\
+Both pentagons already meet in the parent &57&99\\\midrule
+Total &511&893\\\bottomrule
+\end{tabular}
+\end{center}
+
+\parthead{Reversing the operation}
+On each of the 291 parents, choose a subset of the fivefold $60^\circ$ tips.
+Clip the chosen tips to pentagons. At adjacent chosen tips the cuts meet on
+the joining edge. If a ray from a chosen tip reaches a trivalent $(k,6,6)$
+corner along the edge between the two $120^\circ$ sectors, take the cut up to
+that corner. Retain maps with exactly one ordinary contact.
+
+This produces 974 candidate maps. Testing both positions gives 971 candidates
+with a $B$ in at least one position. Agreement of dihedrals fixed at trivalent
+ends and transport of face frames around cycles leaves 873. Compatibility of
+the spherical vertex links leaves 800. Requiring strictly positive, shared
+edge lengths closing every face leaves exactly 511. The 511 canonical maps
+and their opening counts agree with the census. Realization of the surviving
+types is supplied by that census.
+
+Of the 511 cores, 382 contribute in both positions, 116 only in the opened
+position and 13 only in the contracted position. Thus the 893 types are
+$2\cdot382+116+13$.
+
+\newpage
+\head{2 of 2}{The same pieces in different cores}
+\parthead{Forty lower disks with a decagonal boundary}
+Take the 40 single-contact cores whose decagonal face has no outer ring of
+alternating rectangles and trapezoids of type $(3,3,6,6)$. Remove the decagonal
+face, retaining its boundary. Each resulting disk contains the contact.
+Matching these disks in the 511 cores and reading the complement gives the
+following disjoint rows. Each of the 190 matched cores determines one lower
+disk type and one cap type.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+ & \multicolumn{3}{c}{Cuts at the contact} & & \\
+\cmidrule(lr){2-4}
+Upper piece &0&1&2& Cores & Pass-B types\\\midrule
+Flat decagonal face&9&18&13&40&75\\
+Cut pentagonal cupola&9&18&53&80&150\\
+Whole pentagonal cupola&9&17&33&59&109\\
+Five further caps&11&0&0&11&20\\
+Pyramid and frustum family&0&19&172&191&329\\
+Remaining cores&19&33&78&130&210\\\midrule
+Total&57&105&349&511&893\\\bottomrule
+\end{tabular}
+\end{center}
+
+The 40 flat bases come from 23 restored maps, 14 shared with the
+empty-contact decagon family. Either alignment of a cut cupola works on each
+of the 40. For a whole cupola, positive shared lengths in a $B$-bearing
+position select both alignments on 21 bases, one on 17, and neither on two.
+The five further caps occur on $3,2,2,2,2$ cores.
+
+In the pyramid and frustum family, 62 starting cores give 129 further cores.
+Attach a four- or five-sided pyramid or its frustum to a compatible face,
+repeating wherever the new map permits. There are 106 new cores one attachment
+from a starting map and 23 whose shortest construction uses two. Require one
+contact and a $B$-bearing
+position with compatible spherical links and positive shared lengths. These
+191 cores are disjoint from all 190 decagonal-disk cases.
+
+\parthead{A seven-face starting map with 73 descendants}
+\begin{minipage}[c]{.30\linewidth}\centering
+\begin{tikzpicture}[scale=.84,line join=round]
+\foreach \a/\i/\j in {90/0/8,-30/1/11,-150/3/15}{
+ \coordinate (p\i) at (\a:2.24);
+ \coordinate (p\j) at (\a:1.14);}
+\foreach \a/\i in {30/13,-90/17,150/21}{\coordinate (p\i) at (\a:.66);}
+\coordinate (q) at (0,0);
+\draw[fill=sand] (p0)--(p1)--(p3)--cycle;
+\foreach \i/\j/\k in {13/8/21,17/11/13,21/15/17}{
+ \draw[fill=pale] (p\i)--(p\j)--(p\k)--(q)--cycle;}
+\foreach \i/\j in {0/8,1/11,3/15}{\draw (p\i)--(p\j);}
+\foreach \a in {30,-90,150}{\node at (\a:.93) {\scriptsize $5^5$};}
+\foreach \a in {90,-30,-150}{\node at (\a:.54) {\scriptsize $A$};}
+\fill[teal] (q) circle (1.8pt);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.66\linewidth}
+The exterior face in the diagram is a triangle. Each pale face has word
+$A=(3,6,3,6)$. The diagram records incidence and angle labels. The common
+acute tip of the three $A$ faces is marked.
+
+One construction clips the marked tip until the cut reaches all three
+neighboring vertices, attaches a pentagonal pyramid to a pentagon, then
+clips two fivefold tips until the cuts meet on their joining edge.
+Trying all admissible placements yields one core for this sequence.
+Opening its contact gives its sole pass-B type.
+\end{minipage}
+
+For this starting map, 33 permitted operation sequences generate 73 distinct
+cores and 125 pass-B types. Across the entire family, 144 starting maps and
+225 distinct sequences (350 starting-map/sequence pairs) generate all 511.
+Positions are chosen freely and the geometric tests select the survivors.
+The starting maps and permitted sequences were extracted from the census.
+\end{document}

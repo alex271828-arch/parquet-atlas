@@ -1,0 +1,169 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,left=.94in,right=.94in,top=.78in,bottom=.81in]{geometry}
+\usepackage{amssymb,booktabs,xcolor,microtype,graphicx}
+\definecolor{ink}{HTML}{1B3542}\definecolor{teal}{HTML}{006C65}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.5pt}
+\newcommand{\topic}[1]{{\small\sffamily\bfseries\color{teal} PASS 16\quad AFTER PASS 20}\par
+{\Large\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\subhead}[1]{\par\smallskip{\sffamily\bfseries\color{ink}#1}\par}
+\begin{document}
+\topic{Six angular belts and two nonfamily types}
+Mark an equiangular 16-gon \(C_{16}\). Write \(C_j=j^j\),
+and denote the angle \(\pi-2\pi/j\) by label \(j\). The available
+constant words have labels \(3,4,5,6,8,10,12,16\); the mixed words
+are \(Z=(3,3,6,6)\) and \(A=(3,6,3,6)\). The census is up to
+rotation and reflection at the marked face and allows every parquet
+representative of that angle word. Faces are maximal facets and
+vertices have positive defect.
+
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}\toprule
+Exterior sectors at each corner & Along successive seed edges & Outcome in a closed PP\\\midrule
+\((3,5)\) & alternating \(3,5\) & impossible\\
+\((3,8)\) & alternating \(3,8\) & impossible\\
+\((4,5)\) & alternating \(4,5\) & impossible\\
+\((4,4)\) & rectangles & prism only\\
+\((3,3,3)\) & all base corners \(60^\circ\)& antiprism only\\
+\((3,6)\) & alternating \(3,6\) & clipped families and two other types\\
+\bottomrule\end{tabular}
+\end{center}
+The two types outside the four standard families share a collar of eight
+equilateral triangles alternating with eight \(Z\)-trapezoids. Its
+octagonal opening takes either a square cupola or the part of a square
+cupola below a horizontal cut through its side faces. Cutting the
+octagonal antiprism of the gyroelongated square cupola \(J_{23}\)
+at mid-height gives a representative of the first type; cutting the
+cupola as well gives the second.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrl@{}}\toprule
+Upper cap & Vertices & Edges & Facets & Facet inventory\\\midrule
+Square cupola & 28 & 52 & 26 & \(C_{16},\ 12C_3,\ 5C_4,\ 8Z\)\\
+Cut square cupola & 32 & 56 & 26 & \(C_{16},\ C_8,\ 8C_3,\ 4C_4,\ 12Z\)\\
+\bottomrule\end{tabular}
+\end{center}
+\begin{center}
+\includegraphics[width=.96\linewidth]{../output/parquet-c16-examples.pdf}
+\end{center}
+\newpage
+\topic{The exact rim test}
+At a corner of the seed, let \(S\) be the sum of the other sectors.
+Positivity of defect and the strict spherical polygon inequality give
+\(157.5^\circ<S<202.5^\circ\). Each available sector is at least
+\(60^\circ\). The only unordered fans are precisely the six in the
+table; there are ten oriented readings.
+Two consecutive fans must have respective end labels belonging to
+one basal edge of an allowed face. Besides the equal pairs, the only
+possibility is \(3,6\) or \(6,3\).
+
+Write \(\alpha_j=\pi-2\pi/j,\ c_j=\cos\alpha_j,\ s_j=\sin\alpha_j\).
+For a trivalent fan the interior fold cosine on an edge between
+sectors \(k,a\), opposite \(b\), is
+\[
+ d(k,a;b)=(c_b-c_k c_a)/(s_k s_a).
+\]
+Match the cosines from both ends of every edge. For the \((3,3,3)\)
+fan use the open interval of the quadrivalent link, as on page 4.
+The exact transition from each oriented fan is uniquely its reversal.
+At \((3,3,3)\) the link transfers the initial fold by an involution,
+which returns it after 16 steps. The endpoint-compatible transition
+graph has \(763{,}138{,}996\) oriented cycles with fixed start, or
+\(23{,}868{,}008\) up to the dihedral group. After fold matching these
+counts are ten and six, respectively. The orbit count uses closed-walk
+traces for rotations and reversed fan readings for reflections.
+
+\subhead{Trivalent belts excluded at the next vertices}
+For \((3,5)\), the panel with two basal \(3\)'s is a triangle or \(Z\).
+At the triangle apex its two pentagon neighbors and the triangle
+occupy \(276^\circ\). Their outgoing rays have gap \(\gamma\) with
+\(\sin(\gamma/2)=c_5-c_{16}>1/2\), whereas only \(60^\circ\) could be added.
+At a \(Z\)-slant the gap has cosine \(c_{16}-c_5<-1/2\). Its
+complementary sector sum must be at least the gap and strictly below
+\(132^\circ\); there is no allowed sum between \(120^\circ\) and
+\(132^\circ\). The same estimates rule out a further \((3,5)\) cap
+on a planar \(C_{16}\) section.
+
+For \((3,8)\), the triangle apex has two octagonal angles. Its forced
+trivalent spoke would have opposite labels \(8\) and \(16\) on the same
+edge. A \(Z\)-slant leaves a gap of cosine \(c_{16}-c_8<0\), though
+only a single sector at most \(90^\circ\) could fill it.
+
+For \((4,5)\), follow the spoke between the rectangle and pentagon.
+At the far end their other rays span \(157.5^\circ\), with less than
+\(162^\circ\) available. Only a single \(16\)-sector can fill that gap.
+Following the next edge of the pentagon, the same fold determines a
+rectangle again. Its five edges would alternate between rectangles and
+16-gons, which is impossible.
+
+For \((4,4)\) the rectangles form a right prism collar. A continuing
+disk above its translated rim would require multiple sectors with sum
+strictly between \(157.5^\circ\) and \(180^\circ\) at each corner;
+this forces the excluded pair \((3,5)\). A single planar face closes
+the prism.
+\newpage
+\topic{The \((3,6)\) collar and its strict seam}
+The alternating edge-fold cosines are \(\pm\tan(\pi/16)/\sqrt3\). Denote
+by \(P\) a panel with basal \(3,3\) and by \(R\) a panel with \(6,6\).
+Every \(P\) is a triangle or \(Z\). We claim that every \(R\) is \(Z\).
+If \(P=Z\) and the adjoining \(R\) still has a \(6\) at the far end
+of the slant, the gap cosine \(c_{16}+1/2\) places it strictly between
+\(108^\circ\) and \(120^\circ\), with remaining sum below \(120^\circ\).
+At a triangular \(P\) apex, two adjoining \(6\)'s would force a
+trivalent spoke with opposite labels \(6\) and \(16\).
+A mixed pair \(3,6\) gives squared gap chord
+\[
+ 2<3/4+(1/2+2c_{16})^2<2-2c_5 .
+\]
+The distance is obtained by resolving the outgoing rays in the
+triangle plane as in the large-face proof \cite[\S2]{gj}.
+The gap is strictly between \(90^\circ\) and \(108^\circ\) and only
+one sector could fill it. Hence each \(R\) has consecutive corners
+\(3,6,6,3\), forcing \(Z\).
+
+The upper edges of the \(R\)'s are horizontal and connected by the
+apices or upper edges of the \(P\)'s. They form a convex planar
+section with angles \(135^\circ\) at triangle apices and
+\(157.5^\circ\) at trapezoid ends. If the section is itself a
+facet, it is equiangular and gives a singly or doubly clipped
+antiprism. Otherwise the angles of a continuing disk must sum to
+more than the section angle and less than \(180^\circ\).
+At \(135^\circ\) the pairs are \((3,4),(3,5)\); at \(157.5^\circ\)
+only \((3,5)\) fits. The shared edge cannot join distinct section
+angles: label \(4\) is unavailable at the larger angle; on \(5\)
+the folds \(d(8,5;3),d(16,5;3)\) differ; and on \(3\) one has
+\[
+ d(8,3;5)<d(16,3;5)<d(8,3;4).
+\]
+The uniform \(157.5^\circ\) cap was excluded on page 2. The only
+continuing section is therefore the octagon. Fold matching forces
+the same pair at all eight vertices.
+
+\subhead{A locally admissible cap can give a concave union}
+Close the cap temporarily by the section face. The collar's dihedral
+cosine there is \(-H\), where \(H=d(16,6;3)=\tan(\pi/16)/\sqrt3\).
+The two dihedrals across a glued edge must sum to less than \(\pi\).
+Thus its cap cosine must exceed \(H\). Both \(d(8,3;4)\) and \(d(8,4;3)\)
+do. On each of the four \(3\)-edges of the \((3,5)\) cap,
+\[
+ d(8,3;5)=\frac{1+\sqrt2-\sqrt5}{\sqrt6}<H .
+\]
+This excludes that cap independently of every edge length.
+
+For \((3,4)\), four rectangles alternate with four \(T\) or \(Z\)
+panels. Their next rim is horizontal. At a \(T\) apex the lower
+sectors occupy \(240^\circ\); a continuing disk needs at least two
+sectors and would exhaust the defect. At a \(Z\) end a continuation
+needs a sum strictly between \(135^\circ\) and \(150^\circ\), which is
+unavailable. A single closing face has angles \(90^\circ\) at \(T\)
+apices and \(135^\circ\) at \(Z\) ends. No permitted mixed word has
+those angles. Thus the panels are all \(T\) or all \(Z\). A direct
+two-order search of the six binary bracelets and strict support
+checks on both reconstructed polyhedra independently confirm the result.
+\newpage
+\topic{The continuous quadrivalent ring}
+\input{parquet_c16_quad.tex}
+\begin{thebibliography}{1}
+\bibitem{gj} Project note, \emph{Divisibility by four for large equiangular
+facets in the residual parquet classification}, \S\S1--3.
+\end{thebibliography}
+\end{document}

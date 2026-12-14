@@ -1,0 +1,84 @@
+{
+  "equality": true,
+  "strip": true,
+  "symmetry": true,
+  "collars": 4862,
+  "groups": {
+    "prefix": {
+      "minimum_d": 0,
+      "roots": 4436,
+      "nodes": 989073,
+      "closed": 6301,
+      "table_sha256": "141b0b8fd1c6678dc1ed518887c1ffc5bfa60114cd483d6a27c98f619592ad6f",
+      "workers": 6,
+      "wall_seconds": 23.1045
+    },
+    "R-first": {
+      "minimum_d": 0,
+      "roots": 7,
+      "nodes": 6996064,
+      "closed": 2320,
+      "table_sha256": "e0d66aca788ad19cc2dc2047092b030a72edbda3171886c7f6ef7ceaf9edabf3",
+      "workers": 32,
+      "wall_seconds": 155.412
+    },
+    "R-middle": {
+      "minimum_d": 0,
+      "roots": 12,
+      "nodes": 1708575,
+      "closed": 40,
+      "table_sha256": "e0d66aca788ad19cc2dc2047092b030a72edbda3171886c7f6ef7ceaf9edabf3",
+      "workers": 7,
+      "wall_seconds": 54.0655
+    },
+    "R-noZ": {
+      "minimum_d": 0,
+      "roots": 1,
+      "nodes": 283515,
+      "closed": 867,
+      "table_sha256": "fc51229285d14fccb8279b775b1f9df4e51d919e28d3eec1db910446a8dc94f4",
+      "workers": 3,
+      "wall_seconds": 191.437
+    },
+    "R-high": {
+      "minimum_d": 4,
+      "roots": 1,
+      "nodes": 43217579,
+      "closed": 5492,
+      "table_sha256": "3b09c76e8dca860c4ea90e8e173cfa586301cc2c835b4815e1bbc5c5542b0ab3",
+      "workers": 32,
+      "wall_seconds": 846.116
+    },
+    "Z": {
+      "minimum_d": 0,
+      "roots": 8,
+      "nodes": 195349,
+      "closed": 9,
+      "table_sha256": "cabc848db2cf5b26052de9ff4dbdece95a9d8e5bb092893e955f8a36c925f682",
+      "workers": 5,
+      "wall_seconds": 9.9202
+    },
+    "A": {
+      "minimum_d": 0,
+      "roots": 6,
+      "nodes": 89965,
+      "closed": 6512,
+      "table_sha256": "745f1272c46909d2049461afa432d141944c54732af64aab2ecb8597026d9822",
+      "workers": 6,
+      "wall_seconds": 3.71107
+    },
+    "PT": {
+      "minimum_d": 0,
+      "roots": 33,
+      "nodes": 72724,
+      "closed": 82,
+      "table_sha256": "32ab11a85ca57ea56beb4c288ca037cdd6e1afea91fe9ce7360d2ba4ba37484c",
+      "workers": 6,
+      "wall_seconds": 3.86763
+    }
+  },
+  "nodes": 53552844,
+  "rooted": 21623,
+  "unrooted": 8814,
+  "open_roots": 0
+}

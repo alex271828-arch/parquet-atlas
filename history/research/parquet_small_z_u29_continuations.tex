@@ -1,0 +1,128 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[margin=.85in]{geometry}
+\usepackage{booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\C}{\mathrm C}
+\begin{document}
+\title{The five-face disk common to eleven belts of pattern \(3355\)}
+\maketitle
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\noindent
+The reduced face budget is \(\C_3,\C_4,\C_5,A,Z\), with
+\(\C_n=n^n\), \(A=(3,6,3,6)\) and \(Z=(6,6,3,3)\).
+The disk consists of a pentagon \(P\), two faces of type \(Z\) and two
+of type \(A\). Its seven internal dihedral angles are determined at
+trivalent endpoints. It occurs in two placements on each of belts
+\(3355.31\) through \(3355.41\). In the residual search the pentagon
+must carry \(U29\). \emph{Neither orientation of this disk has a
+strictly convex continuation with that pentagon marking.}
+
+\section*{The common obstruction}
+The two adjacent degree-five vertices of \(P\) share an edge. The other
+three vertices are trivalent. Their folds fix the four neighbouring
+panels in the disk. For either placement, the variable panel over the
+shared edge and the four wedges at its endpoints give \(2\cdot4^4=512\)
+indexed whole-face assignments. Matching all visible \(Z\) markings
+leaves 70. Necessary conditions for positive shared side lengths leave
+60. The tests on the exposed rays leave two collars. In both, all four
+wedges are equilateral triangles. The variable panel is either an
+equilateral triangle or a \(Z\) meeting \(P\) along its long base.
+The supporting planes here depend on the face angles and on one free
+fold. The lengths of the sides of \(P,A,Z\) are free subject to closure
+and shared-edge conditions.
+
+Number the disk rim cyclically \((2,3,9,11,5,6,8)\), with \(5,6\)
+the adjacent degree-five vertices of \(P\) and \(11,8\) the exposed
+\(120^\circ\) corners of the two \(A\)'s. Matching the exterior sectors
+at these seven vertices gives 619 angular signatures. For a choice of
+the remaining pentagon fold, the spherical links determine a return
+equation at vertex 3. An outward-rounded calculation starting with all
+619 signatures leaves five. At each, the three exterior sectors at both
+\(A\) tips have labels \((3,5,3)\). The two tips therefore send the
+same fold cosine \(h\) to the two ends of the chain \(2,3,9\).
+The surviving intervals satisfy \(\lvert h-h_0\rvert<1/100\), where
+\(h_0=-\sqrt{5}/3\).
+
+\begin{center}
+\begin{tabular}{@{}lcl@{}}\toprule
+Exterior triples at \(2,3,9\) & Vanishing order at \(h_0\) &
+Sign of return residual for \(h>h_0\)\\\midrule
+\(333,333,333\) & 1 & negative\\
+\(333,343,343\) or its reflection & 1 & negative\\
+\(333,433,334\) or its reflection & 3 & positive\\
+\bottomrule
+\end{tabular}
+\end{center}
+The sign reverses for \(h<h_0\) in each row. The certificate uses exact
+algebraic Taylor coefficients and an interval enclosure of the
+remainder on each side. Thus only \(h=h_0\) can satisfy the return
+equation. Propagating that value back across the \(A\) tip gives
+\(p=-(5+4\sqrt5)/15\); at the pentagon it gives
+\(q=-\sqrt{(65+2\sqrt5)/75}\).
+The two rays bracketing the remaining pair of triangular sectors have
+dot product exactly \(-1/2\). They are \(120^\circ\) apart on the unit
+sphere. A path of two \(60^\circ\) arcs between them must follow their
+unique short great-circle arc. The two triangles are consequently
+coplanar along their common edge. A genuine degree-five corner requires
+a strict fold there.
+
+\newpage
+\section*{Which marked continuations do close?}
+In the catalogue of 6,169 unmarked types, the disk in one of the eleven
+specified belt markings occurs in 547 distinct types, all on \(3355.31\).
+Reading the pentagon on each occurrence gives the following counts.
+\begin{center}
+\begin{tabular}{@{}lr@{}}\toprule
+Pentagon belt at the marked disk & Distinct unmarked PP types\\\midrule
+\(T38\) & 3\\
+\(T57\) & 164\\
+\(T72\) & 3\\
+\(T98\) & 277\\
+\(T105\) & 126\\
+\(U29\) & 0\\\midrule
+Union up to reflection & 547\\\bottomrule
+\end{tabular}
+\end{center}
+Exactly 26 types admit both a \(T57\) and a \(T105\) marking. These are
+the only intersections. Requiring the particular marked word also to
+belong to the residual list gives 496 previously catalogued types.
+The conclusion about \(U29\) holds for every parquet representative
+of the indicated face types.
+
+\section*{Reconciliation}
+The exhausted disk accounts for 22 rooted placements and 488 distinct
+rooted words. Comparison with the seven other disk classes found no
+overlap in these words. After deleting them, compatibility at neighbouring
+\(Z\) faces removes another 106 words of pattern \(3355\).
+This leaves 785 of its original 1,379 words on 30 belts. The eleven
+belts considered here still have 211 words in total, all on the
+four-face disk where the open pentagon markings are \(U8,U22,U41\).
+Over the entire reduced pass, 4,365 rooted words remain on 239 belts.
+The catalogue stays at 6,169 distinct PP types.
+
+\section*{Verification}
+The direct calculation starts with every angular signature, subdivides
+the single free pentagon fold, and finishes with 51 signature--interval
+pairs in 25 closed intervals of width \(\pi/2^{24}\).
+A second calculation propagates actual unit spokes around the outside of
+the pentagon collar. Put \(u=\sqrt{1+2g}\), where \(g\) is the dot
+product of the two rays bracketing a pair of triangular wedges.
+The remaining boxes satisfy \(u\leq 18/2^{24}\).
+On \(0<u\leq 2^{-19}\), a one-sided Taylor test excludes all 71 incident
+sector choices for the triangle panel and all 79 for the long-base
+\(Z\) panel. At \(u=0\) the same coplanarity follows directly.
+
+\medskip
+\noindent The replay commands and certificates are in the project files
+below. The last two files index the marked bodies and the updated frontier.
+\begin{flushleft}\small\ttfamily
+parquet\_small\_z\_u29\_exteriors\_puncture.py\\
+parquet-small-z-u29-exteriors-puncture-direct.json.gz\\
+parquet-small-z-u29-pentagon-tips-puncture-2-19.json.gz\\
+parquet-small-z-u29-witnesses.json.gz\\
+parquet-small-z-u29-reconciled.json.gz
+\end{flushleft}
+\end{document}

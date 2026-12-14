@@ -1,0 +1,141 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,left=.85in,right=.85in,top=.76in,bottom=.76in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,xcolor,microtype}
+\definecolor{ink}{HTML}{193746}
+\definecolor{teal}{HTML}{00675F}
+\color{ink}\setlength{\parindent}{0pt}\setlength{\parskip}{4.5pt}
+\newcommand{\banner}[1]{{\small\color{teal}\sffamily\bfseries PASS Z\quad /\quad #1}\par}
+\newcommand{\titleline}[1]{{\sffamily\bfseries\fontsize{21}{24}\selectfont #1}\par}
+\newcommand{\head}[1]{\par\smallskip{\color{teal}\sffamily\bfseries\large #1}\par}
+\begin{document}
+\banner{SINGLE QUADRIVALENT CORNER}
+\titleline{The first layers on 3433 and 3334}
+The marked trapezoid $Z$ has angles $120^\circ,120^\circ,60^\circ,60^\circ$,
+starting on its short base. The two degree patterns place their sole
+quadrivalent corner at an obtuse and an acute angle, respectively.
+Reflection exchanges the two ends of either base. Placing the exceptional
+corner at the second or fourth vertex therefore counts every reflected
+pair once. Outside the standard infinite families the available words are
+$Z$, $A=(3,6,3,6)$, and $C_m=m^m$ for $m=3,4,5,6,8,10,12,16,20$.
+None of the four standard families has a $Z$ of either marked degree pattern.
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+& \multicolumn{2}{c}{Angular rings} & \multicolumn{4}{c}{Whole first-layer assignments}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-7}
+Pattern & Before fold & After fold & Raw & Outer links & Positive lengths & Witnessed\\\midrule
+3433 & 30 & 0 & 0 & 0 & 0 & 0\\
+3334 & 185 & 5 & 152 & 118 & 71 & 11\\\bottomrule
+\end{tabular}
+\end{center}
+A witnessed assignment occurs on at least one previously classified type
+with a trivalent $Z$ elsewhere. There are 94 such unmarked types in all,
+carrying 230 physical $3334$ faces. For the other 60 assignments the
+length and link tests leave the existence of a closure open.
+
+\head{The five acute-corner belts}
+An entry $(a,b)$ or $(a,b,c)$ lists the exterior sectors at one marked
+vertex, in order from the incoming to the outgoing edge. The label $j$
+means an angle $\pi-2\pi/j$. The last column gives the assignment numbers
+within each belt that occur in the trivalent catalogue.
+\begin{center}\small
+\begin{tabular}{@{}rllllrrrr@{}}\toprule
+Belt & $v_0$ & $v_1$ & $v_2$ & $v_3$ & Raw & Links & Positive & Witnessed\\\midrule
+1 & $(3,6)$ & $(3,4)$ & $(4,3)$ & $(3,3,3)$ &32&18&6&1\\
+2 & $(3,6)$ & $(6,3)$ & $(6,6)$ & $(3,3,3)$ &64&48&25&16, 18\\
+3 & $(4,6)$ & $(3,6)$ & $(6,4)$ & $(4,3,4)$ &16&16&12&3, 4, 6\\
+4 & $(5,6)$ & $(3,10)$ & $(10,5)$ & $(5,3,5)$ &8&4&4&1--4\\
+5 & $(6,4)$ & $(4,6)$ & $(6,6)$ & $(3,3,3)$ &32&32&24&16\\\bottomrule
+\end{tabular}\end{center}
+
+\head{Why the obtuse pattern disappears}
+Three trivalent links determine the folds on all four seed edges. Generate
+chains compatible along the edges between trivalent vertices, require an
+allowed face on each remaining edge, and enumerate the three exterior
+sectors at the quadrivalent vertex subject to the strict link inequalities.
+Place the two outside spokes there from the prescribed folds. Their angular
+separation must equal the middle sector, and all four rays must bound a
+strictly convex spherical link. Of 30 candidates for $3433$, 17 have too
+small a gap. In all 13 that match the gap, three consecutive rays are
+coplanar. This exhausts $3433$. Of 185 candidates for $3334$, 150 have
+too small a gap and 30 more fail strict convexity.
+
+\head{What the positive-length test certifies}
+Each assignment specifies four directed edge-neighbor words and the fifth
+face meeting $Z$ only at its quadrivalent corner. The exact link test joins
+the far spoke endpoints forced together by triangles and tests their
+incident sectors against the residual alphabet. Next, the side lengths
+are shared variables. For each of the six faces the sum of its oriented
+edge vectors must vanish, with all lengths strictly positive. No metric
+representative of $Z$ is prescribed. Both reflected placements reproduce
+the same sets of surviving assignments.
+
+\newpage\banner{KNOWN TYPES AND THE NEXT CLOSURE TEST}
+\titleline{What the trivalent catalogue contributes}
+All 48,503 finite-alphabet trivalent catalogue types were reconstructed.
+Every physical $Z$ was examined for both degree words. For a matching
+face the full five directed neighboring words were read from the incidence
+map and compared with the first-layer enumeration. All 230 occurrences
+were recovered. One unmarked type comes from the planar catalogue and 93
+from the earlier direct skew searches. The 48,274 dodecahedral types
+contributed zero occurrences.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}\toprule
+First layer & Previously known types & Marked $Z$ faces\\\midrule
+$1.1$ &1&2\\
+$2.16$, $2.18$ &1 each&2 each\\
+$3.3$, $3.4$, $3.6$ &1 each&2 each\\
+$4.1$ &48&88\\
+$4.2$ &28&62\\
+$4.3$ &6&14\\
+$4.4$ &31&52\\
+$5.16$ &1&2\\\midrule
+Union &94&230\\\bottomrule
+\end{tabular}\end{center}
+A single polyhedron can occur in several rows. The four rows of belt 4
+have 88 distinct known types between them. One type occurs on both
+$2.18$ and $5.16$. The six-face control from trivalent layer $23.1$ has
+two marks on $1.1$. The audit establishes examples on these eleven layers.
+Further closed types could also carry them.
+
+\head{Belt 4 reduces to pass-B belt Q26}
+In each of its four surviving assignments, the trivalent acute corner $p$
+lies between an equiangular decagon and an equiangular pentagon. Let $pq$
+be the edge they share. At $q$ they use $144^\circ+108^\circ=252^\circ$,
+so exactly one other sector fits. The common dihedral along $pq$ and the
+two equal endpoint pairs of face angles determine the opposite sector by
+the trivalent cosine formula. It is $60^\circ$ at $q$, as it is at $p$.
+
+In each panel displace its line containing $pq$ parallel to itself,
+cutting a small distance $s$ along the adjoining tip ray at $p$. Because
+that panel has the same angle at $q$, the setback along its tip ray at
+$q$ is also $s$. The two translated lines define a single shallow cutting
+plane. At each end the two setbacks cut off an equilateral triangle, giving
+an end segment of length $s$. The axial components of the two rays differ
+by $\cos108^\circ-\cos144^\circ=1/2$. Hence the bevel has angles
+$60^\circ$ on the decagon and $120^\circ$ on the pentagon. Its word is $Z$.
+Both panels retain their words, the far tip face becomes $Z$ or $B$, and the
+marked $Z$ becomes $B=(3,6,6,6,6)$.
+
+Starting from the remaining acute corner, its exterior fans are
+\[
+ (5,3,5),\quad(5,6),\quad(3,10),\quad(10,3),\quad(6,5).
+\]
+This is the classified Q26 belt. The far tip facet lies outside the
+original first layer. Indeed, the short-base face already meets the
+decagon along a spoke at $v_1$. If this face also met the decagon at $q$,
+their unique common edge would be $v_1q$. Together with $v_1p$ and $pq$
+this would close the boundary of the decagon in three edges. The same
+argument with $v_3$ and the long-base pentagon rules out the corner-only
+face. The remaining pentagonal neighbor has no $60^\circ$ corner.
+
+Consequently the four child layers $4.1,4.2,4.3,4.4$ go respectively to
+Q26 layers $1,2,3,2$ after reflection. Beveling all 216 known belt-4
+marks reproduced those four readings on 120 archived Q26 parents. The
+remaining task on belt 4 is to enumerate admissible inverse bevels on
+these three parent layers and certify their realizations. Among the
+other belts, belt 1 offers a direct search with six first layers and a
+known six-face control.
+
+\end{document}

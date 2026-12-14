@@ -1,0 +1,135 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\newtheorem{theorem}{Theorem}
+\newcommand{\ang}[1]{\alpha_{#1}}
+\title{The nine rim links of the Q27 patch with three opposite triangles}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+Let a triangular Q27 core seed meet three equiangular pentagons along its
+edges and another triangular flank opposite each corner. The three flanks
+have one exposed edge each. Each pentagon has two exposed edges meeting at
+its outer tip. At the six remaining rim corners a pentagon meets a triangular
+flank at the prescribed Q27 dihedral. Write $\ang{k}=\pi(1-2/k)$.
+
+\begin{theorem}
+Up to the dihedral symmetry of the seed, exactly 17 triples of corner modes
+pass the spherical-link tests at the nine rim corners with matching folds
+along the three exposed triangle edges. Fourteen have degree at most four
+at the six triangle--pentagon corners. The other three have one, two, or
+three triangular edges with two quintivalent endpoints. Every other
+triangular edge in these three patterns has an ordinary
+$(3,5,3,5)$ link at both ends.
+\end{theorem}
+
+A mode records the missing sectors at one triangle--pentagon corner, read
+from the triangle towards the pentagon. These are local tests. A closed
+exterior also has to identify the facets consistently, close every face with
+positive shared lengths, and admit a convex realization.
+
+\begin{proof}
+Let $d$ be the fixed interior Q27 dihedral on the pentagon--triangle edge.
+From the trivalent $(5,6,6)$ endpoint of an opened edge,
+\[
+ c=\cos d=\frac{\cos\ang6-\cos\ang5\cos\ang6}
+                       {\sin\ang5\sin\ang6}
+ =-\sqrt{(5+2\sqrt5)/15}.
+\]
+The cosine of the spherical gap between the other two rays of the known
+$(5,3)$ fan is
+$\cos\ang5\cos\ang3+\sin\ang5\sin\ang3\,c
+=-(1+\sqrt5)/4=\cos\ang{10}$.
+Thus a single missing sector forces a decagon. Two missing sectors have total
+angle strictly between $144^\circ$ and $192^\circ$. Three missing sectors
+must all be $60^\circ$.
+
+For two sectors the additional unit ray has prescribed scalar products
+with the two endpoint rays. Intersecting the corresponding two planes
+with the unit sphere gives at most one solution on the exterior side
+of their diagonal. Require all other rays to be strictly to the same
+side of each oriented edge plane. The resulting finite modes and the
+possible partners at a pentagon tip are as follows. Letters in the third
+column refer to finite modes only.
+\[
+\begin{array}{ccl}
+\text{mode}&\text{sectors}&\text{partners at the tip}\\ \hline
+ A&(10)&F\\
+ B&(3,4)&F\\
+ C&(3,5)&F\\
+ D&(4,3)&D,F,G\\
+ E&(4,4)&F\\
+ F&(5,3)&A,B,C,D,E,F,G,H\\
+ G&(6,3)&D,F\\
+ H&(7,3)&F
+\end{array}
+\]
+At the two ends of a triangular edge the finite modes must be equal,
+apart from the additional pair $C,G$ and its reverse. This follows by
+comparing their fold cosines along the edge and the adjacent corner labels
+of each residual face word. For the third column the known spherical fan at
+a pentagon tip has labels $(i,5,j)$. Each neighboring facet supplies either
+its fixed constant label, or either of $3,6$ when the corresponding
+edge permits these choices. The remaining angle budget is at most
+$132^\circ$, so at most two sectors remain. A single sector is fixed by
+the endpoint gap, and two sectors must both be $3$. A closed three-sector
+link is also tested. Applying the table to the cyclic triples of oriented
+edge modes reduces 210 orbits to 14.
+
+For a quintivalent endpoint, fix the fold at its exposed triangle edge.
+The remaining two $60^\circ$ sectors again give a unique strictly
+convex completion when one exists. Among the finite modes only $E,H$
+have fold values compatible with this five-sector fan. They present label
+$4$ or $7$ on the other end of the shared edge, where a residual face having
+label $3$ can present only $3$ or $6$. Consequently a quintivalent
+endpoint forces a quintivalent opposite endpoint.
+
+To compare at a pentagon tip, use the cosine $y$ of the fold on the
+adjacent exposed pentagon edge. The two ends of a quintivalent triangular
+edge have the same $y$ by reflection and uniqueness. Conversely fixing
+$y$ reconstructs its triangular-edge fold by working from the pentagon side.
+Its domain is the open interval
+\[
+ -\sqrt{(65+2\sqrt5)/75}<y<-\sqrt{(5+2\sqrt5)/15}.
+\]
+Here is a finite computation of the domain and all tip comparisons involving
+it. Write $H(f)$ for the possible next fold cosines in a five-sector link
+with cyclic word $(3,5,3,3,3)$ when the fold between the first $3$ and the
+$5$ has cosine $f$. The unknown fold is between the $5$ and the next $3$.
+For fixed $f$ and $y$, construct the three known sectors and intersect the
+two small circles for the remaining $3,3$. Strict feasibility is open in $y$
+because the circle intersection is transverse and all orientation tests
+are strict. The endpoints of its open intervals are therefore
+among $-1,1$ and the values obtained when a corner flattens. Indeed
+the link has perimeter $348^\circ$, so no limiting convex link contains
+antipodes. A limit contained in a great circle would traverse a segment
+of length $174^\circ$ in each direction, impossible by the subset sums of
+$108,60,60,60,60$. In any other boundary limit, merging all flattened
+consecutive arcs gives a strict spherical triangle or quadrilateral.
+Enumerate the one or two removed corners, retaining the fixed corner
+and also the unknown one unless its cosine is already $-1$. Check a sample
+between successive candidate values. In the cases used here the accepted
+intervals never share a candidate endpoint.
+
+This procedure gives the displayed interval as $H(c)$. At a tip bordering
+a finite mode, links with zero or one missing sector give finitely many
+folds, tested by the same elementary constructions. Two missing sectors
+require both adjacent tip labels to be $3$. Their possible folds are then
+$H(f)$ for the finite mode's pentagon-side cosine $f$. The only finite
+partner meeting $H(c)$ is $F$. All three patterns with quintivalent edges
+pass simultaneously. Take $y=-9/10$ on every such edge. Then $y\in H(c)$
+and $y\in H(y)$ by the two-circle test.
+\end{proof}
+
+The supporting calculations and explicit fourteen finite triples are in the project files
+\begin{center}
+\small\ttfamily
+parquet\_sixty\_q27\_three\_triangle\_rim.py\\
+parquet\_sixty\_q27\_three\_triangle\_flexible.py.
+\end{center}
+The computations use algebraic numbers with certified interval shortcuts.
+All folds and turn angles in the proof refer to surviving edge directions
+in the core. At a split ordinary corner its virtual four-ray link is the
+fixed ordinary Q27 link. No step requires a regular pentagonal face or
+a nondegenerate realization of the unopened core.
+\end{document}

@@ -1,0 +1,243 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{^{\circ}}
+\title{All representatives of a realized parquet polyhedron type}
+\date{}
+\begin{document}
+\begin{abstract}
+A closed face map with specified corner angles has at most one convex
+assignment of its dihedral angles. Given one realization, a pair of
+linear equations per facet describes all its convex realizations by
+their shared edge lengths. For the remaining pentagon and quadrilateral
+passes, every positive solution gives parquet facets. For an arbitrary
+earlier pass, the additional conditions are intrinsic to its planar
+facets and can be reused across types.
+\end{abstract}
+\maketitle
+
+\section{The edge-length equations and the distance walk}
+Use maximal facets and genuine vertices of a bounded, three-dimensional
+convex polyhedron. Fix a \emph{realized} type \(T\) in Pryakhin's sense
+\cite{Pryakhin}: a spherical face map with the angle specified at each
+corner. Label its edges temporarily and write \(E\) for their set.
+A representative is parquet when each facet admits a finite dissection
+into convex equiangular polygons, with one tile allowed.
+
+Read the vertices of a face \(f\) as \(v_0,\ldots,v_{s-1}\), with
+angle label \(k_i\) at \(v_i\) and edge \(e_i=v_iv_{i+1}\), cyclically.
+The exterior turn there is \(2\pi/k_i\). In a separate coordinate plane
+for each face set
+\[
+  \theta_0=0,\qquad
+  \theta_i=\sum_{j=1}^i 2\pi/k_j,\qquad
+  d_{f,i}=(\cos\theta_i,\sin\theta_i).
+\]
+Give each \emph{shared} edge one variable \(\ell_e\). Let \(A_T\) have
+two rows for each face, expressing
+\begin{equation}\label{eq:kernel}
+  \sum_{i=0}^{s-1}\ell_{e_i} d_{f,i}=0,\qquad
+  \mathcal C_T=\{\ell\in\R^E:A_T\ell=0,\ \ell_e>0\text{ for all } e\}.
+\end{equation}
+Changing the starting edge or sense of reading leaves this kernel unchanged.
+
+\begin{theorem}[Cauchy and Biedl--Lubiw--Spriggs {\cite[\S4.1, Theorem~3]{BLS}}]
+All convex representatives of \(T\) have the same corresponding dihedral
+angles. The vectors in \(\mathcal C_T\) parametrize its labelled convex
+representatives up to congruence.
+\end{theorem}
+
+For an explicit realization choose a witness \(p^0\), orient each edge
+\(vw\) once, and store \(u_{vw}=(p_w^0-p_v^0)/\lVert p_w^0-p_v^0\rVert\).
+Set \(p_{v_*}=0\) at one root. On a spanning tree use the distance walk
+\begin{equation}\label{eq:walk}
+ p_w=p_v+\ell_{vw}u_{vw},\qquad u_{wv}=-u_{vw}.
+\end{equation}
+Each face sum vanishes in space by \eqref{eq:kernel} since its planar
+directions are isometric to those of the witness face. Face boundaries
+generate the cycles of the sphere, so every path to \(w\) has the same
+sum. The positive edge lengths in the cyclic directions of a convex
+face give a strictly convex polygon in its plane. To see global support,
+fix an outward witness normal \(n_f\). From each vertex outside \(f\)
+there is a strictly ascending edge path for \(n_f\cdot p^0\) ending on
+\(f\): the edge rays at a vertex generate its tangent cone, and the
+maximizing face is \(f\). All steps remain strictly ascending in
+\eqref{eq:walk}, while the vertices of \(f\) remain coplanar. Hence
+every reconstructed face strictly supports all vertices outside it.
+The original incidences exhaust the convex hull boundary.
+
+In the reverse direction, Cauchy's angle theorem fixes all dihedrals.
+Align one oriented face plane and an edge, allowing a reflection if
+needed. The corner angles fix the directions within that plane and the
+dihedral across an edge fixes the adjacent plane. Propagation aligns
+the directions of every other representative with the witness.
+Equation~\eqref{eq:walk} therefore recovers it from its lengths.
+This proof uses the existence of a witness; equation~\eqref{eq:kernel}
+alone tests intrinsic edge closure on a candidate map.
+
+\section{When the whole cone consists of parquet representatives}
+A constant word causes no restriction, since the facet itself is one
+equiangular tile. Now suppose all corners of a convex polygon are
+\(60\dd\) or \(120\dd\). Truncate each \(60\dd\) tip by a sufficiently
+small equilateral triangle. The cuts can be chosen disjoint with every
+old side still present. The remaining polygon has only \(120\dd\)
+angles, so its total turning makes it a hexagon. The cut triangles and
+the remaining hexagon supply a dissection for the original side lengths.
+
+\begin{corollary}\label{cor:residual}
+If the only nonconstant words in a realized map are drawn from
+\[
+ B=(3,6,6,6,6),\qquad (3,6,3,6),\qquad Z=(3,3,6,6),
+\]
+then \(\mathcal C_T\) gives \emph{every} parquet representative and
+every member of \(\mathcal C_T\) is parquet. This includes the entire
+residual \(B\) pass at every vertex degree and both subsequent passes.
+\end{corollary}
+
+Up to scale, take the slice \(\sum_e\ell_e=1\), the relative interior
+of a bounded polytope. Its dimension is
+\[
+           |E|-\operatorname{rank} A_T-1 .
+\]
+For unlabelled representatives identify vectors under the finite group
+of face-map automorphisms preserving the corner labels, including
+orientation reversal. Positive interpolation between two length vectors
+of Corollary~\ref{cor:residual} stays in the same parquet type. In terms
+of planes this interpolates their offsets while keeping all normals
+fixed. If a distinguished representative is wanted, the normalized
+vector maximizing \(\sum_e\log\ell_e\) is unique by strict concavity,
+exists because the objective tends to \(-\infty\) on the boundary, and
+is invariant under all automorphisms.
+
+\paragraph{Example.}
+In the right prism over \(B\), the two bases are translates and all
+five lateral edges have a common length \(h>0\), by the rectangle
+equations. Restoring the two clipped tips of a base gives an equilateral
+triangle of side \(L\). The five base lengths, read from its acute corner,
+are
+\[
+       (L-u,\ u,\ L-u-v,\ v,\ L-v),
+       \qquad u,v>0,\quad u+v<L .
+\]
+Thus \(L,u,v,h\) are all the parameters. Set \(L=1\) and identify
+\((u,v)\) with \((v,u)\) for unmarked representatives up to similarity.
+
+\paragraph{Octagonal belts.}
+The same calculation applies to closed types with many more edges.
+For the first three realizations in the octagonal comparison one obtains
+the following exact ranks. The cut in the last row names the \emph{type}
+shown by the half-height witness; all admissible heights for this type
+are included.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Type & Faces & Edges & \(\operatorname{rank} A_T\) & Dimension up to scale\\
+\midrule
+Truncated cube with two bevels & 16&42&29&12\\
+Same cube with a whole square cupola &24&54&44&9\\
+Same cube with a cut square cupola &24&58&44&13\\
+\bottomrule
+\end{tabular}
+\end{center}
+Across all 246 archived octagonal-belt types the exact dimension up
+to similarity ranges from 9 to 21. Three types attain 9 and one
+attains 21. For each type the archived edge lengths give a positive
+point of its computed kernel.
+
+\section{Planar conditions for the earlier words}
+For each cyclic word \(w\) let \(\mathcal D_w\) consist of its ordered
+positive side lengths admitting an equiangular dissection. Keep the
+corner-to-edge correspondence when applying this set to a facet. The
+full marked parquet realization space for \emph{any} realized type is
+\begin{equation}\label{eq:parquet}
+   \{\ell\in\mathcal C_T:(\ell_e)_{e\in\partial f}\in\mathcal D_{w_f}
+                         \text{ for every facet }f\}.
+\end{equation}
+Each planar domain is common to every map containing its word.
+
+\newpage
+For \(P=(3,12,4,4,12)\) the project gives the entire domain in the form
+\((s,a,s,a,s)\), read from the acute apex, with \(s,a>0\).
+For \(K=(6,6,12,4,4,12)\), write its lengths in this displayed corner
+order as
+\((s-r,r,a,s,a,r)\), with \(a>0\) and \(0<r<s\).
+In both cases the two walls incident to the ends of the edge \(4\)--\(4\)
+must have equal lengths. Together with \eqref{eq:kernel} and positivity
+this one linear equation per such face is sufficient.
+
+Shortening the rectangular strip to the lower wall height proves
+necessity: unequal walls would leave a floor bordered by rectangles
+with a \(60\dd\) endpoint \cite{house,roof}. Equal wall heights leave an
+equilateral or trapezoidal roof. Thus a prism over an asymmetric house
+satisfies face closure while failing the parquet condition. These
+rules cover all eleven types of the \(P\) pass, whose facets use only
+\(P,K,Z\), triangles, and rectangles \cite{house}.
+
+\paragraph{Faces forced to remain similar.}
+There is a shortcut for a type with a known parquet witness. Let
+\(M\) contain the face-closure rows and the necessary metric equations
+already established. Let \(S_f\) select the coordinates of a single
+remaining facet. The dimension of the possible length vectors on
+that facet, before scaling, is
+\[
+ \dim S_f(\ker M)
+ =\operatorname{rank}\!\begin{pmatrix}M\\S_f\end{pmatrix}
+  -\operatorname{rank} M.
+\]
+Indeed the kernel of the restriction is \(\ker M\cap\ker S_f\),
+and positivity is open at the witness. If this dimension is one,
+all positive solutions on the facet are positive multiples of its
+witness lengths. Scaling the witness dissection proves the facet
+parquet throughout the cone. This check can dispose of an earlier word
+on a particular map even when its full planar domain is unknown.
+For comparison, in all five archived types over
+\(W=(3,12,12,6,6,12,12)\), each of the two \(W\) facets has projection
+rank five. Four shape parameters remain on that facet after scaling,
+before imposing its planar parquet condition. A formula for
+\(\mathcal D_W\) would serve all five types.
+
+\paragraph{An exhaustive construction when a planar formula is unknown.}
+Enumerate finite oriented cell decompositions of a disk for each
+remaining word, recording the true corners of each equiangular tile
+and the straight vertices subdividing its sides at junctions. Include
+straight subdivisions of the outside boundary. A tile with \(j\) true
+corners turns by \(2\pi/j\) at them and zero at a straight vertex.
+Orient one boundary segment and propagate directions through each tile
+and across each shared segment. Discard inconsistent directions,
+incorrect outer turns, and incorrect local angle sums or cyclic orders.
+For each resulting template introduce one positive length per atomic
+segment, use its single length on both sides, and impose two closure
+equations per tile. Each specified outer edge length is the sum along
+its subdivided boundary chain. These are linear conditions for the
+fixed template.
+
+To justify sufficiency, develop the closed tile boundaries from a common
+root. Disk topology makes the development single-valued. Each tile
+is a convex polygon with the prescribed orientation, and the outer
+boundary is a convex polygon. Away from the segment images, its winding
+number equals the sum of the winding numbers of the tiles, by cancellation
+of interior segments. Hence the tile interiors cover the polygon once.
+Conversely, subdividing at all junctions of an actual finite dissection
+supplies a template of this kind. Projection to the outer lengths and
+union over templates therefore gives exactly \(\mathcal D_w\). This
+is a countable construction in general. A finite template list would
+require its own exhaustion proof.
+
+\begin{thebibliography}{9}
+\bibitem{BLS} T. Biedl, A. Lubiw, and M. Spriggs,
+\href{https://cs.uwaterloo.ca/~alubiw/papers/cauchy.pdf}{Cauchy's theorem
+and edge lengths of convex polyhedra}, WADS (2007), \S4.1.
+\bibitem{Pryakhin} Yu. A. Pryakhin,
+\href{https://www.mathnet.ru/eng/znsl2750}{Convex polyhedra with faces
+having equal angles or constructed of these ones}, Zap. Nauchn. Sem.
+LOMI \textbf{45} (1974), 111--112.
+\bibitem{house} Project note, \emph{The parquet pentagon
+\(P=(3,12,4,4,12)\)}, \S1.
+\bibitem{roof} Project note, \emph{Classification over
+\(K=(6,6,12,4,4,12)\)}, section on belts admitting a prismatic middle.
+\end{thebibliography}
+\end{document}

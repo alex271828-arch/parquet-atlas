@@ -1,0 +1,202 @@
+\section*{Inverting an open strip between two apices}
+\phantomsection\label{invstrip}
+
+We count the following class independently. Assume that all
+rectangles form one open strip joined along opposite sides, that
+each terminal side is the short base of a $Z$, that at each of
+the four terminal vertices the sectors are $3,3,4,6$ in some
+order, and that $d=2$. Its cardinality is
+\[
+                              103 .
+\]
+No strip length is prescribed. The calculation uses the four
+sources and no catalogue.
+
+\subsection*{The angular intermediate}
+The four terminal corners use all four half-units. Each shared
+side therefore has ordinary ends. In the spherical diagram erase
+the sides dual to the shared and terminal sides of the strip.
+At a rectangle normal the two angles $90$ on each side combine
+to $180$, so suppress that normal. At a terminal trapezoid normal
+two angles $60$ combine to $120$. Thus the two terminal trapezoids
+become triangles. Two terminal corners yield one apex, and each
+interior pair gives a four-sector vertex with two pentagons and
+two acute sectors.
+
+Here and below we suppose the transverse edges constitute a
+matching, as holds for an embedded strip. To see this directly,
+project along the common transverse direction. Each rectangle
+projects onto an exposed side of the convex projection. Its end
+vertices project to extreme points because each transverse edge
+is an exposed segment parallel to the projection direction.
+The fiber at such an extreme point is a face, hence a single
+edge. Thus distinct transverse edges are disjoint. In particular
+a strip cannot wrap around the projection and return to its
+starting transverse edge without closing.
+
+In each merger two convex spherical cells share one side. The
+union is a disk, with angles at most $180$ at the ends and
+strictly less elsewhere. In this instance convexity can be
+seen directly in the tangent cones. A separating great circle
+through the common side cuts the union precisely in that side.
+For two points in opposite cells the positive cone generated
+by the two points meets the separating plane in the wedge of
+that side, since the planes of its two continuing or turning
+boundary edges support the union there. In detail, the plane
+of a boundary edge at either endpoint supports its own cell,
+and the other cell lies in that half-space by its two tangent
+rays there. Intersect both half-spaces with the separating plane.
+They give precisely the wedge, of angle less than $180$.
+Hence the union of the cones is convex. It contains no line,
+since such a line in a supporting plane at a boundary edge
+would admit no strictly convex corner there. Equivalently the
+link boundary has at least three strict turns, impossible for
+a spherical lune. Suppressing the flat corners gives a strict
+normal tiling, with an embedded path of doubled sides in the
+inverse map. The resulting angular sphere has no rectangles,
+has $p$ pentagons and $u+2$ apices, and satisfies equality.
+
+\subsection*{Applying the equality theorem}
+This angular sphere may lack a positive length solution.
+The method of \emph{Restoring caps in the normal fan} in
+\emph{The strict rectangle-free branch of pass $Z$} applies
+through the first genuine metric. In detail, the pentagon
+estimates, mixed fold lemma, exclusion of $3356$, and the
+local parts of apex rigidity use the ordinary pentagon corners,
+strict spherical links, common directions and face incidences.
+They give auxiliary lengths on the angular sphere, including
+a matching of zero edges away from the apices. Integration by
+the convex support function as in that proof gives the genuine
+limit with these edges collapsed. It is three-dimensional since
+there are at least two apices with all incident lengths positive.
+The cutting and regular-face argument then gives precisely the
+four-source restriction of the equality enumeration.
+
+Two qualifications concern intermediates without a $Z$.
+If $p>0$, the same argument applies. In this case one could
+also realize the intermediate immediately by taking all lengths
+one. The estimates concerning a trapezoid are vacuous, and
+the exclusion of an obtuse sector of $3356$ on a parallelogram
+still applies. In the last regular-face step the alternative
+snub dodecahedron is excluded by the presence of a cut, since
+there are apices. If $p=0$, equality leaves only apices and
+triangles. Unit lengths give a regular icosahedron by the
+regular-face classification. This is the fully augmented
+icosidodecahedron, included here.
+
+\subsection*{Why the path can be traced before the other openings}
+At a terminal apex one triangle must be cut to give the
+short base of a trapezoid. The four remaining sectors are
+distributed two to each copy. Thus the duplicated path edge
+is the ray opposite this triangle. Its two incident faces are
+nonpentagonal. At the next vertex, unless terminal, the two
+faces on that ray must therefore both be acute and the other
+two sectors pentagonal. Each copy receives one acute sector
+and one pentagon, so the outgoing ray separates the pentagons.
+The same argument now runs in reverse. Consequently the only
+interior star on the path is $5533$, traversed between the
+$3|3$ and $5|5$ rays in either order.
+
+The equality opening that produces the intermediate from
+its augmented unit source cannot already have split any
+vertex of this path. Apices are untouched by that opening.
+A new $5533$ at one end of an equality split would have
+both pentagons inherited. Each of the two sectors incident to
+the new edge must be acute, since none could be pentagonal.
+They would come from the long copies of two inserted
+trapezoids, as a triangle cut would supply an obtuse sector.
+The new edge is then the $3|3$ path edge, but its other end
+has two obtuse sectors. This is impossible. Further, no edge
+of the path could be a duplicated edge in that opening,
+since duplication splits both ends. The triangles at the
+terminal apices also survive unchanged. Thus the path can
+be traced on the augmented source itself.
+
+\section*{Direction and length tests}
+
+Choose an augmented source up to symmetry, with at least two
+apices. Choose a starting apex and an incident triangle. Follow
+the forced path just described, rejecting a repeated vertex,
+an incorrect interior star or arrival at an apex without an
+opposite triangle distinct from the first. Keep one orientation
+of the path.
+
+Number the two sides of the oriented path so that the face
+traversing each path edge in the path direction lies on side
+zero. At the first cut let $a,b$ be the unit rays of the
+triangle on sides zero and one respectively. The transverse
+unit vector from copy zero to copy one must be $w=b-a$.
+Indeed the new side is parallel to the opposite side of
+the equilateral triangle with this orientation. Require the
+same $w$ at the other end and orthogonality to every path
+edge. For every uncut incident face of outward normal $n$
+require
+\[
+            n\cdot w<0 \text{ on side zero},\qquad
+            n\cdot w>0 \text{ on side one}.
+\]
+For a cut face require $n\cdot w=0$. These tests are exact in
+the source fields.
+
+Enumerate the rectangle-free equality openings, fixing all
+path vertices unsplit. Combine each compatible assignment with
+the path operation. Neither the presence of $Z$ nor feasibility
+of lengths is required until the combination. The simultaneous
+operation is itself a matching of splits from the augmented
+source, including two cuts at apices and a rectangle inserted
+on every path edge. Each triangle receives at most one cut.
+
+The sufficiency argument in \emph{Enumerating pass $Z$ by inverse
+contraction} now applies directly. In particular the zero-length
+limit is the augmented source. Each cut triangle closes there
+even when it has side two. A positive length solution on the
+combined map interpolates with this limit. For an inserted
+rectangle between old normals $n_0,n_1$ the normal
+\[
+              (n_1\cdot w)n_0-(n_0\cdot w)n_1
+\]
+strictly supports its original ridge against all other source
+vertices. The sign test gives strict support at opposite copies
+for the surviving faces. Thus sufficiently small positive
+interpolation gives a convex realization with the required
+maximal facets. Necessity follows from the angular reduction
+and the actual positive lengths on any proposed body.
+
+\subsection*{Computation}
+The program \texttt{inverse.py} uses the routines in
+\texttt{openings}. It traces each path in both directions,
+retains one, and checks that the orbit sizes of combined
+marks sum to the labelled count. It tests both the original
+face equations with every edge positive and the projected
+increment equations with only the new edges positive. Both
+use the same exact rational feasibility routine. The decisions
+agree on all $338$ orbits. Full angle-labelled maps are
+canonicalized in both orientations.
+\[
+\begin{array}{lrrrrr}
+\text{Source}&\text{Placements}&\text{Paths}&\text{Labelled}
+ &\text{Orbits}&\text{Types}\\ \hline
+\text{Dodecahedron}&3&4&6&3&3\\
+\text{Icosidodecahedron}&80&96&99&33&23\\
+J_{34}&80&24&877&302&77\\
+J_{48}&1&0&0&0&0\\ \hline
+\text{Total}&164&124&982&338&103
+\end{array}
+\]
+The dodecahedral paths have length three. All others have
+length one. Thus $100$ types use a single rectangle and
+three use three rectangles. These last three outputs are
+distinguished already by their face inventories on page one.
+The construction there specifies the combined opening on the
+source. In the numbering of \texttt{sources.py} the two
+augmentation sites are $0,7$ and the path is $100,0,20,101$.
+The remaining disjoint faces are $9,10$. A reflection fixes
+both end sites and exchanges these two faces. The three
+possibilities at site $9$ are verified directly from the
+opening records by \texttt{run.py}.
+
+The $103$ outputs come from $101$ distinct intermediate maps.
+Seven intermediates fail strict positivity and two have no $Z$.
+These counts are checked after the enumeration. To reproduce,
+run \texttt{python3.10 inverse.py --output result} from the
+directory of the script with \texttt{python-flint} installed.

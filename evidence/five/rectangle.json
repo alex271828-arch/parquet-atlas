@@ -1,0 +1,3119 @@
+{
+  "budget": 400000,
+  "counts": {
+    "excluded": 204
+  },
+  "remaining": [],
+  "terminal_boxes": 236355,
+  "rows": [
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4335",
+        "4336",
+        "4336",
+        "4533"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 5,
+      "max_bisections": 2,
+      "terminal_boxes": 3,
+      "fans": [
+        "4335",
+        "4336",
+        "4353",
+        "4533"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 3,
+      "max_bisections": 1,
+      "terminal_boxes": 2,
+      "fans": [
+        "4335",
+        "4336",
+        "4363",
+        "4533"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 21,
+      "max_bisections": 9,
+      "terminal_boxes": 11,
+      "fans": [
+        "4335",
+        "4336",
+        "4633",
+        "4533"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4335",
+        "4336",
+        "466",
+        "4533"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 5,
+      "max_bisections": 2,
+      "terminal_boxes": 3,
+      "fans": [
+        "4335",
+        "4353",
+        "4336",
+        "4533"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 27,
+      "max_bisections": 8,
+      "terminal_boxes": 14,
+      "fans": [
+        "4335",
+        "4353",
+        "4353",
+        "4533"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 3,
+      "max_bisections": 1,
+      "terminal_boxes": 2,
+      "fans": [
+        "4335",
+        "4353",
+        "4363",
+        "4533"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4335",
+        "4353",
+        "466",
+        "4533"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4335",
+        "4363",
+        "4336",
+        "4533"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 39,
+      "max_bisections": 6,
+      "terminal_boxes": 20,
+      "fans": [
+        "4335",
+        "4363",
+        "4363",
+        "4533"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4335",
+        "4363",
+        "466",
+        "4533"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 329,
+      "max_bisections": 15,
+      "terminal_boxes": 165,
+      "fans": [
+        "4335",
+        "4533",
+        "4335",
+        "4533"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 101,
+      "max_bisections": 10,
+      "terminal_boxes": 51,
+      "fans": [
+        "4335",
+        "4633",
+        "4336",
+        "4533"
+      ],
+      "sign_splits": 0,
+      "marks": 1,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4335",
+        "4633",
+        "466",
+        "4533"
+      ],
+      "sign_splits": 0,
+      "marks": 1,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4335",
+        "466",
+        "466",
+        "4533"
+      ],
+      "sign_splits": 0,
+      "marks": 1,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4336",
+        "4336",
+        "4336",
+        "4336"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4336",
+        "4336",
+        "4336",
+        "4353"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4336",
+        "4336",
+        "4336",
+        "4363"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4336",
+        "4336",
+        "4336",
+        "4633"
+      ],
+      "sign_splits": 0,
+      "marks": 1,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4336",
+        "4336",
+        "4336",
+        "466"
+      ],
+      "sign_splits": 0,
+      "marks": 1,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4336",
+        "4336",
+        "4353",
+        "4353"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4336",
+        "4336",
+        "4353",
+        "4363"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4336",
+        "4336",
+        "4353",
+        "4633"
+      ],
+      "sign_splits": 0,
+      "marks": 1,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4336",
+        "4336",
+        "4353",
+        "466"
+      ],
+      "sign_splits": 0,
+      "marks": 1,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4336",
+        "4336",
+        "4363",
+        "4353"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4336",
+        "4336",
+        "4363",
+        "4363"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4336",
+        "4336",
+        "4363",
+        "4633"
+      ],
+      "sign_splits": 0,
+      "marks": 1,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4336",
+        "4336",
+        "4363",
+        "466"
+      ],
+      "sign_splits": 0,
+      "marks": 1,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4336",
+        "4336",
+        "4633",
+        "4353"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4336",
+        "4336",
+        "4633",
+        "4363"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4336",
+        "4336",
+        "4633",
+        "4633"
+      ],
+      "sign_splits": 0,
+      "marks": 1,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4336",
+        "4336",
+        "466",
+        "4353"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4336",
+        "4336",
+        "466",
+        "4363"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4336",
+        "4336",
+        "466",
+        "4633"
+      ],
+      "sign_splits": 0,
+      "marks": 1,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 5,
+      "max_bisections": 2,
+      "terminal_boxes": 3,
+      "fans": [
+        "4336",
+        "4353",
+        "4336",
+        "4353"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4336",
+        "4353",
+        "4336",
+        "4363"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 11,
+      "max_bisections": 4,
+      "terminal_boxes": 6,
+      "fans": [
+        "4336",
+        "4353",
+        "4336",
+        "4633"
+      ],
+      "sign_splits": 0,
+      "marks": 1,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4336",
+        "4353",
+        "4336",
+        "466"
+      ],
+      "sign_splits": 0,
+      "marks": 1,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 7,
+      "max_bisections": 3,
+      "terminal_boxes": 4,
+      "fans": [
+        "4336",
+        "4353",
+        "4353",
+        "4353"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4336",
+        "4353",
+        "4353",
+        "4363"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 49,
+      "max_bisections": 11,
+      "terminal_boxes": 25,
+      "fans": [
+        "4336",
+        "4353",
+        "4353",
+        "4633"
+      ],
+      "sign_splits": 0,
+      "marks": 1,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4336",
+        "4353",
+        "4353",
+        "466"
+      ],
+      "sign_splits": 0,
+      "marks": 1,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 5,
+      "max_bisections": 2,
+      "terminal_boxes": 3,
+      "fans": [
+        "4336",
+        "4353",
+        "4363",
+        "4353"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 5,
+      "max_bisections": 2,
+      "terminal_boxes": 3,
+      "fans": [
+        "4336",
+        "4353",
+        "4363",
+        "4363"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 5,
+      "max_bisections": 2,
+      "terminal_boxes": 3,
+      "fans": [
+        "4336",
+        "4353",
+        "4363",
+        "4633"
+      ],
+      "sign_splits": 0,
+      "marks": 1,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4336",
+        "4353",
+        "4363",
+        "466"
+      ],
+      "sign_splits": 0,
+      "marks": 1,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4336",
+        "4353",
+        "4633",
+        "4353"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4336",
+        "4353",
+        "4633",
+        "4363"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4336",
+        "4353",
+        "466",
+        "4353"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4336",
+        "4353",
+        "466",
+        "4363"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4336",
+        "4353",
+        "466",
+        "4633"
+      ],
+      "sign_splits": 0,
+      "marks": 1,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4336",
+        "4363",
+        "4336",
+        "4363"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4336",
+        "4363",
+        "4336",
+        "4633"
+      ],
+      "sign_splits": 0,
+      "marks": 1,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4336",
+        "4363",
+        "4336",
+        "466"
+      ],
+      "sign_splits": 0,
+      "marks": 1,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4336",
+        "4363",
+        "4353",
+        "4353"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4336",
+        "4363",
+        "4353",
+        "4363"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4336",
+        "4363",
+        "4353",
+        "466"
+      ],
+      "sign_splits": 0,
+      "marks": 1,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 5,
+      "max_bisections": 2,
+      "terminal_boxes": 3,
+      "fans": [
+        "4336",
+        "4363",
+        "4363",
+        "4353"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4336",
+        "4363",
+        "4363",
+        "4363"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 43,
+      "max_bisections": 10,
+      "terminal_boxes": 22,
+      "fans": [
+        "4336",
+        "4363",
+        "4363",
+        "4633"
+      ],
+      "sign_splits": 0,
+      "marks": 1,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4336",
+        "4363",
+        "4363",
+        "466"
+      ],
+      "sign_splits": 0,
+      "marks": 1,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4336",
+        "4363",
+        "4633",
+        "4353"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4336",
+        "4363",
+        "4633",
+        "4363"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4336",
+        "4363",
+        "466",
+        "4353"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4336",
+        "4363",
+        "466",
+        "4363"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4336",
+        "4363",
+        "466",
+        "4633"
+      ],
+      "sign_splits": 0,
+      "marks": 1,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 25,
+      "max_bisections": 5,
+      "terminal_boxes": 13,
+      "fans": [
+        "4336",
+        "4633",
+        "4353",
+        "4353"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4336",
+        "4633",
+        "4353",
+        "4363"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4336",
+        "4633",
+        "4353",
+        "466"
+      ],
+      "sign_splits": 0,
+      "marks": 1,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 11,
+      "max_bisections": 3,
+      "terminal_boxes": 6,
+      "fans": [
+        "4336",
+        "4633",
+        "4363",
+        "4363"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4336",
+        "4633",
+        "4363",
+        "466"
+      ],
+      "sign_splits": 0,
+      "marks": 1,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4336",
+        "466",
+        "4353",
+        "4353"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4336",
+        "466",
+        "4353",
+        "4363"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4336",
+        "466",
+        "4353",
+        "466"
+      ],
+      "sign_splits": 0,
+      "marks": 1,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4336",
+        "466",
+        "4363",
+        "4353"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4336",
+        "466",
+        "4363",
+        "4363"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4336",
+        "466",
+        "4363",
+        "466"
+      ],
+      "sign_splits": 0,
+      "marks": 1,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4336",
+        "466",
+        "4633",
+        "4353"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4336",
+        "466",
+        "4633",
+        "4363"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4336",
+        "466",
+        "466",
+        "4353"
+      ],
+      "sign_splits": 0,
+      "marks": 1,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4336",
+        "466",
+        "466",
+        "4363"
+      ],
+      "sign_splits": 0,
+      "marks": 1,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 73,
+      "max_bisections": 9,
+      "terminal_boxes": 37,
+      "fans": [
+        "4353",
+        "4353",
+        "4353",
+        "4353"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4353",
+        "4353",
+        "4353",
+        "4363"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4353",
+        "4353",
+        "4353",
+        "466"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 13,
+      "max_bisections": 3,
+      "terminal_boxes": 7,
+      "fans": [
+        "4353",
+        "4353",
+        "4363",
+        "4363"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4353",
+        "4353",
+        "4363",
+        "466"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4353",
+        "4353",
+        "466",
+        "466"
+      ],
+      "sign_splits": 0,
+      "marks": 1,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4353",
+        "4363",
+        "4353",
+        "4363"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4353",
+        "4363",
+        "4353",
+        "466"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4353",
+        "4363",
+        "4363",
+        "4363"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4353",
+        "4363",
+        "4363",
+        "466"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4353",
+        "4363",
+        "466",
+        "4363"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4353",
+        "4363",
+        "466",
+        "466"
+      ],
+      "sign_splits": 0,
+      "marks": 1,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4353",
+        "466",
+        "4353",
+        "466"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4353",
+        "466",
+        "4363",
+        "466"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 45,
+      "max_bisections": 7,
+      "terminal_boxes": 23,
+      "fans": [
+        "4363",
+        "4363",
+        "4363",
+        "4363"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4363",
+        "4363",
+        "4363",
+        "466"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4363",
+        "4363",
+        "466",
+        "466"
+      ],
+      "sign_splits": 0,
+      "marks": 1,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "4363",
+        "466",
+        "4363",
+        "466"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 0
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "43333",
+        "4336",
+        "4336",
+        "4336"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "43333",
+        "4336",
+        "4336",
+        "4353"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "43333",
+        "4336",
+        "4336",
+        "4363"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "43333",
+        "4336",
+        "4336",
+        "4633"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "43333",
+        "4336",
+        "4336",
+        "466"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 13,
+      "max_bisections": 4,
+      "terminal_boxes": 7,
+      "fans": [
+        "43333",
+        "4336",
+        "4353",
+        "4336"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 15,
+      "max_bisections": 5,
+      "terminal_boxes": 8,
+      "fans": [
+        "43333",
+        "4336",
+        "4353",
+        "4353"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 9,
+      "max_bisections": 3,
+      "terminal_boxes": 5,
+      "fans": [
+        "43333",
+        "4336",
+        "4353",
+        "4363"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 7,
+      "max_bisections": 3,
+      "terminal_boxes": 4,
+      "fans": [
+        "43333",
+        "4336",
+        "4353",
+        "4633"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "43333",
+        "4336",
+        "4353",
+        "466"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 7,
+      "max_bisections": 2,
+      "terminal_boxes": 4,
+      "fans": [
+        "43333",
+        "4336",
+        "4363",
+        "4336"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 9,
+      "max_bisections": 3,
+      "terminal_boxes": 5,
+      "fans": [
+        "43333",
+        "4336",
+        "4363",
+        "4353"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 27,
+      "max_bisections": 8,
+      "terminal_boxes": 14,
+      "fans": [
+        "43333",
+        "4336",
+        "4363",
+        "4363"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 11,
+      "max_bisections": 4,
+      "terminal_boxes": 6,
+      "fans": [
+        "43333",
+        "4336",
+        "4363",
+        "4633"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "43333",
+        "4336",
+        "4363",
+        "466"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 29,
+      "max_bisections": 9,
+      "terminal_boxes": 15,
+      "fans": [
+        "43333",
+        "4336",
+        "4533",
+        "4335"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 101,
+      "max_bisections": 40,
+      "terminal_boxes": 51,
+      "fans": [
+        "43333",
+        "4336",
+        "4633",
+        "4336"
+      ],
+      "sign_splits": 1,
+      "marks": 1,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 19,
+      "max_bisections": 6,
+      "terminal_boxes": 10,
+      "fans": [
+        "43333",
+        "4336",
+        "4633",
+        "4353"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 9,
+      "max_bisections": 3,
+      "terminal_boxes": 5,
+      "fans": [
+        "43333",
+        "4336",
+        "4633",
+        "4363"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "43333",
+        "4336",
+        "4633",
+        "466"
+      ],
+      "sign_splits": 0,
+      "marks": 1,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "43333",
+        "4336",
+        "466",
+        "4336"
+      ],
+      "sign_splits": 0,
+      "marks": 1,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "43333",
+        "4336",
+        "466",
+        "4353"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "43333",
+        "4336",
+        "466",
+        "4363"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "43333",
+        "4336",
+        "466",
+        "4633"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "43333",
+        "4336",
+        "466",
+        "466"
+      ],
+      "sign_splits": 0,
+      "marks": 1,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "43333",
+        "4353",
+        "4336",
+        "4336"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 23,
+      "max_bisections": 6,
+      "terminal_boxes": 12,
+      "fans": [
+        "43333",
+        "4353",
+        "4336",
+        "4353"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 15,
+      "max_bisections": 5,
+      "terminal_boxes": 8,
+      "fans": [
+        "43333",
+        "4353",
+        "4336",
+        "4363"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "43333",
+        "4353",
+        "4336",
+        "466"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 25,
+      "max_bisections": 5,
+      "terminal_boxes": 13,
+      "fans": [
+        "43333",
+        "4353",
+        "4353",
+        "4336"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 55,
+      "max_bisections": 7,
+      "terminal_boxes": 28,
+      "fans": [
+        "43333",
+        "4353",
+        "4353",
+        "4353"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 13,
+      "max_bisections": 3,
+      "terminal_boxes": 7,
+      "fans": [
+        "43333",
+        "4353",
+        "4353",
+        "4363"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "43333",
+        "4353",
+        "4353",
+        "466"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 5,
+      "max_bisections": 2,
+      "terminal_boxes": 3,
+      "fans": [
+        "43333",
+        "4353",
+        "4363",
+        "4336"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 11,
+      "max_bisections": 3,
+      "terminal_boxes": 6,
+      "fans": [
+        "43333",
+        "4353",
+        "4363",
+        "4353"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 15,
+      "max_bisections": 3,
+      "terminal_boxes": 8,
+      "fans": [
+        "43333",
+        "4353",
+        "4363",
+        "4363"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "43333",
+        "4353",
+        "4363",
+        "466"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 33,
+      "max_bisections": 8,
+      "terminal_boxes": 17,
+      "fans": [
+        "43333",
+        "4353",
+        "4533",
+        "4335"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 95,
+      "max_bisections": 9,
+      "terminal_boxes": 48,
+      "fans": [
+        "43333",
+        "4353",
+        "4633",
+        "4336"
+      ],
+      "sign_splits": 0,
+      "marks": 1,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 11,
+      "max_bisections": 3,
+      "terminal_boxes": 6,
+      "fans": [
+        "43333",
+        "4353",
+        "4633",
+        "4363"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "43333",
+        "4353",
+        "4633",
+        "466"
+      ],
+      "sign_splits": 0,
+      "marks": 1,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "43333",
+        "4353",
+        "466",
+        "4336"
+      ],
+      "sign_splits": 0,
+      "marks": 1,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "43333",
+        "4353",
+        "466",
+        "4353"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "43333",
+        "4353",
+        "466",
+        "4363"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "43333",
+        "4353",
+        "466",
+        "466"
+      ],
+      "sign_splits": 0,
+      "marks": 1,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "43333",
+        "4363",
+        "4336",
+        "4336"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 7,
+      "max_bisections": 3,
+      "terminal_boxes": 4,
+      "fans": [
+        "43333",
+        "4363",
+        "4336",
+        "4363"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "43333",
+        "4363",
+        "4336",
+        "466"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 7,
+      "max_bisections": 3,
+      "terminal_boxes": 4,
+      "fans": [
+        "43333",
+        "4363",
+        "4353",
+        "4336"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 7,
+      "max_bisections": 3,
+      "terminal_boxes": 4,
+      "fans": [
+        "43333",
+        "4363",
+        "4353",
+        "4363"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "43333",
+        "4363",
+        "4353",
+        "466"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 11,
+      "max_bisections": 3,
+      "terminal_boxes": 6,
+      "fans": [
+        "43333",
+        "4363",
+        "4363",
+        "4336"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 51,
+      "max_bisections": 7,
+      "terminal_boxes": 26,
+      "fans": [
+        "43333",
+        "4363",
+        "4363",
+        "4363"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "43333",
+        "4363",
+        "4363",
+        "466"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 55,
+      "max_bisections": 8,
+      "terminal_boxes": 28,
+      "fans": [
+        "43333",
+        "4363",
+        "4533",
+        "4335"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 55,
+      "max_bisections": 10,
+      "terminal_boxes": 28,
+      "fans": [
+        "43333",
+        "4363",
+        "4633",
+        "4336"
+      ],
+      "sign_splits": 0,
+      "marks": 1,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "43333",
+        "4363",
+        "4633",
+        "466"
+      ],
+      "sign_splits": 0,
+      "marks": 1,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "43333",
+        "4363",
+        "466",
+        "4336"
+      ],
+      "sign_splits": 0,
+      "marks": 1,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "43333",
+        "4363",
+        "466",
+        "4363"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "43333",
+        "4363",
+        "466",
+        "466"
+      ],
+      "sign_splits": 0,
+      "marks": 1,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 41,
+      "max_bisections": 6,
+      "terminal_boxes": 21,
+      "fans": [
+        "43333",
+        "4533",
+        "4335",
+        "4336"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "43333",
+        "4533",
+        "4335",
+        "466"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "43333",
+        "4633",
+        "4336",
+        "4336"
+      ],
+      "sign_splits": 0,
+      "marks": 1,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "43333",
+        "4633",
+        "4336",
+        "466"
+      ],
+      "sign_splits": 0,
+      "marks": 1,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "43333",
+        "4633",
+        "4353",
+        "4336"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "43333",
+        "4633",
+        "4353",
+        "466"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "43333",
+        "4633",
+        "4363",
+        "4336"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "43333",
+        "4633",
+        "4363",
+        "466"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "43333",
+        "4633",
+        "4633",
+        "466"
+      ],
+      "sign_splits": 0,
+      "marks": 1,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "43333",
+        "466",
+        "4336",
+        "466"
+      ],
+      "sign_splits": 0,
+      "marks": 1,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "43333",
+        "466",
+        "4353",
+        "466"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "43333",
+        "466",
+        "4363",
+        "466"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 1
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "43333",
+        "43333",
+        "4336",
+        "4336"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 2
+    },
+    {
+      "result": "excluded",
+      "nodes": 89,
+      "max_bisections": 12,
+      "terminal_boxes": 45,
+      "fans": [
+        "43333",
+        "43333",
+        "4336",
+        "4353"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 2
+    },
+    {
+      "result": "excluded",
+      "nodes": 107,
+      "max_bisections": 20,
+      "terminal_boxes": 54,
+      "fans": [
+        "43333",
+        "43333",
+        "4336",
+        "4363"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 2
+    },
+    {
+      "result": "excluded",
+      "nodes": 2319,
+      "max_bisections": 40,
+      "terminal_boxes": 1160,
+      "fans": [
+        "43333",
+        "43333",
+        "4336",
+        "4633"
+      ],
+      "sign_splits": 1,
+      "marks": 0,
+      "five": 2
+    },
+    {
+      "result": "excluded",
+      "nodes": 7,
+      "max_bisections": 3,
+      "terminal_boxes": 4,
+      "fans": [
+        "43333",
+        "43333",
+        "4336",
+        "466"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 2
+    },
+    {
+      "result": "excluded",
+      "nodes": 389,
+      "max_bisections": 13,
+      "terminal_boxes": 195,
+      "fans": [
+        "43333",
+        "43333",
+        "4353",
+        "4336"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 2
+    },
+    {
+      "result": "excluded",
+      "nodes": 701,
+      "max_bisections": 17,
+      "terminal_boxes": 351,
+      "fans": [
+        "43333",
+        "43333",
+        "4353",
+        "4353"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 2
+    },
+    {
+      "result": "excluded",
+      "nodes": 49,
+      "max_bisections": 6,
+      "terminal_boxes": 25,
+      "fans": [
+        "43333",
+        "43333",
+        "4353",
+        "4363"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 2
+    },
+    {
+      "result": "excluded",
+      "nodes": 21,
+      "max_bisections": 6,
+      "terminal_boxes": 11,
+      "fans": [
+        "43333",
+        "43333",
+        "4353",
+        "466"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 2
+    },
+    {
+      "result": "excluded",
+      "nodes": 89,
+      "max_bisections": 8,
+      "terminal_boxes": 45,
+      "fans": [
+        "43333",
+        "43333",
+        "4363",
+        "4336"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 2
+    },
+    {
+      "result": "excluded",
+      "nodes": 1163,
+      "max_bisections": 20,
+      "terminal_boxes": 582,
+      "fans": [
+        "43333",
+        "43333",
+        "4363",
+        "4363"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 2
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "43333",
+        "43333",
+        "4363",
+        "466"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 2
+    },
+    {
+      "result": "excluded",
+      "nodes": 13717,
+      "max_bisections": 25,
+      "terminal_boxes": 6859,
+      "fans": [
+        "43333",
+        "43333",
+        "4533",
+        "4335"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 2
+    },
+    {
+      "result": "excluded",
+      "nodes": 30425,
+      "max_bisections": 28,
+      "terminal_boxes": 15213,
+      "fans": [
+        "43333",
+        "43333",
+        "4633",
+        "4336"
+      ],
+      "sign_splits": 0,
+      "marks": 1,
+      "five": 2
+    },
+    {
+      "result": "excluded",
+      "nodes": 45,
+      "max_bisections": 11,
+      "terminal_boxes": 23,
+      "fans": [
+        "43333",
+        "43333",
+        "4633",
+        "466"
+      ],
+      "sign_splits": 0,
+      "marks": 1,
+      "five": 2
+    },
+    {
+      "result": "excluded",
+      "nodes": 75,
+      "max_bisections": 11,
+      "terminal_boxes": 38,
+      "fans": [
+        "43333",
+        "43333",
+        "466",
+        "466"
+      ],
+      "sign_splits": 0,
+      "marks": 1,
+      "five": 2
+    },
+    {
+      "result": "excluded",
+      "nodes": 157,
+      "max_bisections": 40,
+      "terminal_boxes": 79,
+      "fans": [
+        "43333",
+        "4336",
+        "43333",
+        "4336"
+      ],
+      "sign_splits": 1,
+      "marks": 0,
+      "five": 2
+    },
+    {
+      "result": "excluded",
+      "nodes": 83,
+      "max_bisections": 8,
+      "terminal_boxes": 42,
+      "fans": [
+        "43333",
+        "4336",
+        "43333",
+        "4353"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 2
+    },
+    {
+      "result": "excluded",
+      "nodes": 275,
+      "max_bisections": 16,
+      "terminal_boxes": 138,
+      "fans": [
+        "43333",
+        "4336",
+        "43333",
+        "4363"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 2
+    },
+    {
+      "result": "excluded",
+      "nodes": 27,
+      "max_bisections": 7,
+      "terminal_boxes": 14,
+      "fans": [
+        "43333",
+        "4336",
+        "43333",
+        "4633"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 2
+    },
+    {
+      "result": "excluded",
+      "nodes": 9,
+      "max_bisections": 4,
+      "terminal_boxes": 5,
+      "fans": [
+        "43333",
+        "4336",
+        "43333",
+        "466"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 2
+    },
+    {
+      "result": "excluded",
+      "nodes": 499,
+      "max_bisections": 15,
+      "terminal_boxes": 250,
+      "fans": [
+        "43333",
+        "4353",
+        "43333",
+        "4353"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 2
+    },
+    {
+      "result": "excluded",
+      "nodes": 589,
+      "max_bisections": 18,
+      "terminal_boxes": 295,
+      "fans": [
+        "43333",
+        "4353",
+        "43333",
+        "4363"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 2
+    },
+    {
+      "result": "excluded",
+      "nodes": 21,
+      "max_bisections": 6,
+      "terminal_boxes": 11,
+      "fans": [
+        "43333",
+        "4353",
+        "43333",
+        "466"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 2
+    },
+    {
+      "result": "excluded",
+      "nodes": 475,
+      "max_bisections": 19,
+      "terminal_boxes": 238,
+      "fans": [
+        "43333",
+        "4363",
+        "43333",
+        "4363"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 2
+    },
+    {
+      "result": "excluded",
+      "nodes": 23,
+      "max_bisections": 7,
+      "terminal_boxes": 12,
+      "fans": [
+        "43333",
+        "4363",
+        "43333",
+        "466"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 2
+    },
+    {
+      "result": "excluded",
+      "nodes": 1,
+      "max_bisections": 0,
+      "terminal_boxes": 1,
+      "fans": [
+        "43333",
+        "466",
+        "43333",
+        "466"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 2
+    },
+    {
+      "result": "excluded",
+      "nodes": 26361,
+      "max_bisections": 35,
+      "terminal_boxes": 13181,
+      "fans": [
+        "43333",
+        "43333",
+        "43333",
+        "4336"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 3
+    },
+    {
+      "result": "excluded",
+      "nodes": 12475,
+      "max_bisections": 26,
+      "terminal_boxes": 6238,
+      "fans": [
+        "43333",
+        "43333",
+        "43333",
+        "4353"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 3
+    },
+    {
+      "result": "excluded",
+      "nodes": 62423,
+      "max_bisections": 35,
+      "terminal_boxes": 31212,
+      "fans": [
+        "43333",
+        "43333",
+        "43333",
+        "4363"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 3
+    },
+    {
+      "result": "excluded",
+      "nodes": 417,
+      "max_bisections": 16,
+      "terminal_boxes": 209,
+      "fans": [
+        "43333",
+        "43333",
+        "43333",
+        "466"
+      ],
+      "sign_splits": 0,
+      "marks": 0,
+      "five": 3
+    },
+    {
+      "fans": [
+        "43333",
+        "43333",
+        "43333",
+        "43333"
+      ],
+      "marks": 0,
+      "five": 4,
+      "result": "excluded",
+      "side_stars": [
+        {
+          "result": "excluded",
+          "nodes": 69171,
+          "max_bisections": 36,
+          "terminal_boxes": 34586,
+          "star": "33333",
+          "face": "T"
+        },
+        {
+          "result": "excluded",
+          "nodes": 228597,
+          "max_bisections": 40,
+          "terminal_boxes": 114299,
+          "star": "33353",
+          "face": "T"
+        },
+        {
+          "result": "excluded",
+          "nodes": 1065,
+          "max_bisections": 20,
+          "terminal_boxes": 533,
+          "star": "3653",
+          "face": "T"
+        },
+        {
+          "result": "excluded",
+          "nodes": 179,
+          "max_bisections": 13,
+          "terminal_boxes": 90,
+          "star": "6353",
+          "face": "Z"
+        },
+        {
+          "result": "excluded",
+          "nodes": 18675,
+          "max_bisections": 31,
+          "terminal_boxes": 9338,
+          "star": "6533",
+          "face": "Z"
+        },
+        {
+          "result": "excluded",
+          "nodes": 37,
+          "max_bisections": 8,
+          "terminal_boxes": 19,
+          "star": "656",
+          "face": "Z"
+        }
+      ],
+      "nodes": 317724,
+      "max_bisections": 40,
+      "terminal_boxes": 158865
+    }
+  ]
+}

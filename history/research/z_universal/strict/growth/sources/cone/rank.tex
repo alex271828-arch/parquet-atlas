@@ -1,0 +1,60 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,margin=.96in]{geometry}
+\usepackage{amssymb}
+\title{A rank test when every pentagon must survive}
+\date{}
+\begin{document}
+\maketitle
+
+Use the notation of \emph{Pentagon sides and irreducibility in pass $Z$}.
+The signed length space $V$ refers to a realized sphere map.
+Write $K=\{v\in V:v_m=0\text{ on every pentagon side }m\}$.
+
+\medskip
+\noindent\textbf{Lemma.}
+If a source has pentagons, then $K=0$ except possibly when there are
+exactly two disjoint pentagons. In this case $\dim K\le1$.
+Equality requires parallel translates of one pentagon, and every
+nonzero element of $K$ varies every edge outside the five strips.
+
+\begin{proof}
+Without a pentagon-preserving flat limit, the cone criterion expresses
+every coordinate on $V$ in terms of pentagon sides alone. Thus $K=0$.
+
+Otherwise the two retained pentagons are the opposite faces exposed
+at the two plane normals and so were parallel and disjoint. The flat
+solution space spanned by their common pentagon variations has
+dimension three. Write it as $W$. The flat-pair criterion gives
+$V=W+\mathbb R\ell$, where $\ell$ is any original positive
+realization. Each $w\in W$ has equal entries along a strip and is
+zero away from the strips. In particular $K\cap W=0$, so
+$\dim K\le1$.
+
+If $0\ne v=w+t\ell\in K$, then $t\ne0$. It follows that all off-strip
+edges vary. Both ends of each strip have equal $\ell$-lengths since
+both have zero $v$-lengths. The two pentagons therefore agree up to
+translation, as their corresponding directions agree.
+\end{proof}
+
+\medskip
+\noindent\textbf{Application to growth.}
+Identify equal lengths, freeze all classes incident to pentagons or
+unfinished face paths, and use one column for each remaining class.
+For every completed trapezoid impose the signed equation
+$\delta L-\delta s-\delta a=0$. Any null vector extends by zero
+on every unassigned edge. It satisfies all equations of any
+completion, since every open face has only frozen or unassigned
+edges. These variations inject into $K$.
+
+Thus one can allow nullity one whenever a completion with two
+disjoint pentagons remains possible. Alternatively, give such
+completions a separate search with no rank test. All remaining
+completions with pentagons require independent columns. In the
+pentagon-free case use the original scaling allowance on a closed
+map, keeping the separate two-triangle exception.
+
+This argument does not require a bound on the number of five-acute
+apices. A count of apices alone cannot rule out two pentagons in
+the target range. For example, the recorded sources with rectangles
+at $(p,u)=(2,2)$ and $(2,5)$ have $d=8$ and $d=5$ respectively.
+\end{document}

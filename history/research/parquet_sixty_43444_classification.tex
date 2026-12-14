@@ -1,0 +1,120 @@
+\documentclass[10pt]{amsart}
+\usepackage[hmargin=.94in,vmargin=.78in]{geometry}
+\usepackage{booktabs}
+\title{The \(43444\) belts in pass \(B\)}
+\date{}
+\begin{document}
+\maketitle
+
+In residual pass \(B\), exactly \(622{,}444\) unmarked parquet-polyhedron
+types contain a face \(B=(3,6,6,6,6)\) of degree pattern \(43444\), up to
+reflection. Of these, \(612{,}151\) occur in an earlier degree pattern
+and \(\mathbf{10{,}293}\) are new. We read the degrees from the acute corner,
+with the trivalent corner second. A label \(k\) stands for \(\pi-2\pi/k\).
+The residual face palette consists of the three mixed words \(B,(3,3,6,6)\)
+and \((3,6,3,6)\), together with the equiangular labels
+\(3,4,5,6,8,10,12,16,20\).
+
+\section*{Closures by belt}
+The following ten belts exhaust the closures. Every count of types
+forgets the marked \(B\). The last column assigns a new type to its
+lowest-numbered belt.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+Belt&Layers on PPs&Positive cores&Closed types&New types&First counted here\\
+\midrule
+6 &12&12&12&12&12\\
+10&11&24&65&9&9\\
+11& 2& 2&2&2&2\\
+12& 6&14&1,147&167&167\\
+18& 9&43&259&53&53\\
+26&10&153&355,256&6,592&6,592\\
+30&19&62&374&65&65\\
+31& 1&1&1&1&1\\
+32& 2&4&324&44&44\\
+38&24&331&401,414&5,280&3,348\\
+\midrule
+Union&96&584&622,444&10,293&10,293\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The only overlap between distinct belts is \(26\cap38\), comprising
+\(136{,}410\) types, of which \(1{,}932\) are new. Together these belts
+account for \(9{,}940\) of the new types. The immediately preceding
+pattern \(34444\) has empty intersection with \(43444\).
+
+\section*{From angular belts to reduced cores}
+The trivalent link fixes the folds on its two incident edges. Propagate
+each fold across the next two quadrivalent corners and equate them on
+the common edge. Of 82 directed rings with two strictly convex
+half-chains in the chosen reading, 41 satisfy the equality. The
+reflected reading \(44443\) gives their mirrors. A second computation
+walks the four links successively in Cartesian coordinates. Among
+4,007 edge-compatible rings, 3,594 fail strict convexity, 372 return
+the wrong fold, and the same 41 return the prescribed fold.
+
+Assigning whole panel words gives \(31{,}610\) possibilities. The
+outer links admit \(5{,}423\), shared positive edge lengths admit
+\(5{,}245\), and strict facet support on the ten-face disk admits
+\(5{,}238\). All seven strict-support obstructions occur on belt 6.
+The core search retains all \(5{,}245\) inputs.
+
+\newpage
+\section*{Contraction, reopening, and newness}
+An ordinary edge separates the two \(6\)-sectors at both of its
+\((5,6,6)\) endpoints. Its contraction in the normal fan preserves all
+face normals and the directions of all surviving edges. An ordinary
+edge of \(B\) would require two adjacent trivalent corners. An ordinary
+edge ending transversely at \(B\) would require a \(5\)-sector of \(B\).
+The marked pentagon therefore survives contraction. It also cannot be
+created by splitting a smaller core face, since each split on that face
+would produce two trivalent corners. An optional split at the acute
+corner of a surviving marked \(B\) must stay closed.
+
+The \(5{,}245\) first layers give \(6{,}540\) possible restrictions
+of ordinary-edge contraction to the marked disk, reducing to \(5{,}182\)
+distinct marked roots. Opening the recorded sites recovers each original
+disk. Every possible additional coincidence of two named vertices
+was checked; 33 of the \(864{,}127\) pairs required a positive-length
+separation certificate. Two orders of extending a boundary edge with a
+finite fold menu visited \(37{,}998\) and \(42{,}285\) nodes and exhausted
+every root. Exactly 91 roots yielded a closed frame. Both orders
+gave the same 846 marked closed presentations, on 715 unmarked
+angular cores, with no undetermined rim.
+
+On each closed frame, a subset of optional sites specifies ordinary
+edges to reopen. Both incident faces must give a newly inserted edge
+the same length and opposite directed tangents. For every face the
+oriented edge vectors, with positive shared lengths, must sum to zero.
+The \(1{,}595\) accepted marked local choices recover 117 different
+first layers before the global metric test. Positive openings exist
+on 584 cores and give 96 first layers. All \(452\) cores contributing
+new types are included in that count. Face lengths remain free throughout
+the tests. Each mixed face in this palette admits a parquet dissection
+by cutting a small equilateral triangle from every acute corner, leaving
+an equiangular hexagon.
+
+The exceptional metric case occurs on a 21-facet core of belt 30,
+layer 1, with no optional openings. With vertices of \(B\) numbered
+from 0, three signed combinations of its global face-closure equations
+give, respectively, \(\ell_{04}=0,\ \ell_{12}=0,\ \ell_{23}=0\).
+The core consequently contributes zero types. Direct elimination in a
+second vertex numbering gives ten edges forced to zero on the same core.
+
+Finally, take orbits of the feasible subsets under all angle-preserving
+automorphisms of the maximal core, including reflections. Read the
+degree pattern on \emph{every} expanded \(B\), including other pentagons
+created upon opening a quadrilateral or triangle. A type belongs to
+an earlier pass precisely when some \(B\) has only degrees three and
+four with at most three quadrivalent corners, or has pattern \(34444\).
+The family computation and a separate finite-set orbit count agree
+core by core and first layer by first layer. All 456 previously archived
+explicit \(43444\) controls were recovered.
+
+Belt 11, layer 13 supplies a small new representative with
+\((V,E,F)=(27,48,23)\). Both of its \(B\) faces have the same belt
+and layer. The coordinate certificate verifies strict facet support,
+all labelled angles, and positive shared edges.
+\end{document}

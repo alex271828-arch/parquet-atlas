@@ -1,0 +1,175 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,booktabs}
+\title{The flexible triangle flanks of the seven-face Q27 patch}
+\author{}
+\begin{document}
+\maketitle
+Write $T=3^3$, $P=5^5$, $Z=(3,3,6,6)$ and $\alpha_k=\pi-2\pi/k$.
+The three old triangular flanks of the TTT patch can have an ordinary
+four-link $F$ or an exceptional five-link $X$. In this note all folds
+are cosines of interior dihedrals. Faces carry their cyclic angle
+words and may have arbitrary permitted lengths. We prove that XXF
+has no closure and that XFF has six unmarked reduced angular cores.
+To count parquet polyhedra arising from a core one must still test
+which sites can open simultaneously and quotient by its automorphisms.
+
+\section{A single flank next to an ordinary flank}
+At an $X$ corner name the cyclic facets $T,P,N,M,R$, with labels
+$3,5,3,3,3$. The old hinge is $c=-\sqrt{(5+2\sqrt5)/15}$. Denote
+the $P,N$ hinge by $y$, the $R,M$ hinge by $g$, and the $N,M$ hinge
+by $h$. The strict quintivalent interval is
+\[
+ -\sqrt{(65+2\sqrt5)/75}<y<c.
+\]
+The old finite-tip fold calculation gives only the two excluded
+endpoints for an incident ordinary flank. Indeed, with fixed old
+$T,P$ hinge, testing each zero- or one-sector completion amounts to
+intersecting two small circles, and testing that the resulting
+link is strictly convex. With two missing sectors the remaining
+angle sum is less than $132^\circ$, so they are both $3$. Each
+P-side panel at such an $F/X$ tip therefore has two consecutive
+$3$ corners, hence is $T$ or $Z$. The $T$-side panel $R$ also has
+this property because of the two ends of its $X$ flank. Reversal of
+the same $(3,5,3,3,3)$ link shows that the two sides of $N$ have
+hinge $h$. The corresponding side hinges of $R$ are both $g$.
+Determination by reversal uses strict convexity to select the exterior
+intersection of the two small circles.
+
+Put $u=(1-3g)/4$ and $v=(1-3h)/4$. The four rays surrounding the
+three $3$ sectors have a fixed endpoint scalar product
+$C_{10}=\cos\alpha_{10}$. Thus
+\[
+ H(u,v)=\det\begin{pmatrix}
+ 1&1/2&1/2-v&C_{10}\\1/2&1&1/2&1/2-u\\
+ 1/2-v&1/2&1&1/2\\C_{10}&1/2-u&1/2&1
+ \end{pmatrix}=0.
+\]
+The parameter $u$ is strictly monotone in $y$. With
+$C_i=\cos\alpha_i$ and $S_i=\sin\alpha_i$ one has
+\[
+ g=\frac{C_3 C_{10}-C_3^2}{S_3^2}
+   +\frac{C_3-C_5 C_{10}}{S_3 S_5}\,y
+   +\sqrt{1-c^2}\sqrt{1-y^2}.
+\]
+The coefficient of $y$ is positive and $y<0$. The physical interval
+for $u$ is $((1+\sqrt5)/4,1)$, with reversed orientation.
+
+If a far corner neighboring $R$ or $N$ has label $6$, its known
+sectors leave at most one missing sector. This supplies a single
+spherical gap equation. If all neighboring far corners have label
+$3$, the middle face $M$ has three consecutive $3$ corners and
+must be a triangle. At each end of its third edge a single missing
+sector again supplies a gap equation. Otherwise the missing sectors
+form an ordered pair
+\[
+ (a,b)\in\{(3,3),(3,4),(4,3),(3,5),(5,3)\}.
+\]
+Here $b$ touches the third edge of $M$. At the two ends $b$ must be
+the same, since the only possible distinct consecutive labels are
+$3$ and $6$. Let $d$ be that edge's fold and
+$k=C_3C_b+S_3S_b d$. For a panel of kind $L$, put
+\[
+ (z_T(x),t_T(x))=(1-2x^2,1/2-x),\qquad
+ (z_Z(x),t_Z(x))=(-x,-1/2).
+\]
+The first ray of $M$, the second ray, the last ray of the known fan,
+and the ray between the two missing sectors give
+\[
+ E_{L,a,b}(x,k)=\det\begin{pmatrix}
+  1&1/2&z_L(x)&C_b\\1/2&1&t_L(x)&k\\
+  z_L(x)&t_L(x)&1&C_a\\C_b&k&C_a&1
+ \end{pmatrix}=0.
+\]
+Take the resultant in $k$ of the two end equations for $x=u,v$,
+then the resultant in $v$ with $H$, then the field norm from
+$\mathbb Q(\sqrt5)$. None of the 44 resultants is identically zero.
+All operations use polynomials; hence singular configurations and
+coincident intersection points are included. For the separate
+single-gap equations the same projection through $H$ handles an
+exception at the $v$ end. Certified root isolation gives 114 real
+roots in the open physical interval. Substituting the proper physical
+square-root signs and testing the possible third-edge fold enclosures
+leaves the following eleven candidates, in increasing $y$.
+\[
+\begin{array}{r r r r}
+1&-.95070245& 7&-.92504751\\
+2&-.94818755& 8&-.91835255\\
+3&-.94750563& 9&-.90759803\\
+4&-.94193374&10&-.90600030\\
+5&-.93732008&11&-.89937423\\
+6&-.93157448&&
+\end{array}
+\]
+The stored irreducible $u$ polynomials and their isolating selectors,
+rather than the displayed rounded $y$ values, specify these settings.
+
+\section{The two residual boundaries}
+In XFF the unique open leaf has sixteen facets. Its boundary is a
+ten-cycle of alternating triangular and pentagonal sides. At each
+vertex the old adjoining $T,P$ sectors have hinge $c$. The strict
+$X$ mode propagates with the same $y$ all the way around the cycle:
+on a $T$ edge its two ends have the same fold and cannot be ordinary,
+and on a $P$ edge the finite-tip alternatives were excluded above.
+Consequently the scalar table applies on both sides of every new
+panel. For eight generic settings the third edge of $M$ has only one
+ordered completion at either endpoint. At least one of the two panels
+must be $T$ with different missing labels $a,b$. Reading from the
+other end of its base reverses the missing ordered pair at its unique
+apex, which contradicts uniqueness. At each exceptional setting
+$4,8$, only one of the two panel sides can have a $6$ neighbor.
+Such a panel must be a triangle with far sectors $3,6$ and a single
+missing $5$. Among ten middle faces at most five can consequently
+have a far $6$. For any remaining true middle triangle, testing the
+additional mixed apex at the neighboring end gives disjoint third-edge
+folds. Both exceptional settings are excluded.
+
+For XXF, the two $y$ values must separately occur in the list. At the
+common pentagon tip only four unordered pairs survive
+\[
+ (9,11),\ (10,10),\ (10,11),\ (11,11).
+\]
+In the unique ten-face open leaf, the boundary contains a five-side
+segment of types $P,T,P,T,P$. The four intervening vertices have the
+fixed old $T,P$ chain. Hence both ends of the middle $P$ side obey
+the same scalar table for its given $y$. For each of settings
+$9,10,11$ its outside panel must be $T$ with a unique asymmetric
+missing pair. The reversal contradiction excludes all four pairs.
+
+\section{The remaining XFF fold}
+Setting $6$ occurs in the exact unit-edge $J_{25}$ model. Its ten
+panels have the same kind, either all $T$ or all $Z$, and every $M$
+is a genuine triangle. For the $T$ band the possibilities at the
+upper rim are a single $10$, alternating $(3,4),(4,3)$, or alternating
+$(3,5),(5,3)$. For the $Z$ band one has a single $20$, the ordered
+pair $(3,5)$ everywhere, or $(5,3)$ everywhere. All three choices
+on each rim are included in the angular walk with every permitted
+exterior word. The unit $J_{25}$ supplies the angular frame for the
+first band and its horizontal midsection for the second. This use
+of a representative fixes the normals and edge directions, which
+are forced by the local links at the surviving fold. No edge length
+of that representative is imposed on another member of the class.
+The upper boundary edges are horizontal with constant successive turns
+of $36^\circ$ or $18^\circ$. A positive closed realization of such
+an oriented boundary is strictly convex and has distinct vertices.
+
+The exterior search closes to five distinct angular cores over $T$,
+with facet counts $37,47,47,51,52$, and one over $Z$, with $37$
+facets and one $20$-gon. The regular-face models are $J_{25},J_{47},J_{48}$.
+There is no further free boundary. An independent pivot order has exactly
+the same multiplicities on all six unmarked cores. The marked opening test
+and the unmarked automorphism quotient give the following counts.
+\[
+\begin{array}{lrrrrrr}
+\text{core}&J_{25}&J_{47}&J_{48}&\text{mixed }37&\text{mixed }47&\text{mixed }51\\
+\text{PP types}&23&27&2387&112&27&316
+\end{array}
+\]
+Their sum is $2892$. The six core hashes are absent from the fixed-rim
+ledger, so there is no overlap with the fixed-rim types. The three
+reproducible programs in the research directory are recorded below.
+\begin{quote}\small\ttfamily
+parquet\_sixty\_q27\_flexible\_roots.py\\
+parquet\_sixty\_q27\_flexible\_crowns.py\\
+parquet\_sixty\_q27\_flexible\_caps.py
+\end{quote}
+\end{document}

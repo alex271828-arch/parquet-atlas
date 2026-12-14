@@ -1,0 +1,99 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\newtheorem*{classification}{Classification}
+\title{Five types of parquet polyhedra containing the heptagon\\
+  \texorpdfstring{\((3,12,12,6,6,12,12)\)}{(3,12,12,6,6,12,12)}}
+\date{}
+\begin{document}
+\maketitle
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+Write \(W=(3,12,12,6,6,12,12)\), where label \(j\) denotes the angle
+\(\alpha_j=\pi-2\pi/j\). The \emph{crown} of a \(W\) facet is its
+unique edge joining two \(120^\circ\) corners. A parquet polygon admits
+a finite dissection into equiangular polygons. We classify convex
+polyhedra by their unmarked facet incidences and cyclic corner labels,
+allowing reflection. The residual dictionary after the symmetric
+hexagon pass consists of all constant words \((j^j)\), \(j\ge3\), and
+four nonconstant words from Pryakhin's catalogue\footnote{Yu.~A.
+Pryakhin, \emph{Convex polyhedra with faces having equal angles or
+constructed of these ones}, Zap. Nauchn. Sem. LOMI \textbf{45}
+(1974), 111--112, Lemma~1.
+\href{https://www.mathnet.ru/eng/znsl2750}{Math-Net.Ru}.}
+\[
+     W,\qquad (3,3,6,6),\qquad (3,6,3,6),\qquad (3,6,6,6,6).
+\]
+
+\begin{classification}
+Exactly five closed types contain \(W\) in the residual dictionary.
+Every one contains a right prism between two translated \(W\) facets.
+One stops at the rectangular wall over the crown. Each of the other
+four extends past this wall to a smaller rectangle, a point, or
+a segment in one of two directions. All five occur for every prescribed
+parquet representative of \(W\), on choosing the prism height and cap
+depth.
+\end{classification}
+
+Write \(T\) for an equilateral triangle and \(Z\) for a trapezoid
+with word \((3,3,6,6)\). The two vertical edges over the crown
+endpoints always carry the same kind of cap panel. The table gives
+these panels and the panel attached directly to the marked crown edge.
+\begin{center}
+\begin{tabular}{lccc}
+End beyond the prism & Crown panel & Vertical-edge panels & \((V,E,F)\)\\
+\hline
+Plain prism & rectangle & --- & \((14,21,9)\)\\
+Smaller rectangle & \(Z\) & \(Z,Z\) & \((18,29,13)\)\\
+Point & \(T\) & \(T,T\) & \((15,25,12)\)\\
+Ridge perpendicular to the base & \(T\) & \(Z,Z\) & \((16,26,12)\)\\
+Ridge parallel to the crown & \(Z\) & \(T,T\) & \((16,26,12)\)
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[x=.70cm,y=.70cm,line join=round]
+\begin{scope}[shift={(-5.4,0)},scale=.85]
+  \pgfmathsetmacro{\p}{sqrt(3)}
+  \draw[fill=black!4] (-\p,0)--(0,-1)--(2,-1)--({2+\p/2},-.5)--
+    ({2+\p/2},.5)--(2,1)--(0,1)--cycle;
+  \draw[black!55,densely dashed] (0,-1)--(0,1) (2,-1)--(2,1);
+  \draw[very thick] ({2+\p/2},-.5)--({2+\p/2},.5);
+\end{scope}
+\node[font=\small] at (-4.98,-2) {marked \(W\)};
+\foreach \x/\width/\height/\decrease/\name in
+ {0/3/2/1/{rectangle},4.7/2/2/2/{point},
+  9.4/2/3/2/{vertical ridge},14.1/3/2/2/{horizontal ridge}}{
+  \begin{scope}[shift={(\x,0)}]
+    \draw[fill=black!4] (-\width/2,-\height/2) rectangle (\width/2,\height/2);
+    \pgfmathsetmacro{\a}{(\width-\decrease)/2}
+    \pgfmathsetmacro{\b}{(\height-\decrease)/2}
+    \foreach \s/\t in {-1/-1,1/-1,1/1,-1/1}
+      \draw (\s*\width/2,\t*\height/2)--(\s*\a,\t*\b);
+    \draw[very thick] (-\a,-\b)--(\a,-\b)--(\a,\b)--(-\a,\b)--cycle;
+    \ifdim \a pt=0pt \ifdim \b pt=0pt \fill (0,0) circle (2pt); \fi\fi
+    \node[font=\small] at (0,-2) {\name};
+  \end{scope}}
+\end{tikzpicture}
+
+\small A representative of \(W\) with its crown in bold, and the
+four caps viewed along the outward normal of the crown wall.
+\end{center}
+
+\input{parquet_acute_heptagon_ordinary}
+\input{parquet_acute_heptagon_fives}
+\input{parquet_acute_heptagon_geometry}
+
+\section*{Verification}
+The following command regenerates the census and the five certified
+facet maps from the project directory, using Python 3.10 and python-flint.
+\begin{center}
+\texttt{python3.10 research/parquet\_acute\_heptagon\_closures.py}
+\end{center}
+The verifier reads the oriented first-layer words from each of the two
+heptagonal facets of every map. Both markings recover the same layer
+up to reflection. Each of the five surviving layers occurs on exactly
+one of the five pairwise distinct unmarked maps.
+\end{document}

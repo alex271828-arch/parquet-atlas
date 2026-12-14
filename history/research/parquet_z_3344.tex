@@ -1,0 +1,208 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[letterpaper,margin=.86in]{geometry}
+\usepackage{booktabs,amssymb,microtype}
+\title{The two quadrivalent corners on the long base of a parquet trapezoid}
+\begin{document}
+\maketitle
+Let $Z=(6,6,3,3)$, where a letter $j$ denotes the angle
+$\pi-2\pi/j$. Read the degrees starting at the endpoints of the short
+base. We classify occurrences of $3344$ in pass $Z$, with the earlier
+nonconstant face types excluded. The two trivalent corners belong to
+the short base and the two quadrivalent corners to the long base.
+The tables count a polyhedron once up to reflection after forgetting
+which trapezoid was marked.
+
+\section*{Census and closure count}
+Outside the four standard infinite families the remaining face words
+are $Z$, $A=(3,6,3,6)$ and $j^j$ for
+$j\in\{3,4,5,6,8,10,12,16,20\}$. The singly clipped $n$-antiprism
+gives $3344$ for every $n\ge3$. The original $n$-gonal base and the
+new $2n$-gonal section lie on opposite sides of a marked trapezoid.
+The other three standard families have no such marking.
+\begin{center}
+\begin{tabular}{@{}lr@{}}\toprule
+Stage in the finite alphabet&Up to reflection\\\midrule
+Corner rings compatible along the four edges&6,312\\
+Equal fold on the short base&2,513\\
+Strictly convex links at both long-base ends&790\\
+Equal fold on the long base&265\\\addlinespace
+Whole-face first-layer assignments&5,760\\
+Passing the outer vertex links&1,345\\
+Admitting positive shared lengths&1,160\\\bottomrule
+\end{tabular}
+\end{center}
+The 1,160 layers occur on 147 of the 265 angular belts. Of these layers,
+437 close, on 99 different belts.
+The fixed-fold search, parent reductions and independent inverse catalogue
+give exactly 60,915 distinct types in the finite alphabet.
+Of these, 43,107 occur in earlier pass-$Z$ patterns and six belong to the
+unbounded antiprism family ($n=3,4,5,6,8,10$).
+This leaves \textbf{17,802 new types outside the standard families}.
+The unmarked counts agree across the independent source catalogues, including
+all 335,355 physical occurrences on the 43,107 earlier types.
+
+A trivalent endpoint determines a fold by the spherical cosine rule.
+Propagating the fold through the adjacent quadrivalent link gives a second
+value on the long base. An independent calculation through the spherical
+diagonal checks both strict convexity and equality. For each surviving
+assignment we use the cyclic face angles and positive variables for its
+edge lengths. The traversal of exposed edges either exhausts a finite
+choice, recovers an earlier marked layer, or saves a disk with an
+undetermined fold. New direct closed maps have a positive-length realization
+certificate. Thus these tests apply to face types without choosing a
+preferred metric representative.
+
+\section*{Parent constructions}
+On belts 194, 199 and 265 an inverse cupola or pentagon operation reduces
+the enumeration to a previously classified parent. On belt 213 a forced
+edge contraction gives a core from the $Q27$ catalogue. Of 2,432 framed
+core entries, 575 contribute. Belt 218 admits a related reduction. Its
+eight reduced starting disks yield 52 closed angular core maps before
+testing opening choices, and one folded decagonal rim. The decagonal rim
+has just two allowed fold assignments, which can both be exhausted.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Exhausted belt&All types&In earlier patterns&New outside the families\\\midrule
+194&28,557&28,453&104\\
+199&1,092&923&169\\
+213&16,402&132&16,270\\
+218&5,556&0&5,556\\
+265&41,340&41,244&96\\\bottomrule
+\end{tabular}
+\end{center}
+In particular 5,516 types occur on both 213 and 218.
+The union over all five belts is taken on unmarked face maps.
+\newpage
+\section*{The last eleven first layers}
+
+The following table records the eleven layers left by the earlier search.
+Each number counts distinct closed polyhedra after forgetting the marked
+face and identifying reflections. All eleven layer counts are exact.
+\begin{center}
+\begin{tabular}{@{}lrrl@{}}\toprule
+Layer&Earlier&Now&Resolution of the remaining rim\\\midrule
+212.1&26&30&Two further rims, with 203 and 174 anchored starts\\
+212.11&24&24&Alternating-edge contraction to a $Q27$ parent\\
+215.7&473&473&The same contraction\\
+237.1&3&3&Both one-parameter rim words excluded\\
+238.1&0&0&Propagation around the rim rules out the final 22 starts\\
+249.2&15&30&Hexagonal section shared with 257.9\\
+257.9&12&27&The same section with a different marked $Z$\\
+257.34&147&147&Fixed starts and eleven exceptional folds exhausted\\
+261.1&22&27&Fixed starts and vertex angle sums\\
+262.1&1,263&1,269&Ordinary $Q27$ openings and a finite exceptional search\\
+\addlinespace
+215.1&823&823&Skew octagonal rim and two further interfaces\\
+\bottomrule\end{tabular}
+\end{center}
+
+\noindent\textbf{The paired hexagons.}
+The twelve-face disks on 249.2 and 257.9 agree, including the internal
+dihedrals. Two choices of the marked trapezoid give the two layers.
+Twelve previously known closed types contain the common disk. The 61
+anchored starts from each marking give the same fifteen additional types.
+The resulting 27 upper caps split according to which of two possible
+outward pentagon normals occur. Sixteen use only the first, five only the
+second, two use both and four use neither. Removing a rectangular collar
+from each of the last four gives four distinct parents. Three further
+types on 249.2 close before reaching the common disk. Hence the counts
+are 30 and 27, and the joint gain is fifteen.
+
+\smallskip
+\noindent\textbf{The alternating contraction.}
+On 212.11 and 215.7, all six corners of a forced hexagon have star
+$(5,6,6)$. Contracting its three alternating short edges gives a triangle
+surrounded by pentagons. All three new vertices have cyclic star
+$(3,5,3,5)$. Checking legal openings in the 2,432-entry $Q27$ archive
+against the entire marked disk recovers 15 and 223 types, respectively.
+The branches closing before those disks supply the remaining 9 and 250.
+
+\smallskip
+\noindent\textbf{The two runs on 262.1.}
+The two tips of the octagonal rim separate two three-vertex runs.
+A run is pinned when at least one of its three vertices needs at most
+two more sectors. With both runs pinned there are fourteen angular rings
+up to reflection. Exposed-link and shared-fold tests leave 65 indexed
+whole-face collars on five of these rings. Parent recognition accounts
+for 1,261 distinct $Q27$ openings. Direct closure of the exceptional
+collars supplies two previously known types and six new ones. With one
+run free, reflection exchanges the runs and preserves the entire lower
+disk. Interval tests on the exterior leave just four whole-face words;
+further subdivision excludes every value of the hinge for each word.
+Two free runs are incompatible. Thus 1,269 is the exact layer count.
+
+\newpage
+\section*{How layer 215.1 closes}
+
+Layer 215.1 has 823 unmarked types and 957 physical occurrences of the
+mark. All 823 are openings of previously classified $Q27$ cores. To prove
+exhaustion, consider the free skew octagonal rim on this layer. Six boundary vertices already carry two sectors.
+The other two, the tips of pentagons, carry one sector each. One must
+account both for branches pinned at a boundary vertex and for branches
+where each boundary vertex acquires at least three new sectors.
+The latter admit 42 indexed angular words. For 39, a single fold fixes
+the rest of the rim. All 39 have been excluded by interval bounds over
+the full fold domain, including isolated hinge equalities. In the last
+three scalar cases the counts of whole-face assignments before and after
+positive lengths were respectively $1080\to117$, $5\to3$ and $8\to4$.
+None survive compatibility on the next rim.
+For the other three words each pentagon tip receives four new sectors, and
+the two intervening runs can carry independent folds. The middle pair
+$343/343$ (word 28) fails already on the outer links. In coordinates given
+by the hinges on edges $7$--$0$ and $3$--$4$, an exhaustive interval
+cover leaves 22 boxes, then two, then none under successive bisections.
+
+The all-$60^\circ$ word (14) illustrates why the remaining cases are
+tractable. The angular rings exist on an open rectangle of two independent
+hinges. Write the eight lower rim widths in cyclic order as
+\[
+ (a,b,c,d,e,d,c,b),\qquad e=a+(\varphi-1)b-\varphi d,
+ \qquad \varphi=(1+\sqrt5)/2 .
+\]
+These identities follow from the vector closures on the seven lower faces.
+Exactly 63 of the 541 possible weak orderings of $a,b,c,d,e$ are feasible.
+A triangular upper panel fixes its leg to the width of its base.
+A trapezoidal panel on its long base has a strictly shorter leg.
+At a corner-only face the two incident spoke lengths are equal for a
+triangle, strictly ordered for a trapezoid, and independent for a
+parallelogram. The ordering test leaves at most 103,996 whole-face
+assignments from an angular bound of 798,100. Requiring the same
+pair of fold values throughout the collar and matching its outside
+edges reduces the bound to $409,8,6,1,0$ on successively finer
+covers. An independent check explicitly glues the facets and solves
+the full shared-length equations. It also excludes the last word.
+
+For word 42, sixteen whole-face assignments cover the remaining fold
+boxes. Six have positive shared lengths. Matching the two exterior
+dihedrals at the far corner of each quadrilateral leaves just one.
+Its edge panels in cyclic order are a rectangle, three triangles, a
+trapezoid and three more triangles. All ten corner faces are triangles.
+The twelve new boundary vertices must have compatible links all the way
+around; on all 248 remaining fold boxes the propagation fails. This
+settles every one of the 42 angular words in the unpinned branch.
+
+The complementary search has 298 anchored starts. Its two remaining
+octagonal interfaces, from starts 86 and 273, have 221 and 232 anchored
+starts of their own. On interface 273 the symmetry of the lower disk
+forces a matching trapezoid on the opposite edge in the last anchored
+case. The single remaining 22-face disk then has only one angular ring,
+whose added sectors, in boundary order, are
+\[
+ ((5,3),(3,5),(3,3,3),(3,3,3))^2 .
+\]
+None of its 16,384 whole-face assignments survives the next rim test.
+On the same interface nine other angular words permit free folding.
+Seven are excluded by the folds alone. For the last two, 608 assignments
+are reduced by shared lengths and edge matching to eight, and all eight
+fail around the exposed rim.
+
+\medskip
+The electronic catalogue records the layers on which every polyhedron
+occurs and all its physical markings. An independent reconciliation
+recovers the same set of canonical face maps and repeats the marking test
+after reversing orientation. The net increase over the previous catalogue
+is $15+4+5+6=30$ distinct polyhedra. The files
+\texttt{parquet-z-3344-summary.json} and
+\texttt{parquet-z-3344-known-types.json.gz} give the complete ledger
+for all 1,160 layers.
+\end{document}

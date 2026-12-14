@@ -1,0 +1,77 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\newtheorem{proposition}{Proposition}
+\title{Extremal folds of a spherical vertex link}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+Let $s_1,\ldots,s_n$ be the side lengths, in cyclic order, of the strictly
+convex spherical link of a vertex of a polyhedron. Its perimeter $L$ is less
+than $2\pi$. Mark the corner $O$ between sides $s_n$ and $s_1$, and let
+$x$ be the cosine of its interior angle. This is the cosine of the dihedral
+angle at the corresponding edge of the polyhedron.
+
+\begin{proposition}
+For $n\ge4$, the following finite list gives a strict lower and upper bound
+for $x$ by its minimum and maximum. For every partition of the word, starting
+at $O$, into three nonempty contiguous blocks, let their lengths be $a,c,b$.
+When these are the sides of a nondegenerate spherical triangle, include
+\[
+  \frac{\cos c-\cos a\cos b}{\sin a\sin b}.
+\]
+Include $1$ if an initial block has length $L/2$.
+Include $-1$ if the polygon obtained by merging $s_n$ and $s_1$ satisfies
+the weak side inequalities and all its sides are less than $\pi$, or if a
+block of length $L/2$ has both endpoints different from $O$.
+\end{proposition}
+
+\begin{proof}
+Take the closure of convex polygons of this order with variable side
+lengths and then impose the given side lengths. The resulting compact set
+contains every strictly convex realization. All its elements lie in open
+hemispheres. Indeed, choose points $A,B$ half a perimeter apart along the
+curve. For any $X$ on either arc between them, $d(A,X)+d(B,X)\le L/2$,
+so $(A+B)\cdot X\ge2\cos^2(L/4)>0$ for unit position vectors.
+Central projection in this hemisphere reduces the boundary order to that of
+a planar convex polygon. If its hull has positive area, its straight
+vertices lie on monotone chains along the sides of the hull. Each such chain
+can be replaced by one spherical side whose length is the sum of its
+constituent lengths and is less than $\pi$.
+
+Suppose the chosen corner is strict in a nondegenerate limiting polygon.
+Merge its straight corners. If the reduced polygon has at least four
+vertices, choose its neighbors $B,C$ at $O$ and an intermediate vertex $W$
+on the opposite chain. Rotate the subchain from $B$ through $W$ about the
+axis $W$, fixing $W$ and the remaining part from $W$ to $C$. The derivative
+of $B\cdot C$ is $\det(W,B,C)\ne0$, since three distinct vertices of a
+strictly convex polygon in a hemisphere have noncollinear central
+projections. Solve for the perturbed $O$ from its two distances to $B,C$.
+Transversality follows from $\det(O,B,C)\ne0$. The cosine rule makes $x$
+strictly monotone in $B\cdot C$ while these lengths stay fixed. Small
+perturbations of either sign preserve strict convexity, and the straight
+vertices can be put back at their prescribed distances along the merged
+arcs. These weak convex polygons belong to the closure with variable side
+lengths. Thus neither extremum is attained in this case; the remaining
+nonflat extremum occurs in a triangle, as listed.
+
+If the marked corner itself is straight, merging its two adjacent sides
+gives the stated necessary conditions. In a collinear limiting polygon,
+the central projections run monotonically from one endpoint to the other
+and back. This follows by projecting the approximating convex polygons onto
+the direction of the limiting segment. The fixed positive side lengths
+exclude consecutive coincidences. Each chain has length $L/2$, being the
+same spherical segment traversed once. The two reversals give cosine $1$,
+and the other marked positions give $-1$. Finally the perturbation argument
+applies to every strict $n$-gon with $n\ge4$, proving strictness of both
+bounds.
+\end{proof}
+
+For the five-face search the possible lengths in degrees are
+$60,90,108,120$. Across an edge the two vertex links must admit the same
+fold. The cyclic order matters in computing this interval. For example, for
+five consecutive $60^\circ$ sectors, the greatest entry is $1/3$.
+Thus its fold has cosine strictly less than $1/3$. Comparing algebraic
+endpoints in $\mathbb{Q}(2\cos 6^\circ)$ handles equality at a
+trihedral vertex without numerical tolerances.
+\end{document}

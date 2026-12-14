@@ -1,0 +1,129 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\title{First census for the parquet pentagon \texorpdfstring{\((3,6,6,6,6)\)}{(3,6,6,6,6)}}
+\date{}
+\begin{document}
+\maketitle
+\raggedbottom
+Let \(B=(3,6,6,6,6)\), where label \(j\) means the interior
+angle \(\alpha_j=\pi-2\pi/j\). After the pass for
+\(W=(3,12,12,6,6,12,12)\), the allowed nonconstant words are \(B\),
+\((3,6,3,6)\), and \(Z=(3,3,6,6)\). All constant words remain
+available. A type records unmarked facet incidences and cyclic corner
+labels up to reflection. A parquet facet admits a finite dissection
+into convex equiangular polygons.\footnote{The face catalogue comes
+from Yu.~A. Pryakhin, \emph{Convex polyhedra with faces having equal
+angles or constructed of these ones}, Zap. Nauchn. Sem. LOMI
+\textbf{45} (1974), 111--112, Lemma~1.
+\href{https://www.mathnet.ru/eng/znsl2750}{Math-Net.Ru}.}
+
+\section*{Every representative of the seed}
+Restoring the two clipped tips shown below gives an equilateral triangle.
+Indeed, walking around the pentagon gives exterior turns of
+\(120^\circ,60^\circ,60^\circ,60^\circ,60^\circ\). The supporting
+lines of the two edges at the acute corner and the edge opposite it
+therefore form this triangle, and the remaining two edges are parallel
+to its sides. For triangle side \(L\) and removed tip sides \(u,v\),
+the cyclic side lengths starting at the acute corner are
+\[
+      L-u,\quad u,\quad L-u-v,\quad v,\quad L-v,
+      \qquad u,v>0,\quad u+v<L.
+\]
+Conversely every such choice gives a parquet pentagon. Removing a
+sufficiently small equilateral triangle at the remaining acute
+corner dissects it into that triangle and an equiangular hexagon.
+\begin{center}
+\begin{tikzpicture}[scale=.69,line join=round]
+\coordinate (A) at (2,{2*sqrt(3)});
+\draw[dashed,black!60] (A)--(0,0)--(4,0)--cycle;
+\filldraw[fill=black!8,thick] (A)--(.55,{.55*sqrt(3)})--(1.1,0)--(3.25,0)--
+   (3.625,{.375*sqrt(3)})--cycle;
+\node[above] at (A) {\(60^\circ\)};
+\node at (.4,.3) {\(u\)};
+\node at (3.77,.2) {\(v\)};
+\node[below] at (2.12,0) {\(L-u-v\)};
+\end{tikzpicture}
+\end{center}
+
+\section*{Closed examples from triangular Platonic solids}
+Choose a set of vertices of a regular tetrahedron, octahedron, or
+icosahedron. Cut each chosen vertex at one third of every incident
+edge. At an old triangle with zero, one, two, or three chosen
+vertices the remnant has word \(3^3,Z,B,\) or \(6^6\), respectively.
+The cut facets are regular polygons. Thus a vertex set is eligible
+precisely when some old triangle has two chosen vertices.
+\[
+\begin{array}{l|r|r|c}
+ \text{Original solid}&\text{Full group order}&
+ \text{Distinct eligible cuts}&\text{Degree at the acute corner of }B\\ \hline
+ \text{Tetrahedron}&24&2&3\\
+ \text{Octahedron}&48&6&4\\
+ \text{Icosahedron}&120&76&5
+\end{array}
+\]
+The census runs through vertex subsets modulo the full graph
+automorphism group, constructs each new facet with its cyclic labels,
+and compares the unmarked maps. All 84 are distinct. For any one
+of the original solids all the \(B\) markings have the same angular
+belt. If the original degree is \(d\), its complementary sectors are
+\[
+   (\underbrace{3,\ldots,3}_{d-1}),\quad (6,d),\quad(d,6),
+      \quad(6,d),\quad(d,6).
+\]
+At the uncut old vertex each incident triangle retains its acute
+angle. At every new vertex the cut facet meets the remnants of two
+old triangles. This explains how one angular belt supports all 76
+icosahedral types.
+
+Every prescribed representative of \(B\) occurs in each of the 84
+types. Take the original solid of side \(L\), choose a triangle
+with two marked vertices, and use setbacks \(u,v\) at these
+vertices. The two removed corner pyramids are disjoint. Indeed their
+projections onto the common edge, measured from the first endpoint,
+have upper bound \(u\) and lower bound \(L-v\), respectively.
+Every other vertex is strictly beyond both cuts on the retained side,
+so the remaining required cuts can be taken sufficiently shallow.
+The cut polygons stay regular and every surviving old face keeps its
+word. Trapezoids of type \(Z\) admit a dissection by removing a
+small equilateral triangle at each acute corner.
+
+\section*{The trivalent first layer}
+Here trivalence is required only at the five marked corners.
+The largest sector label there is 11. To see the bound, write
+\(c_j=\cos\alpha_j\). A face carrying \(n\ge12\) is equiangular.
+At a marked \(120^\circ\) endpoint of its edge the third sector has
+label 3 by positive defect. If the \(n\)-edge reaches the acute
+corner, matching its two dihedrals by the spherical cosine law gives
+\(c_j=c_n+1/2\) for the other sector at that corner. This is impossible
+since \(c_6<c_n+1/2<c_5\).
+
+Follow the other edge at the \(120^\circ\) endpoint. Its fold cosine
+is \((4c_n+1)/3\). Its face starts with label 3 and reaches label
+3 or 6. At another \(120^\circ\) corner, endpoint label 6 would
+again require \(c_j=c_n+1/2\), whereas label 3 forces \(n\) on the
+next edge. At the acute corner the two alternatives interchange.
+Propagation through the four obtuse corners therefore forces an
+impossible match or an \(n\)-edge at the acute corner. This argument
+covers arbitrarily large equiangular faces.
+
+Matching the remaining trivalent links around \(B\) leaves
+\textbf{23 angular belts} up to reflection. On these belts, the 1,145
+assignments of whole adjacent face words reduce to 953 after the
+outer-link test, and to 691 on 22 belts after imposing positive shared
+side lengths and planar face closure. These counts are local.
+
+\section*{Additional prismatic examples}
+The right prism and 18 capped prisms give 19 further unmarked types.
+Number the sides of \(B\) from the acute corner, starting with side~0.
+The three sides joining obtuse corners are \(1,2,3\). For one
+attachment the choices of side up to reflection are 1 and 2.
+Over each there are four endings, namely a rectangle, a point, and
+two directions of segment. Simultaneous attachments at 1 and 3 give
+ten unordered pairs of these four endings. For each of these
+choices the witnesses check the supporting planes of all maximal
+facets, the cyclic angles, and the unmarked map. Together the two
+constructions give a lower bound of \textbf{103 closed types}.
+Completeness over \(B\) is open in this census.
+\end{document}

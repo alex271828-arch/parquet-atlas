@@ -1,0 +1,217 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,margin=.91in]{geometry}
+\usepackage{amssymb,booktabs}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tikz}
+\usepackage{hyperref}
+\definecolor{INK}{HTML}{154D63}
+\hypersetup{colorlinks=true,allcolors=INK,pdftitle={Apex rigidity in pass Z}}
+\newtheorem{lemma}{Lemma}
+\newtheorem*{theorem}{Apex rigidity}
+\newtheorem*{corollary}{Corollary}
+\newcommand{\dg}{^\circ}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{\color{INK}#1.}\quad}
+\title[Apex rigidity in pass $Z$]{\color{INK}Apex rigidity in pass $Z$\\
+\large Cutting the regular apices first}
+\date{}
+\begin{document}
+\maketitle
+\raggedbottom
+\noindent
+Use $3,5,6$ for $60,108,120$ degrees. A fold is the exterior
+dihedral angle, measured between the outward unit normals.
+At a vertex the unit rays of the edges form the vertices of a
+strictly convex spherical polygon. Its side lengths are the face
+angles and its interior angles are supplementary to the folds.
+An \emph{apex} is a vertex with five sectors of $60$ degrees.
+The five sides of its link are equal by definition. The question
+is whether its five angles must also be equal.
+
+\begin{theorem}
+Let $Q$ be a convex three-dimensional polytope whose maximal facets
+have cyclic angle words among
+\[
+ T=333,\qquad P=55555,\qquad A=3636,\qquad Z=3366.
+\]
+Suppose there is at least one $Z$. Let $p$ count pentagons and
+$u$ count apices. Assume $p+u=12$ and exclude the cyclic vertex
+word $3356$ in either orientation. Then at every apex all five
+folds are
+\[
+ \boxed{X=\arccos(\sqrt5/3)=41.81031489\ldots\dg.}
+\]
+Equivalently, the points one unit out along the five rays form a
+planar regular pentagon of side one. The original edge lengths are
+arbitrary subject to realizability.
+\end{theorem}
+
+\noindent
+Indeed the five points of a regular link lie on a small circle.
+Consecutive points are unit distance apart. Their next-nearest
+distance is the golden ratio, so their dot product is $\cos108$,
+giving $(1-3\cos X)/4=\cos108$. Conversely these dot products
+fix the entire Gram matrix.
+
+\head{Idea of the proof}
+First prove regularity at the apices on quadrilaterals. Next show
+that an edge cannot join a regular and an irregular apex. This
+uses the odd number of spokes. Assign auxiliary lengths and cut
+off \emph{only those apices already known to be regular}. The other
+apices would survive with exactly their original links on a polyhedron
+with unit regular faces. The Johnson--Zalgaller classification rules
+this out. This last step avoids an enumeration of clusters of triangles.
+
+\input{figure}
+\head{Scope}
+The local estimates cited by page number are from the companion
+proof \cite{contraction}. We identify which hypotheses they use.
+The only numerical work here consists of small spherical-link bounds
+and an inspection of the classical list. No saved pass $Z$ type or
+lower bound on $p$ is used. The argument does not establish the
+curvature equality or the exclusion of $3356$.
+
+\newpage
+\section*{Local geometry}
+\head{Ordinary vertices}
+At a vertex with $j$ incident pentagons the defect is
+$12j+60k$ for a nonnegative integer $k$, by congruence and
+$0\le j\le3$. Hence $\sum k=12-p=u$. Each apex uses one unit.
+Every other vertex is therefore ordinary, with $k=0$ and $j>0$.
+In particular $p>0$, since a trapezoid has obtuse corners.
+The pentagon-cycle exclusion of $556$ (pages 5--6) requires
+only the possible stars on a pentagon, all ordinary here.
+With $3356$ excluded the ordinary list is
+\[
+ 555,\quad B=566,\quad C=6353,\quad D=5353,\quad E=5533,\quad G=53333.
+\]
+An $A$ with four ordinary corners is impossible by the four-corner
+argument on pages 12--13, which uses only these corners.
+
+\head{Reference folds}
+All numerical arguments are in degrees. Put
+$b_0=\cos108$, $s_0=\sin60$, $d_0=\sin108$, and let
+$Y=\arccos((1-b_0)/(2s_0d_0))$. In the spherical triangle
+with sides $60,108,144$ let $\alpha,\gamma$ be the angles made
+by $144$ with $60,108$, respectively. Write
+\[
+ x=180-2\alpha,\qquad y=\alpha-\gamma,\qquad
+ x+y=Y,\quad 21.5<x<22,\quad 15.75<y<15.753.
+\]
+We use the following cosine-law transfers from pages 7--8 and 12.
+In a convex spherical quadrilateral with fixed sides one fold
+determines the other three. Adjacent folds vary strictly oppositely
+and opposite folds vary together. One can split along a diagonal
+into two triangles. The signs also follow by differentiating the
+Gram determinant, whose null vector has alternating signs.
+\begin{itemize}
+\item At $B$ the $6|6$ fold is $X$ and both $5|6$ folds are $Y$.
+\item At $C$ the reference list across $6|3,3|5,5|3,3|6$ is
+$(X,y,Y,x)$ or its reverse. This specifies the transfer at those
+values. The two folds bounding the $6$ sector exceed $13$.
+\item At $D$ the partner of a fold $t$ is denoted by $D(t)$.
+Opposite folds agree and $D(Y)=Y$.
+\item At $E$ the two mixed folds agree, say at $\theta<56$.
+The $3|3$ fold $q_E(\theta)$ decreases, with
+$q_E(Y)=x$ and $72<q_E(y)<73$.
+\end{itemize}
+Every $5|3$ fold $m$ satisfies $8.12<m<80$, and $m<y$ is
+impossible at $E$. These are the pentagon bounds on page 14
+and the first bound on page 19. They require only ordinary
+pentagon corners. We use no conclusion there limiting the
+number of exceptional vertices away from pentagons.
+
+\head{Four acute sectors at $G$}
+Read the folds as $(m,q,r,t,e)$, from one end of the pentagon
+sector to the other. Call $q,t$ outer creases and $r$ middle.
+Write
+\[
+ z(m)=b_0/2-d_0s_0\cos m,\qquad Z_3(r)=(1-3\cos r)/4.
+\]
+The smaller mixed fold $v=\min(m,e)$ is below $Y$ by page 14.
+The two outer rays of the sectors $3,5,3$ also span the
+remaining two acute sectors. Their dot product satisfies
+\[
+ Z_3(r)<1/2+z(v)<1/2+z(Y)=\cos108=Z_3(X)
+\]
+by the endpoint inequality on pages 5--6. In particular $r<X$.
+For $m\le y$ we even have $r<22$, since
+$1/2+z(15.753)<Z_3(22)$.
+
+For clarity, let $h(m,q)$ be the dot product spanning $5,3,3$,
+given explicitly in Lemma~\ref{A}. Its bounds are
+$-1/2<h(m,q)<1/2+z(m)$, and it increases in $q$ up to any
+admissible value. The lower bound comes from the complementary
+two sectors. For the upper bound continue the third side by $60$
+degrees. Strict convexity places the new endpoint farther from the
+first ray than the actual next ray (page 8). The following
+implications will be used repeatedly.
+\[
+\begin{array}{rlrl}
+ m\le y&\Longrightarrow q>30.9,&
+ m\ge y&\Longrightarrow q<X,\\
+ m\ge Y&\Longrightarrow q<x,&
+ q=X&\Longrightarrow m<y,\ r<19,\ t<x.
+\end{array}
+\]
+For the first use $h(15.753,30.9)<-1/2$ and monotonicity on
+the corresponding rectangle. For the second,
+$h(m,X)-1/2-z(m)$ vanishes at $y$ by $C$ and is positive
+at $80$. It has no interior minimum there since its sine
+coefficient is positive. The third follows in the same way.
+For the last split off the two sectors about $X$. The diagonal
+is $108$ and the base angles are $Y$. The remaining link is
+$E$ with $\theta=r+Y$, $q_E(\theta)=t$.
+
+\head{Five acute sectors at an apex}
+For consecutive folds $a,b$ the dot product spanning the
+corresponding three sectors is
+\[
+ K(a,b)=\frac{1-3(\cos a+\cos b+\cos a\cos b)+6\sin a\sin b}{8}.
+\]
+The complementary two sectors give $K(a,b)=Z_3(f)>-1/2$,
+where $f$ is the fold adjacent to neither. The function $K$
+increases in each argument up to $90$ when both are in $[0,90]$.
+In particular the pairs $(22,22)$ and $(42,19)$ and all
+componentwise smaller pairs are impossible.
+
+If one fold is $X$, split off its two sectors. As above the new
+side is $108$ and both neighboring folds increase by $Y$.
+The remaining link is a quadrilateral with sides $108,60,60,60$.
+Compare it to the one obtained from a regular unit pentagonal
+pyramid. A second $X$ forces equality throughout. Otherwise
+the other four folds in order lie alternately above and below $X$.
+
+\section*{Which trapezoids can reach an apex?}
+We call the $3|3$ end of a trapezoid its long base and the $6|6$
+end its short base, referring here to the two angles at the ends
+of each side. A short base cannot meet an $A$. Its endpoint at
+the obtuse corner of $A$ would be $B$, with the other side of
+$A$ there on a pentagon. Both acute corners of $A$ would then
+be ordinary, contrary to the four-corner exclusion.
+
+Let a trapezoid $F$ meet an apex $U$. Its long base cannot
+border a pentagon. If its short base faces another short base,
+both legs border pentagons, impossible. If it faces a leg, its
+ends are $B,C$ with common fold $X$. The leg at $B$ borders a
+pentagon at $Y$. At its other end $C,E,G$ give the long base
+fold at most $x$. But the leg from $C$ to $U$ has fold $x$,
+contradicting $K(x,x)<-1/2$ at $U$.
+
+If the short base faces a pentagon, both ends are $B$ and both
+legs have fold $X$. If it faces a triangle or a long base, both
+ends are $C$. The two flanks of that neighbor border pentagons
+at equal folds by the common $C$ transfer. They are $Y$ by $D$
+at the triangle tip or by $B$ at the far ends of the two legs.
+Thus the short base fold is $x$, both legs have fold $X$, and
+the faces across the legs touch pentagons at fold $y$ at the
+short-base ends. In either case neither leg borders a pentagon.
+An ordinary second end of the long base would have to be $G$.
+The $X$ there would be outer and the long-base fold would be
+middle, below $19$. This violates the three-sector bound at $U$.
+Thus \emph{both long-base ends are apices and both legs have fold
+$X$}. This argument works for any number of apices.
+
+\input{part_a}
+\input{part_z}
+\input{global}
+\end{document}

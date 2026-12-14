@@ -1,0 +1,168 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,left=.82in,right=.82in,top=.72in,bottom=.72in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,xcolor,microtype,tikz}
+\definecolor{ink}{HTML}{193746}\definecolor{teal}{HTML}{00675F}
+\color{ink}\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\banner}[1]{{\small\color{teal}\sffamily\bfseries PASS Z\quad /\quad #1}\par}
+\newcommand{\titleline}[1]{{\sffamily\bfseries\fontsize{21}{24}\selectfont #1}\par}
+\newcommand{\head}[1]{\par\smallskip{\color{teal}\sffamily\bfseries\large #1}\par}
+\newcommand{\conv}{\operatorname{conv}}
+\begin{document}
+\banner{ONE ACUTE QUADRIVALENT CORNER}
+\titleline{Belt 2 on 3334 gives two new types}
+Four of the 25 first layers close. Each gives one unmarked polyhedron up to
+type and reflection. Two recover previously catalogued types. The two new
+types have seven and twelve facets. Both admit a construction by cutting
+a representative of the known eight-facet type.
+
+Read the marked trapezoid $Z$ in order $(6,6,3,3)$. Belt 2 has exterior fans
+$(3,6),(6,3),(6,6),(3,3,3)$. Write $A$ for the $60^\circ,120^\circ$
+parallelogram, $T$ for an equilateral triangle, $R$ for a rectangle and
+$H$ for an equiangular hexagon.
+\begin{center}\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lclll@{}}\toprule
+Layer & Facets & First-layer rim & Exterior facets & Earlier occurrence\\\midrule
+$2.3$ & 7 & Planar $A$ & $2T+3A+2Z$ & New\\
+$2.4$ & 12 & Planar $B$ & $2T+2R+3A+5Z$ & New\\
+$2.16$ & 8 & Skew & $2T+H+5Z$ & Trivalent $6.5$\\
+$2.18$ & 9 & Skew & $R+H+7Z$ & Trivalent $6.5$\\\bottomrule
+\end{tabular}\end{center}
+
+\head{From the eight-facet control to both new types}
+\begin{center}\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}ccc@{}}
+\begin{tikzpicture}[x=1cm,y=1cm,line join=round,line cap=round]
+\path[use as bounding box] (-2.4,-1.93) rectangle (2.4,1.93);
+\definecolor{facetshade}{RGB}{214,153,75}
+\filldraw[fill=facetshade,draw=ink,line width=.65pt] (-1.3409,0.6814)--(-0.0059,-0.9859)--(1.4229,-0.9312)--(1.6922,-0.3481)--(-0.0878,1.8750)--(-0.8022,1.8477)--cycle;
+\definecolor{facetshade}{RGB}{150,174,184}
+\filldraw[fill=facetshade,draw=ink,line width=.65pt] (-1.6922,0.9038)--(-1.3409,0.6814)--(-0.8022,1.8477)--cycle;
+\definecolor{facetshade}{RGB}{117,135,144}
+\filldraw[fill=facetshade,draw=ink,line width=.65pt] (-1.6922,0.9038)--(0.5328,-1.8750)--(-0.0059,-0.9859)--(-1.3409,0.6814)--cycle;
+\definecolor{facetshade}{RGB}{115,133,142}
+\filldraw[fill=facetshade,draw=ink,line width=.65pt] (-0.0059,-0.9859)--(0.5328,-1.8750)--(1.4229,-0.9312)--cycle;
+\end{tikzpicture}
+&
+\begin{tikzpicture}[x=1cm,y=1cm,line join=round,line cap=round]
+\path[use as bounding box] (-2.4,-1.93) rectangle (2.4,1.93);
+\definecolor{facetshade}{RGB}{148,172,182}
+\filldraw[fill=facetshade,draw=ink,line width=.65pt] (-1.8056,-0.2359)--(1.5153,-0.1088)--(0.1361,1.6136)--(-0.9708,1.5713)--cycle;
+\definecolor{facetshade}{RGB}{150,174,184}
+\filldraw[fill=facetshade,draw=ink,line width=.65pt] (-2.3500,0.1088)--(-1.8056,-0.2359)--(-0.9708,1.5713)--cycle;
+\definecolor{facetshade}{RGB}{117,135,144}
+\filldraw[fill=facetshade,draw=ink,line width=.65pt] (-2.3500,0.1088)--(-0.9708,-1.6136)--(-1.8056,-0.2359)--cycle;
+\definecolor{facetshade}{RGB}{166,119,58}
+\filldraw[fill=facetshade,draw=ink,line width=.65pt] (-1.8056,-0.2359)--(-0.9708,-1.6136)--(2.3500,-1.4865)--(1.5153,-0.1088)--cycle;
+\end{tikzpicture}
+&
+\begin{tikzpicture}[x=1cm,y=1cm,line join=round,line cap=round]
+\path[use as bounding box] (-2.4,-1.93) rectangle (2.4,1.93);
+\definecolor{facetshade}{RGB}{148,172,182}
+\filldraw[fill=facetshade,draw=ink,line width=.65pt] (-1.2229,0.5051)--(1.3717,0.6044)--(0.5636,1.6137)--(-0.7337,1.5640)--cycle;
+\definecolor{facetshade}{RGB}{150,174,184}
+\filldraw[fill=facetshade,draw=ink,line width=.65pt] (-2.3500,-0.1499)--(-2.0310,-0.3519)--(-1.2229,0.5051)--(-0.7337,1.5640)--cycle;
+\definecolor{facetshade}{RGB}{117,135,144}
+\filldraw[fill=facetshade,draw=ink,line width=.65pt] (-2.3500,-0.1499)--(-1.5419,-1.1592)--(-2.0310,-0.3519)--cycle;
+\definecolor{facetshade}{RGB}{75,164,145}
+\filldraw[fill=facetshade,draw=ink,line width=.65pt] (-1.2229,0.5051)--(-1.1165,-0.8064)--(1.4781,-0.7071)--(1.3717,0.6044)--cycle;
+\definecolor{facetshade}{RGB}{58,127,113}
+\filldraw[fill=facetshade,draw=ink,line width=.65pt] (1.3717,0.6044)--(1.4781,-0.7071)--(1.9672,-1.5144)--(2.3500,-1.0102)--cycle;
+\definecolor{facetshade}{RGB}{61,133,118}
+\filldraw[fill=facetshade,draw=ink,line width=.65pt] (-2.0310,-0.3519)--(-1.5419,-1.1592)--(-0.6274,-1.6137)--(-1.1165,-0.8064)--cycle;
+\definecolor{facetshade}{RGB}{79,172,153}
+\filldraw[fill=facetshade,draw=ink,line width=.65pt] (-2.0310,-0.3519)--(-1.1165,-0.8064)--(-1.2229,0.5051)--cycle;
+\definecolor{facetshade}{RGB}{166,119,58}
+\filldraw[fill=facetshade,draw=ink,line width=.65pt] (-1.1165,-0.8064)--(-0.6274,-1.6137)--(1.9672,-1.5144)--(1.4781,-0.7071)--cycle;
+\end{tikzpicture}
+\\[-1pt]
+$2.16$\quad Eight facets & $2.3$\quad Seven facets & $2.4$\quad Twelve facets
+\end{tabular}\end{center}
+The three solids are shown in the same orientation, scaled individually.
+A plane cut of the left solid produces the middle one. The hexagon seen
+in gold on the left becomes a trapezoid. The plane of the cut supplies the
+gold parallelogram in the middle. On the right, four bevels around that
+parallelogram and one vertex cut introduce five faces, shown in teal where
+visible. Their depths are linked by a single parameter.
+
+On $2.3$ the parallelogram itself caps the four rim edges.
+On $2.4$ the five rim edges always bound a pentagonal section of type
+$B=(3,6,6,6,6)$ parallel to the marked $Z$. Cutting open this section and
+closing both halves with $B$ identifies the lower half with pass-$B$
+trivalent belt 3, layer 2 and the upper half with belt 1, layer 1.
+Both identifications agree with the full archived angular maps.
+The two skew rims close by adding $Z+T$ on $2.16$ and $R+2Z$ on $2.18$.
+The latter polyhedron also carries two markings on $3334/5.16$.
+
+\head{Why the other 21 layers fail}
+On 18 layers one endpoint of an exposed edge forces a rectangle. At the other
+endpoint, three layers exclude a right angle, eight require a different fold,
+and seven put a new edge in an existing facet plane. The three remaining
+failures have short forced continuations. On $2.6$ a rectangle identifies
+two vertices of one facet. On $2.8$ two forced rectangles require inconsistent
+directions on a shared edge. On $2.19$ a forced rectangle leaves two choices,
+one failing the edge-direction test and the other the supporting-plane test.
+All these arguments hold with arbitrary positive shared lengths.
+
+\newpage\banner{ALL METRIC REPRESENTATIVES}
+\titleline{Four families of Minkowski sums}
+Both new types can also be built without cuts. Start with a regular
+octahedron $O$. Glue a regular tetrahedron to one of its triangular faces
+and call the resulting convex body $U$. Along the three edges of the
+gluing face the exterior triangles merge in pairs to form three rhombi.
+All that remains to obtain $2.3$ is to elongate $U$ in one direction.
+To obtain $2.4$, add a second, independently scaled regular tetrahedron
+in the orientation specified below.
+
+Take $O=\conv\{\pm e_1,\pm e_2,\pm e_3\}$ in an orthonormal frame.
+Choose $e_1,e_2,e_3$ as the gluing face. Then
+\[
+\begin{aligned}
+ U&=\conv(O\cup\{e_1+e_2+e_3\}), & S&=[0,e_2+e_3],\\
+ D&=\conv\{-e_1,e_2,-e_3,(e_1-e_2+e_3)/3\}.
+\end{aligned}
+\]
+The regular tetrahedron $D$ points inward on the face $[-e_1,e_2,-e_3]$
+of $O$. For the known types take $L=[-e_1,e_3]$, the equilateral triangle
+$F=\conv\{-e_1,e_3,-e_1+e_2+e_3\}$, and the square pyramid
+$P=\conv\{\pm e_1,e_2,\pm e_3\}$, one half of $O$.
+
+\begin{center}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lll@{}}\toprule
+Layer & All representatives, up to rigid motion & Parameters up to scaling\\\midrule
+$2.3$  & $aU+bS$ & 1\\
+$2.4$  & $aU+bS+cD$ & 2\\
+$2.16$ & $aO+bF+cL$ & 2\\
+$2.18$ & $aO+bF+cL+dP$ & 3\\\bottomrule
+\end{tabular}\end{center}
+All coefficients present in a row are independently positive. Here $+$ is
+Minkowski addition. Adding $bS$ takes the convex hull of the original solid
+and its translate by $b(e_2+e_3)$. Each positive coefficient preserves the
+face incidences prescribed by that row.
+
+\head{Why the formulas give every representative}
+For a sum of polytopes the face exposed by a given direction is the sum of
+the faces exposed in the summands. Its normal fan is therefore independent
+of the positive coefficients. For each row, taking all coefficients equal
+to one gives exactly the recorded angular map, with every face angle
+checked by rational scalar products.
+
+Fix the corresponding edge directions in space. They are fixed for
+the entire marked type by the fold census. Assign one length multiplier
+to each edge of the sample. On each facet the oriented edge vectors, multiplied
+by their respective multipliers, must sum to zero. The dimensions of
+these four exact kernels are $2,3,3,4$. In each row the summands supply
+that many independent solutions. Each coefficient has an edge on which
+only its own summand contributes, forcing its sign to be positive in every
+realization. Conversely every positive combination realizes the whole map.
+This proves the displayed formulas for arbitrary representatives.
+
+\head{Independent closure and catalogue checks}
+Each of the four seed edges meets a trivalent corner, fixing all seed folds.
+On every first layer, two orders of attaching facets exhausted the residual
+face words, visiting 59 and 64 partial surfaces. Each found the same four
+closed angular maps. All four passed exact shared-length and global
+strict-support tests. Counting unmarked angular maps recovers the two
+distinct trivalent $6.5$ controls. Neither of the two new types has a
+trivalent $Z$. Of the five $3334$ belts only belt 5 now remains, with
+24 first layers.
+\end{document}

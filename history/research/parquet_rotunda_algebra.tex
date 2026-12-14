@@ -1,0 +1,566 @@
+\documentclass[11pt,letterpaper,reqno]{amsart}
+\usepackage{lmodern,amssymb,booktabs,geometry,tikz,microtype}
+\usetikzlibrary{arrows.meta}
+\usepackage[colorlinks=true,urlcolor=ink,citecolor=ink,linkcolor=ink]{hyperref}
+\geometry{left=.94in,right=.94in,top=.87in,bottom=.86in,headheight=14pt,headsep=.20in}
+\definecolor{ink}{HTML}{154B61}
+\definecolor{sea}{HTML}{18776D}
+\definecolor{ochre}{HTML}{A64C25}
+\hypersetup{pdftitle={The algebra of paired pentagonal rotundas}}
+\newcommand{\hd}[1]{\par\medskip\noindent{\bfseries\color{ink}#1}\quad}
+\newcommand{\chap}[2]{\par\noindent{\small\sffamily\bfseries\color{sea}#1}\par
+  \smallskip\noindent{\Large\bfseries\color{ink}#2}\par\medskip}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\A}{\mathbb A}
+\newcommand{\HH}{H_3}
+\newcommand{\aut}{\operatorname{Aut}}
+\newcommand{\proj}{\operatorname{Proj}}
+\newcommand{\dd}{^\circ}
+\newcommand{\spc}{\hspace{.4em}}
+\newcommand{\paper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.2em}
+\renewcommand{\arraystretch}{1.10}
+\pagestyle{plain}
+\raggedbottom
+\begin{document}
+\chap{01\quad CONVEX PARQUET POLYHEDRA}{The algebra of paired pentagonal rotundas}
+\noindent
+The \textbf{17,463,561 types} in the second construction family admit
+a description by positive linear dependences among roots. Almost all
+of them use ordinary graph flows. In six cases one also needs a planar
+balance on the five lines of a regular decagon. The largest single
+case comes from the faces of the Birkhoff polytope \(B_5\) through one vertex.
+
+\hd{The choices.}
+We count angle-labelled maps of maximal facets up to reflection,
+using the construction and inverse recognition of [1]. Each cap has
+a polar pentagon and five lateral pentagons \(i\in\mathbb Z/5\).
+Their contacts form a wheel. Denote its spokes by \(T_i\) and its rim
+edges by \(M_i\), joining \(i\) to \(i+1\). Superscripts distinguish caps.
+
+In a \emph{partial seam}, align like edges of the decagonal rims.
+Each of the five pentagon pairs either shares an edge or has a
+trapezoid whose short base is on one cap. In the latter case we may
+restore that lateral pentagon to a five-valent vertex. Alternatively
+use a whole belt of rectangles in either alignment, alternating
+trapezoids in opposite alignment, or a decagonal antiprism.
+In every join either pole may also be restored.
+
+Fix the join kind and the restored pentagons, up to symmetry.
+This gives \(83+4\cdot3=95\) \emph{bases}. Delete the restored
+nodes from the wheels. Each surviving contact may open into a short
+edge. At each undecided seam position we may use a shift \(s_i^+\)
+or \(s_i^-\), or neither. A selected symbol has positive length. An absent symbol has length zero.
+The set of selected symbols is its \emph{support}.
+
+\hd{Classification.}
+A support is feasible precisely when its selected vectors admit
+a positive weighted sum equal to zero in each of the following blocks,
+subject to at most one shift per position. Free variables have vector
+zero. After positive rescaling the blocks are root configurations. An \(A_{m-1}\) block uses
+columns \(e_j-e_i\) of a complete graph on \(m\) vertices, with
+directions, repetitions and reversals allowed. An \(H_2\) block
+uses oriented radii of a regular decagon. The table counts unmarked
+types after taking the stabilizer of each base.
+\begin{center}
+\begin{tabular*}{.89\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Nonzero balance blocks & Bases & Types\\
+\midrule
+None &60&1,633,735\\
+\(A_1\)&21&6,121,626\\
+\(A_2\)&1&30\\
+\(A_3\)&1&480\\
+\(A_4\)&5&9,692,792\\
+\(A_4\oplus A_4\)&1&2,455\\
+\midrule
+\(H_2\)&4&12,045\\
+\(A_4\oplus H_2\)&1&376\\
+\(H_2\oplus H_2\)&1&22\\
+\midrule
+Total &\textbf{95}&\textbf{17,463,561}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\noindent
+The first six rows give \textbf{17,451,118 types}. The last three
+give \textbf{12,443}. The roots here describe equations on lengths.
+The spatial edge directions are a separate question, treated on pages 5--6.
+
+\hd{Comparison with decorated dodecahedra.}
+The natural opening sets cannot be consistent ideals with pairwise
+conflicts. Such ideals are closed under coordinatewise majority.
+On the intact pair take no arrows, the cycle \(0\to1\to0\), and the
+cycle \(0\to1\to2\to0\) in the model of page 2. All three are legal.
+Their majority is the single arrow \(0\to1\), which fails conservation.
+
+\newpage
+\chap{02\quad THE LARGEST BASE}{A vertex of the Birkhoff polytope}
+\noindent
+Keep all twelve pentagons and use a partial seam. Label the vertices
+of a new graph by \(\mathbb Z/5\). Map the upper contacts and shift
+variables to the following arcs, and reverse every arrow for the lower cap.
+\[
+ T_i^+\longmapsto(i-1)\to(i-2),\qquad
+ M_i^+\longmapsto(i-2)\to i,\qquad
+ s_i^+\longmapsto i\to(i+2).
+\]
+The ten upper arcs form a regular tournament. The twenty contacts
+supply both directions of \(K_5\). Each shift duplicates one directed
+diagonal. In this base the actual opening lengths and shift leg
+lengths obey flow conservation with no rescaling (page 7).
+
+\begin{center}
+\begin{minipage}[c]{.39\linewidth}
+\centering
+\begin{tikzpicture}[scale=1,>={Stealth[length=4pt]}]
+\foreach \i in {0,...,4}{
+ \coordinate (v\i) at (90-72*\i:1.64);
+ \node[font=\small] at (90-72*\i:1.95){\(\i\)};}
+\foreach \i in {0,...,4}{
+ \pgfmathtruncatemacro{\a}{mod(\i+4,5)}
+ \pgfmathtruncatemacro{\b}{mod(\i+2,5)}
+ \draw[->,ink,line width=.95pt,shorten >=4pt, shorten <=4pt] (v\i)--(v\a);
+ \draw[->,sea,line width=.9pt,shorten >=4pt, shorten <=4pt] (v\i)--(v\b);}
+\foreach \i in {0,...,4}\fill[ink] (v\i) circle (1.9pt);
+\end{tikzpicture}
+\end{minipage}
+\begin{minipage}[c]{.55\linewidth}
+\textbf{One cap.}
+The \textcolor{ink}{outer arrows} encode its spokes and the
+\textcolor{sea}{inner arrows} its rim contacts. To test a selection
+from the two caps, include the chosen shifts and ask if every arrow
+lies on a directed cycle. A positive circulation has this property.
+Conversely, summing one unit cycle through each selected arrow
+gives a circulation with exactly that support.
+\end{minipage}
+\end{center}
+
+\hd{Without shifts.}
+Let \(B_5\) be the polytope of nonnegative \(5\times5\) matrices
+with every row and column sum one. Its tangent cone at the identity
+has a particularly simple description. Write \(y_{ij}\) for the flow
+on \(i\to j\). For an infinitesimal displacement \(\Delta\) set
+\[
+ \Delta_{ij}=y_{ij}\quad(i\ne j),\qquad
+ \Delta_{ii}=-\sum_{j\ne i} y_{ij}.
+\]
+The row sums vanish by construction. The column sums vanish precisely
+by flow conservation. A small positive step from the identity keeps
+all diagonal entries positive. Thus the labelled opening sets, ordered
+by inclusion, are exactly the faces of \(B_5\) containing the identity,
+including that vertex itself. Equivalently, every allowed off-diagonal
+entry belongs to a permutation supported on the allowed entries and
+the diagonal [2]. There are \(573{,}496\) such faces.
+
+\hd{With shifts.}
+For a face \(F\) through the identity let \(m_i(F)\) count the
+permitted entries among \((i,i+2)\) and \((i+2,i)\). Either use no
+shift, or shift in a present direction and independently keep or omit
+its parallel contact. This counts precisely
+\[
+ \sum_{F\ni\mathrm{Id}}\ \prod_{i=0}^4 (1+2m_i(F))
+   =191{,}562{,}168\quad\text{labelled choices}.
+\]
+Burnside averaging over the simultaneous dihedral action and cap
+exchange gives \(\mathbf{9{,}603{,}884}\) types, compared with
+\(29{,}626\) without shifts. One must average the decorated faces,
+since a symmetry can reverse the two choices of shift.
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Symmetry & \(1\) & \(\rho\) & \(\sigma\) & \(\tau\) & \(\tau\rho\) & \(\tau\sigma\)\\
+Multiplicity &1&4&5&1&4&5\\
+\midrule
+No shifts &573,496&16&3,112&1,024&4&472\\
+Shifts allowed &191,562,168&48&97,424&1,024&4&5,432\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\noindent
+Here \(\rho\) is any nonidentity rotation, \(\sigma\) a reflection
+and \(\tau\) cap exchange. Entries count fixed choices per element.
+
+\newpage
+\chap{03\quad WHY A PENTAGON APPEARS}{From four flow equations to two planar equations}
+\noindent
+Restore both poles, with no lateral restoration, in the partial seam.
+Put \(\zeta=\exp(2\pi\mathrm i/5)\) and \(\phi=(1+\sqrt5)/2\).
+Now the only balance is one complex equation. Using the contact and
+shift symbols also for their lengths, exact elimination gives
+\[
+ \boxed{\displaystyle
+ \sum_{i=0}^4\zeta^{3i}
+ \left(M_i^+-M_i^--\phi^{-1}\zeta(s_i^+-s_i^-)\right)=0 .}
+\]
+In particular, setting both shifts to zero at every site leaves a
+balance on ten antipodal rays. There are \(714\) supports in this
+case. Allowing shifts gives \(228{,}402\) labelled choices and
+\(11{,}882\) unmarked types.
+
+\hd{The relation between the two root systems.}
+The linear map \(e_j\mapsto\zeta^j\) sends \(e_j-e_i\) to chords
+of the regular pentagon. After normalization they lie on the five lines
+of the \(H_2\) root system, up to an overall rotation. This is the
+Coxeter-plane projection of \(A_4\). The displayed equation specifies
+the indexing and length factors for this base. A nonempty collection of planar vectors balances with strictly
+positive coefficients exactly when the origin lies in the relative
+interior of its convex hull.
+
+\begin{center}
+\begin{minipage}[c]{.37\linewidth}
+\centering
+\begin{tikzpicture}[scale=1.02,>={Stealth[length=4pt]}]
+\foreach \j in {0,...,4}{\coordinate (p\j) at (90-72*\j:1.53);}
+\fill[sea!14] (p0)--(p2)--(p3)--cycle;
+\draw[sea,line width=.8pt] (p0)--(p2)--(p3)--cycle;
+\draw[ink!45] (p0)--(p1)--(p2)--(p3)--(p4)--cycle;
+\foreach \j in {0,...,4}{
+ \draw[->,ink,semithick] (0,0)--(p\j);
+ \node[font=\small] at (90-72*\j:1.82) {\(\j\)};}
+\fill[ochre] (0,0) circle(2pt);
+\end{tikzpicture}
+\end{minipage}
+\begin{minipage}[c]{.57\linewidth}
+\textbf{An elementary obstruction.}
+Five vectors pointing to a regular pentagon have exactly twelve
+balanced supports. They are the empty set, the five triangles
+enclosing the center, the five four-element sets and the full set.
+The highlighted triple is minimal. Slicing the nonnegative balance
+cone at unit total length gives a pentagon.
+\end{minipage}
+\end{center}
+
+Each of the six bases with \(H_2\) contains this five-contact
+restriction. For partial seams these bases restore both poles alone,
+all five lateral pentagons on one side alone, or those five and both
+poles. The others use like rectangles with both poles restored, or the
+antiprism with one or both poles restored.
+
+\noindent To see why directed edges alone cannot model it, label
+the five symbols in star order \(f,g,h,i,j\). The minimal triples
+include \(fgh,fgj,hij\). Directed triangles \(fgh\) and \(fgj\)
+sharing \(f,g\) force \(h,j\) to be parallel in the same direction.
+Then \(hij\) cannot be a directed triangle. This rules out a graph
+model with one arc per symbol, even if we only ask to preserve supports.
+
+\hd{The antiprism separates the caps.}
+Each cap contributes the tournament of page 2 with its pole intact,
+or the pentagon above with its pole restored. The tournament has
+\(154\) cyclic supports, by the fifteen cuts on five vertices.
+Thus a cap has \(154+12=166\) states. A nontrivial rotation fixes
+\(4+2=6\) states, since each arc orbit is a cycle and the five rays
+form one orbit. Each of five cap-exchanging reflections fixes a pair
+determined by the first cap. The result is
+\[
+   \frac{166^2+4\cdot6^2+5\cdot166}{10}=\mathbf{2{,}853}.
+\]
+
+
+\newpage
+\chap{04\quad ALGEBRAIC GEOMETRY}{Toric strata and a rank-one matrix variety}
+\noindent
+A shift can point either way but cannot occur in both directions at
+one site. The two possible columns for it are opposite after positive
+rescaling, including the case when both vanish. Replace their lengths
+by one signed variable \(z_i\). Denote the surviving nonnegative opening
+variables by \(y\). The kernels described on page 1 take the form
+\[
+  D y+E z=0,\qquad y\geq0 .
+\]
+Cut this cone by the coordinate hyperplanes \(z_i=0\) and take all
+faces. The result is a fan of pointed cones. The relative interior of
+each cone specifies exactly which \(y_j\) are positive and the signs
+of the \(z_i\). Conversely every feasible sign pattern gives one cone,
+since its solutions form the relative interior of the corresponding
+intersection with a closed orthant.
+
+\hd{Graph cases.}
+The \(89\) bases without \(H_2\) use the cographic fan of a
+multigraph, restricted to the permitted contact orientations. Zero
+columns can be treated as loops. Its cones are totally cyclic
+orientations of subgraphs and correspond, in reverse order, to faces
+of the Voronoi polytope of the integral flow lattice [3, Cor.~3.9].
+This puts the paired rotundas in the setting of cographic toric
+rings studied in connection with compactified Jacobians [3,4].
+
+\hd{An algebra for every base.}
+For \(H_2\), replace five successive directions in a half-turn by
+\((1,j)\), \(0\le j<5\), and the negatives by their opposites.
+This preserves the signs of every planar determinant and hence
+the feasible supports. It gives an integral model for the fan's
+combinatorics. The actual angles and a linear fivefold symmetry
+need not survive this replacement.
+
+For the resulting integer matrices let a torus \(T\) act with
+weights \(D_j,E_i,-E_i\) on \(x_j,u_i,v_i\), respectively. Then
+\[
+ \mathcal R=\left(\CC[x_j,u_i,v_i]/(u_i v_i:\text{all }i)\right)^T
+\]
+is the toric face ring of this fan. Indeed the invariant monomials
+are the integral solutions with exponents \(y_j,z_i^+,z_i^-\).
+Multiplication adds their vectors when the shift signs agree wherever
+both are nonzero, and gives zero otherwise. Equivalently one can form
+the ordinary toric variety of the rational fan. Its torus orbits index
+the labelled patterns [7, Thm.~4.24]. We then quotient the \emph{index
+set} by the base stabilizer. No lift of the latter action to the
+rational model is required.
+
+On page 2, without shifts, this algebra is exactly the cographic
+toric ring \(U(K_5)\) of [4, Thm.~5.2]. To allow shifts, double
+the five undirected diagonals of \(K_5\). For each extra edge
+set the invariant product of its two directional variables to zero.
+This is a partial version of the quotient in [4, Remark~5.3].
+
+\hd{A concrete example with 5,022,720 types.}
+Restore just upper lateral panel 4 in a partial seam. One equation
+balances six positive-side variables against six negative-side variables
+[1, Example 2]. The \(A_1\) invariants are the 36 products \(p_i n_j\).
+Every balanced monomial factors into such products. The
+matrix \((p_i n_j)\) has rank at most one, giving the affine cone over
+\(\PP^5\times\PP^5\) in its Segre embedding. Opposite shifts at sites
+0 and 3 set two prescribed entries to zero. The other factors are
+nine free coordinates and two copies of \(uv=0\). The stabilizer has
+order two, giving \((10{,}036{,}224+9{,}216)/2=5{,}022{,}720\).
+Together with page 2 this accounts for \(14{,}626{,}604\) types.
+
+\newpage
+
+\chap{05\quad THE THREE-DIMENSIONAL SOLIDS}{A common zonotope for the paired rotundas}
+\noindent
+Every paired rotunda is a deformation of a single zonotope with
+\textbf{61 generating lines}. This number is sharp even if we orient
+each solid independently. Face angles and incidences determine the
+dihedrals [6]. Fixing one face normal and one edge direction therefore
+fixes the normal fan up to reflection. We can use the frames of [1]
+for all metrics of each type.
+
+\hd{The two cap frames.}
+Measure all angles in degrees and set \(u(t)=(\cos t,\sin t)\). Represent
+each unoriented line by its upward unit vector, taking horizontal
+azimuths modulo \(180\). Put
+\[
+ x=2\cos18^\circ,\quad \phi=(1+\sqrt5)/2,\quad
+ a=1/x,\quad b=\phi/x,\quad c=\sqrt{(1+x)/(2+x)} .
+\]
+The upper cap uses the following set \(H\) of fifteen \(H_3\) root
+lines. Write \(H_t\) for its rotation by \(t\) about the vertical.
+\begin{center}
+\begin{tabular}{@{}cll@{}}
+\toprule
+Vertical component & Azimuth, \(0\le k<5\) & Icosahedral edge\\
+\midrule
+\(0\)&\(18+36k\)&\(p_i-p_{i+1}\)\\
+\(a\)&\(36+72k\)&\(P-p_i\)\\
+\(b\)&\(72k\)&\(p_i-q_i\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here \(P\) is the north pole, \(p_i=(2u(72i),1)/\sqrt5\) and
+\(q_i=(2u(72i+36),-1)/\sqrt5\). Normalizing the differences gives
+the table, with \(a^2+b^2=1\). Each triangular remnant has normal parallel to the sum of the three
+icosahedral vertices of its triangle. Its edge against a vertex
+panel runs parallel to the opposite side. In particular the triangles
+\(Pp_ip_{i+1}\) and \(p_ip_{i+1}q_i\) already supply all fifteen
+directions on an intact cap. An opening runs along the common side of
+two triangles. A shift adds the triangle normal \(p_i+q_{i-1}+q_i\).
+Its legs follow the two shared icosahedral edges and its bases are
+horizontal. The other rim edges are horizontal as well, at the azimuths
+in the first row. Restoring a pentagon contracts its perimeter
+after splitting its contacts.
+
+Reflection across the equator adds \(180\) to the upward azimuths.
+The lower rim offsets \(0,36,18\) thus give \(H_{36},H,H_{-18}\),
+respectively. The table lists upper bounds attained on the intact
+examples, with \(k\) running through a full period in each row.
+\begin{center}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lllr@{}}
+\toprule
+Join & Cap lines & Extra lines & Total\\
+\midrule
+Partial seam & \(H\cup H_{36}\)& None &25\\
+Like rectangles & \(H\cup H_{36}\)& Vertical &26\\
+Opposite rectangles & \(H\)& Vertical &16\\
+Alternating trapezoids & \(H\)& Height \(b\), azimuth \(36+72k\)&20\\
+Antiprism & \(H\cup H_{-18}\)& Height \(c\), azimuth \(9+18k\)&50\\
+\bottomrule
+\end{tabular*}
+\end{center}
+For alternating trapezoids consecutive normals
+\((u(0),s),(u(36),-s)\), \(s=\sin18^\circ/\phi\), give leg direction
+\((-s,s\cot18^\circ,1)\). Its azimuth is \(108^\circ\) and the ratio
+of horizontal length to height is \(1/\phi\). Alternation gives the
+five listed lines.
+On the unit circumcircle the antiprism edge and projected leg have
+lengths \(2\sin18^\circ\) and \(2\sin9^\circ\). Thus the unit leg has height \(c\).
+The projected legs from \(u(36i)\) to \(u(36i\pm18)\)
+give twenty upward azimuths \(36i\pm99\).
+
+The union has \(10,15,15,20,1\) lines at heights \(0,a,b,c,1\).
+The sum of a segment on each line gives the required zonotope.
+Its normal fan is the arrangement of their perpendicular planes,
+which refines every fan above by [5, Prop.~2.6].
+
+\newpage
+\chap{06\quad SHARPNESS}{Optimality and eight generating fans}
+
+\noindent\textbf{Why fewer than 61 lines cannot suffice.}
+Use the intact like-rectangle and antiprism examples, with sets of
+\(26\) and \(50\) edge lines denoted by \(Z\) and \(A\). We show that
+at most fifteen lines coincide under any relative orthogonal motion.
+Every edge line of a deformation of a zonotope is a generator direction
+of that zonotope [5, Prop.~2.6].
+
+The largest absolute dot product between unit representatives of
+distinct lines in \(Z\) is
+\[
+ m=b^2+a^2\cos36^\circ=\tfrac12+1/\sqrt5<\cos18^\circ .
+\]
+Indeed, the two inclined rings have azimuth spacing \(36\). Their
+mixed products have magnitude at most \(2ab\), and products involving
+a horizontal or vertical line have magnitude at most \(b\).
+In \(A\), each of the levels \(0,a,b\) consists of five pairs with
+azimuth difference \(18^\circ\). The dot product within each pair is at
+least \(\cos18^\circ\). Hence these levels contribute at most fifteen
+common lines.
+
+Suppose a leg of the antiprism is common. All products in \(Z\) belong
+to the totally real field \(K=\mathbb Q(x)\), since all azimuth
+differences are multiples of \(18^\circ\). But \(c\notin K\).
+Indeed the polynomial \(X^4-5X^2+5\) of \(x\) is Eisenstein at \(5\),
+and sending \(x\)
+to \(-x\) sends \(c^2\) to \((1-x)/(2-x)<0\).
+The dot product of a leg with a cap line of height \(d=a\) or \(b\)
+is
+\[
+ cd+\sqrt{1-d^2}\,\frac{\cos((2j+1)9^\circ)}{2\cos9^\circ}
+ \quad(j\in\mathbb Z).
+\]
+The second summand belongs to \(K\). In fact the ratios
+\(\cos((2j+1)9^\circ)/\cos9^\circ\) obey the recurrence
+\(r_{j+1}=xr_j-r_{j-1}\) with \(r_{-1}=r_0=1\).
+The first summand lies outside \(K\), so neither inclined level can
+contribute. Two legs spaced
+by \(18\) or \(36\) have product at least
+\(c^2+(1-c^2)\cos36^\circ=\cos18^\circ\). At most six of the twenty legs can
+therefore occur, together with at most five horizontals.
+This proves the lower bound \(26+50-15=61\).
+
+\hd{The \(H_3\) obstruction.}
+The \(H_3\) permutahedron permits only its fifteen root lines [5].
+Every whole belt uses more. Restoring a pole keeps the horizontal
+rim lines and all inclined lines along the lateral panels. On a
+partial seam take the two rim triangles \(p_ip_{i+1}q_i\), one on
+each cap. Their remnants have outward normals parallel to
+\((2\phi^2u(72i+36),\pm1)\). They survive every restoration.
+Their normalized product is \((4\phi^4-1)/(4\phi^4+1)>\sqrt5/3\).
+Both would have to be threefold rays in an \(H_3\) coarsening.
+The turns of the two facets are \(60^\circ\) or \(120^\circ\), and
+the mirror spacings at two-, three- and fivefold rays are respectively
+\(90^\circ,60^\circ,36^\circ\). But the threefold rays point to
+dodecahedral vertices. Their largest distinct product occurs across
+an edge and equals \(\sqrt5/3\).
+
+\hd{Eight fans inside the family.}
+Open every contact, retain every pentagon and fill every partial-seam
+position with a sign. This gives four sign patterns up to dihedral
+symmetry and reversal of all signs, distinguished by the minority
+positions (none, one, two adjacent or two separated). Together with
+the four fully opened belts these pass the tests of [1]. Indeed,
+both sides of every test for an unrestored base contain a contact.
+Every family fan coarsens one of these eight up to orientation.
+Start with the target signs, filling any empty positions arbitrarily.
+Contract the legs at unused signs,
+the perimeters at restored panels and the unwanted opening edges
+away from those panels. A restored lateral panel keeps its chosen
+shift, losing the short base with the panel perimeter. The resulting
+nonnegative edge lengths on the template satisfy
+face closure, with coincident bases at unused signs. Adding a positive
+multiple of the template lengths gives the fully open fan, and letting
+that multiple tend to zero gives the asserted coarsening.
+
+All eight have \(40\) vertices from split contacts and \(20\) on
+the rims. Every other choice identifies at least two of these vertices.
+Proper fan coarsening decreases the number of maximal cones, so
+all eight are necessary if generators must belong to the family.
+
+
+\newpage
+\chap{07\quad PROOF AND REPRODUCIBILITY}{Checking the classification over \(\mathbb Q(\sqrt5)\)}
+\noindent
+We use the normal fans, closure equations and recovery of the
+779 cores verified in [1]. The additional assertion here is an exact
+change of coordinates on all 95 projected systems. Only the subsequent
+toric interpretation of the \(H_2\) blocks uses a rational replacement.
+
+\hd{Projection.}
+Write the two planar closure equations of each face as
+\(A x+B y=0\), now using \(y\) for all openings and both shift
+directions separately. The other shared lengths are \(x\).
+All coefficients lie in \(\mathbb Q(\sqrt5)\). Each base admits
+\(x_0>0\) with \(Ax_0=0\), checked by back substitution. Consequently
+every solution of the eliminated system \(D y=0\) lifts to positive
+permanent lengths by adding a large multiple of \(x_0\). The only
+remaining requirements are \(y\geq0\) and the shift exclusions.
+
+\hd{Finding the candidate blocks.}
+Take the two signs of each minimal nonzero row support in the row
+space of \(D\). Split the resulting lists into connected components
+by shared symbols and group columns by identical vanishing patterns.
+For a complete graph \(K_m\) there are \(2^{m-1}-1\) cuts up to
+complementation. The cuts using \(m-1\) distinct edge lines isolate
+one vertex. Orient these rows to give one \(+1\) and one \(-1\)
+in each column, duplicating the sole cut for \(K_2\). For a five-row
+component order its five lines in a half-turn and use the rays
+\[
+ (1,0),\quad(0,1),\quad(-1,\phi),\quad(-\phi,\phi),\quad(-\phi,1)
+\]
+in the basis of the first two unit directions. Allow both signs.
+These steps produce candidate matrices \(U\). The following check
+ensures that no inference depends on the number of cuts alone.
+
+\hd{Certifying the result.}
+Compute the reduced echelon forms \(P,Q\) of \(D,U\).
+They must have identical pivot columns and zero patterns. In the
+row pivoting at \(i\), require \(P_{ij}/Q_{ij}=w_j/w_i\)
+at every nonzero entry. Propagate these ratios along a spanning
+forest starting at weight one and test \emph{every} entry and
+\(w_i>0\) exactly. Thus \(\ker D=\{y:U\operatorname{diag}(w)y=0\}\).
+The two displayed models on pages 2 and 3 are also checked directly
+in the original length units. The code regenerates all signed tests
+and applies Burnside averaging within each stabilizer.
+
+\hd{Reproduction.}
+In the project research directory, the first command runs
+the exact checks with FLINT. The second independently counts the
+cases with no lateral restorations on partial seams, and the
+antiprism, using only standard Python.
+\begin{center}
+\begin{tabular}{@{}l@{}}
+\texttt{python3.10 parquet\_rotunda\_algebra.py --metric}\\
+\texttt{python3.10 parquet\_rotunda\_birkhoff.py}
+\end{tabular}
+\end{center}
+
+\medskip
+\noindent{\bfseries\color{ink}References}\par
+\begingroup\small\setlength{\parindent}{0pt}\setlength{\parskip}{2pt}
+\newcommand{\refitem}[1]{\par\hangindent=1.65em\makebox[1.65em][l]{[#1]}}
+\refitem{1}Project note, \emph{A Burnside count for paired pentagonal rotundas},
+with \nolinkurl{parquet_rotunda_cuts.py} and \nolinkurl{parquet_rotunda_fans.py}.
+\refitem{2}A.~Paffenholz, \paper{1304.3948}{Faces of Birkhoff polytopes}, \S2.
+\refitem{3}S.~Casalaina-Martin, J.~L.~Kass and F.~Viviani,
+\paper{1102.2547}{The geometry and combinatorics of cographic toric face rings}.
+\refitem{4}The same authors, \paper{1408.3494}{The singularities and birational geometry of the universal compactified Jacobian}, \S5.
+\refitem{5}F.~Ardila, F.~Castillo, C.~Eur and A.~Postnikov,
+\paper{1904.11029}{Coxeter submodular functions and deformations of Coxeter permutahedra}.
+\refitem{6}T.~Biedl, A.~Lubiw and M.~Spriggs,
+\href{https://cs.uwaterloo.ca/~alubiw/papers/cauchy.pdf}{\emph{Cauchy's theorem and edge lengths of convex polyhedra}}, \S4.1.
+\refitem{7}S.~Telen, \paper{2203.01690}{Introduction to toric geometry}.
+\endgroup
+\end{document}
+

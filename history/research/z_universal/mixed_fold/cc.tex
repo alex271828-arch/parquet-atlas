@@ -1,0 +1,48 @@
+\section*{Two $C$ ends and two parallelograms with $H$}
+
+We do not need $m$ to be minimal here. Suppose both ends $V_1,V_2$
+of a triangular base at $m<y$ are $C$. Suppose both faces on
+$UV_j$ are parallelograms whose other obtuse corners $J_j$ are
+$H$. By symmetry of the spherical link at $U$ the five folds are
+\[
+                        r,\ \ell,\ \ell,\ r,\ w .
+\]
+Indeed the two equal folds $\ell$ on $UV_j$ determine the link,
+which therefore admits the reflection exchanging these folds.
+The folds $r$ lie on $UJ_j$. At either $J_j$, read the $H$
+folds as $a,k(a),r,i(a)$ from the $5|3$ crease, so $r=h_0(a)$
+and the same $a$ occurs on both sides. The two remaining faces
+at $U$ are triangles $UJ_jW$ since the edge $UJ_j$ has acute
+ends on this face and a trapezoid would require $J_j$ to be an
+apex as well.
+
+Since $\ell>X$ and $\ell<61$, the equation
+$Z_3(w)=K(\ell,\ell)>K(X,X)$ gives $w>X$. At $W$ the two
+triangles have neither flank on a pentagon. Thus an ordinary
+$W$ would be $G$ with middle crease $w$, impossible. The apex
+link at $W$ has consecutive folds $k(a),w,k(a)$. Reflection
+fixes the central ray and exchanges the two other pairs of
+rays, since the four rays adjacent to the central one in the
+two directions are determined by $w,k(a),k(a)$. Thus its
+remaining folds are $L,L$ and
+\[
+ K(L,L)=Z_3(w)=K(\ell,\ell),\qquad
+ K(v,v)=\frac{7-6\cos v-9\cos^2 v}{8}.
+\]
+The alternative root $\cos L=-2/3-\cos\ell$ is below $-1$.
+Hence $L=\ell$. Two consecutive folds determine a link with
+five acute sectors, so $k(a)=r=h_0(a)$.
+
+By decreasing $k$ and increasing $h_0$, the equality forces
+$16<a<19$ from the two endpoint comparisons.
+At $J_j$ the face between the pentagon and $UJ_jW$ is
+triangular, since $J_jW$ has acute ends there and $J_j$ is
+ordinary. Its base on the pentagon carries $a$. Its spoke
+at the far end of this base carries $L=\ell$. Yet $a>y$
+forces that spoke below $X$ at $C,H,G$ by the acute-crease
+comparison. At $E$ it would instead be
+\[
+ q_E(a)>q_E(19)>60.7>\ell(8.12)>\ell .
+\]
+These exhaust the possibilities. The endpoint comparisons
+are checked in \texttt{cc\_check.py}.

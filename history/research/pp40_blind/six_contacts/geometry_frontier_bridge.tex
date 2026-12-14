@@ -1,0 +1,128 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\newtheorem{proposition}{Proposition}
+\newcommand{\dg}{^\circ}
+\title{The dihedral angle of the trapezoid between adjacent pentagon contacts}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+Suppose a forty-vertex five-face polyhedron with six pentagons has two isolated pentagon contacts at adjacent vertices $u,v$ of the same pentagon $P$. The outer pentagons are denoted by $U,V$. The trapezoid $Z$ across $uv$ has its long base there. Indeed the two contact stars alternate $108\dg,60\dg,108\dg,60\dg$. A triangle outside this common side would make $U,V$ meet again at its third vertex, exceeding the two permitted repeated pentagon incidences. Write $u',v'$ for the short-base endpoints on $U,V$.
+
+At an ordinary vertex of this stratum the defect is $30\dg$ and at each singly pentagonal vertex it is $12\dg$. To see this, with $p_x$ pentagons at $x$, write $h_x=(\delta_x-12\dg p_x)/30\dg$. These nonnegative integers sum to twelve and each vertex off all pentagons needs at least one unit. The two repeated pentagon incidences leave exactly twelve such vertices, so every unit is accounted for.
+
+\begin{proposition}
+Let $\gamma$ be the exterior dihedral angle between $P$ and $Z$, with zero corresponding to a flat continuation. Put $k=\cos72\dg=(\sqrt5-1)/4$, $s=\sin72\dg$, $t=\sin60\dg$. Then
+\[
+ 0<\gamma\le\arccos\frac{1+k}{2st}=37.37736814\ldots\dg .
+\]
+Equality implies that $u',v'$ are both trivalent and their next facet is a second trapezoid with the same short base. Strict inequality implies that both are four-valent. The next facet across $u'v'$ is then a triangle or a trapezoid with long base $u'v'$.
+\end{proposition}
+\begin{proof}
+Measure unit directions at $u$ with $e=(1,0,0)$ along $uv$, $a=(-k,s,0)$ on the other edge of $P$, and $b=(1/2,-t\cos\gamma,t\sin\gamma)$ along $uu'$. The remaining ray $c$ on $U$ has $c\cdot a=1/2$ and $c\cdot b=-k$. The half-turn about $a+b$ interchanges $a,b$. It takes $e$ to a unit vector with these products, on the opposite side of $\operatorname{span}(a,b)$ from $e$. Convexity of the spherical link selects this solution. Thus
+\[
+ c=\lambda(a+b)-e,\qquad \lambda=\frac{1/2-k}{1+a\cdot b}.
+\]
+The next oriented outer-pentagon edge after $b$ has unit direction $d=c+2kb$ by the $72\dg$ turn of the regular directions of any equiangular pentagon. Consequently
+\[
+  x=e\cdot d=\lambda(1/2-k)-1+k.
+\]
+At $u'$ the two given face corners use $108\dg+120\dg$. Their complement in $348\dg$ is one $120\dg$ corner or two $60\dg$ corners. In the first case the spherical distance between $e,d$ is $120\dg$. In the second it is strictly smaller by strict convexity. Hence $x\ge-1/2$, equivalently $\lambda\ge1$. Substituting $a\cdot b=-k/2-st\cos\gamma$ proves the angle bound. Reflection across the perpendicular bisector of $uv$ gives the same directions and the same value of $x$ at $v'$, up to reflection. This determines both short-end alternatives. The facial possibilities follow from the types with two consecutive obtuse, respectively acute, corners.
+\end{proof}
+
+\begin{proposition}
+Suppose the short-base continuation is a triangle, with apex $w$. Let $G_1,G_2$ be the faces adjacent to its two equal sides. At $w$ both $G_i$ cannot be obtuse. If exactly one is obtuse then a single further face gets the remaining angular sector there. The angular conditions at $w$ give the following preliminary alternatives for it and for the angle along $uv$; the next proposition eliminates both
+\[
+\begin{array}{c|c|c}
+\text{remaining face}& x & \gamma \\ \hline
+\text{rectangle}&-k& 24.41257159\ldots\dg\\
+\text{pentagon}&(1-\sqrt{5+8k})/4&31.28208590\ldots\dg.
+\end{array}
+\]
+If both $G_i$ are acute at $w$, the necessary open interval for $\gamma$ is
+$(11.75597223\ldots\dg,33.92578573\ldots\dg)$ when $w$ is ordinary,
+or $(14.05481427\ldots\dg,36.76280131\ldots\dg)$ when it is on a pentagon.
+\end{proposition}
+\begin{proof}
+Let reflection in the perpendicular bisector plane be denoted by a bar. Let $r$ be the unit direction from $u'$ to $w$. The equilateral triangle gives $r_x=1/2$, while the intervening $60\dg$ between $r,d$ gives $d\cdot r=1/2$. The other outgoing ray of $G_1$ at $w$ is $p=d-r$ if its corner there is acute and $p=d$ if obtuse. The right-side choices are their reflected directions. Indeed, each is in the required facet plane, makes the specified angle with $-r$, and points into the convex side of the line $u'w$. The supporting planes of the two $G_i$ are reflected in one another, independently of the choices of face types. They are distinct since they contain $w$ and each supports a different facet. Their intersection lies in the perpendicular bisector plane, which we take as coordinate $x=0$. The left facet contains $u'$ strictly to the left. All its vertices therefore have first coordinate at most zero; this applies in particular to its outgoing ray from $w$. The mirror assertion holds on the right.
+
+If both angles are obtuse, the known sum is $300\dg$. The missing $30\dg$ at an ordinary vertex is impossible. A further pentagon already exceeds the total even without a further corner. If exactly one is obtuse, the sum is $240\dg$. The remaining angle is either $90\dg$ at an ordinary vertex or the one $108\dg$ pentagon itself. The cosine between the exposed rays $d-r$ and $\bar d$ is
+\[
+ (d-r)\cdot\bar d=\tfrac12+x-2x^2 .
+\]
+The obtuse-side support gives $x\le0$, selecting, respectively, the indicated roots for cosine $0$ and $-k$.
+
+If both are acute, the known sum is $180\dg$. The missing angles are $60\dg,90\dg$ or $60\dg,108\dg$ according as $w$ is ordinary or pentagonal. With $p=d-r$ the two remaining boundary rays are $p,\bar p$. Support gives $p_x=x-1/2\le0$. The angle between these rays equals $2\arcsin(1/2-x)$. Strict spherical triangle inequalities put this angle in $(30\dg,150\dg)$ or $(48\dg,168\dg)$, respectively. Substitution in the formula for $x$, strictly decreasing with $\gamma$, gives the asserted intervals.
+\end{proof}
+
+\begin{proposition}
+When the short-base continuation is triangular, both flank faces are acute at its apex. Each flank is either a triangle or a trapezoid having its long side on the triangle. The two alternatives with unequal flank angles at the apex are impossible.
+\end{proposition}
+\begin{proof}
+Suppose the left flank is acute at $w$ and the right flank obtuse. Write $p=d-r$, $q=\bar d$, and $J$ for the last facet at $w$ between $p,q$. The left flank is either a triangle or a trapezoid with long side $u'w$ because it has two adjacent acute corners.
+
+If that flank is triangular, its vertex $z$ opposite $u'w$ is on $U$. The edge $wz$ is on $J$, so $J$ cannot be a pentagon: this would introduce a further pentagon contact, since $J$ and $U$ cannot be the same face (their intersections with the triangle would give two common edges). For rectangular $J$, at $z$ the known faces give $108\dg+60\dg+90\dg=258\dg$. Exactly one remaining right angle is required. The bounding directions are the next outer-pentagon ray $2kd-b$ and the next rectangular ray $q$. Since $b\cdot d=k$, their dot product equals
+\[
+ (2kd-b)\cdot\bar d=k+x-4kx^2 .
+\]
+The rectangular alternative has $x=-k$, giving $-4k^3\ne0$.
+
+If the flank is a trapezoid, let $z$ be its short-base endpoint on the ray $p$ from $w$. The short edge from $z$ towards its mate has unit direction $-r$. If $J$ is pentagonal, the next bounding ray of $J$ at $z$ is $2kp+q$. The remaining corners there have sum $120\dg$ since $z$ is singly pentagonal and the trapezoid is obtuse. But
+\[
+ (-r)\cdot(2kp+q)=k-\tfrac12+x<-\tfrac12.
+\]
+Here $x=(1-\sqrt{5+8k})/4<-k$ (squaring uses $4k^2+2k-1=0$).
+If $J$ is rectangular, its next ray at $z$ is $q$. The known angles use $210\dg$. A further pentagon would leave $30\dg$ unfilled, so $z$ is ordinary. The remaining corners again total $120\dg$, whereas
+\[
+ (-r)\cdot q=x-\tfrac12<-\tfrac12.
+\]
+Both contradictions follow from the triangle inequality for the remaining spherical arc. Reflection covers the other order.
+\end{proof}
+
+\begin{proposition}
+The triangular continuation across the first trapezoid's short base is impossible in the forty-vertex, six-pentagon stratum. The next facet is always a trapezoid.
+\end{proposition}
+\begin{proof}[Proof with a finite interval certificate]
+Both flanks are now acute at the apex $w$. By reflection place the rectangular or pentagonal remaining sector to the left. Let $J$ be this facet, $K$ the remaining acute facet and $m$ their common unit ray out of $w$. Write $A=0$ for a rectangle $J$, $A=-k$ for a pentagon. Put
+\[
+ p=d-r,\qquad q=\bar p,\qquad h=2kd-b,\qquad h'=\bar h .
+\]
+The two outer pentagons continue from $u'$ and $v'$ with successive unit rays $d,h$ and $\bar d,h'$. At $w$ we have $p\cdot m=A$, $q\cdot m=1/2$.
+
+Consider a trapezoidal flank on the left. Its long edge is $u'w$, and the short edge is parallel to $r$. Its short endpoint next to $u'$ lies on the outer pentagon; the remaining corners there have total $120\dg$. Thus $h\cdot r\ge-1/2$. The other short endpoint lies on $J$. If $J$ is a rectangle, the remaining corners have total $120\dg$ there, since $90\dg+120\dg$ excludes a further pentagon. Their bounding rays are $m,-r$. If $J$ is pentagonal they are $2kp+m,-r$, and the remaining sum is again $120\dg$. This gives $m\cdot r\le1/2-A$. If the left flank is triangular, its third vertex lies on both the outer pentagon and $J$. Hence $J$ must be rectangular, and a further right angle there requires $m\cdot h=0$.
+
+Let $\epsilon$ be the corner of $K$ at the other end of its side on $q$. It is acute or obtuse. The next boundary ray of $K$ there is $m-q$ in the acute case, $m$ in the obtuse case. If the right flank is triangular, its third vertex lies on the right outer pentagon. Its known angles are $108\dg,60\dg,\epsilon$; their complement in $348\dg$ gives the corresponding condition in the table. If this flank is a trapezoid, its outer-pentagon short endpoint gives $h'\cdot\bar r\ge-1/2$ as on the left. The other short endpoint lies on $K$, with known sum $120\dg+\epsilon$. When $\epsilon=120\dg$ the remaining corner is a rectangle or a pentagon. When $\epsilon=60\dg$ the remaining two corners are $(60\dg,90\dg)$ or $(60\dg,108\dg)$, so their bounding rays form an angle greater than $30\dg$. The following conditions must therefore all hold on the applicable rows.
+\[
+\begin{array}{lll}
+\text{left triangular} & J=R & m\cdot h=0\quad(J=P\ \text{impossible})\\
+\text{left trapezoidal} & & h\cdot r\ge-1/2,\ m\cdot r\le1/2-A\\
+\text{right triangular} & \epsilon=60\dg &(m-q)\cdot h'\ge-1/2\\
+\text{right triangular} & \epsilon=120\dg &m\cdot h'=1/2\\
+\text{right trapezoidal} & & h'\cdot\bar r\ge-1/2\\
+\text{right trapezoidal} & \epsilon=60\dg &(-\bar r)\cdot(m-q)<\cos30\dg\\
+\text{right trapezoidal} & \epsilon=120\dg &m\cdot\bar r\in\{0,k\}.
+\end{array}
+\]
+
+Here is how the interval checker constructs the rays as functions of $x=d_x$. Use the formulas above for $\lambda,b,c,d$, taking $b_z>0$. Write $D=d_{yz}$, let $H(y,z)=(-z,y)$, and set
+\[
+ r_x=1/2,\qquad
+ r_{yz}=a_1D+a_2HD,\quad
+ a_1=\frac{1-x}{2(1-x^2)},\quad
+ a_2=\sqrt{\frac{3}{4(1-x^2)}-a_1^2}.
+\]
+This is the solution with $d\cdot r=1/2$ opposite $-b$ across the plane of $e,d$. Indeed $\det(e,d,-b)=-\lambda s b_z<0$. Next write $y=p_x=x-1/2$, $E=p_{yz}$. Then
+\[
+ m_x=\frac{A-1/2}{2y},\quad m_{yz}=a_3E+a_4HE,\quad
+ a_3=\frac{A+1/2}{2(1-y^2)},\quad
+ a_4=\sqrt{\frac{1-m_x^2}{1-y^2}-a_3^2}.
+\]
+Convexity selects $a_4>0$: $m$ lies on the opposite side of $\operatorname{span}(p,q)$ from $-r$, and $\det(e,p,-r)=-\det(e,d,r)<0$.
+
+The previous angle bounds imply $-99/200<x<1/4$. The program \texttt{geometry\_\allowbreak frontier\_\allowbreak bridge\_\allowbreak triangle.py} subdivides a dyadic enclosure of this single interval, using integer arithmetic with denominator $2^{80}$ and outward rounding on every operation. Square roots use integer square roots of interval endpoints; a strictly negative upper endpoint rules out the interval. On each subinterval the applicable conditions in the table are tested by interval intersection, with $87/100>\cos30\dg$ as a looser upper bound. The sixteen cases (two choices each for $J$, both flanks, and $\epsilon$) all have empty feasibility. The sixteen subdivisions have 409 terminal intervals in total. The deepest requires eleven bisections. The receipt records the reason counts per case. Thus no triangular continuation can complete.
+\end{proof}
+
+\section*{Local attainability of the primary split}
+The supplied exact algebraic checker constructs both a seven-facet patch with the trivalent short ends and a nine-facet patch with the four-valent short ends. Use long and short bases of lengths $2,1$ with unit legs. Take $P$ regular of side two, and $U,V$ regular of side one. At $u,v$ complete the acute sectors by parallelograms with respective sides $2a,c$ and their reflections. For the first patch take $\lambda=1$ and use the second trapezoid whose side rays are $d,\bar d$. For the other take $\lambda=2$, a triangle beyond the short base and equilateral triangles on its two other sides. The exact checker verifies all 31 and 36 corner angles respectively, as well as coplanarity, convex cyclic orders, and 74 and 108 strict support inequalities against the other patch vertices. The exposed edges and completed stars in these two patches are compatible with positive edge lengths. The unspecified part of the hull has unrestricted faces in this test. The nine-facet witness demonstrates why simultaneous strict support through the apex triangle does not yet rule out its locally valid geometry. The last proposition excludes every allowed forty-vertex, six-pentagon completion of that patch.
+\end{document}

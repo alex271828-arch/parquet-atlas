@@ -1,0 +1,206 @@
+\section*{High folds force entire pentagons}
+Assume $p>0$, every free vertex is an apex and $533$ is absent.
+By the trivalent tests the only positive-cost pentagon corners are
+$T=5333$ and $U=553$, both of cost one. Here $T$ denotes a star.
+Here the number of cost units can exceed four. The new step
+is to restrict the switches between pentagons by following the
+two triangles incident to a switch.
+
+\begin{lemma}
+All pentagons incident to $T$ or $U$ have only $T,U$ corners.
+At each such pentagon every mixed edge has fold $M$ and every
+shared pentagon edge has fold $\rho$, where
+\[
+ M=\arccos\frac{-b}{2ds}=79.187\ldots,\qquad
+ \rho=\arccos\frac{b^2-1/2}{d^2}=116.565\ldots .
+\]
+\end{lemma}
+\begin{proof}
+We give the details of the extension of \cite{eight}.
+Write $\alpha=\arccos(1/3)$, $\beta=180-\alpha$.
+A high edge is a mixed edge with fold at least $\nu=65.198\ldots$.
+At $U$ the two mixed folds are $M$ and its remaining fold is $\rho$.
+At $T$ the two mixed folds lie in $(\nu,\mu)$, are exchanged
+by a decreasing involution fixing $M$, and at that fixed point the
+other two folds are $X$. The latter two folds are always below $\beta$.
+Indeed the adjacent and opposite transfers are monotone and their
+limiting values, from merging two acute sectors into $536$, are
+$0$ and $\tau<86$.
+
+\head{Why the high-edge lemma still applies}
+The bound needed in \emph{Which corners can receive a high mixed
+fold?} of \cite{eight} is that every mixed fold exceeds
+$m_0=3.5469\ldots$, the $5|3$ fold at $H$ with $5|6$ fold $M$.
+Here this follows immediately from the local part of the proof.
+By \emph{The critical small fold} a mixed side at or below $m_0$
+has ends $C,H,G$ and both adjacent spokes across the side have
+folds in $[\alpha,94)$. A triangle there needs a tip $3333$ or $366$,
+by the first paragraph of \emph{Triangles and paired $366$ corners}.
+A trapezoid needs two upper corners $366$ or two $3336$, since
+\emph{Two upper $C$ corners} excludes the only other possibility.
+All these free vertices are forbidden here. These parts of the proof
+precede and are independent of the cost counts. The cited high-edge
+lemma now applies unchanged. Both ends of a high edge are $T,U$
+or $D$.
+
+At $D$ the high folds are opposite and equal. Their two neighbors
+are $D(a)<21$ for high fold $a$. Hence the high edges form disjoint
+simple cycles. At $D$ the cycle switches the pentagon to the other
+side of the walk. At $T$ and $U$ it keeps the pentagon on the same
+side. Each cycle has an even number of switches, and successive
+switches are forbidden by the two-$D$ test.
+
+\head{Shared pentagon edges}
+A $5|5$ edge at $U$ must end at $U$. Otherwise it ends at $E$,
+since the fold at $555$ is below $64$. There the opposite crease
+has fold $\beta$ and both mixed folds equal some $j<10$, by the
+diagonal calculation in \cite{eight}. That opposite crease can
+only end at $E$ again. Indeed the bounds at $T,C,H,G$ and at an
+apex are strict, and $566$ has crease $X$. A face along this
+crease now has acute ends and both flanks on pentagons at the
+same $j<Y$. This is impossible by the two-$D$ argument.
+
+\newpage
+\head{The two kinds of switch}
+Each high edge ending at $D$ faces a triangle. Its flank at $D$
+is mixed below $21<Y$, which rules out a trapezoid.
+For an edge $DU$ the other two triangle sides have mixed folds
+$D(M)=y=15.7527\ldots$ and $M$. The third vertex is therefore $D$,
+and the high cycle contains $DUD$.
+
+A switch cannot lie between $U$ and $T$. Suppose it did.
+The edge from this $D$ to $T$ has fold $M$. Across it the triangle
+has remaining folds $y$ and $X$, the latter off pentagons, so
+its third corner must be $C$. Indeed at the mixed input $y$,
+the outer crease at $G$ is strictly below $\ell(y)=X$, the one
+at $H$ is below $31$, and that at $E$ is above $72$
+(\cite{eight}, local tools and appendix). At $C$ the next mixed
+fold on the pentagon is $Y$. The pentagon carrying the $DU$ side
+therefore has successive folds
+\[
+                        \rho,\ M,\ y,\ Y,\ M .
+\]
+The last $M$ comes from the other $U$ at $\rho$. The adjacent
+pair $Y,M$ is impossible at a high endpoint.
+
+Thus any cycle containing $DU$ alternates $D,U$ throughout.
+For $k$ occurrences of each, $k\le12-p$ by cost and $4k\le5p$
+by counting pentagon incidences. Hence $k$ is $2,4$ or $6$.
+Use the frame matrices $A_T,A_U,A_D(a)$ of \cite{eight},
+\emph{Closure of the high mixed edges}. The traces of
+$(A_U A_D(M))^k$ are respectively in $(-0.62,-0.61)$,
+$(1.61,1.62)$ and $(1.61,1.62)$. None is the identity.
+
+\head{Switches with $T$ on both sides}
+Now at any switch both high neighbors are $T$. On one of the two
+pentagons follow the high edges from the switch. The side immediately
+before this run has fold $D(a)<21$, where $a$ is the initial high
+fold. Its other end cannot be a switch. It is the third corner of
+the triangle across the other high edge at the switch, and has an
+edge off pentagons from that triangle's $T$ end.
+
+The run cannot end at $U$. In that case all high folds in the run
+are $M$ by the involution at $T$, so the two sides preceding the
+run have folds $Y,y$ as in the preceding triangle argument.
+At least two high sides and then $\rho$ are needed. They use the
+three remaining sides, leaving $\rho$ next to $Y$, impossible.
+Thus the run ends at another $D$. The two flanking low sides are
+distinct and cannot be consecutive, since two mixed folds below
+$24.5$ cannot meet. Exactly two high sides fit, giving $DTD$.
+A pentagon has room for just one such run.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.02,line join=round,line cap=round]
+\foreach \i in {0,...,4} \coordinate (v\i) at (90-72*\i:1.42);
+\filldraw[fill=SEA!7,draw=INK,thick] (v0)--(v1)--(v2)--(v3)--(v4)--cycle;
+\draw[line width=1.5pt,FIRE] (v4)--node[above left] {\small high} (v0)--node[above right] {\small high}(v1);
+\draw[very thick,SEA] (v1)--node[right] {\small low}(v2)
+(v4)--node[left] {\small low}(v3);
+\node[above] at (v0) {$T$};
+\node[right] at (v1) {$D$};\node[left] at (v4) {$D$};
+\node[below] at (v2) {$\ne D$};\node[below] at (v3) {$\ne D$};
+\node at (0,0) {$P$};
+\node[anchor=west,text width=6cm] at (2.65,0) {The two low sides cannot be the same edge or meet at a corner. This leaves exactly two high sides between consecutive switches.};
+\end{tikzpicture}
+\end{center}
+
+\newpage
+\head{The last frame calculation}
+The cycle therefore alternates $T,D$. If there are $k$ of each,
+the $k$ runs lie on distinct pentagons, so $k\le p$ and
+$k\le12-p$. Thus $k=2,4,6$. The high folds alternate between
+$a,a'$ with at least one at least $M$. Taking that one first, put
+\[
+                 S=A_T A_D(a) A_T A_D(a').
+\]
+Closure requires $S^{k/2}=I$. But
+\[
+ -1<\operatorname{tr}S<0
+ \qquad(79\le a\le115,\quad 65\le a'\le115).
+\]
+For a rotation of order dividing one, two or three the trace
+belongs to $\{3,-1,0\}$. This contradiction excludes switches.
+
+For reproducibility the matrices use the incoming edge as first
+axis and the pentagon normal as third, reversing both when the
+pentagon is on the right. With right-hand rotations measured
+in degrees,
+\[
+\begin{aligned}
+ A_T&=R_z(72),\\
+ A_U&=R_x(M)R_z(-120)R_x(-M),\\
+ A_D(a)&=R_z(72)R_x(D(a))R_z(-60)R_x(a)
+                     \operatorname{diag}(-1,1,-1).
+\end{aligned}
+\]
+The file \texttt{check\_high.py} verifies the trace bound using
+outward-rounded interval arithmetic on 30 terminal rectangles.
+It encloses $D(a)$ by monotonicity at the two endpoints of each
+interval. The same file verifies the three $U,D$ exclusions.
+
+\head{Following the boundary}
+From any $T$ or $U$, follow either incident pentagon. A high side
+leads only to $T$ or $U$, and a shared side at $U$ leads to $U$.
+Thus every corner is $T$ or $U$. A $U$ forces fold $M$ on both
+flanks and hence on each run of mixed edges by the $T$ involution.
+If all five corners are $T$, oddness forces its fixed point.
+\end{proof}
+
+\head{The resulting operation}
+Select every pentagon with a $T$ or $U$ corner. The selection is
+nonempty by strict inequality. A $T$ lies on one selected face and
+a $U$ on two. The selected faces may share edges. At every other
+vertex the cost is zero or the vertex is an apex.
+
+This is an intrinsic rule on the angle-labelled map. Its proof
+does not impose a regular metric on any selected face. The distinction
+matters for two of the openings below.
+
+\begin{center}
+\begin{tikzpicture}[line cap=round,line join=round,scale=1.03]
+\foreach \dx in {0,6.5}{
+  \begin{scope}[xshift=\dx cm]
+  \foreach \j in {0,...,4} {
+    \coordinate (p\j) at (90+72*\j:1.34);
+    \draw[INK] (p\j) -- (90+72*\j-7:1.85)
+           (p\j) -- (90+72*\j+7:1.85);
+  }
+  \filldraw[fill=SEA!9,draw=INK,thick]
+    (p0)--(p1)--(p2)--(p3)--(p4)--cycle;
+  \ifdim\dx pt>0pt
+    \foreach \j in {0,...,4} \draw[FIRE,thick] (0,0)--(p\j);
+    \fill[FIRE] (0,0) circle (1.8pt);
+    \node at (0,-1.96) {Six $33333$ vertices};
+  \else
+    \node[INK] at (0,0) {$P$};
+    \node at (0,-1.96) {Five $5333$ vertices};
+  \fi
+  \foreach \j in {0,...,4} \fill[INK] (p\j) circle (1.4pt);
+  \end{scope}
+}
+\draw[->,thick,SEA] (2.1,0)--node[above] {\small restore} (4.4,0);
+\end{tikzpicture}
+
+\small One selected pentagon in the map. The five new spokes\\
+are assigned directions first. Their lengths are determined later.
+\end{center}

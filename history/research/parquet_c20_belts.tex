@@ -1,0 +1,259 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,left=.94in,right=.94in,top=.80in,bottom=.84in]{geometry}
+\usepackage{amssymb,booktabs,xcolor,microtype,graphicx}
+\definecolor{ink}{HTML}{1B3542}\definecolor{teal}{HTML}{006C65}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\topic}[1]{{\small\sffamily\bfseries\color{teal} PASS 20\quad AFTER PASS \(B\)}\par
+{\Large\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\subhead}[1]{\par\smallskip{\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\C}[1]{C_{#1}}
+\begin{document}
+\topic{Five angular belts, one nonfamily collar}
+Write \(\C{j}=j^j\) and \(\alpha_j=\pi-2\pi/j\). Pass 20 follows pass \(B\). Mark a \(\C{20}\)
+facet of a convex polyhedron with maximal facets and positive vertex defects.
+The available constant words have labels \(3,4,5,6,8,10,12,16,20\);
+the mixed words are \(Z=(3,3,6,6)\) and \(A=(3,6,3,6)\).
+A belt specifies the angles around the marked face up to rotation and
+reflection. The side lengths of the marked face are arbitrary.
+
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}\toprule
+Exterior sectors at each corner & Base-edge panels & Outcome in a closed PP\\\midrule
+\((3,5)\) & alternating \(3,5\) & impossible\\
+\((3,8)\) & alternating \(3,8\) & impossible\\
+\((4,4)\) & rectangles & prism only\\
+\((3,3,3)\) & all base corners \(60^\circ\) & antiprism only\\
+\((3,6)\) & alternating \(3,6\) & clipped families or a decagonal cap\\
+\bottomrule\end{tabular}
+\end{center}
+In the last row, every nonfamily collar consists of ten equilateral triangles
+alternating with ten \(Z\)-trapezoids. The exposed rim is an equiangular
+decagon. Its cap has one \(60^\circ\) sector and one \(90^\circ\) sector
+at every rim vertex, or one \(60^\circ\) and one \(108^\circ\) throughout.
+Both possibilities occur. An independent census of the two capped decagons
+gives \textbf{27 closed types} outside the four standard families.
+
+\subhead{Enumeration at the twenty corners}
+The sector sum outside a \(162^\circ\) base angle lies strictly between
+\(162^\circ\) and \(198^\circ\), by the strict spherical polygon inequality
+and positive defect. This leaves the five fans in the table, with eight
+oriented readings. Two successive fans must have end labels appearing
+consecutively in some permitted panel. The only unequal such labels are
+\(3,6\). Counting cyclic walks on those eight readings gives
+\(107{,}841{,}960{,}402\) choices with a fixed start and direction, or
+\(2{,}696{,}250{,}106\) up to the dihedral group of the 20-gon.
+In the reflection counts the order within each fan is also reversed.
+
+Put \(c_j=\cos\alpha_j,\ s_j=\sin\alpha_j\). A trivalent corner with
+opposite sector \(b\) fixes the fold on the edge with sector \(a\) by
+\[
+ d(k,a;b)=\frac{c_b-c_kc_a}{s_ks_a},\qquad k=20.
+\]
+Matching these cosines at both ends leaves precisely the two-cycles
+\((3,j)\leftrightarrow(j,3)\), \(j=5,6,8\), and the loops at
+\((4,4)\) and \((3,3,3)\). For the latter, the link of side lengths
+\((\alpha_{20},\pi/3,\pi/3,\pi/3)\) admits the open interval of fold
+cosines \((-\tan(\pi/20)/\sqrt3,\tan(\pi/20)/\sqrt3)\).
+Reversing a convex link interchanges its two seed folds and gives an
+involution, so all these folds return after twenty corners. Neither
+endpoint is a strict quadrivalent link. The eight oriented cycles
+therefore give exactly five angular belts.
+\newpage
+\topic{The trivalent belts and their caps}
+\subhead{Three immediate decisions}
+In the \((3,8)\) belt, the panel with two basal \(60^\circ\) angles
+is a triangle or \(Z\). A triangle apex with two octagonal corners is
+trivalent, forcing the same spoke to have opposite labels \(8\) and \(20\)
+at its ends. At the end of a trapezoid slant, \(120^\circ+135^\circ\)
+leaves room for at most one sector of at most \(90^\circ\), whereas the
+gap cosine is \(c_{20}-c_8<0\).
+
+In the \((3,5)\) belt a triangular panel gives an apex gap \(\gamma\)
+with \(\sin(\gamma/2)=c_5-c_{20}>1/2\). The existing apex angles
+sum to \(276^\circ\), permitting at most one \(60^\circ\) sector.
+A \(Z\) slant gives a gap of cosine \(c_{20}-c_5<-1/2\). The remaining
+sector sum is below \(132^\circ\), and no allowed sum in
+\((120^\circ,132^\circ)\) exists. The same proof applies to a cap
+above a planar \(\C{20}\) section with these two sectors at every corner.
+A rectangle belt gives a translated copy of the base. A continuing cap
+would need a sector sum strictly between \(162^\circ\) and \(180^\circ\)
+there, forcing precisely the excluded pair \((3,5)\). Closing by the
+planar face gives a prism.
+
+\subhead{The alternating \((3,6)\) belt}
+Let \(P_i\) have basal angles \(3,3\), and \(R_i\) have \(6,6\).
+The \(P_i\) are triangles or \(Z\). Along their common ascending edges
+the hinge cosine is \(d=(c_{20}+1/4)/(3/4)\). At the far end of such a
+hinge, a \(6,6\) pair on a trapezoid has gap cosine \(c_{20}+1/2<c_5\);
+the remaining budget is below \(120^\circ\). At a triangle apex two
+neighboring \(6\)'s force trivalence and would give opposite labels
+\(6\) and \(20\) on the same spoke. If the two neighboring labels are
+\(3,6\), the squared chord of their gap is
+\[
+ 3/4+(1/2+2c_{20})^2>2-2c_5=4\sin^2(54^\circ).
+\]
+These spoke formulas follow by resolving the two rays in the triangle
+plane as in \cite[\S2]{gj}. Thus the outer corners of every \(R_i\)
+are both \(3\), and the whole word is \(Z\).
+
+The upper edges of the \(R_i\) are horizontal. Consecutive ones meet at
+a triangular apex or are joined by the horizontal upper edge of a \(P_i\).
+Their successive directions give a convex planar section with angle
+\(144^\circ\) at a triangle and \(162^\circ\) at either end of a
+trapezoid. If this section is a facet, it must be equiangular, giving
+one of the two clipped antiprism families. Otherwise two or more upper
+sectors must span its angle with sum below \(180^\circ\). At \(144^\circ\)
+they are \((3,4)\) or \((3,5)\), and at \(162^\circ\) only \((3,5)\).
+A transition between the two section angles is impossible: a shared
+\(4\) cannot reach \(162^\circ\), a shared \(5\) has unequal folds, and
+for a shared \(3\) the strict order is
+\[
+ d(10,3;5)<d(20,3;5)<d(10,3;4).
+\]
+The uniform \(162^\circ\) section admits no continuing cap by the preceding
+pentagon argument. Thus all \(P_i\) are triangles and all \(R_i\) are \(Z\).
+On the decagon the equal-fold rule propagates one upper pair throughout.
+\newpage
+\topic{Why the quadrivalent belt gives only an antiprism}
+Write \(t=\pi/20\). Compare directions with twenty unit virtual triangles
+erected on a regular 20-gon at the actual alternating folds. Their apices
+are connected by unit chords. This construction compares directions for
+every representative of the marked type. The virtual apex angles
+\(\beta_i\) and ascending hinge cosines \(d_i\) satisfy
+\[
+ 144^\circ<\beta_i<180^\circ,\qquad
+ \max_i\beta_i\ge162^\circ,\qquad
+ \sin(\beta_i/2)=\tfrac14-\tfrac34d_i .
+\]
+Indeed the alternating radii \(r_i=\frac12\cot t-\frac{\sqrt3}2\cos D_i\)
+lie in \((\cot(2t),1/\sin(2t))\), and
+\(\sin(\beta_i/2)=r_{i-1}\sin(2t)\).
+The fold involution decreases and has a unique fixed radius \(1/(2\sin t)\);
+the larger radius is at least this value \cite[\S3]{gj}.
+
+The panel on a base edge has basal labels \(3,3\), hence is a triangle
+or \(Z\). The middle panel at a base vertex has a \(3\) there. Its
+two neighboring corners also have to be \(3\): on each incident
+ascending edge the \(6,6\) slant gap has cosine \(1/4+3d_i/4<c_5\);
+at a triangular apex two \(6\)'s would force the trivalent ascending fold
+cosine \(-1/3\), while \(d_i<(1+4c_{20})/3<-1/3\).
+With \(3,6\) at the two neighbors the squared gap chord
+\(3/4+9d_i^2/4>2-2c_5\) exceeds the available angle.
+These are the middle-panel tests of \cite[\S3]{gj}, with the same strict
+chord comparison at \(20\) verified on the preceding page.
+Only a triangle has three consecutive \(3\)'s in the present budget.
+
+The actual outer rim is simple. Its consecutive collar sectors consume
+\(180^\circ\) at each corner, so identifying two stations would use at
+least a full turn. The gap \(x\) there equals \(\beta_i\) at a triangular
+apex and \(90^\circ+\beta_i/2>162^\circ\) at a \(Z\) end. At least one
+station has \(x\ge162^\circ\). A single complementary sector has label
+greater than \(10\); this equiangular face propagates around the entire
+rim, since a split fan has sum below \(180^\circ\) and cannot contain
+that label. A \(Z\) end would exceed the largest allowed angle.
+Consequently every base panel is a triangle, the rim is \(\C{20}\),
+and the closed type is the antiprism. Its unique seed fold cosine is
+\(-\tan(\pi/40)/\sqrt3\).
+
+If every complementary fan splits, it is \((3,4)\) or \((3,5)\).
+A \(4\) would require two adjacent stations with \(x<150^\circ\),
+since it belongs to a rectangle. Such stations are isolated by the
+alternation of the virtual angles. Hence \((3,5)\) is forced everywhere.
+A triangle between two pentagons at stations \(x_+,x_->144^\circ\) gives
+a gap chord at least \((c_5-\cos x_+)+(c_5-\cos x_-)>1\); only a
+\(60^\circ\) sector could fit. The alternative \(Z\) gives gap cosine
+\(\cos x-c_5<c_{10}-c_5=-1/2\), with less than \(132^\circ\) available.
+This excludes the split case on the whole open interval of folds.
+\newpage
+\topic{The decagonal cap census}
+Close the cap by its planar decagonal base \(D\). On \(D\) the rim vertices
+are trivalent. Their exterior sectors alternate \((3,k),(k,3)\) for a
+single \(k\in\{4,5\}\). Five edge panels have word \(k^k\). Each of the
+other five has basal labels \(3,3\) and is a triangle \(T\) or a trapezoid
+\(Z\) on its long base. There is a single orientation of each of these
+words on its marked edge. The independent starts are therefore the eight
+binary bracelets on five positions, for each value of \(k\).
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+Five interleaved panels & Caps with \((3,4)\) & Caps with \((3,5)\)\\\midrule
+\(TTTTT\)&1&4\\
+\(TTTTZ\)&0&6\\
+\(TTTZZ\)&0&3\\
+\(TTZTZ\)&0&3\\
+\(TTZZZ\)&0&3\\
+\(TZTZZ\)&0&3\\
+\(TZZZZ\)&0&1\\
+\(ZZZZZ\)&1&2\\\midrule
+Total&2&25\\\bottomrule
+\end{tabular}
+\end{center}
+Start with the marked decagon and its ten panels in the folds prescribed
+by their trivalent links. At an exposed edge take every available face
+word and fold compatible at its two endpoints. Use an edge with a finite
+list of choices, and follow all choices there, including incidence
+identifications forced by coincident rays and common supporting planes.
+This pivot preserves every completion since the exposed edge must have
+an opposite facet in it. Repeat with reversed tie order. The searches
+visited 351 and 305 partial maps, respectively. Each ended with every
+branch decided and yielded the same marked maps on each of the sixteen
+starts. Test the terminal maps for positive shared lengths and strict
+convex realization. Keep the decagonal marking until the twenty-panel
+collar has been added.
+
+The rectangle case also has a direct proof. The upper edges of the five
+rectangles are horizontal and the five intervening panels join them at a
+point or along a horizontal edge. If such a panel is triangular, its apex
+leaves less than \(120^\circ\) for a continuation. A single sector closes
+the whole planar section there. If all are trapezoids, a continuing disk
+would require an upper sector sum strictly between \(144^\circ\) and
+\(150^\circ\), which is unavailable. The section face must be equiangular
+since all its angles are \(108^\circ\) or \(144^\circ\). Thus all five
+intervening panels are triangles or all five are trapezoids.
+\subhead{Returning to a marked 20-gon}
+Write \(b_i\) for the ten actual edge lengths of \(D\) and choose
+\(0<\ell<\min_i b_i\). Use the collar on page 2 with upper edges \(b_i\),
+ten equilateral triangles of side \(\ell\), and lower trapezoid bases \(b_i-\ell\).
+The lower 20-gon closes: each of its two alternating sets of ten unit
+directions sums to zero, and the original decagon closes.
+The positive shared-length theorem \cite{cones} applies to this closed reference
+collar. Its seam fold cosine is \(-\tan(\pi/20)/\sqrt3\) on all ten
+edges, and \(d(10,a;b)>\tan(\pi/20)/\sqrt3\) for both orders of each
+pair \((3,k)\). Thus every extracted cap gives a strict realization
+with \(\C{20}\). The argument allows every equiangular decagon \(D\)
+occurring as the base of a cap.
+\newpage
+\topic{The closures outside the four standard families}
+The two cap lists give \textbf{27 distinct unmarked PP types} after
+installation of the collar and canonical comparison up to reflection.
+They comprise all types in pass 20 outside the four standard families.
+The two \((3,4)\) caps are the pentagonal cupola and the part of it below
+a horizontal cut through its side faces. The cut turns the five triangles
+into \(Z\)'s and replaces the top pentagon by an equiangular decagon.
+
+The 25 \((3,5)\) caps comprise 24 pentagonal rotunda variants and one with an
+additional apex and five \(A\)-parallelograms. For the 24 variants,
+write \(L_i\) for opening the outer tip of the \(i\)th triangle touching
+the top pentagon, and \(E_i\) for opening its top corner in common with
+the next such triangle. The choices up to the symmetries of the pentagon
+obey \(L_i+E_{i-1}+E_i\ne2\) for every \(i\). Exactly two opened corners
+of one triangle would produce the retired face \(B\).
+
+Cutting the decagonal antiprism below the unaltered cupola or rotunda
+at mid-height gives an independent representative of each cap row.
+These are the upper portions of the Johnson solids \(J_{24}\) and \(J_{25}\).
+Their canonical maps agree with the two independent reference cuts.
+The 27 attached collars pass all 38,316 strict facet-support comparisons
+using the certified cap coordinates and 192-bit outward-rounded arithmetic.
+\begin{center}
+\includegraphics[width=.93\linewidth]{../output/parquet-c20-cap-examples.pdf}
+\end{center}
+
+\begin{thebibliography}{1}
+\bibitem{gj} Project note, \emph{Divisibility by four for large equiangular
+facets in the residual parquet classification}, \S\S1--3.
+\bibitem{cones} Project note, \emph{Representative cones}, \S1, after
+T.~Biedl, A.~Lubiw and M.~Spriggs, \emph{Cauchy's theorem and edge lengths
+of convex polyhedra}, Theorem~3.
+\end{thebibliography}
+\end{document}

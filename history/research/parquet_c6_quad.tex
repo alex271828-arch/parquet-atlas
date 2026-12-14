@@ -1,0 +1,191 @@
+\subsection{Four-valent corners around an equiangular hexagon}
+Let the budget be \(C_3,C_4,C_5,C_6,Z,A\). The oriented exterior
+fans at a quadrivalent corner of \(C_6\) are
+\[
+333,\quad343,\quad353,\quad334,\quad433,\quad335,\quad533.
+\]
+In fact the exterior fan has sum strictly below \(240^\circ\).
+In these seven fans every terminal label is in \(\{3,4,5\}\), so two
+neighboring terminal labels must agree. Enumerate oriented closed
+six-walks subject to this rule and take the quotient by \(D_6\), with
+a reflection reversing each fan. This gives 225 rings. For a fan
+\(f\), let \(I_f\) be its open incoming cosine interval and
+\(J_f:I_f\to I_{f^{\rm rev}}\) its strictly decreasing spherical
+four-link transfer. Requiring
+\(I_{f^{\rm rev}}\cap I_g\ne\varnothing\) at every join \(f,g\)
+leaves 157. The directed counts before these two quotients are
+2,041 and 1,321, respectively.
+
+Start on edge 5 and meet at edge 2 from both sides. The two paths are
+\[
+ p=(f_0,f_1,f_2),\qquad
+ q=(f_5^{\rm rev},f_4^{\rm rev},f_3^{\rm rev}).
+\]
+Compute the domain of any path recursively. For \(p=(f,p')\), first
+intersect \(I_{f^{\rm rev}}\) with the domain of \(p'\). The domain
+of \(p\) is the image of this open interval under \(J_{f^{\rm rev}}\),
+which reverses the two endpoints. Intersect the domains of \(p,q\).
+This excludes 82 rings. On the common domain cancel any consecutive
+pair \(f,f^{\rm rev}\), which has identity transfer. For 41 rings the
+reduced paths coincide, giving a cyclic fold throughout the whole
+nonempty open interval. In each of the other 34 the two ranges are
+strictly disjoint, as seen by evaluating their two endpoints. This
+exhausts the angular census. It applies to every representative of
+the marked equiangular hexagon. All quantities used in the endpoint
+comparisons are real algebraic numbers. The enumerator
+\texttt{parquet\_c6\_quad.py} records the exact input endpoints and
+the pairs of separated images as algebraic expression trees.
+
+For a necessary test one layer farther, index the corners cyclically.
+Let \(G_i\) be the full face meeting only the corner \(i\), and
+\(F_i\) the face on the marked edge \(i,i+1\).
+Choose words simultaneously for \((G_i,F_i,G_{i+1})\); the same
+rooted word for \(G_{i+1}\) must be used in the next triple.
+The boundary fans in their cyclic order are the concatenation of
+six lists, each depending only on one such triple. When \(F_i\)
+is triangular its tip meets sectors from both \(G_i,G_{i+1}\).
+Otherwise the two ends of the far path of \(F_i\) each meet one
+corner panel. Complete the partial spherical fan at every boundary
+vertex, check the common fold on every boundary edge, and check that
+every newly demanded spoke can have a convex fan at its other end.
+For any fold subinterval the two endpoint values bound each base fold
+because each partial transfer is monotone. Thus an empty menu over
+the full interval excludes it. If the rays might already close a
+boundary fan or a contact cannot be resolved, the test permits the
+undecided possibility.
+
+Splitting a normalized angular interval into at most 64 equal parts
+excludes 28 of the 40 nonuniform rings. Refining ten selected
+survivors to denominator 1,024 excludes rings 124 and 145. The ten
+nonuniform rings still requiring investigation after these exclusions
+are
+\[
+4,\ 6,\ 102,\ 103,\ 104,\ 106,\ 107,\ 112,\ 128,\ 141 .
+\]
+These indices refer to the sorted 157 rings passing the local matching
+test. A surviving fold box is a necessary condition for continuation.
+The archived partitions record each interval excluded by the
+cyclic station test.
+
+For rings 4, 6 and 107, sharpen the same numerator test at a nearly
+flat link. Whenever the known sectors leave at most \(\pi\), at most
+two additional sectors can fit. Compute the greatest available sum
+strictly below the curvature budget among the one- and two-sector
+words. This bounds the spherical distance between the end rays even
+when a containing interval touches an antipodal limit. This excludes
+the full remaining fold intervals of these three rings.
+
+For ring 103 the remaining normalized fold interval is
+\([65534/65536,1)\), with 46 whole-word assignments. The two
+\(D_4\) stations are adjacent. At their common side let \(h\) be
+the spoke cosine, let \(j\) be the spoke cosine toward either
+rectangle and let \(p\) be the spoke cosine toward the pentagon.
+Bound each dot product together with its first derivative on the
+interval, and compute its exact algebraic value at the omitted
+endpoint. If the limiting value is zero, a strict derivative decides
+the sign throughout the half-open interval. Sixteen assignments fail
+the gap test for a \((3,3,6)\) tip, fourteen at a \((5,6)\) fan on
+the pentagon and ten at a \((6,6)\) fan. The final six all have a
+known \((4,3)\) fan at one end of the same rim edge and a
+\((3,3,3)\) or \((3,6)\) fan at the other. Intersect the two small
+circles for every permitted pair of missing sectors at the latter
+fan. For \((3,3,3)\) the only possible left sector is \(3\), and
+for \((3,6)\) it is \(3,4\), or \(5\). At the former end every
+compatible next label and its prescribed common fold fail the gap
+test. The exact one-sided checks are in
+\texttt{parquet\_c6\_mixed\_dimer\_endpoint.py}.
+
+\subsubsection*{Pure dimers with a nontriangular corner panel}
+Write \(D_k=(3,3,k)(k,3,3)\), \(k=4,5\),
+\(c_i=\cos(\pi-2\pi/i)\) and \(s_i=\sin(\pi-2\pi/i)\).
+On \(D_k^3\) all three \((3,3)\) base edges have the same fold
+cosine \(x\), and the other three have the same cosine \(y\). The
+ascending spoke cosine toward each \(k\)-gon is
+\[
+ j=(c_6c_3+s_6s_3x-c_kc_3)/(s_ks_3).
+\]
+If a corner panel contributes a \(6\) here, the gap spanning its
+\(6,k\) fan has cosine \(c_6c_k+s_6s_kj\). This increases strictly
+with \(x\) up to \(c_6\) at its excluded upper endpoint, for either
+value of \(k\). But the maximum sum of missing sectors is
+\(120^\circ\), a contradiction. A nontriangular corner-only panel is
+therefore a \(Z\) with its \(6\) facing a triangular or trapezoidal
+base panel having basal angles \(3,3\).
+
+On that panel the two ascending spoke cosines coincide at
+\[
+ g=(c_6c_k+s_6s_ky-c_3^2)/s_3^2<0 .
+\]
+For a base \(Z\) the known \((6,6)\) fan must close with one sector
+\(a\in\{3,4,5\}\), whence \((1+3g)/4=c_a\). For a triangular
+base, one incident \(6\) and one \(3\) leave a three-sector chain
+with end-ray product \((5-9g^2)/8=c_a\) for the same three values
+of \(a\). If both incident sectors are \(6\), positive curvature
+already precludes a fourth sector. The end-ray product is then
+\(1-(1+3g)^2/8=1\). Intersecting with the physical open interval
+leaves three possible values,
+\[
+ -1/3,\quad-\sqrt5/3,\quad-\sqrt{3+2\sqrt5}/3 .
+\]
+The numbers of whole-word layers passing the necessary rim
+checks at these three values, in that order, are \(16,26,0\)
+for \(k=4\) and \(16,3,0\) for \(k=5\), up to the symmetries of
+the marked seed. The ensuing fixed-fold searches eliminate or
+reroot every branch except one directly realized 26-face map
+already in the archive. The two records are generated by
+\texttt{parquet\_c6\_exceptional\_wedges.py}.
+
+\subsubsection*{Square-dimer stations with a basal trapezoid}
+With all corner-only panels triangular, the rectangle ends and
+triangular apexes or trapezoid top corners form the old rim. In
+a body outside the exhausted trapezoid list, each trapezoid top
+corner has degree four. A triangular station with just one upper
+sector has its own separate exact-fold test. For the others complete
+each tip by two sectors, match the two ends of each trapezoid's short
+edge and propagate each new sector to the adjacent rectangle. The top
+of its horizontal edge must agree in label and fold with the choice
+on the next station. At the far corners of this upper face impose the
+shared exterior sectors on the same vertices, for all three stations
+simultaneously. It suffices to test the bracelets \(TTZ,TZZ,ZZZ\).
+
+A small surviving interval for \(ZZZ\) persisted after these tests.
+Every possible station in it has a pentagon across the short base,
+with a \(3\)-sector on each flank; a remaining split at the rectangle
+top consists of two \(3\)'s. For each rectangle follow the arc of the
+new exposed rim from the opposite apex of one upper pentagon to the
+opposite apex of the next. Between its bounding pentagons the arc
+uses a slant face \(F\), a corner panel \(X\), a face \(K\) above the
+rectangle, then the corner panel and slant face on the other flank.
+Each \(F\) and \(K\) has adjacent angles \(3,3\), so it can be a
+triangle or the appropriately oriented \(Z\). Choose any full allowed
+rooted word for each \(X\) at its prescribed \(3\). Traverse in order
+all the far corners of these five faces. A triangular \(F\) or \(K\)
+identifies its two final endpoints; a corner-only \(X\) is traversed
+at all its corners except the root. The folds at the joins are fixed
+by the two-sector choices. Check every known exposed fan, compatible
+edge, and opposite-end spoke on this arc. The search over a partition
+with denominator at most 524,288 gives no admissible arc. The
+corresponding files are \texttt{parquet\_c6\_square\_stations.py}
+and \texttt{parquet\_c6\_square\_pentagon\_crown.py}.
+
+Near the two archive folds \(x=-\sqrt6/3,-\sqrt5/3\), a rectangle
+end either takes a single \(6\) or splits into \(3,3\). A single
+sector requires its gap cosine to equal \(-1/2\). At the second fold
+interval differentiation proves a unique root for both the triangular
+and trapezoidal stations. At the first, the upper split is flat in the
+limit and its square-root formula is singular. Instead determine
+the outgoing ray \(w\) of the upper face by its three projections:
+\(w\cdot e=1/2\), \(w\cdot r=c_6+u\cdot r\), \(w\cdot u=1/2\),
+where \(e,r\) are the two horizontal directions and \(u=L-H\) the
+unit flank of the corner triangle. The norm equation
+\(w\cdot w-1=0\) has a strictly positive derivative throughout
+the window and vanishes at \(-\sqrt6/3\). Consequently off the
+exact pins all rectangle ends must split. The split-fold cosine is
+so close to \(-1\) that the known far-end fans \((6,6),(3,6),(6,3)\)
+all exceed the budget for their gaps. A \(3\) is thus required on both
+sides of the far end. The face on the horizontal edge must be a
+triangle, having three consecutive \(3\)'s. At its opposite apex
+three consecutive \(3\)'s with the two nearly flat splits have gap
+strictly greater than \(168^\circ\), again impossible. The exact
+derivative and interval bounds appear in
+\texttt{parquet\_c6\_square\_known\_windows.py}.

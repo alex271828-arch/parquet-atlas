@@ -1,0 +1,139 @@
+\section*{Removing the roof in the normal fan}
+Extending the old planes might give a ridge of nonpositive length.
+Instead work on the sphere of outward normals. Each vertex of the
+body gives a convex spherical cell. Its sides have lengths equal to
+the folds. Its angles at normals to sectors $3,5,6$ are respectively
+$120,72,60$. Its area is the defect of the vertex in angular units.
+
+\subsection*{Two replacements on the sphere}
+The cells at the four rim vertices and at the interior roof
+vertices form a disk. Its boundary visits in order the normals to
+$P$, one outside trapezoid, $P'$, and the other outside trapezoid.
+All four sides have length $M$. The angles are $144,120,144,120$,
+from two pentagon sectors at each of $P,P'$ and two obtuse
+sectors at each trapezoid. These four faces are distinct. In
+particular the pentagons contain opposite parallel sides of
+the rectangle, and an equiangular pentagon has no parallel sides.
+
+Replace this disk by two normal triangles of type $U=553$ along
+the diagonal joining the pentagon normals. The sides of each are
+$M,M,\rho$ with angles $72,72,120$. This preserves all boundary
+lengths and angle sums. In the primal map the two trapezoids
+have become triangles, and the pentagons share a ridge with $U$
+at each end. This operation specifies only directions.
+
+In the $HHTTT$ case both pentagons now have word $UUTTT$.
+In the $HHTUU$ case the third pentagon has four $U$ vertices,
+at the ends of the two edges shared with the first two pentagons.
+The shared edges are separated by the long base joining them.
+The other two sides both have fold $M$ and must meet at $T$,
+by the corner calculation above. All three pentagons then
+have word $UUUUT$.
+
+Replace each of these two or three pentagons by a fan of five
+triangles, prescribing the directions of a regular pentagonal
+pyramid with equilateral lateral faces. Each center has the regular
+five-acute link. At $T$ and $U$ the same regular link results.
+Indeed every spoke has fold $X$, the two remaining folds at $T$
+are $X$, and on the fan boundaries the folds become
+\[
+                         M-Y=X,\qquad \rho-2Y=X .
+\]
+These are the substitutions of \emph{Restoring caps in the normal
+fan} in the strict-branch paper.
+
+In each operation the spherical cells glue on a topological
+sphere, with total angle $360$ at every corner. Development gives
+a local isometry onto the unit sphere. By compactness and simple
+connectivity this is a global isometry. In particular interiors
+never overlap. Strict convexity of the cells rules out a second
+contact between cells sharing an edge. This argument works even
+when the intermediate angular map has no positive metric.
+
+\subsection*{Counting the regular cells}
+Each restored vertex and its five neighbors give six regular
+spherical pentagons of side $X$ and angles $120$. Whenever two
+of these cells touch along a side, either determines the other by
+reflection. Thus their connected union sits in the standard
+spherical dodecahedron. The two centers are nonadjacent with
+two common neighbors. With two fans we obtain
+$6+6-2=10$ cells, leaving two adjacent pentagons $x,y$.
+In the icosahedral adjacency graph these are the antipodes of
+the two common neighbors. With three fans there are
+$3+6+3=12$ regular cells, counting centers, $U$ vertices and
+$T$ vertices. This fills the sphere and yields $J_{63}$ on
+undoing the three fans.
+
+\section*{Filling the last two pentagons}
+The uncovered disk is the union of $x,y$. Its boundary consists of
+two four-edge chains from $a$ to $b$, the endpoints of their common
+side. Its angles at $a,b$ are $240$ each. The three intervening
+corners on each chain have angle $120$. All eight edges have
+length $X$. Each abuts a regular cell on its outer side, so neither
+endpoint can be a pentagon normal.
+
+\input{diagram}
+
+\subsection*{A choice propagates along a chain}
+Each intermediate corner is either undivided or split as $60+60$.
+A cell contributing $60$ along a boundary edge has a $6$ next
+to a fold $X$ off pentagons. This leaves only $B=566$ and
+$C=5363$. Indeed $H$ has fold below $X$ there, while $366$
+and $3336$ require a fold at least $\alpha$. The trivalent
+exclusions still apply since the replacements made only $U$
+and regular cells.
+
+If the next intermediate corner is undivided, this same cell
+must contribute $120$ there, with both bounding sides on
+the boundary. This is impossible for $B$. At $C$ one of those
+sides must run to a pentagon normal, also impossible.
+Consequently the three intermediate corners make the same choice.
+
+An undivided chain belongs to a single cell. Its four prescribed
+sides already have five distinct endpoints, and no cell has more
+than five sides. Its closing side is therefore the short great-circle
+arc $ab$. This fills the original pentagon.
+
+On a split chain the two middle edges each face a $B$, since the
+cell must have adjacent $60$ angles. They give two of the five
+triangles from joining the regular pentagon's center to its
+vertices. Their radial sides have length $Y$. Across either end
+radius the next cell is again $B$. In fact the radius reaches a
+pentagon normal, whereas the two sides at the $60$ angle of $C$
+both lead to acute sectors. This forces four radial triangles and
+leaves just the central triangle on $ab$.
+
+\subsection*{The interface}
+Every pentagon normal requires five incident cells. If one chain
+is split, its center still needs one. If both are split, both
+centers do. The ten prescribed regular cells have used ten units
+of the total $12$ in the identity
+\[
+              p+\sum k_v=12,\qquad
+              360-\sum\text{(sectors at }v)=12j_v+60k_v ,
+\]
+where $j_v$ counts pentagons at $v$ and $k_v\ge0$.
+Here the counts refer to the modified sphere. The identity follows
+by summing the defects, since $\sum j_v=5p$.
+
+With just one split chain, the triangular remainder has angles
+$72,60,60$. The cell at the center takes the entire $72$
+and is bounded there by the two radii extending to $a,b$.
+At $a,b$ it must take the full $60$. Thus it is precisely the
+fifth radial triangle.
+
+With both chains split, the centers use the two remaining units,
+so every further cell has a pentagon sector and must touch one of
+these centers. Each center has room for only one cell. Thus the
+remaining quadrilateral contains at most two cells. The old boundary edges cannot be subdivided, and an interior vertex would need at least three cells. The diagonal
+joining the centers would split a $72$ angle, impossible. The
+diagonal $ab$ would give at $a$ one old angle $120$ and four
+angles $60$, requiring a forbidden five-sided face. The only
+possibility is one cell of type $D=5353$. Its boundary consists
+of four radii. This is exactly the simultaneous midpoint cut
+of the two adjacent vertices of the icosahedron.
+
+The chains are interchangeable by reflection preserving the
+unordered pair of restored centers. Equivalently the two remaining
+vertices of $J_{62}$ are interchangeable. This proves the three
+possibilities up to symmetry.

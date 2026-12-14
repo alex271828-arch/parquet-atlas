@@ -1,0 +1,51 @@
+\section{Exclusion of degree five}
+Only a right-angle vertex of the seed can have degree five.
+All four of its other sectors must then be \(60^\circ\).
+On either side is a \(150^\circ\) seed vertex. Read its state starting
+at the sector on the edge towards the right angle. A trivalent state
+has the form \((3,n)\), \(5\le n\le11\), or \((6,3)\).
+These possibilities follow from the residual neighbor set of label 3,
+positive defect and the strict spherical triangle inequalities.
+The sole quadrivalent state is \((3,3,3)\).
+
+The two neighboring links prescribe folds at the distinguished
+\(90^\circ\) side of a spherical pentagon with four other sides of
+\(60^\circ\). The circle-intersection test of
+\texttt{parquet\_right\_octagon\_fives.py} applies directly.
+For completeness, let \(x,y\) be the prescribed fold cosines and take
+the two right-angle rays to be the first and second coordinate vectors.
+The next rays from them are
+\[
+ w=(1/2,\sqrt3 x/2,\sqrt{3(1-x^2)}/2),\qquad
+ z=(\sqrt3 y/2,1/2,\sqrt{3(1-y^2)}/2).
+\]
+The middle ray must have scalar product \(1/2\) with both \(w,z\).
+The test intersects those two small circles and checks that all
+remaining rays are strictly on the inside of each oriented edge plane.
+For a quadrivalent neighbor the fold cosine ranges in
+\((1-2/\sqrt3,2/\sqrt3-1)\). Covering this interval by the 20
+closed intervals of width \(1/64\) partitioning \([-5/32,5/32]\)
+excludes every pair with at least one quadrivalent neighbor. With
+two trivalent neighbors the surviving states are \((3,m),(3,n)\),
+where, up to interchange,
+\[
+ (m,n)\in\{(7,11),(8,8),(8,9),(8,10),(8,11),(9,9),(9,10)\}.
+\]
+
+On at least one side the \(150^\circ\) neighbor leads directly to
+the \(120^\circ\) seed vertex. The intervening panel has a label
+\(n\in\{7,8,9,10,11\}\) and therefore is equiangular. The
+\(120^\circ\) vertex must be trivalent by positive defect. Write
+\(\alpha_j=\pi-2\pi/j\) for its third angle. Equality of the
+dihedrals of the intervening edge gives
+\[
+ \frac{\cos60^\circ-\cos150^\circ\cos\alpha_n}
+      {\sin150^\circ\sin\alpha_n}
+ =
+ \frac{\cos\alpha_j-\cos120^\circ\cos\alpha_n}
+      {\sin120^\circ\sin\alpha_n},\qquad
+ \cos\alpha_j=\frac{\sqrt3}{2}+\cos\alpha_n .
+\]
+For \(7\le n\le11\) the right-hand side lies strictly between
+\(0\) and \(1/2\). This requires an angle strictly between
+\(60^\circ\) and \(90^\circ\), proving the obstruction.

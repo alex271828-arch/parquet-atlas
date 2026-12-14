@@ -1,0 +1,155 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=.95in]{geometry}
+\usepackage{amssymb,mathtools}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{The inverse rectangle bevel at a marked Q25 pentagon}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+Work in the residual twelve-word catalogue, with a Q25 marking whose
+opposite pentagon $P$ has an all-rectangle ring.  Set
+$\phi=(1+\sqrt5)/2$. The marked $B$ has edge neighbors, in cyclic order,
+$R_0,D_-,R,D_+,R_4$, with $R_i,R$ rectangles and $D_\pm$ equiangular
+decagons. The three rectangles are distinguished by their positions on
+$B$: $R$ is the one between the two decagons. Make the sufficiently
+small parallel cut of $P$ provided by the five-corner opening theorem.
+Write $H$ for the resulting equiangular hexagon in the plane of $B$.
+The cut leaves $R$ unchanged. Indeed $P$ cannot touch $R$: at every
+vertex of $P$ the two side rectangles and the opposite $60^\circ$
+sector exhaust its link, and $R$ has neither an edge on $P$ nor a
+$60^\circ$ sector.
+
+\begin{lemma}
+The four vertices of $R$ are trivalent. Its neighbors alternate
+$H,D_-,W,D_+$, where the whole word of $W$ is one of
+$6^6$, $(3,3,6,6)$ or $(3,6,6,6,6)$. Both corners of $W$ on $R$
+have label 6.
+\end{lemma}
+\begin{proof}
+At each endpoint of $R\cap H$ the sectors are $90^\circ,144^\circ,120^\circ$.
+The planes of $R$ and its neighboring decagon there remain fixed along
+their common longitudinal edge. At its other endpoint both known sectors
+are the same as before, and the unresolved spherical gap thus again
+has size $120^\circ$. The angle available for the complementary sectors
+is strictly less than $360^\circ-90^\circ-144^\circ=126^\circ$.
+If two or more are present, the only possibility is $60^\circ,60^\circ$;
+their intrinsic sum equals the gap, which would force a flat
+intervening hinge by equality in the spherical triangle inequality.
+Thus just one $120^\circ$ sector remains. The facet $W$ across the
+opposite edge of $R$ supplies this sector at both ends. The listed
+words exhaust the catalogue at an edge with two labels 6. Distinct
+maximal facets cannot share two noncollinear edges; the parallel
+opposite edges of a rectangle also cannot belong to a common other
+facet. Hence all four neighbors are distinct.
+\end{proof}
+
+\begin{theorem}
+Let $w=|R\cap H|=|R\cap W|$ and
+$l=|R\cap D_-|=|R\cap D_+|$. For this metric the outward parallel
+displacement of $R$ with all other planes fixed yields a nondegenerate
+marked T22 parent exactly when $l>\phi w$. Its new edge $D_-\cap D_+$
+then has length $l-\phi w$. If $l<\phi w$, the first collapse leaves
+instead an edge of $H\cap W$ of length $w-l/\phi$. Equality gives a
+single vertex common to the four planes.
+\end{theorem}
+\begin{proof}
+In the perpendicular section of an edge with interior dihedral
+$\delta$, moving the unit-normal supporting plane of $R$ out by $s$
+moves that side's trace, measured inward along the moving plane, by
+$-s\cot\delta$. The trivalent link gives
+\[
+ \cos\delta_{RD}={\cos120^\circ\over\sin144^\circ},\qquad
+ \cos\delta_{RH}=\cos\delta_{RW}
+    ={\cos144^\circ\over\sin120^\circ}.
+\]
+In particular $\cot\delta_{RD}=-\phi$ and
+$\cot\delta_{RH}=-\phi^2$. Opposite sides of either pair move
+inward at equal speed, so the two side lengths at $s$ are
+\[
+                w(s)=w-2\phi s,\qquad l(s)=l-2\phi^2s.
+\]
+
+No other supporting plane can cut off a part of this expanding region.
+Delete the inequality of $R$ temporarily. If a disjoint old facet had
+a feasible point on its plane beyond the old plane of $R$, the segment
+to an original point of that facet would cross the old plane of $R$
+inside both original facets. Every facet meeting $R$ is one of the
+four just listed. The four halfplanes they induce on the displaced
+plane bound the indicated rectangle until one dimension vanishes.
+Formally take an interior point of the old rectangle and follow its
+center, then the segments to the four new corners. A first newly
+active disjoint inequality would give precisely the forbidden
+crossing. The region swept out has finite height, so this also
+describes the limit when $R$ becomes redundant.
+
+If $w(s)$ vanishes first, $D_-$ and $D_+$ share the remaining
+longitudinal segment. Each keeps a decagon: its old neighbor $R$ is
+replaced by the other decagon across a parallel edge. Each pair of
+$120^\circ$ corners in $H$ and $W$ merges into one $60^\circ$ corner.
+This keeps $W$ within the catalogue: a hexagon becomes $B$, $B$
+becomes $A=(3,6,3,6)$ or $Z=(3,3,6,6)$, and $Z$ becomes a triangle.
+The new pentagon in the plane of $H$ has a trivalent acute corner
+between $D_-$ and $D_+$ and two retained rectangular sides. Its
+third decagonal neighbor is the opened $P$. The other four corners
+remain trivalent, so this is exactly the trivalent decagonal belt T22.
+If $l(s)$ vanishes first, $H$ and $W$ share the surviving transverse
+edge. The two $144^\circ$ corners of each $D_\pm$ fuse to one
+$108^\circ$ corner, producing the nine-sided word $(5,10^8)$, outside
+the residual catalogue. If the two dimensions vanish together, $R$
+leaves a vertex instead of an edge.
+\end{proof}
+
+\paragraph{Testing a complete marked type.}
+In a fixed realized frame let $\ell$ vary over the strictly positive
+shared edge lengths solving the vector closure equations of its faces.
+The ascending-edge support argument gives the same convex map
+throughout this cone. Hence that type in this frame admits the
+prescribed inverse exactly when the additional inequality
+$l-\phi w>0$ is feasible. The test uses the original Q25 map since
+the preliminary cut leaves both lengths unchanged. At a fixed metric
+the explicit aspect-ratio test suffices; at the level of types a single
+unfavorable representative cannot establish failure. For a realized
+type in this residual pass the representative-cone theorem gives
+the full space in its realized frame.
+
+\paragraph{All three alternating rectangles may fail on one representative.}
+After the small $P$ cut, the other two rectangles $R_0,R_4$ are also
+between decagons and could in principle be removed at a different apex
+of $H$. There is a single exact convex representative on marked ring
+\texttt{0a0dae14} for which all three choices fail. In the order
+$R_0,R,R_4$ its original transverse widths and longitudinal lengths
+respectively are
+\[
+\begin{array}{c|cc}
+ &w_i&l_i\\ \hline
+R_0&(-9+10\sqrt5)/4&(4-\sqrt5)/2\\
+R&9/4&(-11+9\sqrt5)/8\\
+R_4&(-7+9\sqrt5)/4&(13-3\sqrt5)/8 .
+\end{array}
+\]
+During the initial $P$ opening the transverse widths of all five
+rectangles on $P$ decrease by the same amount $a=t\sqrt{(5+\sqrt5)/2}$.
+Their longitudinal lengths remain fixed. Another rectangle on $P$
+has original transverse width $m=(2+3\sqrt5)/4$. Hence $a<m$
+throughout the interval preserving the five rectangles. Now
+$l<\phi w$ for $R$, and $l_i<\phi(w_i-m)$ for $i=0,4$. Thus the
+obstruction persists for every such depth of the $P$ cut.
+The full metric and exact closure and support check are reproduced by
+\texttt{parquet\_sixty\_q25\_inverse\_metric.py}.
+
+\paragraph{A length-free angular parent.}
+The same proposed surgery is nevertheless always valid on the
+spherical normal fan. The ray $n_R$ lies in the relative interior of
+the two-dimensional cone generated by $n_{D_-},n_{D_+}$, because the
+latter normals lie in the transverse plane on opposite sides of
+$n_R$ at the same acute angle to it. The two spherical triangles on
+the $H$ side of $n_R$ tile precisely the triangle on
+$n_H,n_{D_-},n_{D_+}$; the analogous pair on the $W$ side tiles one
+more triangle. Replacing the four triangles by these two leaves a
+complete spherical fan and induces the T22-marked angular map
+calculated above, regardless of the ratio $l/w$. The convex cells
+and all corner angles required by an angular census are present.
+This step alone makes no positive-length assertion about the
+prescribed parent.
+\end{document}

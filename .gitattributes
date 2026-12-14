@@ -1,0 +1,7 @@
+# Preserve original bytes in the research deposit, including mixed line endings.
+* -text
+*.gz binary
+*.zip binary
+*.pdf binary
+*.bin binary
+*.woff2 binary

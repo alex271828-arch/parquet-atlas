@@ -1,0 +1,507 @@
+\documentclass[11pt,letterpaper,reqno]{amsart}
+\usepackage{lmodern,amssymb,booktabs,geometry,tikz,microtype}
+\usepackage[colorlinks=true,urlcolor=ink,citecolor=ink,linkcolor=ink]{hyperref}
+\geometry{left=.94in,right=.94in,top=.87in,bottom=.86in,headheight=14pt,headsep=.20in}
+\definecolor{ink}{HTML}{154B61}
+\definecolor{sea}{HTML}{18776D}
+\definecolor{ochre}{HTML}{A64C25}
+\hypersetup{pdftitle={The algebra of decorated dodecahedra}}
+\newcommand{\hd}[1]{\par\medskip\noindent{\bfseries\color{ink}#1}\quad}
+\newcommand{\chap}[2]{\par\noindent{\small\sffamily\bfseries\color{sea}#1}\par
+  \smallskip\noindent{\Large\bfseries\color{ink}#2}\par\medskip}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\A}{\mathbb A}
+\newcommand{\HH}{H_3}
+\newcommand{\aut}{\operatorname{Aut}}
+\newcommand{\proj}{\operatorname{Proj}}
+\newcommand{\dd}{^\circ}
+\newcommand{\spc}{\hspace{.4em}}
+\newcommand{\paper}[2]{\href{https://arxiv.org/abs/#1}{\emph{#2}}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.2em}
+\renewcommand{\arraystretch}{1.10}
+\pagestyle{plain}
+\raggedbottom
+\begin{document}
+\chap{01\quad CONVEX PARQUET POLYHEDRA}{The algebra of decorated dodecahedra}
+\noindent
+All \textbf{22,965,305 types} correspond to icosahedral symmetry
+orbits of torus-fixed points on a union of Hibi varieties. The
+solids themselves are deformations of one zonotope. Exactly
+\textbf{13,409,031} are generalized permutahedra of type \(\HH\).
+
+\hd{Input from the census.}
+A type records maximal facet incidences and corner angles up to reflection.
+We use the construction and recovery in [1] to interpret the choices
+as types and independently count their orbits.
+
+Label the original panels by the vertices of the icosahedral graph
+\(I=(V,E)\). Write \(N[v]\) for a closed neighborhood,
+\(N[S]=\bigcup_{v\in S}N[v]\), and \(G=\aut(I)\) for the full group of
+order \(120\).
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrl@{}}
+\toprule
+Event & Number & Meaning\\
+\midrule
+\(\tau\)&1&Truncate all original vertices.\\
+\(B_e\)&30&Bevel edge \(e\).\\
+\(D_v\)&12&Collapse the decagonal panel at \(v\) to a pentagon.\\
+\(U_v^a\)&24&Use an ordinary cupola, whole or cut.\\
+\(M_v^b\)&36&Diminish a center, or fit a whole or cut gyrated cupola.\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\noindent
+The order \(P\) on these \(103\) events has least element \(\tau\).
+All its remaining comparisons follow by transitivity from
+\[
+ B_e<D_v\quad(v\in e),\qquad D_w<M_v^b\quad(w\in N[v]).
+\]
+Declare \(U_v^a\) incompatible with \(B_e\) for \(v\in e\).
+Two distinct \(U\) events at equal or adjacent sites are incompatible,
+as are two distinct \(M\) events at equal or adjacent sites.
+Propagate incompatibility upward in each argument.
+
+\hd{The correspondence.}
+Write \(L\) for the set of downward closed subsets of \(P\) containing
+no incompatible pair, ordered by inclusion. The empty set is the bare
+dodecahedron. The singleton \(\{\tau\}\) is its usual truncation.
+For other ideals let \(U,D,M\) denote the sites used in the indicated rows.
+A collapse forces all five perimeter bevels. Consequently a seat excludes
+collapse on its entire closed neighborhood. A modified center requires
+collapse throughout its closed neighborhood. All remaining edges away from
+seats may be beveled independently. These are exactly the census rules in both directions.
+In particular \(U\) and \(M\) can coexist only at antipodal sites.
+Thus the unmarked family is \(L/G\).
+
+\hd{An example.}
+With no seats or modifications, after truncation one can choose
+\emph{any subgraph} of \(I\). Keep the uncollapsed vertices and the
+unbeveled edges, including any isolated vertices. The endpoints of each
+kept edge must be kept, which is the whole constraint. This gives
+13,408,748 subgraph orbits before adding the bare founder.
+
+\hd{A limit on a direct toric interpretation.}
+No three-dimensional normal fan here is rational in a lattice.
+Otherwise the edge lines would be rational in its dual. Each equiangular pentagon
+or decagon supplies five coplanar directions spaced by \(36\dd\)
+modulo \(180\dd\).
+For four consecutive lines the determinant cross-ratio equals
+\[
+ \frac{\sin^2 72\dd}{\sin36\dd\sin108\dd}
+ =\frac{1+\sqrt5}{2}.
+\]
+Rational lines would give a rational cross-ratio. The toric varieties below come from the operations.
+
+\newpage
+\chap{02\quad ALGEBRAIC GEOMETRY}{A union of 970 projective toric varieties}
+\noindent
+Every interval \([\varnothing,Q]\) of \(L\) is the distributive lattice
+\(J(Q)\) of all ideals of the ordinary poset induced on \(Q\).
+Indeed all subsets of \(Q\) are already consistent. Thus \(L\) is a
+\emph{poset of distributive type} in the sense of Hibi and Seyed Fakhari
+[2, Def.~2.2]. A seat and a bevel on its perimeter have no common upper
+bound. This is why one needs their extension of the usual lattice construction.
+
+\hd{The algebra.}
+Take one variable \(z_A\) for each labelled decoration \(A\in L\).
+Their algebra with straightening laws is the graded algebra \(R\)
+over \(\CC\) defined by the following rule for incomparable \(A,B\).
+\[
+ z_Az_B=
+ \begin{cases}
+ z_{A\cap B}z_{A\cup B}, & A\cup B\in L,\\
+ 0, & A\cup B\notin L .
+ \end{cases}
+\]
+For example, multiplying the variables for two individual bevels gives
+the product of the variable for the plain truncation and the variable
+for their joint bevel. A seat multiplied by a conflicting bevel gives zero.
+The monomials indexed by weakly increasing chains form a basis [2, Lemma 2.3].
+
+\hd{The varieties.}
+Put \(X=\proj R\). Each maximal \(Q\) of \(L\) gives a subvariety \(X_Q\)
+by setting \(z_A=0\) unless \(A\subseteq Q\). Its ring is the ordinary
+Hibi ring of \(J(Q)\), so \(X_Q\) is the projective toric variety of
+the order polytope of \(Q\), of dimension \(|Q|\) [3].
+Every basis monomial survives on a piece containing its largest index.
+Surviving chain monomials are linearly independent there. Hence the map
+to the product of the component rings is injective. This proves that
+\(X\) is reduced, with precisely those irreducible components, and
+\(X_Q\cap X_{Q'}=X_{Q\cap Q'}\).
+
+The torus \(T=(\CC^*)^P\) acts on \(z_A\) with character
+\(\prod_{i\in A} t_i\). All weights are distinct and all coordinate
+points satisfy the equations. Hence the coordinate points are precisely
+\(X^T\). The \(G\)-action permutes them, giving
+\[
+ \boxed{\quad L/G\ \simeq\ X^T/G,\qquad
+       \dim_{\CC}(R_1)^G=22{,}965{,}305 .\quad}
+\]
+\noindent
+This is an identification of types with orbits of points. The
+positive-dimensional pieces encode compatible choices. Metric parameters belong to a separate space.
+
+\begin{center}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lcrrr@{}}
+\toprule
+Ordinary seats & Modified centers & \(\dim X_Q\) & Components & \(G\)-orbits\\
+\midrule
+None & Three &46&540&10\\
+None & Antipodal pair &45&54&6\\
+One & Its antipode &34&72&6\\
+Pair at distance two & None &25&120&3\\
+Antipodal pair & None &23&24&3\\
+Three & None &19&160&4\\
+\midrule
+Total &&&\textbf{970}&\textbf{32}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\noindent
+For maximality, fix an independent \(U\), take every bevel avoiding \(U\)
+and put \(D=V\setminus N[U]\). Choose a maximal independent set
+\(M\) among sites with \(N[v]\subseteq D\). Each such pair has
+\(2^{|U|}3^{|M|}\) colorings. For example, at \(U=\varnothing\) the
+twenty independent triples give \(20\cdot 3^3=540\) pieces of dimension
+\(1+30+12+3=46\).
+
+\newpage
+\chap{03\quad A SMALLER PRESENTATION}{One projective line for each choice}
+\noindent
+There is a second useful geometry. It makes a single change of a
+decoration visible as a projective line. In \((\PP^1)^{103}\) give
+event \(i\) coordinates \([a_i:b_i]\), with on equal to \([1:0]\) and
+off equal to \([0:1]\). Take the closed subvariety \(Y\) defined by
+\[
+ b_i a_j=0\quad (i<j),\qquad a_i a_j=0\quad(i,j\text{ incompatible}).
+\]
+The first equation says that using \(j\) requires \(i\) to be fully on.
+The second excludes simultaneous use. The fixed points for independent
+scalings of the \(a_i\) are exactly the labelled decorations.
+
+\hd{Changing a decoration.}
+The event order and conflicts form a poset with inconsistent pairs.
+The cube complex of Ardila, Owen and Sullivant [4, Thm.~2.5] is therefore
+CAT(0). Its vertices are \(L\), and a cube at its upper vertex \(A\)
+toggles any subset of the maximal elements of \(A\).
+On \(Y\) these toggles give products of projective lines.
+In particular, given three \emph{labelled} recipes, taking a majority vote
+on each event always produces a legal recipe. Two votes for an event
+supply two votes for each prerequisite. Two incompatible events cannot
+each have two votes. This operation requires a common labelling.
+
+\hd{Cells and cohomology.}
+The support \(A=\{i:a_i\ne0\}\) lies in \(L\). On the stratum of support
+\(A\), all \(i\in A\setminus\max A\) are fully on, and \(b_i/a_i\)
+is free for \(i\in\max A\). The cell is \(\A^{|\max A|}\) with closure
+\((\PP^1)^{|\max A|}\). Its boundary has strictly smaller supports,
+so ordering by inclusion gives an affine paving. The even-dimensional
+homology has the cell closures as a basis and odd homology vanishes,
+by the exact sequence for successive closed unions of cells.
+
+Let \(h_i\) be the hyperplane class pulled back from factor \(i\).
+The following presentation uses one degree-two generator per event.
+\[
+ H^*(Y;\mathbb Q)\ \cong\
+ \frac{\mathbb Q[h_i:i\in P]}{
+ (h_i^2,\ h_i h_j\ \text{for distinct comparable or incompatible }i,j)}.
+\]
+Indeed a squarefree monomial on \(k\) events pairs with a \(k\)-dimensional
+cell closure as \(1\) if its indices are exactly the free coordinates,
+and \(0\) otherwise. Each consistent antichain is \(\max A\) for the
+unique ideal it generates. This gives the relations and a dual basis.
+The group permutes this basis. Hence the invariant Betti numbers count
+types by their numbers of maximal events.
+\begin{center}
+\begin{tikzpicture}[x=.225cm,y=.52cm]
+\draw[black!45] (-.6,0) -- (30.6,0);
+\foreach \k/\v in {0/0.00000,1/0.00001,2/0.00006,3/0.00032,4/0.00196,5/0.01011,6/0.04168,7/0.13493,8/0.35181,9/0.75318,10/1.35216,11/2.06997,12/2.73959,13/3.16778,14/3.22638,15/2.91156,16/2.33713,17/1.67237,18/1.06732,19/0.60656,20/0.30608,21/0.13634,22/0.05322,23/0.01798,24/0.00522,25/0.00127,26/0.00026,27/0.00005,28/0.00001,29/0.00000,30/0.00000}{
+\pgfmathparse{int(\k==14)}\ifnum\pgfmathresult=1\def\barcol{ochre}\else\def\barcol{sea}\fi
+\pgfmathparse{\v}\let\vv\pgfmathresult
+\fill[\barcol] (\k-.39,0) rectangle (\k+.39,\vv);}
+\foreach \k in {0,5,10,15,20,25,30}\node[below,font=\scriptsize\sffamily] at (\k,0) {\k};
+\node[above,font=\scriptsize\sffamily,text=ochre] at (14,3.23) {3,226,377};
+\node[anchor=west,align=left,text=ink,font=\small\sffamily] at (34,1.55)
+{Types with \(k\) maximal events\\[3pt]\(\dim H^{2k}(Y;\mathbb Q)^G\)\\[3pt]Peak at \(k=14\)};
+\end{tikzpicture}
+\end{center}
+\noindent
+The only \(30\)-dimensional cube varies all bevels freely. In a consistent
+antichain each site event blocks its five incident bevels by comparison
+or conflict. Distinct such events use distinct sites, so \(s>0\) of
+them block at least \(5s/2\) bevels. The event \(\tau\) stands alone.
+Thus \(\dim Y=30\), whereas \(\dim X=46\).
+
+\hd{A flat family.}
+Replace \(h_i^2=0\) by \(h_i^2=t h_i\) and \(h_i h_j=0\)
+for \(i<j\) by \(h_i h_j=t h_j\), keeping the incompatibility relations.
+Consistent antichain monomials still span over \(\mathbb Q[t]\).
+At \(h_i=t\,\mathbf 1_{\{i\in A\}}\) their evaluation matrix is the
+inclusion matrix of \(L\) with rows scaled by powers of \(t\).
+Triangularity proves independence. Thus the family is free, and
+specializing \(t=1\) gives the function algebra of all labelled recipes.
+Taking \(G\)-invariants gives the same deformation for unmarked types.
+
+\newpage
+\chap{04\quad THE SOLIDS THEMSELVES}{Which Coxeter deformations occur?}
+\noindent
+A generalized permutahedron of type \(\HH\) has normal fan coarsening
+the icosahedral reflection fan [5]. We classify the relevant normal
+fans, identifying support functions with the same fan. The following
+test uses the three ray orbits of that reflection fan. They point to
+the vertices \(p_i\), edge midpoints \(r_{ij}\) and triangle centers
+\(s_f\) of an icosahedron. The 120 chambers are its flags \(i\in ij\subset f\).
+
+\hd{Reading wall lengths.}
+Give each chamber the exposed vertex of the deformed polytope.
+For each wall, measure the distance between the vertices on its two
+sides, allowing zero. The possible facet at \(r_{ij}\) is a rectangle,
+possibly degenerate. Opposite lengths agree. Write \(\alpha_{ij}\)
+for the length on the wall \(p_i r_{ij}\) or \(p_j r_{ij}\),
+\(\beta_{ij}\) for that on \(r_{ij}s_f\) at either end, and
+\(\gamma_{if}\) for the length on \(p_i s_f\).
+Around each ray these oriented steps close, since they are consecutive
+differences of chamber vertices. Even for a point or segment the same
+closure holds. The possible directions are equally spaced by symmetry.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Ray & Turn per slot & Cyclic list of side lengths, zeros retained\\
+\midrule
+\(p_i\)&\(36\dd\)&Five \(\alpha_{ij}\) alternating with five \(\gamma_{if}\)\\
+\(r_{ij}\)&\(90\dd\)&\(\alpha_{ij},\beta_{ij},\alpha_{ij},\beta_{ij}\)\\
+\(s_f,\ f=ijk\)&\(60\dd\)&
+\(\gamma_{if},\beta_{ij},\gamma_{jf},\beta_{jk},\gamma_{kf},\beta_{ki}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+\begin{minipage}[c]{.37\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.94,font=\small]
+\coordinate (i) at (0,0);
+\coordinate (j) at (4,0);
+\coordinate (k) at (2,3.464);
+\coordinate (r) at (2,0);
+\coordinate (s) at (2,1.1547);
+\fill[sea!20] (i)--(s)--(r)--cycle;
+\draw[black!40,semithick] (i)--(j)--(k)--cycle
+ (i)--(3,1.732) (j)--(1,1.732) (k)--(r);
+\draw[ink,very thick] (i)--(r) node[midway,below] {\(\alpha_{ij}\)};
+\draw[ochre,very thick] (r)--(s) node[midway,right] {\(\beta_{ij}\)};
+\draw[sea,very thick] (i)--(s) node[midway,above,sloped,inner sep=1pt] {\(\gamma_{if}\)};
+\foreach \p in {i,j,k,s,r}{\fill[ink] (\p) circle(1.6pt);}
+\node[below left=-1pt] at (i){\(p_i\)};
+\node[below right=-1pt] at (j){\(p_j\)};
+\node[above=-1pt] at (k){\(p_k\)};
+\node[below right=-1pt] at (r){\(r_{ij}\)};
+\node[inner sep=1pt] at (1.68,1.69){\(s_f\)};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.58\linewidth}
+\small
+One triangular face of the icosahedron gives six chambers. The shaded
+chamber corresponds to the flag \(i\in ij\subset f\).
+The three colored labels record lengths in the deformed solid.
+A zero length means the two chambers on that wall expose the same
+vertex. The resulting connected groups of chambers give the maximal
+cones of the new normal fan.
+\end{minipage}
+\par\medskip\noindent
+\textbf{Characterization.}
+Take the \(\HH\) deformations for which all twelve \(p_i\) support
+equiangular pentagons or decagons and at least one \(\alpha_{ij}>0\).
+Their fans are precisely the dodecahedral recipes with no ordinary
+seat and only flat modifications, including the founder.
+To obtain the whole family, mark any independent set of decagons
+\(p_i\) with all five incident \(\beta_{ij}=0\). At each mark choose
+a whole or cut cupola with triangular or trapezoidal walls on the
+five \(\alpha\) sides facing neighboring panels. Take the quotient by \(G\).
+Use a suitable representative of the fan, since a whole cupola needs
+equal lengths on the five designated sides.
+
+\hd{Proof of necessity for the uncapped fans.}
+In the truncated and beveled construction the supporting normals
+are the panel, pair-sum and triple-sum rays just listed.
+Before any collapse the fully beveled fan has one cone per flag.
+Omitting a bevel sets its \(\beta\) to zero. Collapsing a panel kills
+its five \(\gamma\)'s. A flat diminution at \(i\) removes the incident
+bevel rectangles and the five corner triangles, leaving a decagon.
+In each such triangle slot only \(\gamma_{if}=\beta_{jk}>0\) survives
+as an opposite pair. The long \(\alpha\) sides persist, including the
+ones now shared directly with neighboring panels. These operations
+merge chambers. The bare dodecahedron has only the \(\alpha\)'s.
+The edge-direction proof on the next page also verifies the fan condition.
+
+\hd{Converse.}
+Equiangularity at \(p_i\) requires all ten slots or exactly every
+other slot. A positive \(\alpha\) therefore propagates along \(I\)
+to every edge. Each panel now has all five \(\gamma\)'s positive or
+all zero. In the latter case call it collapsed.
+
+\newpage
+\chap{05\quad THE CONVERSE AND THE CUPOLA DIRECTIONS}{Why 15 directions become 45}
+\noindent
+Suppose \(\beta_{ij}=0\) with \(j\) collapsed. In each triangle
+\(f=ijk\) the adjacent slots \(\beta_{ij},\gamma_{jf}\) vanish.
+The four remaining directions lie in a closed semicircle. Closure
+therefore forces either a point or just the opposite pair
+\(\gamma_{if}=\beta_{jk}>0\).
+In the point case all three panels are collapsed. Across each side
+the same argument forces another point, so all triangles degenerate
+to points and the result is the bare dodecahedron.
+
+In the pair case \(i\) is a decagon, \(k\) is collapsed and
+\(\beta_{ki}=0\). Continuing around \(i\) forces exactly the five
+degenerate triangles of a flat diminution. Such centers cannot be
+adjacent. Restore each center to a collapsed pentagon with its five
+bevels. Every remaining zero \(\beta\) now lies between two uncollapsed
+panels, exactly the free-bevel rule. The resulting recipe recovers the
+fan since its zero walls determine the merged chambers. Finally a
+decagon with all incident \(\beta\)'s zero is either such a diminished
+center or an ordinary seat with no collapsed neighbor. The two crown
+choices give the two nonflat phases in each case. An ordinary seat has
+no collapsed neighbor, whereas all neighbors of a diminished center
+are collapsed. The two kinds of marked sites must therefore have
+disjoint closed neighborhoods. The construction in
+[1] supplies simultaneous realizations. This proves the characterization.
+
+\hd{A common zonotope.}
+Normalize the \(p_i\) to unit vectors. For adjacent \(p,q\) put
+\(c=p\cdot q=1/\sqrt5\), \(h=\sqrt{(1-c)/2}\) and \(k=\sqrt{(1+c)/2}\).
+The original long edges, perpendicular to adjacent \(p,q\),
+give all fifteen unoriented \(\HH\) root lines. Indeed the plane spanned
+by \(p,q\) is a mirror, and opposite edges give the same line. These
+directions persist on the rims and the sides of bevels. The remaining
+uncapped edges also follow roots. At a corner \(p,q,r\), the intersection
+of the \(p\) and \(p+q+r\) planes runs along \(q-r\), and that of the
+\(p+q\) and \(p+q+r\) planes along \(p-q\). These differences are normals
+to mirrors exchanging neighbors.
+
+A raised cupola at \(p\) adds five spoke lines. Their unit vectors are
+\[
+ w_{pq}=h p+k\,\frac{q-cp}{\sqrt{1-c^2}}
+       =\frac{q+(1-2c)p}{\sqrt{2-2c}},\qquad q\sim p.
+\]
+To see this, use the fivefold symmetric local rim of [1]. Its sides
+alternate in length between \(a\) and \(b\). The crown is a regular
+pentagon of side \(b\). The rim is the planar sum of two regular pentagons
+of sides \(a,b\) in alternating orientations, as is seen by merging
+their directed edges in order. Thus the midpoint of an \(a\)-side
+projects radially beyond its crown vertex by the apothem
+\((a/2)\cot(\pi/5)\). An ascending unit spoke has inward radial component
+\(\tfrac12\cot(\pi/5)\), tangential component \(\pm\tfrac12\), and
+vertical component \(\tfrac12\sqrt{3-\cot^2(\pi/5)}=h\).
+The spoke azimuths differ from the outward radial direction
+by \(\pm144\dd\), permuting the same five neighbor azimuths.
+A parallel cut retains the spoke directions. All horizontal cap edges are
+parallel to rim edges.
+
+For each oriented \(w_{pq}\), its nearest icosahedral vertex is \(q\):
+the dot product there is \((1+c-2c^2)/\sqrt{2-2c}>k\), at \(p\) it is
+\(h\), and elsewhere it is at most \(2c(1-c)/\sqrt{2-2c}\).
+No unit root has dot product above \(k\) with any vertex, since roots point
+along the normalized edge midpoints. Recovering \(q\) recovers \(p\).
+Opposite sites give opposite vectors. This gives thirty new
+lines in six disjoint sets of five, one per antipodal axis.
+
+By [5, Prop.~2.6] every type is a deformation of the zonotope formed
+by summing a segment along each of these \(15+30\) lines. In other words,
+its normal fan coarsens the normal fan of this zonotope. All 45 are
+needed in this common frame. A solid with cupolas raised on \(m\)
+antipodal axes has exactly \(15+5m\) edge directions, which exceeds the
+\(\HH\) limit for \(m>0\). Angles and incidences determine the dihedrals
+[6]. Fixing one face normal and an edge direction then fixes the entire
+fan up to reflection. Changing lengths cannot remove the obstruction.
+
+\newpage
+\setlength{\parskip}{2pt}
+\renewcommand{\arraystretch}{1.03}
+\chap{06\quad ENUMERATION AND SOURCES}{An independent count over the field of five elements}
+\noindent
+The Farey map of level five is the icosahedron [7]. Take
+\(V=(\FF_5^2\setminus\{0\})/\{\pm1\}\) and join classes \(v,w\) if
+\(\det(v,w)=\pm1\). The group
+\[
+ \{g\in\mathrm{GL}_2(\FF_5):\det g=\pm1\}/\{\pm\mathrm{Id}\}
+   \simeq \mathrm{PSL}_2(\FF_5)\times C_2
+\]
+acts faithfully and has order \(120\), hence gives \(G\).
+The scalar \(2\,\mathrm{Id}\) acts as the antipodal map. The determinant-one
+subgroup acts by rotations.
+
+\hd{Burnside calculation.}
+For \(g\in G\), sum over invariant \(D\) and invariant independent sets
+\(U,M\) with \(N[U]\cap D=\varnothing\) and \(N[M]\subseteq D\).
+Write \(o_g(S)\) for the number of cycles on \(S\) and \(F\) for the
+edges with both ends outside \(D\cup U\). Choices are constant on cycles.
+Including the founder, the fixed count is
+\[
+  1+\sum_{D,U,M} 2^{o_g(F)+o_g(U)}3^{o_g(M)} .
+\]
+\begin{center}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Rotation order & Multiplicity & Fixed by rotation & Fixed after inversion\\
+\midrule
+1 & 1 & 2,746,807,306 & 52,376\\
+2 & 15 & 96,854 & 498,820\\
+3 & 20 & 1,390 & 38\\
+5 & 24 & 526 & 26\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\noindent
+The rotation average gives \(45{,}805{,}009\) oriented types.
+Averaging over all \(120\) elements gives \(22{,}965{,}305\).
+We refine by the axes used by \(U\) or nonflat \(M\).
+\begin{center}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Axes with raised caps &0&1&2&3\\
+Edge directions &15&20&25&30\\
+\midrule
+Types &\textbf{13,409,031}&8,389,567&1,121,967&44,740\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\noindent
+Omitting \(U\) and keeping only flat modifications gives the first
+column. With zero through three modifications we get
+\(13{,}408{,}748+276+5+1\), plus the founder.
+
+\hd{Counting from the fans.}
+Alternatively choose the set \(W\) of actual decagons before capping.
+An isolated vertex in \(I[W]\) has its five \(\beta\)'s all positive
+or all zero. A cap forces them to zero. Every marked vertex is isolated
+or has all five neighbors in \(W\). After choosing independent marks,
+each unmarked isolated vertex, each edge within unmarked \(W\) and
+each mark has one binary choice per orbit. Other \(\beta\)'s are forced.
+Add the bare founder. Both calculations agree for every symmetry and
+axis count in \nolinkurl{parquet_dodecahedral_algebra.py} (Python 3.10+).
+
+\medskip
+\noindent{\bfseries\color{ink}References and project inputs}\par
+\begingroup\small\setlength{\parindent}{0pt}\setlength{\parskip}{2pt}
+\newcommand{\refitem}[1]{\par\hangindent=1.65em\makebox[1.65em][l]{[#1]}}
+\refitem{1}Project census, \emph{A construction tree for convex parquet polyhedra}, branch 1.
+See \nolinkurl{parquet_sixty_n10_family_section.tex},
+\nolinkurl{parquet_sixty_q25_caps.tex} and
+\nolinkurl{parquet_dodecahedral_burnside.py} in the research directory.
+\refitem{2}T.~Hibi and S.~A.~Seyed Fakhari,
+\paper{2602.14395}{Partially ordered sets of distributive type and algebras with straightening laws}, \S2.
+\refitem{3}T.~Friedl, \paper{1506.02407}{Divisors on projective Hibi varieties}.
+\refitem{4}F.~Ardila, M.~Owen and S.~Sullivant,
+\paper{1101.2428}{Geodesics in CAT(0) cubical complexes}, Thm.~2.5.
+\refitem{5}F.~Ardila, F.~Castillo, C.~Eur and A.~Postnikov,
+\paper{1904.11029}{Coxeter submodular functions and deformations of Coxeter permutahedra}, Prop.~2.6 and \S4.
+\refitem{6}T.~Biedl, A.~Lubiw and M.~Spriggs,
+\href{https://cs.uwaterloo.ca/~alubiw/papers/cauchy.pdf}{\emph{Cauchy's theorem and edge lengths of convex polyhedra}}, \S4.1.
+\refitem{7}D.~Singerman and J.~Strudwick, \paper{1803.08851}{The Farey maps modulo \(N\)}, Example~1.
+\endgroup
+\end{document}
+

@@ -1,0 +1,70 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=.9in]{geometry}
+\usepackage{booktabs}
+\title{The reflex-angle obstruction for $53343$}
+\date{}
+\begin{document}
+\maketitle
+\noindent\textbf{Result.}
+No closed parquet polyhedron in residual pass $B$ contains the face
+$B=(3,6,6,6,6)$ with cyclic vertex degrees $(5,3,3,4,3)$.
+The obstruction uses only face angles. A label $k$ stands for
+$\pi-2\pi/k$. The residual face words are $B$, $(3,3,6,6)$,
+$(3,6,3,6)$ and the equiangular words $k^k$ for
+$k=3,4,5,6,8,10,12,16,20$.
+
+\section*{The two candidates}
+Number the seed vertices $v_0,\ldots,v_4$ starting at the acute corner.
+Choosing $v_3$ for the quadrivalent corner fixes the reading modulo
+reflection. At each vertex record the exterior sectors in order from the
+incoming seed edge to the outgoing one. Enumerate the sectors from the
+residual labels, requiring the sum of the incident angles to be less
+than $2\pi$ and each angle to be less than the sum of the others.
+On each seed edge require that the two endpoint labels occur
+consecutively in an allowed face word. This gives 1,606 candidates.
+
+All five seed edges are incident to trivalent vertices. Their folds are
+therefore fixed by the spherical cosine rule. The edge $v_1v_2$ has
+two trivalent ends, which must give the same fold. This leaves 794
+candidates. At $v_3$, its two prescribed seed-edge folds and its two end
+sectors determine both exterior spokes. The intervening angle must agree
+with the proposed middle sector and the four rays must span a strictly
+convex cone. Exactly two candidates pass.
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$v_0$ & $v_1$ & $v_2$ & $v_3$ & $v_4$\\
+\midrule
+$(5,3,3,3)$ & $(3,10)$ & $(10,3)$ & $(3,3,4)$ & $(4,5)$\\
+$(5,3,3,3)$ & $(6,5)$ & $(5,6)$ & $(3,3,4)$ & $(4,5)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{One spherical angle rules out both candidates}
+On the unit sphere about $v_0$, write the proposed link in cyclic
+order as $w,u,v,z,m$, where $u,v$ are the edge directions of $B$.
+The anchored folds at $v_4$ and $v_1$ determine $w,z$ in each case.
+In the two rows the outgoing fold has the same cosine
+$-\sqrt5/3$, since its two possible trivalent links give
+\[
+\frac{\cos144^\circ-\cos120^\circ\cos60^\circ}
+     {\sin120^\circ\sin60^\circ}
+=
+\frac{\cos108^\circ-\cos^2 120^\circ}{\sin^2 120^\circ}
+=-\frac{\sqrt5}{3}.
+\]
+The incoming fold is common to both rows as well. The four fixed rays
+give $v\cdot z=z\cdot w=1/2$ and $v\cdot w=(1-\sqrt5)/4$.
+The two remaining sectors both have label 3, so the spherical triangle
+$wzm$ has all sides $60^\circ$. The spherical cosine rule now gives
+\[
+\cos\angle vzw=-\frac{\sqrt5}{3},\qquad
+\cos\angle wzm=\frac13 .
+\]
+In a convex spherical pentagon the diagonal $zw$ lies inside the link.
+The two angles must therefore add to the interior angle at $z$.
+But $-\sqrt5/3<-1/3$ implies
+$\angle vzw>\pi-\angle wzm$. The required interior angle exceeds
+$\pi$, contradicting convexity. Neither candidate reaches a first layer.
+\end{document}
