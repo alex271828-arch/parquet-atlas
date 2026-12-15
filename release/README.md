@@ -1,6 +1,6 @@
 # Deposit record
 
-[manifest.tsv](manifest.tsv) lists each tracked payload with its byte count and SHA-256 digest, excluding the manifest itself. [coverage.tsv](coverage.tsv) compares this snapshot against the design, including work still to be written. [The source index](../history/index.tsv) separately identifies each historical source, including individual ZIP members.
+[manifest.tsv](manifest.tsv) lists the byte count and SHA-256 digest of each file tracked directly here, except the manifest itself. Git records the [public Atlas](../atlas/README.md) separately as a pinned submodule. Use `git ls-tree HEAD atlas/site` to read its exact commit without downloading the site. [coverage.tsv](coverage.tsv) compares this snapshot against the design, including work still to be written. [The source index](../history/index.tsv) separately identifies each historical source, including individual ZIP members.
 
 The 81 supporting records currently available occupy about 11 MB. They are tracked alongside the 22 result files so the checker works immediately after checkout. There is no need to recover an earlier build directory.
 
@@ -88,6 +88,7 @@ Negative controls included losing or duplicating a type, changing a map stream, 
 This additional regression uses the full checkout, including the early Atlas data. Run it only after a combined run is available.
 
 ```sh
+git submodule update --init -- atlas/site
 python3 -IBu release/snapshot.py --evidence --compare build/all
 ```
 

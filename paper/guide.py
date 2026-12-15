@@ -21,6 +21,9 @@ ROOT = PAPER.parent
 
 
 def build(D, out):
+    atlas = ROOT / "atlas/site/prisms-data.js"
+    if not atlas.is_file():
+        sys.exit("Missing Atlas cover data. From the repository root run git submodule update --init -- atlas/site")
     for article in [
         PAPER / "cover.tex",
         *(
@@ -29,7 +32,7 @@ def build(D, out):
         ),
     ]:
         subprocess.run(["tectonic", "-X", "compile", "--outdir", str(D), str(article)], check=True)
-    raw = (ROOT / "atlas/site/prisms-data.js").read_text(encoding="utf-8")
+    raw = atlas.read_text(encoding="utf-8")
     body = json.loads(raw.split("=", 1)[-1].strip().removesuffix(";"))["types"][5]
     assert body["seed"] == "F" and body["kind"] == 1
     vs = np.array(body["vertices"])

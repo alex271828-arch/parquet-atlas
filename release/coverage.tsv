@@ -459,7 +459,7 @@ release/snapshot.py	Project	snapshot check and optional comparison with a combin
 atlas/README.md	Atlas	present	atlas/README.md
 atlas/build.py	Atlas	planned	planning/PLAN.md
 atlas/check.mjs	Atlas	present	atlas/check.mjs
-atlas/site/	Atlas	deposited site	atlas/site/
+atlas/site/	Atlas	pinned public submodule	atlas/README.md
 history/README.md	History	present	history/README.md
 history/compare.py	History	planned	planning/PLAN.md
 history/index.tsv	History	present	history/index.tsv

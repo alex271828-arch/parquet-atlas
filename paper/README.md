@@ -6,7 +6,7 @@ The [paper outline](parquet-paper-plan.pdf) proposes the chapters, proof depende
 
 The [41-page guide](parquet-enumeration-guide.pdf) collects the [reconciliation](../proof/census.tex), [early constructions](../proof/early.tex), [large constant faces](../proof/large.tex), [pass B](../proof/pass-b.tex) and [five-word search](../proof/lemmas.tex). The five articles keep their original page numbers. Use the contents links or PDF bookmarks to switch articles.
 
-Each note can be typeset separately. For the combined edition use Tectonic, NumPy, ReportLab and pypdf 6, and run `python3 paper/guide.py new-guide.pdf` from the repository root. The [cover](cover.tex) shows an F prism drawn from the Atlas. Only the optional typesetting script uses these data. The enumeration and its verifier run without them.
+Each note can be typeset separately. For the combined edition install Tectonic, NumPy, ReportLab and pypdf 6. From the repository root run `git submodule update --init -- atlas/site` and then `python3 paper/guide.py new-guide.pdf`. The [cover](cover.tex) shows an F prism drawn from the Atlas. Only the optional typesetting script uses these data. The enumeration and its verifier run without them.
 
 ## Main references
 

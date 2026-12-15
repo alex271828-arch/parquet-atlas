@@ -2,7 +2,7 @@
 
 A private research snapshot of the classification of convex parquet polyhedra. A type records the incidence map of maximal faces and the angles at their corners. Mirror images count as one type. The catalogue records **53,319,718 finite types** in addition to four infinite families.
 
-[Computational proof guide](paper/parquet-enumeration-guide.pdf) · [Classification overview](paper/parquet-atlas-classification.pdf) · [Family and pass table](results/tables/pass-matrix.csv) · [Interactive Atlas instructions](atlas/README.md) · [Paper outline](paper/parquet-paper-plan.pdf)
+[Computational proof guide](paper/parquet-enumeration-guide.pdf) · [Classification overview](paper/parquet-atlas-classification.pdf) · [Family and pass table](results/tables/pass-matrix.csv) · [Public Atlas](https://alex271828-arch.github.io/parquet-polyhedra/classification.html) · [Paper outline](paper/parquet-paper-plan.pdf)
 
 ## Explore the results
 
@@ -15,7 +15,7 @@ The 28 enumeration passes and the 13 construction families describe the same fin
 | Constant words of lengths 20, 16, 12, 10, 8 and 6 | 60,629 | [Map registers and tables](results/README.md) |
 | Five remaining words, including Z | 6,319 | [The five-word census](paper/angular-complete.pdf) |
 
-The largest families are represented by construction choices and orbit counts. The [Atlas](atlas/README.md) lets you explore these choices and view individual examples.
+The largest families are represented by construction choices and orbit counts. Explore them in the [public Atlas](https://alex271828-arch.github.io/parquet-polyhedra/classification.html). The [public repository](https://github.com/alex271828-arch/parquet-polyhedra) is the sole maintained source of the site. This project pins a specific revision for comparisons.
 
 ## Generate fresh evidence
 
@@ -36,13 +36,18 @@ From the checkout root, use Python 3.10 or newer. No third-party packages, netwo
 python3 -I -B proof/check.py --evidence
 ```
 
-The [snapshot checker](release/snapshot.py) compares deposited records and checks their digests. To compare a completed census against the stored catalogue and Atlas, use `python3 -IBu release/snapshot.py --evidence --compare build/all`. Those checks alone cannot establish completeness of a search.
+The [snapshot checker](release/snapshot.py) compares deposited records and checks their digests. Those checks alone cannot establish completeness of a search.
 
-For a separate check of Atlas filters and local links, use Node.js 18 or newer.
+## Optional Atlas checks
+
+Initialize the [Atlas submodule](atlas/README.md) from the repository root. The first command downloads the pinned revision. The second checks filters and links offline with Node.js 18 or newer.
 
 ```sh
+git submodule update --init -- atlas/site
 node atlas/check.mjs
 ```
+
+After generating a combined census, run `python3 -IBu release/snapshot.py --evidence --compare build/all` to compare it with the stored catalogue and pinned Atlas.
 
 ## Contents
 
@@ -50,7 +55,7 @@ node atlas/check.mjs
 * [results/](results/) contains the existing map streams, ancestry tables and classification tables.
 * [evidence/](evidence/) contains supporting records from the original searches.
 * [paper/](paper/) contains the manuscript outline, mathematical notes and proof diagram, with source links.
-* [atlas/](atlas/) contains the static interactive application, assets and consistency check.
+* [atlas/](atlas/) contains the consistency check and a Git submodule pointing to the public Atlas.
 * [history/](history/) preserves 4,324 original sources. Of these, 2,847 are in three ZIP files. Some original scripts depend on files within those archives.
 * [release/](release/) provides the deposit manifest, comparison with the plan and portable export instructions.
 * [planning/](planning/) records the original design for the proof and manuscript. Proposed files and commands there may be absent from this snapshot.

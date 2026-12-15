@@ -297,6 +297,8 @@ def main():
     parser.add_argument("--evidence", action="store_true", help="also verify evidence digests and B fixed-count arithmetic")
     parser.add_argument("--compare", type=Path, help="compare a combined run to this deposit and the Atlas")
     args = parser.parse_args()
+    if args.compare is not None and not (ROOT / "atlas/site/prisms-data.js").is_file():
+        parser.error("Atlas comparison requires the full checkout. From its root run git submodule update --init -- atlas/site")
     inventory(R, 22)
     if args.evidence:
         inventory(E, 81)

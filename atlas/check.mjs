@@ -1,6 +1,6 @@
 // Check the distributed site against the supplied tables. No network or npm packages.
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 
 const site = new URL('./site/', import.meta.url);
@@ -14,6 +14,10 @@ function csv(file) {
       match[1].replace(/^"|"$/g, '').replace(/""/g, '"')));
 }
 
+if (!existsSync(new URL('face-index.js', site))) {
+  console.error('Atlas unavailable. From the repository root run git submodule update --init -- atlas/site');
+  process.exit(1);
+}
 const declaration = read(site, 'face-index.js').trim();
 assert(declaration.startsWith('const FaceIndex=') && declaration.endsWith(';'));
 const index = JSON.parse(declaration.slice('const FaceIndex='.length, -1));
