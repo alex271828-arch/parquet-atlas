@@ -1,2 +1,7 @@
-# Snapshot checker. Python >= 3.10. Standard library only.
-# No third-party packages or external executables are required.
+# Tested numerical environment for the complete census (Python 3.10 and 3.12).
+# C3 and five-menu use only the Python standard library.
+numpy==2.2.4
+scipy==1.14.1
+mpmath==1.3.0
+sympy==1.13.1
+python-flint==0.9.0

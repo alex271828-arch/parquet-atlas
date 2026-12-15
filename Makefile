@@ -9,4 +9,4 @@ atlas-check:
 	$(NODE) atlas/check.mjs
 
 package:
-	git archive --format=zip --prefix=parquet-records/ --output=parquet-records-portable.zip HEAD proof results evidence
+	git archive --format=zip --prefix=parquet-records/ --output=parquet-records-portable.zip HEAD proof results evidence $(shell git ls-tree --name-only HEAD release/snapshot.py)

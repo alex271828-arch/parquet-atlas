@@ -1,6 +1,12 @@
 # Reading the classification
 
-The [paper outline](parquet-paper-plan.pdf) proposes the chapters, proof dependencies and 34 plates for the manuscript. The manuscript is still in preparation. In the outline's section 8.10, the program named `nonagon_square` concerns the constant nine-gon. The mixed nonagon needs the separate argument recorded in the [porting plan](../planning/PLAN.md).
+The [paper outline](parquet-paper-plan.pdf) proposes the chapters, proof dependencies and 34 plates for the manuscript. The manuscript is still in preparation. In the outline's section 8.10, the program named `nonagon_square` concerns the constant nine-gon. Sections 4 and 5 of the [early constructions](../proof/early.tex) give the common argument covering the mixed nonagon.
+
+## Computational guide
+
+The [41-page guide](parquet-enumeration-guide.pdf) collects the [reconciliation](../proof/census.tex), [early constructions](../proof/early.tex), [large constant faces](../proof/large.tex), [pass B](../proof/pass-b.tex) and [five-word search](../proof/lemmas.tex). The five articles keep their original page numbers. Use the contents links or PDF bookmarks to switch articles.
+
+Each note can be typeset separately. For the combined edition use Tectonic, NumPy, ReportLab and pypdf 6, and run `python3 paper/guide.py new-guide.pdf` from the repository root. The [cover](cover.tex) shows an F prism drawn from the Atlas. Only the optional typesetting script uses these data. The enumeration and its verifier run without them.
 
 ## Main references
 

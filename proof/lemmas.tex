@@ -1,0 +1,567 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,left=.97in,right=.97in,top=.89in,bottom=.89in,headheight=14pt,headsep=16pt]{geometry}
+\usepackage{amssymb,booktabs,xcolor,tikz,microtype}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{19374D}
+\colorlet{INK}{ink}
+\definecolor{jade}{HTML}{00695E}
+\hypersetup{pdftitle={Parquet polyhedra. The five-word angular-base search},colorlinks=true,linkcolor=jade}
+\newtheorem{lemma}{Lemma}
+\newtheorem*{theorem}{Theorem}
+\newcommand{\para}[1]{\par\medskip\noindent{\bfseries\color{jade}#1.}\enspace}
+\newcommand{\sect}[1]{\section*{\color{ink}#1}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\title[Parquet polyhedra. The five-word search]{\color{ink}Parquet polyhedra\\[3pt]
+\large The five-word angular-base search}
+\date{}
+\linespread{1.10}
+\begin{document}
+\maketitle
+\raggedbottom
+\setlength{\parskip}{2pt}
+\noindent
+A type is a map of maximal faces on a convex polyhedron with the corner
+angles marked. We identify reflections. The label $k$ means the angle
+$(1-2/k)\pi$. We first exhaust the triangular pass. We then construct the local
+domains and use them to enumerate the bases for all five terminal words.
+
+\sect{1. The terminal pass $C_3$}
+\begin{theorem}
+There are eight types with only triangular faces of word $333$.
+The triangular antiprism belongs to a standard series, leaving seven finite types.
+\end{theorem}
+All triangles are equilateral and agree in size along edges. Scale them to
+unit side. Each is itself an admissible tile. At a vertex $v$, strict positive
+defect gives $3\le d_v\le5$. Euler's formula gives
+$\sum_v(6-d_v)=12$, hence $4\le V\le12$.
+
+\begin{lemma}
+For $4<V<12$, every candidate triangulation is obtained from a smaller
+candidate by one of the two replacements below.
+\end{lemma}
+\begin{center}
+\begin{tikzpicture}[scale=.78,draw=ink,line width=.9pt]
+\foreach \k in {0,3.1}{
+\begin{scope}[shift={(\k,0)}]
+\draw (0,1)--(-1,-.7)--(1,-.7)--cycle;
+\end{scope}}
+\draw[jade] (3.1,-.1)--(3.1,1) (2.1,-.7)--(3.1,-.1)--(4.1,-.7);
+\fill[jade] (3.1,-.1) circle (2.8pt);
+\draw[->] (1.04,0)--(2.06,0);
+\foreach \k in {6.7,10.2}{
+\begin{scope}[shift={(\k,0)}]
+\draw (-1.1,0)--(0,.94)--(1.1,0)--(0,-.94)--cycle;
+\end{scope}}
+\draw (-1.1+6.7,0)--(7.8,0);
+\draw[jade] (10.2,.94)--(10.2,-.94) (9.1,0)--(11.3,0);
+\fill[jade] (10.2,0) circle (2.8pt);
+\draw[->] (8.04,0)--(8.86,0);
+\node[font=\small,text=ink] at (1.55,-1.38) {Subdivide one face};
+\node[font=\small,text=ink] at (8.45,-1.38) {Replace two adjacent faces};
+\end{tikzpicture}
+\end{center}
+\begin{proof}
+Some vertex has degree three or four. Delete it. A triangular hole can
+be filled since the opposite triangle was absent, except on the tetrahedron.
+In a quadrilateral hole at least one diagonal is absent, since both
+would give a planar $K_5$ with the deleted vertex. Insert an absent diagonal.
+No degree increases. Reversing the deletion gives the claim.
+\end{proof}
+
+\begin{lemma}
+At $V=12$ the only candidate is the icosahedral map.
+\end{lemma}
+\begin{proof}
+Every degree is five. A separating triangle with $m>0$ vertices on one
+side has $3m$ edges on that side other than the boundary. Summing interior
+degrees shows that $2m$ edges join interior vertices. Simplicity and planarity
+force $m\ge6$ on each side, impossible. Thus every three-cycle is facial.
+
+The neighbors $a_i$ of a fixed vertex form a chordless pentagon.
+Let $b_i$ be the opposite vertex across $a_i a_{i+1}$, with indices modulo five.
+Consecutive $b_i$ differ by valence five. If $b_i=b_{i+2}$, the triangle on
+this vertex and $a_{i+1},a_{i+2}$ is facial, forcing $b_i=b_{i+1}$.
+Thus the five $b_i$ are distinct. The link of $a_i$ forces $b_{i-1}b_i$,
+and only the five $b_i$ can receive the last vertex. Its degree is five, so all remaining incidences are forced.
+\end{proof}
+
+\newpage
+\sect{2. Certificates for all eleven candidates}
+\noindent
+Starting from a tetrahedron, \file{five.py} keeps every sphere produced
+by the two moves with degrees at most five. Even a geometrically impossible
+parent is expanded. The checker independently visits all single faces and
+pairs of adjacent faces and compares the set of children at each size.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+Vertices&4&5&6&7&8&9&10&11&12&Total\\
+\midrule
+Spheres&1&1&2&2&2&1&1&0&1&11\\
+Strict unit realizations&1&1&1&1&1&1&1&0&1&8\\
+Finite types&1&1&0&1&1&1&1&0&1&7\\
+\bottomrule
+\end{tabular}
+\end{center}
+\para{Identity}
+Root a dart and number darts in breadth-first order, exploring the next
+dart of its face before the twin across its edge. Write each corner label
+and the two successor indices. The least array over both orientations and
+all roots is complete, since equal arrays identify the permutations and
+labels. For triangles the checker starts from every ordered face $(a,b,c)$.
+Its successors are $(b,c,a)$ and $(b,a,d)$, where $d$ lies across $ab$.
+
+\para{Three negative certificates}
+Removing a degree-three tip cuts off a regular tetrahedron. Indeed the
+incident edges span the tangent cone. Its portion up to the plane of the
+three neighbors is their tetrahedron with the tip, so no other extreme
+point lies in that portion. All other facets retain strict support.
+The checker verifies each sequence of deletions in the ledger.
+
+One candidate reduces to a tetrahedron after two deletions. In reverse,
+the first attachment gives a triangular bipyramid. Any second attachment
+puts three regular tetrahedra about one edge, giving
+$3\arccos(1/3)>\pi$. The other two reduce to an octahedron. A unit
+octahedron is regular. The other two pairs of opposite vertices lie in
+each pair's perpendicular bisector, so the three pair directions are
+orthogonal and the midpoints coincide. The unit distances then force
+equal radii. Reattaching even one tip gives
+$\arccos(-1/3)+\arccos(1/3)=\pi$, contradicting maximality of faces.
+
+\para{Eight positive certificates}
+Use integer centers $q$, target length $S$, and radius $r=S/10^5$.
+Fix six coordinates by putting vertex zero at the origin, vertex one
+on the first axis and vertex two in the coordinate plane. The $3V-6$
+edge equations $F_{ij}(q)=\|q_i-q_j\|^2-S^2$ have as many variables.
+The checker inverts $DF(q)$ over the rationals. For each row $c$ of
+$C=DF(q)^{-1}$ it verifies
+\[
+ |cF(q)|+12r^2\|c\|_1<r.
+\]
+For $\|h\|_\infty\le r$ each quadratic remainder is at most $3(2r)^2$.
+Thus $h\mapsto h-CF(q+h)$ maps the cube into itself. A Brouwer fixed
+point yields an exact solution. Newton iteration only locates the center.
+
+For every face, determinants against the other vertices have one strict
+sign and magnitude exceeding $6((L+2r)^3-L^3)$, where $L$ is the largest
+coordinate span. Expanding six triple products bounds every perturbation
+by this margin. All $2V-4$ triangles therefore support the hull strictly,
+exhausting its facets. Only the antiprism of order three among the four
+standard series has exclusively triangular faces.
+
+\para{Reproduction}
+From the directory containing \file{proof}, run
+\begin{center}
+\file{python3 -I -B proof/run.py fresh --task C3 --out build/c3}\\
+\file{python3 -I -B proof/check.py build/c3}
+\end{center}
+
+\newpage
+\sect{3. The local fold calculation}
+\noindent
+The second task prepares the common search on
+\[
+  Z=3366,\qquad P=55555,\qquad A=3636,\qquad R=4444,\qquad T=333 .
+\]
+For a vertex star $w$, the sides of its spherical link are the sectors
+$s_i$ given by the labels. The necessary tests are
+$2\max s_i<L=\sum s_i<2\pi$. On these four labels they give $148$
+ordered words. Independently, on all labels $3,\ldots,60$ they give
+$333$ cyclic words up to reversal. This latter count assumes the
+preliminary label bound. Neither task here requires a proof of that bound.
+
+\begin{lemma}
+Mark the corner $O$ between the last and first sides. For each partition
+into three successive nonempty blocks starting at $O$, let $a,c,b$ be
+the sums of the blocks. If $2\max(a,b,c)<L$, include
+\[
+                 \frac{\cos c-\cos a\cos b}{\sin a\sin b}
+\]
+in a list. Include $-1$ if $2(s_1+s_n)\le L$, and $1$ if a proper prefix
+has sum $L/2$. For $n>3$ the cosine of the interior angle at $O$ lies
+strictly between the least and greatest entries. For $n=3$ the displayed
+value is exact.
+\end{lemma}
+\begin{proof}
+Take the closure of strict convex polygons allowing varying side lengths,
+then impose the prescribed lengths. This compact set lies in the class
+of hemispherical polygons. Indeed, take points $U,V$ half a perimeter
+apart. For any point $X$ on either arc,
+$d(U,X)+d(X,V)\le L/2<\pi$, so $(U+V)\cdot X>0$.
+Central projection now gives the usual planar convex boundary order.
+In a limit of positive area merge straight chains. A straight marked
+corner requires the sum of its two sides to be at most half the perimeter.
+For a segment limit the two monotone chains run between its endpoints
+and each has length $L/2$. At a reversal the cosine is one.
+
+Suppose $O$ remains strict and at least four corners survive. Denote its
+neighbors by $B,C$ and take $W$ interior to the chain opposite $O$.
+Rotate the subchain from $B$ to $W$ about the axis $W$. The derivative
+of $B\cdot C$ is $\det(W,B,C)\ne0$. The two distances to $B,C$ determine
+a nearby $O$ since $\det(O,B,C)\ne0$. Both signs of the rotation preserve
+strict convexity, and any merged chains can be subdivided again.
+The cosine law gives opposite changes of the marked cosine, precluding
+an extremum. The remaining case is the three-block triangle.
+\end{proof}
+
+\para{Exact comparisons}
+All angles used here are multiples of $6^\circ$. The code in
+\file{belts.py} compares the endpoints in the field generated by
+$t=2\cos 6^\circ$, the root in $(1.98,2)$ of
+\[
+ t^8-7t^6+14t^4-8t^2+1=0.
+\]
+The recurrence for $2\cos(6j^\circ)$ supplies the numerators and positive
+denominators. Reduce products modulo this polynomial and enclose nonzero
+differences by rational interval arithmetic. An unresolved sign aborts
+the calculation. A trivalent fold equal to a flexible endpoint is excluded.
+
+\para{An example}
+For five sides of $60^\circ$ the three-block triangles have sides
+$60^\circ,120^\circ,120^\circ$ in some order. With opposite side
+$60^\circ$ the cosine is $1/3$. The other choices give $-1/3$.
+The straight position contributes $-1$. Thus the marked cosine is
+strictly below $1/3$ and cannot match an edge of a $333$ star.
+
+\newpage
+\sect{4. From local folds to a finite list of roots}
+\noindent
+A collar records the entire star at each corner of a central face, with
+its own sector first. The next and last sectors lie across the outgoing
+and incoming edges. For consecutive stars $a,b$, their corresponding
+neighbor sectors must be successive sectors of one allowed word. The
+hinge intervals must meet. Quotient by all symmetries preserving the face
+word, reversing each star around its first sector under reflection.
+
+\para{Hypothesis of reduction}
+The search is for angular bases. It assumes that the following three
+configurations have already been removed by the reduction theorem.
+\begin{itemize}
+\item A pentagon all of whose stars are $566$ or $5353$.
+\item A rectangle all of whose stars are $456$ or $465$.
+\item A trapezoid with obtuse sectors across both ends of its long base.
+\end{itemize}
+These are restrictions on the reduced maps. The reduction theorem and
+the subsequent inverse constructions are separate parts of the proof.
+
+\para{Two folds at a corner}
+Subdivide $[-1,1]$ into $128$ equal closed cells. A relation for each
+star records possible pairs of incoming and outgoing cosine cells.
+The endpoints of every arithmetic enclosure are rounded outwards to
+multiples of $2^{-65}$. If a denominator can vanish, retain the unresolved
+possibility. For triangles the cosines are fixed. For quadrilaterals the
+incoming angle fixes a diagonal by the spherical cosine law. Project
+the other two rays onto its plane. Their transverse components have
+opposite signs by convexity. Their dot product bounds the outgoing angle.
+Apply this calculation in both directions.
+
+For a pentagonal link in the order $x,u,v,y,m$ with marked side $uv$,
+the two folds determine $x,y$ after fixing $u,v$. Write
+$m=\alpha x+\beta y+\gamma(x\times y)$.
+The prescribed dot products with $x,y$ give the first two coefficients.
+The unit norm fixes the magnitude of $\gamma$, and convex order fixes
+its sign. Test that all other rays lie strictly to the same side of every
+oriented edge plane. Interval rejection requires a proved violation.
+
+\para{Propagation}
+On each collar keep only cells on a closed walk in the successive relations.
+Then require each surviving cell on each edge to occur in some collar
+seen from the other face, with both full endpoint stars matching. Repeat
+to stability. Each actual fan supplies all these walks and opposite faces
+at once, so induction preserves every possible root under the stated
+reduction hypothesis.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Stage&Collars\\
+\midrule
+After the edge tests and symmetry&12,234\\
+After the three reductions&12,112\\
+Successive rounds&5,663,\enspace 4,914,\enspace 4,874,\enspace 4,864,\enspace 4,862,\enspace 4,862\\
+\bottomrule
+\end{tabular}
+\end{center}
+The checker tests each cell by a full circuit from that edge. It shares
+the local link formulas with the generator. The resulting $4\,862$ collars
+are candidate roots. Whether a root extends to a closed map remains a
+global question. The split is $1\,247$ on $Z$, $1\,674$ on $P$, $495$ on
+$A$, $436$ on $R$ and $1\,010$ on $T$.
+
+\para{Reproduction}
+The task \file{five-menu} uses the commands on page two
+with \file{C3} replaced by \file{five-menu} and \file{build/c3} by
+\file{build/roots}. It also checks all $245\,819$ surviving incidences
+of a collar, an edge and a cell.
+
+\newpage
+\sect{5. Covering the five-word search}
+\noindent
+The computation now continues from the list in Section 4.
+A \emph{contributing base} is a reduced angular map with at least one
+successful inverse construction ending in a parquet type.
+An ancestor need not have ordinary positive edge lengths.
+The computation uses the angular reduction, equality, isolated-rectangle
+and link comparison lemmas of the classification. We state their roles
+explicitly. The programs check the finite steps conditional on these lemmas.
+
+\para{The three levels}
+In the normal fan, contract two $566$ cells along the edge between
+their obtuse sectors to form a $3535$ cell. Doing this at all such
+pairs gives the ordinary core. To reach the base also join $k66$
+pairs to $3k3k$ for $k=3,4$, undo pentagonal wheels and suppress
+rectangular bevels with four $456$ corners. Each wheel trades one
+pentagon for a $33333$ vertex. The sum of the two counts is invariant.
+The angular reduction supplies a strict fan and corrected face
+equations for the base. Requiring ordinary positive lengths at this
+stage would be too strong.
+
+\para{The curvature account}
+Let $p$ count pentagons and $u$ count vertices of word $33333$.
+If $j_v$ pentagons meet at $v$, with defect $\delta_v$ in degrees, put
+\[
+ h_v=(\delta_v-12j_v)/30,\qquad
+ q_v=h_v-2{\bf1}_{33333}(v),\qquad d=12-p-u .
+\]
+Replacing $108^\circ$ by $120^\circ$ shows integrality. If $j_v\le2$,
+positivity of the defect gives $h_v\ge0$. With three pentagons the
+star is $555$ and has charge zero. At a $33333$ apex the charge is two.
+Thus $q_v\ge0$. The three additive accounts of the worker are
+\[
+ \sum_v q_v=2d,\qquad \sum_v\delta_v/6=120,\qquad
+ \sum_v(j_v+5{\bf1}_{33333}(v))=5(12-d).
+\]
+The search retains all applicable $d\in\{0,\ldots,12\}$ simultaneously.
+Each vertex costs at least $12^\circ$, so $V\le60$.
+
+\para{The least collar}
+Mark a face carrying the least collar of the map. The file
+\file{input/five-order.txt} prioritizes a subset for speed. Compute its complement
+and verify the union is a permutation. After the first $4\,436$ choices,
+order the remaining $426$ by $R,Z,A,P,T$. Excluding an earlier owner
+also excludes every star requiring that absent face.
+
+\begin{center}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Scope&Available collars&Jobs&Restriction\\
+\midrule
+Prefix&4,862&4,436&All $d$\\
+First rectangles&426&7&All $d$\\
+Further rectangles&426&12&All $d$\\
+Last rectangle, no $Z$&262&1&All $d$\\
+Last rectangle, $Z$ permitted&319&1&$d\ge4$\\
+$Z$ without $R$&80&8&Equality lemma\\
+$A$ without $R,Z$&209&6&All remaining stars\\
+$P,T$ alone&33&33&All remaining stars\\
+\midrule
+Total&&4,504&\\
+\bottomrule
+\end{tabular}
+\end{center}
+There are $4\,503$ distinct marked owners. The last rectangle has two
+jobs with possible overlap. The other $359$ collars cannot be least
+under the tests below. These may still be used in a later position
+whenever the scope admits them.
+
+\newpage
+\sect{6. Why a completed search covers the roots}
+\para{Last rectangle}
+The last $R$ has four $43333$ corners. Every rectangle then has those
+same corners. Delete collars requiring any other star on a rectangle.
+The checker verifies $q_v$ equals the number of rectangle sectors at
+each remaining vertex. Hence $2d=4r$ for $r$ rectangles.
+The isolated-rectangle lemma for $d=2$ and $Z$ would require two
+short trapezoid bases incident to the single rectangle, impossible with
+these stars. We use the lemma in its reduction form, including inheritance
+to a descendant or realization of the ancestor. With $Z$ absent, every
+$d$ is retained.
+
+For the higher-charge job, choose the rectangle and its reading minimizing
+the tuple of its four neighboring collar indices. During growth a comparison
+stops at the first unknown entry. Only a proved smaller tuple excludes the
+current rooting. Ties survive.
+
+\para{No rectangle}
+In this suffix all remaining residual charges vanish. The equality lemma
+for $p+u=12$ excludes the cyclic star $3356$ on a contributing base
+containing $Z$. This is the form of the lemma for reduced maps, including
+the case in which only a descendant without $Z$ is known.
+The program reinstates $3356$ before searching maps without $Z$.
+Once both $Z$ and $A$ are absent, no $6$ sector is possible.
+The checker reconstructs these sets from the full menu and verifies
+that no required owner is missing.
+
+\para{Transferring a restriction to an ancestor}
+The two uses of a restriction involving $Z$ deserve care. If a
+descendant contains $Z$, the exceptional rectangle corners persist
+and none of the contractions creates a $3356$ star. If instead the
+descendant lacks $Z$, all its faces have constant words or word $3636$.
+Unit edge lengths close every one of them. There is no edge between
+two $6$ sectors of a face, so in passing to the base only wheels need
+be removed. Their five corrections are all one. Transfer this unit
+to each incident radius, also restoring positive lengths at vanished
+contacts. The resulting lengths close the base without corrections.
+The direction argument in Section 7 now makes the base a realization
+to which the relevant lemma applies.
+
+\begin{lemma}
+Given the local restrictions, their geometric hypotheses and the preceding
+owner choices, the vertex search covers every contributing base.
+\end{lemma}
+\begin{proof}
+Fix a completion and one of its permitted markings. At any free half-edge
+the opposite end is either already present, in which case a second free
+half-edge is paired to it, or new, in which case its entire oriented star
+is installed. These alternatives exhaust the possibilities regardless of
+the rule for choosing the next half-edge. In the fixed completion each
+partial face path has a continuation in the collar table, each vertex
+supplies the needed fold values and each open disk can pay its required
+defect. Its corrected lengths satisfy the partial face equations.
+Thus a valid child remains at each step. Vertex insertions are bounded
+and each further pairing consumes two free ends.
+\end{proof}
+
+\para{Defect in an open disk}
+For $k$ free ends, let $v,e,f$ count the vertices, edges and faces
+added in the disk. There are $2e-k$ new corners and $v-e+f=1$.
+Summing the exterior turns of its $f$ faces gives the total defect
+of the new vertices, in degrees,
+\[
+ K=360+180k-\sum_{\text{known corners}}(180-\alpha).
+\]
+Count repetitions on the boundary. The sum of new defects lies
+in $12\mathbb Z_{\ge0}+30\mathbb Z_{\ge0}$, excluding $6$ and $18$.
+If $K=0$, all ends must pair off. If $K>0$, three distinct old
+vertices must supply ends, by three-connectivity.
+
+\newpage
+\sect{7. Which bases contribute}
+\para{Folds}
+The program encloses all folds on a link jointly. A known trivalent
+fold can also be transported exactly through a quadrivalent link.
+For a closed map the interval test intersects restrictions at both ends
+of every edge. Uncertain interval boxes stay eligible.
+For a proposed algebraic realization the checker isolates the common
+generator by a sign change and a derivative bound, checks the link Gram
+identities modulo its defining polynomial and verifies the required
+orientation inequalities. A certified weak fan with a flat fold excludes a
+strict one by the link comparison lemma.
+
+\para{Corrected side lengths}
+At a removed cut let $c_{Fv}$ denote the correction to each of the
+two sides of face $F$ at its corner $v$. For planar unit directions
+$u_{Fe}$, the relevant linear equations are
+\[
+      \sum_{e=vw\in\partial F}(x_e+c_{Fv}+c_{Fw})u_{Fe}=0 .
+\]
+The five corrections of a wheel must also close a pentagon.
+The support search decides which variables must be positive or zero
+together. In the pentagon field $\mathbb{Q}(t)$, $t=(\sqrt5-1)/2$,
+a strict solution on a fixed support may be approximated in a kernel
+basis over that field. Multiplying by a sufficiently large power of
+$1+t$ makes both rational coefficients of every positive entry positive,
+since the conjugate tends to zero. This reduces the test to rational
+linear feasibility. Check every solution or separating covector by
+substitution.
+
+\para{The direction argument}
+For a strict normal fan, positive lengths closing all faces give
+a realization. Indeed, the oriented edge vectors sum to zero on
+every cycle since the sphere has trivial first homology. They
+therefore integrate to vertex positions. For a generic linear
+functional, any maximizing vertex has all outgoing rays pointing
+downhill. The functional lies inside that vertex's prescribed normal
+cone. These interiors partition the generic directions, so each
+vertex is exposed and the convex hull has precisely the given fan.
+
+\para{The unit metric}
+In a map with only constant words unit lengths close every face. If
+direct recognition is inconclusive, triangulate that metric and change
+diagonals in intrinsically convex quadrilaterals. A verified convex
+embedding with strictly more maximal edges contradicts Alexandrov
+uniqueness for the proposed strict map. The verifier replays the
+intrinsic changes and checks interval inclusion and supporting planes.
+
+\para{Positive certification}
+Undo the rectangular bevel and wheel reductions and restore pair
+contacts. For each prospective core test the fan and all permitted
+sets of $3535$ openings up to symmetry. Require compatible positive
+lengths and verify that contraction returns the claimed parent.
+Only bases with a certified descendant enter the output. Remove the
+six standard prisms and antiprisms of orders three to five only after
+development. A standard type and a finite type may have the same ancestor.
+
+\newpage
+\sect{8. Results of the five-word computation}
+\begin{theorem}
+Under the geometric reductions of Sections 4--7, the joint census
+of the five terminal face words, up to reflection, gives
+\[
+ \color{ink}\mathbf{410}\text{ contributing bases}
+ \quad\longrightarrow\quad
+ \mathbf{1\,169}\text{ ordinary cores}
+ \quad\longrightarrow\quad
+ \mathbf{6\,325}\text{ types}.
+\]
+\end{theorem}
+\noindent
+The arrows take all feasible inverse images. The figures below are
+outputs of the computation. No target count is used as a stopping rule.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Search group & Nodes & Marked maps & Distinct maps\\
+\midrule
+Priority prefix &989,073&6,301&4,941\\
+First rectangles &6,996,064&2,320&655\\
+Further rectangles &1,708,575&40&15\\
+Last rectangle, no $Z$ &283,515&867&74\\
+Last rectangle, $d\ge4$ &43,217,579&5,492&927\\
+$Z$ without $R$ &195,349&9&7\\
+$A$ without $R,Z$ &89,965&6,512&2,196\\
+$P,T$ alone &72,724&82&55\\
+\midrule
+All groups, taking the union &53,552,844&21,623&8,814\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two last-rectangle groups share 56 distinct maps. Every other
+pair is disjoint. The least-owner rule separates the groups, while
+the canonical dart encoding identifies repetitions within each group.
+
+\para{Screening and development}
+A forced flat fold excludes $7\,266$ maps and incompatible intervals
+exclude $1\,059$. Another 58 fail corrected length feasibility and 21 fail
+the unit-metric test. All 410 remaining bases have descendants.
+Of $1\,688$ proposed cores, 159 fail the local fold test, 224 fail the
+length test, 135 fail the full fan test and one has no compatible opening.
+No candidate remains undecided.
+
+\para{Finite classification}
+Removing the six prisms and antiprisms leaves 405 bases, $1\,163$
+cores and $6\,319$ types. The octahedral base still has a finite descendant.
+Assigning a finished type to its first word in the order $Z,P,A,R,T$
+gives $6\,202$, $70$, $13$, $27$ and $7$, respectively. The $Z$ branch
+uses 364 bases and $1\,079$ cores.
+
+\para{The computational record}
+The executable maintains a count of outstanding subtrees for every
+root. Donating a child adds one obligation. Finishing the child discharges
+it. A process failure, a nonzero final balance or a missing ledger row
+invalidates the run. Emitted maps are checked against their full corner
+stars, least root and charge. Unmark the union using both orientations.
+For a fresh proof all rejected branches must actually be traversed.
+A ledger by itself checks accounting only.
+
+\para{Reproduction}
+With the package dependencies installed, run
+\begin{center}
+\file{python3 -I -B proof/run.py fresh --task five-bases --workers 32 --out build/five}\\
+\file{python3 -I -B proof/check.py build/five --workers 32 --replay}
+\end{center}
+Omitting \file{--replay} on the second command checks the recorded
+outputs and the geometric certificates without repeating the search trees.
+
+\end{document}

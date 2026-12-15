@@ -1,12 +1,14 @@
 # Parquet polyhedra · repository plan
 
+> This is the original design. For current commands see the [proof package](../proof/README.md). The [test record](../release/README.md) lists the geometric inputs and the checks completed. Some planned modules have been combined.
+
 Proposed home **alex271828-arch/parquet-atlas**. This is a design for a clean distribution. Paths under `proof/` describe the intended implementation. Numerical values below are comparison values from the existing project. No new enumeration is claimed.
 
 **A reader should need two commands.** The first regenerates the classification from the mathematical inputs in a clean directory. The second checks the supplied evidence and lists any work that still requires a search replay.
 
 ```sh
-python proof/run.py fresh --workers 32 --out build/fresh
-python proof/check.py build/fresh
+python -IBu proof/run.py fresh --task all --workers 32 --out build/fresh
+python -IBu proof/check.py build/fresh --workers 32 --replay
 ```
 
 The public proof has one driver, one checker and one compiled worker. Twelve importable Python modules correspond to mathematical parts of the argument. A new belt, exceptional case, parallel job or family contributes a row, witness or lemma within its part. It gets no private run script.

@@ -1,0 +1,74 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,xcolor,microtype}
+\definecolor{ink}{HTML}{122D46}
+\definecolor{jade}{HTML}{006B68}
+\definecolor{muted}{HTML}{455F73}
+\definecolor{hair}{HTML}{BAD0D5}
+\newcommand{\rulebar}{\par{\color{hair}\hrule height .6pt}\par}
+\newcommand{\lineitem}[3]{\noindent\makebox[28pt][l]{\sffamily\bfseries\color{jade}#1}%
+{\large #2}\hfill\textsf{\small\color{muted}#3}\par}
+\pagestyle{empty}
+\begin{document}
+\thispagestyle{empty}
+\setlength{\parindent}{0pt}
+\color{ink}
+{\small\sffamily\bfseries\color{jade} PARQUET POLYHEDRA\hfill
+\color{muted} COMPUTATIONAL PROOF GUIDE}
+\vspace{9pt}
+\rulebar
+\vspace{27pt}
+{\fontsize{29}{35}\selectfont The finite census\par}
+\vspace{15pt}
+\begin{minipage}[t]{.48\linewidth}
+{\fontsize{22}{26}\selectfont\color{jade} $53\,319\,718$ types\par}
+\vspace{9pt}
+The count identifies mirror images and excludes the four infinite
+families. Each type records the incidence map of the maximal
+faces and the angles at their corners.
+\end{minipage}
+\vspace{43pt}
+
+{\small\sffamily\bfseries\color{jade} THE FIVE NOTES\hfill\color{muted} PDF PAGE}
+\vspace{10pt}
+\rulebar
+\vspace{10pt}
+\lineitem{I}{The enumeration and its verification}{2}
+\vspace{9pt}
+\lineitem{II}{Prism and slab constructions}{6}
+\vspace{9pt}
+\lineitem{III}{Reduction at the large constant faces}{22}
+\vspace{9pt}
+\lineitem{IV}{Pass $B$ and its two inverse constructions}{27}
+\vspace{9pt}
+\lineitem{V}{The final five words, including pass $Z$}{34}
+\vspace{11pt}
+\rulebar
+\vspace{21pt}
+{\small\sffamily\bfseries\color{jade} SCOPE}\par
+\vspace{7pt}
+The programs regenerate the finite census from the face words and
+the geometric reductions stated in these notes. Note II proves the prism and slab alternatives
+for all sixteen early passes, including the first edge collapse.
+The full enumeration still uses Pryakhin's face list and the
+geometric hypotheses specified in Notes III--V.
+
+\vspace{21pt}
+{\small\sffamily\bfseries\color{jade} REPRODUCTION}\par
+\vspace{7pt}
+With the dependencies in \texttt{proof/requirements.lock} installed,
+run the following from the directory containing \texttt{proof}.
+Choose an unused output path.
+\begin{verbatim}
+python3 -IBu proof/run.py fresh --task all --out build/all
+python3 -IBu proof/check.py build/all --replay
+\end{verbatim}
+The first command generates the census. The second repeats the
+compiled searches and verifies the certificates. Add
+\texttt{--workers 32} to each command to use 32 workers.
+\vfill
+\rulebar
+\vspace{8pt}
+{\small\color{muted}The notes retain their own page numbers.
+The contents above link to each opening page.}
+\end{document}

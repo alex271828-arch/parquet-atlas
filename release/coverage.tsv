@@ -1,70 +1,92 @@
 proposed_path	scope	snapshot_status	reference
 proof/Dockerfile	Start	planned	proof/README.md
-proof/README.md	Start	snapshot version	proof/README.md
-proof/angular.py	Common	planned	proof/README.md
-proof/belts.py	Common	planned	proof/README.md
-proof/bounds.py	Bounds	planned	proof/README.md
-proof/check.py	Check	snapshot version	proof/check.py
-proof/early.py	01-16	planned	proof/README.md
+proof/README.md	Start	all passes, component tasks and snapshot	proof/README.md
+proof/angular.py	Common	collars, least-root jobs and unmarking	proof/angular.py
+proof/b_caps.py	17-B	octagons and larger caps	proof/b_caps.py
+proof/b_inverse.py	17-B	ordinary inverse images, orbit counts and examples	proof/b_inverse.py
+proof/b_surface.py	17-B	shared geometric walk for large faces	proof/b_surface.py
+proof/belts.py	Common	single-link tests and hinge intervals	proof/belts.py
+proof/bounds.py	Bounds	star enumeration and residual sign checks	proof/bounds.py
+proof/census.tex	All	ownership, hexagon coverage, disjointness and balance	proof/census.tex
+proof/check.py	Check	full or component certificates and optional search replay	proof/check.py
+proof/collars.py	01-16	spherical links, variable folds and rim compatibility	proof/collars.py
+proof/decagon.py	17-B	decagon rings, crowns and paired families	proof/decagon.py
+proof/domains.py	Common	exact fold transports and tables	proof/domains.py
+proof/early.py	01-16	even-run test, prism and slab controls and witnesses	proof/early.py
+proof/early.tex	01-16	collar exhaustion, prism and slab reduction, shortening and caps	proof/early.tex
 proof/families.py	Families	planned	proof/README.md
-proof/five.py	24-28	planned	proof/README.md
-proof/formats.md	Start	snapshot version	proof/formats.md
-proof/geometry.py	Common	planned	proof/README.md
+proof/five.py	24-28	five-word enumeration and C3 control	proof/five.py
+proof/formats.md	Start	combined and component formats	proof/formats.md
+proof/geometry.py	Common	triangle certificate centers	proof/geometry.py
+proof/hexagons.py	23-C6	deferred H collars, fan tests and openings	proof/hexagons.py
 proof/input/five-order.txt	24-28	present	proof/input/five-order.txt
 proof/input/lemmas.tsv	Start	planned	proof/README.md
 proof/input/order.tsv	Start	present	proof/input/order.tsv
 proof/input/standards.json	Start	present	proof/input/standards.json
 proof/input/words.tsv	Start	present	proof/input/words.tsv
-proof/large.py	18-23	planned	proof/README.md
-proof/maps.py	Common	planned	proof/README.md
-proof/pass_b.py	17-B	planned	proof/README.md
-proof/reconcile.py	Reconcile	planned	proof/README.md
-proof/reduction.py	Common	planned	proof/README.md
-proof/requirements.lock	Start	snapshot version	proof/requirements.lock
-proof/run.py	Start	planned	proof/README.md
+proof/large.py	18-20,22	section caps, octagonal walk, dimer and crown	proof/large.py
+proof/large.tex	18-22	residual labels, geometric inputs and cap enumeration	proof/large.tex
+proof/lemmas.tex	Start	scope, proof arguments and inputs	proof/lemmas.tex
+proof/links.py	Common	certified fold systems	proof/links.py
+proof/maps.py	Common	canonical maps and four series	proof/maps.py
+proof/odd.py	Bounds	finite 11, 9, 7 exclusions	proof/odd.py
+proof/pass-b.tex	17-B	mathematical guide and scope	proof/pass-b.tex
+proof/pass_b.py	17-B	seven-word searches, support tests and reconciliation	proof/pass_b.py
+proof/phase.cpp	17-B	accelerated integer witness proposals	proof/phase.cpp
+proof/phase.py	Common	positive lengths	proof/phase.py
+proof/reconcile.py	Reconcile	earliest whole word, standards and all pass totals	proof/reconcile.py
+proof/reduction.py	Common	inverse constructions and ancestry	proof/reduction.py
+proof/requirements.lock	Start	pinned numerical dependencies	proof/requirements.lock
+proof/run.py	Start	fresh generation, distributed collection and assembly	proof/run.py
+proof/screening.py	Common	map screening	proof/screening.py
 proof/tasks.toml	Start	planned	proof/README.md
+proof/ten.py	21-C10	continuous folds, decagon supports and bevels	proof/ten.py
 proof/tests/cases.json	Check	planned	proof/README.md
 proof/tests/corruptions.json	Check	planned	proof/README.md
 proof/tests/independence.json	Check	planned	proof/README.md
 proof/tests/invariance.json	Check	planned	proof/README.md
 proof/tests/pentagon.json	Check	planned	proof/README.md
+proof/unit_metric.py	24-28	intrinsic unit tests	proof/unit_metric.py
 proof/worker/CMakeLists.txt	Worker	planned	proof/README.md
-proof/worker/balance.hpp	Worker	planned	proof/README.md
-proof/worker/domains.hpp	Worker	planned	proof/README.md
-proof/worker/rim.hpp	Worker	planned	proof/README.md
-proof/worker/worker.cpp	Worker	planned	proof/README.md
-results/01-F/receipt.json	01-F	future output	results/README.md
-results/01-F/types.jsonl.gz	01-F	future output	results/README.md
-results/02-J30/receipt.json	02-J30	future output	results/README.md
-results/02-J30/types.jsonl.gz	02-J30	future output	results/README.md
-results/03-O/receipt.json	03-O	future output	results/README.md
-results/03-O/types.jsonl.gz	03-O	future output	results/README.md
-results/04-H/receipt.json	04-H	future output	results/README.md
-results/04-H/types.jsonl.gz	04-H	future output	results/README.md
-results/05-Hp/receipt.json	05-Hp	future output	results/README.md
-results/05-Hp/types.jsonl.gz	05-Hp	future output	results/README.md
-results/06-mixed11/receipt.json	06-mixed11	future output	results/README.md
-results/06-mixed11/types.jsonl.gz	06-mixed11	future output	results/README.md
-results/07-mixed8/receipt.json	07-mixed8	future output	results/README.md
-results/07-mixed8/types.jsonl.gz	07-mixed8	future output	results/README.md
-results/08-D/receipt.json	08-D	future output	results/README.md
-results/08-D/types.jsonl.gz	08-D	future output	results/README.md
-results/09-E/receipt.json	09-E	future output	results/README.md
-results/09-E/types.jsonl.gz	09-E	future output	results/README.md
-results/10-N/receipt.json	10-N	future output	results/README.md
-results/10-N/types.jsonl.gz	10-N	future output	results/README.md
-results/11-right8/receipt.json	11-right8	future output	results/README.md
-results/11-right8/types.jsonl.gz	11-right8	future output	results/README.md
-results/12-house/receipt.json	12-house	future output	results/README.md
-results/12-house/types.jsonl.gz	12-house	future output	results/README.md
-results/13-K/receipt.json	13-K	future output	results/README.md
-results/13-K/types.jsonl.gz	13-K	future output	results/README.md
-results/14-G/receipt.json	14-G	future output	results/README.md
-results/14-G/types.jsonl.gz	14-G	future output	results/README.md
-results/15-S/receipt.json	15-S	future output	results/README.md
-results/15-S/types.jsonl.gz	15-S	future output	results/README.md
-results/16-W/receipt.json	16-W	future output	results/README.md
-results/16-W/types.jsonl.gz	16-W	future output	results/README.md
+proof/worker/balance.hpp	Worker	simultaneous budgets	proof/worker/balance.hpp
+proof/worker/domains.hpp	Worker	fold domains	proof/worker/domains.hpp
+proof/worker/dyadic.hpp	Worker	outward rounding	proof/worker/dyadic.hpp
+proof/worker/growth.hpp	Worker	vertex growth	proof/worker/growth.hpp
+proof/worker/links.hpp	Worker	link verification	proof/worker/links.hpp
+proof/worker/rim.hpp	Worker	boundary constraints	proof/worker/rim.hpp
+proof/worker/worker.cpp	Worker	parallel worker and accounting	proof/worker/worker.cpp
+results/01-F/receipt.json	01-F	combined in receipt.json	proof/formats.md
+results/01-F/types.jsonl.gz	01-F	generated by task all	proof/formats.md
+results/02-J30/receipt.json	02-J30	combined in receipt.json	proof/formats.md
+results/02-J30/types.jsonl.gz	02-J30	generated by task all	proof/formats.md
+results/03-O/receipt.json	03-O	combined in receipt.json	proof/formats.md
+results/03-O/types.jsonl.gz	03-O	generated by task all	proof/formats.md
+results/04-H/receipt.json	04-H	combined in receipt.json	proof/formats.md
+results/04-H/types.jsonl.gz	04-H	generated by task all	proof/formats.md
+results/05-Hp/receipt.json	05-Hp	combined in receipt.json	proof/formats.md
+results/05-Hp/types.jsonl.gz	05-Hp	generated by task all	proof/formats.md
+results/06-mixed11/receipt.json	06-mixed11	combined in receipt.json	proof/formats.md
+results/06-mixed11/types.jsonl.gz	06-mixed11	generated by task all	proof/formats.md
+results/07-mixed8/receipt.json	07-mixed8	combined in receipt.json	proof/formats.md
+results/07-mixed8/types.jsonl.gz	07-mixed8	generated by task all	proof/formats.md
+results/08-D/receipt.json	08-D	combined in receipt.json	proof/formats.md
+results/08-D/types.jsonl.gz	08-D	generated by task all	proof/formats.md
+results/09-E/receipt.json	09-E	combined in receipt.json	proof/formats.md
+results/09-E/types.jsonl.gz	09-E	generated by task all	proof/formats.md
+results/10-N/receipt.json	10-N	combined in receipt.json	proof/formats.md
+results/10-N/types.jsonl.gz	10-N	generated by task all	proof/formats.md
+results/11-right8/receipt.json	11-right8	combined in receipt.json	proof/formats.md
+results/11-right8/types.jsonl.gz	11-right8	generated by task all	proof/formats.md
+results/12-house/receipt.json	12-house	combined in receipt.json	proof/formats.md
+results/12-house/types.jsonl.gz	12-house	generated by task all	proof/formats.md
+results/13-K/receipt.json	13-K	combined in receipt.json	proof/formats.md
+results/13-K/types.jsonl.gz	13-K	generated by task all	proof/formats.md
+results/14-G/receipt.json	14-G	combined in receipt.json	proof/formats.md
+results/14-G/types.jsonl.gz	14-G	generated by task all	proof/formats.md
+results/15-S/receipt.json	15-S	combined in receipt.json	proof/formats.md
+results/15-S/types.jsonl.gz	15-S	generated by task all	proof/formats.md
+results/16-W/receipt.json	16-W	combined in receipt.json	proof/formats.md
+results/16-W/types.jsonl.gz	16-W	generated by task all	proof/formats.md
 results/17-B/bases.json.gz	17-B	previous run	results/17-B/bases.json.gz
 results/17-B/blocks.jsonl.gz	17-B	future output	results/README.md
 results/17-B/cores.json.gz	17-B	previous run	results/17-B/cores.json.gz
@@ -72,30 +94,30 @@ results/17-B/counts.tsv	17-B	previous run	results/17-B/counts.tsv
 results/17-B/paired-parent.tsv	17-B	future output	results/README.md
 results/17-B/paired.json.gz	17-B	previous run	results/17-B/paired.json.gz
 results/17-B/parent.tsv	17-B	previous run	results/17-B/parent.tsv
-results/17-B/receipt.json	17-B	future output	results/README.md
+results/17-B/receipt.json	17-B	combined in receipt.json	proof/formats.md
 results/17-B/total.json	17-B	previous run	results/17-B/total.json
-results/18-C20/receipt.json	18-C20	future output	results/README.md
-results/18-C20/types.jsonl.gz	18-C20	future output	results/README.md
-results/19-C16/receipt.json	19-C16	future output	results/README.md
-results/19-C16/types.jsonl.gz	19-C16	future output	results/README.md
-results/20-C12/receipt.json	20-C12	future output	results/README.md
-results/20-C12/types.jsonl.gz	20-C12	future output	results/README.md
-results/21-C10/receipt.json	21-C10	future output	results/README.md
+results/18-C20/receipt.json	18-C20	combined in receipt.json	proof/formats.md
+results/18-C20/types.jsonl.gz	18-C20	generated by task all	proof/formats.md
+results/19-C16/receipt.json	19-C16	combined in receipt.json	proof/formats.md
+results/19-C16/types.jsonl.gz	19-C16	generated by task all	proof/formats.md
+results/20-C12/receipt.json	20-C12	combined in receipt.json	proof/formats.md
+results/20-C12/types.jsonl.gz	20-C12	generated by task all	proof/formats.md
+results/21-C10/receipt.json	21-C10	combined in receipt.json	proof/formats.md
 results/21-C10/types.jsonl.gz	21-C10	previous run	results/21-C10/types.jsonl.gz
-results/22-C8/receipt.json	22-C8	future output	results/README.md
+results/22-C8/receipt.json	22-C8	combined in receipt.json	proof/formats.md
 results/22-C8/types.jsonl.gz	22-C8	previous run	results/22-C8/types.jsonl.gz
-results/23-C6/receipt.json	23-C6	future output	results/README.md
+results/23-C6/receipt.json	23-C6	combined in receipt.json	proof/formats.md
 results/23-C6/types.jsonl.gz	23-C6	previous run	results/23-C6/types.jsonl.gz
-results/24-Z/receipt.json	24-Z	future output	results/README.md
-results/24-Z/types.jsonl.gz	24-Z	future output	results/README.md
-results/25-C5/receipt.json	25-C5	future output	results/README.md
-results/25-C5/types.jsonl.gz	25-C5	future output	results/README.md
-results/26-A/receipt.json	26-A	future output	results/README.md
-results/26-A/types.jsonl.gz	26-A	future output	results/README.md
-results/27-C4/receipt.json	27-C4	future output	results/README.md
-results/27-C4/types.jsonl.gz	27-C4	future output	results/README.md
-results/28-C3/receipt.json	28-C3	future output	results/README.md
-results/28-C3/types.jsonl.gz	28-C3	future output	results/README.md
+results/24-Z/receipt.json	24-Z	combined in receipt.json	proof/formats.md
+results/24-Z/types.jsonl.gz	24-Z	generated by task all	proof/formats.md
+results/25-C5/receipt.json	25-C5	combined in receipt.json	proof/formats.md
+results/25-C5/types.jsonl.gz	25-C5	generated by task all	proof/formats.md
+results/26-A/receipt.json	26-A	combined in receipt.json	proof/formats.md
+results/26-A/types.jsonl.gz	26-A	generated by task all	proof/formats.md
+results/27-C4/receipt.json	27-C4	combined in receipt.json	proof/formats.md
+results/27-C4/types.jsonl.gz	27-C4	generated by task all	proof/formats.md
+results/28-C3/receipt.json	28-C3	combined in receipt.json	proof/formats.md
+results/28-C3/types.jsonl.gz	28-C3	generated by task all	proof/formats.md
 results/five/ancestry.tsv	24-28	previous run	results/five/ancestry.tsv
 results/five/base-families.tsv	24-28	previous run	results/five/base-families.tsv
 results/five/bases.json.gz	24-28	previous run	results/five/bases.json.gz
@@ -228,11 +250,11 @@ evidence/28-C3/selection.tsv	28-C3	future output	evidence/README.md
 evidence/bounds/initial.json	Bounds	future output	evidence/README.md
 evidence/bounds/odd.json	Bounds	future output	evidence/README.md
 evidence/bounds/residual.json	Bounds	future output	evidence/README.md
-evidence/early/K-rims.json	01-16	future output	evidence/README.md
-evidence/early/nonagon-arms.json	01-16	future output	evidence/README.md
-evidence/early/one-tilt.json	01-16	future output	evidence/README.md
-evidence/early/shortening.json	01-16	future output	evidence/README.md
-evidence/early/slabs.tsv	01-16	future output	evidence/README.md
+evidence/early/K-rims.json	01-16	recomputed by prove_k	proof/collars.py
+evidence/early/nonagon-arms.json	01-16	recomputed by even_arms	proof/early.py
+evidence/early/one-tilt.json	01-16	recomputed by arms30 and double_tilt	proof/collars.py
+evidence/early/shortening.json	01-16	geometric proof in Section 5	proof/early.tex
+evidence/early/slabs.tsv	01-16	recomputed by supports and slabs	proof/early.py
 evidence/families/01.jsonl.gz	Families	future output	evidence/README.md
 evidence/families/02.jsonl.gz	Families	future output	evidence/README.md
 evidence/families/03.jsonl.gz	Families	future output	evidence/README.md
@@ -412,6 +434,9 @@ paper/tables/families.tex	Paper	planned	paper/README.md
 paper/tables/matrix.tex	Paper	planned	paper/README.md
 paper/tables/passes.tex	Paper	planned	paper/README.md
 paper/tables/proof.tex	Paper	planned	paper/README.md
+paper/cover.tex	Paper	guide cover and linked contents	paper/cover.tex
+paper/guide.py	Paper	typesets and joins the five notes	paper/guide.py
+paper/parquet-enumeration-guide.pdf	Paper	computational proof guide	paper/parquet-enumeration-guide.pdf
 .gitattributes	Project	present	.gitattributes
 .github/workflows/check.yml	Project	planned	planning/PLAN.md
 .github/workflows/release.yml	Project	planned	planning/PLAN.md
@@ -430,6 +455,7 @@ parquet-site.tar.gz	Release	future release	release/README.md
 proof-supplement.pdf	Release	future release	release/README.md
 release/manifest.tsv	Project	present	release/manifest.tsv
 release/resources.tsv	Project	planned	planning/PLAN.md
+release/snapshot.py	Project	snapshot check and optional comparison with a combined run	release/snapshot.py
 atlas/README.md	Atlas	present	atlas/README.md
 atlas/build.py	Atlas	planned	planning/PLAN.md
 atlas/check.mjs	Atlas	present	atlas/check.mjs

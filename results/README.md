@@ -1,6 +1,6 @@
 # Classification snapshot
 
-These 22 files are outputs of the existing computations. The separate, consolidated regeneration of the entire proof remains in development. The [inventory](inventory.tsv) records the original project paths, byte lengths and SHA-256 hashes. An inventory path is relative to this directory.
+These 22 files are outputs of the existing computations. The [fresh enumeration](../proof/README.md) writes its own outputs to a separate directory. The [inventory](inventory.tsv) records the original project paths, byte lengths and SHA-256 hashes. An inventory path is relative to this directory.
 
 Run `python3 proof/check.py` at the repository root with Python 3.10 or newer. Only the standard library is required. This checks the snapshot's integrity and internal consistency. A successful check does not establish geometric realizability or exhaustive coverage of possible polyhedra.
 

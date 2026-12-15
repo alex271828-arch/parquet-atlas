@@ -1,0 +1,1325 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,left=1in,right=1in,top=.93in,bottom=.88in,headheight=15pt,headsep=17pt]{geometry}
+\usepackage{amssymb,booktabs,microtype,tikz}
+\definecolor{jade}{HTML}{006B68}
+\definecolor{blueink}{HTML}{235779}
+\definecolor{clay}{HTML}{B44928}
+\newtheorem*{theorem}{Enumeration}
+\newtheorem{lemma}{Lemma}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\title[Parquet polyhedra. Passes 01--16]{Parquet polyhedra\\[4pt]
+\large Prism and slab constructions for passes 01--16}
+\date{}
+\begin{document}
+\maketitle
+\raggedbottom
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1em}
+
+A type records the incidences of maximal facets and the angle at each
+corner, allowing reflection. Label $k$ means $\pi-2\pi/k$. The seeds
+are the first sixteen words in \file{input/order.tsv}. Put $C_n=n^n$ and
+$T=3^3$, $R=4^4$ and $Z=(3,3,6,6)$. An equiangular polygon is itself
+an admissible tile. Every $Z$ is parquet, since cutting small equilateral
+tips from its two acute corners leaves an equiangular hexagon.
+
+\begin{theorem}
+Assume Pryakhin's face list and bound on constant labels outside
+the four series. Every type in passes 01--16 is a decorated right
+prism or a slab between parallel sections, as described below.
+Up to reflection there are $122$ prism types and $33$ slab types.
+\end{theorem}
+
+\begin{center}
+\begin{tabular}{@{}rlr@{\qquad}rlr@{}}
+\toprule
+Pass&Seed&Types&Pass&Seed&Types\\
+\midrule
+01&$F$&15&09&Unequal decagon&7\\
+02&$J_{30}$&1&10&Mixed nonagon&7\\
+03&$O$&5&11&Right octagon&1\\
+04&$H$&5&12&House $P$&11\\
+05&$H_{\rm p}$&25&13&$K$&33\\
+06&Mixed eleven-gon&8&14&$G$&1\\
+07&Mixed octagon&23&15&$S$&1\\
+08&Symmetric decagon&7&16&$W$&5\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Two constructions}
+
+The reduction holds for arbitrary parquet representatives. We use
+the first applicable construction, then forget the marking.
+The controls that distinguish types are incidences and angle
+words. The original metric is free to vary.
+
+\smallskip
+\noindent\textbf{Prism reduction.}
+Start with a right prism on a seed. Only the walls over edges with
+endpoint labels $55$, $66$ or $44$ may carry caps. Two capped walls
+cannot share a vertical edge. Each cap decreases the two dimensions
+of a rectangle equally, with lateral panels $T$ or $Z$, stopping before
+or at first collapse. A remaining rectangle is terminal.
+
+On the two seeds with a $44$ floor, its width $s$ exceeds the width
+$u$ of the opposite $66$ edge, with $u=0$ denoting a pointed roof.
+Before capping the floor one may extend the two adjacent walls
+by coplanar $T$ or $Z$ roofs, keeping each wall maximal. Two rectangular
+panels carry the floor to a rectangle of unchanged width and height
+$H$ between zero and the prism height $h$. At $H=0$ only an edge
+remains.
+
+\medskip
+\noindent\textbf{Slab reduction.}
+The remaining types have a band of $T$ and $Z$ panels between parallel
+sections. In twelve successive directions at intervals of $\pi/6$,
+their widths are
+\[
+   [\mathbf 1+x,y]\quad\text{and}\quad [x,\mathbf 1+y].
+\]
+Here $[a,b]$ interleaves two six-tuples, $x,y\ge0$, a zero suppresses
+an edge, and the common change sets the scale. The lower section has
+a mixed seed word. Shortening its even sides by the common change
+must leave a parquet polygon or a segment, including at first collapse.
+The upper section must have an admissible word. Only a hexagonal upper
+section may carry a further band. In that band alternating sides
+decrease equally, the intervening panels are rectangles, and the band
+terminates at or before first collapse in a single planar cap.
+
+\smallskip
+\noindent\textbf{Proof plan.}
+Sections 2 and 3 enumerate the two constructions and give witnesses.
+Sections 4 and 5 handle the alternating folds and shortening.
+Sections 6 and 7 test the other collars, and Sections 8 and 9
+force the upper plane, caps and possible floor extension. We may
+prove the cases in a different order from the table. Pass ownership
+is assigned only after the unmarked union.
+
+\section{Exhausting the prism choices}
+
+For a wall of width $w$ and height $h$ let $g$ be the common decrease.
+There are five outcomes. The wall stays flat, both dimensions remain
+positive after a cut, the width alone vanishes, the height alone
+vanishes, or both vanish. The routine \file{profiles} assigns the
+outcomes to every eligible wall and excludes adjacent positive cuts.
+For the ordinary profiles it takes $h=10$ and the witness pairs
+\[
+ (w,g)=(10,0),\ (10,1),\ (9,9),\ (11,10),\ (10,10)
+\]
+in the stated order. No assumption on the original lengths enters
+this list.
+
+For $P$ and $K$ all decisions use only the weak order of $s,u,h,H$.
+Represent positive ranks by $2,4,6,8$ and keep zero separate. On each
+remaining rectangle use no cut, decrease $1$ for a partial cut, or
+decrease by its smaller dimension for a terminal cut. Every original
+choice has one of these incidence patterns. The program retains one
+witness per pattern, including extensions with $H=0$.
+
+\smallskip
+\noindent\textbf{Coordinates.}
+A roof of eave width $s$ and ridge width $u$ has altitude
+$(s-u)\sqrt3/2$. Attaching such roofs to a rectangle or an equiangular
+pentagon adds $60^\circ$ at each eave endpoint, producing labels
+$12$ and $30$, respectively. For ordinary profiles take eaves of
+width $12$. In a pentagon with a single roof the two $55$ sites
+are adjacent, so only one needs a prescribed active width $S$.
+Give both width $S$ and use cyclic side lengths
+\[
+  (s,b,S,S,b),\qquad
+  b=\frac{2S\cos(\pi/5)-s}{2\cos(2\pi/5)}.
+\]
+The vector sum vanishes by symmetry and the displayed value of $b$.
+The other underlying polygons may be taken regular.
+
+A cap translates its inset rectangle outward by $g/\sqrt2$ with
+tangential insets $g/2$ on each side. Thus each joining edge has
+length $g$, with projection $g/2$ onto either incident side. For the
+special floor extension the outward translation is
+$(h-H)\sqrt3/2$, with insets $(h-H)/2$ at the two ends of the height.
+The routine \file{prism} identifies coincident terminal corners and
+merges the coplanar side extensions before recording the angle words.
+
+For each new coordinate model, \file{geometry} verifies coplanarity
+and squared angle cosines in $\mathbb Q(\zeta_{120})$. Arb enclosures
+at $192$ bits certify the signs of nonright cosines, strict convexity
+in each facet, and strict support against every vertex outside it.
+This proves existence for simultaneous choices of cuts. Bare prisms
+without label $30$ use the planar dissection check below and a right
+extrusion instead.
+
+\section{Exhausting the slab choices}
+
+The routine \file{supports} tries all $2^{12}$ choices of nonzero
+positions in $x,y$. A gap of $d$ steps between consecutive active
+directions gives label $12/d$. The code tests the lower seed, the upper
+word and the shortened word $[x,y]$, admitting two opposite directions
+for a segment in the last test. A point is impossible since the lower
+word is mixed. Up to rotations and reflections preserving the two
+parities, passes 06--10 give $3,7,5,4,4$ patterns, respectively.
+
+For each pattern the routine \file{witness} finds widths $1$ or $2$
+on the prescribed nonzero positions in each six-tuple separately.
+Six directions at intervals of $\pi/3$ close precisely when
+\[
+  b_0-b_3=b_2-b_5=b_4-b_1 .
+\]
+Every surviving pattern has such a witness. Failure would abort the
+computation. In particular, the witness search never excludes a type.
+
+\smallskip
+\noindent\textbf{Spatial realization.}
+Let $v_i=(\cos(i\pi/6),\sin(i\pi/6))$. Start the upper walk at
+horizontal displacement $(1/2,\sqrt3/2-1)$ from the lower origin,
+at height $\sqrt{\sqrt3-1}$. The horizontal displacement changes by
+$(-1)^{i+1}v_i$ along panel $i$. Its squared norm stays $2-\sqrt3$
+and its projection on $v_i$ at the start of panel $i$ is $(-1)^i/2$.
+Thus the joining edges have unit length and the prescribed panel
+angles. Parallel supporting lines of the sections determine the
+panel planes, with a line meeting just a vertex on a collapsed side.
+
+When $x=0$, the upper widths are $1+y_i$. At least one $y_i$ vanishes.
+On the chosen shrinking parity the minimum occurs precisely at its
+zeros, or, if that parity is full, opposite the zeros of the other
+parity by the six-direction identity. This holds at arbitrary real
+lengths. The routine \file{slabs} doubles the witness lengths and
+uses a decrease of $1$ or the full parity minimum. These choices cover
+partial and terminal decreases for either parity.
+
+Per unit decrease the additional band rises by $\sqrt{2/3}$.
+The inward offsets are $1/\sqrt3$ on rectangular panels and
+$1/(2\sqrt3)$ on shrinking panels. Indeed, at the start of a shrinking
+edge the displacement has components $1/2,1/(2\sqrt3)$ along its
+tangent and inward normal. It is perpendicular to the preceding edge.
+The smaller inward slope exceeds the previous inward slope since
+\[
+  \frac{1-\sqrt3/2}{\sqrt{\sqrt3-1}} < \frac{1}{2\sqrt2}.
+\]
+Thus along each edge of the hexagonal seam the new supporting plane
+turns strictly inward. The upper band stays inside the six lower
+planes through these edges. The six other lower planes move outward
+above the hexagon, which contains every higher section in projection.
+Conversely the new planes contain the lower band on their inner side
+by comparison with the old planes along the same edges. This proves
+strict convexity for the incidences built directly in the code.
+
+\smallskip
+\noindent\textbf{Planar witnesses and identity.}
+The routine \file{tiles} subtracts directed boundaries of unit triangles
+and squares in $\mathbb Z[\zeta_{12}]$ from each proposed section.
+Exact cancellation proves a dissection by winding number. Off all
+edges the sum of the positively oriented tile indicators is the
+indicator of the polygon. The same check supplies the bare prism
+sections on this grid.
+
+Finally \file{maps.py} checks the sphere incidences and minimizes the
+complete labelled dart array over roots and both orientations.
+Taking the union forgets the marked face and identifies duplicate
+constructions. Assigning each array to the earliest of its whole
+face words gives the table. For example, the $38$ maps from the
+$K$ prism construction include five already belonging to $P$.
+\clearpage
+\section{A common collar proof for four seeds}
+
+\begin{lemma}\label{even}
+After exclusion of the words containing 30, suppose a facet has only
+labels 6 and 12, both present, and each 6 is followed by a positive
+even run of 12's up to the next 6. Its polyhedron is a bare prism
+on that facet or a slab of Section 3, possibly with the extra hexagonal
+band. This covers passes 06, 08, 09 and 10.
+\end{lemma}
+
+We give the proof in three steps. All finite comparisons below are
+in \file{even_arms} in \file{early.py}. Its only combinatorial input
+is the face dictionary after removing the five words containing 30.
+Arb bounds that overlap in a test of equality retain the join.
+No lengths are chosen during the exclusions.
+
+\smallskip
+\noindent\textbf{Step 1. Joining the runs.}
+Write $\alpha_i=\pi-2\pi/i$, $c_i=\cos\alpha_i$, $s_i=\sin\alpha_i$.
+A state lists the other sectors from the incoming to the outgoing
+edge of the seed. An edge fold is the cosine of the interior dihedral.
+In a three-sector link the fold between $f,a$ opposite $b$ is
+\[
+ d(f,a;b)=\frac{c_b-c_fc_a}{s_fs_a}.
+\]
+In a chain of sectors $a,f,b$ with folds $x,y$ at the two ends
+of $f$, the cosine of the remaining spherical gap is
+\[
+ \begin{split}
+ G(f,a,b;x,y)={}&c_fc_ac_b+s_f(s_ac_bx+c_as_by)\\
+ &+s_as_b\bigl(\sqrt{(1-x^2)(1-y^2)}-c_fxy\bigr).
+ \end{split}
+\]
+Indeed take the end rays of $f$ to be $(1,0,0)$ and $(c_f,s_f,0)$.
+The two outer rays have positive third coordinates by convexity.
+Their first two coordinates are $(c_a,s_ax)$ and
+$(c_fc_b+s_fs_by,s_fc_b-c_fs_by)$. Taking the dot product gives $G$.
+
+At 12 the possible states are $44,45,54$, the pairs $(3,j),(j,3)$
+for $5\le j\le11$, and $333$. The list follows from the strict
+polygon and perimeter inequalities on the link. No label above 11
+fits here. At a 6, the two end labels are at most 12 by adjacency
+in the dictionary. Any intervening label is at most 5 by defect.
+
+For a four-sector state $(a,m,b)$ at $f$ put $t=c_fc_a+s_fs_ax$.
+This is the cosine of the diagonal joining the far ends of $f,a$
+from their common ray. Strictness gives
+\[
+ t>c_m c_b-s_m s_b,\qquad
+ c_fs_m+c_bs_a>t(c_as_m+s_ac_m).
+\]
+The first follows from the triangle with sides $m,b$ and the
+diagonal. For the second the two angles at the far end of $a$ sum
+to less than $\pi$. Add their cosines by the spherical cosine law.
+At $f=12$ the state $333$ therefore requires
+\[
+ -r<x<r,\qquad r=2/\sqrt3-1.
+\]
+The endpoint equalities $d(12,3;6)=-r$ and $d(12,6;3)=r$ are
+excluded. Comparing the 17 fixed states along a $12$--$12$ edge
+gives only reversal, and none can meet a free $333$ state.
+Thus a fixed run exposes the same pair $(i,j)$, read inward
+from either end, with fold $d(12,i;j)$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.15cm,y=1cm,font=\small]
+\draw[blueink,line width=.9pt] (0,0)--(9,0);
+\foreach \p in {0,3,6,9}{
+  \fill[jade] (\p,0) circle (2.3pt);
+  \node[below=2pt,jade] at (\p,0) {$6$};}
+\foreach \p in {1,2,4,5,7,8}{
+  \fill[blueink] (\p,0) circle (1.6pt);
+  \node[below=2pt,blueink] at (\p,0) {$12$};}
+\foreach \p in {0,3,6}{
+  \draw[clay,->] (\p+.15,.18)--(\p+.87,.18);
+  \draw[clay,<-] (\p+2.13,.18)--(\p+2.85,.18);
+  \node[above=1pt] at (\p+1,.18) {$(i,j)$};
+  \node[above=1pt] at (\p+2,.18) {$(j,i)$};}
+\end{tikzpicture}
+
+\small The three runs of the mixed nonagon. The end 6's are the same vertex.
+\end{center}
+
+\clearpage
+At each 6 try the pairs and triples satisfying the link inequalities.
+Match each end to an arm by allowed consecutive face labels. For
+a pair $(a,b)$ require the folds $d(6,a;b),d(6,b;a)$, using
+$d(6,12;3)=r$ at an open endpoint. For a triple $(a,m,b)$
+require $G(6,a,b;x,y)=c_m$.
+
+If a free arm enters a triple, put it first. Adjacency and defect
+force $a=3$. If $b=4$ or $5$, then $m=3$ and the second diagonal
+inequality gives $t<-1/2$ or stronger, hence $x<-1/3$. Thus $b=3$.
+For two free arms $G>G(6,3,3;-r,-r)=1/2$, since $x+y+xy$ increases
+in each variable and the square-root term is at least $1-r^2$.
+The same strict bound holds for fixed $y=-r$. For any other fixed
+$y$ compare $c_m$ with the bounds
+\[
+ G(6,3,3;-r,y)<G(6,3,3;x,y)
+ <\frac{-1+3y+3r(1+y)}8+\frac34\sqrt{1-y^2}.
+\]
+No free join survives. Only these fixed joins remain.
+\[
+\begin{array}{c|ccccc}
+\text{arm read inward}&44&54&36&38&(3,10)\\
+\text{state at 6}&44&55&333&343&353
+\end{array}
+\]
+The first two matches use $d(12,4;4)=d(6,4;4)=0$ and
+$d(12,5;4)=d(6,5;5)$. In the last three columns $m=3,4,5$ and
+\[
+ x=d(12,3;2m)=1-4\cos(\pi/m)/\sqrt3,\qquad
+ G(6,3,3;x,x)=1-3(1-x)^2/8=c_m.
+\]
+Both incident arms agree in every column. A single column therefore
+holds around the seed, even for the eleven-gon with only one run.
+
+\smallskip
+\noindent\textbf{Step 2. The four columns other than 333.}
+A spoke is an edge leaving the seed. At its far end, any extra
+sectors must bridge the remaining gap and fit strictly below the
+unused angle budget. A zero gap must be checked separately.
+In what follows a reported integer $k$ for a gap means strictly
+between $k$ and $k+1$ degrees. For two known sectors $a,b$ and
+fold $x$ use $c_ac_b+s_as_bx$ for the gap cosine. For three use $G$.
+
+For $3m3$, $m=4,5$, let $n=2m$. Choose a $33$ side incident with a
+seed corner labelled 6. Its panel is $T$ or $Z$, flanked by a corner
+face at $m$ and a $C_n$.
+The folds at its two spokes are
+\[
+ x=d(3,n;12),\qquad
+ y=(c_6c_3+s_6s_3d(12,3;n)-c_3c_m)/(s_3s_m),
+\]
+the latter by computing one link diagonal from both sides.
+For $Z$ the gap beside $C_n$ is respectively $99$ or $93$,
+with budget $105$ or $96$. No single label fits and two sectors
+cost at least $120$. For $T$ the apex has sectors $(j,3,n)$.
+The possibilities $(m,j)=(4,4),(4,12),(5,5)$ give gaps $61,8,42$
+with budgets $75,15,48$. All fail.
+
+In the $44$ and $55$ columns any $44$ panel is a rectangle or has
+label 12 at both far ends. In the latter case a neighboring rectangle
+gives gap $104$ or $115$ at seed label 6 or 12, with budget $120$.
+A pentagon gives gap $99$ with budget $102$. Two far sectors of
+label 12 already leave only $60$ and their ends are distinct since
+the spoke fold is strict. Thus the $44$ panels are rectangles.
+In the $44$ column the rim is a translate of the seed. The mixed
+rim argument below forces the prism.
+
+\clearpage
+In the $55$ column choose the pentagon on a $6$--$12$ edge.
+Here every $55$ panel is an equiangular pentagon. At the two far
+spoke ends the bounding rays span $120$ and $150$ degrees, just
+as at the seed. The budgets are $144$ and $162$. Two extra sectors
+would have to exceed the respective gap strictly, which is impossible.
+Thus exactly one sector fills each gap, with labels 6 and 12.
+The folds along the two remaining pentagon edges are both
+$x=d(5,6;5)=d(5,12;4)$.
+
+At the pentagon apex the adjoining labels are neighbors of 6 and
+12 respectively. Up to order, after the perimeter test,
+$G(5,a,b;x,x)$ gives the following gaps.
+\[
+\begin{array}{c|rrrrrrr}
+(a,b)&33&34&36&(3,12)&46&66&(4,12)\\ \hline
+\text{gap}&87&65&48&42&19&13&31\\
+\text{budget}&132&102&72&42&42&12&12
+\end{array}
+\]
+All gaps are positive. Only $33$ can continue, by two more sectors
+of label 3. Write $u,v$ for the pentagon rays and $w,z$ for their
+respective neighbors. With $U=u\cdot z$ and $g=w\cdot z$,
+substitution gives
+\[
+ U=(1-\sqrt5)/2,\qquad g=(5\sqrt5-11)/4.
+\]
+The diagonal $wz$ splits the angle at $w$. By the spherical cosine
+law the sum of the two cosines has positive denominator
+$s_3\sqrt{1-g^2}$ and numerator $U+1/2-g=(15-7\sqrt5)/4<0$.
+Their angles thus sum to more than $\pi$, contradicting convexity.
+
+\smallskip
+\noindent\textbf{Step 3. The 333 column.}
+The $33$ panels are $T$ or $Z$. The alternating positions are $66$
+panels or corner faces meeting a single 6. All spokes have fold
+$d(3,6;12)$, using the same diagonal formula with $m=3$.
+The next labels of the flanking faces belong to $\{3,6,12\}$.
+For $T$ the pairs $36,(3,12),66,(6,12)$ give gaps $97,82,42,22$
+with budgets $120,90,60,30$. Two labels 12 violate positive defect.
+For $Z$ the flank labels $6,12$ give gaps $111,85$ with budgets
+$120,90$. Thus every flank must show 3. The dictionary now forces
+a growing $Z$ on each $66$ side and $T$ at each corner-only position.
+
+All spokes have equal length, since consecutive ones are legs of
+the same triangle or isosceles trapezoid. Normalize this length to
+one. The trivalent links at the 12's agree up to reversal, so the
+corresponding outer ends have equal height. Each remaining spoke
+belongs to a shrinking panel whose other spoke starts at a 12.
+Its end has the same height by parallelism or coincidence.
+The two shrinking panels at a 6 have the same basal fold.
+Their spokes have equal heights and symmetric horizontal projections.
+Thus the intervening triangle bisects the $60$ degree turn in the
+section directions. Each intermediate section has twelve sides.
+Each even width decreases by one and each
+odd width increases by one. The intermediate widths are positive.
+At the upper plane only zero widths can identify consecutive vertices.
+The ordered directions form a convex polygon, ruling out further
+identifications. The wall half-spaces cut the rim plane down to
+that polygon. Conversely convexity supplies its entire convex hull.
+Hence the polygon is the full section, as in the prism case.
+
+\begin{center}
+\begin{tikzpicture}[x=0.88cm,y=0.88cm,font=\small]
+\foreach \h/\pos/\name in {0/0/{Seed $N$},0.5/5/{Half height},1/10/{Hexagonal rim}}{
+ \begin{scope}[shift={(\pos,0)}]
+ \coordinate (p0) at ({\h/2},{\h*(sqrt(3)/2-1)});
+ \foreach \i in {0,...,11}{
+  \pgfmathtruncatemacro{\nxt}{\i+1}
+  \pgfmathsetmacro{\w}{mod(\i,2)==0 ? 1-\h : (mod(\i,4)==1 ? \h : 1+\h)}
+  \coordinate (p\nxt) at ([shift={({30*\i}:\w)}]p\i);
+ }
+ \fill[blueink!6] (p0)--(p1)--(p2)--(p3)--(p4)--(p5)--(p6)--(p7)--(p8)--(p9)--(p10)--(p11)--cycle;
+ \foreach \i in {0,2,4,6,8,10}{
+  \pgfmathtruncatemacro{\ii}{\i+1}
+  \pgfmathtruncatemacro{\iii}{\i+2}
+  \draw[clay,line width=1.4pt] (p\i)--(p\ii);
+  \draw[jade,line width=1.4pt] (p\ii)--(p\iii);}
+ \node at (.21,-.53) {\name};
+ \end{scope}}
+\end{tikzpicture}
+
+\small Parallel sections at the same scale. All six
+\textcolor{clay}{even sides} shrink. Three of the
+\textcolor{jade}{odd sides} grow from vertices.
+\end{center}
+
+\clearpage
+\section{The upper rim and the first collapse}
+
+\noindent\textbf{Closing the rim.}
+At each rim vertex the sectors already present total $180$ degrees,
+also in the rectangular prism case. If one more sector joins the
+two rim edges, its plane supports the entire rim and it is the cap.
+Otherwise exactly two upper sectors are possible. Their sum is
+strictly between the planar angle and $180$ degrees. This gives
+$35,53$ at a 12, and $34,43,35,53$ at a 6. Apply $d$ to the upper
+portion with the horizontal section as base. No fold value at 12
+equals one at 6. Thus a mixed rim caps immediately. On a constant
+rim all the outgoing values are distinct, so states reverse and
+the panels alternate $33$ and $mm$ for one fixed $m=4$ or $5$.
+
+At a dodecagonal rim $m=5$. Use $d(3,5;12)$ at the spokes. The
+flank label is 5. For $T$ the gap is $67$ with budget $84$.
+For $Z$ it is $123$ with budget $132$, too large for two $60$'s
+and strictly between the labels 6 and 7. This rim also caps.
+
+At a hexagonal rim all edges belong to growing panels. From the
+spoke projections in Section 3, also valid when their lower width
+is zero, the fold with the section below is $-r$. Strict convexity
+requires the upper fold cosine to exceed $r$, excluding $d(6,3;5)$.
+Thus $m=4$. A flank label 12 gives gap $46$ with a rectangular
+flank opposite at a $T$ apex, or $79$ beside $Z$, with budgets
+$60,90$. Two 12's at the apex violate defect. Consequently only
+rectangles alternate with shrinking $T,Z$ panels. Equal spoke lengths
+give the additional band of Section 3. An ordinary top corner already
+uses $210$ degrees and has planar angle $120$. A collapsed corner
+uses $240$ and has angle $60$. Neither allows two more sectors
+strictly above that angle within budget. Hence the band terminates.
+
+\smallskip
+\noindent\textbf{Shortening for all five slab seeds.}
+Translate each active supporting line inward at speed $\sqrt3/2$
+in even directions and $1$ in odd directions. At each end of an
+even side its length decreases at rate $1/2$. Odd lengths stay
+constant. These statements follow by intersecting adjacent moving
+lines, whose outward normals are $30$ or $60$ degrees apart.
+We show that the polygon stays parquet through the first collapse.
+
+In a finite dissection a $150$ degree corner must split as $60+90$.
+An unsplit equiangular dodecagon must continue around the boundary
+since its next corner cannot leave just $30$ degrees on a straight
+side. It would eventually meet a $120$ degree corner, an impossibility.
+At a $120$ degree corner all sectors belong to triangular grids.
+At a change of cells on a straight side the sectors are $90+90$,
+$60+120$ or $60+60+60$. Thus the grid persists on each even side,
+rectangles on each odd side, switching at every $150$ degree corner.
+A triangular-grid cell here has angles $60,120$ degrees and admits
+a dissection by trimming sufficiently small equilateral tips.
+
+Maintain the invariant that each positive-area intersection with
+an original tile is unchanged, rectangular or on its triangular grid.
+A cut follows a grid direction or a rectangle side. At a
+$150$ degree corner the moving vertex follows the dividing ray, so
+each cut is redundant on the other cell. At a $120$ degree corner
+both cuts use the same grid. Finiteness makes this valid for a small
+further displacement. Continue with the intersections of the original
+cells with the moving polygon. These are nested, with finitely many
+edge directions. At a limit each positive-area cell is still unchanged,
+rectangular or on its grid, since vanishing edges only remove directions.
+The remaining cells cover the limit since finitely many zero-area
+remnants cannot fill an open hole. Thus the property is closed and
+extends to the right
+before collapse. At collapse the same limit argument applies if area
+remains. Only in pass 07 can the fixed positive odd widths lie on
+one line. They are opposite. Degeneration requires all six even widths
+to vanish together, leaving equal opposite widths by closure and hence
+a segment, never a point.
+This proves the shortening assertion and completes Lemma~\ref{even}.
+
+\smallskip
+\noindent\textbf{Example.}
+For $N=(6,12,12)^3$ the four support patterns give a hexagonal rim
+(five closures), a mixed octagon, a symmetric decagon and a dodecagon
+(one apiece). The octagon and decagon belong to earlier passes.
+With its bare prism, $N$ therefore contributes $5+1+1=7$ types.
+\clearpage
+\section{The local test for the remaining collars}\label{local}
+
+The useful unit of computation is a \emph{piece of the link at the
+far end of a spoke}. The far end can lie on an already exposed edge
+or vertex. We leave everything outside the piece free. This gives a
+necessary test even when the rim will have identifications.
+
+The routines in \file{collars.py} use the following rules. Angles
+are measured in units of $\pi$ for all perimeter tests. Use the
+dictionary of mixed words still permitted and the constant words
+through $C_{60}$. Retain both orientations.
+\begin{enumerate}
+\item At a corner $f$ list all states passing the strict polygon and
+perimeter inequalities. Match labels along each shared edge in an
+actual face word and equate the fold cosines. A trivalent link is
+fixed by $d$. For a quadrivalent link with one fold given use the
+diagonal inequalities of Lemma~\ref{even} or solve for the other
+fold. In the coordinates of that lemma put
+\[
+ t=c_fc_a+s_fs_ax,\quad l=(c_a-c_ft)/s_f,\quad
+ h=s_a\sqrt{1-x^2},\quad p=(c_m-c_bt)/s_b.
+\]
+The outgoing pair $(y,Y)$ satisfies $ly+hY=p$, $y^2+Y^2=1$,
+$lY-hy>0$ by strict convexity. Thus
+$y=(lp-h\sqrt{l^2+h^2-p^2})/(l^2+h^2)$.
+At a five-sector link with both basal folds given there is only
+one more ray to insert between the two outer rays.
+\item Mark the spokes between successive sectors in a state.
+Compute their folds by applying the cosine rule to successive
+triples of rays. A panel with word $(a,b,\ldots)$ read along
+the marked edge contributes its remaining arc in reverse order.
+A face touching just the corner contributes its word less that
+corner, in boundary order. A triangular edge panel has one far
+vertex, so concatenate the two chains there.
+\item Lay out each chain on the sphere using the known folds. A
+perimeter of $2\pi$ or more is impossible. Below $\pi$ we may
+leave the chain unrestricted. Otherwise at most two sectors fit.
+For one compare the gap with each admissible $\alpha_j$. For two
+try all pairs $a,b\in\{3,4,5\}$ within the remaining budget.
+If $u,v$ are the first and last rays, the new unit ray $w$ satisfies
+\[
+ w\cdot u=c_a,\quad w\cdot v=c_b,\quad w\cdot(u\times v)>0
+\]
+in the orientation with positive consecutive determinants. Solve
+the two linear equations and the unit norm. Check the supporting
+side of every consecutive pair against all other rays. This is
+also the insertion rule in the first step, reversing the sign
+when the orientation reverses. When needed, retain the two
+exposed labels and folds. Along an exposed edge, test agreement
+of folds and adjacency of the labels. A weaker version uses only
+the triangle inequality for a pair of sectors.
+\end{enumerate}
+
+Algebraic endpoints can be compared exactly. For varying folds
+we cover by closed boxes, evaluating with outward rounding in Arb.
+A comparison that fails to separate possibilities leaves them
+in the search. In particular, a possibly closed chain can be
+left unrestricted. We may bisect a box and test both halves.
+A depth limit can leave a candidate alive or abort a check. It
+can never be a reason to reject a candidate. Thus the only
+numerical evidence used for exclusion is a strict bound valid
+on a whole box.
+
+\begin{lemma}[An isolated low corner]\label{single}
+In each of the pieces
+\[
+ (30,3,30),\qquad(30,5,30),\qquad(12,3,12),\qquad(12,4,12)
+\]
+all three states are $44$. For the last two pieces we exclude
+the mixed words containing $30$.
+\end{lemma}
+\begin{proof}
+Write the piece as $(h,f,h)$. Read both end states starting at
+the shared edges with $f$. Their only variable state is $333$.
+By the diagonal inequalities its fold satisfies
+$|x|<(1+c_h)/(\sqrt3 s_h)<5/32$. All fixed folds there satisfy
+$|x|<\cos18^\circ$ by direct substitution.
+
+The end sectors at $f$ have labels at most $h$ by adjacency.
+For degree five every sector other than $f$ has label at most
+$5$ by defect. In degree four a middle label at least $12$ would
+require $f=a=b=3$. Both bounding unit rays then have vertical
+component greater than $s_3\sin18^\circ>\sin15^\circ$, so
+their separation is below $150^\circ$. Thus limiting the states
+at $f$ to labels through $h$ loses nothing.
+
+The routine \file{singles} tries each pair of end states up to
+interchange and every oriented middle state. It tests the chain
+from an arbitrary neighboring label of the first outside face,
+across both shared panels and all corner faces, to an arbitrary
+neighboring label at the other end. The same panel supplies both
+ends of its arc. With the two possible variables initialized to
+$[-5/32,5/32]$, the only triple left in each case is $(44,44,44)$.
+\end{proof}
+
+An upright state $44$ propagates along consecutive high labels.
+Indeed the next panel sector is $4$ or $12$, and only $44$ at
+the next high corner agrees on the fold zero.
+
+\subsection{The two longer gaps at a corner of label 30}
+
+For this subsection write $c_i=\cos\alpha_i$, $s_i=\sin\alpha_i$, where
+$\alpha_i=\pi-2\pi/i$. A state at a corner of the marked face lists the
+other sectors there, in order from the incoming edge to the outgoing
+edge. Put
+\[
+ U=44,\qquad V=433,\qquad Q=333,\qquad L=3333.
+\]
+A bar reverses a state. In particular $U$ means two upright panels.
+The folds used below are cosines of the interior dihedrals. A state
+$ab$ at $f$ gives the incoming value
+\[
+ D(f,a,b)=\frac{c_b-c_fc_a}{s_fs_a}.
+\]
+
+\begin{lemma}
+At every $30$ on a mixed face the state is $U$. The possible intervening
+states satisfy the following list, where the order follows the face.
+\[
+\begin{array}{c|l}
+ \text{gap between consecutive }30\text{s}&\text{states in the gap}\\ \hline
+ 3,\ 5 & U\\
+ 66 & UU,\ V\bar V\\
+ 555 & UUU,\ V\bar VU,\ UV\bar V,\ VL\bar V
+\end{array}
+\]
+An empty gap requires no intervening state. The last entry $VL\bar V$
+will be excluded separately.
+\end{lemma}
+
+\begin{proof}
+All the finite tests in this proof are implemented in
+\texttt{arms30}, apart from the singleton test already given.
+We allow the full dictionary, including constant words through label
+$60$. Write $N(i)$ for the labels adjacent to $i$ in a face word,
+allowing either orientation. For example
+\[
+ N(3)=\{3,6,12,30\},\quad N(4)=\{4,12\},\quad N(5)=\{5,30\}.
+\]
+For successive states the last sector of the first and the first
+sector of the second must be adjacent in a face word.
+
+\smallskip
+\noindent\emph{Projection onto a common edge.}
+The strict polygon inequality and positive defect at $30$ leave
+$U,36,63,37,73,Q$. Put $R=D(30,6,3)=\tan(\pi/30)/\sqrt3$.
+The incoming folds of $36$ and $63$ are $-R$ and $R$,
+and the open projection interval for $Q$ is $(-R,R)$.
+Consider a neighboring $f=5$ or $6$, read from the common edge.
+The following table retains a state if its initial sector can be
+adjacent to the indicated sector at $30$ and its fold projection
+can intersect the indicated set. For degree five we retain every
+state passing the angle inequalities.
+\[
+\begin{array}{cc|ll}
+ \text{sector at }30 & \text{fold set}&f=5&f=6\\ \hline
+ 4&\{0\}& U,V & U,V\\
+ 7&\{D(30,7,3)\}&\varnothing&\varnothing\\
+ 3,6\ (36,63,Q)&[-R,R]&
+ Q,343,353,633,L&Q,343,353,(30,3)
+\end{array}
+\]
+The table uses exact comparisons at open endpoints. In particular
+$(30,3)$ at $6$ requires $D(6,30,3)=R$.
+After $U$ at $30$, the outgoing folds at the next $f$ are
+$0$ for $U$ and $-\sqrt{2/3}$ for $V$.
+
+\smallskip
+\noindent\emph{Joining the ends.}
+Start a $66$ gap with $U$ at the preceding $30$. Try both first
+states from the first row and every state at the following $30$.
+The link test at the second $6$ leaves, in order at $6,6,30$,
+\[
+ (U,U,U),\qquad(V,\bar V,U),\qquad(V,343,Q).
+\]
+In the last case the last panel, based on $6$--$30$, has endpoint
+labels $33$. Thus it is $T=333$ or $Z=3366$. The two spoke folds
+are determined by transfer from $V$ through $343$ and $Q$.
+For $Z$ the outer link on the $6$ side already fails for the pair
+$(i,6)$, $i\in N(4)$. For $T$ the outer link fails for every
+$(i,3,j)$, $i\in N(4)$, $j\in N(3)$. Hence an upright $30$ propagates
+across a $66$ gap. For a $555$ gap with both ends upright, try $U,V$
+at each end, read inwards. The link test at the middle $5$ gives
+exactly the last row of the lemma.
+
+The singleton test at $3$ or $5$ forces all three states to be $U$.
+Inspecting the five words, this and propagation across $66$ suffice
+except for $(6,6,30,5,5,5,30)$ when neither $30$ is upright.
+
+\smallskip
+\noindent\emph{The common test at both ends of the remaining gap.}
+Read $5,30,6$ at either end. The second row of the projection table
+excludes $37$ and $73$, since the sector $7$ would have to face a
+$5$ or a $6$. We claim that the end $5$, read from the $30$,
+cannot have state $3j3$ with $j=4,5$.
+
+For this check attach panels along the two edges from the $30$.
+For a panel with word $(a,b,\ldots)$ written from the $30$, test
+the far end of each spoke, allowing the neighboring label of each
+flanking face. For a triangle the two ends coincide, so test the
+chain of three sectors together. For a longer panel test the two
+pairs separately. At a common spoke the two panels must supply
+one another's flanking labels. The following are the details.
+\begin{itemize}
+\item For $36$ at $30$, the $5$ side alone fails this test for both
+$T$ and $Z$.
+\item For $63$, the $6$ side has incoming fold $-R$, so its state
+is $3m3$, $m=3,4,5$. Try every panel beginning in $63$ on the
+$5$ side and $T,Z$ on the $6$ side. No pair passes.
+\item For $Q$, use the same $3m3$ choices since the incoming fold
+at $6$ is strictly less than $R$. The two panels each belong to
+$\{T,Z\}$. Let $C$ be the face occupying the middle sector of $Q$.
+The test on the $5$ side requires $T$ and the outer chain $(3,3,j)$,
+the first sector supplied by $C$. Its gap exceeds $120^\circ$, while
+the budget is at most $150^\circ$. Thus one face must fill the gap.
+For every possible label $n$ we verify $N(n)=\{n\}$.
+On the $6$ side the label supplied by $C$ must again be $3$.
+Hence $C$ contains three consecutive $3$'s, forcing $C=T$.
+Across the third edge of $C$ the same face of label $n$ therefore
+reaches the $6$ side. There the known chain is $(3,3,b)$ or $(3,6)$.
+It uses at least $180^\circ$, so with $\alpha_n>120^\circ$
+there is no room for a further sector. The required equality of
+this second gap with $\alpha_n$ fails throughout $[-R,R]$.
+\end{itemize}
+This proves the claim. Each surviving end state $Q,633,L$ now
+presents a $3$ towards the middle $5$. The possible interior
+dihedrals along that edge lie in
+\[
+ J=[106^\circ,111^\circ]\quad\text{for }Q,\qquad
+ K=[177^\circ,180^\circ]\quad\text{for }633,L.
+\]
+For $Q$ and $633$ use quadrivalent transfer. For $L$ the link test
+excludes the whole rectangle
+$[86^\circ,94^\circ]\times[0^\circ,177^\circ]$, whose first interval
+contains all incoming dihedrals. Finally the middle $5$ admits no
+state with both end sectors in $N(3)$ in any of the four boxes
+$J\times J,J\times K,K\times J,K\times K$.
+
+All continuously varying tests use outward enclosures. The routine
+bisects any box on which it has not proved the required exclusion
+or implication. A depth limit aborts the proof if a box is unresolved.
+\end{proof}
+
+\subsection{Two adjacent tilts cannot coexist}
+For clarity call the two panels over the $55$ edges the left and
+right panels. At the middle $5$ let $x,y,z$ denote the three spoke
+folds in order, computed by inserting the ray between the two
+outer rays of $L$. Both basal folds are $-\sqrt{2/3}$. Write
+$u$ for the fold on the other spoke of either side panel.
+
+The routine \file{double_tilt} tests the following short chains.
+At either outer spoke ($x$ or $z$), the two next labels in
+$N(3)$ must both be $3$. Hence both side panels are triangles.
+At each apex the known chain is $(i,3,3)$, with folds $(u,x)$
+or $(u,z)$. Only $i=3$ is possible. In every filling of this
+chain the extra label next to the inner face is $3$. Retain the
+fold there, denoted $t$ on the left and $t'$ on the right.
+
+Each of the two inner faces is $T$ or $Z$, since it already has
+$33$. At the end of the middle spoke their labels cannot both
+be $6$, by the pair test with fold $y$. Choose a triangular one.
+At its third vertex the chain $(i,3,j)$ has folds $(t,y)$ or
+$(t',y)$, where $i\in N(3)$ and $j=3,6$. Only $(i,j)=(3,3)$
+is possible, so both inner faces are triangles. The two new
+neighbors cannot coincide, since closure by a single $3$ would
+require $y=d(3,3;3)>0$ whereas $y<0$. Finally no chain
+$(3,3,3,3)$ with folds $(t,y,t')$ passes. This excludes $VL\bar V$.
+
+\section{The mixed octagon}
+
+Take the seed $(6,6,12,12)^2$. Read the two states at each mixed edge
+\emph{away} from that edge. Write $x$ for its fold and $y$ for
+the fold on the adjoining $6$--$6$ edge. The $12$--$12$ pair is
+an arm as in Lemma~\ref{even}. In a free arm, both states are $333$
+and the two exposed folds are equal. Indeed the strictly convex
+four-sector link is determined by one fold, and the state is symmetric.
+
+\smallskip
+\noindent\textbf{Local test.}
+Apply Section~\ref{local}. For a $33$ panel with flank labels $i,j$
+test $(i,3,j)$ for $T$, or join $(i,6)$ to $(6,j)$ across the
+opposite edge for $Z$.
+
+The checks in \file{mixed_octagon} use outward intervals. A zero
+gap or undecided comparison is retained. With one variable the test
+bisects a closed interval until every subinterval has a certified
+obstruction. Failure to finish aborts the test.
+
+\smallskip
+\noindent\textbf{Fixed arms.}
+For each of the $17$ fixed arm states $(i,j)$ set $x=d(12,i;j)$.
+Try all pairs and triples at the $6$ satisfying the link inequalities
+and adjacency to $i$. Use $d$ or solve for the unique convex
+four-sector link. For $(i,j)=63$ and state $343$ the second
+diagonal inequality of Lemma~\ref{even} is an equality at $x=r$.
+Apply the local test whenever the mixed panel has labels $33$.
+There is one further test for arm $63$. Its $12$--$12$ panel has
+labels $33$ and both spoke folds are $d(3,6;12)$, so both flanks
+must show $3$ by Step 3 of Lemma~\ref{even}. The mixed panel
+cannot have consecutive labels $(12,6,3)$. The remaining possibility
+has $(3,6,3)$ and hence is the alternating quadrangle. Its other
+end would require a chain $(6,k)$, $k\in\{3,6,12\}$, which fails.
+
+The surviving rows and separating bounds are
+\[
+\begin{array}{c|ccccc}
+(i,j)&36&44&44&54&54\\
+\text{state at }6&333&44&433&55&533\\
+y&-r&0&(-.82,-.81)&(-.57,-.56)&(-.95,-.94).
+\end{array}
+\]
+Thus two fixed arms meeting across a $6$--$6$ edge use the same row.
+
+\smallskip
+\noindent\textbf{Free arms.}
+Here $-r<x<r$. At the $6$ only the pair $35$ and the triples $3m3$
+with $m=3,4,5$ are possible, by the trivalent folds and the two
+diagonal inequalities of Lemma~\ref{even}. The mixed panel has labels
+$33$. At the $12$ its corner-only neighbor has label $3$ with
+neighboring pair in
+\[
+ \{33,36,63,66,(12,12)\}.
+\]
+Test the mixed and $12$--$12$ panels. If the neighboring pair is $33$,
+the corner face is $T$, so also join across its exposed edge.
+With $x\in[-5/32,5/32]$ this excludes $35,343,353$ in $7,29,34$
+terminal intervals respectively.
+
+For $333$ at the $6$, the diagonal inequalities give
+$-1/3<y<1/3$. In fact $y<-r$. On $[-r,r]\times[-r,1/3]$ the function
+$G(6,3,3;x,y)$ is strictly concave in either variable separately.
+Its four corner values are at least $1/2$, with equality only at
+$(-r,-r)$. Hence it cannot equal $c_3$ there for $|x|<r$.
+No fixed row can meet this $y$. The opposite $6$ therefore has
+the same state and, by symmetry, the same mixed fold. Repeat the
+panel test also on the $6$--$6$ side, exactly as on the $12$--$12$
+side. This excludes $333$ in $657$ terminal intervals.
+
+\smallskip
+\noindent\textbf{The pentagon obstruction.}
+The $44$ panels on the $12$--$12$ edges are rectangles by Step 2
+of Lemma~\ref{even}. The row $54,55$ is excluded by the pentagon
+apex argument there. In the row $54,533$ take a pentagon on a mixed
+edge. Denote the far spoke ends over $6,12$ by $X,Y$ respectively,
+and the apex by $V$. As before $Y$ requires a single sector $12$,
+fixing the fold on $YV$ at $d(5,12;4)$. Let $u,v$ be the spoke folds
+at the $6$ on the pentagon and $6$--$6$ sides respectively.
+
+At $X$ the chains $(5,6)$ and $(5,12)$ fail with fold $u$.
+Thus the corner-only face has a second $3$ and is $T$ or $Z$.
+The gap of $(3,5)$ fits no single label. If $h$ is the label
+adjoining $XV$ at $X$, then $\alpha_h+60^\circ<192^\circ$, so $h\le7$.
+For the unknown fold $z$ on $XV$ test
+\[
+  (3,5,h)\ \text{at }X\text{ with }(u,z),\qquad
+  (a,5,b)\ \text{at }V\text{ with }(z,d(5,12;4)),
+\]
+where $a,b$ neighbor $h,12$ respectively. Retain the label $i$ and
+fold $t$ adjoining the corner face at $X$. Let $p$ neighbor $i$.
+
+If either corner face at the $6$--$6$ edge is $T$, choose that end
+for $X$. At its third vertex test $(p,3,6)$ with $(t,v)$ for a
+central $Z$, or $(p,3,3,q)$ with $(t,v,v)$ for a central $T$,
+where $q=3,6$. The two outer faces cannot coincide here.
+Closing just three sectors would either give zero strictness
+for $(3,3,6)$ or require $v=1/3$ instead of $v<0$.
+If both corner faces are $Z$, a central $T$
+would require $(6,3,6)$ with $(v,v)$, which fails. A central $Z$
+requires $(6,6)$ with fold $v$, forcing a single sector $5$.
+At the remaining vertex of the corner $Z$ test $(p,6,5)$ with
+$(t,d(6,5;6))$. Bisection of $-1\le z\le1$ excludes all these
+possibilities in $38$ terminal intervals.
+
+\smallskip
+\noindent\textbf{The surviving rows.}
+The row $36,333$ has fold $-r$ on each shrinking panel, including
+those on the $6$--$6$ edges. All spokes have fold $d(3,6;12)$,
+so Step 3 of Lemma~\ref{even} again forces every flank to show $3$.
+The $66$ panels are growing $Z$'s and the corner-only faces are $T$'s.
+All spokes have equal length. Every spoke meets a shrinking edge
+at angle $60^\circ$ in a panel with the same basal fold, so their
+ends have equal height even when neither end of that edge is a $12$.
+The parallel sections, upper rim and shortening argument of
+Lemma~\ref{even} now apply, including degeneration to a segment.
+
+In the other rows every arm is $44$. The two ends of each $6$--$6$
+edge agree on $44$ or $433$, independently for the two edges.
+
+\section{One prism argument for the surviving collars}\label{prism}
+
+Take the seed in $z=0$ with the body above it. An upright corner
+has two right angles and a vertical spoke. A raised edge has
+states $433,334$ at its two ends, read along the boundary.
+By the preceding analysis, outside the slab alternative, the
+first ten seeds have only upright corners and disjoint raised
+edges of kind $55$ or $66$.
+
+For the right octagon, $G,S,W$ apply Lemma~\ref{single} and
+propagate along the runs of $12$'s. This makes every $12$ upright.
+At a neighboring $6$ the sector of the upright wall is $4$ or
+$12$. The latter leaves a gap $\arccos(\sqrt3/4)$ and budget
+$90^\circ$, impossible. The former leaves gap $90^\circ$ and
+budget $150^\circ$, giving $4$ or $33$. At the single $6$ of $G$
+both incoming folds are zero, so only $44$ works. At the paired
+$6$'s in $W$ the folds agree only when the edge is upright at
+both ends or raised at both. These arguments allow the houses
+$P,K$ in the dictionary.
+
+\begin{lemma}[Rectangular ends]\label{cap}
+Suppose a rectangle is a full section transverse to the outward
+direction. Suppose at each corner the two sides of the section
+bound two new sectors of label $3$ beyond it. Then the added
+part is precisely one cap of Section 1.
+\end{lemma}
+
+\begin{proof}
+In coordinates along the two inward sides of the rectangle and
+outward from its plane the common unit ray must be
+$(1/2,1/2,1/\sqrt2)$. Each panel begins in $33$, hence is $T$
+or $Z$. The two lateral edges have the same length in either
+case. Thus all four joining edges have a common length $g$, at
+most the smaller initial dimension. The next section is at
+distance $g/\sqrt2$ and both dimensions have decreased by $g$.
+At every intermediate level the four supporting planes give the
+rectangle as an upper bound by inclusion and its vertices give
+the reverse inclusion by convexity. At collapse the opposite
+planes forbid going farther. Otherwise the end has two sectors
+of $120^\circ$ at each corner, leaving room for exactly one
+sector across the right angle. Its plane is supporting.
+\end{proof}
+
+\subsection{Where the upper support comes from}
+First consider the seeds other than $P,K$. Every unraised wall
+starts with $44$. It is a rectangle or has two far labels $12$.
+At a shared vertical its neighbor is another upright wall.
+Two far $12$'s leave only $60^\circ$ and a nonzero gap. With
+one $12$ and one $4$ the gap is $\arccos(c_f/2)$ at a vertical
+above label $f$, with budget $120^\circ$. For
+$f=3,5,6,12,30$ it lies respectively in
+\[
+ (60,90),\quad (90,108),\quad (90,108),\quad
+ (108,120),\quad (108,120)
+\]
+in degrees. Every such wall has at least one shared vertical
+of this kind. In particular, both walls at an isolated $4$
+reach a $12$ at their other ends. The gap at the $4$ itself
+would give no exclusion.
+It follows that all are rectangles.
+
+Cut the boundary at the raised edges. Each chain of rectangles
+has one height and contains a $30$ or $12$ between consecutive
+rectangles. Above a $30$ the gap is $168^\circ$ with budget
+$180^\circ$. Two sectors would have to exceed the gap strictly,
+which is impossible. Hence the two horizontal edges lie on a
+supporting plane. Above a $12$ a split into $35$ or $53$ still
+needs to be excluded. Take such a $12$ at the end of a run of
+$12$'s. If the next corner has two rectangles and label $3,4$
+or $6$, the upper folds cannot agree, by the same comparison
+as in Section 5. The routine \file{houses} includes all three
+labels.
+
+\smallskip
+\noindent\textbf{The last comparison, also used for $K$.}
+It remains to test a $12$ next to a raised $66$ edge. Here it
+suffices that the wall between them is a rectangle and the
+other wall at the top of the $12$ shows a right angle on a
+horizontal edge. Use coordinates inward along the raised edge,
+outward perpendicular to it, and up. The ray between the two
+$3$'s at the $6$ is
+$(1/2,1/\sqrt2,1/2)$. The other sign enters the cone spanned
+by the two seed edges and the vertical. The face between this
+ray and the vertical has upper label $j=3,6$ or $12$.
+Its gap with the rectangle has cosine
+$-(1/(2\sqrt3)+1/\sqrt2)s_j$. For $6,12$ the gaps in degrees
+are in $(149,150),(119,120)$ with budgets $150,120$.
+Neither can close. Thus $j=3$.
+
+At the $12$ suppose the split is $(a,b)$, read from the rectangle.
+Then $c=d(12,a;b)$ lies in $(.286,.287)$ or $(.488,.489)$.
+The separating ray projects inside the planar angle since both
+cosines are positive. It must point up, since otherwise it
+enters the cone with the downward vertical.
+Seen from the top of the $6$, put
+\[
+ e=(-1/2,-\sqrt3/2,0),\quad n=(\sqrt3/2,-1/2,0),\quad
+ v=(1/2,1/\sqrt2,-1/2).
+\]
+These are the direction to the $12$, its inward horizontal
+normal and the descending ray. The upper face along $e$ gives
+a ray $w=c_j e+s_j(cn+\sqrt{1-c^2}\,(0,0,1))$.
+The dictionary allows only
+$(a,j)=(3,3)$, $(3,6)$, $(3,12)$ or $(5,5)$.
+In this order
+$\arccos(v\cdot w)$ lies respectively between the angles with
+labels $(10,11),(3,4),(0,3),(4,5)$, putting $\alpha_0=0$ here.
+No single sector fits. Two fit the budget only in the first
+case, where $60^\circ+60^\circ$ falls short.
+
+Thus each chain has horizontal support. Since the lower facet
+lies strictly below, the supporting height must be the same
+maximum $h$ on every chain.
+
+\subsection{Why the upper face must be the translate}
+All translated vertices are now present. Their convex hull is
+contained in the upper facet. At either end of a raised edge
+with label $f=5$ or $6$, the new ray at the bottom is again
+$(1/2,1/\sqrt2,1/2)$ in the same local coordinates. The intervening
+face at the vertical starts with $3$, so its upper sector is $3$
+since the other permitted angles with the downward vertical
+exceed $90^\circ$ and would go above the supporting plane. Thus
+the descending ray is
+$v$ as above.
+If the upper facet extended farther at this corner, its edge
+would point along $(\cos\delta,\sin\delta,0)$ with
+$0<\delta<\pi-\alpha_f\le\pi/2$. But
+\[
+ \tfrac12\cos\delta+\tfrac1{\sqrt2}\sin\delta>\tfrac12.
+\]
+The gap to $v$ is then positive and less than $60^\circ$.
+The known angles already use at least
+$90^\circ+60^\circ+\alpha_f\ge240^\circ$, so at most one sector
+could fit. This is impossible. With $\delta=0$ the gap is exactly
+$60^\circ$. The parallel upper and lower edges and the two
+verticals therefore give the rectangle of Lemma~\ref{cap}.
+The section is full since the two end planes and the two
+neighboring upright supports bound it, and its corners are
+present. This also proves the assertion for a direct cap at
+$f=4$ once both horizontal edges are known.
+
+Consequently the original prism lies in the body. Every point
+outside the prism must be beyond a raised wall, since all other
+walls are supporting. The preceding section argument and
+Lemma~\ref{cap} determine the part beyond each such wall.
+No point can be beyond two such walls. Join it to a point
+in the relative interior of the first cut rectangle. The segment
+would cross the plane of the second rectangle outside the prism,
+contrary to the fullness of that section. This proves the prism
+reduction for all the non-house seeds.
+
+\section{The two houses}
+\label{sec:houses}
+
+\begin{lemma}[Two upright eaves]\label{lem:houses}
+After excluding the other fourteen early words, let the seed be
+$P=(3,12,4,4,12)$ or $K=(6,6,12,4,4,12)$. Suppose each eave
+(the two 12's) has state $44$. Then the body is a right prism on
+this very seed with the optional transverse extension on its floor
+and optional standard caps on its end rectangles as in Section 1.
+\end{lemma}
+\begin{proof}
+\emph{Metric.}
+Raise the $44$ floor parallel to itself until either perpendicular
+side ends. At any level before then the cut edge begins at a right
+angle and hence in a rectangle. At every change of tile the next
+angle is also right by the straight angle sum. Thus rectangles run
+all the way across. Induct on the finitely many levels of original
+tile vertices. Up to the next level the cut only shortens those
+rectangles. This includes its limiting position, discarding zero-area
+pieces. Unequal heights would now leave a cut bordered by rectangles
+from its right-angle end but ending at $60^\circ$, impossible.
+Thus either house is a rectangle of width $s$ with an equilateral
+triangle or a $Z$ above it. The crown width $u$ is zero for $P$
+and strictly between zero and $s$ for $K$.
+
+\begin{center}
+\begin{tikzpicture}[x=.92cm,y=.92cm,font=\small,
+  outline/.style={draw=blueink,thick},cut/.style={dashed,draw=clay,thick}]
+\foreach \x/\w/\name in {0/0/P,4/1.1/K}{
+ \begin{scope}[shift={(\x,0)}]
+  \pgfmathsetmacro{\dh}{(2.6-\w)*.8660254}
+  \fill[jade!10] (0,0) rectangle (2.6,1.2);
+  \fill[clay!15] (0,1.2)--({1.3-\w/2},{1.2+\dh})--({1.3+\w/2},{1.2+\dh})--(2.6,1.2)--cycle;
+  \draw[outline] (0,0)--(0,1.2)--({1.3-\w/2},{1.2+\dh})--({1.3+\w/2},{1.2+\dh})--(2.6,1.2)--(2.6,0)--cycle;
+  \draw[cut] (0,1.2)--(2.6,1.2);
+  \node at (1.3,.6) {$\name$};
+  \node[below] at (1.3,0) {$s$};
+ \end{scope}}
+ \node[above] at (5.3,2.499) {$u$};
+ \begin{scope}[shift={(8,0)}]
+ \fill[jade!10] (0,0) rectangle (1.3,3);
+ \fill[clay!15] (1.3,0)--(2.859,.9)--(2.859,2.1)--(1.3,3)--cycle;
+ \draw[outline] (0,0)--(1.3,0)--(2.859,.9)--(2.859,2.1)--(1.3,3)--(0,3)--cycle;
+ \draw[cut] (1.3,0)--(1.3,3);
+ \node[left] at (0,1.5) {$h$};
+ \node[right] at (2.859,1.5) {$H$};
+ \node[below] at (1.4,0) {Flank};
+ \end{scope}
+\end{tikzpicture}
+
+\small The two seed sections and the extended flank seen from the
+side. A dashed segment separates coplanar pieces of one facet.
+\end{center}
+
+\emph{The walls.}
+Take the seed at $z=0$ and the body above. Each $44$ eave gives
+a vertical edge between two upright walls, one on the roof slope
+and one on the flank. Their far labels along the seed are 4 or 12.
+At a pointed roof the two labels are 4, since a single 12 leaves a
+gap and a budget both $60^\circ$, and two leave zero budget. At
+a crown endpoint the label 12 would leave gap
+$\arccos(\sqrt3/4)$ and budget $90^\circ$, also impossible.
+Thus every slope panel starts with $44$.
+
+At the top of a vertical eave edge each wall has label 4 or 12 by
+adjacency. Two 12's leave only $60^\circ$ and a nonzero gap. A 4
+and a 12 leave $\arccos(-\sqrt3/4)$ with budget $120^\circ$.
+Thus both labels are 4. Reading the dictionary, each slope panel is
+a rectangle and each flank is a rectangle or a house whose $44$ edge
+is the vertical eave. Hence at each eave we have a translated chain
+of the two original edges at the height of the vertical edge.
+
+At a pointed roof the two slope panels meet along a vertical edge.
+At a crown endpoint the spoke is vertical and the gap $90^\circ$
+with budget $150^\circ$. Thus it takes either 4 or $33$. In the
+first case the crown plane is vertical, so both endpoints are of this
+kind. Its panel must be rectangular. A house would show 12 at the top
+of a spoke, leaving $\arccos(-1/4)$ with budget $120^\circ$.
+In the second case the descending ray is forced
+by the last comparison of Section~\ref{prism}.
+
+\emph{Horizontal support.}
+The test of Section~\ref{prism} applies at both eaves, using the
+pointed roof, the uncapped crown or the raised edge respectively.
+The two translated chains therefore lie at a common supporting
+height $h$. Their convex hull contains the translated seed. At
+a raised crown the descending ray argument forces the translated
+crown edge.
+
+At a lower floor corner with an ordinary flank the gap is $90^\circ$
+and the budget $180^\circ$. One sector gives the flat floor. With
+two sectors their common ray must make acute angles with both the
+vertical and the floor edge by the seed and side supports. Hence
+both are 3, giving a direct cap. A house flank contributes $150^\circ$
+instead, forcing a single $90^\circ$ sector and a floor dihedral
+of $150^\circ$. The three floor folds are distinct, so the choice
+agrees at both ends. A flat floor panel starting in $44$ must be a
+rectangle since any house would extend beyond $z=h$.
+
+The upper facet already contains the sequence $12,3,12$ or
+$12,6,6,12$ between the translated flank edges. With the other
+fourteen mixed seeds settled, the only possible word is that of
+the seed itself. Thus this facet is exactly the translate.
+The horizontal end planes and the two parallel flank supports
+give a full rectangular section at the floor. Likewise the two
+slope supports and end planes give one at the crown when present.
+
+\emph{The ends.}
+At a directly capped floor the same two-acute-angle argument applies
+at the top using the upper support. A single sector would support an
+interior section. At a capped crown the descending ray and upper edge
+leave a single $60^\circ$ sector by defect. These rectangles therefore
+obey the common cap rule.
+
+At an extended floor the lower and upper panels start with $44$,
+so each is a rectangle or house. The sloping edges on the two flanks
+therefore have equal length $r$ by the metric observation.
+At outward distance $y$ the supporting inequalities are
+$y/\sqrt3\le z\le h-y/\sqrt3$, together with the side supports.
+If $r=h$, the two pointed flanks attain the maximum possible depth
+and both panels are rectangles. Otherwise the flanks are $K$.
+A house panel would give $150^\circ$ beside $120^\circ$ at a distal
+corner. Only a $60^\circ$ sector could close this gap, but the ray
+in the panel has component $\sin60^\circ\sin30^\circ=\sqrt3/4$
+along the vertical toward the other tip, different from $1/2$.
+Again both panels are rectangles. Convexity and the four supports
+now give the entire extended band, ending at width $s$ and height
+$H=h-r$. When $H>0$ each terminal corner already uses $210^\circ$,
+so either the section is supporting or all four corners take $33$
+and the common cap rule applies.
+\end{proof}
+
+Lemma~\ref{single} supplies the two upright eaves for $P$.
+We can now exclude $P$ as well when proving the remaining case
+of $K$. This order of proof is legitimate since every constructed
+map is assigned by the complete face list.
+
+\subsection{The last pair of eaves}
+\label{sec:last-eaves}
+
+\begin{lemma}
+With $K=(6,6,12,4,4,12)$ the only mixed word left besides
+$A=3636$, $Z=3366$ and $B=36666$,
+both 12's of a $K$ have state $44$.
+\end{lemma}
+\begin{proof}
+Here are the details of the finite check in \file{prove_k}.
+An arm consists of a 12 and the adjacent 6. Read the two states $e,c$
+from their common edge towards the floor and the crown, respectively.
+Write $x$ for the fold on this common edge. The two transfers determine
+the folds on the flank and the crown and all intervening spokes.
+At a trivalent end the value of $x$ itself is prescribed.
+We join two arms across the crown, testing first the open four-corner
+chain $12,6,6,12$. Only when necessary do we append the two floor corners.
+
+\emph{The common rim test.}
+At each spoke record the panel immediately after it.
+The possible readings of a panel along its exposed boundary are obtained
+by dropping its one or two seed vertices and orienting the remaining
+arc in rim order. The two end panels of an open chain contribute
+just their next sectors. An edge triangle contributes a single letter,
+so its adjacent spokes reach the same tip. Group the readings into
+blocks between successive panels that cannot be edge triangles,
+including the two bounding panels in each block.
+For each choice in a block concatenate the sectors at every common
+tip, using the known intervening folds. Apply the spherical link
+test there. When the known sectors consume at least $\pi$, at most
+two sectors can be missing. Keep their possible end labels and folds
+in pairs. A possible coincidence of the terminal rays is retained.
+If the known sectors consume less than $\pi$, the test may leave the tip unrestricted.
+
+Check consecutive tips across an exposed panel arc. On a single edge
+the two folds agree and the two new labels are adjacent in the
+dictionary. With an unrestricted two-sector tip at one end, carry
+the data at the other end across and test the enlarged link.
+With one or two intermediate vertices try the neighboring labels,
+apply the same link test and, for two vertices, compare on the
+remaining common edge. Longer arcs may be ignored. Repeatedly remove
+any block choice lacking a compatible choice in an adjacent block,
+requiring equality of the entire common panel reading.
+An empty table excludes the chain. These are necessary tests even
+when the outer boundary has further identifications. Every actual
+completion supplies compatible entries throughout, regardless of
+the lengths of its edges.
+
+\emph{Joining the arms.}
+The link inequalities give the usual 18 states at 12. At 6 and 4
+we use the global label bound. Put $r=2/\sqrt3-1$.
+For the state $333$ at 12, $-r<x<r$. The open endpoint tests
+needed here can also be made by the exact transfer. At input $r$
+neither $343$ at 6 nor $633$ at 4 is strict.
+The state $333$ at 6 transfers $-r$ to itself.
+
+There are 25 fixed arm candidates.
+Whenever only one arm is fixed, transfer its crown fold backwards
+through the other 6. No pair of this kind passes the open chain test
+with strict endpoints. In particular the fixed arm $(36,333)$ would
+give $-r$ at the free eave if its opposite crown state were $333$,
+by the preceding identity and reversibility.
+For two fixed arms only identical pairs remain, with the following
+arm readings.
+\[
+ (44,44),\quad(44,433),\quad(54,533),\quad
+ (36,333),\quad(63,(12,3)),\quad(63,333).
+\]
+In the third case the pentagon on the mixed edge meets a 4 or 12
+at the far end of its eave spoke. The link test excludes 12.
+Beside a 4 the gap is $150^\circ$ with budget $162^\circ$,
+forcing a single 12. Thus the common pentagon obstruction applies.
+The first two pairs already have upright eaves.
+
+The free arms have $e=333$, $c=3m3$, $m=3,4,5$.
+Enclose the maps to the crown fold on the 512 equal subintervals of
+$[-5/32,5/32]$, discarding intervals disjoint from $[-r,r]$.
+The three image enclosures are disjoint. Reversibility therefore
+forces equal states and equal $x$. Bisect the same initial interval,
+discarding a box whenever the open chain fails.
+At depth 26 merge touching survivors. For $m=4,5$ there are none.
+For $m=3$ the 129 remaining intervals form four blocks.
+
+\emph{The floor.}
+On the last three fixed pairs and each merged block try every
+pair of floor states up to reflection. Their input folds agree by
+the symmetry just proved. Check the edge labels on the flanks and
+floor. A state of length two or three prescribes the common floor
+fold. The only longer state is $3333$. With both folds known the
+two-circle construction determines its middle ray by convexity.
+If both corners have this state we cover the floor fold by
+$2t^2-1$, $0\le t\le1$, bisecting in $t$ to depth at most 24.
+Apply the same rim test to the closed chain. All these tables
+empty, proving the assertion.
+\end{proof}
+
+
+\smallskip
+\noindent\textbf{Conclusion of the enumeration.}
+Any body with a marked early word containing $30$ is covered by
+Sections 6 and 8. With these words absent, Sections 4, 5, 7 and 8
+cover the five mixed words on $6,12$. The isolated-corner lemma
+and Section 8 then cover the right octagon, $G,S,W$, even with
+both houses allowed. Thus any body still unaccounted for can
+contain none of those fourteen seeds. The two eave tests and
+Lemma~\ref{lem:houses} settle $P$ and then $K$. This is why the
+last computation may use only $K,A,Z,B$ and constant words.
+Sections 2 and 3 supply the reverse inclusion and remove all
+duplicates, proving the enumeration.
+\end{document}

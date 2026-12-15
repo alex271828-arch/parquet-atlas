@@ -1,22 +1,24 @@
-"""Check the deposited snapshot. This does not rerun the geometric enumeration."""
+"""Check a fresh run, or reconcile the deposited records when no directory is given."""
 import argparse
 import csv
 import gzip
 import json
+import sys
 from collections import Counter, defaultdict
 from fractions import Fraction
+from functools import lru_cache
 from hashlib import sha256
+from itertools import combinations, permutations
+from math import lcm
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-INPUT = ROOT / "proof" / "input"
-R = ROOT / "results"
-E = ROOT / "evidence"
+INPUT = Path(__file__).resolve().parent / "input"
+sys.path.insert(0, str(INPUT.parent))
 
 
 def require(ok, context):
     if not ok:
-        raise ValueError(f"Snapshot check failed at {context}")
+        raise ValueError(f"Check failed at {context}")
 
 
 def rows(path):
@@ -24,19 +26,14 @@ def rows(path):
         return list(csv.DictReader(f, delimiter="\t" if path.suffix == ".tsv" else ","))
 
 
+def same_record(record, expected):
+    # JSON distinguishes an integer index from a Boolean or a decimal.
+    return json.dumps(record, sort_keys=True) == json.dumps(expected, sort_keys=True)
+
+
 def read(path):
     with (gzip.open if path.suffix == ".gz" else open)(path, "rt", encoding="utf-8") as f:
         return json.load(f)
-
-
-def inventory(folder, size):
-    entries = rows(folder / "inventory.tsv")
-    require(len(entries) == len({e["path"] for e in entries}) == size, folder)
-    for e in entries:
-        path = (folder / e["path"]).resolve()
-        require(path.is_relative_to(folder.resolve()), path)
-        data = path.read_bytes()
-        require(len(data) == int(e["bytes"]) and sha256(data).hexdigest() == e["sha256"], path)
 
 
 def key(darts):
@@ -44,210 +41,441 @@ def key(darts):
     return sha256(repr(tuple(map(tuple, darts))).encode("ascii")).hexdigest()
 
 
-def codes(path):
-    ids = [key(m) for m in read(path)]
-    require(len(ids) == len(set(ids)), path)
-    return ids
+# Fresh certificates. This section deliberately imports no search code.
+def verify_stars(stars):
+    # Independent integer calculation on multisets, then restore every order.
+    unit = lcm(*range(3, 61))
+    angle = {i: unit - 2 * (unit // i) for i in range(3, 61)}
+    ordered = set()
+
+    def multisets(left, start=3, word=(), perimeter=0):
+        if not left:
+            if perimeter > 2 * angle[word[-1]]:
+                ordered.update(permutations(word))
+            return
+        for k in range(start, 61):
+            if perimeter + left * angle[k] >= 2 * unit:
+                break
+            multisets(left - 1, k, word + (k,), perimeter + angle[k])
+
+    for length in (3, 4, 5):
+        multisets(length)
+    reps = {min(t[i:] + t[:i] for t in (w, w[::-1]) for i in range(len(w))) for w in ordered}
+    require(same_record(stars, sorted(reps)), "initial star orbits")
+    return ordered
 
 
-def total(table, field="types"):
-    return sum(int(r[field]) for r in table)
+def triangle_code(faces):
+    """Check a simplicial sphere and read every flag, without orienting the input."""
+    n = len(faces) // 2 + 2
+    require(4 <= n <= 12 and len(faces) == 2 * n - 4 and len(set(faces)) == len(faces),
+            "triangle count")
+    sides = defaultdict(list)
+    for f in faces:
+        require(len(f) == 3 and all(type(v) is int for v in f)
+                and 0 <= f[0] < f[1] < f[2] < n, "triangle indices")
+        for a, b, c in permutations(f):
+            sides[a, b].append(c)
+    require(all(len(pair) == 2 for pair in sides.values()), "edge incidences")
+    for v in range(n):
+        neighbors = {b for a, b in sides if a == v}
+        # A simple 2-regular link on at most five vertices is a single cycle.
+        require(3 <= len(neighbors) <= 5, "vertex degree")
+
+    def walk(start):
+        queue, index, code = [start], {start: 0}, []
+        for a, b, c in queue:
+            u, v = sides[a, b]
+            nxt, twin = (b, c, a), (b, a, v if c == u else u)
+            for flag in (nxt, twin):
+                if flag not in index:
+                    index[flag] = len(queue)
+                    queue.append(flag)
+            code.append((3, index[nxt], index[twin]))
+        require(len(queue) == 3 * len(faces) and
+                len({tuple(sorted(f)) for f in queue}) == len(faces), "connected oriented flags")
+        return tuple(code)
+
+    return min(walk(flag) for f in faces for flag in permutations(f))
 
 
-def word_dictionary(words, evidence):
-    def canonical(record):
-        w = tuple(map(int, record["word"].split()))
-        require(len(w) >= 3 and min(w) >= 3 and sum(Fraction(1, k) for k in w) == 1, w)
-        return min(t[i:] + t[:i] for t in (w, w[::-1]) for i in range(len(w)))
-
-    order = rows(INPUT / "order.tsv")
-    require([(r["seed"], r["word"]) for r in order] ==
-            [(r["pass"], r["cyclic_word"]) for r in words], "pass words")
-    seeds = {canonical(r) for r in order}
-    dictionary = rows(INPUT / "words.tsv")
-    mixed = {canonical(r) for r in dictionary if r["kind"] == "mixed"}
-    require(len(dictionary) == 20 and len(mixed) == 19 and len(seeds) == 28
-            and mixed == {w for w in seeds if len(set(w)) > 1}, "mixed dictionary")
-    require({w[0] for w in seeds - mixed} == {3, 4, 5, 6, 8, 10, 12, 16, 20}, "constants")
-    standards = read(INPUT / "standards.json")["families"]
-    require([s["id"] for s in standards] == ["prism", "antiprism", "end", "middle"], "series")
-    if evidence:
-        stars, collars, _ = read(E / "five/search/menu.json")
-        prefix = (INPUT / "five-order.txt").read_text(encoding="utf-8").split()
-        priority = list(map(int, prefix))
-        require((len(stars), len(collars)) == (148, 4862), "five-word menu")
-        jobs = set(range(len(collars)))
-        require(len(set(priority)) == len(priority) and set(priority) <= jobs, "root order")
+def verify_coverage(layers):
+    tetra = tuple(combinations(range(4), 3))
+    require(set(layers[4]) == {triangle_code(tetra)}, "tetrahedral seed")
+    for n in range(4, 11):
+        expected = set()
+        for faces in layers[n].values():
+            # Check every possible support for the inverse deletion, including
+            # those in a sphere with a negative geometric certificate.
+            for size in (1, 2):
+                for patch in combinations(faces, size):
+                    boundary = set()
+                    for f in patch:
+                        boundary.symmetric_difference_update(combinations(f, 2))
+                    if len(boundary) != size + 2:
+                        continue
+                    child = set(faces) - set(patch)
+                    child.update((a, b, n) for a, b in boundary)
+                    if all(sum(v in f for f in child) <= 5 for v in range(n)):
+                        expected.add(triangle_code(child))
+        require(set(layers[n + 1]) == expected, f"sphere coverage at {n+1} vertices")
+    # At twelve vertices the two-ring lemma proves uniqueness.
+    require(len(layers[12]) == 1, "five-regular sphere")
 
 
-def tables(evidence):
-    def load(name):
-        return rows(R / "tables" / (name + ".csv"))
-
-    families, parts, matrix, words, shapes, cores, later = map(load, [
-        "families", "subdivisions", "pass-matrix", "pass-words", "graph-shapes",
-        "ordinary-cores", "later-map-ids"])
-    word_dictionary(words, evidence)
-    totals = matrix.pop()
-    passes = [w["pass"] for w in words]
-    require(len(families) == len(matrix) == 13 and len(set(passes)) == len(words) == 28, "axes")
-    require([int(w["order"]) for w in words] == list(range(1, 29)) and passes[16] == "B", "order")
-    require(len(parts) == len({(r["number"], r["construction"], r["parameter"])
-                                for r in parts}) == 232 and all(int(r["types"]) > 0 for r in parts), "subdivisions")
-    require(len(cores) == len({r["core_id"] for r in cores}) == 7322, "core IDs")
-    require(len(shapes) == len({r["shape"] for r in shapes}) == 23, "graph shapes")
-    require(len(later) == len({r["map_id"] for r in later}) == 66948, "later IDs")
-    require(total(families) == total(parts) == total(matrix) == total(words)
-            == int(totals["types"]) == 53319718, "grand total")
-    for w in words:
-        p = w["pass"]
-        require(total(matrix, p) == int(w["types"]) == int(totals[p]), p)
-    by_core = Counter((r["ordinary_core_if_applicable"], r["pass"], r["number"])
-                      for r in later if r["number"] != "1")
-    for r in cores:
-        require(sum(int(r[p]) for p in passes[16:]) == int(r["types"]), r["core_id"])
-        for p in passes[17:]:
-            require(by_core.pop((r["core_id"], p, r["number"]), 0) == int(r[p]), r["core_id"])
-    require(not by_core, "unassigned core references")
-    for i, (family, line) in enumerate(zip(families, matrix), 1):
-        def subset(source):
-            return [r for r in source if r["number"] == str(i)]
-
-        require(family["number"] == line["number"] == str(i)
-                and family["family"] == line["family"], i)
-        require(int(family["types"]) == int(line["types"]) == total(subset(parts))
-                == sum(int(line[p]) for p in passes), family["family"])
-        for label, ps in (("early", passes[:16]), ("B", ["B"]), ("later", passes[17:])):
-            require(int(family[label]) == sum(int(line[p]) for p in ps), (i, label))
-        counts = Counter(x["pass"] for x in subset(later))
-        require(counts == Counter({p: int(line[p]) for p in passes[17:]}), (i, "later"))
-        if i not in (1, 12):
-            c = subset(cores)
-            require(len(c) == int(family["cores_in_B"]) + int(family["other_cores"])
-                    and sum(int(x["B"]) > 0 for x in c) == int(family["cores_in_B"]), (i, "cores"))
-            for p in passes[16:]:
-                require(total(c, p) == int(line[p]), (i, p))
-        if i >= 6 and i != 12:
-            require(total(subset(shapes)) == int(family["types"]), (i, "graphs"))
-    print("13 families, 28 passes, 232 subdivisions and 53,319,718 finite types reconcile.")
-    return ({r["map_id"]: r["pass"] for r in later},
-            {r["core_id"]: int(r["B"]) for r in cores if int(r["B"])}, int(totals["B"]))
+def verify_obstruction(faces, row):
+    require(set(row) == {"faces", "reason", "tips"}, "obstruction fields")
+    rest = set(faces)
+    for tip in row["tips"]:
+        cap = {f for f in rest if tip in f}
+        require(type(tip) is int and len(cap) == 3, "cap tip")
+        base = tuple(sorted(set().union(*cap) - {tip}))
+        require(len(base) == 3 and base not in rest, "cap base")
+        rest = (rest - cap) | {base}
+    degrees = sorted(Counter(x for f in rest for x in f).values())
+    if row["reason"] == "overfold":
+        require(len(row["tips"]) >= 2 and degrees == [3] * 4, "three tetrahedra about an edge")
+    else:
+        require(row["reason"] == "flat" and row["tips"] and degrees == [4] * 6, "octahedral seam")
 
 
-def pass_b(ordinary, count, evidence):
-    folder = R / "17-B"
-    bases = codes(folder / "bases.json.gz")
-    groups = {"ordinary": codes(folder / "cores.json.gz"), "paired": codes(folder / "paired.json.gz")}
-    parents = rows(folder / "parent.tsv")
-    counts = rows(folder / "counts.tsv")
-    totals = read(folder / "total.json")
-    expected = {(k, i) for k, ids in groups.items() for i in range(len(ids))}
-    for table in (parents, counts):
-        require(len(table) == len(expected) and {(r["kind"], int(r["index"])) for r in table}
-                == expected, "B row coverage")
-    require({int(p["base"]) for p in parents} == set(range(len(bases))), "B base coverage")
-    require(len(bases) == 898 and len(groups["ordinary"]) == len(ordinary) == 6373
-            and len(groups["paired"]) == 173, "B cardinalities")
-    require(sum(p["kind"] == "paired" for p in parents) == 173, "paired parents")
-    for p in parents:
-        if p["kind"] == "paired":
-            require(groups["paired"][int(p["index"])] == bases[int(p["base"])], p)
-    orbits = read(E / "17-B/orbits.json") if evidence else None
-    sums = Counter()
-    for r in counts:
-        k, i, n = r["kind"], int(r["index"]), int(r["types"])
-        require(n > 0 and groups[k][i] == r["sha256"], (k, i))
-        if k == "ordinary":
-            require(ordinary[r["sha256"]] == n, (k, i))
-        sums[k] += n
-        if evidence:
-            data = orbits[k][i]
-            require(n == data["types"], (k, i))
-            if "fixed" in data:
-                fixed = data["fixed"]
-                require(len(fixed) == data["group"] > 0 and
-                        sum(x if k == "ordinary" else x[2] for x in fixed) == n * len(fixed), (k, i))
-            else:
-                require(n == 1 and data["eligible"] == 0, (k, i))
-    require(sums["ordinary"] == totals["ordinary"] and sums["paired"] == totals["decorated"]
-            and sum(sums.values()) == totals["types"] == count, "B totals")
-    print(f"B identifiers and totals agree for {count:,} types.")
+def inverse(matrix):
+    n = len(matrix)
+    rows = [list(map(Fraction, row)) + [Fraction(int(i == j)) for j in range(n)]
+            for i, row in enumerate(matrix)]
+    for j in range(n):
+        k = next((i for i in range(j, n) if rows[i][j]), None)
+        require(k is not None, "singular witness")
+        rows[j], rows[k] = rows[k], rows[j]
+        rows[j] = [x / rows[j][j] for x in rows[j]]
+        for i, row in enumerate(rows):
+            if i != j and row[j]:
+                rows[i] = [x - row[j] * y for x, y in zip(row, rows[j])]
+    return [row[n:] for row in rows]
 
 
-def five(later):
-    folder = R / "five"
-    bases, cores, types = [codes(folder / (s + ".json.gz")) for s in ("bases", "cores", "types")]
-    summary = read(folder / "families.json")
-    ancestry = rows(folder / "ancestry.tsv")
-    base_rows = rows(folder / "base-families.tsv")
-    require([int(r["type"]) for r in ancestry] == list(range(len(types))), "type order")
-    require([int(r["base"]) for r in base_rows] == list(range(len(bases))), "base order")
-    parent = {}
-    words = Counter()
-    finite = Counter()
-    descendants = defaultdict(Counter)
-    for r, code in zip(ancestry, types):
-        c, b, w = int(r["core"]), int(r["base"]), r["first_word"]
-        require(parent.setdefault(c, b) == b, "core to base")
-        words[w] += 1
-        if code in later:
-            require(later[code] == ("C" + w if w.isdigit() else w), code)
-            descendants[b][w] += 1
-            finite[w] += 1
-    require(set(parent) == set(range(len(cores))) and set(parent.values()) == set(range(len(bases))),
-            "five-word parent coverage")
-    require(len(types) - sum(finite.values()) == 6 and words == summary["all"]["by_word"]
-            and finite == summary["finite"]["by_word"], "standard exclusions")
-    require(sum(finite.values()) == sum(p in {"Z", "A", "C5", "C4", "C3"} for p in later.values()),
-            "terminal map IDs")
-    for i, r in enumerate(base_rows):
-        require(sum(descendants[i].values()) == int(r["finite_types"]) and
-                all(descendants[i][w] == int(r[w]) for w in words), ("five-word base", i))
-    print(f"Five words give {len(types):,} records, including six standards.")
+def verify_unit(faces, row):
+    """Existence in a rational cube via a fixed point, plus strict supporting faces."""
+    n = len(faces) // 2 + 2
+    p, scale = row["center"], row["scale"]
+    require(type(scale) is int and scale > 0 and len(p) == n and
+            all(len(q) == 3 and all(type(x) is int for x in q) for q in p), "integer witness")
+    free = [(v, k) for v in range(n) for k in range(3) if k < v]
+    require(all(p[v][k] == 0 for v in range(3) for k in range(v, 3)), "frame")
+    edges = sorted({e for f in faces for e in combinations(f, 2)})
+    require(len(edges) == len(free), "square edge system")
+
+    def diff(i, j):
+        return [a - b for a, b in zip(p[i], p[j])]
+
+    # Work directly in integer coordinates, with target edge length scale.
+    residual, jacobian = [], []
+    for i, j in edges:
+        d = diff(i, j)
+        residual.append(sum(x*x for x in d) - scale**2)
+        jacobian.append([2 * d[k] * ((v == i) - (v == j)) for v, k in free])
+    r = Fraction(scale, 100000)
+    for line in inverse(jacobian):
+        error = abs(sum(a * b for a, b in zip(line, residual)))
+        require(error + 12 * r**2 * sum(map(abs, line)) < r, "unit-edge fixed point")
+
+    span = max(max(axis) - min(axis) for axis in zip(*p))
+    margin = 6 * ((span + 2*r)**3 - span**3)
+    for i, j, k in faces:
+        a, b, c = diff(j, i)
+        d, e, f = diff(k, i)
+        heights = []
+        for v in range(n):
+            if v not in (i, j, k):
+                x, y, z = diff(v, i)
+                heights.append((b*f - c*e)*x + (c*d - a*f)*y + (a*e - b*d)*z)
+        require(min(heights) > margin or max(heights) < -margin, "strict support")
 
 
-def large_maps(later):
-    for label, name, field, excluded in [
-            ("C10", "21-C10", "key", None), ("C8", "22-C8", "type", "standard_family"),
-            ("C6", "23-C6", "id", "standard")]:
-        seen = set()
-        standards = 0
-        with gzip.open(R / name / "types.jsonl.gz", "rt", encoding="utf-8") as stream:
-            if label == "C10":
-                header = json.loads(next(stream))
-                marks = 0
-            for line in stream:
-                r = json.loads(line)
-                if excluded and r[excluded]:
-                    standards += 1
-                    continue
-                if label == "C10":
-                    require(key(r["darts"]) == r[field], r[field])
-                    marks += sum(r["belts"].values())
-                require(r[field] not in seen, r[field])
-                seen.add(r[field])
-        if label == "C10":
-            require(len(seen) == header["types"] and marks == header["physical_decagons"], label)
+def verify_c3(folder, stars):
+    require(rows(INPUT / "order.tsv")[-1] ==
+            {"pass_id": "28-C3", "seed": "C3", "word": "3 3 3"}, "terminal alphabet")
+    ledger = read(folder / "evidence/28-C3/candidates.json")
+    layers, finite, outcomes = defaultdict(dict), [], Counter()
+    for row in ledger:
+        faces = tuple(map(tuple, row["faces"]))
+        code = triangle_code(faces)
+        layer = layers[len(faces) // 2 + 2]
+        require(code not in layer, "duplicate candidate")
+        layer[code] = faces
+        if "reason" in row:
+            verify_obstruction(faces, row)
+            outcomes[row["reason"]] += 1
         else:
-            require(standards == 4, label)
-        require(seen == {k for k, p in later.items() if p == label}, label)
-        print(f"{label} agrees on {len(seen):,} finite map identifiers.")
+            require(set(row) in ({"faces", "center", "scale"}, {"faces", "center", "scale", "standard"}),
+                    "realization fields")
+            verify_unit(faces, row)
+            if sorted(Counter(v for f in faces for v in f).values()) == [4] * 6:
+                require(same_record(row.get("standard"), ["antiprism", 3]), "triangular antiprism")
+                outcomes["standard"] += 1
+            else:
+                require("standard" not in row, "incorrect standard exclusion")
+                finite.append(code)
+                outcomes["finite"] += 1
+    verify_coverage(layers)
+    with gzip.open(folder / "results/28-C3/types.jsonl.gz", "rt", encoding="utf-8") as stream:
+        records = [json.loads(line) for line in stream]
+    require(same_record(records, [{"id": key(c), "darts": c} for c in sorted(finite)]),
+            "finite type stream")
+    require(same_record(read(folder / "receipt.json"), {"task": "C3", "stars": len(stars),
+            "candidates": len(ledger), "outcomes": dict(outcomes)}), "fresh receipt")
+    print(f"C3 only. Checked {len(ledger)} spheres. Rejected {outcomes['overfold']} for excess fold "
+          f"and {outcomes['flat']} for flat seams. Excluded {outcomes['standard']} standard. "
+          f"Verified {len(finite)} finite types.")
+
+
+def verify_menu(folder, stars, ordered, *, only_menu=True):
+    """Replay the collar census from the common local spherical-link inequalities."""
+    # Only the mathematics of a single link is shared with the search.
+    from belts import BINS, hinge_rank, fold_table
+
+    words = ["".join(r["word"].split()) for r in rows(INPUT / "order.tsv")[-5:]]
+    require(words == ["3366", "55555", "3636", "4444", "333"], "five-word alphabet")
+    links = sorted("".join(map(str, w)) for w in ordered if max(w) <= 6)
+    spans = {s: hinge_rank(s) for s in links}
+    pairs = {w[i-1] + w[i] for w in words for i in range(len(w))}
+    successors = defaultdict(list)
+    for a in links:
+        lo, hi = spans[a[1:] + a[0]]
+        for b in links:
+            low, high = spans[b]
+            if a[1] + b[-1] in pairs and lo <= high and low <= hi:
+                successors[a, b[0]].append(b)
+
+    def mirror(s):
+        return s[0] + s[:0:-1]
+
+    def central(r):
+        return "".join(w[0] for w in r)
+
+    # Enumerate all marked cyclic walks before quotienting the stabilizer.
+    def walks(w, r):
+        if len(r) == len(w):
+            if r[0] in successors[r[-1], w[0]]:
+                back = tuple(map(mirror, reversed(r)))
+                yield min(t[i:] + t[:i] for t in (r, back) for i in range(len(r))
+                          if central(t[i:] + t[:i]) == w)
+            return
+        for s in successors[r[-1], w[len(r)]]:
+            yield from walks(w, r + (s,))
+
+    raw = {r for w in words for s in links if s[0] == w[0] for r in walks(w, (s,))}
+
+    def reducible(r):
+        w = central(r)
+        return ((w == "55555" and set(r) <= {"566", "5353"})
+                or (w == "4444" and set(r) <= {"456", "465"})
+                or (w == "3366" and r[2][1] == r[3][-1] == "6"))
+
+    all_cells = (1 << BINS) - 1
+    relations = {s: fold_table(s) for s in links}
+    domains = {r: [all_cells] * len(r) for r in raw if not reducible(r)}
+    trace = {"stars": len(links), "edge_compatible": len(raw), "reduced": len(domains),
+             "iterations": []}
+
+    @lru_cache(maxsize=65536)
+    def image(s, cells):
+        out = 0
+        while cells:
+            bit = cells & -cells
+            cells -= bit
+            out |= relations[s][bit.bit_length() - 1]
+        return out
+
+    def supported(r, dom, start):
+        # Test each cell by one circuit starting at that very edge.
+        cells = dom[start]
+        good = 0
+        while cells:
+            x = bit = cells & -cells
+            cells -= bit
+            for k in range(start, start + len(r)):
+                x = image(r[k % len(r)], x) & dom[(k + 1) % len(r)]
+                if not x:
+                    break
+            good |= x & bit
+        return good
+
+    while True:
+        pool = defaultdict(int)
+        for r in list(domains):
+            dom = domains[r]
+            # Intersecting a domain immediately with its support cannot
+            # remove any closed walk through a different edge of this ring.
+            for i in sorted(range(len(r)), key=lambda j: dom[j].bit_count()):
+                dom[i] = supported(r, dom, i)
+                if not dom[i]:
+                    del domains[r]
+                    break
+            else:
+                for i, b in enumerate(r):
+                    a = r[i-1]
+                    pool[a, b] |= dom[i]
+                    pool[mirror(b), mirror(a)] |= dom[i]
+        trace["iterations"].append(len(domains))
+        changed = False
+        for r, dom in domains.items():
+            for i, b in enumerate(r):
+                a = r[i-1]
+                keep = dom[i] & pool[b[-1] + b[:-1], a[1:] + a[0]]
+                changed |= keep != dom[i]
+                dom[i] = keep
+        if not changed:
+            break
+
+    def priority(r):
+        # A label 5 contributes 108 degrees plus the 12-degree charge adjustment.
+        charge = sum(360 - sum({"3": 60, "4": 90, "5": 120, "6": 120}[c] for c in w) for w in r)
+        return -charge, sum(map(len, r)), r
+
+    trace.update(retained=len(domains), by_face=dict(Counter(map(central, domains))))
+    collars = [list(r) for r in sorted(domains, key=priority)]
+    cells = [[format(m, "032x") for m in domains[tuple(r)]] for r in collars]
+    trace["cell_incidences"] = sum(m.bit_count() for row in domains.values() for m in row)
+    require(read(folder / "evidence/five/menu.json.gz") ==
+            {"stars": links, "collars": collars, "cells": cells},
+            "complete ordered collar list")
+    if only_menu:
+        require(same_record(read(folder / "receipt.json"), {"task": "five-menu", "stars": len(stars),
+                "search_space": trace}), "collar counts")
+    print(f"Verified {len(links)} ordered stars and {len(collars):,} five-word collars.", flush=True)
+    return collars, trace
+
+
+def verify_partition(rings, groups):
+    """Check coverage by the least collar, independent of the scheduling code."""
+    expected = {"prefix", "R-first", "R-middle", "R-high", "R-noZ", "Z", "A", "PT"}
+    require(set(groups) == expected, "search families")
+    universe = set(range(len(rings)))
+    face = ["".join(s[0] for s in ring) for ring in rings]
+
+    def check(name, allowed, before=0, minimum=0, mode="ordinary"):
+        job = groups[name]
+        ids = job["menu"]
+        require(len(ids) == len(allowed) and set(ids) == allowed and
+                job["first"] == before < job["end"] <= len(ids) and
+                job["minimum_d"] == minimum and job["mode"] == mode, name)
+        return set(ids[before:job["end"]])
+
+    prefix = check("prefix", universe)
+    rest = universe - prefix
+    rect = {i for i in rest if face[i] == "4444"}
+    first = check("R-first", rest)
+    second = check("R-middle", rest, len(first))
+    require(groups["R-first"]["menu"] == groups["R-middle"]["menu"], "common rectangle order")
+    other = first | second
+    require(other < rect and len(rect - other) == 1, "rectangle partition")
+    tip, = rect - other
+    require(rings[tip] == ["43333"] * 4, "isolated rectangle")
+
+    def rotates(s, w):
+        return len(s) == len(w) and (s in w+w or s[::-1] in w+w)
+
+    isolated = {i for i in rest - other if all("4" not in s or rotates(s, "43333") for s in rings[i])}
+    require(check("R-high", isolated, minimum=4, mode="isolated") == {tip}, "high d")
+    require(check("R-noZ", {i for i in isolated if face[i] != "3366"}) == {tip}, "no Z")
+    for i in isolated:
+        for s in rings[i]:
+            defect = 360 - sum(180 - 360 // int(k) for k in s)
+            require(defect - 12*s.count("5") - 60*(s == "33333") == 30*s.count("4"),
+                    "charge identity")
+
+    no_r = {i for i in rest if all("4" not in s for s in rings[i])}
+    require(no_r <= isolated, "equality alphabet")
+    z = {i for i in no_r if not any(rotates(s, "3356") for s in rings[i])}
+    require(check("Z", z) == {i for i in z if face[i] == "3366"}, "Z owners")
+    other = {i for i in no_r if face[i] != "3366"}
+    require(check("A", other) == {i for i in other if face[i] == "3636"}, "A owners")
+    pt = {i for i in other if all("6" not in s for s in rings[i])}
+    require(check("PT", pt) == pt and all(face[i] in ("333", "55555") for i in pt), "last owners")
+    print(f"Accounted for {len(universe):,} collars under the equality and isolated-rectangle lemmas.")
+
+
+def verify_fresh(folder, workers=4, replay=False):
+    stars = read(folder / "evidence/stars.json")
+    ordered = verify_stars(stars)
+    print(f"Verified {len(stars)} local stars under the label bound 60.")
+    receipt = read(folder / "receipt.json")
+    task = receipt["task"]
+    require(not replay or task in ("five-bases", "B", "all"), "replay requires a search task")
+    if task == "all":
+        from reconcile import components, census
+        require(receipt["traversal"] in ("fresh","assemble"), "assembly provenance")
+        require(receipt["hexagon_search"] in ("fresh","collect"), "hexagon provenance")
+        if receipt["traversal"]=="fresh":
+            require(receipt["hexagon_search"]=="fresh" and all(
+                read(folder/"parts"/tag/"receipt.json")["traversal"]=="fresh"
+                for tag in ("B","five-bases")), "fresh components")
+        components(folder, workers, verify=True, replay=replay)
+        report=census(folder, workers, verify=True, replay=replay)
+        expected=dict(task=task,traversal=receipt["traversal"],stars=len(stars),
+                      hexagon_search=receipt["hexagon_search"],**report)
+        require(same_record(receipt,expected), "full census receipt")
+        print("Verified all passes and the separation of standard families.",flush=True)
+    elif task == "C3":
+        verify_c3(folder, stars)
+    elif task == "five-menu":
+        verify_menu(folder, stars, ordered)
+        print("The menu check covers local collars only.")
+    elif task == "B":
+        from five import configure
+        configure()
+        from pass_b import enumerate_pass
+        require(receipt["traversal"] in ("fresh", "collect"), "traversal provenance")
+        report = enumerate_pass(folder, workers, verify=True, replay=replay)
+        expected = dict(task=task, traversal=receipt["traversal"], stars=len(stars), **report)
+        require(same_record(receipt, expected), "pass B receipt")
+        if replay:
+            print("Replayed both seven-word trees, including rejected branches.")
+        else:
+            print("Checked the emitted maps and ledgers. Use --replay to repeat the seven-word trees.")
+    elif task == "five-bases":
+        rings, trace = verify_menu(folder, stars, ordered, only_menu=False)
+        from five import enumerate_bases
+        groups = read(folder / "evidence/five/search/coverage.json")["groups"]
+        verify_partition(rings, groups)
+        require(receipt["traversal"] in ("fresh", "collect"), "traversal provenance")
+        report = enumerate_bases(folder, workers, verify=True, replay=replay)
+        expected = dict(task=task, traversal=receipt["traversal"], stars=len(stars), search_space=trace, **report)
+        require(same_record(receipt, expected), "five-word receipt")
+        if replay:
+            print("Replayed all worker trees, including rejected branches.")
+        else:
+            print("Checked job ledgers and emitted maps. Use --replay to repeat the rejected branches.")
+    else:
+        raise ValueError("Unsupported task")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--evidence", action="store_true", help="also verify evidence digests and B fixed-count arithmetic")
+    parser.add_argument("run", type=Path, nargs="?", help="fresh run directory (no deposited records used)")
+    parser.add_argument("--workers", type=int, default=4, help="processes for the compiled search and certificates")
+    parser.add_argument("--replay", action="store_true", help="rerun the compiled worker trees too")
     args = parser.parse_args()
-    inventory(R, 22)
+    if not 1 <= args.workers <= 1024:
+        parser.error("choose between 1 and 1024 workers")
+    if args.replay and args.run is None:
+        parser.error("--replay needs an all, five-bases or B run directory")
+    if args.run is not None:
+        if args.evidence:
+            parser.error("--evidence applies only to the deposited snapshot")
+        return verify_fresh(args.run, args.workers, args.replay)
+    # Backwards compatibility for the optional deposited-record check.
+    # All comparison values and the old checker stay outside the proof tree.
+    import subprocess
+    snapshot = Path(__file__).resolve().parents[1] / "release/snapshot.py"
+    if not snapshot.is_file():
+        parser.error("supply a run directory to verify a fresh computation")
+    command = [sys.executable, "-I", "-B", str(snapshot)]
     if args.evidence:
-        inventory(E, 81)
-        require(read(E / "five/undecided.json.gz") == [] and
-                read(E / "five/search/coverage.json")["open_roots"] == 0, "recorded open cases")
-    later, ordinary, count = tables(args.evidence)
-    pass_b(ordinary, count, args.evidence)
-    five(later)
-    large_maps(later)
-    print("Snapshot consistent. Search completeness and geometric realizability are outside this check.")
+        command.append("--evidence")
+    raise SystemExit(subprocess.call(command))
 
 
 if __name__ == "__main__":

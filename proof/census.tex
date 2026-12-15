@@ -1,0 +1,293 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amssymb,booktabs,microtype}
+\newtheorem*{theorem}{Enumeration theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\title[Parquet polyhedra. Reconciliation]{Parquet polyhedra\\
+\large The finite enumeration and its verification}
+\date{}
+\begin{document}
+\maketitle
+\setlength{\emergencystretch}{1.2em}
+
+\section{The statement and its scope}
+A convex parquet polygon admits a finite dissection into equiangular
+polygons. An equiangular face can be a single tile. The faces of a
+convex parquet polyhedron are its maximal planar facets. Record the
+incidence map and the angle at each face corner. Two such records
+define the same \emph{type} if there is a map isomorphism preserving
+the corner angles, in either orientation. Neither a choice of dissection
+nor a particular set of edge lengths belongs to the record.
+
+Write $C_n$ for an equiangular $n$-gon. Label a corner of angle
+$\pi-2\pi/k$ by $k$. A face word is cyclic, and reversal is allowed.
+In particular, the presence of a corner labelled 6 need not imply
+the presence of $C_6$. The full word must be read.
+
+\begin{theorem}
+Subject to the geometric inputs below, there are $53\,319\,718$
+types up to reflection outside the four standard families.
+\end{theorem}
+
+The input on planar faces is Pryakhin's list of the constant words
+and the nineteen mixed words in \file{input/words.tsv}, with his
+bound on constant labels outside the four series. We use the
+following geometric reductions in addition.
+\begin{enumerate}
+\item The prism and slab alternatives for the first sixteen mixed
+words, including shortening through the first collapse and the
+classification of the admissible wall caps, are stated in
+\file{early.tex}. The note proves both alternatives for all sixteen
+passes. The local link checks in \file{collars.py} and \file{early.py}
+use whole face words and include variable folds. The latter program
+constructs the alternatives, verifies witnesses, and removes duplicate
+markings.
+\item The large-face, parallel-section and removable-crown arguments
+are described in \file{large.tex}. They apply after the first sixteen
+passes. The constant-label bound there still allows the three words
+$B=36666$, $Z=3366$ and $A=3636$.
+\item For angular reduction and its inverse we use the hypotheses
+of \file{pass-b.tex} and \file{lemmas.tex}, in particular preservation
+of strict normal fans under the prescribed reductions, the
+weak-link comparison and the admissible local opening models.
+\end{enumerate}
+The following proof explains how the finite computations combine.
+It does not derive all the geometric inputs from first principles.
+
+\section{Ownership}
+Give a finished map to the earliest word occurring on it in
+\file{input/order.tsv}. The first sixteen words are mixed. The
+rest of the order is
+\[
+ B,\ C_{20},\ C_{16},\ C_{12},\ C_{10},\ C_8,\ C_6,\ Z,\ C_5,\ A,\ C_4,\ C_3.
+\]
+The initial angular calculation lists all cyclic link words of
+positive defect with labels at most 60 and longest angle strictly
+less than the sum of the others. Each angle is at least $\pi/3$,
+so degrees three to five suffice. The independent integer check
+in \file{check.py} gives the same 333 words. In the residual
+alphabet the sign and ring calculations in \file{bounds.py} and
+\file{odd.py} implement the finite exclusions of \file{large.tex}.
+
+\begin{lemma}
+Equality of the canonical dart arrays used in the calculation is
+equivalent to equivalence of the two types.
+\end{lemma}
+\begin{proof}
+Choose an orientation and a first directed edge of a face.
+From a dart one knows its successor on that face and its opposite
+across the edge. These moves reach all darts. Number the darts in
+order of discovery, always visiting the successor before the opposite
+in a breadth-first traversal. Each row stores the corner label and
+the two indices. An isomorphism carries a rooted traversal into
+the corresponding traversal. Conversely equality of the arrays
+supplies the isomorphism. Take the least array over both orientations
+and all roots. Only a dart bearing the least label can start it.
+\end{proof}
+
+\section{Which searches may be shared?}
+The pass of a body can differ from the first word of its angular
+base. Write $H=C_6$ in this section. The reduction is the one in
+\file{pass-b.tex}. Its input is the labelled map. The inverse
+restores wheels and rectangular bevels, checks strict fans and
+corrected lengths, and opens admissible contacts on the resulting
+cores. A reduced map need not have uncorrected positive lengths.
+
+\begin{lemma}
+The preliminary decagon search for $B$ covers the angular bases
+needed in pass $C_{10}$.
+\end{lemma}
+\begin{proof}
+The reduction preserves the decagons. At this stage the alphabet
+permits $B$ but does not require it. Keep both the single and paired
+decagon lists before the test for a descendant containing $B$.
+For a finished descendant, a face on the triangular grid is $B$
+exactly when it has one acute corner. The two selections of descendants
+are therefore complementary. For an explicit implementation of
+the second selection see \file{ten.py}.
+\end{proof}
+
+\begin{lemma}
+The two preliminary seven-word searches for $B$, together with
+three additional hexagon collars, cover every angular base needed
+in pass $C_6$.
+\end{lemma}
+\begin{proof}
+For a triangular-grid face let $a$ be its number of acute corners
+and $b$ its number of obtuse corners. Then $2a+b=6$, so its
+number of sides is $6-a$. A cut changes one $3$ to $66$.
+The only new faces introduced by the inverse operations are
+rectangles and pentagons. In particular a hexagon in the final
+map has a triangular-grid ancestor, and every old acute corner
+of this ancestor must be cut.
+
+Consider the least collar order of \file{pass_b.py}.
+If the base contains a $B$ or one of the first 101 hexagonal
+collars, the first tree already covers it. If it contains a
+hexagon but no such collar, the least of the three deferred
+hexagonal collars present supplies the root. Otherwise the
+ancestor is $T,A$ or $Z$. The second tree marks an ancestor
+and requires cuts at all but one old acute corner. Its exemption
+allows the exempt corner to be cut, so it covers the required
+case. The extra hexagon traversal uses the suffix of the same
+collar table in ordinary order, with no marked cuts.
+We take the union of the three outputs as complete canonical
+arrays \emph{before} the selection for $B$.
+\end{proof}
+
+\section{An interval restriction at one collar}
+Write each link with the hexagon first. The extra collars are
+\[
+ (6335,6353,6533)^2,\qquad (6335,6533)^3,\qquad (6353)^6 .
+\]
+We describe a necessary test on the first.
+The only hypothesis from the reduction is a strict spherical fan with
+common dihedral angles across edges. All arguments take place in its vertex
+links. There is no assumption of positive lengths on the angular base.
+A sector labelled $j$ is a link side of length $\alpha_j=\pi-2\pi/j$.
+A fold here means the cosine of the \emph{interior} dihedral angle.
+Put
+\[
+ a=\cos\alpha_3=\tfrac12,\quad b=\sin\alpha_3=\tfrac{\sqrt3}2,
+ \quad c=\cos\alpha_6=-a,\quad
+ d=\cos\alpha_5=\tfrac{1-\sqrt5}4,\quad e=\sin\alpha_5.
+\]
+
+For a strict spherical quadrilateral the incoming fold determines
+the outgoing one. Its diagonal separates two nondegenerate spherical
+triangles on opposite sides, each determined by the cosine law.
+Write $D$ for this transfer at $6533$.
+The $6335$ transfer is $D^{-1}$ by reversing the link. The $6353$
+transfer $M$ is an involution for the same reason. The six folds are
+therefore
+\[
+ D(x),\quad x,\quad m=M(x),\quad D(m),\quad m,\quad x.
+\]
+Write $y=D(x)$. At the panel of fold $x$ between $6335$ and $6353$,
+the two spoke folds $u,v$ are obtained by computing the other diagonal
+of each link in two ways,
+\[
+ u=\frac{cd+be y-a^2}{b^2},\qquad
+ v=\frac{ca+b^2m-ad}{be}.
+\]
+Both are strictly decreasing in $x$. The two ends of a spoke have
+the same fold in the abstract fan.
+
+Both seed sectors on this panel are $3$. The face word therefore
+forces $T$ or $Z$. For $Z$ the far end at the adjacent pentagon has
+consecutive sectors $6,5$. The remaining link path has length strictly
+less than $132^\circ$, hence at most $120^\circ$ on this alphabet.
+Its end rays must satisfy
+\[
+ cd+be v\ge c.
+\]
+For $T$ the two spokes end at one vertex. The known sectors there are
+$i,3,5$, with $i=3$ or $6$, since the corner face contributing $i$
+has a $3$ on the seed. The other rays of this chain in coordinates
+where its central side has ends $(1,0,0),(a,b,0)$ are
+\[
+ (p,qu,q\sqrt{1-u^2}),\qquad
+ (ad+be v,bd-ae v,e\sqrt{1-v^2}),
+\]
+where $(p,q)=(\cos\alpha_i,\sin\alpha_i)$.
+Convexity places both rays on the same side of the central plane.
+Put $A=ad+be v$, $L=bd-ae v$. The dot product is
+\[
+ G_i=p A+q\bigl(uL+e\sqrt{1-u^2}\sqrt{1-v^2}\bigr).
+\]
+For $i=3$ the missing path has length at most $120^\circ$, for $i=6$
+at most $60^\circ$. Thus $G_3\ge c$ or $G_6\ge a$, respectively.
+The weak inequalities include coincidence of the extreme rays and
+require no assumption that the remaining rim is simple.
+
+The test in \file{hexagons.py} computes necessary bin bounds. It covers the intersection of the hinge ranges for
+$6533,6353$ by closed intervals. It encloses $m=M(x),y=D(x),D(m)$
+by diagonal transfer, applying the three gap inequalities to both
+$x$ and $m$. It discards a gap only if its upper bound lies strictly
+below the lower bound for the required cosine. Every unresolved
+interval of width at most $2^{-18}$ contributes all bins intersecting
+its $x$ and $y$ enclosures, including both bins at a shared boundary.
+The shift by three corners covers the other two values.
+Masks $2^8,2^{15}$ result. The nondegenerate determinant tests in
+the transfer are justified by strictness of the four-sector links
+in the reduced fan. Artificial zero-length contacts have already
+been contracted, so no positive length or strictness of a missing
+rim path is required. There is no claim that an arbitrary weak
+fan with flat link corners must satisfy the transfer argument.
+
+\section{Development and final balance}
+The three extra roots visit respectively $5\,753$, $6\,672\,675$
+and $2$ nodes. Only the second emits closed maps. Its 56 marked
+outputs give 15 unmarked arrays, disjoint from the $7\,476$
+preliminary seven-word maps. The necessary test asks for a
+triangular-grid face on which every old acute corner is available
+for a cut. In the corrected length equations require the corresponding
+corrections to be positive. At a vanished wheel contact the perturbation
+in \file{pass-b.tex} preserves the corrected sides, so the test
+does not require positive uncorrected lengths on the base.
+
+The initial screen retains 503 maps. Restore candidate cores and
+verify their link systems. Of 750 candidates, 746 admit a strict
+fan. The other four have unit-metric obstructions. On each strict
+core choose a subset of admissible contacts modulo all automorphisms.
+Retain a choice precisely when the corrected system admits positive
+lengths, some triangular-grid face has no acute corners left and
+none has exactly one. A face is tested as soon as all its contacts
+are decided. The inverse contraction recovers the same core.
+The result is $223$ contributing bases, $738$ contributing cores
+and $11\,249$ finished types before excluding the standard examples.
+
+\begin{proof}[Proof of the enumeration theorem]
+Each individual traversal covers its alternatives by the geometric
+inputs and the preceding lemmas. The terminal five-word search
+in \file{lemmas.tex} handles the entire complementary alphabet.
+For every explicit output, \file{reconcile.py} reads the cycles
+of the successor permutation and finds the first word present.
+No other pass can own that map. In pass $B$, contraction assigns
+a unique ordinary core or a paired-decagon parent. The orbit
+calculation counts precisely one representative of every permissible
+choice on its parent. The verifier recomputes it, then sums one
+positive row per parent. The two sums are $30\,335\,900$ and
+$22\,916\,715$. An angular base shared with another pass contributes
+only through its descendants satisfying the required final word test.
+
+The standard families are the prisms, antiprisms, one-ended
+sections and middle sections of antiprisms of order $n\geq3$.
+The last two have a $C_{2n}$ face. For each $j=20,16,12,10,8,6$,
+remove the prism and antiprism of order $j$ and both sections
+of order $j/2$. For the last five words remove the prisms and
+antiprisms of orders 3 through 5. The triangular prism, for example,
+belongs to the rectangle pass. These thirty distinct canonical maps
+are constructed and removed exactly once. No other member of the
+series uses only the allowed constant labels. The balance is
+\[
+\begin{array}{lr}
+\toprule
+\text{Passes}&\text{Finite types}\\
+\midrule
+01\text{--}16\quad\text{Early mixed words} &155\\
+17\quad B&53\,252\,615\\
+18\text{--}22\quad C_{20}, C_{16}, C_{12}, C_{10}, C_8 &49\,384\\
+23\quad C_6&11\,245\\
+24\text{--}28\quad Z, C_5, A, C_4, C_3&6\,319\\
+\midrule
+\text{Total}&53\,319\,718\\
+\bottomrule
+\end{array}
+\]
+\end{proof}
+
+\section{Reproduction}
+The command \file{run.py fresh --task all} computes both component
+searches and the joint enumeration in a new output directory.
+The option \file{--replay} of \file{check.py} repeats every compiled
+traversal, including branches with no output. The ordinary check
+trusts the ledgers for those branches. Both compare all canonical
+output arrays outside $B$, check the geometric certificates, and
+recompute the orbit counts in $B$. Digests index the records.
+The equality tests for maps use the complete dart arrays.
+Neither mode is a second implementation of the whole proof.
+The precise invocation and file layout are given in \file{README.md}
+and \file{formats.md}.
+\end{document}

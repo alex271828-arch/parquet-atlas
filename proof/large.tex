@@ -1,0 +1,375 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amssymb,booktabs,microtype}
+\newtheorem{lemma}{Lemma}
+\newtheorem*{result}{Reduction and count}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\dg}{^\circ}
+\newcommand{\topic}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\title[Large constant faces]{Parquet polyhedra\\
+\large Reduction at the large constant faces}
+\date{}
+\begin{document}
+\maketitle
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+
+A type records the incidence map of maximal facets of a convex
+three-dimensional polyhedron and their corner angles, allowing reflection.
+Write $\alpha_j=\pi-2\pi/j$, $c_j=\cos\alpha_j$, $s_j=\sin\alpha_j$,
+and $C_j=j^j$ for the equiangular $j$-gon. Put $T=C_3$. After the
+first sixteen passes the remaining words are the $C_j$ and
+\[
+ A=3636,\qquad Z=3366,\qquad B=36666.
+\]
+We take the face-word theorem and the earlier passes as inputs.
+The four standard families are prisms, antiprisms and the types obtained
+by cutting off one or both ends of an antiprism parallel to its bases.
+All lengths in a given face word are free subject to shared positive
+edges and face closure. In particular $C_4$ means a rectangle.
+
+\begin{result}
+Outside the standard families, even allowing $B$, the constant labels
+belong to $\{3,4,5,6,8,10,12,16,20\}$. After removing the types containing
+$B$, the following passes are disjoint by largest label. They contribute
+$49\,384$ types.
+\[
+\begin{array}{c|rrrrr}
+  \text{largest label}&20&16&12&10&8\\ \hline
+  \text{nonstandard types}&27&2&3&49\,235&117
+\end{array}
+\]
+\end{result}
+
+This companion gives the geometric reductions and the obligations of the
+finite computations. We adapt the large-face argument of Gr\"unbaum and
+Johnson \cite{gj} to mixed face words. For the decagonal inverse we use the reduction and
+realization lemmas of \file{pass-b.tex}. The inequalities and constructions
+below apply to every representative unless a witness is explicitly chosen.
+
+\section{Propagation and parallel sections}
+
+A proper vertex has a strictly convex spherical link of perimeter below
+$2\pi$, with every side shorter than the others together. A trivalent
+corner fixes the interior dihedral cosine along the edge between $i,j$
+with opposite sector $k$ at
+\[
+ d(i,j;k)=\frac{c_k-c_i c_j}{s_i s_j}.
+\]
+A quadrivalent link with specified incoming fold has at most one outgoing
+fold. Draw the diagonal from the first new ray to the second basal ray.
+Of the two spherical circle intersections for the last ray, convexity
+requires the one opposite the first basal ray across the diagonal.
+Reversing the list inverts this construction.
+
+\begin{lemma}
+For $n\ge12$ every belt about $C_n$ has one exterior list, up to reversal,
+from $(4,4),(4,5),(3,k)$ with $k\ge5$, or $(3,3,3)$.
+The two labels of an unequal pair alternate along the edges.
+\end{lemma}
+\begin{proof}
+The exterior sum lies strictly between $\alpha_n$ and $2\pi-\alpha_n$,
+giving the list. For the triple, with incoming cosine $x$, the diagonal
+has length below $120\dg$. Extending the first $60\dg$ arc by a further
+$60\dg$ puts its endpoint farther than $60\dg$ from the second basal ray,
+by convexity at the intervening vertex. The two cosine rules give
+\[
+ c_6<c_nc_3+s_ns_3x<c_n+\tfrac12<c_5 .
+\]
+The two trivalent $3,6$ folds give the endpoints of this interval.
+On an edge the adjacent panel has equal labels at its ends or changes
+between $3$ and $6$. A change would require $c_k=c_n+1/2$ at the
+$3$ end, or an endpoint of the open interval. Both are impossible.
+The trivalent rule now recovers the opposite label uniquely.
+\end{proof}
+
+\topic{Tests one edge farther}
+In a $(3,k)$ belt with $k\ne6$ a panel between the constant $k$-gons
+is $T$ or $Z$. At a triangle apex with $k\ge7$ the three sectors
+leave less than $60\dg$, so equality of the spoke folds requires $n=k$,
+outside the strict link budget. At a trapezoid end the gap has cosine
+$c_n-c_k$. For $k\ge8$ this is negative and at most $90\dg$ can be added.
+For $k=7$ at $n=14,18$ and all $n\ge22$ it is different from
+$c_3,c_4,c_5$, the only possibilities. Odd $n$ already fails alternation.
+The labels $7,9,11$ will be removed before considering $12,16,20$.
+
+For $(3,5)$ the outgoing pentagon rays at a triangle apex have opposite
+transverse components of magnitude $c_5-c_n$, by resolving them along
+the triangle base. Their chord exceeds one, while only $60\dg$ fits.
+At a trapezoid end the gap exceeds $120\dg$ with less than $132\dg$
+available. Only $7$ could work, requiring $\alpha_n=q$, where
+\[
+ q=\arccos(c_5+c_7),\qquad \alpha_{16}<q<\alpha_{18}.
+\]
+This excludes every even $n$. For $(4,5)$ the far gap is $\alpha_n$.
+A split fan below $162\dg$ has sum at most $150\dg$ and must strictly
+exceed the gap. Thus the pentagon's neighbors would alternate between
+rectangles and $C_n$, impossible. Rectangles in a $(4,4)$ belt translate
+the base by a common perpendicular vector. A cap continuing beyond this
+rim needs a fan sum strictly between $\alpha_n$ and $\pi$ at every
+corner, forcing the excluded $(3,5)$ belt. The single face gives a prism.
+
+\begin{lemma}\label{sec}
+In the $(3,6)$ belt for even $n\ge12$, put $m=n/2$. Either the body
+is in a clipped family or there is a parallel section $C_m$ with
+a cap of constant pair $(3,4)$ or $(3,5)$. Only $n=12,16,20$ can
+give such a further cap.
+\end{lemma}
+\begin{proof}
+The folds have cosines $\pm\tan(\pi/n)/\sqrt3$. The $3,3$ panels
+are $T$ or $Z$. Every intervening $6,6$ panel must have $3$ at both
+next corners. Indeed a $6,6$ slant end spans a gap of cosine
+$c_n+1/2\in(c_6,c_5)$ with less than $120\dg$ remaining.
+At a triangular apex two neighboring $6$'s would require opposite
+labels $6,n$ on one spoke. For neighbors $3,6$ the difference of
+their outgoing rays has orthogonal components of magnitudes
+$\sqrt3/2$ and $|1/2+2c_n|$ in the triangle plane and zero normal
+component. The squared chord is strictly between $2$ and $2-2c_5$
+for $n=12,14,16$, and larger for $n\ge18$. Again no sector fits.
+Hence the intervening panels have consecutive $3,6,6,3$ and are $Z$.
+
+Their opposite edges are horizontal. They meet at triangle apices or
+are joined by horizontal trapezoid edges. The directions omit exactly
+the triangular basal directions, so positive turns total $2\pi$.
+This circuit bounds the section since each wall supports it. The angles
+are $\alpha_m$ at apices and $\alpha_n$ at trapezoid ends. One closing
+face forces uniform angles and gives the two clipped possibilities.
+Otherwise the upper sectors sum to more than the section angle and
+less than $\pi$, since the lower sectors use $\pi$. They are $3,4$
+or $3,5$, with only $3,5$ possible at $\alpha_n$.
+A change of angle across a $5$-edge gives unequal folds. Across a
+$3$-edge one has, for $m=6,\ldots,11$,
+\[
+ d(m,3;5)<d(n,3;5)<d(m,3;4).
+\]
+These comparisons follow by substitution. For $m\ge12$ only $3,5$
+fits, and the two possible orders give strictly increasing fold cosines
+as functions of the section angle. Thus the section is uniform.
+The $\alpha_n$ option fails the pentagon test. At $\alpha_m$ the
+equal-fold rule propagates the companion of $3$. Alternation requires
+$m$ even, and $m\ge12$ fails the same pentagon test.
+\end{proof}
+
+\section{The three exterior triangle sectors}
+
+\topic{Virtual strip}
+Set $t=\pi/n$. The preceding strict bounds give
+$|\cos D_i|<\tan t/\sqrt3$ for the basal folds $D_i$.
+Their transfer is a decreasing involution. For monotonicity, differentiate
+the fixed scalar product of the two ascending rays with respect to the
+two basal angles. The derivatives have the same strict sign by the
+oriented triple products of the convex link. Thus the folds alternate.
+
+Place unit triangles at these folds on a regular auxiliary $n$-gon.
+This copies the actual directions, since the successive edge turns
+are fixed. Adjacent apices $V_i$ have distance one by the intervening
+$60\dg$ sector. For their horizontal radii $r_i$, angles $\beta_i$
+between the two outgoing apex chords and ascending fold cosines $g_i$,
+projection onto the basal edge gives
+\[
+ r_i=\tfrac12\cot t-\tfrac{\sqrt3}2\cos D_i,\qquad
+ \sin(\beta_i/2)=r_{i-1}\sin(2t)=\tfrac14-\tfrac34g_i .
+\]
+The fixed radius is $1/(2\sin t)$ by the unit chord. The two radii
+straddle it, so $\beta_H=\max\beta_i\ge\alpha_n$ and
+$\beta_L=\min\beta_i>\pi-4t$.
+
+\topic{Odd length}
+On an odd circuit the link is symmetric. A sufficiently shallow cut
+parallel to the base inserts a direction halfway through each turn,
+giving $C_{2n}$ with trivalent $3,6$ corners. Indeed the two rising
+rays are mirror images and the removed corner triangle is equilateral.
+An edge panel keeps its word, and a middle panel replaces one $3$ by
+$6,6$, staying in the alphabet including $B$. For odd $n\ge7$ the
+section lemma puts every vertex off the old base in one opposite plane.
+Thus the original middle panels were triangular and the edge panels
+uniformly $T$ or uniformly $Z$. Undoing the cut gives a standard type.
+
+\topic{Even length}
+First take a largest label $n\ge22$. Then treat $14,18$ under the
+resulting ceiling $20$, and finally $12,16,20$ after excluding the
+smaller odd labels. Put $h=\sin(\beta_H/2)$, $l=\sin(\beta_L/2)$.
+For the estimates at $12,14,16$ we use
+\[
+ 1\le U(h,l)=\frac{h^2+l^2-2hl\cos(2t)}{\sin^2(2t)}
+       +\left(\frac{\sqrt3}2-\frac{\sqrt{3-\tan^2t}}2\right)^2 .
+\]
+This bounds the squared unit chord by bounding the height difference.
+It increases with $h\ge l$ and is convex in $l$. At these three sizes
+the largest label is at most $20$ and $\beta_H\le168\dg$.
+Otherwise a high $3,6$ end spans more than $174\dg$, a $6,6$ end
+has gap cosine $1/2-h\in(c_6,c_5)$, and the remaining triangular apex
+would itself span more than $168\dg$. All violate the remaining budget.
+With $h\le\sin84\dg$, testing $U$ at $l=\cos(2t)$ and the proposed
+upper endpoint excludes $l\le0.91,\sin70\dg,\sin72\dg$, respectively.
+
+At every parity the $6,6$ gap is impossible. Two $6$'s flanking a
+triangle require $g_i=-1/3$, also impossible. Mixed neighbors give
+squared chord $3/4+(2\sin(\beta_i/2)-1/2)^2$. Above $140\dg$ this
+exceeds $2-2c_5$. At $n=12$ equality with $2-2c_5$ is the sole
+exception to check. It fixes
+$u=\sin(\beta_i/2)=(1/2+\sqrt{2-2c_5-3/4})/2$.
+The opposite angle exceeds $156\dg$, forcing triangular neighbors
+there. Thus the middle panels on the $3$ and $6$ sides of this apex
+are respectively $T$ and $Z$. To check the forced pentagon, put the low apex $V_0$ at
+azimuth zero and let $O=(\tfrac12\cot t,\tfrac12,0)$.
+For $e=V_0-V_{-1}$, $z=V_1-O$, $f=V_{-2}-V_{-1}$, parallelism of the
+two bases of $Z$ gives the ray $z$ at $V_0$. The pentagon thus
+continues along $z+2c_5e$ at $V_{-1}$. Substituting the radii above,
+with $r_{-1}=u/\sin(2t)$ and the adjacent unit chord, gives
+$.40<(z+2c_5e)\cdot f<.41$, whereas the remaining $60\dg$ requires $1/2$.
+
+Consequently every middle panel has three consecutive $3$'s, hence is
+a triangle. Each upper station uses $\pi$ below. Distinct stations
+cannot coincide, since either they are different corners of a common
+facet or their disjoint fans would exhaust the defect. The rim gap is
+$x=\beta_i$ at an apex and $x=(\pi+\beta_i)/2$ at a $Z$ end.
+A single upper sector propagates one closing face. The rising lengths
+are equal around the strip, so three vertices of one parity at equal
+height force this face horizontal. Unequal supplementary folds would
+give $r_1+r_2=\cot t$ and, by the unit chord, $|r_1-r_2|=\tan t$,
+contrary to the strict fold bounds. Thus the top is uniform, giving
+an antiprism or its clipped type.
+
+If all fans split, a $4$ needs two adjacent stations below $150\dg$,
+but only isolated low apices qualify. This leaves $3,5$ throughout.
+An upper triangle would have outgoing chord at least
+$2c_5-\cos x_1-\cos x_2>1$ at its apex. For $n\ge14$ use one
+endpoint at least $\alpha_n$ and both above $140\dg$. At $12$ use
+$h^2+l^2>1.8196$, obtained from $U\ge1$ and
+$h-l<\sin84\dg-0.91$, or two $Z$ ends above $150\dg$.
+An upper $Z$ at $x>144\dg$ forces label $7$ and $x=q$ by the
+slant test. This is absent after the odd exclusions and impossible
+at a high station for $n\ge18$. At $14$ it precludes every $Z$ edge
+panel and forces $\beta_H=q$. Testing $U(\sin(q/2),l)$ at
+$l=\cos(2t),\sin72\dg$ forces $\beta_L>144\dg$, hence also
+$\beta_L=q$. Equal folds instead give $\alpha_{14}\ne q$.
+
+\section{Odd labels below twelve}
+
+The preceding argument first bounds a largest label by $21$, then
+removes odd labels above $12$ and the two sizes $14,18$.
+\file{bounds.residual_signs()} checks the key chord, fold and radius
+comparisons at these cutoffs by algebraic signs or outward-rounded
+intervals. The intervening geometric implications, including the
+special $12$ calculation, are mathematical steps.
+
+For $n=11,9,7$ successively, \file{odd.verify()} enumerates ordered
+pairs and triples by the strict link inequalities. Starting at every
+pair fixes the first fold. Propagation and exact return leave only
+$(4,4)$ and, when admissible, $(5,5)$. The latter forces distinct
+$n$-gons at the last corner of a side pentagon, exceeding its budget.
+A cap above rectangles needs a $3$ on exactly one incident edge at
+each station, impossible on an odd cycle.
+
+The all-quadrivalent lists factor into blocks
+\[
+ M_j=(3,j,3),\qquad D_j=(3,3,j)(j,3,3)
+\]
+because a basal $4$ or $5$ continues unchanged. The indices are $3,4,5$
+where admissible, with no $D_3$. The cyclic words of weight $n$,
+counting a $D$ twice and allowing reflection, number $838,198,612$
+respectively. For mixed indices subdivide the full initial cosine
+interval. Reject a closed interval only if cyclic return or every
+possible panel at some join fails. A surviving unresolved interval
+stops verification.
+
+For a common index, $D_j$ returns the input and the odd number of
+$M_j$ forces the symmetric fold. Index $3$ was covered by the parallel
+cut. For $4,5$ the joined-panel test forces a triangle and a single
+$n$-sector at each end of every $M_j$. At $4$ the last rectangle
+corner either overfills or forces an excluded anchored list.
+Index $5$ occurs only at seven. Two $M$'s cannot meet, and perfect
+alternation would require $3\mid7$. At a $D_5D_5$ join the forced
+triangle and its flanks fix three equilateral triangles. The next
+pentagon ray has two possible lifts. \file{odd.junction} intersects
+the two unit-sphere circles and rejects both by the remaining angle
+budget. This finishes the common alphabet reduction before pass $B$.
+
+\section{Enumeration after pass $B$}
+
+\topic{Orders 20, 16 and 12}
+In Lemma~\ref{sec} close the cap temporarily by $C_m$. The collar
+dihedral there has cosine $-H$, $H=\tan(\pi/n)/\sqrt3$.
+A strict seam requires both $d(m,3;k)$ and $d(m,k;3)$ greater than $H$.
+This allows $k=4$ throughout and $k=5$ only at $20$.
+\file{large.high} takes every bracelet of $n/4$ choices $T,Z$,
+interleaves the $C_k$ panels and grows every cap, retaining the
+marked section. For $20$ the two choices of $k$ give $2$ and $25$
+types. At $16$ the top is a square or octagon. At $12$ the three
+choices $TTT,TTZ,ZZZ$ give tops $T,Z,C_6$ and $TZZ$ would give $B$.
+To reinsert the collar at unit slant scale, shift each endpoint of
+a section edge towards the other by $1/2$, outwards by
+$\tfrac12\tan(\pi/n)$ and down by
+$\sqrt{3-\tan^2(\pi/n)}/2$. Scale these shifts together so the edges
+stay positive. Consecutive shifted pairs are joined by unit triangles
+at that scale. \file{b_caps.verify_geometry} checks the directions
+and strict supports.
+
+\topic{The two smaller rings}
+For $10$ and $8$ there are $76$ and $44$ belts with a trivalent
+anchor. Without an anchor there is the uniform $M_3$ ring or a
+tiling by $M_4,D_4$, giving $15$ and $9$ unanchored belts in total.
+For $M_3$ use the two alternating values $u,v$ of $\sin(\beta_i/2)$.
+The four unit link rays have Gram determinant zero, with upper
+triangle $(1/2,1/2-v,c_n,1/2,1/2-u,1/2)$. At the ends of a middle
+triangle's third edge, impose a single missing angle or eliminate
+the common fold from two further Gram determinants. A far $6$ gives
+a single gap test. Resultants and field norms supply univariate
+polynomials. \file{b_caps.isolate} checks their real roots on the
+strict physical branch. Only the symmetric fold survives the rim tests.
+
+At $10$, \file{ten.continuous_check()} checks the $13$ rings containing
+$M_4$ by bounding the ascending cosine on the smaller-dihedral side
+of such a block. Equality alone would force two decagons at the
+opposite rectangle corner. At $8$ the analogous bounds isolate
+candidate folds, tested by \file{b_caps.exceptional}. For the pure
+dimer ring the corner trapezoids first give isolated gap equations.
+With triangular corners the rectangle tops are at the same height.
+An upper face cannot descend away from such an edge since height would
+then expose this edge alone. Transport the allowed upper sectors and
+folds across each intervening $T$ or $Z$, requiring a closed walk of
+length $n/2$ on the rectangle tops. Closed interval covers exclude
+the decagonal case. At eight, \file{b_caps.check_all()} tests the
+remaining intervals and isolates the final fold. Only a rectangle
+and an octagon survive as top faces. \file{large.dimer} verifies both.
+
+\topic{The removable crown}
+The open alternating crown has rectangles and $Z$ walls, short bases
+on the crown. Common slant length and equal rectangle inclination put
+the opposite edges on a parallel equiangular section. It either closes
+the body or replaces the crown by a seat. Conversely choose either
+parity of wall angles $\lambda_Z,\lambda_R$ with cosines
+$d(n,3;4),d(n,4;3)$ at the seat. At small height $a$ offset each
+support line inwards by $a\cot\lambda_i$. Since
+$\cot\lambda_Z=\cos(2\pi/n)\cot\lambda_R$, this makes the required
+rectangles and trapezoids on any positive seat. The seam test is
+$\cos\delta_i+\cos\lambda_i>0$ for each parent dihedral $\delta_i$.
+A newly exposed seat cannot itself have the open crown belt, whose
+$4,6$ sectors together with $4,3$ would consume $360\dg$.
+Thus it suffices to reattach to independently exhausted marked
+parents, including standard parents, and add the isolated crown.
+
+\topic{From searches to types}
+\file{large.py} uses a finite list of continuations at one exposed
+edge, since every closure must supply its opposite face. It permits
+the forced rim identifications. Failure to find a finite pivot must
+be explained by the crown or stops the search. For ordinary terminal
+maps a numerical proposal needs an exact positive solution of all
+face closures and a strict supporting realization, or an exact dual
+obstruction $L^{\mathsf T}y\ge0$, $L^{\mathsf T}y\ne0$ for the length
+matrix $L$. The decagon instead uses the full reduced search in
+\file{decagon.py}, before requiring a surviving $B$. Reduction preserves
+the decagons. \file{ten.py} restores the unpaired candidates and tests
+their supports with the decagon equations. At paired decagons the
+independent bevels are taken modulo the labelled-map group. In both
+cases a face with exactly one $3$ would be $B$ and is forbidden.
+There are $695$ unpaired and $48\,544$ paired maps before standard
+removal. Finally forget all markings, compare entire canonical maps,
+and remove the four standard members at each order.
+\begin{thebibliography}{1}
+\bibitem{gj} B.~Gr\"unbaum and N.~W.~Johnson,
+\emph{The faces of a regular-faced polyhedron},
+J. London Math. Soc. \textbf{40} (1965), 577--586.
+\end{thebibliography}
+\end{document}
