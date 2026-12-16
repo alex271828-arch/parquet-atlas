@@ -8,7 +8,7 @@ In a cyclic word a label k stands for the interior angle (1 − 2/k)π. The sum 
 
 [words.tsv](input/words.tsv) records the constant rule and the 19 mixed words in the order transcribed from Pryakhin, Lemma 1. [order.tsv](input/order.tsv) uses the order in which the enumeration assigns a finished type to its earliest eligible face. Its first two characters give the ordinal of the pass. The four parametric constructions in [standards.json](input/standards.json) are excluded from the finite total.
 
-[five-order.txt](input/five-order.txt) is the priority prefix of the five-word search. The complete schedule must also cover its complement in the derived collar list. The snapshot check verifies that priority indices are distinct and in range. The fresh search derives the full permutation and verifies which entries can own a map.
+[five-order.txt](input/five-order.txt) is a permutation of the zero-based indices of all derived five-word collars. It determines only the order of the searches. Both the generator and the verifier check the permutation.
 
 ## Data and identity
 
@@ -32,9 +32,9 @@ Collars are sorted first by decreasing sum of the charges (defect in degrees min
 
 The task `five-bases` includes the menu above. Under `evidence/five/` it adds the following records.
 
-* `search/coverage.json` gives the digest of the exact fold transport table and each group's ordered menu of global collar indices, table digest, charge bound, symmetry mode and half-open interval `[first, end)` of local owner indices.
-* `search/GROUP/ledger.json` has one row per job in owner order. Fields are local index, nodes, marked outputs, completion flag, required charge mask, unfinished charge mask, sum of charge multiplicities and fold rejections. Timings and process assignments are omitted.
-* `search/GROUP/closed.maps.gz` contains sorted marked maps with multiplicity. The first face is the chosen owner. Each corner gives a vertex number and a star index. The decoder checks that the star rotates correctly around the vertex.
+* `search/coverage.json` gives the digest of the exact fold transport table. The single group `all` records the full permutation, table digest, minimum d of zero, ordinary mode and the entire range of starting indices.
+* `search/all/ledger.json` has one row per job in owner order. Fields are local index, nodes, marked outputs, completion flag, required charge mask, unfinished charge mask, sum of charge multiplicities and fold rejections. Every completed row has flag 1, required mask 8191 and unfinished mask 0. Timings and process assignments are omitted.
+* `search/all/closed.maps.gz` contains sorted marked maps with multiplicity. The first face is the chosen owner. Each corner gives a vertex number and a star index. The decoder checks that the star rotates correctly around the vertex.
 * `search/raw.json.gz` is the sorted union of canonical maps before geometric screening. `recognition/certificates.jsonl.gz`, `recognition/screen.json` and `recognition/bases.json.gz` record the screening decisions, counts and prospective bases.
 
 Under `results/five/`, `bases.json.gz`, `cores.json.gz` and `types.json.gz` are sorted arrays of canonical maps. The rows of `ancestry.tsv` point from each type to its core and base by zero-based array position and give the first eligible word. `development.json` reports the outcomes. `core-certificates.jsonl.gz` follows the sorted candidate cores that reach the full fan test. `unused.json.gz` records prospective bases without descendants. `undecided.json.gz` must be empty.

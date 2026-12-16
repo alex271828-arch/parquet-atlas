@@ -7,6 +7,7 @@ struct Entry { int w; I edge[5]; bool ok; I out[5]; };
 static Entry memo[1<<16];
 static bool started=false;
 static string chars[max_words];
+#include "compare.hpp"
 bool bounded(int w,int n,I *iv){
     uint64_t h=w;
     for(int i=0;i<n;i++){
@@ -23,6 +24,7 @@ bool bounded(int w,int n,I *iv){
         m.ok=false;
         A side[5];
         for(int i=0;i<n;i++){side[i].c=iv[i];if(!side[i].tighten())return false;}
+        if(!seven && !comp::bound(w,n,side))return false;
         Star t;
         t.w.resize(n);
         for(int j=0;j<(n==3?1:n);j++){
@@ -351,7 +353,11 @@ bool trial(const ::State &s,const ::Work &a,I *iv,uint64_t allowed,int budget){
     Int width=S/1000000;
     int j=-1;
     for(int i=0;i<s.dart_count;i++)
-        if(iv[i].u-iv[i].l>width){width=iv[i].u-iv[i].l;j=i;}
+        if(s.twin[i]>=0 && iv[i].u-iv[i].l>width &&
+           (!a.count || (owner[i]<9 && ::star[word[i]].valence==4))){
+            width=iv[i].u-iv[i].l;
+            j=i;
+        }
     if(j<0)return true;
     Int mid=iv[j].l+width/2;
     I cells[max_darts];
@@ -365,7 +371,15 @@ bool filter(const ::State &s,const ::Work &a,I *iv){
     if(!initialized)init();
     if(!exact(s))return false;
     uint64_t allowed=candidates(s,iv);
-    if(a.count)return possible(s,a,iv,allowed);
+    if(a.count){
+        if(!possible(s,a,iv,allowed))return false;
+        // On every fourth vertex also try a bounded bisection of the
+        // widest paired fold at a quadrivalent vertex among the first
+        // nine. A surviving or unfinished cell keeps the whole branch.
+        if(seven || s.vertex_count%4)return true;
+        fuel=20;
+        return trial(s,a,iv,allowed,10);
+    }
     if (seven) {
         if(!network(s,iv,(1ULL<<s.vertex_count)-1))return false;
         allowed&=candidates(s,iv);

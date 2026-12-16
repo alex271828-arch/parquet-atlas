@@ -42,7 +42,7 @@ Assembly copies and verifies both components. By default it computes the extra h
 
 ### Verify the combined package
 
-If using the separate certificate ZIP, extract it beside the source ZIP. From the parent of both extracted directories use the following commands with `all` in place of `build/all`.
+Use the verifier from the same revision as the run. The [earlier certificate ZIP](../release/README.md#frozen-test-package) uses the former eight-group search and needs its matching source ZIP. For a new assembly with an existing B component, regenerate the five-word component with the command below.
 
 ```sh
 .venv/bin/python -IBu proof/check.py build/all --workers 32
@@ -93,13 +93,15 @@ print(examples(folder, index=0, limit=1))
 
 ## Five-word enumeration
 
-The task `five-bases` covers the last five passes jointly. The face words are Z = 3366, P = 55555, A = 3636, R = 4444 and T = 333. The computation starts with these words and the restrictions in [lemmas.tex](lemmas.tex). It produces the canonical map and one chain of ancestors for every type. Remove standard family members **after** development.
+The task `five-bases` covers the last five passes jointly. The face words are Z = 3366, P = 55555, A = 3636, R = 4444 and T = 333. The computation starts with these words and the reductions in [lemmas.tex](lemmas.tex). It produces the canonical map and one chain of ancestors for every type. Remove standard family members **after** development.
 
 ```sh
 .venv/bin/python -IBu proof/run.py fresh --task five-bases --workers 32 --out build/five
 ```
 
-The inputs are [order.tsv](input/order.tsv) and [five-order.txt](input/five-order.txt). The latter is a scheduling preference. The program derives all collars, completes the order and checks coverage. It checks the initial menu before proceeding to closed maps. The group `R-high` may take about 14 minutes on 32 Linux workers. See [formats.md](formats.md) for outputs.
+The inputs are [order.tsv](input/order.tsv) and [five-order.txt](input/five-order.txt). The second file orders all collars. The generator and verifier independently require a permutation of the derived list. Each of the 4,862 collars starts one search with all thirteen charge budgets. Mark a face carrying the least collar present in a map, forbid earlier collars and keep ties until the mark is erased. This also covers the last rectangle and all trapezoid stars without separate geometric exclusions.
+
+On 32 Linux workers the full computation took 6 minutes 48 seconds, including 98 seconds in the compiled search. A full replay took 5 minutes 32 seconds. The 9,040 distinct candidates yielded 410 contributing angular bases, 1,169 ordinary cores and 6,325 types including six standard examples. See [formats.md](formats.md) for outputs.
 
 ### Verify the five-word enumeration
 
@@ -108,14 +110,14 @@ The inputs are [order.tsv](input/order.tsv) and [five-order.txt](input/five-orde
 .venv/bin/python -I -B proof/check.py build/five --workers 32 --replay
 ```
 
-Choose one command. Both regenerate the menu and fold tables, check the partition of roots, validate all emitted maps and recompute the geometric decisions and ancestry with the supplied certificates. The first accepts the search ledger for branches with no output. **Use the second for a full repeat of the enumeration.** It traverses the rejected branches too and requires agreement on each ledger and sorted stream of marked maps. Replay shares the worker implementation with generation.
+Choose one command. Both regenerate the menu and fold tables, check complete coverage of the ordered collar list, validate all emitted maps and recompute the geometric decisions and ancestry with the supplied certificates. The first accepts the search ledger for branches with no output. **Use the second for a full repeat of the enumeration.** It traverses the rejected branches too and requires agreement on each ledger and sorted stream of marked maps. Replay shares the worker implementation with generation.
 
-A distributed computation may instead be assembled with `run.py collect --task five-bases --jobs DIR --workers 32 --out build/five`. This mode consumes completed worker directories, checks input and source digests, then performs the same map and geometry stages. The receipt records the mode. A full replay can verify such a result on one machine without the original jobs.
+A distributed computation may instead be assembled with `run.py collect --task five-bases --jobs DIR --workers 32 --out build/five`. This mode reads one complete worker directory under `DIR/all`, checks input and source digests, then performs the same map and geometry stages. The receipt records the mode. A full replay can verify such a result on one machine without the original jobs.
 
 ### Where to read the five-word argument
 
-1. [angular.py](angular.py), [belts.py](belts.py) and [domains.py](domains.py) form the collar list and compute fold domains. [check.py](check.py) independently constructs marked walks, checks closed circuits and reconstructs the permitted owners. The equality and isolated-rectangle lemmas are geometric inputs.
-2. [worker.cpp](worker/worker.cpp) grows vertices from a least marked collar. It accounts for every donated subtree. [angular.py](angular.py) checks the resulting stars, owners and charges. [maps.py](maps.py) takes the union over unmarked maps, identifying reflections by comparing complete dart arrays.
+1. [angular.py](angular.py), [belts.py](belts.py) and [domains.py](domains.py) form the collar list and compute fold domains. [check.py](check.py) independently constructs marked walks, checks closed circuits and verifies that every collar starts a search.
+2. [worker.cpp](worker/worker.cpp) grows vertices from a least marked collar. It accounts for every donated subtree. [compare.hpp](worker/compare.hpp) bounds folds by comparison with certified reference links. [domains.hpp](worker/domains.hpp) tries interval subdivision during growth and keeps a branch whenever the test is inconclusive. [angular.py](angular.py) checks the resulting stars, owners and charges. [maps.py](maps.py) takes the union over unmarked maps, identifying reflections by comparing complete dart arrays.
 3. [screening.py](screening.py) and [unit_metric.py](unit_metric.py) test the angular maps. [reduction.py](reduction.py) reverses the contractions, tests each core and opens it. [links.py](links.py) and [phase.py](phase.py) support the geometric tests. [five.py](five.py) assigns the final counts. A base contributes only if a descendant survives.
 
 ## Smaller controls

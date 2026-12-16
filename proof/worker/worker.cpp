@@ -265,11 +265,10 @@ static void load_marks() {
 
 int main(int argc, char **argv) {
     if (argc == 2 && string(argv[1]) == "--links") return closed_links::run();
-    if (argc != 8) throw runtime_error("table first last d output workers ordinary|isolated|ordered|marked");
-    isolated_rectangle = string(argv[7]) == "isolated";
+    if (argc != 8) throw runtime_error("table first last d output workers ordinary|ordered|marked");
     marked = string(argv[7]) == "marked";
     seven = marked || string(argv[7]) == "ordered";
-    if (!seven && !isolated_rectangle && string(argv[7]) != "ordinary") throw runtime_error("unknown search mode");
+    if (!seven && string(argv[7]) != "ordinary") throw runtime_error("unknown search mode");
     int first = stoi(argv[2]), last = stoi(argv[3]), workers = stoi(argv[6]);
     if (workers < 1 || workers > max_workers || first < 0 || last < first)
         throw runtime_error("invalid scope");
@@ -280,8 +279,6 @@ int main(int argc, char **argv) {
     int n = 0;
     while (n < int(required.size()) && required[n]) ++n;
     if (lo < 0 || lo > hi || last >= n) throw runtime_error("scope");
-    if (isolated_rectangle && (first || last || lo!=4 || root.at(0).size()!=4))
-        throw runtime_error("invalid isolated-rectangle scope");
     // d=12-p-u. The three bills per vertex are residual charge,
     // angular defect divided by six, and pentagon corners plus five per apex.
     ledger = Ledgers{};

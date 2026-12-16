@@ -348,52 +348,12 @@ def verify_menu(folder, stars, ordered, *, only_menu=True):
 
 
 def verify_partition(rings, groups):
-    """Check coverage by the least collar, independent of the scheduling code."""
-    expected = {"prefix", "R-first", "R-middle", "R-high", "R-noZ", "Z", "A", "PT"}
-    require(set(groups) == expected, "search families")
-    universe = set(range(len(rings)))
-    face = ["".join(s[0] for s in ring) for ring in rings]
-
-    def check(name, allowed, before=0, minimum=0, mode="ordinary"):
-        job = groups[name]
-        ids = job["menu"]
-        require(len(ids) == len(allowed) and set(ids) == allowed and
-                job["first"] == before < job["end"] <= len(ids) and
-                job["minimum_d"] == minimum and job["mode"] == mode, name)
-        return set(ids[before:job["end"]])
-
-    prefix = check("prefix", universe)
-    rest = universe - prefix
-    rect = {i for i in rest if face[i] == "4444"}
-    first = check("R-first", rest)
-    second = check("R-middle", rest, len(first))
-    require(groups["R-first"]["menu"] == groups["R-middle"]["menu"], "common rectangle order")
-    other = first | second
-    require(other < rect and len(rect - other) == 1, "rectangle partition")
-    tip, = rect - other
-    require(rings[tip] == ["43333"] * 4, "isolated rectangle")
-
-    def rotates(s, w):
-        return len(s) == len(w) and (s in w+w or s[::-1] in w+w)
-
-    isolated = {i for i in rest - other if all("4" not in s or rotates(s, "43333") for s in rings[i])}
-    require(check("R-high", isolated, minimum=4, mode="isolated") == {tip}, "high d")
-    require(check("R-noZ", {i for i in isolated if face[i] != "3366"}) == {tip}, "no Z")
-    for i in isolated:
-        for s in rings[i]:
-            defect = 360 - sum(180 - 360 // int(k) for k in s)
-            require(defect - 12*s.count("5") - 60*(s == "33333") == 30*s.count("4"),
-                    "charge identity")
-
-    no_r = {i for i in rest if all("4" not in s for s in rings[i])}
-    require(no_r <= isolated, "equality alphabet")
-    z = {i for i in no_r if not any(rotates(s, "3356") for s in rings[i])}
-    require(check("Z", z) == {i for i in z if face[i] == "3366"}, "Z owners")
-    other = {i for i in no_r if face[i] != "3366"}
-    require(check("A", other) == {i for i in other if face[i] == "3636"}, "A owners")
-    pt = {i for i in other if all("6" not in s for s in rings[i])}
-    require(check("PT", pt) == pt and all(face[i] in ("333", "55555") for i in pt), "last owners")
-    print(f"Accounted for {len(universe):,} collars under the equality and isolated-rectangle lemmas.")
+    require(set(groups) == {"all"}, "one search")
+    job = groups["all"]
+    require(sorted(job["menu"]) == list(range(len(rings))) and
+            job["first"] == 0 and job["end"] == len(rings) and
+            job["minimum_d"] == 0 and job["mode"] == "ordinary", "all collars and budgets")
+    print(f"Every one of the {len(rings):,} collars starts a search with every budget.")
 
 
 def verify_fresh(folder, workers=4, replay=False):

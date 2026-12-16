@@ -49,6 +49,7 @@ proof/tests/pentagon.json	Check	planned	proof/README.md
 proof/unit_metric.py	24-28	intrinsic unit tests	proof/unit_metric.py
 proof/worker/CMakeLists.txt	Worker	planned	proof/README.md
 proof/worker/balance.hpp	Worker	simultaneous budgets	proof/worker/balance.hpp
+proof/worker/compare.hpp	Worker	spherical link comparison	proof/worker/compare.hpp
 proof/worker/domains.hpp	Worker	fold domains	proof/worker/domains.hpp
 proof/worker/dyadic.hpp	Worker	outward rounding	proof/worker/dyadic.hpp
 proof/worker/growth.hpp	Worker	vertex growth	proof/worker/growth.hpp

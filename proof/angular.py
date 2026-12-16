@@ -175,71 +175,12 @@ def five_menu(words):
     return stars, rows, cells, trace
 
 
-def _cyclic(s):
-    return min(t[i:] + t[:i] for t in (s, s[::-1]) for i in range(len(s)))
-
-
-def _residual(s):
-    deficit = 360 - sum(DEGREES[k] for k in s)
-    q, remainder = divmod(deficit - 12 * s.count("5"), 30)
-    if remainder or deficit <= 0 or q < 2 * (s == "33333"):
-        raise ValueError("invalid star charge")
-    return q - 2 * (s == "33333")
-
-
 def scopes(rings, priority):
-    """Yield (name, permitted collars, first, end, minimum d, symmetry mode).
-
-    The collar order is a choice. Every unlisted index enters the complement.
-    The suffix uses the equality and isolated-rectangle lemmas, so verify
-    their combinatorial hypotheses before making any cuts.
-    """
-    def check(ok):
-        if not ok:
-            raise ValueError("the collar partition hypotheses failed")
-
-    def word(i):
-        return "".join(s[0] for s in rings[i])
-
-    def heads(ids, w):
-        n = sum(word(i) == w for i in ids)
-        check(n > 0 and all(word(i) == w for i in ids[:n]))
-        return n
-
-    def omit(ids, c):
-        return [i for i in ids if all(c not in s for s in rings[i])]
-
-    priority = list(priority)
-    rest = sorted(set(range(len(rings))) - set(priority))
-    check(sorted(priority + rest) == list(range(len(rings))))
-    yield "prefix", priority + rest, 0, len(priority), 0, "ordinary"
-    order = ("4444", "3366", "3636", "55555", "333")
-    ids = sorted(rest, key=lambda i: (order.index(word(i)), sum(len(s) == 5 for s in rings[i]),
-                                      -sum(len(s) == 3 for s in rings[i]), i))
-    n = heads(ids, "4444")
-    check(n > 8)
-    # The first split is solely for scheduling, with precisely the same alphabet.
-    yield "R-first", ids, 0, 7, 0, "ordinary"
-    yield "R-middle", ids, 7, n-1, 0, "ordinary"
-    check(list(rings[ids[n-1]]) == ["43333"] * 4)
-    isolated = [i for i in ids[n-1:] if all("4" not in s or _cyclic(s) == "33334" for s in rings[i])]
-    check(isolated[0] == ids[n-1])
-    check(all(_residual(s) == s.count("4") for i in isolated for s in rings[i]))
-    # Here d = 2r. With Z, the strip lemma excludes r = 1.
-    # The two scopes can overlap without Z. Unmark the union before counting.
-    yield "R-noZ", [i for i in isolated if word(i) != "3366"], 0, 1, 0, "ordinary"
-    yield "R-high", isolated, 0, 1, 4, "isolated"
-
-    plain = omit(ids, "4")
-    check(all(_residual(s) == 0 for i in plain for s in rings[i]))
-    # At equality the mixed-fold lemma applies only to maps containing Z.
-    z = [i for i in plain if all(_cyclic(s) != "3356" for s in rings[i])]
-    yield "Z", z, 0, heads(z, "3366"), 0, "ordinary"
-    other = [i for i in plain if word(i) != "3366"]
-    yield "A", other, 0, heads(other, "3636"), 0, "ordinary"
-    pt = omit(other, "6")
-    check(all(word(i) in ("333", "55555") for i in pt))
-    yield "PT", pt, 0, len(pt), 0, "ordinary"
+    """One permutation of all collars. Every collar starts one search."""
+    ids = list(priority)
+    if sorted(ids) != list(range(len(rings))):
+        raise ValueError("invalid collar order")
+    yield "all", ids, 0, len(ids), 0, "ordinary"
 
 
 def scope_tables(table, rings, priority):

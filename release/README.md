@@ -24,7 +24,7 @@ Start with the [enumeration theorem](../proof/census.tex) and its hypotheses. Th
 | 01–16 | [The prism and slab proof](../proof/early.tex) covers the sixteen mixed words, horizontal supports and first collapse. | [The local tests](../proof/collars.py) compare vertex links and folds. [The enumerator](../proof/early.py) checks even runs and produces 122 prisms and 33 slabs with witnesses. |
 | 17 and 23 | The [reduction and inverse moves](../proof/pass-b.tex) use preservation of strict fans, weak-link comparison and uniqueness of the parent. See the [base reduction](../history/research/b_universal/pass-b-bases.tex), [openings](../history/research/b_universal/pass-b-enumeration.tex) and [support argument](../history/research/b_universal/stages/support.tex). | The shared seven-word trees and three extra hexagon roots supply angular maps. The programs check fan and length certificates, develop cores and count descendants in their final passes. |
 | Residual labels and 18–22 | The [large-face argument](../proof/large.tex) uses parallel sections and the removal of crowns. See the [residual bound](../history/research/parquet_gj_residual.tex), [decagon closures](../history/research/parquet_c10_closures.tex) and [octagon analysis](../history/research/parquet_c8_pass.tex). | The finite sign and ring tests, cap constructions and orbit selections give the maps for the five largest surviving constant words. |
-| 24–28 | The [five-word lemmas](../proof/lemmas.tex) use the reduction, equality and isolated-rectangle arguments. See the [joint search](../history/research/z_universal/angular-complete.tex). | The search accounts for all 4,862 collars, develops the 410 contributing bases and removes the six standard members. |
+| 24–28 | The [five-word argument](../proof/lemmas.tex) uses canonical reduction, comparison of spherical links and exhaustive growth from every collar. | The search accounts for all 4,862 collars, develops the 410 contributing bases and removes the six standard members. |
 
 ### Earlier sources for the collar calculations
 
@@ -44,6 +44,12 @@ The [porting plan](../planning/PLAN.md) predates the common proof for 06, 08, 09
 The original C3 and five-menu controls ran from an unrelated working directory on macOS arm64, with only the eight Python files and the pass order in a renamed, read-only directory. Python 3.10, 3.12 and 3.14 ran with isolated imports, no bytecode writes, an empty executable search path and no prior results. Both tasks produced byte-identical output across these interpreters. The triangle run including verification took under a second. The collar run including verification took about 16 seconds on one core. A removed sphere, a displaced center, missing cap evidence and a changed edge mask all triggered rejection. The five-word search extends this test to Linux.
 
 ### Five-word search
+
+A single traversal from all 4,862 collars visited 3,469,630 nodes and produced 18,451 marked maps, giving 9,040 distinct candidates. On 32 Linux workers the computation took 407.6 seconds including geometric certification and development. A second machine repeated the search with full replay in 332.3 seconds. Every root ledger and the sorted marked outputs agreed. The complete arrays of 410 contributing bases, 1,169 ordinary cores and 6,325 types, together with the ancestry table, agree with the earlier computation. The two search orders have different intermediate candidates.
+
+The [current mathematical description](../proof/lemmas.tex) supersedes the five-word search in the earlier guide. Use the original verifier with any saved eight-group run. The stored historical evidence and catalogue remain unchanged.
+
+#### Earlier eight-group tests
 
 A fresh distributed run generated the menu and exact pin transports from the two text inputs, split eight groups across two Linux machines with 32 workers each and assembled the result on macOS arm64 and Linux x86-64. The worker times summed to 1,114 seconds. Seven groups ran in parallel with the 842-second last-rectangle task. These times exclude setup, screening and development.
 
@@ -98,7 +104,7 @@ The macOS assembly took 14 minutes 5 seconds with seven workers, excluding the p
 
 ### Frozen test package
 
-The test uses two separate archives. Extract them to the same directory, follow [the installation instructions](../proof/README.md), then run `.venv/bin/python -IBu proof/check.py all --workers 8` there. This keeps the evidence separate from the inputs. The shorter test checks the ledgers and reconstructs the outputs. Add `--replay` to regenerate the discarded branches too.
+The two archives below predate the single five-word search. Use the checker inside that source archive with its matching certificates. Extract them to the same directory, follow [the installation instructions](../proof/README.md), then run `.venv/bin/python -IBu proof/check.py all --workers 8` there. This keeps the evidence separate from the inputs. The shorter test checks the ledgers and reconstructs the outputs. Add `--replay` to regenerate the discarded branches too.
 
 | File | Members | SHA-256 |
 |---|---:|---|
@@ -109,4 +115,4 @@ The source archive contains the proof directory, omitting only the checkout-spec
 
 The initial certificate check took 13 minutes 6 seconds. After adding the common even-run argument, the second check took 13 minutes with the executable files and inputs of that version. Both verified all 28 passes, the separation of standard families and the same 53,319,718 total. Neither timed check used `--replay`.
 
-The current archive adds the complete collar checks for passes 01–16. From the directory containing the extracted proof run `python3 -IBu proof/early.py` after installing the locked dependencies. A standalone Python 3.10 run took 54 seconds on one core. With Python 3.12 a read-only extraction in a new directory reproduced and compared all 155 canonical records in 46 seconds. The two executions agreed on the resulting map sets. The new regression covers the early passes. The full verifier timings above refer to the earlier source version.
+That archive adds the complete collar checks for passes 01–16. From the directory containing the extracted proof run `python3 -IBu proof/early.py` after installing the locked dependencies. A standalone Python 3.10 run took 54 seconds on one core. With Python 3.12 a read-only extraction in a new directory reproduced and compared all 155 canonical records in 46 seconds. The two executions agreed on the resulting map sets. The new regression covers the early passes. The full verifier timings above refer to the earlier source version.

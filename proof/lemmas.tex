@@ -301,9 +301,8 @@ The computation now continues from the list in Section 4.
 A \emph{contributing base} is a reduced angular map with at least one
 successful inverse construction ending in a parquet type.
 An ancestor need not have ordinary positive edge lengths.
-The computation uses the angular reduction, equality, isolated-rectangle
-and link comparison lemmas of the classification. We state their roles
-explicitly. The programs check the finite steps conditional on these lemmas.
+We use canonical reduction, its inverse and the comparison of spherical
+links. Every collar in the list starts a search under the same rules.
 
 \para{The three levels}
 In the normal fan, contract two $566$ cells along the edge between
@@ -335,79 +334,19 @@ The search retains all applicable $d\in\{0,\ldots,12\}$ simultaneously.
 Each vertex costs at least $12^\circ$, so $V\le60$.
 
 \para{The least collar}
-Mark a face carrying the least collar of the map. The file
-\file{input/five-order.txt} prioritizes a subset for speed. Compute its complement
-and verify the union is a permutation. After the first $4\,436$ choices,
-order the remaining $426$ by $R,Z,A,P,T$. Excluding an earlier owner
-also excludes every star requiring that absent face.
-
-\begin{center}
-\begin{tabular}{@{}lrrl@{}}
-\toprule
-Scope&Available collars&Jobs&Restriction\\
-\midrule
-Prefix&4,862&4,436&All $d$\\
-First rectangles&426&7&All $d$\\
-Further rectangles&426&12&All $d$\\
-Last rectangle, no $Z$&262&1&All $d$\\
-Last rectangle, $Z$ permitted&319&1&$d\ge4$\\
-$Z$ without $R$&80&8&Equality lemma\\
-$A$ without $R,Z$&209&6&All remaining stars\\
-$P,T$ alone&33&33&All remaining stars\\
-\midrule
-Total&&4,504&\\
-\bottomrule
-\end{tabular}
-\end{center}
-There are $4\,503$ distinct marked owners. The last rectangle has two
-jobs with possible overlap. The other $359$ collars cannot be least
-under the tests below. These may still be used in a later position
-whenever the scope admits them.
-
-\newpage
-\sect{6. Why a completed search covers the roots}
-\para{Last rectangle}
-The last $R$ has four $43333$ corners. Every rectangle then has those
-same corners. Delete collars requiring any other star on a rectangle.
-The checker verifies $q_v$ equals the number of rectangle sectors at
-each remaining vertex. Hence $2d=4r$ for $r$ rectangles.
-The isolated-rectangle lemma for $d=2$ and $Z$ would require two
-short trapezoid bases incident to the single rectangle, impossible with
-these stars. We use the lemma in its reduction form, including inheritance
-to a descendant or realization of the ancestor. With $Z$ absent, every
-$d$ is retained.
-
-For the higher-charge job, choose the rectangle and its reading minimizing
-the tuple of its four neighboring collar indices. During growth a comparison
-stops at the first unknown entry. Only a proved smaller tuple excludes the
-current rooting. Ties survive.
-
-\para{No rectangle}
-In this suffix all remaining residual charges vanish. The equality lemma
-for $p+u=12$ excludes the cyclic star $3356$ on a contributing base
-containing $Z$. This is the form of the lemma for reduced maps, including
-the case in which only a descendant without $Z$ is known.
-The program reinstates $3356$ before searching maps without $Z$.
-Once both $Z$ and $A$ are absent, no $6$ sector is possible.
-The checker reconstructs these sets from the full menu and verifies
-that no required owner is missing.
-
-\para{Transferring a restriction to an ancestor}
-The two uses of a restriction involving $Z$ deserve care. If a
-descendant contains $Z$, the exceptional rectangle corners persist
-and none of the contractions creates a $3356$ star. If instead the
-descendant lacks $Z$, all its faces have constant words or word $3636$.
-Unit edge lengths close every one of them. There is no edge between
-two $6$ sectors of a face, so in passing to the base only wheels need
-be removed. Their five corrections are all one. Transfer this unit
-to each incident radius, also restoring positive lengths at vanished
-contacts. The resulting lengths close the base without corrections.
-The direction argument in Section 7 now makes the base a realization
-to which the relevant lemma applies.
+The generator and checker verify that \file{input/five-order.txt}
+is a permutation of all $4\,862$ collar indices. In any contributing
+base mark a face whose collar comes first among those present. In
+the search from this collar forbid all earlier ones. Keep ties until
+the mark is erased. Every search starts with all thirteen budgets.
+In particular the single-rectangle case at $d=2$ is included, as
+are rectangle-free maps containing $Z$ and the cyclic star $3356$
+at $d=0$.
 
 \begin{lemma}
-Given the local restrictions, their geometric hypotheses and the preceding
-owner choices, the vertex search covers every contributing base.
+The vertex search from the ordered collars covers every contributing
+base, provided the search rejects a branch only when a necessary
+condition for completion fails.
 \end{lemma}
 \begin{proof}
 Fix a completion and one of its permitted markings. At any free half-edge
@@ -422,6 +361,8 @@ Thus a valid child remains at each step. Vertex insertions are bounded
 and each further pairing consumes two free ends.
 \end{proof}
 
+\newpage
+\sect{6. Necessary conditions during growth}
 \para{Defect in an open disk}
 For $k$ free ends, let $v,e,f$ count the vertices, edges and faces
 added in the disk. There are $2e-k$ new corners and $v-e+f=1$.
@@ -434,6 +375,51 @@ Count repetitions on the boundary. The sum of new defects lies
 in $12\mathbb Z_{\ge0}+30\mathbb Z_{\ge0}$, excluding $6$ and $18$.
 If $K=0$, all ends must pair off. If $K>0$, three distinct old
 vertices must supply ends, by three-connectivity.
+
+\para{Comparison at a vertex}
+Let $L$ be a strict spherical link of degree four or five.
+Choose a convex reference link with the same cyclically ordered sides.
+At degree four take a strict quadrilateral. At degree five insert one
+straight corner in an edge of a strict quadrilateral.
+Write $x_i$ and $c_i$ for the corresponding exterior dihedral cosines.
+The local form of Cauchy's comparison lemma, including the weak-link
+case, gives the following alternative. Either all $x_i=c_i$, or the
+cyclic sequence of differences $x_i-c_i$ has at least four changes of
+sign after zeros are deleted. The cosine of the exterior dihedral
+increases with the interior angle of the link.
+
+Suppose the bounds prove $x_j>c_j$ or $x_j<c_j$ at one ray.
+List the binary sign patterns consistent with that sign and having
+at least four changes. At a straight reference corner require the
+negative sign, since $c_i=1$ there. If every pattern gives the same
+sign at $i$, impose $x_i\ge c_i$ or $x_i\le c_i$ accordingly.
+These inequalities are safe even at equality. Assigning either sign
+to a zero cannot decrease the number of changes counted after
+deleting zeros. For a quadrilateral the signs must alternate.
+
+\para{Certifying the references}
+For five sides merge two adjacent sides only when their sum is
+less than $\pi$. For the quadrilateral prescribe one exterior cosine
+$k/1024$, where $k$ is an integer with $|k|<1024$. Compute the
+diagonal opposite this corner by the spherical cosine law. Require
+two nondegenerate triangles on opposite sides of the diagonal.
+At either endpoint the two angles $\alpha,\beta$ must have sum less
+than $\pi$, equivalently $\cos\alpha+\cos\beta>0$. These strict tests
+certify convexity. Restore the straight corner when required.
+The program \file{worker/compare.hpp} discards uncertain references.
+Each certified reference gives a necessary condition on its own,
+so the sampling need not exhaust the space of links.
+
+\para{Early subdivision}
+When the vertex count is divisible by four, consider paired edges
+incident to a quadrivalent vertex among the first nine vertices.
+The worker may split a wide cosine interval near its midpoint into
+two closed intervals with a common endpoint. Propagate each part
+through the links and relaxed length equations. Reject only if
+both parts are excluded. At a depth or work limit keep the branch.
+The choice and frequency of these subdivisions affect the search
+cost. The interval operations in \file{worker/domains.hpp} and
+\file{worker/dyadic.hpp} round outwards on the $2^{-44}$ grid.
 
 \newpage
 \sect{7. Which bases contribute}
@@ -509,32 +495,27 @@ of the five terminal face words, up to reflection, gives
 The arrows take all feasible inverse images. The figures below are
 outputs of the computation. No target count is used as a stopping rule.
 
+\para{One traversal}
+The $4\,862$ searches visit $3\,469\,630$ nodes and emit $18\,451$
+marked maps. Erasing the mark and identifying reflections gives
+$9\,040$ distinct candidates. All roots finish with no outstanding
+subtrees.
+
 \begin{center}
-\begin{tabular}{@{}lrrr@{}}
+\begin{tabular}{@{}lrr@{}}
 \toprule
-Search group & Nodes & Marked maps & Distinct maps\\
+Obstruction & Excluded & Left\\
 \midrule
-Priority prefix &989,073&6,301&4,941\\
-First rectangles &6,996,064&2,320&655\\
-Further rectangles &1,708,575&40&15\\
-Last rectangle, no $Z$ &283,515&867&74\\
-Last rectangle, $d\ge4$ &43,217,579&5,492&927\\
-$Z$ without $R$ &195,349&9&7\\
-$A$ without $R,Z$ &89,965&6,512&2,196\\
-$P,T$ alone &72,724&82&55\\
-\midrule
-All groups, taking the union &53,552,844&21,623&8,814\\
+Weak links with a straight corner & 8,524 & 516\\
+Incompatible fold intervals & 37 & 479\\
+Incompatible corrected lengths & 58 & 421\\
+Different convex hull for the unit metric & 11 & 410\\
 \bottomrule
 \end{tabular}
 \end{center}
-The two last-rectangle groups share 56 distinct maps. Every other
-pair is disjoint. The least-owner rule separates the groups, while
-the canonical dart encoding identifies repetitions within each group.
 
-\para{Screening and development}
-A forced flat fold excludes $7\,266$ maps and incompatible intervals
-exclude $1\,059$. Another 58 fail corrected length feasibility and 21 fail
-the unit-metric test. All 410 remaining bases have descendants.
+\para{Development}
+All 410 remaining bases have descendants.
 Of $1\,688$ proposed cores, 159 fail the local fold test, 224 fail the
 length test, 135 fail the full fan test and one has no compatible opening.
 No candidate remains undecided.

@@ -127,7 +127,6 @@ vector<vector<int>> root;
 vector<Jobs> available, required;
 int root_family, grid = 0;
 bool batched = false;
-bool isolated_rectangle = false;
 // A set bit in lower means every earlier family available in that job
 // was a root alternative. At this root, none of those can be used.
 Jobs lower;
@@ -312,7 +311,7 @@ struct Work {
     Cells cell[max_darts];
     uint64_t neighbors[max_vertices] = {};
     int triangles = 0, trapezoids = 0, quadrangles = 0;
-    int edges[6], finished[max_darts], nextside[max_darts];
+    int edges[6], finished[max_darts];
 };
 // The connected embedded graph starts with a facial cycle. Each open
 // complementary disk has k free stubs, separated by known face paths.
@@ -404,42 +403,6 @@ bool propagate(const State &s, Work &a) {
 // then every remaining cycle. A path with no longer allowed word
 // must close to itself. Repeat after such a forced pairing.
 
-// Every R is isolated, every one of its vertices has cyclic word 43333.
-// Hence the root rectangle may be chosen and oriented to minimize the
-// ordered list of its neighbours' collar families over all eight readings
-// of every rectangle. Until the first differing entry is determined a
-// comparison cannot prune. The root is the first four added vertices.
-bool least_rectangle(State &s,Work &a){
-    if (root_family!=0) throw runtime_error("isolated rectangle must be root zero");
-    int z[4];
-    for (int i=0;i<4;i++){
-        int path=a.path_id[s.twin[first_d[i]]];
-        a.nextside[path]=i;
-        z[i]=a.finished[path];
-    }
-    if (z[0]<0) return true;
-    auto against=[&](int d) {
-        int w[4];
-        for (int i=0;i<4;i++){
-            w[i]=a.finished[a.path_id[s.twin[d]]];
-            d=next_d[s.twin[d]];
-        }
-        for (int k=0;k<4;k++)
-            for (int dir:{1,-1})
-                for(int i=0;i<4;i++){
-                    int b=w[(k+dir*i+4)%4];
-                    if (z[i]<0 || b<0 || z[i]<b) break;
-                    if (z[i]>b) return false;
-                }
-        return true;
-    };
-    if (!against(first_d[0])) return false;
-    for(int f=0;f<a.faces;f++)
-        if (a.finished[f]==0 && f!=a.path_id[first_d[0]] && !against(a.head[f]))
-                return false;
-    return true;
-}
-
 bool scan(State &s, Work &a) {
     while (true) {
         int forced = -1, other = -1;
@@ -515,7 +478,6 @@ bool scan(State &s, Work &a) {
                 auto &r = trie[q];
                 bool is_open = s.twin[a.edges[n - 1]] < 0;
                 a.finished[a.faces]=is_open?-1:r.family;
-                a.nextside[a.faces]=4;
                 const auto *folds = is_open ? r.open_folds : r.closed_folds;
                 if (grid && is_open) {
                     a.cell[prev_d[first]] &= r.incoming;
@@ -587,7 +549,7 @@ void visit(State &s) {
     ++nodes;
     weighted += __builtin_popcountll(s.live);
     Work a;
-    if (!scan(s, a) || (isolated_rectangle && !least_rectangle(s,a)))
+    if (!scan(s, a))
         return;
     if (a.count && !hole_budget(s,a))
         return;
@@ -669,9 +631,7 @@ void visit(State &s) {
         }
         if (n == 0)
             return;
-        int iR=min(a.nextside[a.path_id[d]],a.nextside[a.path_id[next_d[d]]]);
         int score = n;
-        if (isolated_rectangle) score += 1024*iR - (n == 1 ? 10000 : 0);
         if (score < top) {
             top=score;
             best = d;

@@ -73,11 +73,10 @@ def word_dictionary(words, evidence):
     require([s["id"] for s in standards] == ["prism", "antiprism", "end", "middle"], "series")
     if evidence:
         stars, collars, _ = read(E / "five/search/menu.json")
-        prefix = (INPUT / "five-order.txt").read_text(encoding="utf-8").split()
-        priority = list(map(int, prefix))
+        schedule = (INPUT / "five-order.txt").read_text(encoding="utf-8").split()
+        priority = list(map(int, schedule))
         require((len(stars), len(collars)) == (148, 4862), "five-word menu")
-        jobs = set(range(len(collars)))
-        require(len(set(priority)) == len(priority) and set(priority) <= jobs, "root order")
+        require(sorted(priority) == list(range(len(collars))), "complete root order")
 
 
 def tables(evidence):
