@@ -51,6 +51,28 @@ Use the verifier from the same revision as the run. The [earlier certificate ZIP
 
 Choose one command. Both check the certificates, repeat the finite constructions, compare the full sorted map streams and recompute the totals. The first trusts the search ledgers for discarded branches. The second also re-executes every C++ enumeration and compares each ledger and sorted traversal output. Replay uses the same search implementation. For the record layout see [formats.md](formats.md).
 
+### Compare the construction families with the passes
+
+[catalogue.py](catalogue.py) implements Algorithm 14.2. For a verified combined census run
+
+```sh
+.venv/bin/python -IBu proof/catalogue.py build/all --by-core comparison.tsv
+```
+
+This uses only the portable proof directory and the combined census. To check the same comparison directly from the repository's deposited records, run
+
+```sh
+.venv/bin/python -IBu proof/catalogue.py
+```
+
+The second command uses the pass records in `results/` and regenerates the 32 finite maps of passes 18–20 with `large.high`. Neither command reads the family tables, the Atlas or historical files. Both use four workers by default. Use `--workers N` to change this. The optional `--by-core FILE` creates a new tab-separated file and refuses to overwrite an existing one.
+
+1. The panel count and the count of tips and bevels are necessary conditions from Chapter 5. The program checks that the selected **types**, counted with their pass contributions, exhaust exactly the independently proved totals of Family 1 and Families 2–5. It groups by complete canonical arrays. Digests serve as indices only.
+2. For each remaining core the program computes the completed contact graph. It enumerates every subset of the original contacts modulo the full map group, including reflections. It tests positive lengths on one representative per orbit. A core with no contacts already witnesses its empty opening.
+3. The program requires the two counts to agree **on each core**. In the output, `D` is the sum of the pass-17 column `B` and the later passes. `O` is the number of opening orbits left after the length test. The seven families give 4,166 cores, 112,244 subsets, 60,121 orbits and 4,134 exclusions, leaving 55,987 types.
+
+This comparison checks the construction rule against a census. It does not repeat the searches establishing that census.
+
 ## Pass B
 
 [The mathematical guide](pass-b.tex) describes the root cover, the geometric inputs and the two inverse constructions. A type must contain the word B = 36666 and use only the residual alphabet starting at 17-B in [order.tsv](input/order.tsv). No earlier list of bases or types is needed. The search takes the two largest trees in sequence on a single machine. Expect long pauses while a few expensive roots finish.
