@@ -141,18 +141,30 @@ def scale(u, r):
     return tuple(a * r for a in u)
 
 
-def root_interval(row):
-    # Identify and enclose exactly one real root by a rational isolating box.
-    denominator = 10**9
-    numerator = int(row["u"] * denominator)
-    lower = arb(numerator) / denominator
-    upper = arb(numerator + 1) / denominator
-    (u,) = (
-        root.real
-        for root, _ in fmpz_poly(list(row["poly"])).complex_roots()
-        if root.imag.is_zero() and lower < root.real < upper
-    )
-    return u, (numerator, numerator + 1, denominator)
+def certify_same_root(poly, isolated, exact):
+    """Identify a certified real root with a proposed algebraic value."""
+    value = REAL(0)
+    for coeff in reversed(poly):
+        value = value * exact + coeff
+    if value != 0:
+        raise ArithmeticError("Proposed value is not a root")
+    # Both roots lie in the hull. A strict derivative sign there proves
+    # identity by Rolle's theorem, even when other roots are nearby.
+    hull = isolated.union(ball(exact))
+    derivative = arb(0)
+    for j in range(len(poly) - 1, 0, -1):
+        derivative = derivative * hull + j * poly[j]
+    if not (derivative > 0 or derivative < 0):
+        raise ArithmeticError("Cannot certify a unique root on the common interval")
+
+
+def real_roots(polynomial):
+    """Yield the original enclosures of all distinct real roots, or stop."""
+    for z, _ in polynomial.complex_roots():
+        if z.imag.is_zero():
+            yield z.real
+        elif z.imag.contains(0):
+            raise ArithmeticError("Root not separated from the real axis")
 
 
 # Constructing exact octagonal shells by half-space intersection
@@ -1613,14 +1625,14 @@ def isolate(n=N, labels_allowed=LABELS, *, check_root=None):
     checked = 0
     possible = []
     for co in sorted(pols):
-        for root, _ in fmpz_poly(list(co)).complex_roots():
-            if not root.imag.is_zero():
-                continue
-            z = root.real
+        for z in real_roots(fmpz_poly(list(co))):
             if z < bound or z > 1:
                 continue
-            if z.overlaps(bound) or z.contains(1):
-                assert co in ({6: (-1, 2), 8: (-1, 0, 2), 10: (-1, -2, 4)}[n], (-1, 1))
+            if z.overlaps(bound):
+                certify_same_root(co, z, -c(n))
+                continue
+            if z.contains(1):
+                certify_same_root(co, z, REAL(1))
                 continue
             checked += 1
             x = (ball(mid) - z) / ball(slope)
@@ -1637,11 +1649,13 @@ def isolate(n=N, labels_allowed=LABELS, *, check_root=None):
             if pairs or any(far):
                 if check_root is not None:
                     check_root(co, z, pairs, far)
-                possible.append(dict(poly=co, u=float(z), v=float(other), pairs=sorted(pairs), far=far))
+                # Carry the original isolating ball into the rim test. No
+                # rounded root identifier or second root selection is needed.
+                possible.append(dict(poly=co, u=z, pairs=sorted(pairs), far=far))
     return dict(
         polynomials=len(pols),
         physical_isolants=checked,
-        local=sorted(possible, key=lambda r: r["u"]),
+        local=possible,
     )
 
 
@@ -1926,15 +1940,14 @@ def isolant():
     factors = []
     for fac, _ in poly.factor()[1]:
         factors.append(list(map(int, fac.coeffs())))
-        for z, _ in fac.complex_roots():
-            if not z.imag.is_zero() or z.real < lower or z.real > upper:
+        for z in real_roots(fac):
+            if z < lower or z > upper:
                 continue
-            assert z.real > lower and z.real < upper
+            if not (z > lower and z < upper):
+                raise ArithmeticError("Root not separated from a window endpoint")
             pp = pin()[0] * s(3)
-            value = 0
-            for coef in reversed(fac.coeffs()):
-                value = value * pp + int(coef)
-            assert value == 0 and lower < ball(pp) < upper
+            certify_same_root(factors[-1], z, pp)
+            assert lower < ball(pp) < upper
             found.append(pp)
     assert len(found) == 1
     pp = found[0]
@@ -2345,7 +2358,7 @@ def uniform(tests, rim, extend):
     table = isolate()
     survived = 0
     for row in table["local"]:
-        u, box = root_interval(row)
+        u = row["u"]
         x = (ball((1 - c(8)) / 2) - u) / ball(s(8) * s(3))
         y = interval_transfer(8, T, (x, (1 - x * x).sqrt()))[0]
         xs = (x, y) * 4
@@ -2372,13 +2385,7 @@ def uniform(tests, rim, extend):
         if valid:
             x0 = symmetric_fold()
             u0 = (1 - c(8)) / 2 - s(8) * s(3) * x0
-            # The approximate identifier in isolate is only a hint.
-            # The rational box contains a unique root of the polynomial.
-            value = 0
-            for coeff in reversed(row["poly"]):
-                value = value * u0 + coeff
-            assert value == 0
-            assert arb(box[0]) / box[2] < ball(u0) < arb(box[1]) / box[2]
+            certify_same_root(row["poly"], u, u0)
             assert transfer(8, T, x0) == x0
             assert valid == [((T,) * 8, (T,) * 8)]
             st, models, free = extend((T,) * 8, (fold_id(x0),) * 8, valid)

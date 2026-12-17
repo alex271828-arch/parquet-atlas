@@ -101,17 +101,7 @@ def _uniform():
             # Only the fixed point is left. Adjacent basal panel kinds
             # must agree, giving precisely the two starts in D.anti.
             count["symmetric"] += 1
-            value = REAL(0)
-            for coeff in reversed(poly):
-                value = value * exact_u + coeff
-            assert value == 0 and x.overlaps(ball(exact_u))
-            # Prove that the exact root and the isolated root coincide.
-            # Interval overlap alone would not suffice.
-            hull = x.union(ball(exact_u))
-            derivative = arb(0)
-            for j in range(len(poly) - 1, 0, -1):
-                derivative = derivative * hull + j * poly[j]
-            assert not derivative.contains(0)
+            K.certify_same_root(poly, x, exact_u)
             assert all(a == b and p == q for a, p, b, q in pairs)
             assert {a for a, p, b, q in pairs} == {"T3", "Z"}
 
