@@ -364,77 +364,77 @@ evidence/worker/B-marked.json	Worker	future output	evidence/README.md
 evidence/worker/B-ordered.json	Worker	future output	evidence/README.md
 evidence/worker/five-symmetric.json	Worker	future output	evidence/README.md
 evidence/worker/five.json	Worker	future output	evidence/README.md
-paper/appendices/A-tests.tex	Paper	planned	paper/README.md
-paper/appendices/B-running.tex	Paper	planned	paper/README.md
-paper/appendices/C-certificates.tex	Paper	planned	paper/README.md
-paper/appendices/D-figures.tex	Paper	planned	paper/README.md
-paper/appendices/E-matrix.tex	Paper	planned	paper/README.md
-paper/chapters/01-problem.tex	Paper	planned	paper/README.md
-paper/chapters/02-realizations.tex	Paper	planned	paper/README.md
-paper/chapters/03-infinite.tex	Paper	planned	paper/README.md
-paper/chapters/04-finite-counts.tex	Paper	planned	paper/README.md
-paper/chapters/05-constructive-families.tex	Paper	planned	paper/README.md
-paper/chapters/06-contact-graphs.tex	Paper	planned	paper/README.md
-paper/chapters/07-proof-method.tex	Paper	planned	paper/README.md
-paper/chapters/08-mixed-words.tex	Paper	planned	paper/README.md
-paper/chapters/09-bounds-and-reductions.tex	Paper	planned	paper/README.md
-paper/chapters/10-pass-b.tex	Paper	planned	paper/README.md
-paper/chapters/11-descending.tex	Paper	planned	paper/README.md
-paper/chapters/12-five-words.tex	Paper	planned	paper/README.md
-paper/chapters/13-reconciliation.tex	Paper	planned	paper/README.md
-paper/chapters/14-classical.tex	Paper	planned	paper/README.md
-paper/chapters/15-atlas.tex	Paper	planned	paper/README.md
-paper/figures/01-word.tex	Paper	planned	paper/README.md
-paper/figures/02-dictionary.tex	Paper	planned	paper/README.md
-paper/figures/03-realization.tex	Paper	planned	paper/README.md
-paper/figures/04-prisms.tex	Paper	planned	paper/README.md
-paper/figures/05-antiprisms.tex	Paper	planned	paper/README.md
-paper/figures/06-single-cut.tex	Paper	planned	paper/README.md
-paper/figures/07-double-cut.tex	Paper	planned	paper/README.md
-paper/figures/08-stabilizers.tex	Paper	planned	paper/README.md
-paper/figures/09-dodecahedron.tex	Paper	planned	paper/README.md
-paper/figures/10-seams.tex	Paper	planned	paper/README.md
-paper/figures/11-tip-states.tex	Paper	planned	paper/README.md
-paper/figures/12-matching.tex	Paper	planned	paper/README.md
-paper/figures/13-midpoint.tex	Paper	planned	paper/README.md
-paper/figures/14-wheel.tex	Paper	planned	paper/README.md
-paper/figures/15-diamonds.tex	Paper	planned	paper/README.md
-paper/figures/16-one-diamond.tex	Paper	planned	paper/README.md
-paper/figures/17-frames.tex	Paper	planned	paper/README.md
-paper/figures/18-paths.tex	Paper	planned	paper/README.md
-paper/figures/19-triangles.tex	Paper	planned	paper/README.md
-paper/figures/20-walls.tex	Paper	planned	paper/README.md
-paper/figures/21-cycles.tex	Paper	planned	paper/README.md
-paper/figures/22-folds.tex	Paper	planned	paper/README.md
-paper/figures/23-F.tex	Paper	planned	paper/README.md
-paper/figures/24-shortening.tex	Paper	planned	paper/README.md
-paper/figures/25-roofs.tex	Paper	planned	paper/README.md
-paper/figures/26-reductions.tex	Paper	planned	paper/README.md
-paper/figures/27-corrected-support.tex	Paper	planned	paper/README.md
-paper/figures/28-base-574.tex	Paper	planned	paper/README.md
-paper/figures/29-large-collars.tex	Paper	planned	paper/README.md
-paper/figures/30-growth.tex	Paper	planned	paper/README.md
-paper/figures/31-icosahedron.tex	Paper	planned	paper/README.md
-paper/figures/32-tail.tex	Paper	planned	paper/README.md
-paper/figures/33-seams-classical.tex	Paper	planned	paper/README.md
-paper/figures/34-atlas.tex	Paper	planned	paper/README.md
-paper/lemmas/b.tex	Paper	planned	paper/README.md
-paper/lemmas/classical.tex	Paper	planned	paper/README.md
-paper/lemmas/five.tex	Paper	planned	paper/README.md
-paper/lemmas/large.tex	Paper	planned	paper/README.md
-paper/lemmas/local.tex	Paper	planned	paper/README.md
-paper/lemmas/mixed.tex	Paper	planned	paper/README.md
-paper/lemmas/orbits.tex	Paper	planned	paper/README.md
-paper/lemmas/reduction.tex	Paper	planned	paper/README.md
-paper/main.tex	Paper	planned	paper/README.md
-paper/notation.tex	Paper	planned	paper/README.md
-paper/references.bib	Paper	planned	paper/README.md
+paper/appendices/A-tests.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/appendices/B-running.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/appendices/C-certificates.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/appendices/D-figures.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/appendices/E-matrix.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/chapters/01-problem.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/chapters/02-realizations.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/chapters/03-infinite.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/chapters/04-finite-counts.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/chapters/05-constructive-families.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/chapters/06-contact-graphs.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/chapters/07-proof-method.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/chapters/08-mixed-words.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/chapters/09-bounds-and-reductions.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/chapters/10-pass-b.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/chapters/11-descending.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/chapters/12-five-words.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/chapters/13-reconciliation.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/chapters/14-classical.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/chapters/15-atlas.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/figures/01-word.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/figures/02-dictionary.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/figures/03-realization.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/figures/04-prisms.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/figures/05-antiprisms.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/figures/06-single-cut.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/figures/07-double-cut.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/figures/08-stabilizers.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/figures/09-dodecahedron.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/figures/10-seams.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/figures/11-tip-states.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/figures/12-matching.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/figures/13-midpoint.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/figures/14-wheel.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/figures/15-diamonds.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/figures/16-one-diamond.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/figures/17-frames.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/figures/18-paths.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/figures/19-triangles.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/figures/20-walls.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/figures/21-cycles.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/figures/22-folds.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/figures/23-F.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/figures/24-shortening.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/figures/25-roofs.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/figures/26-reductions.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/figures/27-corrected-support.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/figures/28-base-574.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/figures/29-large-collars.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/figures/30-growth.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/figures/31-icosahedron.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/figures/32-tail.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/figures/33-seams-classical.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/figures/34-atlas.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/lemmas/b.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/lemmas/classical.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/lemmas/five.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/lemmas/large.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/lemmas/local.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/lemmas/mixed.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/lemmas/orbits.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/lemmas/reduction.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/main.tex	Paper	self-contained AMS-LaTeX manuscript	paper/parquet-polyhedra.tex
+paper/notation.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/references.bib	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
 paper/supplement.tex	Paper	planned	paper/README.md
-paper/tables/classical.tex	Paper	planned	paper/README.md
-paper/tables/families.tex	Paper	planned	paper/README.md
-paper/tables/matrix.tex	Paper	planned	paper/README.md
-paper/tables/passes.tex	Paper	planned	paper/README.md
-paper/tables/proof.tex	Paper	planned	paper/README.md
+paper/tables/classical.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/tables/families.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/tables/matrix.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/tables/passes.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
+paper/tables/proof.tex	Paper	superseded by single-file manuscript	paper/parquet-polyhedra.tex
 paper/cover.tex	Paper	guide cover and linked contents	paper/cover.tex
 paper/guide.py	Paper	typesets and joins the five notes	paper/guide.py
 paper/parquet-enumeration-guide.pdf	Paper	computational proof guide	paper/parquet-enumeration-guide.pdf
@@ -449,7 +449,7 @@ NOTICE.md	Project	snapshot version	NOTICE.md
 README.md	Project	snapshot version	README.md
 SHA256SUMS	Release	future release	release/README.md
 parquet-evidence.tar.gz	Release	future release	release/README.md
-parquet-polyhedra.pdf	Release	future release	release/README.md
+parquet-polyhedra.pdf	Release	private manuscript deposit	paper/parquet-polyhedra.pdf
 parquet-proof.tar.gz	Release	future release	release/README.md
 parquet-results.tar.gz	Release	future release	release/README.md
 parquet-site.tar.gz	Release	future release	release/README.md

@@ -2,7 +2,9 @@
 
 A private research snapshot of the classification of convex parquet polyhedra. A type records the incidence map of maximal faces and the angles at their corners. Mirror images count as one type. The catalogue records **53,319,718 finite types** in addition to four infinite families.
 
-[Computational proof guide](paper/parquet-enumeration-guide.pdf) · [Classification overview](paper/parquet-atlas-classification.pdf) · [Family and pass table](results/tables/pass-matrix.csv) · [Public Atlas](https://alex271828-arch.github.io/parquet-polyhedra/classification.html) · [Paper outline](paper/parquet-paper-plan.pdf)
+**[Parquet Polyhedra (PDF)](paper/parquet-polyhedra.pdf)** · [AMS-LaTeX source](paper/parquet-polyhedra.tex)
+
+[Computational proof guide](paper/parquet-enumeration-guide.pdf) · [Classification overview](paper/parquet-atlas-classification.pdf) · [Family and pass table](results/tables/pass-matrix.csv) · [Public Atlas](https://alex271828-arch.github.io/parquet-polyhedra/classification.html)
 
 ## Explore the results
 
@@ -54,7 +56,7 @@ After generating a combined census, run `python3 -IBu release/snapshot.py --evid
 * [proof/](proof/) contains the fresh computations, verifier, mathematical inputs and mathematical notes.
 * [results/](results/) contains the existing map streams, ancestry tables and classification tables.
 * [evidence/](evidence/) contains supporting records from the original searches.
-* [paper/](paper/) contains the manuscript outline, mathematical notes and proof diagram, with source links.
+* [paper/](paper/) contains the manuscript, its source and build instructions, the earlier outline and supporting notes.
 * [atlas/](atlas/) contains the consistency check and a Git submodule pointing to the public Atlas.
 * [history/](history/) preserves 4,324 original sources. Of these, 2,847 are in three ZIP files. Some original scripts depend on files within those archives.
 * [release/](release/) provides the deposit manifest, comparison with the plan and portable export instructions.

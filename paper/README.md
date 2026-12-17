@@ -1,6 +1,16 @@
-# Reading the classification
+# Parquet Polyhedra
 
-The [paper outline](parquet-paper-plan.pdf) proposes the chapters, proof dependencies and 34 plates for the manuscript. The manuscript is still in preparation. In the outline's section 8.10, the program named `nonagon_square` concerns the constant nine-gon. Sections 4 and 5 of the [early constructions](../proof/early.tex) give the common argument covering the mixed nonagon.
+**Serge Ferleger** · 17 December 2026 · [Read the paper (PDF)](parquet-polyhedra.pdf) · [AMS-LaTeX source](parquet-polyhedra.tex)
+
+Chapters 1–6 introduce the problem and describe the construction families. Chapters 7–14 prove the classification. Chapters 15 and 16 treat regular faces, conditional edges and the [Atlas of Parquet Polyhedra](https://alex271828-arch.github.io/parquet-polyhedra/classification.html). Appendix B explains how to run the [proof package at the revision cited in the paper](https://github.com/alex271828-arch/parquet-atlas/tree/3c8cfe5a75a317bdca0686c03e8f22615c0e5172/proof).
+
+The source includes the illustrations, tables and bibliography. To build the PDF, run the following command in this directory with Tectonic installed.
+
+```sh
+tectonic -X compile parquet-polyhedra.tex
+```
+
+The [earlier outline](parquet-paper-plan.pdf) records the original plan. The chapter numbering in the manuscript supersedes it.
 
 ## Computational guide
 
