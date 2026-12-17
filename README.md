@@ -1,6 +1,6 @@
 # Parquet Atlas
 
-A private research snapshot of the classification of convex parquet polyhedra. A type records the incidence map of maximal faces and the angles at their corners. Mirror images count as one type. The catalogue records **53,319,718 finite types** in addition to four infinite families.
+This public repository contains the paper *Parquet Polyhedra*, the computational proof and the classification data. A type records the incidence map of maximal faces and the angles at their corners. Mirror images count as one type. The catalogue records **53,319,718 finite types** in addition to four infinite families.
 
 **[Parquet Polyhedra (PDF)](paper/parquet-polyhedra.pdf)** · [AMS-LaTeX source](paper/parquet-polyhedra.tex)
 
@@ -17,7 +17,18 @@ The 28 enumeration passes and the 13 construction families describe the same fin
 | Constant words of lengths 20, 16, 12, 10, 8 and 6 | 60,629 | [Map registers and tables](results/README.md) |
 | Five remaining words, including Z | 6,319 | [The five-word census](paper/angular-complete.pdf) |
 
-The largest families are represented by construction choices and orbit counts. Explore them in the [public Atlas](https://alex271828-arch.github.io/parquet-polyhedra/classification.html). The [public repository](https://github.com/alex271828-arch/parquet-polyhedra) is the sole maintained source of the site. This project pins a specific revision for comparisons.
+The largest families are represented by construction choices and orbit counts. Explore them in the [public Atlas](https://alex271828-arch.github.io/parquet-polyhedra/classification.html). The [Atlas repository](https://github.com/alex271828-arch/parquet-polyhedra) is the sole maintained source of the site. This project pins a specific revision for comparisons.
+
+## Download the project
+
+Anyone can read the [paper](paper/parquet-polyhedra.pdf) and [proof package](proof/) without a GitHub account. To download the full history and the version of the Atlas used for comparison, run
+
+```sh
+git clone --recurse-submodules https://github.com/alex271828-arch/parquet-atlas.git
+cd parquet-atlas
+```
+
+The [ZIP download](https://github.com/alex271828-arch/parquet-atlas/archive/refs/heads/main.zip) includes the manuscript, proof, results and research archives. GitHub omits the contents of the Atlas submodule from ZIP downloads. The proof runs independently of the Atlas. For the [optional Atlas checks](#optional-atlas-checks), use the Git command above.
 
 ## Generate fresh evidence
 
@@ -62,4 +73,4 @@ After generating a combined census, run `python3 -IBu release/snapshot.py --evid
 * [release/](release/) provides the deposit manifest, comparison with the plan and portable export instructions.
 * [planning/](planning/) records the original design for the proof and manuscript. Proposed files and commands there may be absent from this snapshot.
 
-Review [NOTICE.md](NOTICE.md) before public distribution.
+See [NOTICE.md](NOTICE.md) for attribution and reuse information.

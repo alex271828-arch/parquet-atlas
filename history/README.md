@@ -1,6 +1,6 @@
 # Historical research on parquet polyhedra
 
-This private research snapshot preserves 4,324 original files. It follows the development of the classification from individual belt searches to angular bases, cores and their openings. The [source index](index.tsv) covers every file, including the contents of the three ZIPs.
+This research archive preserves 4,324 original files. It follows the development of the classification from individual belt searches to angular bases, cores and their openings. The [source index](index.tsv) covers every file, including the contents of the three ZIPs.
 
 ## Reading the archive
 
@@ -63,6 +63,6 @@ print(f"Verified {len(seen)} files")
 PY
 ```
 
-## Before reuse or public distribution
+## Before reusing archived programs
 
-Restoring the sources alone does not supply every external dependency, run environment, intermediate data file or previous machine configuration. Treat old launch, monitor, synchronization and cleanup scripts as historical records. They can contain original workstation paths, host names and server addresses. Review these settings before running any code. Before making this snapshot public, review machine metadata, attributions and redistribution rights, including third-party material in the archives. Any redacted edition needs its own checksums and source index.
+Restoring the sources alone does not supply every external dependency, run environment, intermediate data file or previous machine configuration. Treat old launch, monitor, synchronization and cleanup scripts as historical records. They can contain original workstation paths, host names and server addresses. Review these settings before running any code. See [the distribution notes](../NOTICE.md) for attribution and reuse information. Any redacted edition needs its own checksums and source index.
