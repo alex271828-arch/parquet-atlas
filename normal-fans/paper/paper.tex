@@ -1,0 +1,1694 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,tabularx,microtype,tikz}
+\usepackage[a4paper,textwidth=154mm,textheight=241mm,centering,
+            headheight=14pt,headsep=7mm]{geometry}
+\usepackage{placeins,graphicx}
+\newcommand{\ppentry}[2]{\href{https://alex271828-arch.github.io/parquet-polyhedra/#1}{\textcolor{teal}{#2}}}
+\definecolor{ink}{HTML}{142B3B}
+\definecolor{fontink}{HTML}{192734}
+\definecolor{teal}{HTML}{00675E}
+\definecolor{focus}{HTML}{18756E}
+\definecolor{jade}{HTML}{249D91}
+\definecolor{slate}{HTML}{7093A6}
+\definecolor{ash}{HTML}{324F60}
+\definecolor{rulecol}{HTML}{A8BFC6}
+\definecolor{amber}{HTML}{F0A94B}
+\definecolor{ember}{HTML}{A54110}
+\usepackage[unicode,bookmarksnumbered,bookmarksdepth=2,hidelinks,
+  pdftitle={Parquet Polyhedra and Their Normal Fans},
+  pdfauthor={Serge Ferleger}]{hyperref}
+
+\newtheorem*{classification}{Classification theorem}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dg}{^\circ}
+\newcommand{\B}{\mathcal B}
+\newcommand{\ten}{(10)}
+% Indent subordinate entries in the AMS contents.
+\let\oldtocsubsection\tocsubsection
+\renewcommand{\tocsubsection}[3]{\hspace*{1.8em}\oldtocsubsection{#1}{#2}{#3}}
+\let\oldtocsection\tocsection
+\renewcommand{\tocsection}[3]{\textbf{\oldtocsection{#1}{#2}{#3}}}
+\newcommand{\script}[1]{{\small\texttt{#1}}}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+% Page divisions for the illustrated article.
+\newcommand{\draftbreak}{\clearpage}
+\renewcommand{\arraystretch}{1.09}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom
+\tikzset{edge/.style={draw=ink,line join=round,line cap=round,line width=.5pt}}
+\input{figures.tex}
+\input{polygons.tex}
+\input{cores.tex}
+\input{reductions.tex}
+\input{erasures.tex}
+\input{mixed.tex}
+
+\title[Parquet polyhedra and their normal fans]{Parquet Polyhedra and Their Normal Fans}
+\author{Serge Ferleger}
+\date{21 December 2026}
+\keywords{Convex polyhedra, parquet polygons, normal fans, enumeration}
+
+\begin{document}
+\begin{abstract}
+A convex polyhedron is parquet if each of its facets can be dissected
+into convex equiangular polygons. We classify these polyhedra by their
+incidences and plane angles. After removal of four infinite series,
+there are $141$ maximal normal fans. From them we obtain
+$4{,}958$ labelled spherical maps, the \emph{cores}. For each
+core we determine its generators, sets of openings, bevels and
+vertex truncations whose unions give exactly the realizable
+subdivisions. Counting mirror
+images only once, we obtain
+$53{,}319{,}718$ types outside the four infinite series.
+\end{abstract}
+\maketitle
+
+\section*{Introduction}\label{intro}
+
+Mark an edge of a regular icosahedron. Cut off each of its ends by
+a plane through the midpoints of the five edges issuing from that end.
+The two pentagons thus obtained have a point in common. Move the
+planes back a little towards the vertices cut off. A segment of the
+marked edge reappears between the pentagons.
+
+\begin{figure}[!ht]
+\centering
+\contactplate
+\caption{Opening a contact. The two pentagons separate. The remnants of the two original triangles again have a common edge.}\label{fig:contact}
+\end{figure}
+
+All three polyhedra are parquet. The cuts introduce two regular
+pentagons. Every other facet has angles of $60\dg$ or $120\dg$.
+Cutting off a small equilateral triangle at each $60\dg$ corner
+of such a polygon leaves an equiangular hexagon.
+
+Following Pryakhin~\cite{Pryakhin}, we call a convex polygon
+\emph{parquet} if it admits a finite dissection into convex equiangular
+polygons. One piece suffices. A \emph{parquet polyhedron} is a
+three-dimensional convex polytope whose facets are parquet. Its
+\emph{type} is its incidence map with the plane angle specified at
+each corner of each facet. Isomorphisms may reverse orientation.
+We disregard lengths and the dissections themselves.
+
+Thus the length of the red segment in the last drawing may vary
+without a change of type. At length zero the type changes. We call
+the passage from the middle drawing to the last an \emph{opening}.
+When several contacts are present, which of them can we open
+while leaving the others closed?
+
+\draftbreak
+\subsection*{The classification problem}
+Pryakhin~\cite[\S\S1--3]{Pryakhin} gave the list of angle sequences
+of parquet polygons and proved that, with finitely many exceptions,
+the types of parquet polyhedra belong to four infinite series.
+Figure~\ref{fig:series} illustrates all four.
+
+\begin{figure}[!ht]
+\centering
+\seriesplate
+\caption{The four infinite series, shown for $n=5$. The order
+in the last two drawings is that of the original antiprism.}\label{fig:series}
+\end{figure}
+
+Begin with a prism or an antiprism with regular faces. A plane
+parallel to the bases and meeting the interior of the antiprism
+cuts it into two \emph{one-cut antiprisms}. The part between two
+such planes is a \emph{two-cut antiprism}. The heights of the
+sections do not affect the types.
+
+\begin{classification}\label{thm:main}
+For each $n\geq3$ there is one type in each of the four infinite series.
+Apart from these there are exactly $53{,}319{,}718$ types of
+parquet polyhedra, with mirror images identified.
+\end{classification}
+
+\subsection*{The order of the proof}
+The \emph{spherical chamber} of a convex polyhedron $P$ at a
+vertex $v$ is
+\[
+  C_v=\{u\in S^2:\langle u,v\rangle\geq\langle u,x\rangle
+                \text{ for every }x\in P\}.
+\]
+As $v$ ranges over the vertices of $P$, the chambers $C_v$ tile
+$S^2$. This tiling is the \emph{normal fan} of $P$. Its nodes and
+walls correspond to the facets and edges of $P$, respectively. In
+Figure~\ref{fig:contact} the four facets through the point of contact
+give the four corners of a chamber. Opening the contact draws a
+diagonal in this quadrilateral.
+
+Write $X\preceq Y$ if, after an isometry of the sphere, every chamber
+of $Y$ lies in a chamber of $X$. Remove the four infinite series \emph{before}
+taking maximal elements. We shall pass from the maximal fans to
+all the remaining types in two stages.
+\[
+ \underbrace{141}_{\text{maximal fans}}
+ \quad\longrightarrow\quad
+ \underbrace{4{,}958}_{\text{cores}}
+ \quad\longrightarrow\quad
+ \underbrace{53{,}319{,}718}_{\text{types}} .
+\]
+
+After the reductions of \S\ref{sec:cover} the angular inequalities
+leave sixty possible chamber words. Within each branch of the
+search, once we have accounted for the fans containing a given
+word, we can omit that word from the rest of the branch.
+
+A fan can lie below several maximal fans. To count each type once
+we undo certain openings, bevels and vertex truncations in a
+prescribed order. The resulting labelled map, its \emph{core},
+depends only on the type. For the types with exceptional facets
+we keep the whole fan. We find the cores by tiling the maximal
+fans with larger chambers.
+
+Which changes can we make together? The equations closing the
+facets are linear in the edge lengths. Adding two nonnegative solutions
+unites the sets of edges of positive length. This allows us to
+describe all the types of a core by a few sets of changes, its
+\emph{generators}.
+
+We give a proof of Pryakhin's planar lemma in \S\ref{sec:plane}.
+The only result our proof needs from~\cite{PP} is the large-facet
+theorem, stated here as Lemma~\ref{lem:largecover}. The enumeration
+requires no prior list of parquet polyhedra.
+
+The scripts~\cite{deposit} combine finite combinatorial searches with exact arithmetic
+and rigorous interval bounds. Their conclusions are therefore exact
+mathematical assertions.
+
+\draftbreak
+\subsection*{Five contacts}
+The normal fan of the truncated icosidodecahedron
+has $120$ chambers. In Figure~\ref{fig:five} we have assembled
+them into $23$ larger chambers to obtain core~$37$, in the middle.
+Its five numbered chambers are quadrilaterals of the kind just
+described. Write $z_i$ for the length of the edge introduced at
+the $i$th contact, with $z_i=0$ if it stays closed.
+
+\begin{figure}[!ht]
+\centering
+\atlasplate
+\caption{From a maximal fan to a core and back to a subdivision.
+Above are the visible hemispheres of the normal fans, below the
+corresponding polyhedra. The three new walls on the right open
+contacts $0,1,2$.}\label{fig:five}
+\end{figure}
+
+Eliminating the other lengths from the facet equations gives just
+\begin{equation}\label{eq:five}
+          z_0+z_2=z_1+z_3,\qquad z_i\geq0 .
+\end{equation}
+Thus contact $4$ can be opened alone. To open any of the other four
+we must open at least one on the opposite side of~\eqref{eq:five}.
+One on each side suffices. The generators are
+\[
+ \varnothing,\quad \{4\},\quad \{0,1\},\quad \{0,3\},
+             \quad \{1,2\},\quad \{2,3\}.
+\]
+For example, superposing the openings $\{0,1\}$ and $\{1,2\}$ with
+unit lengths gives the drawing on the right, with the three lengths
+in the ratio $1:2:1$.
+
+Among the first four sites we may choose none, or a nonempty
+subset on each side of the equation. Contact $4$ doubles the number of choices. Of the
+$2(1+3\cdot3)=20$ choices, how many are distinct up to symmetry?
+The permutations of the contacts are generated by $(01)(23)$
+and $(02)(13)$. The identity, these two permutations and their product fix
+$20,8,4,8$ choices, respectively. Their average is $10$, the number of types with
+this core.
+
+Each of the five chambers admits the bisecting diagonal.
+Whether a given contact can be opened \emph{alone} is a question about
+the whole polyhedron. In fact for some cores even the choice
+$\varnothing$ is impossible. Every realization then requires
+at least one of the erased walls.
+
+\draftbreak
+\pdfbookmark[1]{Contents}{artcontents}
+{\setlength{\parskip}{0pt}\tableofcontents}
+\par\vfill
+\begin{figure}[!hb]
+\centering
+\wordplate
+\caption{The words of Lemma~\ref{lem:list}. Read $j$ as a turn of
+$360\dg/j$, $x$ as $12$, $y$ as $30$ and $C_j$ as $j$ copies of $j$.
+Powers denote repetition.}\label{fig:words}
+\end{figure}
+
+\draftbreak
+\section{The twenty-three words of parquet polygons}\label{sec:plane}
+
+Record the exterior turn at each corner of a convex polygon,
+writing $j$ for a turn of $360\dg/j$. Thus interior angles of
+$60\dg$ and $120\dg$ give $3$ and $6$, respectively. We read this
+\emph{boundary word} up to cyclic shift and reversal.
+
+We abbreviate $12$ to $x$ and $30$ to $y$, denoting turns of
+$30\dg$ and $12\dg$, respectively. Powers denote repetition,
+so $x^2=xx$. A single equiangular $j$-gon gives the constant
+word $C_j$ consisting of $j$ copies of $j$, for any $j\geq3$.
+
+\begin{lemma}[Pryakhin {\cite[Lemma~1]{Pryakhin}}]\label{lem:list}
+Exactly $23$ boundary words occur among convex polygons
+dissected into at least two convex equiangular polygons.
+In the table $u$ and $v$ stand independently for $3$ or $66$.
+\[
+\begin{array}{@{}lcl@{}}
+\toprule
+\text{Letters present}&\text{Number}&\text{Words}\\
+\midrule
+\text{Neither }x\text{ nor }y&6&C_3,\ C_4,\ C_6,\ 3366,\ 3636,\ 36666\\
+\text{At least one }y&5&5^3yuy,\quad 5yuyyvy\\
+\text{Four }x\text{'s, no }4&3&ux^2vx^2\\
+\text{More than four }x\text{'s, no }4&5&
+C_{12},\ 6x^{10},\ (6x^4)^2,\ 6x^2 6x^6,\ (6x^2)^3\\
+\text{Both }x\text{ and }4&4&44xux,\quad 4x^2 4x6x,\quad 4x^2 4x^4\\
+\bottomrule
+\end{array}
+\]
+\end{lemma}
+
+For example, the third row gives $3x^2 3x^2$, $3x^2 66x^2$
+and $66x^2 66x^2$. Interchanging $u$ and $v$ merely changes the
+starting point. Figure~\ref{fig:words} shows one dissection for each word.
+
+Call the pieces \emph{tiles}. A vertex of one tile may lie in
+the interior of a side of another. The following observation
+will let us work almost entirely on the boundary.
+
+\begin{lemma}[Directions]\label{lem:directions}
+Orient the boundary counterclockwise. Choose three lines making
+angles of $60\dg$ with one another and ignore every side parallel
+to any of them. For any choice of vertical, if one of the remaining
+sides rises, another falls.
+\end{lemma}
+\begin{proof}
+Consider a single tile. A triangle or hexagon loses all its sides
+or none. A rectangle keeps opposite pairs. In any other
+equiangular $k$-gon, $k\geq5$, consecutive sides cannot both be
+ignored. The gap between successive remaining directions is at
+most twice the turn, or $720\dg/k<180\dg$. Thus these directions
+cannot all lie in a closed semicircle.
+
+\smallskip
+\noindent\begin{minipage}[c]{.72\linewidth}
+Orient each tile counterclockwise. Split every edge at all tile
+vertices on it. Enter the polygon across a remaining rising
+segment and leave the first tile across a remaining falling
+segment. For the next tile this segment is rising, since the
+two tiles traverse it in opposite senses. Continue
+until the path leaves the polygon. The last crossing gives the
+required falling side.
+\end{minipage}\hfill
+\begin{minipage}[c]{.266\linewidth}
+\centering\crossingpicture\par
+{\footnotesize The path runs to the left.}
+\end{minipage}\par\smallskip
+
+Why must the path leave? A first return to a tile would give a
+simple closed curve by joining successive crossing points inside
+the tiles of the circuit. At each crossing the higher endpoint
+is to the right of the path, since we leave across a falling
+segment. Each crossed segment has one endpoint inside the curve.
+Thus the higher endpoints are either all inside or all outside.
+
+Tilt the vertical slightly to make the vertex heights distinct,
+preserving the strict comparisons above. If the higher endpoints
+are inside, every edge leading out goes down. The highest enclosed
+vertex then has no higher neighbour. In the other case the lowest
+enclosed vertex has no lower neighbour. Both are impossible.
+At an interior vertex some edge goes up and some edge goes down,
+since the angles between consecutive edges are at most $180\dg$.
+\end{proof}
+
+If the remaining directions lie in a closed semicircle, only
+its endpoints can occur. Indeed, with the diameter horizontal
+and the semicircle above it, no side falls, so none rises.
+If they lie in an open semicircle, no side remains.
+
+\draftbreak
+
+\begin{proof}[Proof of Lemma~\ref{lem:list}]
+Where tiles meet along a straight side of the polygon, their
+angles add to $180\dg$. The angle of a $k$-gonal tile is
+$180\dg-360\dg/k$. Hence the only sums are
+\[
+   60\dg+120\dg,\qquad 60\dg+60\dg+60\dg,\qquad 90\dg+90\dg .
+\]
+The same observation applies along a side of an interior tile.
+A tile with more than six sides has angles greater than $120\dg$.
+If it touches the boundary, no other tile can fit beside it at
+a boundary vertex. Both incident sides must follow the boundary.
+Repeating at the next vertex, we find that this tile fills the
+polygon, contrary to hypothesis.
+
+\step{A pentagon on the boundary}
+Suppose a pentagonal tile meets the boundary. Beside its $108\dg$
+angle at most one further tile fits, necessarily a triangle.
+Thus at least one side of the pentagon lies on the boundary.
+Follow the pentagon until a side leaves the boundary at $A$.
+Denote its other end by $B$.
+
+The tile beside $AB$ at $A$ is a triangle. By the three sums
+above, its successors along $AB$ can only be triangles or
+hexagons. If $B$ were interior, the pentagon and its last
+neighbour would leave one of the angles
+\[
+ 360\dg-108\dg-60\dg=192\dg,\quad
+ 360\dg-108\dg-120\dg=132\dg,\quad
+ 360\dg-108\dg-180\dg=72\dg .
+\]
+The last possibility allows a tile side to pass straight through
+$B$. None of the three angles is a sum of tile angles. Indeed,
+any summand is at least $60\dg$, and the only tile angles at
+most $132\dg$ are $60\dg,90\dg,108\dg,120\dg$ and
+$128\tfrac47\dg$. Thus $AB$ is a chord. At $B$ only a triangle
+fits beside the pentagon, so the next pentagon side again follows
+the boundary.
+
+The piece cut off by $AB$ has base angles $60\dg$. The two
+base corners account for $240\dg$ of the full turn. Thus the
+directions of all its other sides span only $120\dg$. Apply
+Lemma~\ref{lem:directions} to this piece, ignoring the direction
+of $AB$ and its rotations through $60\dg$ and $120\dg$. By the observation
+following that lemma no side remains. The turns between the nonbase sides are therefore
+multiples of $60\dg$ totalling $120\dg$. There is one such turn
+or there are two. The piece is a triangle or a trapezoid.
+
+\begin{center}
+\cappicture\par
+{\small The chords are shown in red. Each replaces two letters $5$
+by $y3y$ or $y66y$.}
+\end{center}
+
+Indeed, at each end of the chord the new angle is
+$108\dg+60\dg=168\dg$, giving the letter $y$. Two chords
+cannot meet, since $108\dg+2\cdot60\dg>180\dg$. A pentagon
+therefore has at most two such chords. One gives the two
+words $5^3yuy$. Two give three words $5yuyyvy$, since
+reflection interchanges the two attachments.
+
+\step{Marking the sides}
+Suppose now that no pentagonal tile meets the boundary.
+\emph{Mark an outer side if a rectangle lies along any part of it.}
+Since a right angle can meet only another right angle along
+a straight side, rectangles then line the whole side. Every
+unmarked side is lined by triangles or hexagons. At a corner
+we have the following possibilities.
+\[
+\begin{array}{@{}lccc@{}}
+\toprule
+ \text{Incident sides}&\text{Interior angle}&\text{Turn}&\text{Letter}\\
+\midrule
+ \text{Neither marked}&60\dg\text{ or }120\dg&120\dg\text{ or }60\dg&3\text{ or }6\\
+ \text{Both marked}&90\dg&90\dg&4\\
+ \text{One marked}&90\dg+60\dg&30\dg&x\\
+\bottomrule
+\end{array}
+\]
+If all sides are marked we get $C_4$. If none is marked, the
+turns of $60\dg$ and $120\dg$ sum to $360\dg$. This gives $C_3$,
+$C_6$, $3366$, $3636$ and $36666$.
+
+\pagebreak
+
+\begin{center}
+\markedpicture\par
+{\small The heavy lines mark the sides lined by rectangles.}
+\end{center}
+
+In the third drawing start at the lower left corner and follow
+the base to the right. The lower corners give $44$, the upper
+ends of the vertical sides each give $x$, and the apex gives $3$.
+Thus the word is $44x3x$.
+
+Suppose both kinds of side occur. Each \emph{change} from marked
+to unmarked or conversely gives $x$. Changes come in pairs.
+Thus all turns apart from the right angles together account for
+a multiple of $60\dg$. The number of right angles is even, and
+four would exhaust the full turn. There are two cases.
+
+\step{No right angles}
+Number the directions in steps of $30\dg$ from an unmarked side.
+Only a change adds an odd number of steps. Thus the unmarked
+directions are even and the marked ones odd. Ignore the even
+directions, which lie on three lines $60\dg$ apart.
+
+By Lemma~\ref{lem:directions} the marked directions cannot lie
+in an open semicircle. Thus there are at least two. If a gap
+between successive ones is at least $180\dg$, they lie in a
+closed semicircle and hence form an opposite pair.
+
+Each gap between marked sides begins and ends with a change.
+For an opposite pair, as in the first drawing, each gap leaves
+$180\dg-2\cdot30\dg=120\dg$ between the two $x$'s, giving $x3x$
+or $x66x$. Together the two gaps give three words $ux^2vx^2$.
+
+In the other case the gaps are positive multiples of $60\dg$
+below $180\dg$. A gap of $60\dg$ gives $xx$. A gap of $120\dg$
+leaves one turn of $60\dg$ between the changes, giving $x6x$.
+In units of $60\dg$ the gaps sum to six. There may be zero,
+one, two or three gaps of size two. Only when there are two
+does their order matter. They can be adjacent or opposite.
+This gives the following five possibilities.
+\[
+\begin{array}{@{}lccccc@{}}
+\text{Gaps}&111111&21111&2121&2211&222\\
+\text{Word}&C_{12}&6x^{10}&(6x^4)^2&6x^2 6x^6&(6x^2)^3
+\end{array}
+\]
+In the second drawing $2211$ gives $(x6x)(x6x)(xx)(xx)$,
+a cyclic reading of $6x^2 6x^6$.
+
+\step{Two right angles}
+Adjacent right angles give three consecutive marked sides,
+as in the third drawing. Set their directions to $0\dg,90\dg,180\dg$.
+Beyond the third side, count in steps of $30\dg$ as before.
+Unmarked sides have odd numbers and marked sides even numbers.
+Ignore the odd directions. Any further marked side would
+point downwards and none upwards. Lemma~\ref{lem:directions}
+therefore leaves only the two horizontal sides. As before, the intervening half-turn gives $xux$,
+yielding the two words $44xux$.
+
+If the right angles are separated, as in the fourth drawing,
+each arc between them must
+pass from marked to unmarked and back. Each arc uses a positive
+multiple of $60\dg$, and together they use $180\dg$. The shorter turn,
+$60\dg$, gives $xx$. The other, $120\dg$, gives $x6x$ or $xxxx$. The final two words
+are $4x^2 4x6x$ and $4x^2 4x^4$.
+
+\step{Realizations}
+The five rows of the table in Lemma~\ref{lem:list}
+give $6+5+3+5+4=23$ words. To construct the examples in
+Figure~\ref{fig:words}, attach the triangles or trapezoids
+along the indicated sides of a regular pentagon or a square.
+Cut a small equilateral triangle off each $60\dg$ corner of
+a trapezoid to leave an equiangular hexagon.
+For the gap table take a polygon circumscribed about a circle
+with the indicated turns. Its angles are $60\dg$ or $120\dg$,
+so the same cuts apply. Erect unit-height rectangles outwards
+on its sides and fill each gap with one or two unit equilateral
+triangles. For the last two words join a unit square and an
+equilateral triangle along a side. At one or both ends fill the
+remaining $210\dg$ by a triangle, a square and a triangle, in that order.
+\end{proof}
+\draftbreak
+\section{The normal sphere}\label{sec:sphere}
+
+At the outer unit normal $p$ to a facet $F$, the walls of the
+fan correspond in order to the sides of $F$. Tilt the supporting
+plane about one such side. Its normal moves along a great circle,
+initially in the direction of the outward perpendicular to the
+side in the plane of $F$. Thus the angle between consecutive
+walls is the exterior turn at the corresponding corner of $F$.
+
+A wall has spherical length $\pi-\delta$, where $\delta$ is
+the interior dihedral angle at the edge. Its \emph{weight}
+is the Euclidean length of that edge.
+
+Write $j$ in a sector of angle $2\pi/j$. Reading round a node
+gives the word of a facet. Reading round a chamber gives the
+\emph{chamber word}, which records the plane angles
+$\alpha_j=\pi-2\pi/j$ at a vertex of the solid.
+
+In the normal fan of the cube (Figure~\ref{fig:cubeoctants}) we
+read $4444$ round a node, the four corners of a square, and
+$444$ round a chamber, the three right angles at a vertex.
+For the regular tetrahedron the three plane angles at a vertex
+are $60\dg$. Its chamber is a $333$ triangle with three angles
+of $120\dg$.
+
+\begin{lemma}[Angular rigidity]\label{lem:rigid}
+Two realizations of the same type have isometric normal fans.
+\end{lemma}
+\begin{proof}
+Intersect the cone of inward directions at a vertex with
+the unit sphere. This spherical polygon, the \emph{link}, has
+side lengths equal to the plane angles and angles equal to the
+interior dihedral angles. Thus corresponding links have equal sides. Mark each edge
+on which the dihedral angle changes with the sign of the change.
+By Cauchy's spherical polygon lemma there are at least four changes of
+sign round each vertex incident to a marked edge, ignoring
+unmarked edges.
+
+Take a connected component of the marked graph containing an
+edge. It is simple and has minimum degree four. A facial walk
+of length $m\ge3$ has at most $2m-4$ changes, since a triangle
+has at most two. Counting the same changes at vertices and
+around faces gives $4V\le4E-4F=4V-8$. Thus all dihedral
+angles agree, and the congruent links determine congruent
+chambers. Matching one chamber determines the rest.
+\end{proof}
+
+We shall also consider \emph{spherical fans} before we know
+whether they are normal fans. These are edge-to-edge tilings of
+the sphere by convex spherical polygons, each in an open
+hemisphere. The \emph{labelled map} records just the incidences
+and sector labels.
+
+\begin{proposition}\label{prop:balance}
+Let $t_{pe}$ be the unit tangent at $p$ pointing along the wall
+$e$ of a spherical fan. Positive numbers $w_e$ are the edge
+lengths of a polyhedron with this fan if and only if
+\begin{equation}\label{eq:balance}
+                  \sum_{e\ni p}w_e t_{pe}=0
+                  \qquad\text{at every node }p .
+\end{equation}
+Nonnegative solutions allow coarsenings and lower-dimensional
+polytopes. Retain the walls of positive weight and suppress
+straight passages.
+\end{proposition}
+\begin{proof}
+These are the closure equations of the facets, rotated through
+a right angle. Conversely, in crossing a wall from chamber $U$
+to chamber $V$ add $w_e$ times the unit normal to its great
+circle pointing into $V$. The sum around every node is zero,
+hence so is the sum around any circuit. Starting at the origin
+we obtain a well-defined vector $a_U$ for each chamber.
+
+On the cone over $U$ put $h(x)=\langle a_U,x\rangle$. Across
+a wall the two formulas agree and the slope on a transverse
+line increases for $w_e>0$, remaining unchanged for $w_e=0$.
+Thus $h$ is convex on every generic line and hence, by
+continuity, everywhere. It is the support function of the convex
+hull of the $a_U$. With positive weights the increments around
+each node span its tangent plane. Adjacent nodes are not
+antipodal, so two such planes span three-space.
+\end{proof}
+
+\draftbreak
+\section{Reduction to nine facet words}\label{sec:cover}
+
+Let $\mathcal F$ consist of the normal fans of parquet polyhedra
+outside the four infinite series. A \emph{maximal fan} will mean
+a maximal element of $\mathcal F$. Some fans become maximal
+only when the infinite series are removed.
+
+Call a nonconstant facet word \emph{mixed}. Of the nineteen
+mixed words in Lemma~\ref{lem:list}, the sixteen containing
+$12$ or $30$ will be called \emph{exceptional}. A fan is
+\emph{small} if all its node words belong to
+\[
+           \B=\{C_3,C_4,C_5,C_6,C_8,C_{10},3366,3636,36666\}.
+\]
+
+\begin{proposition}\label{prop:cover}
+There are eleven fans in $\mathcal F$ such that every
+$X\in\mathcal F$ lies below one of them unless $X$ is small
+and has no refinement in the infinite series.
+\end{proposition}
+
+Of these eleven \emph{covering fans}, four come from the infinite
+series, three from exceptional words and four from large facets.
+
+\subsection{Coarsenings of the four infinite series}\label{sub:infinite}
+A solid coarsening of a right prism is a right prism. Indeed
+opposite sides of each rectangle still cancel in pairs. On
+the normal sphere we simply retain a subset of the meridians.
+
+A constant base gives a member of the infinite series of prisms.
+For a mixed base without $y$ the directions form a proper
+subset of twelve equally spaced directions. The word $6x^{10}$
+uses eleven and so accommodates every such subset up to rotation.
+For the five words with $y$, adding the turns gives in each
+case a subset, up to isometry, of the directions of $5y66y^2 66y$.
+These two bases give our first two covering fans. This also
+shows that every right prism with a parquet base lies below
+a prism with a regular base.
+
+For the other three infinite series it suffices to coarsen
+the two-cut antiprism of order $n$, since the other two fans
+are obtained by letting one or both cuts reach the ends.
+Closure of the lateral trapezoids forces their legs
+to have a common length, positive for a solid. Take it as unit.
+Each long base exceeds the short one by one. Thus in the $2n$
+successive directions spaced by $\pi/n$ the two rims have lengths
+\[
+        q_i+\mathbf1_{i\ {\rm even}},\qquad
+        q_i+\mathbf1_{i\ {\rm odd}},\qquad q_i\ge0 ,
+\]
+where $q_i$ is the short base of panel $i$. Its vanishing makes
+that panel a triangle. Unless each parity of the $q_i$ is
+wholly positive or wholly zero, some rim is mixed, with letters
+$n,2n$. Only $n=3,6$ occur in the list. By symmetry we may put
+one missing base at $i=0$. Restoring all other missing bases
+adds walls from the lateral normals to the poles. We call
+the resulting band of panels the \emph{strip} of order $n$.
+
+To realize these fans take all $q_i=1$ except $q_0=0$ and
+double the entries at $\pm60\dg$ from direction zero. The vectors
+still close. The polygon they form, added to the unit antiprism
+by Minkowski addition, gives the stated panels. For $n=3$ the
+mixed rim is a $36666$ pentagon. For $n=6$ it is the sum of
+such a pentagon and a regular hexagon of side two. Erect
+rectangles of height two on the pentagon and fill the gaps
+with equilateral triangles, as in \S\ref{sec:plane}.
+
+\subsection{Three fans from the exceptional words}\label{sub:collars}
+The chambers about the normal $p$ to a facet form its
+\emph{collar}. Neighbours must agree on the length of their common wall.
+
+\smallskip
+\noindent\begin{minipage}[c]{.525\linewidth}
+\centering\prismcollar
+\end{minipage}\hfill
+\begin{minipage}[c]{.458\linewidth}
+In the right prism over $44x3x$ of \S\ref{sec:plane}, the
+collar of the base is a hemisphere with pole $p$. The red
+edge gives the wall $pq$ between $x44$ and $344$. The two
+right angles of $x44$ force $pq$ to be a quarter circle.
+In a triangle across $pq$ with a right angle at $q$, the
+angle opposite $pq$ must then also be right. Thus $343$
+with its $4$ at $q$ cannot replace $344$.
+\end{minipage}\par
+
+\draftbreak
+The script \script{mixed.py} takes the exceptional words in
+three groups, first those containing $y$, then the others
+apart from $66x44x$, and finally $66x44x$. Mark a facet in the
+first group present. Matching radial walls already excludes every
+letter above $60$ in the collar. The accompanying note
+\emph{Exceptional collars and the four caps} proves this bound and
+explains how the search controls new letters beyond the collar.
+
+Of the forty collars left by the local tests, five admit a
+small parallel cut preserving the parquet property. It splits
+each turn of $60\dg$ into two of $30\dg$, leaving a $C_{12}$
+facet. On the sphere it divides quadrilaterals into triangles.
+Completing the other collars as in \S\ref{sec:max} gives $129$
+maps. Of these, $126$ admit the placement of
+Lemma~\ref{lem:compare} in a finer fan, possibly a prism of
+order $12$ or $30$. This leaves three covering fans.
+
+\subsection{Four fans from large facets}\label{sub:large}
+We need one result from~\cite{PP}. The restriction on the
+mixed words is essential to its application.
+
+\begin{lemma}[Large facets]\label{lem:largecover}
+Suppose that $P$ has no exceptional facet and that its fan
+belongs to $\mathcal F$. If it has an equiangular facet $F$ of order $n$, then
+\[
+                 n\in\{3,4,5,6,8,10,12,16,20\}.
+\]
+For $n=12,16,20$ a plane parallel to $F$ cuts $P$ along an
+equiangular $m$-gon $S$, $m=n/2$, made of edges of $P$.
+The piece containing $F$ has the type of a one-cut antiprism
+of order $m$. In the other piece, the \emph{cap}, every vertex
+of $S$ is trivalent. As we go round $S$, the labels of the two
+angles in the cap outside $S$ alternate between $(3,k)$ and
+$(k,3)$ for a fixed $k=4$ or $5$.
+\end{lemma}
+
+The proof in \cite[Theorem~9.1]{PP} adapts a device of
+Gr\"unbaum and Johnson~\cite[Lemma~1]{GJ} for polyhedra with
+regular faces. Compute the dihedral angle of each edge at
+both ends. For $n\ge12$ the agreement of these angles forces
+the same list of sectors, up to reversal, all round $F$.
+Outside the infinite series only the alternation $36,63$ survives,
+and the edges leaving $F$ lead to the parallel section.
+Orders $7,9,11$ require a separate parity argument.
+
+\begin{proof}[Conclusion of the proof of Proposition~\ref{prop:cover}]
+By \S\ref{sub:infinite} we may suppose every parquet refinement lies in
+$\mathcal F$. In particular no refinement is a right prism.
+As long as an exceptional facet remains, the collar search
+either places the fan below one of the three constructions or
+allows a parallel cut. Each cut removes
+at least one quadrilateral chamber and creates none. If there
+was a cut, the last one left a $C_{12}$ facet. Otherwise the
+fan we still have to cover is not small. In either case
+Lemma~\ref{lem:largecover} gives a section $S$.
+
+\capplate
+
+The highlighted edges form $S$. Above them, the panels
+alternate between equiangular $k$-gons and triangles or $3366$
+trapezoids, the only possibilities with two adjacent $60\dg$
+corners on the section. The two dihedral angles along each
+edge of $S$ must sum to less than $\pi$. By the spherical
+cosine rule this leaves just the four pairs $(n,k)$ shown.
+
+For $k=4$ the upper edges of the rectangles and the short
+bases of the trapezoids lie in one plane. A single facet
+closes the cap. For $k=5$ the planes of the five pentagons
+about $S$ force the intervening facets into the planes of
+five hexagons of a truncated icosahedron. They close around
+a pentagon or meet at a point. In both cases the fan shown
+covers all possibilities by allowing edges to vanish. The
+note of \S\ref{sub:collars} gives the constructions and proves that they
+exhaust the possibilities. This yields $4+3+4=11$ fans.
+\end{proof}
+
+\draftbreak
+\section{The maximal fans}\label{sec:max}
+\begin{theorem}\label{thm:max}
+Each fan in $\mathcal F$ lies below a maximal fan.
+Up to isometry there are exactly $141$ maximal fans.
+\end{theorem}
+
+\subsection{Sixty chamber words}
+By Proposition~\ref{prop:cover}, any maximal fan other than the
+eleven of \S\ref{sec:cover} is small and remains maximal when
+we restore the four infinite series. In a small fan the possible
+plane angles at a vertex are
+\[
+                  60\dg,\ 90\dg,\ 108\dg,\ 120\dg,\ 135\dg,\ 144\dg .
+\]
+They are the sides of its spherical link. The longest side is
+shorter than the path along the others, and the defect is
+positive. Thus
+\begin{equation}\label{eq:menu}
+              2\max\alpha_j<\sum\alpha_j<2\pi .
+\end{equation}
+Up to cyclic shift and reversal, the words satisfying
+\eqref{eq:menu} are distributed as follows.
+\[
+\begin{array}{@{}lrrr@{}}
+\toprule
+\text{Sides}&3&4&5\\
+\midrule
+\text{Words}&34&23&3\\
+\text{Oriented readings with a first side}&141&109&11\\
+\bottomrule
+\end{array}
+\]
+For example, a pentagon must have at least four $3$'s and
+the last letter can only be $3,4$ or $5$. The least defect in
+the whole list is $6\dg$. Since the total defect is $720\dg$,
+a small fan has at most $120$ chambers. The eleven fans have
+at most $50$ each, so the bound of $120$ holds throughout $\mathcal F$.
+A strict refinement increases the number of chambers. This
+proves the first assertion.
+
+\subsection{Completing the sphere}
+Within each branch order the available words and start with
+a chamber of the first word present. We need only use this
+and later words in the rest of the sphere. The unfilled part
+is initially a disc.
+
+\discplate
+
+Choose an exposed side. In a completed sphere the chamber
+across it is either new or already present. In the first case
+attach it along that side, postponing any other contacts. In
+the second, pair the two occurrences in reverse order.
+Each nonempty intervening boundary walk bounds a separate disc
+by planarity. These moves suffice by following any completion.
+Attachment consumes area and pairing shortens the boundary
+at fixed area, so the process terminates.
+
+\draftbreak
+\subsection{Recognizing a maximal fan}
+A partial drawing need not determine the lengths of its walls.
+It often determines enough to rule out a completion. For
+example, the angles of a spherical triangle determine its
+sides. Across a known side, a quadrilateral with prescribed
+angles is determined as well. In its polar link the known
+angle and the two adjacent sides determine a diagonal, and
+hence both triangles on that diagonal. In this way a length
+forced at one end of a disc can contradict one forced at
+the other.
+
+Sometimes a local configuration forces a refinement.
+For example, two $(3,10,10)$ triangles sharing their side
+between the $10$ corners are mirror images. Join the midpoint
+of that side to both $3$ corners, as in Figure~\ref{fig:four}.
+Lower the support function slightly at the midpoint and
+interpolate linearly on the four new cones. The new walls
+are strict bends by convexity along the old side, and the
+old bends persist. The new facet is a rectangle and each $3$
+at the ends becomes $66$. This is a proper parquet refinement.
+
+We can also discard a whole map without first deciding
+whether it can be realized.
+
+\begin{lemma}\label{lem:compare}
+Suppose a labelled spherical map is drawn in a realized fan
+by sending its sides to straight paths of walls, preserving
+the sectors at every corner. The paths meet only as prescribed
+by the map. If the map is realizable, its fan is a coarsening
+of the given fan.
+\end{lemma}
+\begin{proof}
+Take the edge lengths of a realization. Copy each length along
+the corresponding path and put zero on the other walls.
+At the old nodes the equations~\eqref{eq:balance} still hold
+because the successive angles agree. At intermediate nodes
+the two contributions cancel. At two nonantipodal old nodes
+the edge vectors span two distinct tangent planes, so the
+polytope given by Proposition~\ref{prop:balance} is solid.
+It has exactly the prescribed walls. Angular rigidity now
+identifies its fan with that of the realization.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:max}]
+The script \script{maximal.py} searches the disc completions
+starting with all sixty words. At each node the sectors must
+form one of the nine facet words. The two chambers sharing
+a wall must agree on its length. We may also discard any
+configuration which always admits a proper parquet refinement,
+since the eleven fans of Proposition~\ref{prop:cover} are added
+separately.
+
+After the local tests and inclusion of the eleven constructions
+there are $26{,}208$ distinct labelled maps, counting reflections
+only once. In $11{,}853$ maps the conditions on the links
+contradict one another. In $9{,}214$ others they admit a
+solution in which a wall has shrunk to zero. The accompanying
+note \emph{Geometry of the sixty chamber words} justifies the
+tests and extends the sign-change argument of Lemma~\ref{lem:rigid}
+to these degeneracies. Thus a second solution with all walls
+positive is impossible.
+
+For $30$ further maps a realization would imply the existence
+of a polyhedron with prescribed regular unit facets. The note
+excludes $28$ by Alexandrov's uniqueness theorem and two by
+reflection symmetry. In all, $21{,}097$ maps are impossible.
+Seven belong to the four infinite series and $4{,}963$ have
+a placement as in
+Lemma~\ref{lem:compare} in a strictly finer fan in $\mathcal F$.
+This leaves
+\[
+                  26{,}208-21{,}097-7-4{,}963=141 .
+\]
+
+The eleven constructions are realized in \S\ref{sec:cover}.
+For every other survivor the program verifies convex chambers
+with matching sides and positive lengths satisfying~\eqref{eq:balance}.
+The sectors fill $2\pi$ at each node, so the chambers develop
+isometrically onto the sphere by simple connectivity.
+
+Every proper refinement gives straight paths as in
+Lemma~\ref{lem:compare} and increases the chamber count.
+The program tests both orientations for each pair of survivors
+with unequal counts and finds no such refinement. A proper
+refinement in $\mathcal F$ would lie below a maximal fan,
+already among the survivors by exhaustion.
+This proves the assertion.
+\end{proof}
+
+Of the eleven covering fans, nine are maximal. They are the
+prism with base word $6x^{10}$, the strip of order six and all
+seven fans of \S\S\ref{sub:collars}--\ref{sub:large}.
+
+\draftbreak
+\section{From maximal fans to cores}\label{sec:cores}
+
+In Figure~\ref{fig:five} we should like to find the five contacts
+just once, leaving the choice of which to open until later.
+We begin with the three operations we shall undo to obtain the
+core of a given fan.
+
+\subsection{Openings, bevels and truncations}\label{sub:operations}
+An \emph{opening} draws a diagonal bisecting two $120\dg$ angles
+of a chamber. A \emph{bevel} bisects two such angles in adjacent
+chambers by an arc crossing their common side at right angles.
+In both cases a $3$ becomes $66$ at each end of the arc.
+
+\begin{figure}[!ht]
+\centering
+\fourpatches
+\caption{An opening (first drawing to second) and a bevel
+(fourth to third). Erasing the red arcs undoes these operations.
+Dashed lines are unused.}
+\label{fig:four}
+\end{figure}
+
+Cutting off a vertex adds a node inside its chamber and joins
+it to the corners. In the \emph{truncations} we use, each spoke
+bisects a $120\dg$ angle and the $n$ triangles about the new
+node have word $(n,6,6)$ with $n$ at the centre. We call their
+union an \emph{$n$-star}.
+
+\begin{figure}[!ht]
+\centering
+\starplate
+\caption{Erasing the spokes of a star leaves its rim.}
+\label{fig:stars}
+\end{figure}
+
+Each triangle has area $2\pi/n-\pi/3>0$, so $n=3,4,5$.
+By the spherical cosine rule a spoke has length $r$ with
+$\cos r=\cot(\pi/n)/\sqrt3>0$. Thus the star lies in an open
+hemisphere and its rim bounds a convex chamber $3^n$.
+To restore the star the bisectors must concur.
+
+The four spokes of a $4$-star form two diagonals. We count
+these as two separate openings, since we can draw either alone.
+
+\begin{figure}[!ht]
+\centering
+\squareplate
+\caption{A $3333$ chamber, two $366$ triangles and four $466$
+triangles. Either diagonal can be drawn first.}\label{fig:square}
+\end{figure}
+
+The $120\dg$ sectors bisected by an operation mark its
+\emph{site}. The two diagonals in Figure~\ref{fig:square}
+give two sites, the five spokes of a $5$-star just one.
+
+\draftbreak
+\subsection{Determining the core}\label{sub:determine}
+Call a fan \emph{ordinary} if it has no exceptional facet.
+For an ordinary fan we make two rounds of erasures
+$F\to T\to K$, retaining the corner labels. Here $T$ is the
+intermediate tiling and $K$ the \emph{core}. For a fan with an
+exceptional facet we keep the whole map (\S\ref{sub:exceptional}).
+
+The order matters. In the last drawing of Figure~\ref{fig:contact}
+we could undo either pentagonal truncation. But the red edge
+also represents an opening. Erasing the corresponding wall
+breaks both $5$-stars and gives the middle drawing. We give
+this opening priority.
+
+\step{First round}
+Undo the two subdivisions of Figure~\ref{fig:four} wherever
+they occur. Two $566$ triangles sharing their $66$ side become
+a $3535$ quadrilateral. Where four $(4,6,10)$ triangles meet at
+their $4$ corners, erase the two spokes to the $6$ corners.
+Keep the diameter separating the two $(3,10,10)$ triangles.
+
+\begin{lemma}\label{lem:intrinsic}
+The type of $F$ determines $T$ independently of the order
+of erasure and of the choice of a maximal fan above $F$.
+\end{lemma}
+\begin{proof}
+A $566$ triangle has only one $66$ side, and a $(4,6,10)$
+triangle only one $4$ corner. Thus the patches have disjoint
+interiors. In a quartet the outer labels alternate, since
+no ordinary node contains both $6$ and $10$. The two spokes
+retained are therefore opposite.
+
+By the spherical cosine rule the sides of both kinds of
+triangle are shorter than $\pi/2$. Thus the pair lies in the
+open hemisphere centred at the midpoint of its common side,
+the quartet in that centred at its common vertex. After
+suppressing straight passages the new polygons have all angles
+less than $\pi$, so are convex.
+
+Replacing $66$ by $3$ preserves the ordinary node words.
+Neither erasure creates a triangle usable again in this round.
+The incidences and labels determine every erasure.
+\end{proof}
+
+\step{Second round}
+Make all the following tests on $T$ before erasing any more
+walls. Neighbours share a side.
+
+\emph{Openings.} Mark as \emph{square regions} all $3333$ chambers,
+pairs of $366$ triangles sharing their $66$ side, and $4$-stars
+(Figure~\ref{fig:square}). Erase the diagonals of a region if
+at least one outside neighbour belongs to no square region.
+
+Erase the common $66$ side of two $466$ triangles if at
+\emph{each} apex there is an incident chamber other than a
+$466$ or a $3434$. This gives a $3434$ and leaves the $4$-stars
+to the square rule.
+
+\emph{Bevels.} Apply the bevel rule of the first round also
+with $8$ in place of $10$. For the last drawing of
+Figure~\ref{fig:more}, mark every $33333$ chamber and every
+quartet of $3346$ chambers meeting at their $4$ corners in
+which exactly two spokes, opposite one another, end between
+two $6$ sectors. If no outside neighbour of the quartet is
+so marked, erase these two spokes. The remaining diameter
+separates two pentagons.
+
+\begin{figure}[!ht]
+\centering
+\morepatches
+\caption{An opening and two bevels of the second round.
+Erase the red arcs and keep the black walls.}\label{fig:more}
+\end{figure}
+
+\emph{Truncations.} For $n=3,5$ erase all the spokes of an
+$n$-star if every chamber across its rim has no $6$ and fewer
+than $n$ corners labelled $3$.
+
+Make the indicated erasures simultaneously and suppress straight
+passages. Since all tests use only the incidences and labels of
+$T$, Lemma~\ref{lem:intrinsic} shows that $K$ depends only on the type.
+
+\draftbreak
+\subsection{Tiling a maximal fan}\label{sub:fitting}
+Given a maximal fan $H$, we seek the cores of all ordinary
+fans below it. We first list the intermediate tilings $T$.
+The two patches of the first round can be excluded as soon
+as they occur. For the second round we need to know the
+neighbours in $T$.
+
+Call the walls and chambers of $H$ \emph{fine}.
+Each chamber of a tiling $T$ below $H$ is a union of fine chambers.
+We call such a union a \emph{tile}. Its sides follow fine walls,
+going straight through any intermediate nodes.
+
+To list the tiles, trace simple closed paths along the fine
+walls. At each turn the angle on the inside must be a sum of
+consecutive fine sectors and must occur in an ordinary node
+word. There can be at most five turns. Indeed for $r$ corners
+the spherical area is
+\[
+             \sum_{i=1}^{r}\frac{2\pi}{j_i}-(r-2)\pi
+             \ \le\ 2\pi-r\pi/3 .
+\]
+Record the enclosed fine chambers and the fine walls along each side.
+
+\begin{figure}[!ht]
+\centering
+\twohemispheres
+\caption{The middle fan of Figure~\ref{fig:five} from opposite
+sides. The heavy lines bound eight pentagons, ten triangles and
+five quadrilaterals. The thin lines show the original chambers.}
+\label{fig:twohemis}
+\end{figure}
+
+For example, in the icosahedral reflection fan $H_3$ every
+fine triangle has area $\pi/30$. By the area formula the
+$33333$, $566$ and $3535$ tiles in Figure~\ref{fig:twohemis}
+contain ten, two and four fine triangles. Thus the picture
+accounts for $8\cdot10+10\cdot2+5\cdot4=120$ chambers.
+
+Choose an uncovered fine chamber and try each tile containing
+it. Require whole sides to match and interiors to be disjoint.
+Abandon a choice as soon as it completes either middle drawing
+of Figure~\ref{fig:four}. At each end of a matched side the two
+labels must agree or be $3$ and $6$ in either order. This
+suffices, since a node word is then constant or consists of
+$3$'s and $6$'s making a full turn. Every ordinary tiling
+without the two forbidden patches prescribes an admissible
+tile at each choice.
+
+A \emph{placement} of a labelled map in $H$ identifies it with
+a tiling by unions of fine chambers, preserving incidences and
+angles. Mark a $3535$ tile if a straight path of fine walls joins
+its $3$ corners and bisects both angles. Mark the common side of
+two $(3,10,10)$ tiles if the fine walls supply the crossing in
+Figure~\ref{fig:four}. These are the \emph{original sites} of $T$
+available in this placement.
+
+On the $141$ maximal fans the script \script{derive.py} finds
+$9{,}978$ distinct tilings $T$ up to isomorphism, allowing
+reflections. For each $T$ it collects the marks from every
+placement and every identification with $T$. It verifies that
+one placement contains all these marks.
+
+\draftbreak
+\subsection{Recovering the tilings and counting the cores}\label{sub:carry}
+Apply the second round of \S\ref{sub:determine} to each $T$.
+On the resulting map $K$ retain the original sites of $T$
+and mark the sites of the subdivisions just erased. We call
+the latter the \emph{additional sites}. Several tilings may
+give the same $K$. Can we recover them all from these marks?
+
+A selection of sites is \emph{feasible} if restoring exactly
+those sites gives the normal fan of a parquet polyhedron.
+The empty selection is feasible precisely when the core
+itself is such a fan. A site that can be drawn may still
+require others. For instance, we can draw diagonal $0$ in
+Figure~\ref{fig:twohemis}, but by~\eqref{eq:five} we must also
+open $1$ or $3$ if we open $0$.
+
+\begin{proposition}\label{prop:cores}
+There are $4{,}803$ ordinary cores outside the four infinite
+series. Each admits a placement in a maximal fan in which
+all its sites can be drawn together.
+\end{proposition}
+\begin{proof}
+The second round reduces the $9{,}978$ tilings to $6{,}879$
+labelled maps. For each map $K$ the script \script{derive.py}
+collects the sites from all tilings giving $K$, under all
+identifications with $K$. It verifies that a single placement
+contains all the sites, with no fine wall used by two sites.
+Two diagonals may of course cross.
+
+Let $E$ be a selection of additional sites and $A$ a selection
+of original sites. To recover a subdivision we reverse the two
+rounds of erasure,
+\[
+                 K \xrightarrow{\ E\ } T
+                   \xrightarrow{\ A\ } F .
+\]
+First restore the sites in $E$, leaving all original sites
+closed. We must check that the resulting tiling occurs on our
+list and that its original sites agree precisely with those
+recorded on $K$.
+
+For instance, in core~$958$ (Figure~\ref{fig:mixed}) the
+additional sites are the diagonals $0,1$ of a square and a
+bevel $2$ across the common side of two pentagons. There are
+four choices in the square and two at the pentagons. All
+eight tilings occur, each with the same two original openings
+$3$ and $4$.
+
+There are $999$ maps with additional sites. For all $10{,}374$
+choices of $E$ on these maps the script verifies the required
+agreement of marked tilings. Repeating the second round erases
+exactly $E$. In particular, $E=\varnothing$ gives $K$ itself
+among the tilings of \S\ref{sub:fitting}.
+
+For fixed $K$ the script verifies that the orbits of $E$ under
+the symmetries of $K$ correspond bijectively to the tilings
+giving $K$. On the original sites the stabilizer of $E$ induces
+precisely the same permutations as the symmetries of the
+recovered tiling.
+
+It remains to restore the openings and bevels in $A$.
+Since $T$ contains neither patch of the first round, the only
+such patches in the resulting $F$ are those just inserted.
+Indeed, by Lemma~\ref{lem:intrinsic} any others would be
+disjoint from them and so would already occur in $T$.
+Thus the first round on $F$ recovers $T$ and the marks of
+$A$. The second round recovers $K$ and the marks of $E$.
+This proves uniqueness up to a symmetry of $K$.
+
+Conversely, take any ordinary $F\in\mathcal F$ and choose a
+maximal fan $H$ above it. The first round gives a tiling $T$
+listed in \S\ref{sub:fitting}. Every wall erased follows fine
+walls of $H$, so its site is marked in this placement.
+Hence the reconstruction includes $F$.
+
+\draftbreak
+It suffices to test lengths in the common placement. Indeed,
+for a given subdivision the angles round each node determine
+the tangent directions up to an isometry of its tangent plane.
+Consequently the same lengths solve~\eqref{eq:balance} in any
+placement of that subdivision. All its facets are ordinary,
+so the equilateral cuts of the introduction suffice.
+
+Of the $6{,}879$ maps, $2{,}055$ admit no feasible selection
+by \S\ref{sec:gen}. A further $21$ must be set aside. Although
+we excluded the four infinite series before taking maximal fans,
+some of their members reappear when we coarsen these fans. For
+example, three mutually perpendicular great circles formed by
+walls of $H_3$ divide the sphere into eight octants. These are
+the chambers of the cube, a prism of order $4$
+(Figure~\ref{fig:cubeoctants}).
+
+\begin{figure}[!ht]
+\centering
+\cubeoctants
+\caption{From $H_3$ to the normal fan of the cube. The fifteen
+fine triangles in the shaded octant form the chamber of the
+marked vertex.}\label{fig:cubeoctants}
+\end{figure}
+
+In each of the four infinite series the bases and lateral
+faces show that neither erasure of the first round applies.
+The largest node valence of the maximal fans is $20$, and
+coarsening cannot increase it. Since a member of order $n$
+has a base with at least $n$ sides, it suffices to compare
+orders up to $20$. The complete list of matches is
+\[
+\begin{array}{@{}ll@{}}
+\toprule
+\text{Infinite series} & \text{Orders }n\\
+\midrule
+\text{Prisms}              & 3,4,5,6,8,10\\
+\text{Antiprisms}          & 3,4,5,6,8,10\\
+\text{One-cut antiprisms}  & 3,4,5,6,8,10\\
+\text{Two-cut antiprisms}  & 3,4,5\\
+\bottomrule
+\end{array}
+\]
+The computation verifies that these $21$ tilings undergo no
+further erasure and that their cores have no sites. Removing
+them removes just those types. The number of ordinary cores is
+\[
+                     6{,}879-2{,}055-21=4{,}803 .\qedhere
+\]
+\end{proof}
+
+\step{Maximal fans carrying a given core}
+A maximal fan $H$ \emph{carries} $K$ if some fan with core $K$
+lies below $H$. For an ordinary core fix a placement of $T$
+in $H$. Let $E$ be the
+sites erased in passing from $T$ to $K$, and let $A_H$ be the
+original sites available in this placement. A feasible
+selection $S$ gives a fan in this placement precisely when
+\[
+                       E\subseteq S\subseteq E\cup A_H .
+\]
+Indeed, the sites in $E$ restore $T$, and any further walls
+must follow fine walls of $H$. We test the placements
+separately, since even in the same $H$ the available sites
+may differ. For $H_3$ this gives $2{,}036$ cores.
+
+\draftbreak
+\subsection{Exceptional facets}\label{sub:exceptional}
+Whether an exceptional facet admits a dissection may depend on
+its side lengths. Averaging the wall weights of two parquet
+polyhedra can produce a facet which is no longer parquet.
+For each type with an exceptional facet we therefore keep the
+whole map as a core without sites.
+
+Consider the strip of order six in \S\ref{sub:infinite}, with
+unit legs. Number the twelve directions counterclockwise in steps
+of $30\dg$, starting with the positive horizontal direction.
+Write $[u,v]$ for the list of short bases $q_0,\ldots,q_{11}$,
+where $u=(q_0,q_2,\ldots,q_{10})$ and $v=(q_1,q_3,\ldots,q_{11})$.
+The lengths on the lower and upper rims are then
+\[
+             [\mathbf1+u,v]\qquad\hbox{and}\qquad
+             [u,\mathbf1+v],
+\]
+where $\mathbf1$ is the vector of six ones. A zero entry means
+that the corresponding side is absent.
+
+Take $s=(1,0,0,1,0,0)$. The two polyhedra $A$ and $B$ in
+Figure~\ref{fig:short} have short bases $[2s,0]$ and $[0,2s]$,
+respectively. In each, one rim is an equiangular hexagon.
+The other consists of a square with half a regular hexagon
+attached to each of two opposite sides. The lateral panels are
+equilateral triangles and $3366$ trapezoids. Thus both polyhedra
+are parquet.
+
+\begin{figure}[!ht]
+\centering
+\stripaverage
+\caption{Two parquet polyhedra and their average. Both rims
+are shown from above. Unlabelled sides of the rims have length
+one. The six green sides of each rim on the right will be
+shortened by one.}\label{fig:short}
+\end{figure}
+
+Since $q_2=0$ for both polyhedra, their fans coarsen the same
+maximal strip fan, with its missing base at $2$. Averaging the
+wall weights on this fan gives the Minkowski average
+$\tfrac12(A+B)$, with short bases $[s,s]$.
+For instance, in directions $0\dg$ and $30\dg$ the lengths on
+the lower rim are $3,0$ for $A$ and $1,2$ for $B$. The average
+has lengths $2,1$ in these directions.
+
+All four octagons in Figure~\ref{fig:short} have the same word
+$(6,6,12,12)^2$. In $A$ and $B$ each side of length two joins
+two $150\dg$ corners. In the average it joins a $120\dg$ corner
+to a $150\dg$ corner. We shall see that neither octagon of the
+average admits a dissection.
+
+\draftbreak
+\begin{proposition}\label{prop:ex}
+There are $155$ types with an exceptional facet.
+\end{proposition}
+\begin{proof}
+Only six maximal fans have a node at which one or more consecutive
+sectors total $30\dg$ or $12\dg$, as required at an exceptional facet.
+On these fans consider the supports of nonnegative solutions
+of~\eqref{eq:balance}, that is, the sets of walls of positive
+weight. Every coarsening occurs this way. All supports are unions
+of extreme ray supports, since the cone is generated by its
+rays and all coordinates are nonnegative. The script
+\script{derive.py} keeps the solid coarsenings whose words
+satisfy Lemma~\ref{lem:list} or are constant, with at least
+one exceptional word. Up to isomorphism this gives $176$ maps.
+
+Only the strip of order six requires a further exclusion.
+Number the directions so that the mixed rim in question is
+$[\mathbf1+u,v]$. We claim that if it is parquet, shortening the six
+augmented sides by one leaves a parquet polygon or a doubled
+segment.
+
+\begin{center}
+\shortenedrim
+\par\smallskip
+{\small Both rims of the average in Figure~\ref{fig:short}
+shorten to the same rhombus (enlarged).\\
+Its $30\dg$ angle precludes a dissection.}
+\end{center}
+
+Move the supporting lines inwards at speeds $\sqrt3/2$
+on the even sides and $1$ on the odd sides. At either kind of
+corner the vertex moves at unit speed at $60\dg$ to the even
+side and, when an odd side is present, perpendicularly to it.
+Thus each even side loses half a unit at each end per unit
+time, and the odd lengths stay fixed. Until time one no side
+disappears.
+
+\begin{center}
+\movingcorner
+\par\smallskip
+{\small The arrow gives the motion of the corner.
+The green lines show the new positions of its sides.}
+\end{center}
+
+A missing odd side gives a $120\dg$ corner.
+Starting there, the marking rule of
+\S\ref{sec:plane} puts triangles or hexagons along even sides
+and rectangles along odd ones. At a $150\dg$ corner the moving
+vertex follows the ray separating the $60\dg$ and $90\dg$ sectors.
+
+Each clipped tile is thus a rectangle or a polygon with sides in
+the three triangular directions, hence parquet. At a limiting time
+sides of these pieces can only disappear. Before time one the same
+boundary argument therefore continues the motion. At time one
+a positive odd side rules out collapse to a point.
+
+The directions left after shortening are precisely those with
+$q_i>0$. By Lemma~\ref{lem:compare} every realization lifts to
+the same support. A gap of $d$ steps between surviving directions gives
+the letter $12/d$. Testing the resulting word against the
+planar list, allowing also an opposite pair, excludes $21$ maps.
+For each remaining map the
+script verifies positive lengths and dissections. For mixed
+$12$ words it gives squares and equilateral triangles. For
+mixed $30$ words the two flanks of each $y3y$ or $y66y$ are
+equal, so cutting off a triangle or trapezoid leaves the
+equiangular pentagon of \S\ref{sec:plane}.
+\end{proof}
+
+\draftbreak
+\section{Generators and the classification}\label{sec:gen}
+
+\subsection{Which sites can occur together?}
+For each of the $6{,}879$ candidate maps $K$ of \S\ref{sub:carry},
+draw all its sites in the common placement and split the walls
+at each crossing. Group the columns
+of~\eqref{eq:balance} into $A$ for the permanent edges and $B$
+for the added edges, with lengths $x$ and $z$ respectively.
+Let $D_i$ be the edges added at site $i$. By
+Proposition~\ref{prop:balance} a selection $S$ is feasible precisely when
+\begin{equation}\label{eq:support}
+ Ax+Bz=0,\qquad x>0,\quad z\geq0,\qquad
+ \operatorname{supp} z=\bigcup_{i\in S}D_i .
+\end{equation}
+The support consists of the added edges of positive length.
+At a crossing the lengths on opposite rays agree by equilibrium.
+If one pair vanishes the other forms a single straight wall.
+All spokes of a selected truncation must be positive. The
+permanent walls already bound the chambers of $K$, so the
+resulting polyhedron is solid. Adding solutions takes the
+union of their selections.
+
+If the empty selection is feasible, choose $x^0>0$ with $Ax^0=0$.
+We may eliminate $x$ without regard to signs, since we can
+always add a large multiple of $x^0$. In general eliminate just
+those permanent coordinates positive in some nonnegative solution
+of $Ax=0$. By addition a single solution is positive on all of
+them. The remaining permanent lengths must still be positive.
+
+\subsection{Generators}
+Among the feasible selections take all minimal ones under
+inclusion. For each $i$ take also all selections minimal
+subject to containing $i$. Call the distinct sets so obtained
+the \emph{generators}. The empty selection, if feasible, is
+itself a generator.
+
+\begin{theorem}\label{thm:gen}
+The generators are the unique minimal family such that
+the unions of one or more of its members are precisely the
+feasible selections.
+\end{theorem}
+\begin{proof}
+For each $i$ in a nonempty feasible $S$, minimize within $S$
+while retaining $i$. The resulting generators cover $S$ and lie
+in it. For $S=\varnothing$ use the empty generator. The converse follows by addition in~\eqref{eq:support}.
+If a generator minimal subject to containing $i$ is written
+as a union of feasible sets, one of them contains $i$ and
+must equal the generator. For an unrestricted minimum every
+member of the union must equal it.
+\end{proof}
+
+Temporarily allow the remaining permanent lengths to vanish.
+The nonnegative solutions form a polyhedral cone. A ray is
+\emph{extreme} if a sum of two vectors in the cone lies on the
+ray only when both summands do. Each solution is a sum of
+vectors on extreme rays, and its support is the union of theirs.
+
+The script \script{derive.py} combines rays covering all remaining
+permanent edges. At first it counts a site as present as soon as
+\emph{one} of its edges occurs. It takes the minimal selections,
+unrestricted and then with each site in turn required. For
+each generator so obtained it checks that the length of
+\emph{each} required edge is positive on some ray using only
+sites in that generator. Adding these rays and restoring the
+eliminated lengths gives a solution of~\eqref{eq:support}.
+The relaxed selections are closed under union, so the proof of
+Theorem~\ref{thm:gen} applies to them as well. Thus they are
+all feasible.
+
+\step{Example 1. Five contacts}
+For core~$37$ in Figure~\ref{fig:twohemis} we can eliminate all
+$45$ permanent lengths. Each opening introduces one length $z_i$.
+Writing $e_i$ for the corresponding unit vector, the cone
+$z_0+z_2=z_1+z_3$, $z_i\geq0$, has extreme rays generated by
+\[
+              e_4,\quad e_0+e_1,\quad e_0+e_3,\quad
+              e_2+e_1,\quad e_2+e_3 .
+\]
+Indeed, choose a positive entry on each side and subtract the
+smaller from both. Repetition leaves only $z_4$, which is free.
+Each displayed vector has minimal nonempty support, so spans an
+extreme ray. Their supports and the empty set give the six
+generators of the introduction.
+
+\draftbreak
+\begingroup
+\setlength{\intextsep}{8pt}
+\step{Example 2. Four openings}
+Core~$2018$ has $28$
+chambers. The four numbered quadrilaterals in
+Figure~\ref{fig:four-openings} admit openings.
+
+\begin{figure}[!ht]
+\centering
+\fourOpenings
+\caption{Above, opposite views of core~$2018$ in $H_3$.
+Below, the fan and polyhedron for $\{0,2\}$, with the new walls
+and edges in red.}\label{fig:four-openings}
+\end{figure}
+
+The script eliminates $46$ of the $50$ permanent lengths.
+The other four have a common value $a$. As in Example~1,
+let $z_i$ be the length introduced at $i$. We obtain the cone
+\[
+ C=\{(z_0,z_1,a,z_2,z_3)\in\mathbb R_{\geq0}^5 :
+           z_0+z_1=a+z_2+z_3\}.
+\]
+Every ray meets $z_0+z_1=1$ exactly once. The section is the
+product of a segment and a triangle, so its six vertices give
+the six extreme rays of $C$.
+
+\begin{figure}[!ht]
+\centering
+\generatorprism
+\caption{The face $a=0$ is excluded. The midpoint of $p_0q_0$
+gives $\{0,2\}$.}\label{fig:generatorprism}
+\end{figure}
+
+Of the six vertices only $p_0$ and $p_1$ have $a>0$, so we
+must open $0$ or $1$. Either alone suffices. The sums
+$p_0+q_0=(2,0,1,1,0)$ and $p_1+q_1$ give the two minimal
+selections containing $2$. Figure~\ref{fig:four-openings} illustrates
+the first. Replacing $q_i$ by $r_i$ gives the minima containing
+$3$. Thus the generators are
+\[
+  \{0\},\quad\{1\},\quad\{0,2\},\quad\{1,2\},\quad
+  \{0,3\},\quad\{1,3\}.
+\]
+Any nonempty subset of $\{0,1\}$ can be combined with
+any subset of $\{2,3\}$, giving $3\cdot4=12$ feasible selections.
+The empty set is not a generator, so no parquet polyhedron
+has this core as its normal fan.
+\endgroup
+
+\draftbreak
+\step{Example 3. Two truncations}
+Cut off either pole of a pentagonal bipyramid with regular
+faces, or both, by planes parallel to the equator. In core~$4$ the two
+pentagonal chambers corresponding to the poles admit the
+$5$-stars of Figure~\ref{fig:stars}. The generators are $\varnothing$ and
+the two singletons. Reflection interchanges the poles, so the
+four selections give three types.
+
+\begin{figure}[!ht]
+\centering
+\bipyramidplate
+\caption{Core~$4$. Each new pentagonal facet gives a node
+and five spokes on the sphere.}\label{fig:poles}
+\end{figure}
+
+There is a simple reason why we can add either star. Increase
+each spoke length by $\varepsilon$ and decrease each rim length
+by $\varepsilon$. The changes balance at the centre. At a rim
+corner the outgoing unit tangents $u,v$ make an angle of $120\dg$,
+so $u+v$ is the unit tangent along the spoke. The change in
+\eqref{eq:balance} is $\varepsilon(u+v)-\varepsilon u-\varepsilon v=0$.
+For small $\varepsilon>0$ the rim remains positive.
+
+The calculation finds four triangular and fifteen pentagonal
+truncation sites in twelve cores. Each of these cores admits the
+empty selection and has no other kind of site. The rims are permanent, so the
+same argument realizes every subset of its truncations.
+
+\subsection{Counting up to symmetry}
+\begin{proof}[Conclusion of the proof of the classification theorem]
+Propositions~\ref{prop:cores} and~\ref{prop:ex} give
+$4{,}803+155=4{,}958$ cores. An isomorphism preserves both
+rounds of erasure and hence the core and the selected sites.
+Conversely an isomorphism of cores matching the selections
+extends over the restored patches. Thus we count the orbits
+of feasible selections under all symmetries of the labelled
+core, including reflections.
+
+For a symmetry $g$ replace each generator $U$ by
+\[
+                         U_g=\bigcup_{r\ge0}g^rU .
+\]
+Each $U_g$ is feasible and invariant. Every invariant selection
+containing $U$ contains $U_g$, so by Theorem~\ref{thm:gen}
+the invariant selections are precisely the unions of one or
+more of the $U_g$. The script \script{count.py} counts these
+unions and averages over $g$ by Burnside's lemma.
+
+The table groups ordinary cores by the kinds of sites they
+admit. Square diagonals count as openings. We count generators
+before passage to orbits and types afterwards.
+\[
+\begin{array}{@{}lrrr@{}}
+\toprule
+ &\text{Cores}&\text{Generators}&\text{Types}\\
+\midrule
+\text{Ordinary, no site}&695&695&695\\
+\text{Openings only}&3\,198&36\,560&27\,342\,981\\
+\text{Bevels only}&200&1\,772&22\,965\,642\\
+\text{Truncations only}&12&31&31\\
+\text{Several kinds of sites}&698&6\,858&3\,010\,214\\
+\text{Exceptional}&155&155&155\\
+\midrule
+\text{Total}&4\,958&46\,071&53\,319\,718\\
+\bottomrule
+\end{array}
+\]
+An exceptional core contributes just its empty generator.
+This completes the count.
+\end{proof}
+
+\draftbreak
+\section{The PFan Atlas}\label{sec:atlas}
+
+\subsection{Reading a fan}
+The \emph{PFan Atlas}~\cite{PFAtlas} displays a polyhedron beside its normal
+sphere. The two figures rotate together. Pointing at an edge
+of the solid highlights the corresponding wall on the sphere,
+and conversely.
+
+Start with any of the $141$ maximal fans, choose a core carried
+by it and select generators. The three views \emph{Maximal fan},
+\emph{Bare core} and \emph{PP type} follow the order of the
+columns in Figure~\ref{fig:five}. One can also start with a type and
+find its core and all the maximal fans above it.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{pfan-37.png}
+\caption{The PFan Atlas. In core~$37$ the generators
+$\{0,1\}$ and $\{1,2\}$ open three contacts. The new walls and
+the corresponding edges are orange.}\label{fig:pfanscreen}
+\end{figure}
+
+For instance, choose the icosahedral reflection fan \textsc{M131}
+and \ppentry{pfans/\#M131/C37/1/assembly/3.6}{core~$37$}. Its $23$ chambers have $45$ walls and $24$ nodes.
+In Figure~\ref{fig:pfanscreen} the two selected generators have
+site~$1$ in common. Their union gives $26$ chambers, $48$ walls
+and the same $24$ nodes. The two counts on the screen, $20$
+admissible unions and $10$ types, are those we obtained in
+the introduction. The link \ppentry{icosahedron.html\#type-48}{Atlas~$3.48$}
+opens the same type, PP~$56$, in the \emph{PP Atlas}. Entering
+either number in \emph{Find type or core} brings us back to
+core~$37$.
+
+The $4{,}958$ cores are numbered as in \script{derive.py}.
+One can look them up by number or by operation. Since a site
+available in one placement may be missing in another, the
+Atlas shows which sites can be drawn together in each placement.
+In all there are $10{,}704$ incidences of cores with maximal fans.
+
+\subsection{Crossing diagonals and a bevel}
+Choose \textsc{M022} and \ppentry{pfans/\#M022/C958/1/assembly/0}{core~$958$} in Figure~\ref{fig:mixed}.
+Draw diagonal $0$ alone and the square becomes two triangles.
+Add $1$ and we obtain a $4$-star. On the solid the crossing
+gives a rectangular facet. Bevel $2$ produces another rectangle
+by crossing the common side of two pentagons. Sites $3$ and
+$4$ open two $3535$ chambers.
+
+The generators are the empty set and the five singletons.
+Every symmetry fixes each site, so the $2^5=32$ selections
+give $32$ different types.
+
+\draftbreak
+\begin{figure}[!ht]
+\centering
+\scalebox{.90}{\mixedAtlasPlate}
+\caption{Opposite views of core~$958$. The black walls form
+the core. The five sites are drawn in red.}\label{fig:mixed}
+\end{figure}
+
+The types of a single core may belong to different construction
+families. In the PP Atlas the bare core~$958$ has address
+\ppentry{one-diamond.html\#type-3640}{$8.3640$}. \ppentry{pfans/\#M022/C958/1/assembly/4}{Adding just the bevel} gives \ppentry{paths.html\#type-1483}{$10.1483$}.
+
+\section{The PP Atlas}\label{sec:ppatlas}
+The \emph{Parquet Atlas} (PP Atlas)~\cite{PPatlas}
+lists the four infinite series separately and groups the
+remaining types into thirteen construction families.
+PP~$n$ denotes entry~$n$ in the PFan
+catalogue and $f.t$ denotes entry~$t$ in the full list of
+family~$f$, both lists numbered from one. In families $1$ and $2$ the \emph{Type} field
+counts within the selected cell.
+
+\begin{center}
+\small
+\smallskip
+\renewcommand{\arraystretch}{1.03}
+\begin{tabular}{@{}r@{\hspace{1.25em}}l@{\hspace{2.6em}}r@{}}
+\toprule
+$f$ & Construction family & PP types\\
+\midrule
+$1$ & \ppentry{\#0-0-1}{Decorated dodecahedra} & $22\,965\,305$\\
+$2$ & \ppentry{rotundas.html\#seam-0-1}{Paired pentagonal rotundas} & $17\,463\,561$\\
+$3$ & \ppentry{icosahedron.html\#type-1}{Midpoint cuts of the icosahedron} & $10\,378\,824$\\
+$4$ & \ppentry{beveled.html\#type-1}{Beveled paired rotundas} & $1\,361\,433$\\
+$5$ & \ppentry{beveled-cuts.html\#type-1}{Beveled icosahedral cuts} & $1\,094\,453$\\
+$6$ & \ppentry{wheels.html\#type-1}{Pentagonal wheel and its extension} & $34\,324$\\
+$7$ & \ppentry{diamonds.html\#type-1}{Two disjoint diamonds} & $13\,384$\\
+$8$ & \ppentry{one-diamond.html\#type-1}{One diamond and its extensions} & $4\,185$\\
+$9$ & \ppentry{no-contacts.html\#type-1}{No pentagon contacts} & $2\,257$\\
+$10$ & \ppentry{paths.html\#type-1}{Paths and disjoint paths} & $1\,566$\\
+$11$ & \ppentry{triangles.html\#type-1}{Triangles and their extensions} & $218$\\
+$12$ & \ppentry{prisms.html\#type-1}{Prisms and slabs} & $155$\\
+$13$ & \ppentry{cycles.html\#type-1}{Cycles, prisms and antiprisms} & $53$\\
+\midrule
+& \textbf{Total} & $\mathbf{53\,319\,718}$\\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\end{center}
+
+In family~$13$ the prisms and antiprisms are contact graphs.
+The constructions are described in \emph{Parquet Polyhedra}%
+~\cite[\S\S4--6]{PP} and the Atlas in~\cite[\S16]{PP}.
+
+\begin{thebibliography}{9}
+\bibitem{PP} S.~Ferleger, \emph{Parquet Polyhedra}, 17 December 2026.\\
+\href{https://github.com/alex271828-arch/parquet-atlas/blob/main/paper/parquet-polyhedra.pdf}{\textcolor{teal}{\texttt{github.com/alex271828-arch/parquet-atlas/blob/main/paper/parquet-polyhedra.pdf}}}.
+\bibitem{GJ} B.~Gr\"unbaum and N.~W.~Johnson,
+\href{https://doi.org/10.1112/jlms/s1-40.1.577}{The faces of a regular-faced polyhedron},
+\emph{J. London Math. Soc.} \textbf{40} (1965), 577--586.
+\bibitem{Pryakhin} Yu.~A.~Pryakhin,
+\href{https://www.mathnet.ru/eng/znsl2750}{Convex polyhedra with faces having equal angles or constructed of these ones},
+\emph{Zap. Nauchn. Sem. LOMI} \textbf{45} (1974), 111--112 (Russian).
+\href{https://doi.org/10.1007/BF01476855}{English translation}.
+\bibitem{PPatlas} S.~Ferleger, \emph{Parquet Atlas}.
+\ppentry{classification.html}{\texttt{alex271828-arch.github.io/parquet-polyhedra/classification.html}}.
+\bibitem{deposit} S.~Ferleger, \emph{Parquet Polyhedra and Their Normal Fans},
+proof scripts and data, 21 December 2026.\\
+\href{https://github.com/alex271828-arch/parquet-atlas/tree/9fe84563cd01b8a154cef1172775b04692944b59/normal-fans/proofs}{\textcolor{teal}{\texttt{github.com/alex271828-arch/parquet-atlas/tree/9fe84563cd/normal-fans/proofs}}}.
+\bibitem{PFAtlas} S.~Ferleger, \emph{PFan Atlas}, $4{,}958$ cores.
+\ppentry{pfans/}{\texttt{alex271828-arch.github.io/parquet-polyhedra/pfans/}}.\\
+Source files at \href{https://github.com/alex271828-arch/parquet-atlas/tree/9fe84563cd01b8a154cef1172775b04692944b59/normal-fans/atlas}{\textcolor{teal}{\texttt{github.com/alex271828-arch/parquet-atlas/tree/9fe84563cd/normal-fans/atlas}}}.
+\end{thebibliography}
+\end{document}

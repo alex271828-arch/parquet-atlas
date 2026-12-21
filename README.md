@@ -6,6 +6,10 @@ This public repository contains the paper *Parquet Polyhedra*, the computational
 
 [Computational proof guide](paper/parquet-enumeration-guide.pdf) · [Classification overview](paper/parquet-atlas-classification.pdf) · [Family and pass table](results/tables/pass-matrix.csv) · [Public Atlas](https://alex271828-arch.github.io/parquet-polyhedra/classification.html)
 
+**[Parquet Polyhedra and Their Normal Fans (PDF)](normal-fans/paper/paper.pdf)** · [Source and figures](normal-fans/paper/) · [Proof scripts](normal-fans/proofs/) · [PFan Atlas](https://alex271828-arch.github.io/parquet-polyhedra/pfans/)
+
+The [normal-fan proof](normal-fans/) obtains the same count from 141 maximal fans and 4,958 cores. The PFan Atlas lets you choose a fan and a core, apply generators and find the resulting type in the PP Atlas.
+
 ## Explore the results
 
 The 28 enumeration passes and the 13 construction families describe the same finite catalogue. The pass is determined by the first face word present on the finished polyhedron in the [specified order](proof/input/order.tsv).

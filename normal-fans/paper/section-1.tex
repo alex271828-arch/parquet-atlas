@@ -1,0 +1,568 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs,tabularx,microtype,tikz}
+\usepackage[a4paper,textwidth=154mm,textheight=241mm,centering,
+            headheight=14pt,headsep=7mm]{geometry}
+\usepackage{placeins}
+\definecolor{ink}{HTML}{142B3B}
+\definecolor{fontink}{HTML}{192734}
+\definecolor{teal}{HTML}{00675E}
+\definecolor{focus}{HTML}{18756E}
+\definecolor{jade}{HTML}{249D91}
+\definecolor{slate}{HTML}{7093A6}
+\definecolor{ash}{HTML}{324F60}
+\definecolor{rulecol}{HTML}{A8BFC6}
+\definecolor{amber}{HTML}{F0A94B}
+\definecolor{ember}{HTML}{A54110}
+\usepackage[unicode,bookmarksnumbered,bookmarksdepth=2,hidelinks,
+  pdftitle={The twenty-three words of parquet polygons},
+  pdfauthor={Serge Ferleger}]{hyperref}
+
+\newtheorem*{classification}{Classification theorem}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dg}{^\circ}
+\newcommand{\B}{\mathcal B}
+\newcommand{\ten}{(10)}
+% Indent subordinate entries in the AMS contents.
+\let\oldtocsubsection\tocsubsection
+\renewcommand{\tocsubsection}[3]{\hspace*{1.8em}\oldtocsubsection{#1}{#2}{#3}}
+\let\oldtocsection\tocsection
+\renewcommand{\tocsection}[3]{\textbf{\oldtocsection{#1}{#2}{#3}}}
+\newcommand{\script}[1]{{\small\texttt{#1}}}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+% Page divisions for the short draft. Remove as the proofs grow.
+\newcommand{\draftbreak}{\clearpage}
+\renewcommand{\arraystretch}{1.09}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom
+\tikzset{edge/.style={draw=ink,line join=round,line cap=round,line width=.5pt}}
+\input{figures.tex}
+\input{polygons.tex}
+
+\title[Parquet polyhedra and their normal fans]{Parquet Polyhedra and Their Normal Fans}
+\author{Serge Ferleger}
+\date{}
+\keywords{Convex polyhedra, parquet polygons, normal fans, enumeration}
+
+% One dissection for each turn word, in the order of Lemma 1.1.
+\newcommand{\sectionplate}{%
+\begin{tikzpicture}[line join=round, line cap=round, font=\fontsize{9.5}{11}\selectfont]
+\begin{scope}[shift={(-6.104,0.000)},scale=1.36]
+\draw[draw=ash,line width=.29pt,fill=jade!26](-0.5495,-0.2719)--(-0.3140,-0.6798)--(0.3140,-0.6798)--(0.5495,-0.2719)--(0.2355,0.2719)--(-0.2355,0.2719)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!59](-0.5495,-0.2719)--(-0.7850,-0.6798)--(-0.3140,-0.6798)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!42](0.3140,-0.6798)--(0.7850,-0.6798)--(0.5495,-0.2719)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!59](0.2355,0.2719)--(0.0000,0.6798)--(-0.2355,0.2719)--cycle;
+\draw[draw=ink,line width=.58pt](-0.7850,-0.6798)--(0.7850,-0.6798)--(0.0000,0.6798)--cycle;
+\node at (0,-.986) {$C_3$};
+\end{scope}
+\begin{scope}[shift={(-3.663,0.000)},scale=1.36]
+\draw[draw=ash,line width=.29pt,fill=slate!21](-0.7000,-0.7000)--(0.0000,-0.7000)--(0.0000,0.7000)--(-0.7000,0.7000)--cycle;
+\draw[draw=ash,line width=.29pt,fill=slate!33](0.0000,-0.7000)--(0.7000,-0.7000)--(0.7000,0.7000)--(0.0000,0.7000)--cycle;
+\draw[draw=ink,line width=.58pt](-0.7000,-0.7000)--(0.7000,-0.7000)--(0.7000,0.7000)--(-0.7000,0.7000)--cycle;
+\node at (0,-.986) {$C_4$};
+\end{scope}
+\begin{scope}[shift={(-1.221,0.000)},scale=1.36]
+\draw[draw=ash,line width=.29pt,fill=amber!42](0.0000,0.0000)--(-0.7850,0.0000)--(-0.3925,-0.6798)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!59](0.0000,0.0000)--(-0.3925,-0.6798)--(0.3925,-0.6798)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!42](0.0000,0.0000)--(0.3925,-0.6798)--(0.7850,0.0000)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!59](0.0000,0.0000)--(0.7850,0.0000)--(0.3925,0.6798)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!42](0.0000,0.0000)--(0.3925,0.6798)--(-0.3925,0.6798)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!59](0.0000,0.0000)--(-0.3925,0.6798)--(-0.7850,0.0000)--cycle;
+\draw[draw=ink,line width=.58pt](-0.7850,0.0000)--(-0.3925,-0.6798)--(0.3925,-0.6798)--(0.7850,0.0000)--(0.3925,0.6798)--(-0.3925,0.6798)--cycle;
+\node at (0,-.986) {$C_6$};
+\end{scope}
+\begin{scope}[shift={(1.221,0.000)},scale=1.36]
+\draw[draw=ash,line width=.29pt,fill=jade!26](-0.6280,-0.1813)--(-0.4710,-0.4532)--(0.4710,-0.4532)--(0.6280,-0.1813)--(0.2617,0.4532)--(-0.2617,0.4532)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!59](-0.6280,-0.1813)--(-0.7850,-0.4532)--(-0.4710,-0.4532)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!42](0.4710,-0.4532)--(0.7850,-0.4532)--(0.6280,-0.1813)--cycle;
+\draw[draw=ink,line width=.58pt](-0.7850,-0.4532)--(0.7850,-0.4532)--(0.2617,0.4532)--(-0.2617,0.4532)--cycle;
+\node at (0,-.986) {$3366$};
+\end{scope}
+\begin{scope}[shift={(3.663,0.000)},scale=1.36]
+\draw[draw=ash,line width=.29pt,fill=jade!26](-0.6280,-0.1813)--(-0.4710,-0.4532)--(0.2617,-0.4532)--(0.6280,0.1813)--(0.4710,0.4532)--(-0.2617,0.4532)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!59](-0.6280,-0.1813)--(-0.7850,-0.4532)--(-0.4710,-0.4532)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!42](0.6280,0.1813)--(0.7850,0.4532)--(0.4710,0.4532)--cycle;
+\draw[draw=ink,line width=.58pt](-0.7850,-0.4532)--(0.2617,-0.4532)--(0.7850,0.4532)--(-0.2617,0.4532)--cycle;
+\node at (0,-.986) {$3636$};
+\end{scope}
+\begin{scope}[shift={(6.104,0.000)},scale=1.36]
+\draw[draw=ash,line width=.29pt,fill=jade!26](-0.5966,-0.2175)--(-0.4082,-0.5439)--(0.4710,-0.5439)--(0.7850,-0.0000)--(0.4710,0.5439)--(-0.1570,0.5439)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!59](-0.5966,-0.2175)--(-0.7850,-0.5439)--(-0.4082,-0.5439)--cycle;
+\draw[draw=ink,line width=.58pt](-0.1570,0.5439)--(-0.7850,-0.5439)--(0.4710,-0.5439)--(0.7850,-0.0000)--(0.4710,0.5439)--cycle;
+\node at (0,-.986) {$36666$};
+\end{scope}
+\begin{scope}[shift={(-5.860,-3.040)},scale=1.36]
+\draw[draw=ash,line width=.29pt,fill=jade!46](-0.2911,-0.1958)--(0.2911,-0.1958)--(0.4710,0.3578)--(0.0000,0.7000)--(-0.4710,0.3578)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!59](0.2911,-0.1958)--(-0.2911,-0.1958)--(0.0000,-0.7000)--cycle;
+\draw[draw=ink,line width=.58pt](0.0000,0.7000)--(-0.4710,0.3578)--(-0.2911,-0.1958)--(0.0000,-0.7000)--(0.2911,-0.1958)--(0.4710,0.3578)--cycle;
+\node at (0,-.986) {$5^3y3y$};
+\end{scope}
+\begin{scope}[shift={(-2.930,-3.040)},scale=1.36]
+\draw[draw=ash,line width=.29pt,fill=jade!46](-0.3474,-0.3691)--(0.3474,-0.3691)--(0.5621,0.2916)--(0.0000,0.7000)--(-0.5621,0.2916)--cycle;
+\draw[draw=ash,line width=.29pt,fill=jade!26](0.2901,-0.4684)--(0.2327,-0.3691)--(-0.2327,-0.3691)--(-0.2901,-0.4684)--(-0.1563,-0.7000)--(0.1563,-0.7000)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!42](0.2901,-0.4684)--(0.3474,-0.3691)--(0.2327,-0.3691)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!59](-0.2327,-0.3691)--(-0.3474,-0.3691)--(-0.2901,-0.4684)--cycle;
+\draw[draw=ink,line width=.58pt](0.0000,0.7000)--(-0.5621,0.2916)--(-0.3474,-0.3691)--(-0.1563,-0.7000)--(0.1563,-0.7000)--(0.3474,-0.3691)--(0.5621,0.2916)--cycle;
+\node at (0,-.986) {$5^3y66y$};
+\end{scope}
+\begin{scope}[shift={(0.000,-3.040)},scale=1.36]
+\draw[draw=ash,line width=.29pt,fill=jade!46](-0.2750,-0.2688)--(0.2229,-0.2688)--(0.3768,0.2048)--(-0.0260,0.4975)--(-0.4289,0.2048)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!59](0.2229,-0.2688)--(-0.2750,-0.2688)--(-0.0260,-0.7000)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!42](-0.0260,0.4975)--(0.3768,0.2048)--(0.4289,0.7000)--cycle;
+\draw[draw=ink,line width=.58pt](-0.0260,-0.7000)--(0.2229,-0.2688)--(0.3768,0.2048)--(0.4289,0.7000)--(-0.0260,0.4975)--(-0.4289,0.2048)--(-0.2750,-0.2688)--cycle;
+\node at (0,-.986) {$5y3yy3y$};
+\end{scope}
+\begin{scope}[shift={(2.930,-3.040)},scale=1.36]
+\draw[draw=ash,line width=.29pt,fill=jade!46](-0.2816,-0.2387)--(0.2510,-0.2387)--(0.4156,0.2678)--(-0.0153,0.5809)--(-0.4462,0.2678)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!59](0.2510,-0.2387)--(-0.2816,-0.2387)--(-0.0153,-0.7000)--cycle;
+\draw[draw=ash,line width=.29pt,fill=jade!26](0.0650,0.6166)--(0.0558,0.5292)--(0.3445,0.3194)--(0.4248,0.3552)--(0.4462,0.5591)--(0.2523,0.7000)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!59](0.0650,0.6166)--(-0.0153,0.5809)--(0.0558,0.5292)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!42](0.3445,0.3194)--(0.4156,0.2678)--(0.4248,0.3552)--cycle;
+\draw[draw=ink,line width=.58pt](0.4462,0.5591)--(0.2523,0.7000)--(-0.0153,0.5809)--(-0.4462,0.2678)--(-0.2816,-0.2387)--(-0.0153,-0.7000)--(0.2510,-0.2387)--(0.4156,0.2678)--cycle;
+\node at (0,-.986) {$5y3yy66y$};
+\end{scope}
+\begin{scope}[shift={(5.860,-3.040)},scale=1.36]
+\draw[draw=ash,line width=.29pt,fill=jade!46](-0.3306,-0.4022)--(0.2947,-0.4022)--(0.4879,0.1926)--(-0.0180,0.5601)--(-0.5239,0.1926)--cycle;
+\draw[draw=ash,line width=.29pt,fill=jade!26](0.2431,-0.4915)--(0.1915,-0.4022)--(-0.2275,-0.4022)--(-0.2790,-0.4915)--(-0.1587,-0.7000)--(0.1227,-0.7000)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!42](0.2431,-0.4915)--(0.2947,-0.4022)--(0.1915,-0.4022)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!59](-0.2275,-0.4022)--(-0.3306,-0.4022)--(-0.2790,-0.4915)--cycle;
+\draw[draw=ash,line width=.29pt,fill=jade!26](0.0763,0.6021)--(0.0655,0.4995)--(0.4044,0.2532)--(0.4987,0.2952)--(0.5239,0.5346)--(0.2962,0.7000)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!59](0.0763,0.6021)--(-0.0180,0.5601)--(0.0655,0.4995)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!42](0.4044,0.2532)--(0.4879,0.1926)--(0.4987,0.2952)--cycle;
+\draw[draw=ink,line width=.58pt](0.5239,0.5346)--(0.2962,0.7000)--(-0.0180,0.5601)--(-0.5239,0.1926)--(-0.3306,-0.4022)--(-0.1587,-0.7000)--(0.1227,-0.7000)--(0.2947,-0.4022)--(0.4879,0.1926)--cycle;
+\node at (0,-.986) {$5y66yy66y$};
+\end{scope}
+\begin{scope}[shift={(-3.680,-6.080)},scale=1.36]
+\draw[draw=ash,line width=.29pt,fill=slate!21](-0.2562,-0.2562)--(0.2562,-0.2562)--(0.2562,0.2562)--(-0.2562,0.2562)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!59](0.2562,-0.2562)--(-0.2562,-0.2562)--(0.0000,-0.7000)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!42](-0.2562,0.2562)--(0.2562,0.2562)--(-0.0000,0.7000)--cycle;
+\draw[draw=ink,line width=.58pt](-0.2562,-0.2562)--(0.0000,-0.7000)--(0.2562,-0.2562)--(0.2562,0.2562)--(-0.0000,0.7000)--(-0.2562,0.2562)--cycle;
+\node at (0,-.986) {$3x^23x^2$};
+\end{scope}
+\begin{scope}[shift={(0.000,-6.080)},scale=1.36]
+\draw[draw=ash,line width=.29pt,fill=slate!21](-0.2988,-0.1824)--(0.2988,-0.1824)--(0.2988,0.4153)--(-0.2988,0.4153)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!59](0.2988,-0.1824)--(-0.2988,-0.1824)--(0.0000,-0.7000)--cycle;
+\draw[draw=ash,line width=.29pt,fill=jade!26](-0.2495,0.5007)--(-0.2002,0.4153)--(0.2002,0.4153)--(0.2495,0.5007)--(0.1345,0.7000)--(-0.1345,0.7000)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!59](-0.2495,0.5007)--(-0.2988,0.4153)--(-0.2002,0.4153)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!42](0.2002,0.4153)--(0.2988,0.4153)--(0.2495,0.5007)--cycle;
+\draw[draw=ink,line width=.58pt](-0.2988,-0.1824)--(0.0000,-0.7000)--(0.2988,-0.1824)--(0.2988,0.4153)--(0.1345,0.7000)--(-0.1345,0.7000)--(-0.2988,0.4153)--cycle;
+\node at (0,-.986) {$3x^266x^2$};
+\end{scope}
+\begin{scope}[shift={(3.680,-6.080)},scale=1.36]
+\draw[draw=ash,line width=.29pt,fill=slate!21](-0.3585,-0.3585)--(0.3585,-0.3585)--(0.3585,0.3585)--(-0.3585,0.3585)--cycle;
+\draw[draw=ash,line width=.29pt,fill=jade!26](0.2993,-0.4609)--(0.2402,-0.3585)--(-0.2402,-0.3585)--(-0.2993,-0.4609)--(-0.1613,-0.7000)--(0.1613,-0.7000)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!42](0.2993,-0.4609)--(0.3585,-0.3585)--(0.2402,-0.3585)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!59](-0.2402,-0.3585)--(-0.3585,-0.3585)--(-0.2993,-0.4609)--cycle;
+\draw[draw=ash,line width=.29pt,fill=jade!26](-0.2993,0.4609)--(-0.2402,0.3585)--(0.2402,0.3585)--(0.2993,0.4609)--(0.1613,0.7000)--(-0.1613,0.7000)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!59](-0.2993,0.4609)--(-0.3585,0.3585)--(-0.2402,0.3585)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!42](0.2402,0.3585)--(0.3585,0.3585)--(0.2993,0.4609)--cycle;
+\draw[draw=ink,line width=.58pt](-0.3585,-0.3585)--(-0.1613,-0.7000)--(0.1613,-0.7000)--(0.3585,-0.3585)--(0.3585,0.3585)--(0.1613,0.7000)--(-0.1613,0.7000)--(-0.3585,0.3585)--cycle;
+\node at (0,-.986) {$66x^266x^2$};
+\end{scope}
+\begin{scope}[shift={(-5.860,-9.120)},scale=1.36]
+\draw[draw=ash,line width=.29pt,fill=jade!26](-0.2036,-0.3527)--(0.2036,-0.3527)--(0.4073,0.0000)--(0.2036,0.3527)--(-0.2036,0.3527)--(-0.4073,0.0000)--cycle;
+\draw[draw=ash,line width=.29pt,fill=slate!33](0.2036,-0.3527)--(-0.2036,-0.3527)--(-0.2036,-0.6676)--(0.2036,-0.6676)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!42](-0.2036,-0.3527)--(-0.4764,-0.5102)--(-0.2036,-0.6676)--cycle;
+\draw[draw=ash,line width=.29pt,fill=slate!33](0.4073,0.0000)--(0.2036,-0.3527)--(0.4764,-0.5102)--(0.6800,-0.1575)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!42](0.2036,-0.3527)--(0.2036,-0.6676)--(0.4764,-0.5102)--cycle;
+\draw[draw=ash,line width=.29pt,fill=slate!33](0.2036,0.3527)--(0.4073,0.0000)--(0.6800,0.1575)--(0.4764,0.5102)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!42](0.4073,0.0000)--(0.6800,-0.1575)--(0.6800,0.1575)--cycle;
+\draw[draw=ash,line width=.29pt,fill=slate!33](-0.2036,0.3527)--(0.2036,0.3527)--(0.2036,0.6676)--(-0.2036,0.6676)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!42](0.2036,0.3527)--(0.4764,0.5102)--(0.2036,0.6676)--cycle;
+\draw[draw=ash,line width=.29pt,fill=slate!33](-0.4073,0.0000)--(-0.2036,0.3527)--(-0.4764,0.5102)--(-0.6800,0.1575)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!42](-0.2036,0.3527)--(-0.2036,0.6676)--(-0.4764,0.5102)--cycle;
+\draw[draw=ash,line width=.29pt,fill=slate!33](-0.2036,-0.3527)--(-0.4073,0.0000)--(-0.6800,-0.1575)--(-0.4764,-0.5102)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!42](-0.4073,0.0000)--(-0.6800,0.1575)--(-0.6800,-0.1575)--cycle;
+\draw[draw=ink,line width=.58pt](-0.4764,-0.5102)--(-0.2036,-0.6676)--(0.2036,-0.6676)--(0.4764,-0.5102)--(0.6800,-0.1575)--(0.6800,0.1575)--(0.4764,0.5102)--(0.2036,0.6676)--(-0.2036,0.6676)--(-0.4764,0.5102)--(-0.6800,0.1575)--(-0.6800,-0.1575)--cycle;
+\node at (0,-.986) {$C_{12}$};
+\end{scope}
+\begin{scope}[shift={(-2.930,-9.120)},scale=1.36]
+\draw[draw=ash,line width=.29pt,fill=jade!26](-0.3365,-0.1227)--(-0.2303,-0.3068)--(0.2657,-0.3068)--(0.4428,0.0000)--(0.2657,0.3068)--(-0.0886,0.3068)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!59](-0.3365,-0.1227)--(-0.4428,-0.3068)--(-0.2303,-0.3068)--cycle;
+\draw[draw=ash,line width=.29pt,fill=slate!21](0.2657,-0.3068)--(-0.4428,-0.3068)--(-0.4428,-0.5807)--(0.2657,-0.5807)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!59](-0.4428,-0.3068)--(-0.6800,-0.4437)--(-0.4428,-0.5807)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!42](-0.4428,-0.3068)--(-0.6800,-0.1698)--(-0.6800,-0.4437)--cycle;
+\draw[draw=ash,line width=.29pt,fill=slate!33](0.4428,0.0000)--(0.2657,-0.3068)--(0.5029,-0.4437)--(0.6800,-0.1370)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!42](0.2657,-0.3068)--(0.2657,-0.5807)--(0.5029,-0.4437)--cycle;
+\draw[draw=ash,line width=.29pt,fill=slate!33](0.2657,0.3068)--(0.4428,0.0000)--(0.6800,0.1370)--(0.5029,0.4437)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!42](0.4428,0.0000)--(0.6800,-0.1370)--(0.6800,0.1370)--cycle;
+\draw[draw=ash,line width=.29pt,fill=slate!33](-0.0886,0.3068)--(0.2657,0.3068)--(0.2657,0.5807)--(-0.0886,0.5807)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!42](0.2657,0.3068)--(0.5029,0.4437)--(0.2657,0.5807)--cycle;
+\draw[draw=ash,line width=.29pt,fill=slate!33](-0.4428,-0.3068)--(-0.0886,0.3068)--(-0.3258,0.4437)--(-0.6800,-0.1698)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!42](-0.0886,0.3068)--(-0.0886,0.5807)--(-0.3258,0.4437)--cycle;
+\draw[draw=ink,line width=.58pt](0.5029,0.4437)--(0.2657,0.5807)--(-0.0886,0.5807)--(-0.3258,0.4437)--(-0.6800,-0.1698)--(-0.6800,-0.4437)--(-0.4428,-0.5807)--(0.2657,-0.5807)--(0.5029,-0.4437)--(0.6800,-0.1370)--(0.6800,0.1370)--cycle;
+\node at (0,-.986) {$6x^{10}$};
+\end{scope}
+\begin{scope}[shift={(0.000,-9.120)},scale=1.36]
+\draw[draw=ash,line width=.29pt,fill=jade!26](-0.3761,-0.1086)--(-0.2821,-0.2714)--(0.1567,-0.2714)--(0.3761,0.1086)--(0.2821,0.2714)--(-0.1567,0.2714)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!59](-0.3761,-0.1086)--(-0.4701,-0.2714)--(-0.2821,-0.2714)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!42](0.3761,0.1086)--(0.4701,0.2714)--(0.2821,0.2714)--cycle;
+\draw[draw=ash,line width=.29pt,fill=slate!33](0.1567,-0.2714)--(-0.4701,-0.2714)--(-0.4701,-0.5138)--(0.1567,-0.5138)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!42](-0.4701,-0.2714)--(-0.6800,-0.3926)--(-0.4701,-0.5138)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!59](-0.4701,-0.2714)--(-0.6800,-0.1503)--(-0.6800,-0.3926)--cycle;
+\draw[draw=ash,line width=.29pt,fill=slate!21](0.4701,0.2714)--(0.1567,-0.2714)--(0.3666,-0.3926)--(0.6800,0.1503)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!59](0.1567,-0.2714)--(0.1567,-0.5138)--(0.3666,-0.3926)--cycle;
+\draw[draw=ash,line width=.29pt,fill=slate!21](-0.1567,0.2714)--(0.4701,0.2714)--(0.4701,0.5138)--(-0.1567,0.5138)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!59](0.4701,0.2714)--(0.6800,0.3926)--(0.4701,0.5138)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!42](0.4701,0.2714)--(0.6800,0.1503)--(0.6800,0.3926)--cycle;
+\draw[draw=ash,line width=.29pt,fill=slate!33](-0.4701,-0.2714)--(-0.1567,0.2714)--(-0.3666,0.3926)--(-0.6800,-0.1503)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!42](-0.1567,0.2714)--(-0.1567,0.5138)--(-0.3666,0.3926)--cycle;
+\draw[draw=ink,line width=.58pt](-0.1567,0.5138)--(-0.3666,0.3926)--(-0.6800,-0.1503)--(-0.6800,-0.3926)--(-0.4701,-0.5138)--(0.1567,-0.5138)--(0.3666,-0.3926)--(0.6800,0.1503)--(0.6800,0.3926)--(0.4701,0.5138)--cycle;
+\node at (0,-.986) {$(6x^4)^2$};
+\end{scope}
+\begin{scope}[shift={(2.930,-9.120)},scale=1.36]
+\draw[draw=ash,line width=.29pt,fill=jade!26](-0.3761,-0.1086)--(-0.2821,-0.2714)--(0.2821,-0.2714)--(0.3761,-0.1086)--(0.1567,0.2714)--(-0.1567,0.2714)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!59](-0.3761,-0.1086)--(-0.4701,-0.2714)--(-0.2821,-0.2714)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!42](0.2821,-0.2714)--(0.4701,-0.2714)--(0.3761,-0.1086)--cycle;
+\draw[draw=ash,line width=.29pt,fill=slate!33](0.4701,-0.2714)--(-0.4701,-0.2714)--(-0.4701,-0.5138)--(0.4701,-0.5138)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!42](-0.4701,-0.2714)--(-0.6800,-0.3926)--(-0.4701,-0.5138)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!59](-0.4701,-0.2714)--(-0.6800,-0.1503)--(-0.6800,-0.3926)--cycle;
+\draw[draw=ash,line width=.29pt,fill=slate!21](0.1567,0.2714)--(0.4701,-0.2714)--(0.6800,-0.1503)--(0.3666,0.3926)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!59](0.4701,-0.2714)--(0.6800,-0.3926)--(0.6800,-0.1503)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!42](0.4701,-0.2714)--(0.4701,-0.5138)--(0.6800,-0.3926)--cycle;
+\draw[draw=ash,line width=.29pt,fill=slate!33](-0.1567,0.2714)--(0.1567,0.2714)--(0.1567,0.5138)--(-0.1567,0.5138)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!42](0.1567,0.2714)--(0.3666,0.3926)--(0.1567,0.5138)--cycle;
+\draw[draw=ash,line width=.29pt,fill=slate!33](-0.4701,-0.2714)--(-0.1567,0.2714)--(-0.3666,0.3926)--(-0.6800,-0.1503)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!42](-0.1567,0.2714)--(-0.1567,0.5138)--(-0.3666,0.3926)--cycle;
+\draw[draw=ink,line width=.58pt](0.6800,-0.1503)--(0.3666,0.3926)--(0.1567,0.5138)--(-0.1567,0.5138)--(-0.3666,0.3926)--(-0.6800,-0.1503)--(-0.6800,-0.3926)--(-0.4701,-0.5138)--(0.4701,-0.5138)--(0.6800,-0.3926)--cycle;
+\node at (0,-.986) {$6x^26x^6$};
+\end{scope}
+\begin{scope}[shift={(5.860,-9.120)},scale=1.36]
+\draw[draw=ash,line width=.29pt,fill=jade!26](-0.3291,-0.1629)--(-0.1880,-0.4071)--(0.1880,-0.4071)--(0.3291,-0.1629)--(0.1410,0.1629)--(-0.1410,0.1629)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!59](-0.3291,-0.1629)--(-0.4701,-0.4071)--(-0.1880,-0.4071)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!42](0.1880,-0.4071)--(0.4701,-0.4071)--(0.3291,-0.1629)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!59](0.1410,0.1629)--(-0.0000,0.4071)--(-0.1410,0.1629)--cycle;
+\draw[draw=ash,line width=.29pt,fill=slate!21](0.4701,-0.4071)--(-0.4701,-0.4071)--(-0.4701,-0.6495)--(0.4701,-0.6495)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!59](-0.4701,-0.4071)--(-0.6800,-0.5283)--(-0.4701,-0.6495)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!42](-0.4701,-0.4071)--(-0.6800,-0.2860)--(-0.6800,-0.5283)--cycle;
+\draw[draw=ash,line width=.29pt,fill=slate!33](-0.0000,0.4071)--(0.4701,-0.4071)--(0.6800,-0.2860)--(0.2099,0.5283)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!42](0.4701,-0.4071)--(0.6800,-0.5283)--(0.6800,-0.2860)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!59](0.4701,-0.4071)--(0.4701,-0.6495)--(0.6800,-0.5283)--cycle;
+\draw[draw=ash,line width=.29pt,fill=slate!21](-0.4701,-0.4071)--(-0.0000,0.4071)--(-0.2099,0.5283)--(-0.6800,-0.2860)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!59](-0.0000,0.4071)--(-0.0000,0.6495)--(-0.2099,0.5283)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!42](-0.0000,0.4071)--(0.2099,0.5283)--(-0.0000,0.6495)--cycle;
+\draw[draw=ink,line width=.58pt](-0.6800,-0.2860)--(-0.6800,-0.5283)--(-0.4701,-0.6495)--(0.4701,-0.6495)--(0.6800,-0.5283)--(0.6800,-0.2860)--(0.2099,0.5283)--(-0.0000,0.6495)--(-0.2099,0.5283)--cycle;
+\node at (0,-.986) {$(6x^2)^3$};
+\end{scope}
+\begin{scope}[shift={(-5.494,-12.160)},scale=1.36]
+\draw[draw=ash,line width=.29pt,fill=slate!21](-0.3751,-0.0503)--(0.3751,-0.0503)--(0.3751,0.7000)--(-0.3751,0.7000)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!59](0.3751,-0.0503)--(-0.3751,-0.0503)--(0.0000,-0.7000)--cycle;
+\draw[draw=ink,line width=.58pt](-0.3751,0.7000)--(-0.3751,-0.0503)--(0.0000,-0.7000)--(0.3751,-0.0503)--(0.3751,0.7000)--cycle;
+\node at (0,-.986) {$44x3x$};
+\end{scope}
+\begin{scope}[shift={(-1.831,-12.160)},scale=1.36]
+\draw[draw=ash,line width=.29pt,fill=slate!21](-0.4742,-0.2483)--(0.4742,-0.2483)--(0.4742,0.7000)--(-0.4742,0.7000)--cycle;
+\draw[draw=ash,line width=.29pt,fill=jade!26](0.3959,-0.3838)--(0.3177,-0.2483)--(-0.3177,-0.2483)--(-0.3959,-0.3838)--(-0.2134,-0.7000)--(0.2134,-0.7000)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!42](0.3959,-0.3838)--(0.4742,-0.2483)--(0.3177,-0.2483)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!59](-0.3177,-0.2483)--(-0.4742,-0.2483)--(-0.3959,-0.3838)--cycle;
+\draw[draw=ink,line width=.58pt](-0.4742,0.7000)--(-0.4742,-0.2483)--(-0.2134,-0.7000)--(0.2134,-0.7000)--(0.4742,-0.2483)--(0.4742,0.7000)--cycle;
+\node at (0,-.986) {$44x66x$};
+\end{scope}
+\begin{scope}[shift={(1.831,-12.160)},scale=1.36]
+\draw[draw=ash,line width=.29pt,fill=slate!21](0.1052,-0.0385)--(0.6800,-0.0385)--(0.6800,0.5363)--(0.1052,0.5363)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!59](0.6800,-0.0385)--(0.1052,-0.0385)--(0.3926,-0.5363)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!42](0.1052,-0.0385)--(0.1052,0.5363)--(-0.3926,0.2489)--cycle;
+\draw[draw=ash,line width=.29pt,fill=slate!33](0.1052,-0.0385)--(-0.3926,0.2489)--(-0.6800,-0.2489)--(-0.1822,-0.5363)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!42](0.1052,-0.0385)--(-0.1822,-0.5363)--(0.3926,-0.5363)--cycle;
+\draw[draw=ink,line width=.58pt](0.6800,-0.0385)--(0.6800,0.5363)--(0.1052,0.5363)--(-0.3926,0.2489)--(-0.6800,-0.2489)--(-0.1822,-0.5363)--(0.3926,-0.5363)--cycle;
+\node at (0,-.986) {$4x^24x6x$};
+\end{scope}
+\begin{scope}[shift={(5.494,-12.160)},scale=1.36]
+\draw[draw=ash,line width=.29pt,fill=slate!21](-0.1822,-0.0244)--(0.1822,-0.0244)--(0.1822,0.3400)--(-0.1822,0.3400)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!59](0.1822,-0.0244)--(-0.1822,-0.0244)--(0.0000,-0.3400)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!42](-0.1822,-0.0244)--(-0.1822,0.3400)--(-0.4978,0.1578)--cycle;
+\draw[draw=ash,line width=.29pt,fill=slate!33](-0.1822,-0.0244)--(-0.4978,0.1578)--(-0.6800,-0.1578)--(-0.3644,-0.3400)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!42](-0.1822,-0.0244)--(-0.3644,-0.3400)--(0.0000,-0.3400)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!59](0.1822,-0.0244)--(0.0000,-0.3400)--(0.3644,-0.3400)--cycle;
+\draw[draw=ash,line width=.29pt,fill=slate!21](0.1822,-0.0244)--(0.3644,-0.3400)--(0.6800,-0.1578)--(0.4978,0.1578)--cycle;
+\draw[draw=ash,line width=.29pt,fill=amber!59](0.1822,-0.0244)--(0.4978,0.1578)--(0.1822,0.3400)--cycle;
+\draw[draw=ink,line width=.58pt](0.1822,0.3400)--(-0.1822,0.3400)--(-0.4978,0.1578)--(-0.6800,-0.1578)--(-0.3644,-0.3400)--(0.3644,-0.3400)--(0.6800,-0.1578)--(0.4978,0.1578)--cycle;
+\node at (0,-.986) {$4x^24x^4$};
+\end{scope}
+\end{tikzpicture}}
+
+
+\begin{document}
+\markboth{Serge Ferleger}{Parquet polyhedra and their normal fans}
+\setcounter{page}{5}
+\setcounter{figure}{3}
+\section{The twenty-three words of parquet polygons}\label{sec:plane}
+
+Record the exterior turn at each corner of a convex polygon,
+writing $j$ for a turn of $360\dg/j$. Thus interior angles of
+$60\dg$ and $120\dg$ give $3$ and $6$, respectively. We read this
+\emph{boundary word} up to cyclic shift and reversal.
+
+We abbreviate $12$ to $x$ and $30$ to $y$, denoting turns of
+$30\dg$ and $12\dg$, respectively. Powers denote repetition,
+so $x^2=xx$. A single equiangular $j$-gon gives the constant
+word $C_j$ consisting of $j$ copies of $j$, for any $j\geq3$.
+
+\begin{lemma}[Pryakhin {\cite[Lemma~1]{Pryakhin}}]\label{lem:list}
+Exactly $23$ boundary words occur among convex polygons
+dissected into at least two convex equiangular polygons.
+In the table $u$ and $v$ stand independently for $3$ or $66$.
+\[
+\begin{array}{@{}lcl@{}}
+\toprule
+\text{Letters present}&\text{Number}&\text{Words}\\
+\midrule
+\text{Neither }x\text{ nor }y&6&C_3,\ C_4,\ C_6,\ 3366,\ 3636,\ 36666\\
+\text{At least one }y&5&5^3yuy,\quad 5yuyyvy\\
+\text{Four }x\text{'s, no }4&3&ux^2vx^2\\
+\text{More than four }x\text{'s, no }4&5&
+C_{12},\ 6x^{10},\ (6x^4)^2,\ 6x^2 6x^6,\ (6x^2)^3\\
+\text{Both }x\text{ and }4&4&44xux,\quad 4x^2 4x6x,\quad 4x^2 4x^4\\
+\bottomrule
+\end{array}
+\]
+\end{lemma}
+
+For example, the third row gives $3x^2 3x^2$, $3x^2 66x^2$
+and $66x^2 66x^2$. Interchanging $u$ and $v$ merely changes the
+starting point. Figure~\ref{fig:words} shows one dissection for each word.
+
+Call the pieces \emph{tiles}. A vertex of one tile may lie in
+the interior of a side of another. The following observation
+will let us work almost entirely on the boundary.
+
+\begin{lemma}[Directions]\label{lem:directions}
+Orient the boundary counterclockwise. Choose three lines making
+angles of $60\dg$ with one another and ignore every side parallel
+to any of them. For any choice of vertical, if one of the remaining
+sides rises, another falls.
+\end{lemma}
+\begin{proof}
+Consider a single tile. A triangle or hexagon loses all its sides
+or none. A rectangle keeps opposite pairs. In any other
+equiangular $k$-gon, $k\geq5$, consecutive sides cannot both be
+ignored. The gap between successive remaining directions is at
+most twice the turn, or $720\dg/k<180\dg$. Thus these directions
+cannot all lie in a closed semicircle.
+
+\smallskip
+\noindent\begin{minipage}[c]{.72\linewidth}
+Orient each tile counterclockwise. Split every edge at all tile
+vertices on it. Enter the polygon across a remaining rising
+segment and leave the first tile across a remaining falling
+segment. For the next tile this segment is rising, since the
+two tiles traverse it in opposite senses. Continue
+until the path leaves the polygon. The last crossing gives the
+required falling side.
+\end{minipage}\hfill
+\begin{minipage}[c]{.266\linewidth}
+\centering\crossingpicture\par
+{\footnotesize The path runs to the left.}
+\end{minipage}\par\smallskip
+
+Why must the path leave? A first return to a tile would give a
+simple closed curve by joining successive crossing points inside
+the tiles of the circuit. At each crossing the higher endpoint
+is to the right of the path, since we leave across a falling
+segment. Each crossed segment has one endpoint inside the curve.
+Thus the higher endpoints are either all inside or all outside.
+
+Tilt the vertical slightly to make the vertex heights distinct,
+preserving the strict comparisons above. If the higher endpoints
+are inside, every edge leading out goes down. The highest enclosed
+vertex then has no higher neighbour. In the other case the lowest
+enclosed vertex has no lower neighbour. Both are impossible.
+At an interior vertex some edge goes up and some edge goes down,
+since the angles between consecutive edges are at most $180\dg$.
+\end{proof}
+
+If the remaining directions lie in a closed semicircle, only
+its endpoints can occur. Indeed, with the diameter horizontal
+and the semicircle above it, no side falls, so none rises.
+If they lie in an open semicircle, no side remains.
+
+\draftbreak
+
+\begin{proof}[Proof of Lemma~\ref{lem:list}]
+Where tiles meet along a straight side of the polygon, their
+angles add to $180\dg$. The angle of a $k$-gonal tile is
+$180\dg-360\dg/k$. Hence the only sums are
+\[
+   60\dg+120\dg,\qquad 60\dg+60\dg+60\dg,\qquad 90\dg+90\dg .
+\]
+The same observation applies along a side of an interior tile.
+A tile with more than six sides has angles greater than $120\dg$.
+If it touches the boundary, no other tile can fit beside it at
+a boundary vertex. Both incident sides must follow the boundary.
+Repeating at the next vertex, we find that this tile fills the
+polygon, contrary to hypothesis.
+
+\step{A pentagon on the boundary}
+Suppose a pentagonal tile meets the boundary. Beside its $108\dg$
+angle at most one further tile fits, necessarily a triangle.
+Thus at least one side of the pentagon lies on the boundary.
+Follow the pentagon until a side leaves the boundary at $A$.
+Denote its other end by $B$.
+
+The tile beside $AB$ at $A$ is a triangle. By the three sums
+above, its successors along $AB$ can only be triangles or
+hexagons. If $B$ were interior, the pentagon and its last
+neighbour would leave one of the angles
+\[
+ 360\dg-108\dg-60\dg=192\dg,\quad
+ 360\dg-108\dg-120\dg=132\dg,\quad
+ 360\dg-108\dg-180\dg=72\dg .
+\]
+The last possibility allows a tile side to pass straight through
+$B$. None of the three angles is a sum of tile angles. Indeed,
+any summand is at least $60\dg$, and the only tile angles at
+most $132\dg$ are $60\dg,90\dg,108\dg,120\dg$ and
+$128\tfrac47\dg$. Thus $AB$ is a chord. At $B$ only a triangle
+fits beside the pentagon, so the next pentagon side again follows
+the boundary.
+
+The piece cut off by $AB$ has base angles $60\dg$. The two
+base corners account for $240\dg$ of the full turn. Thus the
+directions of all its other sides span only $120\dg$. Apply
+Lemma~\ref{lem:directions} to this piece, ignoring the direction
+of $AB$ and its rotations through $60\dg$ and $120\dg$. By the observation
+following that lemma no side remains. The turns between the nonbase sides are therefore
+multiples of $60\dg$ totalling $120\dg$. There is one such turn
+or there are two. The piece is a triangle or a trapezoid.
+
+\begin{center}
+\cappicture\par
+{\small The chords are shown in red. Each replaces two letters $5$
+by $y3y$ or $y66y$.}
+\end{center}
+
+Indeed, at each end of the chord the new angle is
+$108\dg+60\dg=168\dg$, giving the letter $y$. Two chords
+cannot meet, since $108\dg+2\cdot60\dg>180\dg$. A pentagon
+therefore has at most two such chords. One gives the two
+words $5^3yuy$. Two give three words $5yuyyvy$, since
+reflection interchanges the two attachments.
+
+\step{Marking the sides}
+Suppose now that no pentagonal tile meets the boundary.
+\emph{Mark an outer side if a rectangle lies along any part of it.}
+Since a right angle can meet only another right angle along
+a straight side, rectangles then line the whole side. Every
+unmarked side is lined by triangles or hexagons. At a corner
+we have the following possibilities.
+\[
+\begin{array}{@{}lccc@{}}
+\toprule
+ \text{Incident sides}&\text{Interior angle}&\text{Turn}&\text{Letter}\\
+\midrule
+ \text{Neither marked}&60\dg\text{ or }120\dg&120\dg\text{ or }60\dg&3\text{ or }6\\
+ \text{Both marked}&90\dg&90\dg&4\\
+ \text{One marked}&90\dg+60\dg&30\dg&x\\
+\bottomrule
+\end{array}
+\]
+If all sides are marked we get $C_4$. If none is marked, the
+turns of $60\dg$ and $120\dg$ sum to $360\dg$. This gives $C_3$,
+$C_6$, $3366$, $3636$ and $36666$.
+
+\pagebreak
+
+\begin{center}
+\markedpicture\par
+{\small The heavy lines mark the sides lined by rectangles.}
+\end{center}
+
+In the third drawing start at the lower left corner and follow
+the base to the right. The lower corners give $44$, the upper
+ends of the vertical sides each give $x$, and the apex gives $3$.
+Thus the word is $44x3x$.
+
+Suppose both kinds of side occur. Each \emph{change} from marked
+to unmarked or conversely gives $x$. Changes come in pairs.
+Thus all turns apart from the right angles together account for
+a multiple of $60\dg$. The number of right angles is even, and
+four would exhaust the full turn. There are two cases.
+
+\step{No right angles}
+Number the directions in steps of $30\dg$ from an unmarked side.
+Only a change adds an odd number of steps. Thus the unmarked
+directions are even and the marked ones odd. Ignore the even
+directions, which lie on three lines $60\dg$ apart.
+
+By Lemma~\ref{lem:directions} the marked directions cannot lie
+in an open semicircle. Thus there are at least two. If a gap
+between successive ones is at least $180\dg$, they lie in a
+closed semicircle and hence form an opposite pair.
+
+Each gap between marked sides begins and ends with a change.
+For an opposite pair, as in the first drawing, each gap leaves
+$180\dg-2\cdot30\dg=120\dg$ between the two $x$'s, giving $x3x$
+or $x66x$. Together the two gaps give three words $ux^2vx^2$.
+
+In the other case the gaps are positive multiples of $60\dg$
+below $180\dg$. A gap of $60\dg$ gives $xx$. A gap of $120\dg$
+leaves one turn of $60\dg$ between the changes, giving $x6x$.
+In units of $60\dg$ the gaps sum to six. There may be zero,
+one, two or three gaps of size two. Only when there are two
+does their order matter. They can be adjacent or opposite.
+This gives the following five possibilities.
+\[
+\begin{array}{@{}lccccc@{}}
+\text{Gaps}&111111&21111&2121&2211&222\\
+\text{Word}&C_{12}&6x^{10}&(6x^4)^2&6x^2 6x^6&(6x^2)^3
+\end{array}
+\]
+In the second drawing $2211$ gives $(x6x)(x6x)(xx)(xx)$,
+a cyclic reading of $6x^2 6x^6$.
+
+\step{Two right angles}
+Adjacent right angles give three consecutive marked sides,
+as in the third drawing. Set their directions to $0\dg,90\dg,180\dg$.
+Beyond the third side, count in steps of $30\dg$ as before.
+Unmarked sides have odd numbers and marked sides even numbers.
+Ignore the odd directions. Any further marked side would
+point downwards and none upwards. Lemma~\ref{lem:directions}
+therefore leaves only the two horizontal sides. As before, the intervening half-turn gives $xux$,
+yielding the two words $44xux$.
+
+If the right angles are separated, as in the fourth drawing,
+each arc between them must
+pass from marked to unmarked and back. Each arc uses a positive
+multiple of $60\dg$, and together they use $180\dg$. The shorter turn,
+$60\dg$, gives $xx$. The other, $120\dg$, gives $x6x$ or $xxxx$. The final two words
+are $4x^2 4x6x$ and $4x^2 4x^4$.
+
+\step{Realizations}
+The five rows of the table in Lemma~\ref{lem:list}
+give $6+5+3+5+4=23$ words. To construct the examples in
+Figure~\ref{fig:words}, attach the triangles or trapezoids
+along the indicated sides of a regular pentagon or a square.
+Cut a small equilateral triangle off each $60\dg$ corner of
+a trapezoid to leave an equiangular hexagon.
+For the gap table take a polygon circumscribed about a circle
+with the indicated turns. Its angles are $60\dg$ or $120\dg$,
+so the same cuts apply. Erect unit-height rectangles outwards
+on its sides and fill each gap with one or two unit equilateral
+triangles. For the last two words join a unit square and an
+equilateral triangle along a side. At one or both ends fill the
+remaining $210\dg$ by a triangle, a square and a triangle, in that order.
+\end{proof}
+\draftbreak
+\section*{Dissections of the twenty-three polygons}
+The five rows below follow the table in Lemma~\ref{lem:list}.
+Triangles are shaded in gold, rectangles in blue, and pentagons and hexagons in green.
+
+\begin{figure}[!ht]
+\centering
+\sectionplate
+\caption{One realization of each word of Lemma~\ref{lem:list}.
+Read $x$ as $12$, $y$ as $30$, and $C_j$ as $j$ copies of $j$.
+Powers denote repetition.}\label{fig:words}
+\end{figure}
+\begin{thebibliography}{9}
+\bibitem[3]{Pryakhin} Yu.~A.~Pryakhin,
+\href{https://www.mathnet.ru/eng/znsl2750}{Convex polyhedra with faces having equal angles or constructed of these ones},
+\emph{Zap. Nauchn. Sem. LOMI} \textbf{45} (1974), 111--112 (Russian).
+\href{https://doi.org/10.1007/BF01476855}{English translation}.
+\end{thebibliography}
+\end{document}

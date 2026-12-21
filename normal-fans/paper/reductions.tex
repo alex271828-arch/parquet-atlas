@@ -1,0 +1,170 @@
+% The front base of the right prism is drawn in true shape.
+% The collar is viewed down the pole.  Its five radial directions
+% are the five outward normals to the sides of that base.
+\newcommand{\prismcollar}{%
+\begin{tikzpicture}[font=\small,line cap=round,line join=round]
+\begin{scope}[shift={(-.36,.30)}]
+\coordinate (a) at (-.85,-1.586);
+\coordinate (b) at ( .85,-1.586);
+\coordinate (c) at ( .85,.114);
+\coordinate (d) at (0,1.586);
+\coordinate (e) at (-.85,.114);
+\foreach \i/\j/\t in {a/b/40,b/c/24,c/d/11}{
+  \path[edge,fill=slate!\t] (\i)--++(.87,-.58)--([shift={(.87,-.58)}]\j)--(\j)--cycle;}
+\path[edge,fill=slate!9] (a)--(b)--(c)--(d)--(e)--cycle;
+\draw[ink!65,densely dashed,line width=.4pt] (-.42,.114)--(.42,.114);
+\draw[cut,line width=1.35pt] (d)--(c);
+\foreach \i/\j/\r/\letter in {a/45/.33/4,b/135/.33/4,c/165/.34/x,d/270/.432/3,e/15/.34/x}{
+  \node[inner sep=0pt] at ([shift={(\j:\r)}]\i) {$\letter$};}
+\fill[ink] (d) circle (1.28pt);
+\fill[ink] (c) circle (1.28pt);
+\end{scope}
+\begin{scope}[xshift=4.14cm]
+\def\R{1.86}
+\fill[slate!7] (0,0) circle (\R);
+\fill[amber!39] (0,0)--(0:\R) arc (0:30:\R)--cycle;
+\fill[jade!26] (0,0)--(30:\R) arc (30:150:\R)--cycle;
+\foreach \i in {0,150,180,270}{\draw[edge] (0,0)--(\i:\R);}
+\draw[teal,line width=1pt] (0,0) circle (\R);
+\draw[cut,line width=1.35pt] (0,0)--(30:\R);
+\foreach \i in {0,30,150,180,270}{\fill[ink] (\i:\R) circle (1.35pt);}
+\fill[ink] (0,0) circle (1.55pt);
+\node[inner sep=1pt,anchor=north east] at (-.067,-.063) {$p$};
+\node[inner sep=1pt,anchor=south west] at (30:1.94) {$q$};
+\foreach \a/\r/\j in {15/.77/x,90/.58/3,165/.77/x,225/.84/4,315/.84/4,
+                       7/1.55/4,23/1.55/4,38/1.55/4,142/1.55/4}{
+  \node[inner sep=0pt] at (\a:\r) {$\j$};}
+\end{scope}
+\end{tikzpicture}}
+
+\newcommand{\capplate}{%
+\definecolor{lowerband}{HTML}{77B4B6}
+\definecolor{slantface}{HTML}{A7BDD5}
+\definecolor{flatface}{HTML}{497CAA}
+\definecolor{lid}{HTML}{D3E6F3}
+\definecolor{hexface}{HTML}{709CC9}
+\definecolor{pentface}{HTML}{485E91}
+\definecolor{seam}{HTML}{C54413}
+\begin{center}
+\setlength{\tabcolsep}{1.2mm}
+\begin{tabular}{@{}cccc@{}}
+\begin{tikzpicture}[x=1mm,y=1mm,line join=round,line cap=round]
+\path[use as bounding box] (-17.5,-12) rectangle (17.5,12);
+\path[draw=ink,line width=.37pt,fill=lid!87!white] (-6.042,12.380)--(-11.060,10.733)--(-6.645,5.052)--(0.140,4.426)--(12.686,8.542)--(10.920,10.814)--cycle;
+\path[draw=ink,line width=.37pt,fill=lowerband!47!white] (16.962,-1.036)--(14.606,-9.612)--(17.000,-6.727)--cycle;
+\path[draw=ink,line width=.37pt,fill=flatface!94!white] (-6.645,5.052)--(-11.060,10.733)--(-16.962,2.095)--(-12.546,-3.587)--cycle;
+\path[draw=ink,line width=.37pt,fill=flatface!73!white] (0.140,4.426)--(4.416,-5.152)--(16.962,-1.036)--(12.686,8.542)--cycle;
+\path[draw=ink,line width=.37pt,fill=lowerband!88!white] (-16.962,2.095)--(-17.000,-6.695)--(-14.836,-9.479)--(-12.546,-3.587)--cycle;
+\path[draw=ink,line width=.37pt,fill=lowerband!63!white] (4.416,-5.152)--(8.458,-11.629)--(14.606,-9.612)--(16.962,-1.036)--cycle;
+\path[draw=ink,line width=.37pt,fill=lowerband!81!white] (-12.546,-3.587)--(-14.836,-9.479)--(-8.542,-11.613)--cycle;
+\path[draw=ink,line width=.37pt,fill=lowerband!66!white] (-0.231,-12.380)--(8.458,-11.629)--(4.416,-5.152)--cycle;
+\path[draw=ink,line width=.37pt,fill=slantface!85!white] (-12.546,-3.587)--(4.416,-5.152)--(0.140,4.426)--(-6.645,5.052)--cycle;
+\path[draw=ink,line width=.37pt,fill=lowerband!82!white] (-12.546,-3.587)--(-8.542,-11.613)--(-0.231,-12.380)--(4.416,-5.152)--cycle;
+\draw[seam,line width=.94pt] (4.416,-5.152)--(16.962,-1.036);
+\draw[seam,line width=.94pt] (4.416,-5.152)--(-12.546,-3.587);
+\draw[seam,line width=.94pt] (-16.962,2.095)--(-12.546,-3.587);
+\end{tikzpicture}
+&
+\begin{tikzpicture}[x=1mm,y=1mm,line join=round,line cap=round]
+\path[use as bounding box] (-17.5,-12) rectangle (17.5,12);
+\path[draw=ink,line width=.37pt,fill=flatface!91!white] (-7.788,9.235)--(-13.073,4.567)--(-17.000,0.413)--(-11.715,5.081)--cycle;
+\path[draw=ink,line width=.37pt,fill=lowerband!81!white] (-17.000,0.413)--(-16.630,-3.864)--(-16.050,-6.077)--cycle;
+\path[draw=ink,line width=.37pt,fill=lowerband!88!white] (-17.000,0.413)--(-16.050,-6.077)--(-13.094,-7.970)--(-10.969,-3.451)--cycle;
+\path[draw=ink,line width=.37pt,fill=slantface!94!white] (-9.303,3.536)--(-11.715,5.081)--(-17.000,0.413)--(-10.969,-3.451)--cycle;
+\path[draw=ink,line width=.37pt,fill=lid!87!white] (-11.715,5.081)--(-9.303,3.536)--(3.154,2.226)--(7.788,3.031)--(11.715,7.185)--(9.303,8.730)--(-3.154,10.040)--(-7.788,9.235)--cycle;
+\path[draw=ink,line width=.37pt,fill=lowerband!81!white] (-10.969,-3.451)--(-13.094,-7.970)--(-7.991,-9.398)--cycle;
+\path[draw=ink,line width=.37pt,fill=flatface!91!white] (-9.303,3.536)--(-10.969,-3.451)--(1.488,-4.760)--(3.154,2.226)--cycle;
+\path[draw=ink,line width=.37pt,fill=flatface!70!white] (7.788,3.031)--(13.073,-2.749)--(17.000,1.405)--(11.715,7.185)--cycle;
+\path[draw=ink,line width=.37pt,fill=lowerband!82!white] (-10.969,-3.451)--(-7.991,-9.398)--(-1.888,-10.040)--(1.488,-4.760)--cycle;
+\path[draw=ink,line width=.37pt,fill=lowerband!53!white] (13.073,-2.749)--(14.706,-7.159)--(16.630,-5.123)--(17.000,1.405)--cycle;
+\path[draw=ink,line width=.37pt,fill=slantface!78!white] (1.488,-4.760)--(13.073,-2.749)--(7.788,3.031)--(3.154,2.226)--cycle;
+\path[draw=ink,line width=.37pt,fill=lowerband!70!white] (1.488,-4.760)--(-1.888,-10.040)--(4.748,-9.846)--cycle;
+\path[draw=ink,line width=.37pt,fill=lowerband!55!white] (10.425,-8.860)--(14.706,-7.159)--(13.073,-2.749)--cycle;
+\path[draw=ink,line width=.37pt,fill=lowerband!68!white] (1.488,-4.760)--(4.748,-9.846)--(10.425,-8.860)--(13.073,-2.749)--cycle;
+\draw[seam,line width=.94pt] (13.073,-2.749)--(17.000,1.405);
+\draw[seam,line width=.94pt] (13.073,-2.749)--(1.488,-4.760);
+\draw[seam,line width=.94pt] (-13.073,4.567)--(-17.000,0.413);
+\draw[seam,line width=.94pt] (-17.000,0.413)--(-10.969,-3.451);
+\draw[seam,line width=.94pt] (-10.969,-3.451)--(1.488,-4.760);
+\end{tikzpicture}
+&
+\begin{tikzpicture}[x=1mm,y=1mm,line join=round,line cap=round]
+\path[use as bounding box] (-17.5,-12) rectangle (17.5,12);
+\path[draw=ink,line width=.37pt,fill=flatface!90!white] (-12.134,4.660)--(-7.479,7.660)--(-12.345,5.230)--(-17.000,2.231)--cycle;
+\path[draw=ink,line width=.37pt,fill=flatface!73!white] (11.666,3.605)--(17.000,0.724)--(15.161,4.011)--(9.828,6.893)--cycle;
+\path[draw=ink,line width=.37pt,fill=lid!87!white] (-3.731,8.286)--(-7.479,7.660)--(-12.134,4.660)--(-11.398,3.346)--(-3.768,1.026)--(0.434,0.840)--(9.805,2.406)--(11.666,3.605)--(9.828,6.893)--(6.776,7.820)--cycle;
+\path[draw=ink,line width=.37pt,fill=lowerband!47!white] (17.000,0.724)--(16.198,-4.530)--(16.953,-2.845)--cycle;
+\path[draw=ink,line width=.37pt,fill=slantface!94!white] (-11.398,3.346)--(-12.134,4.660)--(-17.000,2.231)--(-15.161,-1.056)--cycle;
+\path[draw=ink,line width=.37pt,fill=slantface!75!white] (11.666,3.605)--(9.805,2.406)--(12.345,-2.276)--(17.000,0.724)--cycle;
+\path[draw=ink,line width=.37pt,fill=lowerband!86!white] (-17.000,2.231)--(-16.953,-3.061)--(-16.052,-4.671)--(-15.161,-1.056)--cycle;
+\path[draw=ink,line width=.37pt,fill=lowerband!55!white] (12.345,-2.276)--(13.917,-6.000)--(16.198,-4.530)--(17.000,0.724)--cycle;
+\path[draw=ink,line width=.37pt,fill=flatface!94!white] (-11.398,3.346)--(-15.161,-1.056)--(-7.532,-3.376)--(-3.768,1.026)--cycle;
+\path[draw=ink,line width=.37pt,fill=flatface!84!white] (9.805,2.406)--(0.434,0.840)--(2.975,-3.842)--(12.345,-2.276)--cycle;
+\path[draw=ink,line width=.37pt,fill=lowerband!83!white] (-15.161,-1.056)--(-16.052,-4.671)--(-13.514,-6.175)--cycle;
+\path[draw=ink,line width=.37pt,fill=lowerband!57!white] (12.345,-2.276)--(10.157,-7.224)--(13.917,-6.000)--cycle;
+\path[draw=ink,line width=.37pt,fill=slantface!90!white] (-7.532,-3.376)--(2.975,-3.842)--(0.434,0.840)--(-3.768,1.026)--cycle;
+\path[draw=ink,line width=.37pt,fill=lowerband!87!white] (-15.161,-1.056)--(-13.514,-6.175)--(-9.775,-7.311)--(-7.532,-3.376)--cycle;
+\path[draw=ink,line width=.37pt,fill=lowerband!67!white] (2.975,-3.842)--(5.565,-7.991)--(10.157,-7.224)--(12.345,-2.276)--cycle;
+\path[draw=ink,line width=.37pt,fill=lowerband!80!white] (-7.532,-3.376)--(-9.775,-7.311)--(-4.912,-8.058)--cycle;
+\path[draw=ink,line width=.37pt,fill=lowerband!70!white] (0.236,-8.286)--(5.565,-7.991)--(2.975,-3.842)--cycle;
+\path[draw=ink,line width=.37pt,fill=lowerband!79!white] (-7.532,-3.376)--(-4.912,-8.058)--(0.236,-8.286)--(2.975,-3.842)--cycle;
+\draw[seam,line width=.94pt] (2.975,-3.842)--(12.345,-2.276);
+\draw[seam,line width=.94pt] (2.975,-3.842)--(-7.532,-3.376);
+\draw[seam,line width=.94pt] (12.345,-2.276)--(17.000,0.724);
+\draw[seam,line width=.94pt] (17.000,0.724)--(15.161,4.011);
+\draw[seam,line width=.94pt] (-12.345,5.230)--(-17.000,2.231);
+\draw[seam,line width=.94pt] (-17.000,2.231)--(-15.161,-1.056);
+\draw[seam,line width=.94pt] (-15.161,-1.056)--(-7.532,-3.376);
+\end{tikzpicture}
+&
+\begin{tikzpicture}[x=1mm,y=1mm,line join=round,line cap=round]
+\path[use as bounding box] (-17.5,-12) rectangle (17.5,12);
+\path[draw=ink,line width=.37pt,fill=hexface!70!white] (8.622,9.281)--(4.441,11.660)--(5.667,9.734)--(11.074,5.431)--(15.255,3.053)--(14.030,4.978)--cycle;
+\path[draw=ink,line width=.37pt,fill=lid!86!white] (-2.563,11.932)--(-5.667,10.176)--(-0.580,8.817)--(5.667,9.734)--(4.441,11.660)--cycle;
+\path[draw=ink,line width=.37pt,fill=lowerband!47!white] (17.000,-3.638)--(16.161,-9.085)--(16.951,-7.536)--cycle;
+\path[draw=ink,line width=.37pt,fill=pentface!92!white] (-11.593,6.314)--(-14.416,4.208)--(-17.000,-2.314)--(-15.774,-4.239)--(-12.432,1.093)--cycle;
+\path[draw=ink,line width=.37pt,fill=pentface!64!white] (11.074,5.431)--(10.234,0.210)--(13.897,-5.395)--(17.000,-3.638)--(15.255,3.053)--cycle;
+\path[draw=ink,line width=.37pt,fill=lowerband!86!white] (-17.000,-2.314)--(-16.951,-7.795)--(-16.706,-8.180)--(-15.774,-4.239)--cycle;
+\path[draw=ink,line width=.37pt,fill=lowerband!56!white] (13.897,-5.395)--(15.541,-9.436)--(16.161,-9.085)--(17.000,-3.638)--cycle;
+\path[draw=ink,line width=.37pt,fill=hexface!94!white] (-7.346,-0.265)--(-1.420,3.597)--(-0.580,8.817)--(-5.667,10.176)--(-11.593,6.314)--(-12.432,1.093)--cycle;
+\path[draw=ink,line width=.37pt,fill=hexface!82!white] (10.234,0.210)--(11.074,5.431)--(5.667,9.734)--(-0.580,8.817)--(-1.420,3.597)--(3.987,-0.707)--cycle;
+\path[draw=ink,line width=.37pt,fill=lowerband!84!white] (-15.774,-4.239)--(-16.706,-8.180)--(-14.051,-9.562)--cycle;
+\path[draw=ink,line width=.37pt,fill=lowerband!58!white] (13.897,-5.395)--(11.608,-10.561)--(15.541,-9.436)--cycle;
+\path[draw=ink,line width=.37pt,fill=slantface!89!white] (-7.346,-0.265)--(-12.432,1.093)--(-15.774,-4.239)--(-5.601,-6.956)--cycle;
+\path[draw=ink,line width=.37pt,fill=slantface!70!white] (10.234,0.210)--(3.987,-0.707)--(1.403,-7.229)--(13.897,-5.395)--cycle;
+\path[draw=ink,line width=.37pt,fill=lowerband!87!white] (-15.774,-4.239)--(-14.051,-9.562)--(-7.947,-11.192)--(-5.601,-6.956)--cycle;
+\path[draw=ink,line width=.37pt,fill=lowerband!68!white] (1.403,-7.229)--(4.112,-11.661)--(11.608,-10.561)--(13.897,-5.395)--cycle;
+\path[draw=ink,line width=.37pt,fill=pentface!86!white] (-1.420,3.597)--(-7.346,-0.265)--(-5.601,-6.956)--(1.403,-7.229)--(3.987,-0.707)--cycle;
+\path[draw=ink,line width=.37pt,fill=lowerband!81!white] (-5.601,-6.956)--(-7.947,-11.192)--(-2.862,-11.878)--cycle;
+\path[draw=ink,line width=.37pt,fill=lowerband!71!white] (1.403,-7.229)--(-1.461,-11.932)--(4.112,-11.661)--cycle;
+\path[draw=ink,line width=.37pt,fill=lowerband!80!white] (-5.601,-6.956)--(-2.862,-11.878)--(-1.461,-11.932)--(1.403,-7.229)--cycle;
+\draw[seam,line width=.94pt] (-17.000,-2.314)--(-15.774,-4.239);
+\draw[seam,line width=.94pt] (-15.774,-4.239)--(-5.601,-6.956);
+\draw[seam,line width=.94pt] (-5.601,-6.956)--(1.403,-7.229);
+\draw[seam,line width=.94pt] (1.403,-7.229)--(13.897,-5.395);
+\draw[seam,line width=.94pt] (13.897,-5.395)--(17.000,-3.638);
+\end{tikzpicture}\\[-2pt]
+$(12,4)$ & $(16,4)$ & $(20,4)$ & $(20,5)$\\
+\footnotesize Hexagonal $S$ & \footnotesize Octagonal $S$ &
+\footnotesize Decagonal $S$ & \footnotesize Decagonal $S$
+\end{tabular}
+\end{center}}
+
+\newcommand{\discplate}{%
+\begin{center}
+\begin{tikzpicture}[scale=.84,line join=round,thick]
+\foreach \x in {0,5.8}{
+ \begin{scope}[xshift=\x cm]
+ \draw[ink] (-1.8,0)--(-1.3,1.1)--(1.3,1.1)--(1.8,0)--(1.3,-1.1)--(-1.3,-1.1)--cycle;
+ \draw[teal,very thick,->](-1.3,1.1)--(.4,1.1);
+ \draw[teal,very thick](.4,1.1)--(1.3,1.1);
+ \end{scope}}
+\filldraw[fill=jade!15,draw=teal](-1.3,1.1)--(-.7,-.15)--(.7,-.15)--(1.3,1.1);
+\draw[ember,very thick,->](7.1,-1.1)--(5.4,-1.1);
+\draw[ember,very thick](5.4,-1.1)--(4.5,-1.1);
+\draw[slate,dashed,->](4.5,1.02) to[bend left=20] (4.5,-1.02);
+\draw[slate,dashed,->](7.1,1.02) to[bend right=20] (7.1,-1.02);
+\node[below] at (0,-1.18){\small Attach a chamber};
+\node[below] at (5.8,-1.18){\small Pair exposed sides};
+\end{tikzpicture}
+\end{center}}
