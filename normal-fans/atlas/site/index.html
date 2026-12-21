@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f9f9">
+<title>PFan Atlas · 4,958 cores</title>
+<meta name="description" content="Explore 141 maximal fans, 4,958 cores and 53,319,718 finite PP types. Combine openings, bevels and truncations in linked spherical and polyhedral views.">
+<link rel="icon" type="image/svg+xml" href="mark.svg">
+<script>try{if(localStorage.getItem('parquet-fans-theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
+<link href="style.css?v=4958" rel="stylesheet">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
+ <symbol id="i-ops" viewBox="0 0 24 24"><path d="m12 2 10 7-4 12H6L2 9Z M2 9l10 3 10-3 M6 21l6-9 6 9 M12 2v10"/></symbol>
+ <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.75"/><path d="m15 15 6 6"/></symbol>
+ <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+ <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.7 14.1A9 9 0 0 1 9.9 3.3a9 9 0 1 0 10.8 10.8Z"/></symbol>
+ <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+ <symbol id="i-link" viewBox="0 0 24 24"><path d="m10 13 4-4m-4.5-2L12 4.5a5.3 5.3 0 1 1 7.5 7.5l-2.4 2.4M14 17l-2.5 2.5A5.3 5.3 0 1 1 4 12l2.4-2.4"/></symbol>
+ <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+ <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+ <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 7h5m4 0h9M3 17h9m4 0h5"/><circle cx="10" cy="7" r="2.1"/><circle cx="14" cy="17" r="2.1"/></symbol>
+ <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+ <symbol id="i-reset" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/></symbol>
+ <symbol id="i-flip" viewBox="0 0 24 24"><path d="M12 2v3m0 3v3m0 3v3m0 3v2M8 5 2 17h6ZM16 5l6 12h-6Z"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+ <symbol id="i-minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11"/></symbol>
+ <symbol id="i-expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+ <symbol id="i-orbit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+ <symbol id="i-mouse" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v5"/></symbol>
+</svg>
+<header class="mast">
+ <a class="brand" href="#M022/C958/1/assembly/1.2.4"><img alt="" width="38" height="38" src="mark.svg">PFan Atlas</a>
+ <a class="sister" href="https://alex271828-arch.github.io/parquet-polyhedra/classification.html" target="_blank" rel="noopener">Parquet Atlas</a>
+ <div class="census"><span><b>141</b> maximal fans</span> → <span><b>4,958</b> cores</span> → <span><b>53,319,718</b> PP types</span></div>
+ <nav>
+  <button id="operations" aria-label="Explore operation examples" title="Explore operation examples"><svg><use href="#i-ops"/></svg><span>Operations</span></button>
+  <button id="find" class="find" aria-label="Find PP type or core"><svg><use href="#i-search"/></svg><span>Find type or core</span><kbd>/</kbd></button>
+  <button id="guide" title="How to use PFan Atlas" aria-label="Guide"><svg><use href="#i-book"/></svg><span>Guide</span></button>
+  <button id="theme" class="icon" title="Switch theme" aria-label="Switch theme"><svg><use href="#i-moon"/></svg></button>
+ </nav>
+</header>
+<div class="startup" id="startup" role="status">Opening the fan catalogue…</div>
+<div id="workspace" hidden>
+ <aside id="sidebar">
+  <div class="sideTop">
+   <div class="row"><h2>Maximal fan</h2><button id="browse" class="textbtn" aria-label="Browse all 141 maximal fans"><svg><use href="#i-grid"/></svg>Browse</button><button class="icon mobile" id="sideClose" aria-label="Close core list"><svg><use href="#i-close"/></svg></button></div>
+   <button id="host" aria-haspopup="dialog"><canvas width="55" height="55" id="hostIcon" aria-hidden="true"></canvas><span><strong id="hostName"></strong><small id="hostStats"></small></span><svg><use href="#i-down"/></svg></button>
+   <div id="hostCounts" class="meta"></div>
+  </div>
+  <div class="coreFilters">
+   <div class="row"><h2>Cores</h2><span class="subtle" id="nCores"></span></div>
+   <div class="formRow"><label class="search"><svg><use href="#i-search"/></svg><input type="search" id="searchCore" placeholder="Search cores" aria-label="Search cores on this fan"></label><button id="filters" class="box icon" aria-label="Filter and sort cores" title="Filter and sort cores" aria-expanded="false"><svg><use href="#i-filter"/></svg></button></div>
+   <label id="freeFilter"><input type="checkbox" id="onlyFree">With nonempty generators<span id="freeCount"></span></label>
+   <p id="fixedNote" class="subtle" hidden>Every core on this fan admits only ∅.</p>
+   <div id="filterOptions" hidden>
+    <select aria-label="Core classification" id="mode"><option value="">All cores</option><option value="open">Openings</option><option value="bevel">Bevels</option><option value="truncation">Truncations</option><option value="mixed">Mixed operations</option><option value="fixed">Fixed</option>
+     <optgroup label="Includes a site"><option value="site:axis">Square diagonal</option><option value="site:pair">Paired pentagons</option><option value="site:open4">90° opening</option><option value="site:open">72° opening</option><option value="site:bevel8">Octagonal bevel</option><option value="site:bevel">Decagonal bevel</option><option value="site:cap3">Triangular truncation</option><option value="site:cap5">Pentagonal truncation</option></optgroup></select>
+    <select aria-label="Sort cores" id="sort"><option value="recommended">Featured first</option><option value="core">Core number</option><option value="types">Most PP types</option><option value="gen">Most generators</option><option value="v">Fewest chambers</option></select>
+    <label><input type="checkbox" id="onlyBare"> Realizable bare core</label>
+    <button class="textbtn" id="unfilter">Clear filters</button>
+   </div>
+  </div>
+  <div id="coreList" aria-label="Available cores"></div>
+ </aside>
+ <div id="shade" hidden></div>
+ <main>
+  <div class="mobilePick mobile"><button id="mHost"></button><button id="mCore"></button></div>
+  <div class="heading">
+   <div><div class="inline"><h1 id="headline"></h1><span class="tag" id="tag"></span><button id="siteDetails" class="textbtn" title="View sites and earlier core numbers" aria-haspopup="dialog">Details</button></div><div id="detail" class="meta"></div></div>
+   <div id="stages" class="segment" role="group" aria-label="Viewing stage">
+    <button data-stage="max">Maximal fan</button><button data-stage="core">Bare core</button><button data-stage="assembly">PP type</button>
+   </div>
+  </div>
+  <section id="scene" aria-label="Linked geometry">
+   <div class="sceneTop">
+    <span class="motionHint"><svg><use href="#i-mouse"/></svg><span>Drag either view to rotate both</span></span>
+    <div class="tools">
+     <button id="minus" title="Zoom out" aria-label="Zoom out"><svg><use href="#i-minus"/></svg></button>
+     <button id="plus" title="Zoom in" aria-label="Zoom in"><svg><use href="#i-plus"/></svg></button>
+     <i></i>
+     <button id="flip" title="Flip both views" aria-label="Flip both views"><svg><use href="#i-flip"/></svg></button>
+     <button id="reset" title="Reset zoom and center the active sites" aria-label="Reset zoom and center the active sites"><svg><use href="#i-reset"/></svg></button>
+     <button id="expand" title="Enlarge both views" aria-label="Enlarge both views" aria-pressed="false"><svg><use href="#i-expand"/></svg></button>
+    </div>
+   </div>
+   <div class="views">
+    <figure><canvas id="sphere" tabindex="0" role="img" aria-label="Spherical fan"></canvas><figcaption><h2>Spherical fan</h2><p id="fanStats"></p></figcaption></figure>
+    <div id="join" aria-hidden="true"><svg><use href="#i-link"/></svg></div>
+    <figure><canvas id="solid" tabindex="0" role="img" aria-label="Parquet polyhedron"></canvas>
+     <div id="obstruction" hidden><div><h2>No positive realization</h2><p id="why"></p><button class="primary" id="firstOpen">Open a generator</button></div></div>
+     <figcaption><h2>Parquet polyhedron</h2><p id="ppStats"></p></figcaption>
+    </figure>
+   </div>
+   <div class="legend">
+    <div class="keys"><span><i class="line"></i><span id="wallType">Core walls</span></span><span id="added"><i class="line gold"></i>Restored</span></div>
+    <div class="checks"><label id="guideLabel"><input type="checkbox" id="guides" checked>Site guides</label><label id="omitLabel"><input type="checkbox" id="omitted">Omitted walls</label></div>
+   </div>
+  </section>
+  <section id="assembly" aria-label="Assembly controls">
+   <div class="controls">
+    <div class="row"><div class="inline"><h2>Generators</h2><span class="subtle" id="selectedCount"></span></div>
+     <div class="inline actions"><button id="clear" class="textbtn">Clear</button><button id="all" class="textbtn">Select all</button></div>
+    </div>
+    <div id="siteKey" aria-label="Site key"></div><p id="hint" class="meta"></p>
+    <div class="formRow" id="genTools" hidden><label class="search"><svg><use href="#i-search"/></svg><input type="search" id="genQuery" aria-label="Filter generators by sites" placeholder="Sites, e.g. 0, 3"></label><label><input type="checkbox" id="onlyPicked">Selected</label></div>
+    <div class="generatorRow">
+     <div id="gens" role="group" aria-label="Generators"></div>
+     <button id="browseChoices" class="textbtn" hidden></button>
+    </div>
+    <div class="unions"><label id="unionLabel" for="unions">Admissible union</label><select id="unions"></select><button id="editSites" class="box" hidden></button><select id="placements" hidden aria-label="Placement on this maximal fan"></select></div>
+   </div>
+   <div class="identification">
+    <div class="row"><span class="eyebrow">PP type</span><button id="share" class="icon" aria-label="Copy link to this selection" title="Copy link to this selection"><svg><use href="#i-link"/></svg></button></div>
+    <strong id="typeID" aria-live="polite"></strong>
+    <a id="atlas" target="_blank" rel="noopener"><svg><use href="#i-book"/></svg><span></span></a>
+    <button id="otherHosts" class="textbtn" hidden></button>
+   </div>
+  </section>
+  <div class="footnote" id="footnote"></div>
+ </main>
+</div>
+<dialog id="fanDialog" aria-labelledby="fanTitle">
+ <div class="dialogHead">
+  <h2 id="fanTitle">Maximal fans</h2>
+  <label class="search"><svg><use href="#i-search"/></svg><input type="search" id="fanSearch" placeholder="Search fans" aria-label="Search fans" autocomplete="off"></label>
+  <button class="icon" data-close aria-label="Close fan browser" autofocus><svg><use href="#i-close"/></svg></button>
+ </div>
+ <nav id="fanTabs" aria-label="Browse maximal fans">
+  <button data-view="families">Families</button><button data-view="symmetry">Symmetry</button><button data-view="dominoes">Dominoes</button><button data-view="all">All 141</button>
+ </nav>
+ <div id="fanExplore">
+  <div id="fanGallery"></div>
+  <div id="fanDetail" hidden>
+   <div id="fanBar">
+    <button id="fanBack" class="box"></button><strong id="fanGroup"></strong>
+    <select id="fanSubgroup" aria-label="Starting necklace"></select><select id="fanRoot" aria-label="Starting fan"></select>
+    <span class="meta" id="fanCount"></span>
+   </div>
+   <div id="fanPair">
+    <div>
+     <div id="fanItems"></div>
+     <div id="fanPager"><button class="box" id="fanPrev" aria-label="Previous page">‹</button><span id="fanRange"></span><button class="box" id="fanNext" aria-label="Next page">›</button></div>
+    </div>
+    <section id="fanInfo" aria-labelledby="fanSelected">
+     <div class="row"><h3 id="fanSelected" aria-live="polite"></h3>
+      <button id="flipFan" class="icon box" title="Flip sphere" aria-label="Flip sphere"><svg><use href="#i-flip"/></svg></button>
+      <button id="resetFan" class="icon box" title="Reset sphere" aria-label="Reset sphere"><svg><use href="#i-reset"/></svg></button>
+     </div>
+     <canvas id="fanPreview" tabindex="0" role="img" title="Drag or use the arrow keys to rotate. Home resets the view."></canvas>
+     <div id="fanChanges"><span>New medians</span><span>Removed spokes</span></div>
+     <div id="fanFacts"></div>
+     <div id="fanLinks"></div>
+     <button class="primary" id="openFan"></button>
+    </section>
+   </div>
+  </div>
+ </div>
+ <div id="fanAll" hidden>
+  <div class="fanFilters"><select id="family" aria-label="Filter fans by facets"></select><select id="fanOrder" aria-label="Sort fans"><option value="id">Fan number</option><option value="variable">Most expandable cores</option><option value="cores">Most cores</option><option value="types">Most types</option><option value="size">Most chambers</option></select></div>
+  <div id="fanOptions">
+   <label class="fanChoices"><input type="checkbox" id="hasChoices">With nonempty generators<span id="choiceCount"></span></label>
+   <label class="fanChoices"><input type="checkbox" id="onlyInd">Indecomposable<span>14 fans</span></label>
+  </div>
+  <div id="fanList"></div>
+ </div>
+ <div id="fanFoot"><span id="fanN" role="status"></span><span id="fanNote"></span></div>
+</dialog>
+<dialog id="jump" aria-labelledby="jumpTitle">
+ <div class="dialogHead"><h2 id="jumpTitle">Find a type or core</h2><button class="icon" data-close aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
+ <form id="jumpForm" class="body">
+  <label>PP number, core, Atlas reference or link<input required id="ppInput" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="733347, C958, 11.1 or a Parquet Atlas link"></label>
+  <p class="lookupHelp"><b>PP 733347</b> and <b>11.1</b> open the same type. Enter <b>C958</b> for the current core. For the earlier Parquet Fans catalogue, use <b>old C2242</b> or <b>old B47</b>.</p>
+  <label>For a number alone, use<select id="numbering"><option value="0">PFan Atlas · PP number</option></select></label>
+  <label id="cellLabel" hidden>Atlas cell<select id="atlasCell"></select></label>
+  <p class="error" role="alert"></p><button class="primary">Find</button>
+ </form>
+</dialog>
+<dialog id="custom" aria-labelledby="customTitle">
+ <div class="dialogHead"><h2 id="customTitle">Admissible union</h2><button class="icon" data-close aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
+ <form id="siteForm" class="body"><p id="siteNote"></p><label>Site numbers<input id="siteInput" autocomplete="off" placeholder="e.g. 0, 1, 2"></label><p class="error" role="alert"></p><button class="primary">Use these sites</button></form>
+</dialog>
+<dialog id="operationDialog" aria-labelledby="opTitle">
+ <div class="dialogHead"><h2 id="opTitle">Explore operations</h2><button class="icon" data-close aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
+ <div id="opViews" class="segment" role="group" aria-label="Operation browser">
+  <button id="opExamples" aria-pressed="true">Examples</button>
+  <button id="opDirectory" aria-pressed="false">All 4,958 cores</button>
+ </div>
+ <div id="opSample" class="body">
+  <p>Choose a working example. The orange lines show what each operation adds to a chamber or pair of chambers.</p>
+  <div id="exampleGrid"></div>
+ </div>
+ <div id="opBrowse" class="body" hidden>
+  <div class="opFilter">
+   <select id="opKind" aria-label="Filter all cores by operation"></select>
+   <select id="opSort" aria-label="Order all cores"><option value="core">Core number</option><option value="gen">Most generators</option><option value="types">Most PP types</option><option value="sites">Most sites</option><option value="hosts">Most fans</option></select>
+  </div>
+  <div id="opCount" class="meta" aria-live="polite"></div>
+  <div id="opResults" aria-label="Cores across all maximal fans"></div>
+  <div class="row"><button id="opBack" class="textbtn">← Previous</button><span id="opPage" class="meta"></span><button id="opNext" class="textbtn">Next →</button></div>
+ </div>
+</dialog>
+<dialog id="siteDialog" aria-labelledby="siteTitle">
+ <div class="dialogHead"><h2 id="siteTitle">Core details</h2><button class="icon" data-close aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
+ <div class="body"><p id="siteSummary"></p><div id="siteLegend"></div>
+ <details id="legacy"><summary>Earlier Parquet Fans numbers</summary><div id="legacyRows"></div></details></div>
+</dialog>
+<dialog id="help" aria-labelledby="helpTitle">
+ <div class="dialogHead"><h2 id="helpTitle">Using PFan Atlas</h2><button class="icon" data-close aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
+ <div class="body reading">
+ <p><b>141 maximal fans → 4,958 cores → 53,319,718 PP types</b></p>
+ <p>This companion to the <a target="_blank" rel="noopener" href="https://alex271828-arch.github.io/parquet-polyhedra/classification.html">Parquet Atlas</a> covers every type outside the four infinite series. Each PP type records face incidences and corner angles. Reflections count as equivalent.</p>
+ <h3>Try an operation</h3>
+ <p>Choose <b>Operations</b> in the toolbar to see diagrams and open an example. Under <b>All 4,958 cores</b>, filter by operation to open a placement offering every site of that core. The numbered site key beside the generators tells you what each generator adds. <b>Details</b> shows the construction at each site and the earlier Parquet Fans core and block numbers.</p>
+ <div id="examples"></div>
+ <h3>Read the two views</h3>
+ <p>The sphere records outward normals. A node corresponds to a face, a wall to an edge and a chamber to a vertex. Drag either figure to rotate both, or focus a figure and use the arrow keys. Hover over a wall or edge to highlight its partner. Use Flip to see the back.</p>
+ <h3>Choose a maximal fan</h3>
+ <p>Choose <b>Browse</b> to explore nine construction families. Six fans belong to two families. Follow the links beside a preview to see the same fan in another family or symmetry class. <b>Open</b> takes you to the fan and its cores.</p>
+ <p><b>Dominoes</b> compares 78 fans in ten groups. One domino replaces ten spokes of two adjacent pentagons with two medians. Choose a starting fan, rotate the sphere and select another fan in the group. The view stays fixed. Orange medians and dashed spokes show changes from the starting fan. Follow + or − to add or undo one domino.</p>
+ <p>The 141 fans are maximal among nonseries types. Under <b>All 141</b>, select <b>With nonempty generators</b> to find expandable cores. <span id="fanSummary"></span> The facet filter groups fans by their largest facet, with separate entries for models with mixed facets and the two shortened models.</p>
+ <h3>Choose a core</h3>
+ <p>Erasing walls merges chambers. These cores use a wider set of openings and bevels, together with triangular and pentagonal truncations. The 4,958 cores are numbered consecutively from C1 to C4958. Of these, 850 have no sites. PP numbers are unchanged.</p>
+ <p>A core may occur on several fans. Its number stays the same, while the generators and PP types available here can vary. A <b>Fixed</b> entry admits only ∅ on this fan. The catalogue counts each core and each type once.</p>
+ <p>Search within a fan by core number or operation. The filter menu can show only cores with a particular kind of site. A placement determines which walls can be restored together. Use the placement menu when several are available.</p>
+ <h3>Combine generators</h3>
+ <p>A generator is a set of numbered sites that work together. Choose one or more generators in a placement. Their union gives the active sites. A shared site acts once, whatever the order. Different selections can have the same union, and symmetries can identify different unions.</p>
+ <p>In core 958, try site 0 for a square diagonal, site 2 for a bevel across paired pentagons and site 3 for an opening. Choose <b>Bare core</b> and <b>PP type</b> to compare before and after. The symbol ∅ selects the bare core when positive edge lengths exist. Otherwise, the sphere still shows the core and the solid explains why a generator is necessary.</p>
+ <p>Site numbers match the sphere. Orange marks restored walls and their edges. Hover over the site key or a generator to find the corresponding sites. The target button centers active sites and resets the zoom. For large families, enter an admissible union directly or filter generators by site numbers.</p>
+ <h3>Identify a type</h3>
+ <p>Use <b>Find type or core</b> or press <kbd>/</kbd>. Paste a link copied from Parquet Atlas, enter a reference such as <b>11.1</b>, or choose a family and enter the type number displayed there. Dodecahedra and paired rotundas also let you choose a cell. By default a number alone is a PFan Atlas PP number from 1 to 53,319,718. The type opens on your current fan if it fits there. For cores, enter <b>C958</b>, <b>old C2242</b> or <b>old B47</b>. An earlier number opens the first PP type from that earlier core. Links ending in <b>#PP733347</b> also open a PP directly.</p>
+ <p>The Atlas link opens the same type in its construction family. The link button copies the current exploration.</p>
+ <p>Geometry and addresses come from the project’s maximal fan and assembly computations. The browser calculates positive edge lengths or uses an exact certificate when a facet needs a separate dissection check. Each solid shows one realization of its type.</p>
+ </div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script src="data/hosts.js"></script><script src="data/catalogue.js?v=4958"></script><script src="data/addresses.js"></script>
+<script src="data/links.js"></script><script src="links.js?v=4958"></script>
+<script src="metrics.js"></script><script src="model.js"></script><script src="assembly.js"></script><script src="draw.js?v=4958"></script>
+<script src="data/maxima.js"></script><script src="maxima.js"></script><script src="app.js?v=4958"></script>
+</body>
+</html>

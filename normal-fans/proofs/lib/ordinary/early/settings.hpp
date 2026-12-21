@@ -1,0 +1,2 @@
+#define FAST
+#define TRIANGLES

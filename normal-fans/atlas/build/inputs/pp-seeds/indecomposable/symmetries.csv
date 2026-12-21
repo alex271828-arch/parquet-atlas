@@ -1,0 +1,15 @@
+fan,full_group,order,rotations,rotation_order,mirror_planes,inversion
+M004,C2v,4,C2,2,2,False
+M005,C2v,4,C2,2,2,False
+M006,D2d,8,D2,4,2,False
+M008,C2v,4,C2,2,2,False
+M009,C2v,4,C2,2,2,False
+M010,D2d,8,D2,4,2,False
+M011,D2d,8,D2,4,2,False
+M012,O,24,O,24,0,False
+M029,I,60,I,60,0,False
+M119,D4d,16,D4,8,4,False
+M120,Oh,48,O,24,9,True
+M131,Ih,120,I,60,15,True
+M140,C2v,4,C2,2,2,False
+M141,Cs,2,C1,1,1,False

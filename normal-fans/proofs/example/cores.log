@@ -1,0 +1,27 @@
+Chamber placements 15273 embedded covers 466056 first-stage maps 9978
+After second erasures 6879
+Ordinary diagnostics {'in the four infinite series': 21, 'with added sites': 999, 'restored settings': 10374, 'feasible with added sites': 956, 'infeasible': 2055}
+G071 8 rays, 116 supports, 21 angular, 21 admissible, 21 new
+G104 22 rays, 1592 supports, 47 angular, 47 admissible, 47 new
+G105 18 rays, 1580 supports, 44 angular, 44 admissible, 18 new
+G106 61 rays, 4064 supports, 51 angular, 51 admissible, 51 new
+G140 36 rays, 3092 supports, 11 angular, 11 admissible, 6 new
+G141 36 rays, 3092 supports, 38 angular, 17 admissible, 12 new
+176 angular types, 21 excluded by shortening
+Fan-core incidences 10704
+Kind, blocks, placed generators, generator orbits
+bevel 200 1772 914
+exceptional 155 155 155
+fixed 695 695 695
+mixed 698 6858 6327
+open 3198 36560 28766
+truncation 12 31 24
+Total 4958 46071 36881
+Nonempty generators 41544
+bevel 22965642
+exceptional 155
+fixed 695
+mixed 3010214
+open 27342981
+truncation 31
+Total 53319718
