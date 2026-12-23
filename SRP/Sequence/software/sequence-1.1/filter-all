@@ -1,0 +1,22 @@
+#!/bin/sh
+# Keep one local journal per pass. No Census, Swift or Coordinates jobs.
+set -eu
+here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+script="$here/../filter-2.1/all_passes.py"
+python="${SRP_FILTER_PYTHON:-${SRP_FILTERS_PYTHON:-}}"
+if [ -z "$python" ]; then
+    python=python3
+    for root in "$here/../filter-2.1" "$here/.." "$here/../.."; do
+        if [ -x "$root/.venv/bin/python" ]; then
+            python="$root/.venv/bin/python"
+            break
+        fi
+    done
+fi
+export PYTHONHASHSEED=0 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+export MKL_NUM_THREADS=1 BLIS_NUM_THREADS=1 RAYON_NUM_THREADS=1
+unset PYTHONPATH
+if [ -x /usr/bin/caffeinate ]; then
+    exec /usr/bin/caffeinate -i "$python" -B -u "$script" "$@"
+fi
+exec "$python" -B -u "$script" "$@"

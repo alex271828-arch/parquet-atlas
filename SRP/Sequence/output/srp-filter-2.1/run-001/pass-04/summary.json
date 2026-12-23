@@ -1,0 +1,43 @@
+{
+  "census_run_id": "f27be1bf-1494-404a-95cf-871e061397f1",
+  "complete": true,
+  "completed_through": "FDE",
+  "pass_number": 4,
+  "run_id": "f8bb2c20-968f-4174-b64c-8d8c35fa0893",
+  "stages": {
+    "F": {
+      "decisions_sha256": "0ce3c5e86d81f79e3cfd3ae01e5ce6a398172199cdedf1e66106fc68f6dad4d3",
+      "excluded": 1777,
+      "maps_per_second": 544.86,
+      "parents": 2413,
+      "processed": 2413,
+      "published": true,
+      "retained": 636,
+      "seconds": 4.429,
+      "sha256": "e6f927c1b4e53cf95888ead18d8b3b251a3cda3c9819f3c7a7ab54c416c9d0d6"
+    },
+    "FDE": {
+      "decisions_sha256": "cf07c7ebc2743362fe392232e4db65f4241d74f7f7ef193f294888052115efdf",
+      "excluded": 54,
+      "maps_per_second": 1.09,
+      "parents": 245,
+      "processed": 245,
+      "published": true,
+      "retained": 191,
+      "seconds": 224.914,
+      "sha256": "0aaf61f98bf17a2973a3b7b8ceebc2305b67e2559d25d11a613cd28064573ead"
+    },
+    "FE": {
+      "decisions_sha256": "d01eff753ef862834c6f53242a861524ac2fb11f277b59b56aba8e31295a8925",
+      "excluded": 391,
+      "maps_per_second": 8.85,
+      "parents": 636,
+      "processed": 636,
+      "published": true,
+      "retained": 245,
+      "seconds": 71.846,
+      "sha256": "c8fef626e7e67ea53237c6ebb0c5dab8b8e6b2c0f82891b9d1614cb5f721f809"
+    }
+  },
+  "version": "2.1"
+}

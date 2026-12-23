@@ -1,0 +1,21 @@
+{
+  "decisions_sha256": "21e554a40f1d248a35782c354f6b60f21424fc46f4d65cae12e0fc75ebc56662",
+  "excluded": 21979,
+  "maps_per_second": 81.99,
+  "parents": 22229,
+  "processed": 22229,
+  "published": true,
+  "reasons": {
+    "keep/undecided": 250,
+    "reject/complete_hinged_panel_cover": 1660,
+    "reject/complete_paired_mirror_cover": 598,
+    "reject/folded_polygon_belt_Gram": 33,
+    "reject/inconsistent_shared_star_network": 18237,
+    "reject/no_shared_signed_belt_phases": 3,
+    "reject/odd-circuit Gram propagation": 1448
+  },
+  "retained": 250,
+  "seconds": 271.118,
+  "sha256": "4f2ccb7ed3805bfde156a20c5ec2efc3c235265cb5c12aa614a7f2859d1e13b0",
+  "stage": "FE"
+}

@@ -1,0 +1,112 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,booktabs}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{A seven-star obstruction over $\mathbb Q(\sqrt5)$}
+\author{Serge Ferleger}
+\date{5 November 2026}
+\begin{document}
+\maketitle
+A star is the cyclic fan of unit outgoing edge vectors at a vertex of a
+polyhedral surface. Its consecutive vectors have the scalar products
+prescribed by the intervening regular polygons. A proper embedding
+requires distinct vertices and disjoint relative interiors of distinct
+faces. We use only triangles, pentagons and these local requirements.
+Write $a=1/2$ and $b=(1-\sqrt5)/4$ for the corresponding angle cosines.
+
+\begin{theorem}
+No properly embedded unit regular-face surface in $\mathbb R^3$ contains
+the marked seven-star diagram of Table~\ref{tab}.
+\end{theorem}
+
+\begin{table}[h]
+\centering
+\caption{Neighbors in cyclic order and the sizes of the faces between
+successive neighbors, starting with the first pair. The last two columns
+are $r_0\cdot r_2$ and $r_1\cdot r_3$ at four-valent stars.}\label{tab}
+\begin{tabular}{cllcc}\toprule
+Center & Neighbor cycle & Face cycle & First & Second\\\midrule
+18 &17,19,28,27    &5,5,3,3 &$x_0$ &$x_1$\\
+27 &17,18,28,41,35 &3,3,5,3,3 & &\\
+28 &18,29,36,27    &5,3,5,3 &$x_2$ &$x_1$\\
+36 &28,29,38,39    &3,5,3,5 &$x_3$ &$x_1$\\
+38 &32,33,39,36    &3,5,3,5 &$x_1$ &$x_4$\\
+39 &36,38,40,41    &3,5,3,5 &$x_4$ &$x_3$\\
+41 &27,39,40,35    &5,3,5,3 &$x_4$ &$x_5$\\\bottomrule
+\end{tabular}
+\end{table}
+
+Indeed, for an edge, the scalar product of its two immediately flanking
+rays is the same at either endpoint. The two components along the edge
+both reverse sign, while each transverse component points into the same
+regular polygon with the same length. At a four-valent star opposite
+ports give the same pair of flanking rays. These two observations give
+all repeated labels in the table and carry their values to star 27.
+Only the connections between marked centers are needed. The labels on
+other neighbors are arbitrary.
+
+\begin{lemma}
+At a four-valent star with alternating face-angle cosines $a,b,a,b$, its
+two opposite-ray products $x,y$ satisfy $(1+x)(1+y)=(a+b)^2$.
+\end{lemma}
+\begin{proof}
+Let its unit rays be $u_0,\ldots,u_3$ in cyclic order. Each of
+$u_0+u_2,u_1+u_3$ is perpendicular to both differences
+$u_0-u_2,u_1-u_3$. The differences are nonzero by injectivity. If they
+were parallel, rearranging their proportionality would give a positive
+linear combination of two consecutive rays equal to a positive linear
+combination of the other consecutive pair. The common vector is nonzero
+because a face angle is less than $\pi$. Scaling the vector toward the
+vertex would place it inside both opposite faces. Hence the differences
+are independent and the sums are collinear. Squaring the scalar product
+of the sums gives the assertion.
+\end{proof}
+
+\newpage
+\begin{proof}[Proof of the theorem]
+The rows for 36, 38 and 39 form an odd circuit: the pairwise products of
+$1+x_1,1+x_3,1+x_4$ all equal $(a+b)^2$. The factors are nonnegative
+and $a+b>0$, so each equals $a+b$. Rows 28 and 41 now give
+\[
+ x_1=x_2=x_3=x_4=x_5=p=a+b-1=-\frac{1+\sqrt5}{4}.
+\]
+At 18 the two opposite rays $r_0,r_2$ have identical scalar products
+$b,a$ with $r_1,r_3$. Since $r_1\cdot r_3=p$ and $|p|<1$, the common
+projection of $r_0,r_2$ on their span has squared length
+$(a^2+b^2-2abp)/(1-p^2)$. Distinct unit vectors with this projection
+are mirror images across that plane, so their midpoint equals the
+projection. Consequently
+\[
+ q=x_0=\frac{2(a^2+b^2-2abp)}{1-p^2}-1=-\frac{\sqrt5}{5}.
+\]
+
+At vertex 27 label the five rays $A,B,C,D,E$ in the order in the table.
+The edges from 27 to 18, 28 and 41 give
+$A\cdot C=q$, $B\cdot D=p$ and $C\cdot E=p$, respectively.
+Put $t=B\cdot E$. Four vectors in three-space have zero Gram determinant.
+Applying this to $(B,C,D,E)$ and $(A,B,C,E)$ gives
+\[
+ P(t)=\det\!\begin{pmatrix}
+ 1&a&p&t\\a&1&b&p\\p&b&1&a\\t&p&a&1
+ \end{pmatrix}=0,\quad
+ Q(t)=\det\!\begin{pmatrix}
+ 1&a&q&a\\a&1&a&t\\q&a&1&p\\a&t&p&1
+ \end{pmatrix}=0 .
+\]
+Direct expansion, writing $s=\sqrt5$, gives
+\begin{align*}
+ P(t)&=-\frac{5+s}{8}
+ \left(t-\frac{1-s}{4}\right)
+ \left(t+\frac{15+s}{20}\right),\\
+ Q(t)&=-\frac45\left(t^2+\frac{s}{4}t+
+                          \frac{-23+13s}{128}\right).
+\end{align*}
+The resultant is $(-213+7s)/40960\ne0$; equivalently, neither of the
+two displayed roots of $P$ annihilates $Q$. This contradicts the
+existence of the five rays.
+\end{proof}
+
+The proof applies to every occurrence of the indicated cyclic
+face-angle data and shared ports.
+\end{document}

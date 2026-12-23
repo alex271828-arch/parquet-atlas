@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+export PYTHONINTMAXSTRDIGITS=0
+py=python3
+if [ -x "$here/../../.venv/bin/python" ]; then py="$here/../../.venv/bin/python"; fi
+py="${SWIFT_PYTHON:-$py}"
+export PDE_PYTHON="$py"
+unset PDE_INTEGRAL_PROJECTION_ARTIFACT SRP_V8_Z3_DIR
+if [ -z "${Z3_LIBRARY_PATH:-}" ]; then
+    Z3_LIBRARY_PATH=$("$py" -c 'from pathlib import Path; import z3; print(Path(z3.__file__).parent / "lib")')
+    export Z3_LIBRARY_PATH
+fi
+exec "$py" -B "$here/main.py" "$@"

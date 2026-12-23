@@ -1,0 +1,19 @@
+{
+  "decisions_sha256": "68e756eb58d252d82d1abd69139bb4928e2f8da6697df786b4748ced8ebc7d78",
+  "excluded": 326,
+  "maps_per_second": 20.08,
+  "parents": 345,
+  "processed": 345,
+  "published": true,
+  "reasons": {
+    "keep/undecided": 19,
+    "reject/complete_hinged_panel_cover": 47,
+    "reject/complete_paired_mirror_cover": 4,
+    "reject/inconsistent_shared_star_network": 260,
+    "reject/odd-circuit Gram propagation": 15
+  },
+  "retained": 19,
+  "seconds": 17.178,
+  "sha256": "5c146c84f677b7cafdc9d6387849fa52f981adaec97e4e0ceb2055de15863c26",
+  "stage": "FE"
+}

@@ -1,0 +1,14 @@
+ // Parameter t now denotes the signed height h. Solve the original hinge angle
+ // from its dot product with the fixed ray P10, in both circle intersections.
+ S H=t,d=(sq(H)-C(1))/C(2),ay=P[10][1],az=P[10][2],rr=sq(ay)+sq(az);
+ if(!finite(rr)||rr.l<=0)throw Unknown{};
+ S kk=(d-cs60*P[10][0])/ss60,radial=rad(rr-sq(kk));
+ ct=(kk*ay-C(mode)*radial*az)/rr;
+ st=(kk*az+C(mode)*radial*ay)/rr;
+ if(!finite(ct)||!finite(st))throw Unknown{};
+ if(ct.u<source_cos.l||ct.l>source_cos.u||st.u<source_sin.l||st.l>source_sin.u)throw Empty{};
+ P[24]={cs60,ss60*ct,ss60*st};know(24);
+ V e0=P[10],f0=P[24];
+ S denom=C(2)*(C(1)-d);if(!finite(denom)||denom.l<=0)throw Unknown{};
+ S h0=H/rad(denom);
+ P[17]=mul(C(1)/(C(1)+d),add(mul(C(.5),add(e0,f0)),mul(h0,crossp(e0,f0))));

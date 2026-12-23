@@ -1,0 +1,15 @@
+{
+  "decisions_sha256": "4bd500731c1d3865a40a47ee7782b09c842adc8d2678cb663263225f0e82ce15",
+  "excluded": 0,
+  "maps_per_second": 3.59,
+  "parents": 6,
+  "processed": 6,
+  "published": true,
+  "reasons": {
+    "keep/undecided": 6
+  },
+  "retained": 6,
+  "seconds": 1.669,
+  "sha256": "3cc13898550e37d97628ec7f616d9e5d022bb6a3969e65964dda1a11c0b0a817",
+  "stage": "F"
+}

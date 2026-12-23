@@ -1,0 +1,28 @@
+{
+  "evidence": {
+    "link-domain-10.json": "b32c952cef611a246ae39309989cac8818d0ce0b76409d5ab17b03288b06c006",
+    "link-domain-8.json": "bf499e8e671f52959d8db5b1aa4c2791474e2b480d3052225aa9e4fb910c3ff8",
+    "marked-configuration.json": "e85de9e3ad0ca42f0c86454cad9cc829e94f4c39bb5f679cc4f0b9ee38d14baf",
+    "proof/n7/coverage.sqlite": "db2a635a04fc27139a36e3d03b85ebb381f15fdb6695b362249dca9463b7ed21",
+    "proof/n7/result.json": "4d20d1b40eba3a305d8c219844302bb28c0b3ed2725f0565abee1a95e6a383a2",
+    "proof/n9/coverage.sqlite": "e4471c7da97a4258dcfe90d849601bc0af7dad094585435cf47a4aaa1c94d047",
+    "proof/n9/result.json": "b5b1285703fb73370f7219e6416fac81a2bac794900c516feac8fd97417bae20",
+    "summary.json": "aa6accc0e2eaba7b4c8cfc1b0616a73e8cd7eb45f3a59a81b7fbb3ff0c36421b"
+  },
+  "finished": "2026-12-21T16:26:36+00:00",
+  "report": {
+    "excluded_sizes": {
+      "10": [
+        7,
+        9
+      ],
+      "8": [
+        7
+      ]
+    }
+  },
+  "run_id": "f27be1bf-1494-404a-95cf-871e061397f1",
+  "seconds": 43.641411778051406,
+  "stage": "ambient",
+  "workers": 32
+}

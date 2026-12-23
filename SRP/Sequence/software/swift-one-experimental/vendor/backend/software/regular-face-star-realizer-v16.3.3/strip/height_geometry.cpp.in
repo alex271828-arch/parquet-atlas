@@ -1,0 +1,20 @@
+ // Parameter t is the signed height of the selected three-sphere lift.
+ // The second center lies at P16=(1,0,0), the first at P9=(0,0,0).
+ V e=second_lift?sub(P[15],P[16]):P[10];
+ S H=t,d=(sq(H)-C(1))/C(2),ay=e[1],az=e[2],rr=sq(ay)+sq(az);
+ if(!finite(rr)||rr.l<=0)throw Unknown{};
+ S axial=second_lift?-cs60:cs60;
+ S kk=(d-axial*e[0])/ss60,radial=rad(rr-sq(kk));
+ ct=(kk*ay-C(mode)*radial*az)/rr;
+ st=(kk*az+C(mode)*radial*ay)/rr;
+ if(!finite(ct)||!finite(st))throw Unknown{};
+ if(ct.u<source_cos.l||ct.l>source_cos.u||st.u<source_sin.l||st.l>source_sin.u)throw Empty{};
+ P[24]={cs60,ss60*ct,ss60*st};know(24);
+ V f=second_lift?sub(P[24],P[16]):P[24];
+ S denom=C(2)*(C(1)-d);if(!finite(denom)||denom.l<=0)throw Unknown{};
+ S h0=H/rad(denom);
+ V lift=mul(C(1)/(C(1)+d),add(mul(C(.5),add(e,f)),mul(h0,crossp(e,f))));
+ if(second_lift){
+  P[23]=add(P[16],lift);
+  P[17]=twin(P[9],P[10],P[24],(word&1)?1:-1);
+ }else P[17]=lift;

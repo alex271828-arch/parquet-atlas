@@ -10,6 +10,8 @@ This public repository contains the paper *Parquet Polyhedra*, the computational
 
 The [normal-fan proof](normal-fans/) obtains the same count from 141 maximal fans and 4,958 cores. The PFan Atlas lets you choose a fan and a core, apply generators and find the resulting type in the PP Atlas.
 
+**[Star-shaped polyhedra with regular faces](SRP/)** · [Sequence scripts](SRP/Sequence/SCRIPT_INDEX.md) · [Download Sequence](https://github.com/alex271828-arch/parquet-atlas/raw/refs/heads/main/SRP/Sequence.zip)
+
 ## Explore the results
 
 The 28 enumeration passes and the 13 construction families describe the same finite catalogue. The pass is determined by the first face word present on the finished polyhedron in the [specified order](proof/input/order.tsv).
