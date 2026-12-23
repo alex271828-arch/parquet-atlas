@@ -1,1 +1,0 @@
-"""First-emptiness geometric tests."""

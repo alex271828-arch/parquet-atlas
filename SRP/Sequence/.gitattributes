@@ -1,4 +1,0 @@
-# Reference hashes depend on the exact line endings of each record.
-* -text
-*.gz binary
-*.zip binary

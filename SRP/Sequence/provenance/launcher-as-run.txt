@@ -1,8 +1,0 @@
-#!/bin/sh
-set -eu
-here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
-export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
-export PYTHONINTMAXSTRDIGITS=0
-export PDE_PYTHON="${SWIFT_PYTHON:-$HOME/.local/share/srp-swift/venv/bin/python}"
-unset PDE_INTEGRAL_PROJECTION_ARTIFACT SRP_V8_Z3_DIR
-exec "$PDE_PYTHON" -B "$here/main.py" "$@"
