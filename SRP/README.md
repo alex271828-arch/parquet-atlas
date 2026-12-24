@@ -1,5 +1,7 @@
 # Star-shaped polyhedra with regular faces
 
+**[The classification of star-shaped polyhedra with regular faces (PDF)](paper/srp-classification.pdf)** · [SRP Atlas](https://alex271828-arch.github.io/parquet-polyhedra/srp/)
+
 **[Download Sequence 1.2](https://github.com/alex271828-arch/parquet-atlas/raw/refs/heads/main/SRP/Sequence-1.2.zip)** · [SHA-256](Sequence-1.2.zip.sha256) · [Browse the source and data](Sequence/) · [Programs by section](Sequence/SCRIPT_INDEX.md)
 
 Sequence is the computational package for Serge Ferleger’s *The classification of star-shaped polyhedra with regular faces*. The four stages are Census, Filter, Universal Swift and Coordinates.

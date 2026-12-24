@@ -10,7 +10,7 @@ This public repository contains the paper *Parquet Polyhedra*, the computational
 
 The [normal-fan proof](normal-fans/) obtains the same count from 141 maximal fans and 4,958 cores. The PFan Atlas lets you choose a fan and a core, apply generators and find the resulting type in the PP Atlas.
 
-**[Star-shaped polyhedra with regular faces](SRP/)** · [Sequence 1.2 scripts](SRP/Sequence/SCRIPT_INDEX.md) · [Download Sequence 1.2](https://github.com/alex271828-arch/parquet-atlas/raw/refs/heads/main/SRP/Sequence-1.2.zip)
+**[The classification of star-shaped polyhedra with regular faces (PDF)](SRP/paper/srp-classification.pdf)** · [SRP Atlas](https://alex271828-arch.github.io/parquet-polyhedra/srp/) · [Sequence 1.2](SRP/) · [Programs by section](SRP/Sequence/SCRIPT_INDEX.md) · [Download ZIP](https://github.com/alex271828-arch/parquet-atlas/raw/refs/heads/main/SRP/Sequence-1.2.zip)
 
 ## Explore the results
 
