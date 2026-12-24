@@ -1,0 +1,33 @@
+{
+  "evidence": {
+    "link-domain.json": "46cafd5391453844f13c1e5872d00ccceb69dcf339bc31353a56923c2a536fd1",
+    "marked-configuration.json": "294b89b3f98793b6cd1e1b733fece3cfb6636107632882278425eaf8cb498f08",
+    "proof/n9/coverage.sqlite": "a430ea4ae122874d373bb09bde45ed0ae407c21e234db9c98fcfdbff71649a59",
+    "proof/n9/result.json": "f9ad984a5aa761ab1c37e6367f92a66f26baab24a351215772a03df4d4942e05",
+    "summary.json": "0effff98e058e64111005dea1a5e8b5a757a44897d5a6ef4692e938d6ec2ce01"
+  },
+  "finished": "2026-12-23T20:37:11+00:00",
+  "report": {
+    "candidates": 10,
+    "catalogue_sha256": "1255426f248ace08451445cb60b3e1d2bdecce65afef689f6706a369372129f9",
+    "enumeration_exhausted": true,
+    "face_sizes": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "independent_topology_and_canonicalization": true,
+    "pass_number": 9,
+    "topology": true,
+    "unique_ids": true,
+    "vertex_words": 59
+  },
+  "run_id": "07185b4d-b2e8-405b-807a-82679247d65d",
+  "seconds": 10.634239666629583,
+  "stage": 9,
+  "workers": 10
+}

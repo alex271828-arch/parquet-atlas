@@ -1,0 +1,22 @@
+{
+  "decisions_sha256": "6a34e02059ecfa8b0249e8fe31d52ef310d0172ec8751f50758c26e12cc4d0e5",
+  "excluded": 2072079,
+  "maps_per_second": 7952.19,
+  "parents": 2094307,
+  "processed": 2094307,
+  "published": true,
+  "reasons": {
+    "keep/undecided": 22228,
+    "reject/bins1024": 14795,
+    "reject/bins256": 956438,
+    "reject/gram": 1050783,
+    "reject/propagation": 865,
+    "reject/psd": 6982,
+    "reject/rank": 5421,
+    "reject/stars": 36795
+  },
+  "retained": 22228,
+  "seconds": 263.362,
+  "sha256": "943627018ad25362cda258f91ce470e5b13fffa03ddbf249d3a6a9fec146e0a3",
+  "stage": "F"
+}

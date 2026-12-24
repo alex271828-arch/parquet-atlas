@@ -1,0 +1,39 @@
+{
+  "evidence": {
+    "build.json": "7efbb6111c30bb9943e2be01284240b4909997b31a3768f71460513be69a50aa",
+    "collar-certificates.jsonl": "4b0417793c12a0502faf11bcf5422ba9749cdf273954b8991aec6cb8bb178288",
+    "collars.json": "4a9f07f536cda6f5c3ae51bca734bc1be5a6c7009e133ae8a27174a6e6bedc68",
+    "configuration.json": "354f62292cc3e974b5a5d970661ea980ba43da5af393f8506913e7722205e7ea",
+    "coverage/0.done": "66508070b0a58429d2d70510a068ea7933f3e47db85f6a2a6f2931f369cf7094",
+    "coverage/2.done": "f4a8ae8e74ddfb896a256de4e3099911dcaa6a9302591713898069b0bcd6e3d7",
+    "coverage/3.done": "f82d14371162d2086a0ec9056363e90ef65943eadcc5ecfd6eaf93f555cc7c7b",
+    "coverage/4.done": "54b41e996f8793285511d24cb4fe86485fe008ad5b6dc4f6e2712b5fa61797fd",
+    "coverage/5.done": "ca1d71efa58e532622b29c95d320ab432baf2c8aa9f46024c44d21fb43d206eb",
+    "coverage/6.done": "80410e3bd0f0b63d33d02d2553a5d3e5ff33003559ee89c92ec1328ec12671c3",
+    "coverage/7.done": "1379f9a7e3216234164e3ac9f458d129cfc824c0278d2128621f1d9fe8af52b1",
+    "coverage/8.done": "2c5d508a77d09fba1561f829bdb027f27eaf464a403dea37344db8a13cc764bf",
+    "coverage/9.done": "7695c8511f5a9b29f12bfe88a486b4f18bf7f3cd6203db84b4c9bc8b76f16d36",
+    "gates/0.json": "ea868caecffe3141c30e8177346362b5fde3c7f6ea5a77f37db3f754dd4ffe97",
+    "gates/8.json": "2577157b0e7f0cecc536e9ffbc166b581d0a54d915173916600367d84b8c08c2",
+    "status.json": "b918ecfed0580966f8dc0485b1488ba6de4096f57fad183479139e84352b1f66",
+    "summary.json": "b918ecfed0580966f8dc0485b1488ba6de4096f57fad183479139e84352b1f66"
+  },
+  "finished": "2026-12-23T20:50:51+00:00",
+  "report": {
+    "candidates": 11,
+    "catalogue_sha256": "f9fce8673143fb65ba6ff026e5a90c49f7d80583d2e56714a35a3e87e5054b03",
+    "enumeration_exhausted": true,
+    "face_sizes": [
+      3
+    ],
+    "independent_topology_and_canonicalization": true,
+    "pass_number": 3,
+    "topology": true,
+    "unique_ids": true,
+    "vertex_words": 3
+  },
+  "run_id": "07185b4d-b2e8-405b-807a-82679247d65d",
+  "seconds": 2.3163324161432683,
+  "stage": 3,
+  "workers": 10
+}

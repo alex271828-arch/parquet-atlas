@@ -1,0 +1,11 @@
+#!/usr/bin/env python3
+from srp.cli import single_threaded_libraries
+
+single_threaded_libraries()
+if __name__ == "__main__":
+    from srp.coordinates.engine import main
+
+    try:
+        main()
+    except (ArithmeticError, ValueError, OSError, RuntimeError) as exc:
+        raise SystemExit(f"swift-coordinates: {exc}") from exc

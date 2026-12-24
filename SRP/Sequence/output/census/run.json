@@ -1,0 +1,82 @@
+{
+  "deep": true,
+  "plan": [
+    11,
+    9,
+    7,
+    "ambient",
+    10,
+    8,
+    6,
+    5,
+    4,
+    3
+  ],
+  "run_id": "07185b4d-b2e8-405b-807a-82679247d65d",
+  "runtime": {
+    "arch": "arm64",
+    "cluster": {
+      "hosts": {
+        "01": {
+          "arch": "x86_64",
+          "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+          "cores": 32,
+          "flint": "3.6.0",
+          "os": "Linux",
+          "python": "3.10.22",
+          "python_flint": "0.9.0",
+          "workers": 32
+        },
+        "02": {
+          "arch": "x86_64",
+          "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+          "cores": 48,
+          "flint": "3.6.0",
+          "os": "Linux",
+          "python": "3.10.22",
+          "python_flint": "0.9.0",
+          "workers": 48
+        },
+        "air": {
+          "arch": "arm64",
+          "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+          "cores": 10,
+          "flint": "3.6.0",
+          "os": "Darwin",
+          "python": "3.10.22",
+          "python_flint": "0.9.0",
+          "workers": 10
+        },
+        "pro": {
+          "arch": "arm64",
+          "compiler": "Apple clang version 21.0.0 (clang-2100.5.3.3)",
+          "cores": 10,
+          "flint": "3.6.0",
+          "os": "Darwin",
+          "python": "3.10.2",
+          "python_flint": "0.9.0",
+          "workers": 10
+        }
+      },
+      "source": "06ec2605d0b03443857223ae4587e52410f868c6aaeb1e6c31df582df94af753",
+      "wrapper": "650c73832fc5734957c9ec333fc714257667a06c6fcbc3e7e08fb7c322806316"
+    },
+    "compiler": "Apple clang version 21.0.0 (clang-2100.5.3.3)",
+    "flint": "3.6.0",
+    "os": "Darwin",
+    "python": "3.10.2",
+    "python_flint": "0.9.0"
+  },
+  "sources": {
+    "census": "103a326a298bfc9690859e4a0291cdfbf02f2f72feabf4824f421569173ee93c",
+    "srp/census/census.py": "3bf17f2fa5b1f78e11c4e425d025c6ac3ea4226f3c3edb130aebe11b1db285ed",
+    "srp/census/combinatorics.py": "6c956328000ba9811992b036ad776284f121ee84af5b2b65512d8fb5fd8a24ea",
+    "srp/census/disk.py": "34480f20b2b8d77b3192f8cc39562a29b429303469acf00090d76b5987b96b65",
+    "srp/census/disks.cpp": "72092a3f7ed0c76cfb0442832d6cc759aa7e6bcf457182b8cce9d660efd93a4d",
+    "srp/census/heptagon.py": "20122d218bf653f6f9d83ad84f99c770a20b25f8669cc99e50a6b8ee2e1bd88f",
+    "srp/census/marked.py": "4b3736a52d0e6bbd6e68a5c884fa7d563a7d827c1b9b563c68eaeffefde096ea",
+    "srp/census/verify.py": "2edbf109c8c07fa77e8da2687e10b14697c2505fe1abec69b6dd98d8f8665750"
+  },
+  "started": "2026-12-23T20:36:30+00:00",
+  "version": "2.0"
+}

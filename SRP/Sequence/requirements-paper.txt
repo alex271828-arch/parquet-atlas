@@ -1,0 +1,3 @@
+# Additional package for the catalogue and cut checks
+-r requirements.txt
+shapely==2.1.2

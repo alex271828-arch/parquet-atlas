@@ -1,0 +1,121 @@
+{
+  "totals": {
+    "maps": 8955,
+    "COMPLETE": 353,
+    "realizations": 1446,
+    "EMPTY": 8602,
+    "OPEN": 0,
+    "errors": 0
+  },
+  "passes": {
+    "3": {
+      "maps": 11,
+      "COMPLETE": 11,
+      "EMPTY": 0,
+      "realizations": 17
+    },
+    "4": {
+      "maps": 191,
+      "COMPLETE": 73,
+      "EMPTY": 118,
+      "realizations": 168
+    },
+    "5": {
+      "maps": 8571,
+      "COMPLETE": 148,
+      "EMPTY": 8423,
+      "realizations": 841
+    },
+    "6": {
+      "maps": 82,
+      "COMPLETE": 21,
+      "EMPTY": 61,
+      "realizations": 31
+    },
+    "7": {
+      "maps": 6,
+      "COMPLETE": 6,
+      "EMPTY": 0,
+      "realizations": 16
+    },
+    "8": {
+      "maps": 19,
+      "COMPLETE": 19,
+      "EMPTY": 0,
+      "realizations": 47
+    },
+    "9": {
+      "maps": 10,
+      "COMPLETE": 10,
+      "EMPTY": 0,
+      "realizations": 41
+    },
+    "10": {
+      "maps": 48,
+      "COMPLETE": 48,
+      "EMPTY": 0,
+      "realizations": 169
+    },
+    "11": {
+      "maps": 17,
+      "COMPLETE": 17,
+      "EMPTY": 0,
+      "realizations": 116
+    }
+  },
+  "by_hinge_count": {
+    "0": {
+      "maps": 219,
+      "COMPLETE": 209,
+      "EMPTY": 10,
+      "realizations": 915
+    },
+    "1": {
+      "maps": 6207,
+      "COMPLETE": 123,
+      "EMPTY": 6084,
+      "realizations": 460
+    },
+    "2": {
+      "maps": 2512,
+      "COMPLETE": 16,
+      "EMPTY": 2496,
+      "realizations": 61
+    },
+    "3": {
+      "maps": 17,
+      "COMPLETE": 5,
+      "EMPTY": 12,
+      "realizations": 10
+    }
+  },
+  "hosts": {
+    "pro": {
+      "workers": 10,
+      "python": "3.10.2",
+      "maps": 1100,
+      "seconds": 69.42
+    },
+    "air": {
+      "workers": 10,
+      "python": "3.10.22",
+      "maps": 1420,
+      "seconds": 88.26
+    },
+    "01": {
+      "workers": 32,
+      "python": "3.10.22",
+      "maps": 2574,
+      "seconds": 206.1
+    },
+    "02": {
+      "workers": 48,
+      "python": "3.10.22",
+      "maps": 3861,
+      "seconds": 148.77
+    }
+  },
+  "worker_span_seconds": 211.76,
+  "filter_receipt_sha256": "80a0398a1a4a6ec7efebe9ed3af8ed73136ce84d277325ac935fe72206a08a10",
+  "results_index_sha256": "ef05f4cd842d54227d641114fcf944012faf93a352b01e813cb683d70d9dd02d"
+}

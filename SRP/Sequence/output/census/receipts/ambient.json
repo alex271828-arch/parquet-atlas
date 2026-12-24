@@ -1,0 +1,28 @@
+{
+  "evidence": {
+    "link-domain-10.json": "0df3746898377979b56cb1897ce42f1b268fbfeaa34e2f88487a1a675f8b9044",
+    "link-domain-8.json": "842a6eeca9fbc1f1772f55a5b927522f96eb5cebf44fc5e3426c35dc07d87391",
+    "marked-configuration.json": "41fbe76ab213702daae75bb765a11ba3980bebf89f7223fdc3c048883c69f2f6",
+    "proof/n7/coverage.sqlite": "a5aafddcc170c35bd6e1628727a4d4d79a242c2f78fa626db76a9fc19ac94020",
+    "proof/n7/result.json": "070dbdeaadb41d43e640ac146a67359dd8cdb806f73c3941975686293d6e2afa",
+    "proof/n9/coverage.sqlite": "14d429ba4106ef3b0a145b577b19ae2a3d107337fc6fd58ceacd8701cbde0da4",
+    "proof/n9/result.json": "86eaf749a27c82fd5eba1140f0cb7fb5512ab1c1158111f0f250a99f92082ea8",
+    "summary.json": "7750b59e474cf03254b2b428c6cfae06dc5921efadf6276f0daac7dc2e28cf13"
+  },
+  "finished": "2026-12-23T20:38:16+00:00",
+  "report": {
+    "excluded_sizes": {
+      "10": [
+        7,
+        9
+      ],
+      "8": [
+        7
+      ]
+    }
+  },
+  "run_id": "07185b4d-b2e8-405b-807a-82679247d65d",
+  "seconds": 38.79564695805311,
+  "stage": "ambient",
+  "workers": 10
+}

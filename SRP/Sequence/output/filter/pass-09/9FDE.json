@@ -1,0 +1,15 @@
+{
+  "decisions_sha256": "15a515d476c3c186ffde548ce97ebc225bd7c9b9b81128bfb71e23271780563d",
+  "excluded": 0,
+  "maps_per_second": 25.24,
+  "parents": 10,
+  "processed": 10,
+  "published": true,
+  "reasons": {
+    "keep/cover_inconclusive": 10
+  },
+  "retained": 10,
+  "seconds": 0.396,
+  "sha256": "55b4f0729bdcc7c93c61216c8453048bacf922adaaa893c3eef00dfb3ef30ce4",
+  "stage": "FDE"
+}

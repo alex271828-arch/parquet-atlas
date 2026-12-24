@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SRP · Exact vertex coordinates</title>
+<style>
+:root{color-scheme:dark;--bg:#101819;--fg:#e5efed;--muted:#a4b9b9;--accent:#96e0d1;--rule:#324244;--raised:#172224;--selected:#1d3838;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif}
+nav{position:fixed;inset:0 auto 0 0;width:304px;border-right:1px solid var(--rule);background:var(--raised);display:flex;flex-direction:column}
+.brand{padding:25px 20px 16px}.eyebrow,h2{text-transform:uppercase;letter-spacing:.12em;font-size:12px;font-weight:650;color:var(--accent);margin:0}
+.brand strong{display:block;font-size:19px;font-weight:540;margin:.35em 0 1em}
+small,#count,.frame{font-size:13px;color:var(--muted)}#count{display:block;margin-top:10px;font-variant-numeric:tabular-nums}
+input,button{font:inherit;color:inherit;padding:8px 10px;border:1px solid var(--rule);background:var(--bg);border-radius:6px}
+input{width:100%}button,summary{cursor:pointer}button:hover:not(:disabled){border-color:var(--accent)}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}button:disabled{opacity:.35;cursor:default}
+#list{flex:1;overflow:auto;border-top:1px solid var(--rule);padding:5px 0}
+#list a{display:flex;align-items:center;justify-content:space-between;padding:11px 16px;border-left:3px solid transparent;font:14px var(--mono);text-decoration:none;color:var(--fg)}
+#list a:hover{background:var(--bg)}#list [aria-current]{background:var(--selected);border-left-color:var(--accent);color:var(--accent)}
+#list small{font:12px var(--mono)}
+main{max-width:1120px;margin-left:304px;padding:32px clamp(18px,4vw,66px) 60px}
+header,.controls,.head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.head{justify-content:space-between}
+h1{font:clamp(23px,3vw,35px) var(--mono);margin:.4em 0}.head{margin-bottom:15px}
+section{border-top:1px solid var(--rule);margin-top:25px;padding-top:22px;min-width:0}
+#constants{display:flex;align-items:center;flex-wrap:wrap;gap:12px 36px;padding:14px 0 3px}
+.coord-equation{margin:0;overflow-x:auto;overflow-y:hidden;padding:.55em .3em .55em 0;max-width:100%}
+.coord-root,.coord-system{width:100%}.coord-system details{padding:10px 16px;border:1px solid var(--rule);border-radius:6px}
+summary{color:var(--accent)}math{font-size:1.24em}math[displaystyle]{font-size:1.37em}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:center;padding:11px 16px;border-bottom:1px solid var(--rule)}
+th:first-child,td:first-child{text-align:left;width:16%;color:var(--muted);font:13px var(--mono)}
+thead{background:var(--raised)}th{font:italic 1.2em Georgia,serif;color:var(--accent)}
+tbody tr:hover{background:var(--raised)}
+td math{font-size:1.26em;math-style:normal}td{min-width:70px}
+#empty{color:var(--muted)}[hidden]{display:none!important}
+@media(max-width:760px){nav{position:static;width:100%;height:auto;border:0}.brand{padding:14px 17px 8px}.brand strong{margin:0 0 8px}#list{max-height:129px;flex:auto}main{margin:0;padding-top:20px}td,th{padding:10px}h1{font-size:22px}}
+@media print{:root{color-scheme:light;--fg:black;--bg:white;--accent:#174c45;--rule:#bbb;--muted:#444;--raised:white}nav,.controls{display:none}main{margin:0;padding:0}tr,.coord-equation{break-inside:avoid}td,th{padding:5px}.scroll,.coord-equation{overflow:visible}}
+</style>
+<nav aria-label="Realizations">
+ <div class="brand"><div class="eyebrow">SRP · Universal Swift</div><strong>Exact vertex coordinates</strong>
+ <input type="search" id="search" placeholder="Find a case or realization" aria-label="Find a case or realization" autocomplete="off" spellcheck="false">
+ <span id="count" role="status"></span></div>
+ <div id="list"></div>
+</nav>
+<main>
+ <p id="empty" hidden>No matching realizations.</p>
+ <article id="article" hidden>
+ <header><div><div id="meta" class="eyebrow"></div><h1 id="title"></h1></div>
+ <div class="controls"><button id="prev" aria-label="Previous realization">←</button><button id="next" aria-label="Next realization">→</button></div></header>
+ <div id="facts"></div><div class="frame" id="frame"></div>
+ <section id="definitions"><h2 id="defheading">Constants</h2><div id="constants"></div></section>
+ <section><div class="head"><h2>Vertices</h2></div>
+ <div class="scroll"><table><thead><tr><th>Vertex</th><th>x</th><th>y</th><th>z</th></tr></thead><tbody id="coords"></tbody></table></div>
+ </section>
+ </article>
+</main>
+<script id="data" type="application/json"><!--TABLES--></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const {rows,cells}=JSON.parse($('data').textContent);
+let selected=null, matches=[], links=new Map();
+function vertices(){
+  if (!selected) return;
+  const r=selected;
+  const body=document.createDocumentFragment();
+  for(const i of r.xyz.keys()){
+    const tr=document.createElement('tr');
+    const label=document.createElement('td');
+    label.textContent=r.labels[i];
+    tr.append(label);
+    for (const index of r.xyz[i]){
+      const td=document.createElement('td');
+      td.innerHTML=cells[index]; tr.append(td);
+    }
+    body.append(tr);
+  }
+  $('coords').replaceChildren(body);
+}
+function choose(r){
+  const old=links.get(selected);
+  if(old)old.removeAttribute('aria-current');
+  selected=r;
+  $('empty').hidden=!!r;
+  $('article').hidden=!r;
+  if(!r) return;
+  const index=matches.indexOf(r);
+  $('prev').disabled=index===0;
+  $('next').disabled=index===matches.length-1;
+  const a=links.get(r);
+  a.setAttribute('aria-current','true');
+  const box=$('list'), top=a.getBoundingClientRect().top-box.getBoundingClientRect().top;
+  if(top<0||top+a.offsetHeight>box.clientHeight) box.scrollTop+=top-box.clientHeight/2;
+  $('title').textContent=r.id;
+  $('meta').textContent=r.case+'  ·  Swift realization '+r.local;
+  $('facts').textContent='Unit edge  ·  '+r.xyz.length+' vertices  ·  '+r.interior+' interior';
+  $('frame').textContent='Frame · '+r.frame;
+  $('definitions').hidden=!r.defs;
+  $('defheading').textContent=r.joint?'Jointly isolated parameters':'Constants';
+  $('constants').innerHTML=r.defs;
+  vertices();
+  document.title=r.id+' · SRP coordinates';
+  try{history.replaceState(null,'','#'+encodeURIComponent(r.id))}catch(_){}
+}
+function filter(initial){
+  const query=$('search').value.trim().toLowerCase();
+  matches=rows.filter(r=>r.id.toLowerCase().includes(query));
+  const list=document.createDocumentFragment();
+  links.clear();
+  for(const r of matches){
+    const a=document.createElement('a');
+    a.href='#'+encodeURIComponent(r.id);
+    a.textContent=r.id;
+    a.onclick=e=>{e.preventDefault();choose(r);window.scrollTo(0,0)};
+    links.set(r,a);list.append(a);
+  }
+  $('list').replaceChildren(list);
+  $('count').textContent=matches.length.toLocaleString()+' of '+rows.length.toLocaleString()+' realizations';
+  const best=matches.find(r=>[r.id,r.case].some(x=>x.toLowerCase()===query));
+  choose(best || matches.find(r=>r.id===initial) || matches[0]);
+}
+$('search').oninput=()=>filter();
+$('search').onkeydown=e=>{if(e.key==='Enter' && selected) $('title').scrollIntoView()};
+$('prev').onclick=()=>choose(matches[matches.indexOf(selected)-1]);
+$('next').onclick=()=>choose(matches[matches.indexOf(selected)+1]);
+window.addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>d.open=true));
+let initial='';
+try{initial=decodeURIComponent(location.hash.slice(1))}catch(_){}
+filter(initial);
+</script>
+</html>

@@ -1,0 +1,272 @@
+{
+  "schema": "srp-atlas-v1",
+  "version": "1.62",
+  "edition": "Sequence 1.0",
+  "title": "SRP Atlas",
+  "seeds": [
+    {
+      "pass_number": "11",
+      "marked_size": 11,
+      "summary": {
+        "candidates": 15,
+        "empty": 0,
+        "with_realizations": 15,
+        "realizations": 114
+      },
+      "sequence_summary": {
+        "candidates": 17,
+        "empty": 0,
+        "with_realizations": 17,
+        "realizations": 116
+      }
+    },
+    {
+      "pass_number": "9",
+      "marked_size": 9,
+      "summary": {
+        "candidates": 8,
+        "empty": 0,
+        "with_realizations": 8,
+        "realizations": 39
+      },
+      "sequence_summary": {
+        "candidates": 10,
+        "empty": 0,
+        "with_realizations": 10,
+        "realizations": 41
+      }
+    },
+    {
+      "pass_number": "7",
+      "marked_size": 7,
+      "summary": {
+        "candidates": 4,
+        "empty": 0,
+        "with_realizations": 4,
+        "realizations": 14
+      },
+      "sequence_summary": {
+        "candidates": 6,
+        "empty": 0,
+        "with_realizations": 6,
+        "realizations": 16
+      }
+    },
+    {
+      "pass_number": "10",
+      "marked_size": 10,
+      "summary": {
+        "candidates": 46,
+        "empty": 0,
+        "with_realizations": 46,
+        "realizations": 167
+      },
+      "sequence_summary": {
+        "candidates": 48,
+        "empty": 0,
+        "with_realizations": 48,
+        "realizations": 169
+      }
+    },
+    {
+      "pass_number": "8",
+      "marked_size": 8,
+      "summary": {
+        "candidates": 17,
+        "empty": 0,
+        "with_realizations": 17,
+        "realizations": 45
+      },
+      "sequence_summary": {
+        "candidates": 19,
+        "empty": 0,
+        "with_realizations": 19,
+        "realizations": 47
+      }
+    },
+    {
+      "pass_number": "6",
+      "marked_size": 6,
+      "summary": {
+        "candidates": 80,
+        "empty": 61,
+        "with_realizations": 19,
+        "realizations": 29
+      },
+      "sequence_summary": {
+        "candidates": 82,
+        "empty": 61,
+        "with_realizations": 21,
+        "realizations": 31
+      }
+    },
+    {
+      "pass_number": "5",
+      "marked_size": 5,
+      "summary": {
+        "candidates": 8568,
+        "empty": 8422,
+        "with_realizations": 146,
+        "realizations": 839
+      },
+      "sequence_summary": {
+        "candidates": 8570,
+        "empty": 8422,
+        "with_realizations": 148,
+        "realizations": 841
+      }
+    },
+    {
+      "pass_number": "4",
+      "marked_size": 4,
+      "summary": {
+        "candidates": 188,
+        "empty": 118,
+        "with_realizations": 70,
+        "realizations": 165
+      },
+      "sequence_summary": {
+        "candidates": 191,
+        "empty": 118,
+        "with_realizations": 73,
+        "realizations": 168
+      }
+    },
+    {
+      "pass_number": "3",
+      "marked_size": 3,
+      "summary": {
+        "candidates": 10,
+        "empty": 0,
+        "with_realizations": 10,
+        "realizations": 16
+      },
+      "sequence_summary": {
+        "candidates": 11,
+        "empty": 0,
+        "with_realizations": 11,
+        "realizations": 17
+      }
+    }
+  ],
+  "summary": {
+    "candidates": 8936,
+    "empty": 8601,
+    "with_realizations": 335,
+    "realizations": 1428,
+    "vertices": 35936,
+    "mirror_pairs": 252,
+    "cuts": 2713,
+    "composite": 1196
+  },
+  "provenance": {
+    "sequence": "Census → Filter → UniSwift → Coordinates",
+    "swift": "output/universal-swift/all-001",
+    "coordinates": "output/swift-coordinates/all-001",
+    "receipts_sha256": "2c4e366e43c6150ad44e225e0ad0057e38de06fd1d8a43d1dd2b60d53c2190ca",
+    "labels": "Swift input order. to_atlas_labels maps each index to its legacy label. The swift field retains the original solver frame.",
+    "geometry": "All displayed points and derived geometry use the Coordinates frame. Measurements, symmetry, names and cuts are numerical. Volumes use the algebraic tables.",
+    "mirror_identification": "Each unit-edge realization was reflected and numerically compared with Atlas realizations under face-preserving relabellings and proper rigid motions. Distinct mirror partners carry reciprocal mirror_identifier fields."
+  },
+  "infinite_families": [
+    {
+      "family": "prism",
+      "minimum_n": 3,
+      "unit_edge_length": 1,
+      "members": [
+        {
+          "n": 3,
+          "identifier": "prism-3"
+        },
+        {
+          "n": 4,
+          "identifier": "prism-4"
+        },
+        {
+          "n": 5,
+          "identifier": "prism-5"
+        },
+        {
+          "n": 6,
+          "identifier": "prism-6"
+        },
+        {
+          "n": 7,
+          "identifier": "prism-7"
+        },
+        {
+          "n": 8,
+          "identifier": "prism-8"
+        },
+        {
+          "n": 9,
+          "identifier": "prism-9"
+        },
+        {
+          "n": 10,
+          "identifier": "prism-10"
+        },
+        {
+          "n": 11,
+          "identifier": "prism-11"
+        }
+      ],
+      "url_fragment": "#prism-12"
+    },
+    {
+      "family": "antiprism",
+      "minimum_n": 3,
+      "unit_edge_length": 1,
+      "members": [
+        {
+          "n": 3,
+          "identifier": "antiprism-3"
+        },
+        {
+          "n": 4,
+          "identifier": "antiprism-4"
+        },
+        {
+          "n": 5,
+          "identifier": "antiprism-5"
+        },
+        {
+          "n": 6,
+          "identifier": "antiprism-6"
+        },
+        {
+          "n": 7,
+          "identifier": "antiprism-7"
+        },
+        {
+          "n": 8,
+          "identifier": "antiprism-8"
+        },
+        {
+          "n": 9,
+          "identifier": "antiprism-9"
+        },
+        {
+          "n": 10,
+          "identifier": "antiprism-10"
+        },
+        {
+          "n": 11,
+          "identifier": "antiprism-11"
+        }
+      ],
+      "url_fragment": "#antiprism-12"
+    }
+  ],
+  "sequence_summary": {
+    "candidates": 8954,
+    "empty": 8601,
+    "with_realizations": 353,
+    "realizations": 1446,
+    "vertices": 36188,
+    "mirror_pairs": 252,
+    "cuts": 2716,
+    "composite": 1197
+  },
+  "html_sha256": "5ddf0ef618af7647f86f18ee7f67ee5a044196f794812cfec70a0e3a0ed97a6e"
+}

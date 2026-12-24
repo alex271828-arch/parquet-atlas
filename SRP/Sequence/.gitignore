@@ -1,0 +1,14 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.so
+*.dylib
+*.o
+/work/
+/tmp/
+
+/full/
+/degrees-recomputed.csv
+/signatures-recomputed.csv

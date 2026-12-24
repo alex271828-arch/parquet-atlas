@@ -1,0 +1,29 @@
+{
+  "schema": "swift-coordinates-v1",
+  "maps": 8955,
+  "statuses": {
+    "COMPLETE": 353,
+    "EMPTY": 8602
+  },
+  "realizations": 1446,
+  "vertices": 36188,
+  "direct": 1364,
+  "recognized": 75,
+  "joint": 7,
+  "explicit": 1439,
+  "explicit_by_root_count": {
+    "0": 1233,
+    "1": 195,
+    "2": 6,
+    "3": 5
+  },
+  "joint_ids": [
+    "4FDE60-2",
+    "4FDE60-4",
+    "4FDE60-7",
+    "4FDE60-10",
+    "4FDE106-3",
+    "4FDE185-2",
+    "4FDE185-5"
+  ]
+}

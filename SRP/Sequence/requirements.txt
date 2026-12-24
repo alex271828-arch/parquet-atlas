@@ -1,0 +1,7 @@
+# Python 3.10 reference environment for the four stages
+python-flint==0.9.0
+numpy==2.2.4
+scipy==1.14.1
+clarabel==0.9.0
+sympy==1.13.1
+mpmath==1.3.0

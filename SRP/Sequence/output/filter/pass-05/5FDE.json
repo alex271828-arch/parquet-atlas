@@ -1,0 +1,17 @@
+{
+  "decisions_sha256": "76a40f3191373fbc23998d08b61de08d90a5fc7f73514b2011602d2695e99044",
+  "excluded": 11067,
+  "maps_per_second": 4.28,
+  "parents": 19638,
+  "processed": 19638,
+  "published": true,
+  "reasons": {
+    "keep/cover_inconclusive": 8571,
+    "reject/refined_panel_cover_exhausted": 2089,
+    "reject/symbolic_one_hinge_chart_exhausted": 8978
+  },
+  "retained": 8571,
+  "seconds": 4591.383,
+  "sha256": "9b74eff69ed9844a03dbe0a4414e48cc6b5ccd7084deca8f31bc70b38576aa54",
+  "stage": "FDE"
+}

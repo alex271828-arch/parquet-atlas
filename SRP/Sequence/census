@@ -1,0 +1,7 @@
+#!/usr/bin/env python3
+"""Enumerate and verify spherical maps for Sequence."""
+
+if __name__ == "__main__":
+    from srp.census.census import main
+
+    raise SystemExit(main())
